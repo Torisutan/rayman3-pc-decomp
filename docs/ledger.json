@@ -4085,6 +4085,18 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004f8db0": {
+  "name": "fn_ucCamCinePosATgtB",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004f8df0": {
+  "name": "fn_ucCamCinePosAMoveTgtBToC",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 318,
+  "status": "EXACT"
+ },
  "004f93f0": {
   "name": "fn_p_stExecuteActionInit",
   "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",

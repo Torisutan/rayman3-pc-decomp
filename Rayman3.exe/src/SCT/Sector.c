@@ -15,6 +15,12 @@ struct SCT_tdstCommonVertices_ {
     struct GEO_tdstGeometricObject_* hPhysicalObject;
 };
 
+#undef MTH3D_M_vAddVector
+#define MTH3D_M_vAddVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; }
+
+#undef MTH3D_M_vMulScalarVector
+#define MTH3D_M_vMulScalarVector(_d, _s, _a) { (_d)->xX = (_s) * (_a)->xX; (_d)->xY = (_s) * (_a)->xY; (_d)->xZ = (_s) * (_a)->xZ; }
+
 #define MTH3D_M_vMiddleVector(_d, _a, _b) { (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; (_d)->xX /= 2.0f; (_d)->xY /= 2.0f; (_d)->xZ /= 2.0f; }
 
 __inline float MTH3D_M_xNormVector(struct MTH3D_tdstVector_* _p_stV)

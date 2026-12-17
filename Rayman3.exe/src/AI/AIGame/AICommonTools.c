@@ -16,6 +16,9 @@
 #include "PLD.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+#undef MTH3D_M_vCopyVector
+#define MTH3D_M_vCopyVector(_dst, _src) { *(int*)&(_dst)->xX = *(int*)&(_src)->xX; *(int*)&(_dst)->xY = *(int*)&(_src)->xY; *(int*)&(_dst)->xZ = *(int*)&(_src)->xZ; }
+
 #define MTH_SQR3_OF(_result, _v) \
     do { \
         float _mthX = (_v).xX; \
