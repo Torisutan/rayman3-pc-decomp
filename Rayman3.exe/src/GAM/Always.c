@@ -13,6 +13,24 @@
 
 static int g_swAlwaysNumber;
 
+void fn_vKillAllAlwaysModel(void)
+{
+    struct tdstAlwaysModelList_* h_AlwaysModelChild;
+    struct tdstAlwaysModelList_* h_AlwaysModelNextChild;
+
+    h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn;
+    h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
+    while (h_AlwaysModelChild != NULL)
+    {
+        if (g_bMinimalLoading == 0 && fn_bIsInFix(h_AlwaysModelChild->p_stAlwaysObject))
+        {
+            fn_vDesinitOneObject(h_AlwaysModelChild->p_stAlwaysObject, 1);
+        }
+        h_AlwaysModelChild = h_AlwaysModelNextChild;
+        h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
+    }
+}
+
 void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
     struct tdstAlwaysModelList_* h_AlwaysModelChild;

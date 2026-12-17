@@ -30,9 +30,9 @@ void GMT_fn_vInitGameMaterialErrorAndMemory(void);
 void GMT_fn_vResetEntireMask(unsigned short* p_xMask);
 unsigned short GMT_fn_wGetCollideMaterialTypeForAi(struct GMT_tdstCollideMaterial_* hCollideMaterial);
 float GMT_fn_xGetCollideMaterialCoeff(struct GMT_tdstCollideMaterial_* hCollideMaterial);
-int GMT_fn_xMultipleTestCollideIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask);
-int GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xMask);
-int GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, short wType);
-int GMT_fn_xTestCollideMaterialTypeOfIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, short wType);
+unsigned char GMT_fn_xMultipleTestCollideIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask);
+unsigned char GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xMask);
+unsigned char GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, short wType);
+unsigned char GMT_fn_xTestCollideMaterialTypeOfIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, short wType);
 
 #endif

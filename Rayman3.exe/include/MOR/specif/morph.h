@@ -39,7 +39,7 @@ extern int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSe
 extern struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD);
 unsigned char MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex);
 unsigned char MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject);
-int MOR_fn_bRemoveMorphedObjectFromHierarchy(struct HIE_tdstSuperObject_* hSuperObject, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToPut);
+unsigned char MOR_fn_bRemoveMorphedObjectFromHierarchy(struct HIE_tdstSuperObject_* hSuperObject, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToPut);
 struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex);
 void MOR_fn_vDoMorph(short _xIndex);
 void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp);

@@ -63,3 +63,13 @@ void fn_vSetTransitionBloc(int lBloc)
 {
     g_lTransitionBloc = lBloc;
 }
+
+void fn_vPushAllocModeAccordingToEngineObject(struct tdstEngineObject_* p_stObject)
+{
+    enum GAM_eLoadingMode eCurrentMode;
+    eCurrentMode = GAM_fn_uwGetEngineLoading();
+    if (fn_bIsInFix(p_stObject))
+        GAM_fn_vPushAllocMode(GAM_eFixLoading);
+    else
+        GAM_fn_vPushAllocMode(eCurrentMode);
+}

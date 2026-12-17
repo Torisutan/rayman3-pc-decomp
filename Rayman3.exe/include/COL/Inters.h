@@ -12,7 +12,7 @@ unsigned char INT_fn_bDetectIntersectSegmentWithSphere(struct MTH3D_tdstVector_*
 unsigned char INT_fn_bDetectIntersectSegmentWithTriangle(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVertex2, struct MTH3D_tdstVector_* p_stVertex3, struct MTH3D_tdstVector_* p_stNormal, float xDPlan);
 unsigned char INT_fn_bFastRejectIntersectSegmentWithSphere(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 unsigned char INT_fn_bFastRejectIntersectSegmentWithTriangle(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVertex2, struct MTH3D_tdstVector_* p_stVertex3);
-int INT_fn_bGetInclusionPointInBox(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint);
+unsigned char INT_fn_bGetInclusionPointInBox(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint);
 unsigned char INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 unsigned char INT_fn_bGetPointInTriangle(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stVertex0, struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVertex2, struct MTH3D_tdstVector_* p_stNormal);
 unsigned char INT_fn_bIntersectBoxWithBox(struct MTH3D_tdstVector_* p_stMinPoint1, struct MTH3D_tdstVector_* p_stMaxPoint1, struct MTH3D_tdstVector_* p_stMinPoint2, struct MTH3D_tdstVector_* p_stMaxPoint2);

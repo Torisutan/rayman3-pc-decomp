@@ -60,9 +60,9 @@ unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGe
 unsigned char fn_ucSetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
-int fn_ucSetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
-int fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);

@@ -245,6 +245,12 @@
   "len": 10,
   "status": "EXACT"
  },
+ "00447cf0": {
+  "name": "fn_vPushAllocModeAccordingToEngineObject",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 57,
+  "status": "EXACT"
+ },
  "00447f30": {
   "name": "fn_hGetSuperObjectActorHandle",
   "src": "Rayman3.exe/src/GAM/Micros.c",
@@ -321,6 +327,12 @@
   "name": "fn_vLastDesinitAlwaysStructure",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 33,
+  "status": "EXACT"
+ },
+ "00452de0": {
+  "name": "fn_vKillAllAlwaysModel",
+  "src": "Rayman3.exe/src/GAM/Always.c",
+  "len": 66,
   "status": "EXACT"
  },
  "00452e30": {
@@ -2723,10 +2735,46 @@
   "len": 40,
   "status": "EXACT"
  },
+ "0058ed10": {
+  "name": "SAI_fn_bInsertCharInTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0058ed30": {
+  "name": "SAI_fn_bInsertMTHRealInTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0058ed50": {
+  "name": "SAI_fn_bInsertPointerInTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0058eda0": {
+  "name": "SAI_fn_bRemoveValueFromTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 24,
+  "status": "EXACT"
+ },
  "0058edc0": {
   "name": "SAI_fn_p_vGetTableValuePointerOf",
   "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
   "len": 122,
+  "status": "EXACT"
+ },
+ "0058ee40": {
+  "name": "SAI_fn_bInsertArrayInTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "0058ee70": {
+  "name": "SAI_fn_bInitAllWhen",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 19,
   "status": "EXACT"
  },
  "0058ef70": {

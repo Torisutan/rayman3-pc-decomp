@@ -5,6 +5,7 @@
 #include "MTH.h"
 #include "ERM.h"
 #include "HMU.h"
+#include "IPT.h"
 #include "PLD.h"
 #include "SCT.h"
 #include "SPO.h"

@@ -29,7 +29,7 @@ void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, int bMode);
 void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float fAspect, float fRatio);
 void GLI_xSetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);
 void GLI_xSetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
-int CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj);
+unsigned char CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj);
 void CAM_fn_vActualizeAViewport(int _lViewport);
 void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, struct HIE_tdstSuperObject_* _hCamera);
 void CAM_fn_vCameraManagement(void);
