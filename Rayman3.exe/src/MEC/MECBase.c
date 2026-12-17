@@ -109,3 +109,8 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ = 0.0f;
     }
 }
+
+int DNM_fn_eIdentityCardGetType(void* _hCurrent)
+{
+    return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
+}

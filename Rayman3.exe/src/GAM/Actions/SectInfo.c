@@ -64,6 +64,11 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
+struct HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo)
+{
+    return h_SectInfo->hCurrentSector;
+}
+
 void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_tdstSuperObject_* hCurrentSector)
 {
     h_SectInfo->hCurrentSector = hCurrentSector;

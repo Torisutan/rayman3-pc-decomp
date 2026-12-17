@@ -51,16 +51,6 @@ void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, un
     }
 }
 
-void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
-{
-    unsigned char uc_ViewPortIndex;
-    int lViewportOffset;
-
-    for (uc_ViewPortIndex = 0, lViewportOffset = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++, lViewportOffset += 2) {
-        GLD_bDeleteViewport(g_stEngineStructure.hGLDDevice, *(short*)((char*)&g_stEngineStructure + 0x354 + lViewportOffset));
-    }
-}
-
 void fn_vReputGameViewportCamera(void)
 {
     unsigned char uc_ViewPortIndex;
@@ -74,4 +64,9 @@ void GAM_fn_vActualizeAllGameViewportSize(void)
     struct GLI_tdstCamera_* p_stCam;
 
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) { GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], &p_stCam); if (p_stCam) { GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], p_stCam); } GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], &p_stCam); if (p_stCam) { GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex], p_stCam); } }
+}
+
+int fn_s32RetObjectCoordinateNull(void)
+{
+    return 0;
 }

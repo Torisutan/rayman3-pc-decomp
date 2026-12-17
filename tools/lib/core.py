@@ -195,16 +195,44 @@ def _real_differs(pe, exe, off, sym):
         return True
 
 
-def masked_diff(code, relocs, pe, va, targets=()):
+GLOBALS = os.path.join(ROOT, "docs", "globals.json")  # {obj symbol: exe address}, written by the match step
+_globals = None
+
+
+def globals_map():
+    global _globals
+    if _globals is None:
+        import json
+        _globals = {s: int(a, 16) for s, a in json.load(open(GLOBALS)).items()} if os.path.exists(GLOBALS) else {}
+    return _globals
+
+
+def data_base(code, exe, off):
+    """The symbol address an absolute relocation at `off` resolves to in the exe: the exe's operand less
+    our addend (a member or element offset, kept in the obj's relocation field)."""
+    return (struct.unpack_from("<I", exe, off)[0] - struct.unpack_from("<i", code, off)[0]) & 0xFFFFFFFF
+
+
+def _global_differs(code, exe, off, sym, bases):
+    """A global of known exe address (`bases`): does the exe operand, less our member offset, name another
+    address? (A member at another offset than ours, or a function alike but for the global it reads.)"""
+    want = bases.get(sym)
+    return want is not None and off >= 1 and code[off - 1] not in (0xE8, 0xE9) and data_base(code, exe, off) != want
+
+
+def masked_diff(code, relocs, pe, va, targets=(), bases=None):
     """Count differing bytes between obj code (relocation fields masked) and the exe at `va`.
-    `targets` ((offset, symbol) of the relocations): a float constant the exe operand does not hold
-    counts its 4 bytes as differing, so swapped constants are not EXACT."""
+    `targets` ((offset, symbol) of the relocations): a float constant the exe operand does not hold, or a
+    global (`bases`, default docs/globals.json) the operand does not address at our member offset, counts its
+    4 bytes as differing, so swapped constants, globals and struct members are not EXACT."""
     exe = pe.read(va, len(code))
+    bases = globals_map() if bases is None else bases
     mask = set()
     for off in relocs:
         mask.update(range(off, off + 4))
     d = sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
-    return d + sum(4 for off, sym in targets if off + 4 <= len(exe) and _real_differs(pe, exe, off, str(sym)))
+    return d + sum(4 for off, sym in targets if off + 4 <= len(exe) and
+                   (_real_differs(pe, exe, off, str(sym)) or _global_differs(code, exe, off, str(sym), bases)))
 
 
 def _disasm(code, va, masked):

@@ -17,12 +17,6 @@
   "len": 243,
   "status": "EXACT"
  },
- "0043e6f0": {
-  "name": "fn_p_stDynamGetDynamics",
-  "src": "Rayman3.exe/src/GAM/Actions/Dynam.c",
-  "len": 7,
-  "status": "EXACT"
- },
  "0043e780": {
   "name": "COL_xGetCollideObjectNumberOfElementsMax",
   "src": "Rayman3.exe/src/COL/CollObj.c",
@@ -157,6 +151,12 @@
  },
  "00444eb0": {
   "name": "fn_p_szGetFirstLevelName",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00444f60": {
+  "name": "fn_lGetSubMapNumber",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 6,
   "status": "EXACT"
@@ -341,6 +341,12 @@
   "len": 14,
   "status": "EXACT"
  },
+ "0044ea80": {
+  "name": "GAM_MultiVP_fn_ucGetNumberOfPlayers",
+  "src": "Rayman3.exe/src/GAM/ObjsTbls.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "0044eaf0": {
   "name": "GAM_MultiVP_fn_vSetPlayerForViewPort",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
@@ -363,12 +369,6 @@
   "name": "GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
   "len": 89,
-  "status": "EXACT"
- },
- "0044f580": {
-  "name": "GAM_fn_vDestroyGameDeviceAndViewPorts",
-  "src": "Rayman3.exe/src/GAM/MultiVP.c",
-  "len": 41,
   "status": "EXACT"
  },
  "0044f5b0": {
@@ -1439,6 +1439,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004696c0": {
+  "name": "GAM_fn_vInitTableOfMovedOnes",
+  "src": "Rayman3.exe/src/GAM/specif/PC/SubMapPs.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "00469720": {
   "name": "GAM_fn_bIsMovedOne",
   "src": "Rayman3.exe/src/GAM/SOL.c",
@@ -1557,12 +1563,6 @@
   "name": "fn_vSetStereoGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/SoundMenu2D.c",
   "len": 21,
-  "status": "EXACT"
- },
- "00470b50": {
-  "name": "GAM_fn_bIsEngineInLevelMode",
-  "src": "Rayman3.exe/src/GAM/Basic.c",
-  "len": 15,
   "status": "EXACT"
  },
  "004859f0": {
@@ -2099,6 +2099,12 @@
   "len": 164,
   "status": "EXACT"
  },
+ "004d9200": {
+  "name": "DNM_fn_eIdentityCardGetType",
+  "src": "Rayman3.exe/src/MEC/MECBase.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "004ddf00": {
   "name": "fn_szGetStringFromTextOrStringParam",
   "src": "Rayman3.exe/src/AI/AIGame/AITools.c",
@@ -2481,6 +2487,12 @@
   "name": "GEO_xInitGEOError",
   "src": "Rayman3.exe/src/GEO/Culling.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "004fb910": {
+  "name": "GEO_xGetZFar",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 7,
   "status": "EXACT"
  },
  "004fb920": {
@@ -2933,6 +2945,12 @@
   "len": 20,
   "status": "EXACT"
  },
+ "0051a940": {
+  "name": "SHW_fn_vInitShadowCounter",
+  "src": "Rayman3.exe/src/SHW/ShadDraw.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0051aa70": {
   "name": "SHW_bDidCharacterHaveAShadowLastFrame",
   "src": "Rayman3.exe/src/SHW/ShadDraw.c",
@@ -3063,6 +3081,12 @@
   "name": "HIE_vSetCharactereRLI",
   "src": "Rayman3.exe/src/Tmr/Timer.c",
   "len": 43,
+  "status": "EXACT"
+ },
+ "00551e13": {
+  "name": "vagSynchroToWait",
+  "src": "Rayman3.exe/src/VID/Specif/audiodec.c",
+  "len": 3,
   "status": "EXACT"
  },
  "00554fe0": {

@@ -8,6 +8,16 @@
 #include "SPO.h"
 #include "ago.h"
 
+void SHW_fn_vGlobalInitShadowCounter(void)
+{
+    g_xIndexOfShadow = 0;
+}
+
+void SHW_fn_vInitShadowCounter(void)
+{
+    g_xIndexOfShadow = 0;
+}
+
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
 {
     int i;

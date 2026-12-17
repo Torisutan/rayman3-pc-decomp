@@ -77,3 +77,8 @@ void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObjec
     pc = pc + 8;
     ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfCone * 3] = hVisualMaterial;
 }
+
+float GEO_xGetZFar(void)
+{
+    return GEO_g_xZFar;
+}

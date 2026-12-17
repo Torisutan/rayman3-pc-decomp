@@ -32,6 +32,11 @@ char* fn_p_szGetFirstLevelName(void)
     return g_stEngineStructure.szFirstLevelName;
 }
 
+int fn_lGetSubMapNumber(void)
+{
+    return g_stEngineStructure.lSubMapNumber;
+}
+
 char* fn_p_szGetNextLevelName(void)
 {
     return g_stEngineStructure.szNextLevelName;
@@ -108,11 +113,6 @@ unsigned short GAM_fn_uwGetEngineLoading(void)
 unsigned char GAM_fn_bIsEngineInFixMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
-}
-
-unsigned char GAM_fn_bIsEngineInLevelMode(void)
-{
-    return (GAM_gs_tdeLoadingMode == GAM_eLevelLoading) ? (char)1 : (char)0;
 }
 
 unsigned char GAM_fn_bIsEngineInTransitionMode(void)

@@ -88,3 +88,9 @@ void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_Super
         }
     }
 }
+
+struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)
+{
+
+    return *(struct tdstAnim3d_**)h_State;
+}

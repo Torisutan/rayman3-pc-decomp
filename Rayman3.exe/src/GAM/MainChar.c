@@ -23,6 +23,11 @@ void MC_fn_vSetNewMainCharacter(struct tdstNodeMainCharacter_* hMainCharNode, st
     hMainCharNode->hNewCharacterForTheNextFrame = hCharacter;
 }
 
+struct HIE_tdstSuperObject_* MC_fn_hGetNewMainCharacter(struct tdstNodeMainCharacter_* hMainCharNode)
+{
+    return hMainCharNode->hNewCharacterForTheNextFrame;
+}
+
 int fn_bGetVectorFromPhonem(struct MTH3D_tdstVector_* p_stVector, char cPhonem, struct tdstFamilyList_* p_stFamily)
 {
     unsigned int i;

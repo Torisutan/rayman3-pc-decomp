@@ -13,16 +13,6 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
-char* fn_szFindModelTypeNameOfModelType(int otType)
-{
-    struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
-    unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hModelType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
-    if (hHandleToObjectTypeElement)
-        return (char*)hHandleToObjectTypeElement->szName;
-    return NULL;
-}
-
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;

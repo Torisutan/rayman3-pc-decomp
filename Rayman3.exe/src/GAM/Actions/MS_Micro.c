@@ -145,6 +145,11 @@ struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
     return NULL;
 }
 
+int RetMicroSonoreFILTRE(void)
+{
+    return 0;
+}
+
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
     struct tdstIndexMicros_* hMicro;

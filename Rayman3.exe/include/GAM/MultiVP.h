@@ -95,7 +95,6 @@ struct tdstEngineTimerStructure_ {
     unsigned int ulUsefulDeltaTime;
     unsigned int ulPauseTime;
     float xFrameLength;
-    unsigned char _unknown_00[4];
     struct _stTimerCount stRealTimeCount;
     struct _stTimerCount stPauseTime;
     unsigned int ulTickPerMS;
@@ -109,7 +108,6 @@ struct tdstEngineStructure_ {
     unsigned char eInputMode;
     unsigned char eDisplayFixMode;
     unsigned int ulDisplayMode;
-    unsigned char _unknown_00[4];
     struct tdstEngineTimerStructure_ stEngineTimer;
     unsigned char ucNumberOfPlayersInMultiMode;
     unsigned char ucNumberOfColumnsInMultiMode;

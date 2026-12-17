@@ -33,3 +33,8 @@ unsigned char fn_bObjectTableHasZde(struct tdstObjectsTablesList_* _hObjectTable
 {
     return (unsigned char)((_hObjectTableList->wZDxUsed & 2) != 0);
 }
+
+unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
+{
+    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
+}

@@ -51,6 +51,11 @@ __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
     return h_Answer;
 }
 
+int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
+{
+    return 0;
+}
+
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;

@@ -12,6 +12,11 @@
 #include "SPO.h"
 #include "TXT.h"
 
+int fn_xMSSoundGetSaturationDistance(struct tdstMSSound_* h_MSSound)
+{
+    return h_MSSound->stRollOff.rDistSatur;
+}
+
 void fn_vMSSoundSetSaturationDistance(struct tdstMSSound_* h_MSSound, int _xSaturationDistance)
 {
     h_MSSound->stRollOff.rDistSatur = _xSaturationDistance;
