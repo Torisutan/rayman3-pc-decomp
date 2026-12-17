@@ -460,6 +460,26 @@ void CreateType25AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     }
 }
 
+void AGO_Define_OrthogonalVectorsV1Flat(struct MTH3D_tdstVector_* p_stDirection, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2)
+{
+    float fNorm1;
+    struct MTH3D_tdstVector_ stV;
+    stV.xX = -p_stDirection->xY;
+    stV.xY = p_stDirection->xX;
+    stV.xZ = 0.0f;
+    fNorm1 = stV.xX * stV.xX + stV.xY * stV.xY + stV.xZ * stV.xZ;
+    AGO_MTH_INVSQRT_TO(fNorm1);
+    stV.xX *= fNorm1;
+    stV.xY *= fNorm1;
+    stV.xZ *= fNorm1;
+    p_stV2->xX = p_stDirection->xY * stV.xZ - p_stDirection->xZ * stV.xY;
+    p_stV2->xY = p_stDirection->xZ * stV.xX - p_stDirection->xX * stV.xZ;
+    p_stV2->xZ = p_stDirection->xX * stV.xY - p_stDirection->xY * stV.xX;
+    p_stV1->xX = stV.xX;
+    p_stV1->xY = stV.xY;
+    p_stV1->xZ = stV.xZ;
+}
+
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)
 {
     struct AGO_Triangles_* p;
@@ -506,6 +526,23 @@ void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float
     p->type = 0;
     if (Parameter & 2)
         p->type |= 2;
+}
+
+void AGO_vClearUnwanted110AGOsForDemos(void)
+{
+    unsigned int i;
+    struct AGO_Part_* p;
+
+    for (i = 0; i < g_ulNumberOfAgos; i++)
+    {
+        p = &g_AGO[i];
+        if (((p->ulType & 0xff) == 17) && ((p->ulType & 0x1000000) != 0x1000000))
+        {
+            p->ulType |= 0x1000000;
+        }
+    }
+
+    AGO_vDestroyAllParts();
 }
 
 unsigned int LUM_TestPosition(float* pPosition)

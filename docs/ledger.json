@@ -1445,10 +1445,22 @@
   "len": 489,
   "status": "EXACT"
  },
+ "004a7830": {
+  "name": "AGO_Define_OrthogonalVectorsV1Flat",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 128,
+  "status": "EXACT"
+ },
  "004a78c0": {
   "name": "AGO_vCreateTriangle",
   "src": "Rayman3.exe/src/Ago/AGO.c",
   "len": 239,
+  "status": "EXACT"
+ },
+ "004a7ac0": {
+  "name": "AGO_vClearUnwanted110AGOsForDemos",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 61,
   "status": "EXACT"
  },
  "004a7b90": {
