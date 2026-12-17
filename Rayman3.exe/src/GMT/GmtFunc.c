@@ -62,6 +62,19 @@ void GMT_fn_vInitFor3DOS(void)
     GMT_fn_vInitGameMaterialErrorAndMemory();
 }
 
+struct GMT_tdstGameMaterial_* GMT_fn_hCreateFor3DOS(void)
+{
+    struct GMT_tdstGameMaterial_* hGameMat;
+
+    hGameMat = (struct GMT_tdstGameMaterial_*)HMU_fn_p_vMalloc(sizeof(struct GMT_tdstGameMaterial_), 0);
+    if (hGameMat != NULL) {
+        hGameMat->hSoundMaterial = -1;
+        hGameMat->hCollideMaterial = GMT_C_InvalidCollideMaterial;
+        return hGameMat;
+    }
+    return NULL;
+}
+
 void GMT_fn_vCopyFor3DOS(struct GMT_tdstGameMaterial_* hDst, struct GMT_tdstGameMaterial_* hSrc)
 {
     hDst->hSoundMaterial = hSrc->hSoundMaterial;

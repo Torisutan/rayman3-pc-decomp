@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.356,
+"fuzzyMatchPercent": 5.5365,
 "totalCode": "1198469",
-"matchedCode": "45554",
-"matchedCodePercent": 3.801,
+"matchedCode": "47723",
+"matchedCodePercent": 3.982,
 "totalFunctions": 5430,
-"matchedFunctions": 630,
-"matchedFunctionsPercent": 11.6022,
+"matchedFunctions": 633,
+"matchedFunctionsPercent": 11.6575,
 "completeCode": "0",
-"totalUnits": 118,
-"completeUnits": 118
+"totalUnits": 119,
+"completeUnits": 119
 },
 "units": [
 {
@@ -3835,13 +3835,13 @@
 "name": "Rayman3.exe/src/GEO/GeoObj.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "460",
-"matchedCode": "460",
+"totalCode": "560",
+"matchedCode": "560",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "460"
+"completeCode": "560"
 },
 "functions": [
 {
@@ -3875,10 +3875,37 @@
 "address": "5231552"
 },
 {
+"name": "GEO_xGetParallelBoxIndexOfElement",
+"size": "100",
+"fuzzyMatchPercent": 100.0,
+"address": "5231584"
+},
+{
 "name": "GEO_vCreateElementIndexedTriangles",
 "size": "92",
 "fuzzyMatchPercent": 100.0,
 "address": "5232144"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/GEO/GeoObj2.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "2010",
+"matchedCode": "2010",
+"matchedCodePercent": 100.0,
+"totalFunctions": 1,
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "2010"
+},
+"functions": [
+{
+"name": "GEO_vComputeObjectParallelBox",
+"size": "2010",
+"fuzzyMatchPercent": 100.0,
+"address": "5234944"
 }
 ]
 },
@@ -4825,13 +4852,13 @@
 "name": "Rayman3.exe/src/Mat/matspscl.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "78",
-"matchedCode": "78",
+"totalCode": "137",
+"matchedCode": "137",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 2,
+"matchedFunctions": 2,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "78"
+"completeCode": "137"
 },
 "functions": [
 {
@@ -4839,6 +4866,12 @@
 "size": "78",
 "fuzzyMatchPercent": 100.0,
 "address": "5800256"
+},
+{
+"name": "MAT_fn_vGetScale",
+"size": "59",
+"fuzzyMatchPercent": 100.0,
+"address": "5824304"
 }
 ]
 },
@@ -5565,11 +5598,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.6164,
-"totalCode": "1152915",
+"fuzzyMatchPercent": 1.619,
+"totalCode": "1150746",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4800,
+"totalFunctions": 4797,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -13966,7 +13999,7 @@
 {
 "name": "FUN_00447640",
 "size": "32",
-"fuzzyMatchPercent": 16.129,
+"fuzzyMatchPercent": 0.0,
 "address": "4486720"
 },
 {
@@ -22838,12 +22871,6 @@
 "address": "5231488"
 },
 {
-"name": "FUN_004fd3e0",
-"size": "100",
-"fuzzyMatchPercent": 0.0,
-"address": "5231584"
-},
-{
 "name": "FUN_004fd4c0",
 "size": "72",
 "fuzzyMatchPercent": 0.0,
@@ -22950,12 +22977,6 @@
 "size": "127",
 "fuzzyMatchPercent": 0.0,
 "address": "5234816"
-},
-{
-"name": "FUN_004fe100",
-"size": "2010",
-"fuzzyMatchPercent": 0.0,
-"address": "5234944"
 },
 {
 "name": "FUN_004fe900",
@@ -33192,12 +33213,6 @@
 "size": "521",
 "fuzzyMatchPercent": 0.0,
 "address": "5823744"
-},
-{
-"name": "FUN_0058df30",
-"size": "59",
-"fuzzyMatchPercent": 0.0,
-"address": "5824304"
 },
 {
 "name": "FUN_0058df90",

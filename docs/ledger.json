@@ -35,6 +35,12 @@
   "len": 35,
   "status": "EXACT"
  },
+ "0043e660": {
+  "name": "GMT_fn_hCreateFor3DOS",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 33,
+  "status": "EXACT"
+ },
  "0043e690": {
   "name": "GMT_fn_vCopyFor3DOS",
   "src": "Rayman3.exe/src/GMT/GmtFunc.c",
@@ -417,6 +423,12 @@
   "name": "fn_bScriptTransitionDeallocationCondition",
   "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 3,
+  "status": "EXACT"
+ },
+ "004478b0": {
+  "name": "fn_vPlugMicroOnSO",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 31,
   "status": "EXACT"
  },
  "00447cd0": {
@@ -1311,6 +1323,12 @@
   "name": "fn_bMSLightGetPulse",
   "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00461990": {
+  "name": "fn_vMSLightSetRLIParameter",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 51,
   "status": "EXACT"
  },
  "004619d0": {
@@ -4529,6 +4547,12 @@
   "len": 32,
   "status": "EXACT"
  },
+ "004f9dc0": {
+  "name": "fn_CollisionRayCast",
+  "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
+  "len": 104,
+  "status": "EXACT"
+ },
  "004f9e30": {
   "name": "fn_ucGetFieldPrevComportIntell",
   "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
@@ -4721,6 +4745,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004fd3e0": {
+  "name": "GEO_xGetParallelBoxIndexOfElement",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 136,
+  "status": "EXACT"
+ },
  "004fd470": {
   "name": "GEO_vSetFaceOfIndexedTriangles",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoBdvEd.c",
@@ -4773,6 +4803,12 @@
   "name": "GEO_bIsLookAt",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "004fe100": {
+  "name": "GEO_vComputeObjectParallelBox",
+  "src": "Rayman3.exe/src/GEO/GeoObj2.c",
+  "len": 2048,
   "status": "EXACT"
  },
  "004ffcf0": {
@@ -5691,6 +5727,12 @@
   "name": "MAT_fn_vSetIdentity",
   "src": "Rayman3.exe/src/Mat/matspscl.c",
   "len": 78,
+  "status": "EXACT"
+ },
+ "0058df30": {
+  "name": "MAT_fn_vGetScale",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 92,
   "status": "EXACT"
  },
  "0058e560": {

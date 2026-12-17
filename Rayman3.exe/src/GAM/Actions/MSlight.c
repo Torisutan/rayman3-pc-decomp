@@ -156,6 +156,16 @@ unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
     return h_MSLight->bPulsing;
 }
 
+void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
+{
+    if (hMSLight != NULL) {
+        hMSLight->ucNbRLIUse = lNbRLI;
+        hMSLight->ucFirstRLI = lIndex1;
+        hMSLight->ucSecondRLI = lIndex2;
+        hMSLight->ucBlendPercent = (float)(unsigned char)lPercent;
+    }
+}
+
 struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct tdstMSLight_* hMSLight;

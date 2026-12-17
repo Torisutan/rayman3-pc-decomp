@@ -100,3 +100,14 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
     }
     return (p_stDynamReport->m_ulCurrSurfaceState & 1) == 1;
 }
+
+void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
+{
+    MTH_COPY_VECTOR_WORDS(g_stCollideParameterPoint, *p_vPoint);
+    MTH_COPY_VECTOR_WORDS(g_stCollideParameterVector, *p_vDirection);
+    g_ulMode = ulMode;
+    g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    g_hSuperObjectHit = 0;
+    g_hColMatHit = 0;
+    fn_vComputeCollideResult(hSender);
+}

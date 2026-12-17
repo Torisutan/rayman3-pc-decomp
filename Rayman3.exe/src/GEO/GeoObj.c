@@ -65,6 +65,34 @@ struct GEO_tdstParallelBox_* GEO_hGetParallelBox(struct GEO_tdstGeometricObject_
     return 0;
 }
 
+short GEO_xGetParallelBoxIndexOfElement(struct GEO_tdstGeometricObject_* hObject, short xIndexElement)
+{
+    switch (hObject->d_xListOfElementsTypes[xIndexElement])
+    {
+        case 1:
+            return ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 2:
+            return ((struct GEO_tdstElementFaceMapDescriptors_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 3:
+            return ((struct GEO_tdstElementSprite_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 4:
+            return ((struct GEO_tdstElementTMeshes_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 5:
+            return ((struct GEO_tdstElementPoints_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 6:
+            return ((struct GEO_tdstElementLines_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 7:
+            return ((struct GEO_tdstElementSpheres_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 8:
+            return ((struct GEO_tdstElementAlignedBoxes_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 9:
+            return ((struct GEO_tdstElementCones_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 0:
+        default:
+            return -1;
+    }
+}
+
 void GEO_vCreateElementIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages)
 {
     short xElementToBuild;

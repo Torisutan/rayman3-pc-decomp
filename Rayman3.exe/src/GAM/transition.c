@@ -83,6 +83,16 @@ unsigned char fn_bScriptTransitionDeallocationCondition(void)
     return 1;
 }
 
+void fn_vPlugMicroOnSO(struct HIE_tdstSuperObject_* hSO)
+{
+    struct tdstEngineObject_* pEO;
+    if (hSO->ulTypeOfLinkedObject == 2) {
+        pEO = hSO->hLinkedObject.p_stCharacter;
+        if (pEO->h_Micro)
+            fn_vMicroInit(pEO, OTI_MapLoaded);
+    }
+}
+
 int fn_lGetTransitionBloc(void)
 {
     return g_lTransitionBloc;
