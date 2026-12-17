@@ -95,6 +95,11 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
     }
 }
 
+unsigned short GAM_fn_uwGetEngineLoading(void)
+{
+    return (unsigned short)GAM_gs_tdeLoadingMode;
+}
+
 unsigned char GAM_fn_bIsEngineInFixMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
@@ -140,6 +145,11 @@ void GAM_fn_vSetEngineInTransitionMode(void)
             GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetTransition2NormalMemoryBlock());
         }
     }
+}
+
+unsigned char fn_bIsEngineInPause(void)
+{
+    return g_stEngineStructure.bEngineIsInPaused;
 }
 
 void fn_vSetEngineInPaused(void)

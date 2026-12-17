@@ -291,6 +291,22 @@ unsigned char AGO2_CreateOrdinaryParticle(void)
     return 1;
 }
 
+void AGO2_DisplayFlow(struct AGO2_Part_* p)
+{
+    struct AGO2_FlowParticle_* pParticleArray;
+
+    if (p->hGroup)
+    {
+        pParticleArray = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+        if (!pParticleArray)
+        {
+            printf("AGO2MEM DECONNE UN MAX !!!\n");
+            return;
+        }
+        GLI_vDisplaySerialFlow((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+    }
+}
+
 void AGO2_DisplayLightning(struct AGO2_Part_* p)
 {
     struct AGO2_Part_* pPart;
@@ -301,6 +317,22 @@ void AGO2_DisplayLightning(struct AGO2_Part_* p)
                             (struct MTH3D_tdstVector_*)&pPart->Direction,
                             pPart->pMaterial1, pPart->xSize[0]);
     pPart->ulType |= 1;
+}
+
+void AGO2_DisplayLeaves(struct AGO2_Part_* p)
+{
+    struct AGO2_LeavesParticle_* pParticleArray;
+
+    if (p->hGroup)
+    {
+        pParticleArray = (struct AGO2_LeavesParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+        if (!pParticleArray)
+        {
+            printf("AGO2MEM DECONNE UN MAX !!!\n");
+            return;
+        }
+        GLI_vDisplaySerialLeaves((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+    }
 }
 
 void AGO2_DisplayBees(struct AGO2_Part_* p)

@@ -329,6 +329,16 @@ void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes
     }
 }
 
+void SetAreYouSureValue(int Val)
+{
+    g_AreYouSureValue = Val;
+}
+
+int fn_GetAreYouSureValue(void)
+{
+    return g_AreYouSureValue;
+}
+
 void fn_vChangeAreYouSureValue(void)
 {
     g_AreYouSureValue = 1 - g_AreYouSureValue;

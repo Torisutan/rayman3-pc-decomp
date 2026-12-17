@@ -71,6 +71,12 @@
   "len": 66,
   "status": "EXACT"
  },
+ "00440590": {
+  "name": "TXT_fn_fComputePixelLengthOfString",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 5,
+  "status": "EXACT"
+ },
  "00441e10": {
   "name": "fn_vInitFont",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -81,6 +87,12 @@
   "name": "fn_vInitGameLoop",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
   "len": 129,
+  "status": "EXACT"
+ },
+ "004434a0": {
+  "name": "fn_vDesInitDeadLoop",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 15,
   "status": "EXACT"
  },
  "00443690": {
@@ -131,6 +143,12 @@
   "len": 217,
   "status": "EXACT"
  },
+ "004453e0": {
+  "name": "GAM_fn_uwGetEngineLoading",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "00445420": {
   "name": "GAM_fn_bIsEngineInFixMode",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -159,6 +177,12 @@
   "name": "GAM_fn_vSetEngineInTransitionMode",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 67,
+  "status": "EXACT"
+ },
+ "00446400": {
+  "name": "fn_bIsEngineInPause",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 6,
   "status": "EXACT"
  },
  "00446420": {
@@ -383,6 +407,12 @@
   "len": 21,
   "status": "EXACT"
  },
+ "00458f20": {
+  "name": "fn_ulR3GetEnvNbCage",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "00459020": {
   "name": "fn_vUpdatePlayerGameName",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
@@ -393,6 +423,18 @@
   "name": "fn_vR3SetCurrentEnvNumber",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 51,
+  "status": "EXACT"
+ },
+ "004590a0": {
+  "name": "fn_vR3SetNbBonusOpen",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004590b0": {
+  "name": "fn_vR3SetNbCineOpen",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 10,
   "status": "EXACT"
  },
  "00459400": {
@@ -1025,6 +1067,18 @@
   "len": 241,
   "status": "EXACT"
  },
+ "00465b30": {
+  "name": "SetAreYouSureValue",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "00465b40": {
+  "name": "fn_GetAreYouSureValue",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00465b50": {
   "name": "fn_vChangeAreYouSureValue",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
@@ -1361,10 +1415,22 @@
   "len": 61,
   "status": "EXACT"
  },
+ "004b3630": {
+  "name": "AGO2_DisplayFlow",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 72,
+  "status": "EXACT"
+ },
  "004b3780": {
   "name": "AGO2_DisplayLightning",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 44,
+  "status": "EXACT"
+ },
+ "004b5300": {
+  "name": "AGO2_DisplayLeaves",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 72,
   "status": "EXACT"
  },
  "004b58f0": {

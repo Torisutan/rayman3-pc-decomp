@@ -127,6 +127,11 @@ void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
         g_aEnvValue[ulIndE].ulNbCage = ulNbCage;
 }
 
+unsigned int fn_ulR3GetEnvNbCage(unsigned int ulIndE)
+{
+    return g_aEnvValue[ulIndE].ulNbCage;
+}
+
 void fn_vUpdatePlayerGameName(void)
 {
     strcpy(g_CurrentSaveName, g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name);
@@ -143,6 +148,16 @@ void fn_vR3SetCurrentEnvNumber(unsigned int ulNum)
         g_CurrentEnvScoreAtBeginingOfLevel = g_aEnvValue[g_IndCurrentEnv].ulScore;
         g_CurrentEnvInit = g_IndCurrentEnv;
     }
+}
+
+void fn_vR3SetNbBonusOpen(unsigned int ulNum)
+{
+    g_NbArcadeOpen = ulNum;
+}
+
+void fn_vR3SetNbCineOpen(unsigned int ulNum)
+{
+    g_NbCinematicOpen = ulNum;
 }
 
 void CloseInGameMenu2D(void)

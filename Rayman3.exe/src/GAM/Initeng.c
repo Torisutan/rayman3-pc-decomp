@@ -69,6 +69,13 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
+void fn_vDesInitDeadLoop(void)
+{
+    fn_vDestructAllFatherSonLinks();
+    fn_vKillAllAlways();
+    AGO_vInit();
+}
+
 void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
 {
     struct HIE_tdstSuperObject_* hChild;

@@ -265,6 +265,11 @@ void TXT_ChangeDefaultColor(float xR, float xG, float xB)
     TXT_g_ulDefaultColor |= (int)(xB * 255.0f);
 }
 
+void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)
+{
+    ComputePixelWidthAndHeightOfString((unsigned char*)_szText, W, H);
+}
+
 void fn_vInitFont(void)
 {
     g_NbFont = 0;
