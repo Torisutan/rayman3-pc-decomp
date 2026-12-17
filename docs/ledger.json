@@ -173,12 +173,6 @@
   "len": 27,
   "status": "EXACT"
  },
- "004475f0": {
-  "name": "fn_bLevelHasTransitionMemory",
-  "src": "Rayman3.exe/src/GAM/transition.c",
-  "len": 6,
-  "status": "EXACT"
- },
  "00447600": {
   "name": "fn_vSetLevelHasTransitionMemory",
   "src": "Rayman3.exe/src/GAM/transition.c",
@@ -186,8 +180,8 @@
   "status": "EXACT"
  },
  "00447630": {
-  "name": "fn_bScriptTransitionDeallocationCondition",
-  "src": "Rayman3.exe/src/GAM/transition.c",
+  "name": "GAM_fn_bLoadBitmapForAGO",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 3,
   "status": "EXACT"
  },
@@ -617,10 +611,82 @@
   "len": 377,
   "status": "EXACT"
  },
+ "00460c30": {
+  "name": "fn_ulLightSizeOf",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00461000": {
+  "name": "fn_vLightDesinit",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 98,
+  "status": "EXACT"
+ },
+ "004610f0": {
+  "name": "fn_hMSLightGetLightNodeInSector",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "004612b0": {
   "name": "fn_vGetBoundingVolumeOfFamily",
   "src": "Rayman3.exe/src/GAM/Family.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "004612c0": {
+  "name": "fn_vMSLightSetLocalLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "004612d0": {
+  "name": "fn_bMSLightGetLocalLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 7,
+  "status": "EXACT"
+ },
+ "004612e0": {
+  "name": "fn_vMSLightSetOnlyLocalLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "004612f0": {
+  "name": "fn_bMSLightGetOnlyLocalLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00461300": {
+  "name": "fn_vMSLightSetGiroPhare",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "00461320": {
+  "name": "fn_bMSLightGetGiroPhare",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00461330": {
+  "name": "fn_vMSLightSetPulse",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "00461350": {
+  "name": "fn_bMSLightGetPulse",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "004619d0": {
+  "name": "HIE_fn_hGetSuperObjectLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 44,
   "status": "EXACT"
  },
  "00461a00": {

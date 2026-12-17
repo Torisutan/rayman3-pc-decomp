@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 2.232,
+"fuzzyMatchPercent": 2.2522,
 "totalCode": "1198469",
-"matchedCode": "25461",
-"matchedCodePercent": 2.1245,
+"matchedCode": "25703",
+"matchedCodePercent": 2.1447,
 "totalFunctions": 5430,
-"matchedFunctions": 373,
-"matchedFunctionsPercent": 6.8692,
+"matchedFunctions": 383,
+"matchedFunctionsPercent": 7.0534,
 "completeCode": "0",
-"totalUnits": 97,
-"completeUnits": 97
+"totalUnits": 98,
+"completeUnits": 98
 },
 "units": [
 {
@@ -1479,6 +1479,81 @@
 "size": "188",
 "fuzzyMatchPercent": 100.0,
 "address": "4537552"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "242",
+"matchedCode": "242",
+"matchedCodePercent": 100.0,
+"totalFunctions": 10,
+"matchedFunctions": 10,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "242"
+},
+"functions": [
+{
+"name": "fn_vLightDesinit",
+"size": "98",
+"fuzzyMatchPercent": 100.0,
+"address": "4591616"
+},
+{
+"name": "fn_hMSLightGetLightNodeInSector",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4591856"
+},
+{
+"name": "fn_vMSLightSetLocalLight",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "4592320"
+},
+{
+"name": "fn_vMSLightSetOnlyLocalLight",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "4592352"
+},
+{
+"name": "fn_bMSLightGetOnlyLocalLight",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4592368"
+},
+{
+"name": "fn_vMSLightSetGiroPhare",
+"size": "19",
+"fuzzyMatchPercent": 100.0,
+"address": "4592384"
+},
+{
+"name": "fn_bMSLightGetGiroPhare",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4592416"
+},
+{
+"name": "fn_vMSLightSetPulse",
+"size": "26",
+"fuzzyMatchPercent": 100.0,
+"address": "4592432"
+},
+{
+"name": "fn_bMSLightGetPulse",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4592464"
+},
+{
+"name": "HIE_fn_hGetSuperObjectLight",
+"size": "44",
+"fuzzyMatchPercent": 100.0,
+"address": "4594128"
 }
 ]
 },
@@ -3709,10 +3784,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.1099,
-"totalCode": "1173008",
+"totalCode": "1172766",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5057,
+"totalFunctions": 5047,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -14723,22 +14798,10 @@
 "address": "4591472"
 },
 {
-"name": "FUN_00461000",
-"size": "98",
-"fuzzyMatchPercent": 0.0,
-"address": "4591616"
-},
-{
 "name": "FUN_00461070",
 "size": "124",
 "fuzzyMatchPercent": 0.0,
 "address": "4591728"
-},
-{
-"name": "FUN_004610f0",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4591856"
 },
 {
 "name": "FUN_00461100",
@@ -14795,48 +14858,6 @@
 "address": "4592240"
 },
 {
-"name": "FUN_004612c0",
-"size": "11",
-"fuzzyMatchPercent": 0.0,
-"address": "4592320"
-},
-{
-"name": "FUN_004612e0",
-"size": "12",
-"fuzzyMatchPercent": 0.0,
-"address": "4592352"
-},
-{
-"name": "FUN_004612f0",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4592368"
-},
-{
-"name": "FUN_00461300",
-"size": "19",
-"fuzzyMatchPercent": 0.0,
-"address": "4592384"
-},
-{
-"name": "FUN_00461320",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4592416"
-},
-{
-"name": "FUN_00461330",
-"size": "26",
-"fuzzyMatchPercent": 0.0,
-"address": "4592432"
-},
-{
-"name": "FUN_00461350",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4592464"
-},
-{
 "name": "FUN_00461360",
 "size": "32",
 "fuzzyMatchPercent": 0.0,
@@ -14871,12 +14892,6 @@
 "size": "27",
 "fuzzyMatchPercent": 0.0,
 "address": "4594032"
-},
-{
-"name": "FUN_004619d0",
-"size": "44",
-"fuzzyMatchPercent": 0.0,
-"address": "4594128"
 },
 {
 "name": "FUN_00461a10",

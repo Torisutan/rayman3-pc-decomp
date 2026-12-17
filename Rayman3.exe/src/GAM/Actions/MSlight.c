@@ -1,0 +1,127 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "MAT.h"
+#include "MTH.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "GLI.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "SAI.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "TXT.h"
+
+#define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
+
+static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
+{
+    if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
+    MTH3D_M_vCopyVector((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3.xX, _p_stTrans);
+    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+static __inline void LU_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
+{
+    MTH3D_M_vCopyVector(_p_stTrans, (struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3.xX);
+}
+
+static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
+{
+    if (hMSLight)
+    {
+        *ucIndex1 = hMSLight->ucFirstRLI;
+        *ucIndex2 = hMSLight->ucSecondRLI;
+        *xPercent = (float)hMSLight->ucBlendPercent / 100.0f;
+        return hMSLight->ucNbRLIUse;
+    }
+    return 0;
+}
+
+unsigned int fn_ulLightSizeOf(void)
+{
+    return 0x40;
+}
+
+void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_MSLight) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
+int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
+{
+    return (int)_hMSLight->hLightInSector;
+}
+
+struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->p_stLight;
+}
+
+void fn_vMSLightSetLocalLight(struct tdstMSLight_* h_MSLight, unsigned char bLocalLight)
+{
+    h_MSLight->bLocalLight = bLocalLight;
+}
+
+unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bLocalLight;
+}
+
+void fn_vMSLightSetOnlyLocalLight(struct tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight)
+{
+    h_MSLight->bOnlyLocalLight = bOnlyLocalLight;
+}
+
+unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bOnlyLocalLight;
+}
+
+void fn_vMSLightSetGiroPhare(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
+{
+    h_MSLight->bGiroPhare = bOnOff;
+    h_MSLight->xStepGiro = xStep;
+}
+
+unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bGiroPhare;
+}
+
+void fn_vMSLightSetPulse(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange)
+{
+    h_MSLight->bPulsing = bOnOff;
+    h_MSLight->xStepPulse = xStep;
+    h_MSLight->xMaxRangePulse = xMaxRange;
+}
+
+unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bPulsing;
+}
+
+struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct tdstMSLight_* hMSLight;
+
+    if (p_SuperObjPerso->ulTypeOfLinkedObject == 2)
+    {
+        hMSLight = ((p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_MSLight;
+
+        return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
+    }
+    return NULL;
+}
+
+unsigned int fn_ulDynamSizeOf(void)
+{
+    return 0x0C;
+}
