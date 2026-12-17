@@ -2,11 +2,11 @@
 #include <string.h>
 #include <stdio.h>
 #include "AI.h"
-#include "Ago.h"
 #include "GAM.h"
 #include "IPT.h"
 #include "SVG.h"
 #include "TXT.h"
+#include "ago.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 

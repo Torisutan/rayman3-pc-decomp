@@ -1,12 +1,12 @@
 #include <stddef.h>
 #include "AI.h"
-#include "MTH.h"
-#include "Ago.h"
 #include "ERM.h"
+#include "MTH.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "ago.h"
 
 struct GEO_tdstInteriorPoints_ {
     struct MTH3D_tdstVector_ st_4Points[4];

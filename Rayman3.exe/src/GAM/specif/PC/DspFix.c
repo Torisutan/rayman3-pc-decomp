@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include "AI.h"
-#include "Mat.h"
+#include "MAT.h"
 #include "GAM.h"
 #include "PLD.h"
 #include "GAM/TTrouble/Specif/DspFix.h"

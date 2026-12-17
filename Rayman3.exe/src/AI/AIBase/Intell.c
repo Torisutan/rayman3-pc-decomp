@@ -1,9 +1,9 @@
 #include <stddef.h>
 #include <stdio.h>
 #include "AI.h"
-#include "Ago.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "ago.h"
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
 

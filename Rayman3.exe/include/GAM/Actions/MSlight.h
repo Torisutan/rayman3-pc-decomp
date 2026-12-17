@@ -1,8 +1,8 @@
 #ifndef __GAM_ACTIONS_MSLIGHT_H__
 #define __GAM_ACTIONS_MSLIGHT_H__
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "Mat/matsprot.h"
 #include "AI/AIGame/Procedur.h"
 #include "GAM/Objinit.h"
 

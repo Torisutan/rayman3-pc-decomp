@@ -1,15 +1,15 @@
 #include <stddef.h>
 #include <stdio.h>
+#include "MAT.h"
 #include "AI.h"
 #include "MTH.h"
-#include "Mat.h"
-#include "Ago.h"
 #include "COL.h"
 #include "GAM.h"
 #include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
 #include "MMG.h"
+#include "ago.h"
 
 __inline unsigned char MEC_fn_bHasIdentityCardOfType1(struct DNM_stDynamics* p_stDynamic)
 {

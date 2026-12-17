@@ -72,7 +72,7 @@
 #include "GAM/specif/PC/DspFix.h"
 #include "GAM/specif/PC/SubMapPs.h"
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;

@@ -2,8 +2,8 @@
 #define __AI_AIGAME_PROCEDUR_H__
 
 #include "GAM/Micros.h"
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "Mat/matsprot.h"
 
 struct AI_tdstAIModel_;
 struct AI_tdstMind_;

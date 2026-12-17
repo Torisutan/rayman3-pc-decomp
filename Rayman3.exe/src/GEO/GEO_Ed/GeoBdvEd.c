@@ -1,7 +1,7 @@
 #include "AI.h"
 #include "MTH.h"
 #include "GEO.h"
-#include "Mat.h"
+#include "MAT.h"
 
 struct GEO_tdstBoundingSphere_ {
     struct MTH4D_tdstVector_ stCenterPoint;

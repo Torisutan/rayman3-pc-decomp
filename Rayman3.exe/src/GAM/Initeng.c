@@ -1,18 +1,17 @@
 #include <stddef.h>
+#include "MAT.h"
 #include "AI.h"
-#include "Mat.h"
 #include "GAM.h"
-#include "Ago.h"
 #include "IPO.h"
 #include "IPT.h"
-#include "Ipt.h"
 #include "MOR.h"
 #include "SCT.h"
 #include "GLI.h"
 #include "PLD.h"
+#include "RM3.h"
 #include "SAI.h"
 #include "SPO.h"
-#include "rm3.h"
+#include "ago.h"
 
 struct _SND_tdstInitStruct {
     int iNbIrxPath;

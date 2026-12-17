@@ -1,9 +1,9 @@
 #ifndef __MEC_DNMMTH_H__
 #define __MEC_DNMMTH_H__
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 #include "MEC/DNMCame.h"
-#include "Mat/matsprot.h"
 
 struct DNM_stDynamics;
 struct HIE_tdstSuperObject_;

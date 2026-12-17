@@ -1,7 +1,7 @@
 #ifndef __COL_COLLGO_H__
 #define __COL_COLLGO_H__
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 #include "COL/CsSphElt.h"
 
 struct COL_tdstCollideObject_;

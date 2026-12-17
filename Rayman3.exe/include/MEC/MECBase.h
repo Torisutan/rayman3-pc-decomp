@@ -1,9 +1,9 @@
 #ifndef __MEC_MECBASE_H__
 #define __MEC_MECBASE_H__
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 #include "MEC/DNMCame.h"
-#include "Mat/matsprot.h"
 
 struct DNM_stDynamics;
 struct DNM_stReport;

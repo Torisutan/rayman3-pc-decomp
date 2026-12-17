@@ -1,11 +1,11 @@
 #include <stddef.h>
 #include <string.h>
 #include "AI.h"
-#include "MTH.h"
-#include "Ago.h"
 #include "GEO.h"
+#include "MTH.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
 void GEO_vSetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)

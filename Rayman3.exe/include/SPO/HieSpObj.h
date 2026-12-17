@@ -1,9 +1,9 @@
 #ifndef __SPO_HIESPOBJ_H__
 #define __SPO_HIESPOBJ_H__
 
-#include "Mat/matsp.h"
-#include "Mat/matsprot.h"
-#include "Mat/matspscl.h"
+#include "MAT/matsp.h"
+#include "MAT/matsprot.h"
+#include "MAT/matspscl.h"
 #include "PO/Specif/PhObjs.h"
 
 struct COL_tdstCollideObject_;

@@ -2,8 +2,10 @@
 #define __INO_H__
 
 #include "INO/Joystick.h"
+#include "INO/inomain.h"
+#include "INO/joyinit.h"
 
-#include "Ino/inomain.h"
-#include "Ino/joyinit.h"
+extern int INO_g_bUsingMouse;
+extern unsigned char g_ucINOModuleId;
 
 #endif

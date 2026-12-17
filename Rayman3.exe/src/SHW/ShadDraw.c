@@ -1,12 +1,12 @@
 #include "AI.h"
 #include "MTH.h"
-#include "Ago.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "IPT.h"
 #include "SCT.h"
 #include "SHW.h"
 #include "SPO.h"
+#include "ago.h"
 
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
 {

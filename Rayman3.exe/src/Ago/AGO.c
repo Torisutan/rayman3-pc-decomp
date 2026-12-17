@@ -4,14 +4,14 @@
 #include <math.h>
 #include "AI.h"
 #include "MTH.h"
-#include "Ago.h"
 #include "COL.h"
-#include "Mat.h"
+#include "MAT.h"
 #include "GAM.h"
 #include "IPT.h"
 #include "SCT.h"
 #include "MEC.h"
 #include "TXT.h"
+#include "ago.h"
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_string.h"
 

@@ -2,7 +2,7 @@
 #include "AI.h"
 #include "MTH.h"
 #include "COL.h"
-#include "Mat.h"
+#include "MAT.h"
 #include "GMT.h"
 #include "IPT.h"
 #include "GMT/GmtMacro.h"

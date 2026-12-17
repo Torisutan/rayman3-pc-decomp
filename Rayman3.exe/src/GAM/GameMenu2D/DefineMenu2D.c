@@ -2,14 +2,13 @@
 #include <stdio.h>
 #include "AI.h"
 #include "GAM.h"
-#include "Ago.h"
 #include "GEO.h"
 #include "GLI.h"
 #include "IPT.h"
-#include "Ipt.h"
 #include "SPO.h"
 #include "TXT.h"
 #include "VID.h"
+#include "ago.h"
 #include "GLI/Specif/cache.h"
 #include "LDR/Specif/u_string.h"
 

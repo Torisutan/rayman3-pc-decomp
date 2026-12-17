@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include <math.h>
 #include "AI.h"
+#include "MAT.h"
 #include "MTH.h"
-#include "Mat.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "HMU.h"

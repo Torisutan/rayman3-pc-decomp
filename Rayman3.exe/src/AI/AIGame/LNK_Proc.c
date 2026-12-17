@@ -4,9 +4,9 @@
 #include <math.h>
 #include "AI.h"
 #include "MTH.h"
-#include "Ago.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "ago.h"
 #include "LDR/Specif/u_string.h"
 
 struct LNK_CutPoint_ {

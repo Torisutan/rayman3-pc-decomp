@@ -1,7 +1,7 @@
 #ifndef __MAT_MATSPROT_H__
 #define __MAT_MATSPROT_H__
 
-#include "Mat/matsp.h"
+#include "MAT/matsp.h"
 
 struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;

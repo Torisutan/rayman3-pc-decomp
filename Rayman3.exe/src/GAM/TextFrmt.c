@@ -2,8 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include "AI.h"
+#include "MAT.h"
 #include "MTH.h"
-#include "Mat.h"
 #include "GAM.h"
 #include "IPT.h"
 #include "MOR.h"

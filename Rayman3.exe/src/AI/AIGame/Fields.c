@@ -1,10 +1,9 @@
 #include "AI.h"
 #include "MTH.h"
-#include "Mat.h"
+#include "MAT.h"
 #include "GAM.h"
 #include "COL.h"
 #include "IPT.h"
-#include "Ipt.h"
 #include "MEC.h"
 
 struct SYSTEMTIME_ {

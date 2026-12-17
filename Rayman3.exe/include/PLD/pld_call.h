@@ -1,7 +1,7 @@
 #ifndef __PLD_PLD_CALL_H__
 #define __PLD_PLD_CALL_H__
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 #include "GAM/CineDef.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/MainChar.h"

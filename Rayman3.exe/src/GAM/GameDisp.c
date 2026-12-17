@@ -1,10 +1,10 @@
 #include <stddef.h>
 #include "AI.h"
-#include "Ago.h"
 #include "ERM.h"
 #include "GAM.h"
 #include "GLI.h"
 #include "IPT.h"
+#include "ago.h"
 
 static int p_stGeoCurr4Gendoors;
 

@@ -1,8 +1,8 @@
 #ifndef __COL_CSSPHELT_H__
 #define __COL_CSSPHELT_H__
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "Mat/matsprot.h"
 
 struct COL_tdstCollideObject_;
 struct COL_tdstElementAlignedBoxes_;

@@ -1,12 +1,12 @@
 #include <stddef.h>
 #include <stdio.h>
 #include "AI.h"
-#include "Ago.h"
 #include "ERM.h"
 #include "GAM.h"
 #include "IPT.h"
 #include "MTH.h"
 #include "SVG.h"
+#include "ago.h"
 
 struct tdst_WhileInfo_ {
     struct tdstNodeInterpret_* Tree;

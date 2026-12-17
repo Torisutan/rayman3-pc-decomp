@@ -2,9 +2,9 @@
 #define __GAM_SOL_H__
 
 #include "AI/AIGame/ConvFild.h"
+#include "MAT/matsp.h"
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "Mat/matsp.h"
-#include "Mat/matsprot.h"
 
 struct DNM_stDynamics;
 struct HIE_tdstSuperObject_;

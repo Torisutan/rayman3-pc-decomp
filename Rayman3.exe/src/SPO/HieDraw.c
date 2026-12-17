@@ -1,8 +1,7 @@
 #include <stddef.h>
 #include "AI.h"
+#include "MAT.h"
 #include "MTH.h"
-#include "Mat.h"
-#include "Ago.h"
 #include "COL.h"
 #include "GAM.h"
 #include "GEO.h"
@@ -15,6 +14,7 @@
 #include "SPO.h"
 #include "TMR.h"
 #include "TXT.h"
+#include "ago.h"
 
 #define HIE_VU_COPY_MATRIX(m_src, m_dst) PS2_ASM_UNPORTED()
 

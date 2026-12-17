@@ -1,6 +1,6 @@
 #include "AI.h"
 #include "GAM.h"
-#include "Mat.h"
+#include "MAT.h"
 
 void fn_v_ExpandQuat(float* _a4_xQuatD, short* _a4_xQuatS)
 {

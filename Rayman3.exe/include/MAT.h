@@ -1,11 +1,16 @@
 #ifndef __MAT_H__
 #define __MAT_H__
 
-#include "Mat/matsp.h"
-#include "Mat/matsppla.h"
-#include "Mat/matsprot.h"
-#include "Mat/matspscl.h"
-#include "Mat/matutils.h"
-#include "Mat/specif/MatPS2.h"
+#include "MAT/matsp.h"
+#include "MAT/matsppla.h"
+#include "MAT/matsprot.h"
+#include "MAT/matspscl.h"
+#include "MAT/matutils.h"
+#include "MAT/specif/MatPS2.h"
+
+#define R3_MAT_H
+
+extern int MAT_g_hTransformationIdentity;
+extern unsigned char g_ucMATModuleId;
 
 #endif

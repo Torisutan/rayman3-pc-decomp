@@ -1,7 +1,7 @@
 #ifndef __SPO_HIEMTSTK_H__
 #define __SPO_HIEMTSTK_H__
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 
 struct GLD_tdstViewportAttributes_;
 struct MAT_tdstTransformation_;

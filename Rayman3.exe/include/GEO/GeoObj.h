@@ -2,7 +2,7 @@
 #define __GEO_GEOOBJ_H__
 
 #include "GEO/GEO_Ed/ElemEd.h"
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstEdge_;

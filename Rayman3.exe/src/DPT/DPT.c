@@ -1,8 +1,8 @@
 #include <string.h>
 #include "AI.h"
 #include "DPT.h"
+#include "FMN.h"
 #include "IPT.h"
-#include "fmn.h"
 #include "LDR/Specif/u_string.h"
 
 void fn_vSetGameDataPath(char* _p_szPath)

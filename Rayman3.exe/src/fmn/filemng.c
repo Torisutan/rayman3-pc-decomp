@@ -1,9 +1,9 @@
 #include <string.h>
 #include "AI.h"
 #include "ERM.h"
+#include "FMN.h"
 #include "IPT.h"
 #include "PLD.h"
-#include "fmn.h"
 #include "LDR/Specif/u_string.h"
 
 struct stSCEFile {

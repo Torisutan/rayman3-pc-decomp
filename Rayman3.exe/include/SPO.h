@@ -7,7 +7,7 @@
 #include "SPO/HieSpObj.h"
 #include "SPO/Specif/HiePcDrw.h"
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 
 struct GEO_tdstGeometricObject_;
 

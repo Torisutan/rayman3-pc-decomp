@@ -1,0 +1,65 @@
+#include "AI.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "ISI.h"
+
+struct ISI_tdstISILOD_ {
+    short xNbVertexRLI;
+    struct ISI_tdstColor_* d_stVertexRLI;
+    int d_fLightMapU;
+};
+
+struct anon_0 {
+    unsigned char m_ucStatus;
+};
+
+struct stDevice {
+    unsigned short m_uwType;
+    short m_wPort;
+    int m_p_stCaps;
+    struct anon_0* m_p_stState;
+    struct anon_0* m_p_stLastState;
+    short (*m_pfnRead)(struct stDevice*);
+};
+
+void ISI_fn_vFreeISI(void* _hISI)
+{
+    short xI;
+    struct ISI_tdstISI_* hCpyISI;
+    hCpyISI = (struct ISI_tdstISI_*)_hISI;
+    for (xI = 0; xI < hCpyISI->xNbISILOD; xI++) {
+        if (hCpyISI->d_stISILOD[xI].d_stVertexRLI != 0) {
+            HMU_fn_vFree((void**)&hCpyISI->d_stISILOD[xI].d_stVertexRLI, 0);
+        }
+        if (hCpyISI->d_stISILOD[xI].d_fLightMapU != 0) {
+            HMU_fn_vFree((void**)&hCpyISI->d_stISILOD[xI].d_fLightMapU, 0);
+        }
+    }
+    HMU_fn_vFree((void**)&hCpyISI->d_stISILOD, 0);
+    HMU_fn_vFree((void**)&hCpyISI, 0);
+}
+
+short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
+{
+    struct ISI_tdstISI_* hISI;
+
+    hISI = (struct ISI_tdstISI_*)_hISI;
+    return hISI->d_stISILOD[_xNumISILOD].xNbVertexRLI;
+}
+
+int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
+{
+
+    char* pcLOD;
+    int iIndex;
+    struct ISI_tdstISI_* hISI;
+    hISI = (struct ISI_tdstISI_*)_hISI;
+    pcLOD = (char*)hISI->d_stISILOD;
+    pcLOD = pcLOD + 8;
+    return ((int*)pcLOD)[iIndex = (int)_xNumISILOD * 3];
+}
+
+struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
+{
+    return ((struct ISI_tdstISI_*)_hISI)->d_stISILOD->d_stVertexRLI;
+}

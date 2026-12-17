@@ -1,7 +1,7 @@
 #ifndef __COL_COLLOBJ_H__
 #define __COL_COLLOBJ_H__
 
-#include "Mat/matsprot.h"
+#include "MAT/matsprot.h"
 
 struct COL_tdstIndexedSphere_;
 struct COL_tdstOctree_;

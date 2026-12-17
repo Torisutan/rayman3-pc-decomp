@@ -1685,6 +1685,42 @@
   "len": 380,
   "status": "EXACT"
  },
+ "00506140": {
+  "name": "IPT_fn_bIsJustValidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00506160": {
+  "name": "IPT_fn_bIsValidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00506180": {
+  "name": "IPT_fn_bIsJustInvalidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "005061a0": {
+  "name": "IPT_fn_bIsInvalidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00506200": {
+  "name": "IPT_fn_xGetAnalogicValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "00506220": {
+  "name": "IPT_fn_bAKeyJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 128,
+  "status": "EXACT"
+ },
  "0050dd00": {
   "name": "DNM_fn_vInitBaseMechanic",
   "src": "Rayman3.exe/src/MEC/DNMDynam.c",
@@ -1743,6 +1779,12 @@
   "name": "fn_bIsValidObject",
   "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "0051b3f0": {
+  "name": "SPO_ReinitSuperimposedArray",
+  "src": "Rayman3.exe/src/SPO/Specif/HiePcDrw.c",
+  "len": 72,
   "status": "EXACT"
  },
  "0051b440": {
@@ -1833,6 +1875,12 @@
   "name": "HIE_fn_bSendSPOToFixViewport",
   "src": "Rayman3.exe/src/SPO/HieDraw.c",
   "len": 241,
+  "status": "EXACT"
+ },
+ "0051d160": {
+  "name": "HIE_vSetCharactereRLI",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 43,
   "status": "EXACT"
  },
  "00554fe0": {
@@ -1929,6 +1977,30 @@
   "name": "fn_uiOpenStream",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
   "len": 16,
+  "status": "EXACT"
+ },
+ "00588020": {
+  "name": "ISI_fn_vFreeISI",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 121,
+  "status": "EXACT"
+ },
+ "005880a0": {
+  "name": "ISI_fn_xGetNbVertexRLILOD",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "005880e0": {
+  "name": "ISI_fn_dGetVertexRLILODLightMapU",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00588110": {
+  "name": "ISI_fn_dGetVertexRLI",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 11,
   "status": "EXACT"
  },
  "0058e560": {

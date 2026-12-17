@@ -3,13 +3,13 @@
 #include <stdio.h>
 #include "AI.h"
 #include "MTH.h"
-#include "Ago.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "IPT.h"
 #include "MOR.h"
 #include "PO.h"
+#include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
 struct MOR_stMorphStruct_ {

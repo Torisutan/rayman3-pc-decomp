@@ -3,8 +3,8 @@
 
 #include <string.h>
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "Mat/matsprot.h"
 #include "GAM/Actions/3dData.h"
 
 struct CINE_tdstCineActor_;

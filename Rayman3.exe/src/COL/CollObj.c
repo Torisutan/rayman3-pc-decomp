@@ -2,7 +2,7 @@
 #include <string.h>
 #include "AI.h"
 #include "MTH.h"
-#include "Mat.h"
+#include "MAT.h"
 #include "COL.h"
 #include "GAM.h"
 #include "HMU.h"

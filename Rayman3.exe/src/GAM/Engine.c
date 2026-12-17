@@ -1,18 +1,17 @@
 #include <stddef.h>
 #include <stdio.h>
 #include "AI.h"
-#include "Ago.h"
 #include "DPT.h"
 #include "ERM.h"
 #include "GAM.h"
 #include "HMU.h"
 #include "IPT.h"
-#include "Ipt.h"
 #include "PLD.h"
+#include "RM3.h"
 #include "SHW.h"
 #include "SPO.h"
 #include "SVG.h"
-#include "rm3.h"
+#include "ago.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 
 __inline unsigned char ENG_bIsModeDeadLoop(void)
