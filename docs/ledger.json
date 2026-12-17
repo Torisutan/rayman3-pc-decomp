@@ -371,6 +371,12 @@
   "len": 72,
   "status": "EXACT"
  },
+ "00446f80": {
+  "name": "fn_vSetCinemascopeRatio",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 19,
+  "status": "EXACT"
+ },
  "00446fa0": {
   "name": "GAM_fn_vCheckIfDebugCamera",
   "src": "Rayman3.exe/src/GAM/GameDisp.c",
@@ -3353,6 +3359,12 @@
   "len": 200,
   "status": "EXACT"
  },
+ "004dd3e0": {
+  "name": "fn_p_st_SPO_GetDrawFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 103,
+  "status": "EXACT"
+ },
  "004dd450": {
   "name": "fn_p_stGetFrameLength",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
@@ -4239,6 +4251,12 @@
   "name": "CAM_fn_p_stChangeRealParameter",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
   "len": 832,
+  "status": "EXACT"
+ },
+ "004f2010": {
+  "name": "CAM_fn_p_stAssociateViewport",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 276,
   "status": "EXACT"
  },
  "004f2130": {

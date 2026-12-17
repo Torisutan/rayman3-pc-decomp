@@ -323,6 +323,58 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperOb
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    int lViewport;
+    int lDeactived;
+    struct tdstCineinfo_* hNewCineInfo;
+    struct tdstCineinfo_* hOldCineInfo;
+    struct HIE_tdstSuperObject_* hNewCamera;
+    struct HIE_tdstSuperObject_* hOldCamera;
+
+    hNewCineInfo = NULL;
+    hOldCineInfo = NULL;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lViewport = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lDeactived = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    hNewCamera = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    hOldCamera = CAM_fn_hGetActiveCamera(lViewport);
+    if (hNewCamera == hOldCamera)
+        return p_stTree;
+    if ((lViewport > CAM_Nb_Viewport) || (lViewport == CAM_e_NoViewport))
+        return p_stTree;
+    {
+        if (hNewCamera != NULL)
+            hNewCineInfo = hNewCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+        if (hOldCamera != NULL)
+            hOldCineInfo = hOldCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+        if (hNewCamera != NULL)
+        {
+            CAM_fn_vActivateCamera(hNewCineInfo, 0, 1);
+            hNewCineInfo->hWork->eTypeOfViewport = lViewport;
+            CAM_fn_vAssignCameraToAViewport(lViewport, hNewCamera);
+            hNewCineInfo->hCurrent->eTypeOfViewport = lViewport;
+            hNewCineInfo->hVisibility->eTypeOfViewport = lViewport;
+            GAM_fn_vChangeCharacterForMicro(hNewCamera);
+        }
+        if (hOldCamera != NULL)
+        {
+            if (g_stEngineStructure.h_StdCamCaracter != hOldCamera)
+            {
+                if (lDeactived == 1)
+                    CAM_fn_vActivateCamera(hOldCineInfo, 0, 0);
+                hOldCineInfo->hCurrent->eTypeOfViewport = -1;
+                hOldCineInfo->hVisibility->eTypeOfViewport = -1;
+                hOldCineInfo->hWork->eTypeOfViewport = -1;
+            }
+        }
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstCineinfo_* hCineInfo;

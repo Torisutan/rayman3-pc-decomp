@@ -41,4 +41,6 @@ void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float* p_xAlp
 struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);
 unsigned char fn_ucToTableElement(int _n);
 
+#define CAM_Nb_Viewport	2
+
 #endif

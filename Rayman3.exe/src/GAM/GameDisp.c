@@ -23,6 +23,12 @@ static int p_stGeoCurr4Gendoors;
 
 static int p_stGeoModel4Gendoors;
 
+void fn_vSetCinemascopeRatio(unsigned int ulRatio)
+{
+    if (ulRatio > 0 && ulRatio <= 100)
+        g_ulMinSize = ulRatio;
+}
+
 void GAM_fn_vCheckIfDebugCamera(struct HIE_tdstSuperObject_** hCamera)
 {
     if (g_ucDebugCamera != 0)

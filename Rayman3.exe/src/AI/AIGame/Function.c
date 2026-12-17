@@ -350,6 +350,27 @@ int fn_lAddColor(int color1, int color2)
     return c3.Color;
 }
 
+struct tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    int lBit;
+    struct HIE_tdstSuperObject_* hSpo;
+    int lReturn;
+    struct tdstGetSetParam_ stParam;
+
+    lReturn = -1;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSpo = stParam.uDummy.uParam.hSuperObject;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lBit = stParam.uDummy.uParam.lValue;
+
+    if ((hSpo != NULL) && (lBit >= 0) && (lBit <= 31))
+        lReturn = ((1 << lBit) & hSpo->lDrawModeMask) ? 1 : 0;
+
+    p_stValue->uDummy.uParam.lValue = lReturn;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetFrameLength(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.xValue = g_stEngineStructure.stEngineTimer.xFrameLength; p_stValue->eType = E_vt_Float;
