@@ -1553,6 +1553,12 @@
   "len": 26,
   "status": "EXACT"
  },
+ "00463790": {
+  "name": "fn_xStandardGameGetCustomFloatSO",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 35,
+  "status": "EXACT"
+ },
  "004637c0": {
   "name": "fn_vStandardGameSetCustomFloatSO",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
@@ -1563,6 +1569,12 @@
   "name": "fn_vStandardGameSetCustomLongSO",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
   "len": 32,
+  "status": "EXACT"
+ },
+ "00463820": {
+  "name": "fn_vStandardGameGetCustomVectorSO",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 55,
   "status": "EXACT"
  },
  "00463860": {
@@ -2309,6 +2321,12 @@
   "len": 46,
   "status": "EXACT"
  },
+ "004b9900": {
+  "name": "fn_p_stLipsChannelControl",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 178,
+  "status": "EXACT"
+ },
  "004b9af0": {
   "name": "fn_pstAllocMind",
   "src": "Rayman3.exe/src/AI/AIBase/AI_Proto.c",
@@ -2415,6 +2433,12 @@
   "name": "fn_p_stChangeComportReflexProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 122,
+  "status": "EXACT"
+ },
+ "004bc370": {
+  "name": "fn_p_stChangeMyComportIntelligenceProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 69,
   "status": "EXACT"
  },
  "004bc3c0": {

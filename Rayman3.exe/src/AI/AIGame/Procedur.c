@@ -604,6 +604,20 @@ struct tdstNodeInterpret_* fn_p_stChangeComportReflexProcedure(struct HIE_tdstSu
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stChangeMyComportIntelligenceProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct AI_tdstMind_* p_stMind;
+    struct tdstGetSetParam_ stParam;
+
+    p_stMind = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+    fn_vInternalChangeComportProcedure(p_stMind->p_stIntelligence, stParam.uDummy.uParam.pComport, !p_stMind->bDoingIntel);
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stChangeMyComportReflexProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct AI_tdstMind_* p_stMind;
