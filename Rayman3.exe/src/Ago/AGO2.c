@@ -278,6 +278,22 @@ struct AGO2_Part_* AGO2_bIsTypeAlreadyExists(unsigned int PartType)
     return &g_pAGO2Parts[i];
 }
 
+void AGO2_vClearParticlesOfThatType(unsigned int PartType)
+{
+    unsigned int i;
+    for (i = 0; i < g_ulNumberOfAgos2; i++)
+        if (g_pAGO2Parts[i].ulBaseID == PartType)
+            g_pAGO2Parts[i].ulType |= 1;
+}
+
+void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned int Channel)
+{
+    unsigned int i;
+    for (i = 0; i < g_ulNumberOfAgos2; i++)
+        if (g_pAGO2Parts[i].ulBaseID == PartType && g_pAGO2Parts[i].Channel == Channel)
+            g_pAGO2Parts[i].ulType |= 1;
+}
+
 void AGO2_DisplayOrdinarySprite(struct AGO2_Part_* p)
 {
     GLI_vSetGlobalAlpha(p->xTransparency);

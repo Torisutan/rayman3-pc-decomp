@@ -115,6 +115,11 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
     }
 }
 
+short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement)
+{
+    return hObject->d_xListOfElementsTypes[xElement];
+}
+
 void COL_vGetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];

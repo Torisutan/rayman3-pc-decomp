@@ -1877,6 +1877,18 @@
   "len": 60,
   "status": "EXACT"
  },
+ "004b32a0": {
+  "name": "AGO2_vClearParticlesOfThatType",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004b32d0": {
+  "name": "AGO2_vClearParticlesOfThatTypeWithChannel",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 47,
+  "status": "EXACT"
+ },
  "004b3300": {
   "name": "AGO2_DisplayOrdinarySprite",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
@@ -3129,6 +3141,12 @@
   "name": "COL_vComputeObjectParallelBox",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 867,
+  "status": "EXACT"
+ },
+ "005556f0": {
+  "name": "COL_xGetElementType",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 17,
   "status": "EXACT"
  },
  "00555740": {
