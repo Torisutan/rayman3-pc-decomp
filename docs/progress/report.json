@@ -1,6 +1,6 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.339,
+"fuzzyMatchPercent": 5.3391,
 "totalCode": "1198469",
 "matchedCode": "45554",
 "matchedCodePercent": 3.801,
@@ -5565,7 +5565,7 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5987,
+"fuzzyMatchPercent": 1.5988,
 "totalCode": "1152915",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
@@ -29566,7 +29566,7 @@
 {
 "name": "FUN_005557f0",
 "size": "81",
-"fuzzyMatchPercent": 46.4286,
+"fuzzyMatchPercent": 47.619,
 "address": "5593072"
 },
 {
