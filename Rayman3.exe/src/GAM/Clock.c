@@ -15,6 +15,10 @@
 #include "SPO.h"
 #include "PLD.h"
 
+void fn_vReinitEngineClock(void)
+{
+}
+
 void fn_vInitCSOList(struct tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels)
 {
     unsigned int ulI;

@@ -1,4 +1,10 @@
 {
+ "00401100": {
+  "name": "fn_vReinitEngineClock",
+  "src": "Rayman3.exe/src/GAM/Clock.c",
+  "len": 1,
+  "status": "EXACT"
+ },
  "00401270": {
   "name": "fn_hGetGLDDevice",
   "src": "Rayman3.exe/src/rm3/gameitf.c",
@@ -23,16 +29,70 @@
   "len": 243,
   "status": "EXACT"
  },
+ "0043e630": {
+  "name": "GMT_fn_vInitFor3DOS",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 35,
+  "status": "EXACT"
+ },
+ "0043e6d0": {
+  "name": "GMT_fn_b_ulIsValid",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 24,
+  "status": "EXACT"
+ },
  "0043e700": {
-  "name": "MC_fn_hGetCharacterInMainCharacterNode",
-  "src": "Rayman3.exe/src/GAM/MainChar.c",
+  "name": "GMT_fn_hGetCollideMaterial",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
   "len": 8,
   "status": "EXACT"
  },
+ "0043e710": {
+  "name": "GMT_fn_xTestCollideIdentifierTypeOfGameMaterial",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 38,
+  "status": "EXACT"
+ },
+ "0043e740": {
+  "name": "GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 50,
+  "status": "EXACT"
+ },
  "0043e780": {
-  "name": "COL_xGetCollideObjectNumberOfElementsMax",
-  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "name": "GMT_fn_hGetCollideMaterialIdentifier",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
   "len": 9,
+  "status": "EXACT"
+ },
+ "0043e790": {
+  "name": "GMT_fn_p_stGetCollideMaterialDirectionHandle",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "0043e7a0": {
+  "name": "GMT_fn_xGetCollideMaterialCoeff",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "0043e7b0": {
+  "name": "GMT_fn_wGetCollideMaterialTypeForAi",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "0043e7e0": {
+  "name": "GMT_fn_xMultipleTestCollideIdentifier",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0043e800": {
+  "name": "GMT_fn_vResetEntireMask",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 10,
   "status": "EXACT"
  },
  "0043f920": {

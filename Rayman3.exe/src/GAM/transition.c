@@ -18,6 +18,10 @@
 #include "SPO.h"
 #include "PLD.h"
 
+void* (*fn_pvTransitionAllocatorEven)(unsigned int);
+
+void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
+
 __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild)
 {
     struct HIE_tdstSuperObject_* hTmp;

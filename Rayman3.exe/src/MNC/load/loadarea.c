@@ -34,6 +34,8 @@ struct {
     unsigned int u32NbLinks;
 } g_a_stOldLinkPointers[250];
 
+void (*g_MNC_fn_vDefaultDeallocator)(void*);
+
 __inline unsigned int MNC_fn_ulComputeChecksum(char* _pcBuffer, unsigned int _u32Size)
 {
     unsigned int u32Checksum;

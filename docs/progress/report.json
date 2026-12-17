@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.3196,
+"fuzzyMatchPercent": 5.339,
 "totalCode": "1198469",
-"matchedCode": "45322",
-"matchedCodePercent": 3.7817,
+"matchedCode": "45554",
+"matchedCodePercent": 3.801,
 "totalFunctions": 5430,
-"matchedFunctions": 621,
-"matchedFunctionsPercent": 11.4365,
+"matchedFunctions": 630,
+"matchedFunctionsPercent": 11.6022,
 "completeCode": "0",
-"totalUnits": 117,
-"completeUnits": 117
+"totalUnits": 118,
+"completeUnits": 118
 },
 "units": [
 {
@@ -1318,21 +1318,15 @@
 "name": "Rayman3.exe/src/COL/CollObj.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1199",
-"matchedCode": "1199",
+"totalCode": "1190",
+"matchedCode": "1190",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1199"
+"completeCode": "1190"
 },
 "functions": [
-{
-"name": "COL_xGetCollideObjectNumberOfElementsMax",
-"size": "9",
-"fuzzyMatchPercent": 100.0,
-"address": "4450176"
-},
 {
 "name": "COL_vCreateObjectListOfParallelBox",
 "size": "130",
@@ -3067,21 +3061,15 @@
 "name": "Rayman3.exe/src/GAM/MainChar.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "120",
-"matchedCode": "120",
+"totalCode": "112",
+"matchedCode": "112",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 1,
+"matchedFunctions": 1,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "120"
+"completeCode": "112"
 },
 "functions": [
-{
-"name": "MC_fn_hGetCharacterInMainCharacterNode",
-"size": "8",
-"fuzzyMatchPercent": 100.0,
-"address": "4450048"
-},
 {
 "name": "fn_bGetVectorFromPhonem",
 "size": "112",
@@ -3891,6 +3879,87 @@
 "size": "92",
 "fuzzyMatchPercent": 100.0,
 "address": "5232144"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/GMT/GmtFunc.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "249",
+"matchedCode": "249",
+"matchedCodePercent": 100.0,
+"totalFunctions": 11,
+"matchedFunctions": 11,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "249"
+},
+"functions": [
+{
+"name": "GMT_fn_vInitFor3DOS",
+"size": "55",
+"fuzzyMatchPercent": 100.0,
+"address": "4449840"
+},
+{
+"name": "GMT_fn_b_ulIsValid",
+"size": "24",
+"fuzzyMatchPercent": 100.0,
+"address": "4450000"
+},
+{
+"name": "GMT_fn_hGetCollideMaterial",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4450048"
+},
+{
+"name": "GMT_fn_xTestCollideIdentifierTypeOfGameMaterial",
+"size": "38",
+"fuzzyMatchPercent": 100.0,
+"address": "4450064"
+},
+{
+"name": "GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial",
+"size": "50",
+"fuzzyMatchPercent": 100.0,
+"address": "4450112"
+},
+{
+"name": "GMT_fn_hGetCollideMaterialIdentifier",
+"size": "9",
+"fuzzyMatchPercent": 100.0,
+"address": "4450176"
+},
+{
+"name": "GMT_fn_p_stGetCollideMaterialDirectionHandle",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4450192"
+},
+{
+"name": "GMT_fn_xGetCollideMaterialCoeff",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4450208"
+},
+{
+"name": "GMT_fn_wGetCollideMaterialTypeForAi",
+"size": "9",
+"fuzzyMatchPercent": 100.0,
+"address": "4450224"
+},
+{
+"name": "GMT_fn_xMultipleTestCollideIdentifier",
+"size": "30",
+"fuzzyMatchPercent": 100.0,
+"address": "4450272"
+},
+{
+"name": "GMT_fn_vResetEntireMask",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4450304"
 }
 ]
 },
@@ -5496,11 +5565,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5984,
-"totalCode": "1153147",
+"fuzzyMatchPercent": 1.5987,
+"totalCode": "1152915",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4809,
+"totalFunctions": 4800,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -13187,64 +13256,10 @@
 "address": "4449824"
 },
 {
-"name": "FUN_0043e630",
-"size": "55",
-"fuzzyMatchPercent": 0.0,
-"address": "4449840"
-},
-{
-"name": "FUN_0043e6d0",
-"size": "24",
-"fuzzyMatchPercent": 0.0,
-"address": "4450000"
-},
-{
-"name": "FUN_0043e710",
-"size": "38",
-"fuzzyMatchPercent": 0.0,
-"address": "4450064"
-},
-{
-"name": "FUN_0043e740",
-"size": "50",
-"fuzzyMatchPercent": 0.0,
-"address": "4450112"
-},
-{
-"name": "FUN_0043e790",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4450192"
-},
-{
-"name": "FUN_0043e7a0",
-"size": "8",
-"fuzzyMatchPercent": 0.0,
-"address": "4450208"
-},
-{
-"name": "FUN_0043e7b0",
-"size": "9",
-"fuzzyMatchPercent": 0.0,
-"address": "4450224"
-},
-{
 "name": "FUN_0043e7c0",
 "size": "31",
 "fuzzyMatchPercent": 0.0,
 "address": "4450240"
-},
-{
-"name": "FUN_0043e7e0",
-"size": "30",
-"fuzzyMatchPercent": 0.0,
-"address": "4450272"
-},
-{
-"name": "FUN_0043e800",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4450304"
 },
 {
 "name": "FUN_0043e810",

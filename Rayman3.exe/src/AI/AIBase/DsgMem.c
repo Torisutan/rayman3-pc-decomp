@@ -386,3 +386,7 @@ unsigned char fn_ucSetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struc
     ret = p_fn_ucSetDsgVar(&p_stArray->d_ArrayElement[p_stArray->eType == eDsgVarType_Vector ? ucIndex * 3 : ucIndex], 0, p_stGetSetParam);
     return ret;
 }
+
+void fn_vTestUnusedComport(void)
+{
+}
