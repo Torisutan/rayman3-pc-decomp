@@ -515,6 +515,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "00452490": {
+  "name": "GAM_fn_bIsCharacterActive",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 58,
+  "status": "EXACT"
+ },
  "00452650": {
   "name": "fn_vDesinitInactivePerso",
   "src": "Rayman3.exe/src/GAM/GameEng.c",

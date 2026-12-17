@@ -171,6 +171,11 @@ void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupO
                          *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
 }
 
+unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
+{
+    return (unsigned char)((hSuperObj->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
+}
+
 void fn_vDesinitInactivePerso(void)
 {
     struct HIE_tdstSuperObject_* hCharacter;
