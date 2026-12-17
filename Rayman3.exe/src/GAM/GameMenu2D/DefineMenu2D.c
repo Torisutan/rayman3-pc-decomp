@@ -112,6 +112,16 @@ static __inline unsigned char fn_bIsSaveOK(void)
     }
 }
 
+void fn_vR3SetEndOfGame(unsigned int ulValue)
+{
+    g_EndOfGameIsDone = ulValue;
+}
+
+void M2D_fn_vForbidExitFromMenu(void)
+{
+    g_ExitForbidden = 1;
+}
+
 unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
 {
     if (g_RevisitMode != 0) {

@@ -300,6 +300,11 @@ static __inline void fn_vDrawQuitPage(void)
         fn_vDrawUnselectedText("\\jcand revisit ?", 400.0f, 540.0f);
 }
 
+void fn_vReinitSpriteScale(void)
+{
+    g_CurrentSelectedSpriteScale = 1.0f;
+}
+
 void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, struct GLI_tdstMaterial_* hMaterial)
 {
     float H;

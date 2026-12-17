@@ -4,6 +4,11 @@
 #include "SAI.h"
 #include "SCT.h"
 
+struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListHead(void)
+{
+    return (struct HIE_tdstSuperObject_ *)SECT_g_hActiveSectorList_Head;
+}
+
 struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListNext(struct HIE_tdstSuperObject_* _hCurrentSO)
 {
     return _hCurrentSO->hLinkedObject.p_stSector->h_NextSectorInList;

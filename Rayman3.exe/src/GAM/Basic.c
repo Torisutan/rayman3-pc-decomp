@@ -22,6 +22,11 @@ static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+void fn_vInitAndRegisterAllScriptSections(void)
+{
+    TXT_fn_vLoadInit();
+}
+
 char* fn_p_szGetFirstLevelName(void)
 {
     return g_stEngineStructure.szFirstLevelName;

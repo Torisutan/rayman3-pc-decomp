@@ -30,6 +30,16 @@ struct COL_tdstCollisionCase_ {
 
 struct COL_tdstCollisionCase_ COL_g_stCollisionCase[75];
 
+void COL_fn_vResetNbCollidedEdges(void)
+{
+    g_NbCollidedEdges = 0;
+}
+
+int COL_fn_iNbCollidedEdges(void)
+{
+    return g_NbCollidedEdges;
+}
+
 void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH3D_tdstVector_* _pV2, int* i)
 {
 {

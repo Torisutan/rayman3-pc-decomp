@@ -119,6 +119,12 @@
   "len": 107,
   "status": "EXACT"
  },
+ "00444e80": {
+  "name": "fn_vInitAndRegisterAllScriptSections",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 5,
+  "status": "EXACT"
+ },
  "00444eb0": {
   "name": "fn_p_szGetFirstLevelName",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -395,6 +401,12 @@
   "len": 52,
   "status": "EXACT"
  },
+ "00453780": {
+  "name": "fn_hGetFirstAlwaysActiveCharNode",
+  "src": "Rayman3.exe/src/GAM/AlwAct.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00453790": {
   "name": "fn_hGetNextAlwaysActiveCharNode",
   "src": "Rayman3.exe/src/GAM/AlwAct.c",
@@ -449,6 +461,18 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00458d80": {
+  "name": "fn_vR3SetEndOfGame",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "00458d90": {
+  "name": "M2D_fn_vForbidExitFromMenu",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 11,
+  "status": "EXACT"
+ },
  "00458da0": {
   "name": "M2D_fn_ulGetRevisitEnvironmentNumber",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
@@ -501,6 +525,18 @@
   "name": "fn_vFirstInitObjectTypeStructure",
   "src": "Rayman3.exe/src/GAM/State.c",
   "len": 48,
+  "status": "EXACT"
+ },
+ "0045d060": {
+  "name": "fn_ucFindFamilyIdOfFamilyType",
+  "src": "Rayman3.exe/src/GAM/ObjType.c",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "0045d0c0": {
+  "name": "fn_ucFindPersonalIdOfPersonalType",
+  "src": "Rayman3.exe/src/GAM/ObjType.c",
+  "len": 22,
   "status": "EXACT"
  },
  "0045d0e0": {
@@ -1257,6 +1293,12 @@
   "name": "fn_vRemoveAllSubAnimations",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 179,
+  "status": "EXACT"
+ },
+ "004653f0": {
+  "name": "fn_vReinitSpriteScale",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 11,
   "status": "EXACT"
  },
  "00465400": {
@@ -2189,6 +2231,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "004e1b60": {
+  "name": "fn_p_fn_pGetProcedureFunctionPtr",
+  "src": "Rayman3.exe/src/AI/AIGame/ConvProc.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "004e1b70": {
   "name": "WPARCLST_fn_hInit",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -2263,6 +2311,18 @@
  },
  "004e6170": {
   "name": "szGetMetaActionTypeInParamFromId",
+  "src": "Rayman3.exe/src/AI/AIGame/ConvAct.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004e6180": {
+  "name": "fn_p_fn_pGetMetaActionInitFunctionPtr",
+  "src": "Rayman3.exe/src/AI/AIGame/ConvAct.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004e6190": {
+  "name": "fn_p_fn_pGetMetaActionFunctionPtr",
   "src": "Rayman3.exe/src/AI/AIGame/ConvAct.c",
   "len": 15,
   "status": "EXACT"
@@ -2541,6 +2601,12 @@
   "name": "SECT_fn_p_stGetMaxPointInBorder",
   "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00501c00": {
+  "name": "SECT_fn_hGetActiveSectorListHead",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 6,
   "status": "EXACT"
  },
  "00501c10": {
@@ -2937,6 +3003,18 @@
   "name": "COL_fn_vExploreOctreeWithSegment",
   "src": "Rayman3.exe/src/COL/OctreeGO.c",
   "len": 47,
+  "status": "EXACT"
+ },
+ "0055a190": {
+  "name": "COL_fn_vResetNbCollidedEdges",
+  "src": "Rayman3.exe/src/COL/CollGOCo.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "0055a1a0": {
+  "name": "COL_fn_iNbCollidedEdges",
+  "src": "Rayman3.exe/src/COL/CollGOCo.c",
+  "len": 6,
   "status": "EXACT"
  },
  "0055a1b0": {
