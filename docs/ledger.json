@@ -197,15 +197,27 @@
   "len": 27,
   "status": "EXACT"
  },
+ "004475f0": {
+  "name": "fn_bLevelHasTransitionMemory",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00447600": {
   "name": "fn_vSetLevelHasTransitionMemory",
   "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 10,
   "status": "EXACT"
  },
+ "00447610": {
+  "name": "fn_bLevelHadTransitionMemory",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00447630": {
-  "name": "GAM_fn_bLoadBitmapForAGO",
-  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "name": "fn_bScriptTransitionDeallocationCondition",
+  "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 3,
   "status": "EXACT"
  },
@@ -1397,6 +1409,12 @@
   "len": 287,
   "status": "EXACT"
  },
+ "004a0f90": {
+  "name": "CreateType62AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 288,
+  "status": "EXACT"
+ },
  "004a1460": {
   "name": "CreateType21AGO",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -1407,6 +1425,12 @@
   "name": "CreateType65AGO",
   "src": "Rayman3.exe/src/Ago/AGO.c",
   "len": 132,
+  "status": "EXACT"
+ },
+ "004a1bc0": {
+  "name": "CreateType104AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 204,
   "status": "EXACT"
  },
  "004a26d0": {

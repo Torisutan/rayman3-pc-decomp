@@ -180,13 +180,31 @@ def obj_functions(obj):
     return out
 
 
-def masked_diff(code, relocs, pe, va):
-    """Count differing bytes between obj code (relocation fields masked) and the exe at `va`."""
+_REAL = re.compile(r"__real@(?:4@)?([0-9a-f]{8}|[0-9a-f]{16})$")
+
+
+def _real_differs(pe, exe, off, sym):
+    """A `__real@` float/double constant operand: does the exe's operand at `off` point to another value?"""
+    m = _REAL.match(sym)
+    if not m:
+        return False
+    want = bytes.fromhex(m.group(1))[::-1]
+    try:
+        return pe.read(struct.unpack_from("<I", exe, off)[0], len(want)) != want
+    except Exception:
+        return True
+
+
+def masked_diff(code, relocs, pe, va, targets=()):
+    """Count differing bytes between obj code (relocation fields masked) and the exe at `va`.
+    `targets` ((offset, symbol) of the relocations): a float constant the exe operand does not hold
+    counts its 4 bytes as differing, so swapped constants are not EXACT."""
     exe = pe.read(va, len(code))
     mask = set()
     for off in relocs:
         mask.update(range(off, off + 4))
-    return sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
+    d = sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
+    return d + sum(4 for off, sym in targets if off + 4 <= len(exe) and _real_differs(pe, exe, off, str(sym)))
 
 
 def _disasm(code, va, masked):
@@ -288,7 +306,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
         if not f:
             out[name] = ("NOSYM", None, None)
             continue
-        d = masked_diff(f[0], f[1], pe, va)
+        d = masked_diff(f[0], f[1], pe, va, f[2])
         out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)

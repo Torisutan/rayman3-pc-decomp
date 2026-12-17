@@ -40,9 +40,9 @@ def main():
     if name not in fns:
         print("symbol %s not in obj (have %d functions)" % (name, len(fns)))
         sys.exit(2)
-    code, relocs, _targets = fns[name]
+    code, relocs, targets = fns[name]
     pe = core.PE(core.EXE)
-    diffs = core.masked_diff(code, relocs, pe, va)
+    diffs = core.masked_diff(code, relocs, pe, va, targets)
     print("%s %08X len=%d relocs=%d diffs=%d -> %s" % (name, va, len(code), len(relocs), diffs,
                                                        "EXACT" if diffs == 0 else "DIFF"))
     if diffs and not a.q:

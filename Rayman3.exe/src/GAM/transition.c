@@ -29,9 +29,19 @@ __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE
 
 }
 
+unsigned char fn_bLevelHasTransitionMemory(void)
+{
+    return g_bLevelHasTransitionMemory;
+}
+
 void fn_vSetLevelHasTransitionMemory(unsigned char bValue)
 {
     g_bLevelHasTransitionMemory = bValue;
+}
+
+unsigned char fn_bLevelHadTransitionMemory(void)
+{
+    return g_bLevelHadTransitionMemory;
 }
 
 unsigned char fn_bScriptTransitionDeallocationCondition(void)

@@ -289,6 +289,32 @@ void CreateType52AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     AGO_vCreatePart(0x90003, Pos, Direction, 1.0f, scale, scale, hVisualMaterial);
 }
 
+void CreateType62AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
+{
+    float* p1;
+    float* p2;
+    float time;
+    float scale;
+    int i;
+    float Pos[3];
+    float Direction[3];
+
+    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+
+    for (i = 0; i < 10; i++)
+    {
+        Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[2] = 0.0f;
+        scale = FLOAT_RANGED_RANDOM(0.01f, 0.1f);
+
+        time = g_DoSmallPlouf ? FLOAT_RANGED_RANDOM(0.2f, 1.0f) : FLOAT_RANGED_RANDOM(1.0f, 3.0f);
+
+        AGO_vCreatePart(0x10003, Pos, Direction, time, scale, scale, hVisualMaterial);
+    }
+}
+
 void CreateType21AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
     struct AGO_Part_* p;
@@ -331,6 +357,26 @@ void CreateType65AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     scale = FLOAT_RANGED_RANDOM(0.1f, 0.15f);
 
     AGO_vCreatePart(12, Pos, Direction, 3.0f * parameter, scale, scale, hVisualMaterial);
+}
+
+void CreateType104AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial)
+{
+    float* p1;
+    float* p2;
+    int i;
+    float Pos[3];
+    float Direction[3];
+
+    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+    p2 = (float*)&Direction; p2[0] = p_stDirection->xX; p2[1] = p_stDirection->xY; p2[2] = p_stDirection->xZ;
+
+    for (i = 0; i < 10; i++)
+    {
+        Direction[0] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[1] = FLOAT_RANGED_RANDOM(-1.0f, 1.0f);
+        Direction[2] = 0.0f;
+        AGO_vCreatePart(0x10001, Pos, Direction, FLOAT_RANGED_RANDOM(1.0f, 3.0f), 0.0f, 0.0f, hVisualMaterial);
+    }
 }
 
 void CreateType13AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
