@@ -96,7 +96,9 @@ struct AGO_Gauge_ g_TheGauges[40];
 
 struct AGO_Icone_ g_TheIcones[200];
 
-struct AGO_Part_ g_AGO[501];
+#define AGO_MAX_NUMBER_OF_AGOS 800
+
+struct AGO_Part_ g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
 
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
@@ -153,6 +155,33 @@ __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
     p_stPos->xX = p_stTrans->xX;
     p_stPos->xY = p_stTrans->xY;
     p_stPos->xZ = p_stTrans->xZ;
+}
+
+int AGO_ulGetElderOne(void)
+{
+    float fOldestTime;
+    unsigned int ulOldestIndex;
+    struct AGO_Part_* p;
+    unsigned int i;
+
+    for (i = 0, p = &g_AGO[0]; p->ulType != 0x60000000 && i < AGO_MAX_NUMBER_OF_AGOS; i++, p++)
+        ;
+    if (i >= AGO_MAX_NUMBER_OF_AGOS - 1)
+        return -1;
+
+    ulOldestIndex = i;
+    fOldestTime = p->fCreationTime;
+    for (i++; i < AGO_MAX_NUMBER_OF_AGOS; i++, p++)
+    {
+        if (p->ulType & 0x01000000)
+            return i;
+        if (p->fCreationTime < fOldestTime && p->ulType != 0x60000000 && (p->ulType & 0xFF) != 20 && (p->ulType & 0xFF) != 22)
+        {
+            fOldestTime = p->fCreationTime;
+            ulOldestIndex = i;
+        }
+    }
+    return ulOldestIndex;
 }
 
 void AGO_vDestroyAllParts(void)

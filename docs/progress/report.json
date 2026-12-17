@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6622,
+"fuzzyMatchPercent": 3.6633,
 "totalCode": "1198469",
-"matchedCode": "37376",
-"matchedCodePercent": 3.1186,
+"matchedCode": "37581",
+"matchedCodePercent": 3.1358,
 "totalFunctions": 5430,
-"matchedFunctions": 537,
-"matchedFunctionsPercent": 9.8895,
+"matchedFunctions": 539,
+"matchedFunctionsPercent": 9.9263,
 "completeCode": "0",
 "totalUnits": 109,
 "completeUnits": 109
@@ -100,13 +100,13 @@
 "name": "Rayman3.exe/src/AI/AIBase/ActTable.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "198",
-"matchedCode": "198",
+"totalCode": "243",
+"matchedCode": "243",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "198"
+"completeCode": "243"
 },
 "functions": [
 {
@@ -114,6 +114,12 @@
 "size": "67",
 "fuzzyMatchPercent": 100.0,
 "address": "5115120"
+},
+{
+"name": "fn_ucFindPlaceInActionTable",
+"size": "45",
+"fuzzyMatchPercent": 100.0,
+"address": "5115200"
 },
 {
 "name": "fn_p_stGetTableAction",
@@ -967,15 +973,21 @@
 "name": "Rayman3.exe/src/Ago/AGO.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3124",
-"matchedCode": "3124",
+"totalCode": "3284",
+"matchedCode": "3284",
 "matchedCodePercent": 100.0,
-"totalFunctions": 15,
-"matchedFunctions": 15,
+"totalFunctions": 16,
+"matchedFunctions": 16,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3124"
+"completeCode": "3284"
 },
 "functions": [
+{
+"name": "AGO_ulGetElderOne",
+"size": "160",
+"fuzzyMatchPercent": 100.0,
+"address": "4839376"
+},
 {
 "name": "AGO_vDestroyAllParts",
 "size": "106",
@@ -4872,11 +4884,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.561,
-"totalCode": "1161093",
+"fuzzyMatchPercent": 0.5446,
+"totalCode": "1160888",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4893,
+"totalFunctions": 4891,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -20195,12 +20207,6 @@
 "address": "4839216"
 },
 {
-"name": "FUN_0049d7d0",
-"size": "160",
-"fuzzyMatchPercent": 95.0,
-"address": "4839376"
-},
-{
 "name": "FUN_0049d870",
 "size": "1203",
 "fuzzyMatchPercent": 0.0,
@@ -21759,12 +21765,6 @@
 "size": "15",
 "fuzzyMatchPercent": 0.0,
 "address": "5115024"
-},
-{
-"name": "FUN_004e0d40",
-"size": "45",
-"fuzzyMatchPercent": 88.8889,
-"address": "5115200"
 },
 {
 "name": "FUN_004e0d70",

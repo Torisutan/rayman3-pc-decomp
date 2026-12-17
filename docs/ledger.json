@@ -1793,6 +1793,12 @@
   "len": 20,
   "status": "EXACT"
  },
+ "0049d7d0": {
+  "name": "AGO_ulGetElderOne",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 160,
+  "status": "EXACT"
+ },
  "0049dd30": {
   "name": "AGO_vDestroyAllParts",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -2283,6 +2289,12 @@
   "name": "fn_ucIsRuleAndNodeInActionTable",
   "src": "Rayman3.exe/src/AI/AIBase/ActTable.c",
   "len": 67,
+  "status": "EXACT"
+ },
+ "004e0d40": {
+  "name": "fn_ucFindPlaceInActionTable",
+  "src": "Rayman3.exe/src/AI/AIBase/ActTable.c",
+  "len": 45,
   "status": "EXACT"
  },
  "004e0fa0": {

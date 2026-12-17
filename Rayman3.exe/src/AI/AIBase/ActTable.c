@@ -33,6 +33,28 @@ unsigned char fn_ucIsRuleAndNodeInActionTable(struct tdstIntelligence_* p_stInte
     return ucNbEntries;
 }
 
+unsigned char fn_ucFindPlaceInActionTable(struct tdstIntelligence_* p_stIntelligence)
+{
+    unsigned char ucCurrentEntry;
+    unsigned char ucNbEntries;
+
+    ucNbEntries = p_stIntelligence->p_stActionTable->ucNbEntries;
+    if (p_stIntelligence->p_stActionTable->ucNbEntriesUsed < ucNbEntries)
+    {
+        struct tdstActionTableEntry_* p_stEntry;
+
+        p_stEntry = &p_stIntelligence->p_stActionTable->p_stEntry[0];
+        for (ucCurrentEntry = 0; ucCurrentEntry < ucNbEntries; ucCurrentEntry++, p_stEntry++)
+        {
+            if (!p_stEntry->bUsed)
+            {
+                return ucCurrentEntry;
+            }
+        }
+    }
+    return ucNbEntries;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetTableAction(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry)
 {
     g_ucUseDefaultActionReturn = *(&p_stIntelligence->p_stActionTable->p_stEntry->bUseDefaultActionReturn + ucNEntry * sizeof(struct tdstActionTableEntry_));
