@@ -129,6 +129,17 @@ void fn_v3dDataSetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucF
         h_3dData->stLastEventGlobalPosition = *_p_stPosition;
 }
 
+void fn_vAllocArrayOfElts3d(struct tdst3dData_* h_3dData, unsigned short _wNumberOfElts3d)
+{
+    if (_wNumberOfElts3d > h_3dData->wSizeOfArrayOfElts3d) {
+        if (h_3dData->stFrame3d.p_stArrayOfElts3d != NULL) {
+            HMU_fn_vFree((void**)&h_3dData->stFrame3d.p_stArrayOfElts3d, 1);
+        }
+        h_3dData->stFrame3d.p_stArrayOfElts3d = (struct tdstElement3d_*)HMU_fn_p_vMalloc(_wNumberOfElts3d * sizeof(struct tdstElement3d_), 1);
+        h_3dData->wSizeOfArrayOfElts3d = _wNumberOfElts3d;
+    }
+}
+
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
     struct tdstElement3d_* p_stElts3d;

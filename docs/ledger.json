@@ -653,6 +653,12 @@
   "len": 50,
   "status": "EXACT"
  },
+ "0045dec0": {
+  "name": "fn_hMorphListIndex",
+  "src": "Rayman3.exe/src/GAM/ChanList.c",
+  "len": 46,
+  "status": "EXACT"
+ },
  "0045df20": {
   "name": "fn_ulSectInfoSizeOf",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
@@ -1341,6 +1347,12 @@
   "name": "fn_v3dDataSetUserEventFlag",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 66,
+  "status": "EXACT"
+ },
+ "004643f0": {
+  "name": "fn_vAllocArrayOfElts3d",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 83,
   "status": "EXACT"
  },
  "00464450": {
@@ -2271,6 +2283,12 @@
   "name": "fn_vPutInList",
   "src": "Rayman3.exe/src/AI/AIBase/StrIntel.c",
   "len": 59,
+  "status": "EXACT"
+ },
+ "004e1020": {
+  "name": "fn_vInsertPersoAtPositionInList",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 133,
   "status": "EXACT"
  },
  "004e1190": {

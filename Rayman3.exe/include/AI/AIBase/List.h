@@ -14,6 +14,8 @@ struct tdstList_ {
     struct HIE_tdstSuperObject_** p_hTabElt;
 };
 
+#define M_Min(a,b) (((a)>(b)) ? (b) : (a))
+
 extern unsigned char g_ucIsInMacro;
 extern int g_a_hPersoInZone[256];
 extern struct tdstNodeInterpret_* g_p_stTreeMacro;

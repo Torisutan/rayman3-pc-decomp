@@ -18,7 +18,7 @@ __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandl
         {
             return p_stMorph->MorphListIndex;
         }
-        if (uwChannel < p_stMorph->uwChannelNumber)
+        if (p_stMorph->uwChannelNumber > uwChannel)
         {
             return -1;
         }
@@ -105,6 +105,25 @@ void fn_vInitMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** 
         (*p_hMorphList)->hLastElementDyn = NULL;
         (*p_hMorphList)->lNumberOfElementsDyn = 0;
     }
+}
+
+short fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
+{
+    struct tdstMorphChannelList_* p_stMorph;
+
+    if (hMorphList == NULL) { return -1; }
+    for (p_stMorph = hMorphList->hFirstElementDyn; p_stMorph != NULL; p_stMorph = p_stMorph->hNextBrotherDyn)
+    {
+        if (p_stMorph->uwChannelNumber == uwChannel)
+        {
+            return p_stMorph->MorphListIndex;
+        }
+        if (p_stMorph->uwChannelNumber > uwChannel)
+        {
+            return -1;
+        }
+    }
+    return -1;
 }
 
 void fn_vSetCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities)

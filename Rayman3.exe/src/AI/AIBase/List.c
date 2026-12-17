@@ -27,6 +27,23 @@ static __inline struct HIE_tdstSuperObject_* fn_p_stGetPersoInListInline(struct 
         return p_List->p_hTabElt[ucPosition];
 }
 
+void fn_vInsertPersoAtPositionInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso, unsigned char ucPosition)
+{
+    unsigned char ucI;
+
+    ucPosition = (unsigned char)M_Min(p_List->ucNbElt + 1, ucPosition);
+
+    if (p_List->ucNbElt < p_List->ucMaxSize)
+    {
+        for (ucI = p_List->ucNbElt; ucI > ucPosition; ucI--)
+            p_List->p_hTabElt[ucI] = p_List->p_hTabElt[ucI - 1];
+        p_List->p_hTabElt[ucPosition] = p_Perso;
+        p_List->ucNbElt++;
+    }
+    else
+        fn_vOnAIErm_M_UpdateLastError(14, NULL);
+}
+
 char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
 {
     unsigned char ucPosition;
