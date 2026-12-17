@@ -279,6 +279,16 @@ struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_S
     return p_stDynamics->m_tdstDynamicsComplexBlock.m_hPlatform;
 }
 
+float CAM_fn_xSetAngleInInterval02Pi(float _xAngle)
+{
+    if (_xAngle < 0.0f)
+        return (_xAngle + 6.2831855f);
+    else if (_xAngle >= 6.2831855f)
+        return (_xAngle - 6.2831855f);
+    else
+        return (_xAngle);
+}
+
 void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera)
 {
     struct CAM_tdstUpdateCamera_ stStruct;

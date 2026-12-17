@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.3852,
+"fuzzyMatchPercent": 3.3902,
 "totalCode": "1198469",
-"matchedCode": "35149",
-"matchedCodePercent": 2.9328,
+"matchedCode": "35208",
+"matchedCodePercent": 2.9377,
 "totalFunctions": 5430,
-"matchedFunctions": 476,
-"matchedFunctionsPercent": 8.7661,
+"matchedFunctions": 477,
+"matchedFunctionsPercent": 8.7845,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -598,13 +598,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "629",
-"matchedCode": "629",
+"totalCode": "688",
+"matchedCode": "688",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "629"
+"completeCode": "688"
 },
 "functions": [
 {
@@ -636,6 +636,12 @@
 "size": "50",
 "fuzzyMatchPercent": 100.0,
 "address": "5042752"
+},
+{
+"name": "CAM_fn_xSetAngleInInterval02Pi",
+"size": "59",
+"fuzzyMatchPercent": 100.0,
+"address": "5044016"
 },
 {
 "name": "CAM_fn_vForceBestPosition",
@@ -4432,10 +4438,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.4661,
-"totalCode": "1163320",
+"totalCode": "1163261",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4954,
+"totalFunctions": 4953,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -21180,12 +21186,6 @@
 "size": "88",
 "fuzzyMatchPercent": 0.0,
 "address": "5043920"
-},
-{
-"name": "FUN_004cf730",
-"size": "59",
-"fuzzyMatchPercent": 0.0,
-"address": "5044016"
 },
 {
 "name": "FUN_004cf770",

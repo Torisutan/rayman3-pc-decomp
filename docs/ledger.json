@@ -1901,6 +1901,12 @@
   "len": 50,
   "status": "EXACT"
  },
+ "004cf730": {
+  "name": "CAM_fn_xSetAngleInInterval02Pi",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 59,
+  "status": "EXACT"
+ },
  "004d0470": {
   "name": "CAM_fn_vForceBestPosition",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
