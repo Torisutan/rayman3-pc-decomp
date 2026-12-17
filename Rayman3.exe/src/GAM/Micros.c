@@ -133,6 +133,11 @@ int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
     return s32_Answer;
 }
 
+int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId)
+{
+    return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
+}
+
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
     sprintf(pch_String, "Object type music n\xb0 %d\n", s32_ObjectId);

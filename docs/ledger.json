@@ -479,6 +479,12 @@
   "len": 46,
   "status": "EXACT"
  },
+ "00448610": {
+  "name": "fn_bObjectTypeAnimationLinkBis",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 19,
+  "status": "EXACT"
+ },
  "00448770": {
   "name": "fn_bObjectTypeMusicInfo",
   "src": "Rayman3.exe/src/GAM/Micros.c",
@@ -759,6 +765,60 @@
   "name": "fn_vInitMicrosFunction",
   "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
   "len": 188,
+  "status": "EXACT"
+ },
+ "00453f80": {
+  "name": "fn_rGetMicroVelocityX",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00453fc0": {
+  "name": "fn_rGetMicroVelocityY",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454000": {
+  "name": "fn_rGetMicroVelocityZ",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454140": {
+  "name": "fn_rGetMicroNormalX",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454180": {
+  "name": "fn_rGetMicroNormalY",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "004541c0": {
+  "name": "fn_rGetMicroNormalZ",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454300": {
+  "name": "fn_rGetMicroTangentX",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454340": {
+  "name": "fn_rGetMicroTangentY",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00454380": {
+  "name": "fn_rGetMicroTangentZ",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
   "status": "EXACT"
  },
  "004543c0": {

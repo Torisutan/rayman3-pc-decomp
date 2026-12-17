@@ -150,6 +150,112 @@ struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
     return NULL;
 }
 
+int fn_rGetMicroVelocityX(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroVelocity(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32x * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroVelocityY(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroVelocity(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32y * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroVelocityZ(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroVelocity(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32z * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroNormalX(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroNormal(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32x * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroNormalY(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroNormal(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32y * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroNormalZ(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroNormal(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32z * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroTangentX(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroTangent(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32x * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroTangentY(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+
+    r_Answer = 0;
+    if (fn_bGetMicroTangent(s32_ObjectId, &st_Vector)) {
+        r_Answer = st_Vector.f32y * 65536.0f;
+    }
+    return r_Answer;
+}
+
+int fn_rGetMicroTangentZ(int s32_ObjectId)
+{
+    struct _stVector st_Vector;
+    int r_Answer;
+
+    r_Answer = 0;
+    if (fn_bGetMicroTangent(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32z * 65536.0f);
+    }
+    return r_Answer;
+}
+
+int RetMicroSonoreFILTRE(void)
+{
+    return 0;
+}
+
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
     struct tdstIndexMicros_* hMicro;
