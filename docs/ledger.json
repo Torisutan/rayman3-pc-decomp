@@ -2423,6 +2423,12 @@
   "len": 34,
   "status": "EXACT"
  },
+ "005101e0": {
+  "name": "MEC_fn_vRoundReal",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 26,
+  "status": "EXACT"
+ },
  "00510c40": {
   "name": "MEC_fn_hGetFatherActor",
   "src": "Rayman3.exe/src/MEC/MECTools.c",

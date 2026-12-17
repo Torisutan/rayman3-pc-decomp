@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.2852,
+"fuzzyMatchPercent": 3.2874,
 "totalCode": "1198469",
-"matchedCode": "33950",
-"matchedCodePercent": 2.8328,
+"matchedCode": "33976",
+"matchedCodePercent": 2.835,
 "totalFunctions": 5430,
-"matchedFunctions": 451,
-"matchedFunctionsPercent": 8.3057,
+"matchedFunctions": 452,
+"matchedFunctionsPercent": 8.3241,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -3577,13 +3577,13 @@
 "name": "Rayman3.exe/src/MEC/MECTools.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "361",
-"matchedCode": "361",
+"totalCode": "387",
+"matchedCode": "387",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "361"
+"completeCode": "387"
 },
 "functions": [
 {
@@ -3627,6 +3627,12 @@
 "size": "34",
 "fuzzyMatchPercent": 100.0,
 "address": "5308400"
+},
+{
+"name": "MEC_fn_vRoundReal",
+"size": "26",
+"fuzzyMatchPercent": 100.0,
+"address": "5308896"
 },
 {
 "name": "MEC_fn_hGetFatherActor",
@@ -4282,10 +4288,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.4656,
-"totalCode": "1164519",
+"totalCode": "1164493",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4979,
+"totalFunctions": 4978,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -23790,12 +23796,6 @@
 "size": "442",
 "fuzzyMatchPercent": 0.0,
 "address": "5308448"
-},
-{
-"name": "FUN_005101e0",
-"size": "26",
-"fuzzyMatchPercent": 0.0,
-"address": "5308896"
 },
 {
 "name": "FUN_00510200",

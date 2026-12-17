@@ -110,6 +110,17 @@ void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_
     p_stVector->xZ *= *(float*)((char*)p_stDynamic + 0x50);
 }
 
+float MEC_fn_vRoundReal(float xReal, float xEpsilon)
+{
+    long lValue;
+    float xValue;
+
+    xValue = xReal / xEpsilon;
+    lValue = (long)xValue;
+    xReal = (float)lValue;
+    return xReal * xEpsilon;
+}
+
 struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj)
 {
     struct HIE_tdstSuperObject_* hActor;
