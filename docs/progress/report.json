@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.2949,
+"fuzzyMatchPercent": 3.3081,
 "totalCode": "1198469",
-"matchedCode": "34066",
-"matchedCodePercent": 2.8425,
+"matchedCode": "34224",
+"matchedCodePercent": 2.8556,
 "totalFunctions": 5430,
-"matchedFunctions": 455,
-"matchedFunctionsPercent": 8.3794,
+"matchedFunctions": 458,
+"matchedFunctionsPercent": 8.4346,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -355,15 +355,21 @@
 "name": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "186",
-"matchedCode": "186",
+"totalCode": "344",
+"matchedCode": "344",
 "matchedCodePercent": 100.0,
-"totalFunctions": 5,
-"matchedFunctions": 5,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "186"
+"completeCode": "344"
 },
 "functions": [
+{
+"name": "WPG_fn_lGetLinkWeight",
+"size": "86",
+"fuzzyMatchPercent": 100.0,
+"address": "5037968"
+},
 {
 "name": "WPG_fn_vReinitGraph",
 "size": "54",
@@ -375,6 +381,18 @@
 "size": "31",
 "fuzzyMatchPercent": 100.0,
 "address": "5038128"
+},
+{
+"name": "WPG_fn_lGetArcCapabilities",
+"size": "36",
+"fuzzyMatchPercent": 100.0,
+"address": "5040352"
+},
+{
+"name": "WPG_fn_lGetArcWeight",
+"size": "36",
+"fuzzyMatchPercent": 100.0,
+"address": "5040448"
 },
 {
 "name": "WPG_fn_lBuildRandomPath",
@@ -4305,11 +4323,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4656,
-"totalCode": "1164403",
+"fuzzyMatchPercent": 0.4657,
+"totalCode": "1164245",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4975,
+"totalFunctions": 4972,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -21044,12 +21062,6 @@
 "address": "5037872"
 },
 {
-"name": "FUN_004cdf90",
-"size": "86",
-"fuzzyMatchPercent": 0.0,
-"address": "5037968"
-},
-{
 "name": "FUN_004ce1e0",
 "size": "897",
 "fuzzyMatchPercent": 0.0,
@@ -21074,22 +21086,10 @@
 "address": "5040320"
 },
 {
-"name": "FUN_004ce8e0",
-"size": "36",
-"fuzzyMatchPercent": 0.0,
-"address": "5040352"
-},
-{
 "name": "FUN_004ce910",
 "size": "36",
 "fuzzyMatchPercent": 0.0,
 "address": "5040400"
-},
-{
-"name": "FUN_004ce940",
-"size": "36",
-"fuzzyMatchPercent": 0.0,
-"address": "5040448"
 },
 {
 "name": "FUN_004ce970",

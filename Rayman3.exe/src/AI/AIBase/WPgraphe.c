@@ -81,6 +81,37 @@ void WPG_fn_vClearAllocMode(void)
     GAM_fn_vPopAllocMode();
 }
 
+int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
+
+int WPG_fn_lGetLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, int* p_lWeight)
+{
+    struct WP_tdstGraphNode_* hDstNode;
+    struct WP_tdstGraphNode_* hSrcNode;
+
+    if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
+    {
+        hDstNode = hGraph->m_hListOfNode.hFirstElementDyn;
+        while (hDstNode != NULL)
+        {
+            if (hDstNode->m_hWayPoint == hDstWayPoint) { break; }
+            hDstNode = hDstNode->hNextBrotherDyn;
+        }
+        if (hDstNode != NULL)
+        {
+            hSrcNode = hGraph->m_hListOfNode.hFirstElementDyn;
+            while (hSrcNode != NULL)
+            {
+                if (hSrcNode->m_hWayPoint == hSrcWayPoint)
+                {
+                    return WPG_fn_lGetArcWeight(hSrcNode, hDstNode, p_lWeight);
+                }
+                hSrcNode = hSrcNode->hNextBrotherDyn;
+            }
+        }
+    }
+    return -1;
+}
+
 void WPG_fn_vReinitGraph(struct WP_tdstGraph_* hGraph)
 {
     struct WP_tdstGraphNode_* param0;
@@ -140,6 +171,27 @@ struct WP_tdstListOfArc_* WPG_fn_hGetArcList(struct WP_tdstGraphNode_* hSrcNode)
     }
 
     return NULL;
+}
+
+int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability)
+{
+    if (hSrcNode && hDstNode)
+        return WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
+    return -1;
+}
+
+int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue)
+{
+    if (hSrcNode && hDstNode)
+        return WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
+    return -1;
+}
+
+int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight)
+{
+    if (hSrcNode && hDstNode)
+        return WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
+    return -1;
 }
 
 struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void)

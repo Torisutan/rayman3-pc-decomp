@@ -1727,6 +1727,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "004cdf90": {
+  "name": "WPG_fn_lGetLinkWeight",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 86,
+  "status": "EXACT"
+ },
  "004cdff0": {
   "name": "WPG_fn_vReinitGraph",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -1737,6 +1743,18 @@
   "name": "WPG_fn_vReinitAllGraphs",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "004ce8e0": {
+  "name": "WPG_fn_lGetArcCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004ce940": {
+  "name": "WPG_fn_lGetArcWeight",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 36,
   "status": "EXACT"
  },
  "004ced70": {
