@@ -60,6 +60,39 @@ int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
     return (int)_hMSLight->hLightInSector;
 }
 
+unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight)
+{
+    int lOnOff;
+    GLI_xGetLightState(fn_p_stMSLightGetLight(h_MSLight), (unsigned char*)&lOnOff);
+    return lOnOff;
+}
+
+void fn_vMSLightSetOnOff(struct tdstMSLight_* h_MSLight, unsigned char ucOnOff)
+{
+    GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight), (int)ucOnOff);
+}
+
+void fn_vMSLightSetNearFar(struct tdstMSLight_* h_MSLight, float xNear, float xFar)
+{
+    GLI_vSetLightNearFar(fn_p_stMSLightGetLight(h_MSLight), xNear, xFar);
+}
+
+void fn_vMSLightSetLittleAlpha(struct tdstMSLight_* h_MSLight, float xLittleAlpha)
+{
+    float xLittleIni;
+    float xBigIni;
+    GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), &xLittleIni, &xBigIni);
+    GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), xLittleAlpha, xBigIni);
+}
+
+void fn_vMSLightSetBigAlpha(struct tdstMSLight_* h_MSLight, float xBigAlpha)
+{
+    float xLittleIni;
+    float xBigIni;
+    GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), &xLittleIni, &xBigIni);
+    GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), xLittleIni, xBigAlpha);
+}
+
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;

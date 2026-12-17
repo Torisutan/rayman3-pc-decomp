@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.3471,
+"fuzzyMatchPercent": 3.3661,
 "totalCode": "1198469",
-"matchedCode": "34692",
-"matchedCodePercent": 2.8947,
+"matchedCode": "34920",
+"matchedCodePercent": 2.9137,
 "totalFunctions": 5430,
-"matchedFunctions": 465,
-"matchedFunctionsPercent": 8.5635,
+"matchedFunctions": 470,
+"matchedFunctionsPercent": 8.6556,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -1780,13 +1780,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/MSlight.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "242",
-"matchedCode": "242",
+"totalCode": "470",
+"matchedCode": "470",
 "matchedCodePercent": 100.0,
-"totalFunctions": 10,
-"matchedFunctions": 10,
+"totalFunctions": 15,
+"matchedFunctions": 15,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "242"
+"completeCode": "470"
 },
 "functions": [
 {
@@ -1800,6 +1800,36 @@
 "size": "8",
 "fuzzyMatchPercent": 100.0,
 "address": "4591856"
+},
+{
+"name": "fn_ucMSLightGetOnOff",
+"size": "32",
+"fuzzyMatchPercent": 100.0,
+"address": "4591920"
+},
+{
+"name": "fn_vMSLightSetOnOff",
+"size": "33",
+"fuzzyMatchPercent": 100.0,
+"address": "4591952"
+},
+{
+"name": "fn_vMSLightSetNearFar",
+"size": "33",
+"fuzzyMatchPercent": 100.0,
+"address": "4592000"
+},
+{
+"name": "fn_vMSLightSetLittleAlpha",
+"size": "65",
+"fuzzyMatchPercent": 100.0,
+"address": "4592048"
+},
+{
+"name": "fn_vMSLightSetBigAlpha",
+"size": "65",
+"fuzzyMatchPercent": 100.0,
+"address": "4592128"
 },
 {
 "name": "fn_vMSLightSetLocalLight",
@@ -4365,11 +4395,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4659,
-"totalCode": "1163777",
+"fuzzyMatchPercent": 0.466,
+"totalCode": "1163549",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4965,
+"totalFunctions": 4960,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -15348,36 +15378,6 @@
 "size": "28",
 "fuzzyMatchPercent": 0.0,
 "address": "4591888"
-},
-{
-"name": "FUN_00461130",
-"size": "32",
-"fuzzyMatchPercent": 0.0,
-"address": "4591920"
-},
-{
-"name": "FUN_00461150",
-"size": "33",
-"fuzzyMatchPercent": 0.0,
-"address": "4591952"
-},
-{
-"name": "FUN_00461180",
-"size": "33",
-"fuzzyMatchPercent": 0.0,
-"address": "4592000"
-},
-{
-"name": "FUN_004611b0",
-"size": "65",
-"fuzzyMatchPercent": 0.0,
-"address": "4592048"
-},
-{
-"name": "FUN_00461200",
-"size": "65",
-"fuzzyMatchPercent": 0.0,
-"address": "4592128"
 },
 {
 "name": "FUN_00461250",

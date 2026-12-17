@@ -719,6 +719,36 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00461130": {
+  "name": "fn_ucMSLightGetOnOff",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "00461150": {
+  "name": "fn_vMSLightSetOnOff",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "00461180": {
+  "name": "fn_vMSLightSetNearFar",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "004611b0": {
+  "name": "fn_vMSLightSetLittleAlpha",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "00461200": {
+  "name": "fn_vMSLightSetBigAlpha",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 65,
+  "status": "EXACT"
+ },
  "004612b0": {
   "name": "fn_vGetBoundingVolumeOfFamily",
   "src": "Rayman3.exe/src/GAM/Family.c",
