@@ -100,6 +100,51 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     return h_Answer;
 }
 
+int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32x = 0.0f;
+    fn_bObjectTypeAnimationVelocity(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32x * 65536.0f;
+    return s32_Answer;
+}
+
+int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32y = 0.0f;
+    fn_bObjectTypeAnimationVelocity(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32y * 65536.0f;
+    return s32_Answer;
+}
+
+int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32z = 0.0f;
+    fn_bObjectTypeAnimationVelocity(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32z * 65536.0f;
+    return s32_Answer;
+}
+
+int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
+{
+    sprintf(pch_String, "Object type music n\xb0 %d\n", s32_ObjectId);
+    return 1;
+}
+
+int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size)
+{
+    sprintf(pch_Buffer, "Object type ambiance n\xb0 %d\n", s32_ObjectId);
+    return 1;
+}
+
 void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
 {
     ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;

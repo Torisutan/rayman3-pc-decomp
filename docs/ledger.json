@@ -449,6 +449,36 @@
   "len": 43,
   "status": "EXACT"
  },
+ "004484f0": {
+  "name": "fn_s32ObjectTypeAnimationVX",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "00448520": {
+  "name": "fn_s32ObjectTypeAnimationVY",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "00448550": {
+  "name": "fn_s32ObjectTypeAnimationVZ",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "00448770": {
+  "name": "fn_bObjectTypeMusicInfo",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00448790": {
+  "name": "fn_bObjectTypeAmbianceInfo",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 29,
+  "status": "EXACT"
+ },
  "004487b0": {
   "name": "GAM_fn_vSaveBlockEventSlotMemory",
   "src": "Rayman3.exe/src/GAM/Micros.c",
