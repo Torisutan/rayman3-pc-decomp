@@ -1,0 +1,160 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "LDR/Specif/u_string.h"
+
+__inline int WPG_fn_lGetNodeLinkCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+        return WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
+    return -1;
+}
+
+__inline int WPG_fn_lGetNodeLinkWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight)
+{
+    if ((hSrcNode != NULL) && (hDstNode != NULL))
+        return WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
+    return -1;
+}
+
+__inline struct WP_tdstGraph_* WPG_fn_hCreateGraph(void)
+{
+    struct WP_tdstGraph_* hGraph;
+
+    GAM_fn_vPushAllocMode(2);
+    hGraph = (struct WP_tdstGraph_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraph_), 1);
+    if (hGraph != NULL)
+    {
+        hGraph->m_hListOfNode.hFirstElementDyn = NULL;
+        hGraph->m_hListOfNode.hLastElementDyn = NULL;
+        hGraph->m_hListOfNode.lNumberOfElementsDyn = 0;
+    }
+    GAM_fn_vPopAllocMode();
+    return hGraph;
+}
+
+__inline struct WP_tdstGraphNode_* WPG_fn_hCreateGraphNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP)
+{
+    struct WP_tdstGraphNode_* hNode;
+
+    hNode = NULL;
+    GAM_fn_vPushAllocMode(2);
+    if (hWayPoint != NULL)
+    {
+        hNode = (struct WP_tdstGraphNode_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraphNode_), 1);
+        if (hNode != NULL)
+        {
+            hNode->hNextBrotherDyn = NULL;
+            hNode->hPrevBrotherDyn = NULL;
+            hNode->hFatherDyn = NULL;
+            hNode->m_hWayPoint = hWayPoint;
+            hNode->m_lTypeOfWP = lTypeOfWP;
+            hNode->m_lTypeOfWPInit = lTypeOfWP;
+            hNode->m_hListOfArc = WPARCLST_fn_hInit();
+        }
+    }
+    GAM_fn_vPopAllocMode();
+    return hNode;
+}
+
+__inline void WPG_fn_vDestroyGraphNode(struct WP_tdstGraphNode_* hNode)
+{
+    if (fn_bScriptTransitionDeallocationCondition())
+    {
+        GAM_fn_vPushAllocMode(2);
+        if (hNode != NULL)
+        {
+            WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
+            HMU_fn_vFree((void**)&hNode, 1);
+            hNode = NULL;
+        }
+        GAM_fn_vPopAllocMode();
+    }
+}
+
+void WPG_fn_vClearAllocMode(void)
+{
+    GAM_fn_vPopAllocMode();
+}
+
+void WPG_fn_vReinitGraph(struct WP_tdstGraph_* hGraph)
+{
+    struct WP_tdstGraphNode_* param0;
+    struct WP_tdstArc_* hElement;
+
+    if (hGraph)
+    {
+        for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0; param0 = param0->hNextBrotherDyn)
+        {
+            param0->m_lTypeOfWP = param0->m_lTypeOfWPInit;
+            for (hElement = param0->m_hListOfArc->m_hArc.hFirstElementDyn; hElement; hElement = hElement->hNextBrotherDyn)
+            {
+                hElement->m_ulCapability = hElement->m_ulCapabilityInit;
+                hElement->m_lWeight = hElement->m_lWeightInit;
+            }
+        }
+    }
+}
+
+void WPG_fn_vReinitAllGraphs(void)
+{
+    struct tdstGraphChainedListNode_* p_stGraphListNode;
+
+    p_stGraphListNode = g_stEngineStructure.p_GraphChainedList;
+    while (p_stGraphListNode)
+    {
+        WPG_fn_vReinitGraph(p_stGraphListNode->GraphChainedListNodeInfo);
+        p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+    }
+}
+
+struct WP_tdstGraph_* WPG_fn_lBuildRandomPath(struct WP_tdstGraph_* _hGraph, struct WP_tdstWayPoint_* _hStartWP, int _bIsCircular)
+{
+    return WPG_fn_lBuildOrderedPath(_hGraph, _hStartWP, _bIsCircular, 1);
+}
+
+int WPG_fn_lNumberOfWaypointOfGraph(struct WP_tdstGraph_* hGraph)
+{
+    return hGraph->m_hListOfNode.lNumberOfElementsDyn;
+}
+
+struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph, int iIndex, int* _plTypeOfWP)
+{
+    struct WP_tdstGraphNode_* hElement;
+    int i;
+
+    for (i = 0, hElement = hGraph->m_hListOfNode.hFirstElementDyn; i < iIndex; i++, hElement = hElement->hNextBrotherDyn) ;
+
+    *_plTypeOfWP = hElement->m_lTypeOfWP;
+    return hElement->m_hWayPoint;
+}
+
+struct WP_tdstListOfArc_* WPG_fn_hGetArcList(struct WP_tdstGraphNode_* hSrcNode)
+{
+    if (hSrcNode != NULL) {
+        return hSrcNode->m_hListOfArc;
+    }
+
+    return NULL;
+}
+
+struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
+{
+    struct WP_tdstListOfArc_* hList;
+
+    WPG_fn_vSetAllocMode();
+
+    hList = (struct WP_tdstListOfArc_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstListOfArc_), 1);
+
+    if (hList)
+    {
+        hList->m_hArc.hFirstElementDyn = NULL; hList->m_hArc.hLastElementDyn = NULL; hList->m_hArc.lNumberOfElementsDyn = 0;
+    }
+    WPG_fn_vClearAllocMode();
+
+    return hList;
+}

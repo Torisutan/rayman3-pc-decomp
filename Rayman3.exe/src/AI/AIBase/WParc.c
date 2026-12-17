@@ -1,0 +1,66 @@
+#include <stddef.h>
+#include "AI.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "AIMacros.h"
+
+int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int* p_ulCapability)
+{
+    struct WP_tdstArc_* hElement;
+
+    if (hListOfArc && hNode)
+    {
+        for (hElement = hListOfArc->m_hArc.hFirstElementDyn; hElement; hElement = hElement->hNextBrotherDyn)
+        {
+            if (hElement->m_hNode == hNode)
+            {
+                *p_ulCapability = hElement->m_ulCapability;
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
+int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int lWeight)
+{
+    struct WP_tdstArc_* hElement;
+    if (hListOfArc && hNode) {
+        hElement = hListOfArc->m_hArc.hFirstElementDyn;
+        if (hElement) {
+            do {
+                if (hElement->m_hNode == hNode) {
+                    hElement->m_lWeight = lWeight;
+                    return 0;
+                }
+                hElement = hElement->hNextBrotherDyn;
+            } while (hElement);
+        }
+    }
+    return -1;
+}
+
+int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int* p_lWeight)
+{
+    struct WP_tdstArc_* hElement;
+    if (hListOfArc && hNode) {
+        hElement = hListOfArc->m_hArc.hFirstElementDyn;
+        if (hElement) {
+            do {
+                if (hElement->m_hNode == hNode) {
+                    *p_lWeight = hElement->m_lWeight;
+                    return 0;
+                }
+                hElement = hElement->hNextBrotherDyn;
+            } while (hElement);
+        }
+    }
+    return -1;
+}
+
+void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg)
+{
+    Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
+}

@@ -1,0 +1,21 @@
+#ifndef __INO_INOMAIN_H__
+#define __INO_INOMAIN_H__
+
+extern int INO_gs_a_tdhDevice[2];
+extern unsigned char INO_gs_ucINOInitOK;
+extern short INO_gs_xNbDevice;
+
+extern short INOPS2_fn_wJoyGetJoystickCaps(int _unused, void* _p_stJoyCaps);
+extern short INOPS2_fn_wReadJoystick(struct stDevice* _p_stDev);
+extern short INOPS2_fn_wRegisterJoystick(short _wJoystickNum);
+struct stDevice* INO_fn_hCreateDevice(unsigned short _uwType, short _wPort, short _wHistoricSize);
+struct stDevice* INO_fn_hCreateJoystickDevice(short _wPort, short _wHistoricSize);
+void INO_fn_vRelease(void);
+short INO_fn_wActivateDevice(struct stDevice* _hDev);
+short INO_fn_wDeactivateDevice(struct stDevice* _hDev);
+short INO_fn_wInvalidateHandle(struct stDevice** hDev);
+short INO_fn_wIsConnectedFast(struct stDevice* _hDev);
+int INO_fn_wIsJoyConnected(int JoyNb);
+short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode);
+
+#endif

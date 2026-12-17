@@ -1,0 +1,84 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "LDR/Specif/u_memory.h"
+
+void fn_vDynamFree(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_Dynam) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    fn_v_DynamicFree(p_stObject->h_Dynam);
+}
+
+void fn_vDynamInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    fn_vPushAllocModeAccordingToEngineObject(p_stObject);
+
+    switch (eObjectInit)
+    {
+    case OTI_WhenGameStart:
+    case OTI_MapLoaded:
+    case OTI_ReinitTheMap:
+    case OTI_LoadSavedGame:
+    case OTI_PlayerDead:
+        if (!g_cInitializingTransitionSPO)
+        {
+            DNM_fn_vInitBaseMechanic(p_stObject->h_Dynam->p_stDynamics);
+            memset(p_stObject->h_Dynam->p_stParsingDatas, 0, sizeof(struct DNM_stParsingDatas));
+        }
+        break;
+    case OTI_AlwaysCreated:
+        break;
+    }
+
+    GAM_fn_vPopAllocMode();
+}
+
+void fn_vDynamDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_Dynam) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_ReinitTheMap:
+        break;
+    case OTI_MapLoaded:
+    {
+        struct DNM_stDynamics* p_stDynamic = p_stObject->h_Dynam->p_stDynamics;
+
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+        {
+            fn_v_DynamicFree(p_stObject->h_Dynam);
+        }
+        break;
+    }
+    case OTI_AlwaysCreated:
+        break;
+    case OTI_PlayerDead:
+        break;
+    }
+}
+
+void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
+{
+    h_Dynam->eUsedMechanics = eUsedMechanics;
+}
+
+unsigned int fn_ulCollSetSizeOf(void)
+{
+    return 0x70;
+}

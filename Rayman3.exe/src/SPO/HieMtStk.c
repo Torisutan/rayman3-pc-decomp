@@ -1,0 +1,26 @@
+#include "AI.h"
+#include "GAM.h"
+#include "Mat.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "SPO.h"
+
+void HIE_fn_vInitMatrixStack(void)
+{
+    HIE_g_lNbMatrixInStack = 0;
+    MAT_fn_vSetIdentity((struct MAT_tdstTransformation_*)HIE_g_a_hMatrixStack[0]);
+    HIE_g_lNbMatrixInStack++;
+    g_p_stCurrentMatrix = (struct MAT_tdstTransformation_*)(HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1]);
+}
+
+unsigned char HIE_fn_bLoadIdentity(void)
+{
+    unsigned int uIndex;
+    struct MAT_tdstTransformation_* p_stMatrix;
+    if (HIE_g_lNbMatrixInStack == 50) return 0;
+
+    HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack] = HIE_g_a_hMatrixStack[0];
+    HIE_g_lNbMatrixInStack++;
+    g_p_stCurrentMatrix = (struct MAT_tdstTransformation_*)(HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1]);
+    return 1;
+}

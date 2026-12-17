@@ -1,0 +1,66 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "SCT.h"
+#include "SPO.h"
+
+__inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+{
+    float xX, xY, xZ, xResult;
+    xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
+    xResult = xX * xX + xY * xY + xZ * xZ;
+    return MTH_xSqrt(xResult);
+}
+
+#define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
+
+char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
+{
+    if (cCanTestStatic)
+    {
+        CAM_fn_vResetArrayOfTransparentSuperObject(_p_stStruct->hCineinfo);
+    }
+    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
+}
+
+void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
+{
+    if (_p_stStruct->hCineinfo->eState == CAM_e_State_FailureVisibility)
+    {
+        CAM_fn_vForceCameraPos(_p_stStruct->hSuperObjCamera, &_p_stStruct->hCineinfo->stLastFailedWanted);
+        CAM_fn_vForceCameraTgt(_p_stStruct->hSuperObjCamera, &_p_stStruct->stCptPos.stTarget, &_p_stStruct->stCptPos.stRefAxisZ);
+        MTH3D_M_vCopyVector(&_p_stStruct->stCurrentCameraPos, &_p_stStruct->hCineinfo->stLastFailedWanted);
+        CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &_p_stStruct->hCineinfo->stLastFailedWanted);
+    }
+}
+
+void CAM_fn_vComputeCineinfoCurrentForAPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition)
+{
+    struct tdstInternalStructurCineinfo_* p_stMemo;
+
+    p_stMemo = _p_stStruct->hCineinfoWork;
+    _p_stStruct->hCineinfoWork = _p_stStruct->hCineinfoCurrent;
+    CAM_fn_vComputeCineinfoWorkForAPosition(_p_stStruct, _p_stPosition);
+    _p_stStruct->hCineinfoWork = p_stMemo;
+}
+
+void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition)
+{
+    _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
+    CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
+    CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
+    _p_stStruct->hCineinfo->eState = 1;
+    _p_stStruct->hCineinfo->ucPerIAFlags |= 4;
+    _p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
+    _p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
+    _p_stStruct->hCineinfoWork->xDistMin = _p_stStruct->hCineinfoCurrent->xDistMin;
+    _p_stStruct->hCineinfoWork->xDistMax = _p_stStruct->hCineinfoCurrent->xDistMax;
+    CAM_fn_vComputeMovePos(_p_stStruct);
+    MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
+    MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
+}

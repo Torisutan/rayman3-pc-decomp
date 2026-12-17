@@ -1,0 +1,85 @@
+#ifndef __AI_AIBASE_DSGMEM_H__
+#define __AI_AIBASE_DSGMEM_H__
+
+#include "AI/AIGame/EnumVar.h"
+#include "GAM/Objinit.h"
+
+struct AI_tdstMind_;
+struct tdstGetSetParam_;
+
+struct tdstDsgMem_ {
+    struct tdstDsgVar_** p_p_stDsgVar;
+    int p_cDsgMemBufferInit;
+    int p_cDsgMemBuffer;
+};
+
+struct tdstDsgVarInfo_ {
+    unsigned int ulOffsetInDsgMem;
+    enum tdeDsgVarTypeId_ eDsgVarTypeId;
+    unsigned short eSaveType;
+    enum tdeObjectTreeInit_ eInitType;
+};
+
+struct tdstDsgVar_ {
+    int p_cDsgMemDefaultInit;
+    struct tdstDsgVarInfo_* p_stDsgVarInfo;
+    unsigned int ulSize;
+    unsigned char ucNbDsgVar;
+};
+
+unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, struct AI_tdstMind_* p_stPerso, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVar0To255(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVar0To65535(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarCaps(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarPerso(void* pMyVarAddr, unsigned char unused, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVar_128To127(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucGetDsgVar_32768To32767(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex, struct AI_tdstMind_* p_stPerso, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVar0To255(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVar0To65535(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+int fn_ucSetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+int fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarList(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+int fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVar_128To127(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
+void fn_vTestUnusedComport(void);
+unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
+
+#endif

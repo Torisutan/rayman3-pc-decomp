@@ -1,0 +1,12 @@
+#include <string.h>
+#include "AI.h"
+#include "DPT.h"
+#include "IPT.h"
+#include "fmn.h"
+#include "LDR/Specif/u_string.h"
+
+void fn_vSetGameDataPath(char* _p_szPath)
+{
+    strcpy(g_stDataPath.szGameData, _p_szPath);
+    strupr(g_stDataPath.szGameData);
+}

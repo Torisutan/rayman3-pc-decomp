@@ -1,0 +1,63 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "ActParam.h"
+#include "IPT.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "LDR/Specif/u_memory.h"
+
+unsigned char fn_ucIsRuleAndNodeInActionTable(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule, struct tdstNodeInterpret_* p_stNode)
+{
+    unsigned char ucNbEntries;
+    unsigned char ucCurrentEntry;
+    struct tdstActionTableEntry_* p_stEntry;
+
+    ucNbEntries = p_stIntelligence->p_stActionTable->ucNbEntries;
+    if (p_stIntelligence->p_stActionTable->ucNbEntriesUsed ? 1 : 0)
+    {
+        p_stEntry = p_stIntelligence->p_stActionTable->p_stEntry;
+        for (ucCurrentEntry = 0; ucCurrentEntry < ucNbEntries; ucCurrentEntry++, p_stEntry++)
+        {
+            if (p_stEntry->bUsed)
+            {
+                if (p_stEntry->ucNumRule == ucNumRule)
+                {
+                    if (p_stEntry->p_stNode == p_stNode)
+                    {
+                        return ucCurrentEntry;
+                    }
+                }
+            }
+        }
+    }
+    return ucNbEntries;
+}
+
+struct tdstNodeInterpret_* fn_p_stGetTableAction(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry)
+{
+    g_ucUseDefaultActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x66) + ucNEntry * sizeof(struct tdstActionTableEntry_));
+    g_ucNewActionReturn = *((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x67) + ucNEntry * sizeof(struct tdstActionTableEntry_));
+    return *(struct tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucNEntry * sizeof(struct tdstActionTableEntry_));
+}
+
+void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
+{
+    unsigned char* p;
+    unsigned char* base;
+    unsigned char* array;
+    unsigned int stride;
+
+    p = *(unsigned char**)((char*)p_SuperObjPerso + 4);
+    p = *(unsigned char**)(p + 0xc);
+    p = *(unsigned char**)p;
+    if (*(unsigned char*)(p + 0x10) != 0)
+        p = *(unsigned char**)(p + 4);
+    else
+        p = *(unsigned char**)(p + 8);
+    base = *(unsigned char**)(p + 0x10);
+    stride = (unsigned int)*(unsigned char*)(base + 6);
+    array = *(unsigned char**)base;
+    ucN &= 0xff;
+    p = array + stride * 104 + (unsigned int)ucN * 12;
+    *(float*)p = xValue;
+}

@@ -1,0 +1,79 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdio.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Ago.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "MOR.h"
+#include "PO.h"
+#include "LDR/Specif/u_memory.h"
+
+struct MOR_stMorphStruct_ {
+    unsigned char bInUse;
+    struct HIE_tdstSuperObject_* hActorSuperObject;
+    short xStartIndexInObjectTable;
+    short axEndIndexInObjectTable[10];
+    unsigned char ucMorphType;
+    unsigned char ucbMarkedForTermination;
+    int iNbMillisecond;
+    short xChannelIndex;
+    unsigned char ucNbTarget;
+    float axStart[10];
+    float axEnd[10];
+    float axCurrent[10];
+    struct PO_tdstPhysicalObject_* pOriginalPhysicalObject;
+    struct PO_tdstPhysicalObject_* pMorphedPhysicalObject;
+};
+
+struct MOR_stMorphStruct_ g_MorphTasksList[50];
+
+struct MOR_DEntry_ {
+    struct PO_tdstPhysicalObject_* hBaseObject;
+    unsigned char _unknown_00[52];
+};
+
+struct MOR_DEntry_ D_7D5384[50];
+
+__inline unsigned char MOR_fn_bReplaceMorphedObjectInHierarchy(struct HIE_tdstSuperObject_* hSuperObject, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToPut)
+{
+    struct HIE_tdstSuperObject_* hChild;
+
+    if (hSuperObject->hLinkedObject.p_stPhysicalObject == p_stPhysicalObjectToRemove) {
+        hSuperObject->ulTypeOfLinkedObject = (p_stPhysicalObjectToPut != NULL) ? 8 : 1;
+        hSuperObject->hLinkedObject.p_stPhysicalObject = p_stPhysicalObjectToPut;
+        return 1;
+    }
+    for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn) {
+        if (MOR_fn_bRemoveMorphedObjectFromHierarchy(hChild, p_stPhysicalObjectToRemove, p_stPhysicalObjectToPut)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate)
+{
+    return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
+}
+
+#define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; ((short*)hObject2->d_xListOfElementsTypes)[hElement] = ((short*)hObject1->d_xListOfElementsTypes)[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
+
+struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex)
+{
+    return g_MorphTasksList[(int)_xIndex].pMorphedPhysicalObject;
+}
+
+void MOR_fn_vDoMorph(short _xIndex)
+{
+    struct MOR_stMorphStruct_* mp;
+
+    mp = &g_MorphTasksList[_xIndex];
+    if (mp->ucMorphType != 5)
+        MOR_fn_vMorphTo(mp);
+    else
+        MOR_fn_vMorphTo2(mp);
+}

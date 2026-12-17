@@ -1,0 +1,90 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Mat.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "MOR.h"
+#include "PO.h"
+#include "MEC.h"
+#include "RND.h"
+#include "LDR/Specif/u_memory.h"
+#include "LDR/Specif/u_script.h"
+
+struct tdstDefaultValuesForCharacter_ {
+    float m_xCharWidth;
+    float m_xLineHeight;
+    float m_xCharZoom;
+};
+
+static unsigned int gs_hRandomHandleForTFMT;
+
+struct tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter;
+
+__inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, float _xScreenWidth)
+{
+    OffsetObjectTable = 0;
+    if (gs_hRandomHandleForTFMT == (unsigned int)-1)
+        gs_hRandomHandleForTFMT = RND_fn_hReserveANewHandleIndex();
+
+    _p_stStatus->xScreenWidth = _xScreenWidth;
+    _p_stStatus->xBaseCharZ = 0.0f;
+    _p_stStatus->xBaseCharX = 0.0f;
+    _p_stStatus->xBaseToAddX = 0.0f;
+    _p_stStatus->xCharWidth = g_stDefaultValuesForCharacter.m_xCharWidth;
+    _p_stStatus->xLineHeight = g_stDefaultValuesForCharacter.m_xLineHeight;
+    _p_stStatus->xCharZoom = g_stDefaultValuesForCharacter.m_xCharZoom;
+    _p_stStatus->xCurCharZoom = 0.0f;
+    _p_stStatus->cJustificationMode = 'l';
+    _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(_hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family, 0);
+    _p_stStatus->xRandomPosRadius = 0.0f;
+}
+
+__inline void TFMT_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, tduTfmtV* _p_stVector)
+{
+    int* p_lDst;
+
+    if (_hMatrix->eType == 1)
+    {
+        _hMatrix->eType = 2;
+    }
+    p_lDst = (int*)&_hMatrix->stTransformMatrix.stCol_3;
+    p_lDst[0] = _p_stVector->i[0];
+    p_lDst[1] = _p_stVector->i[1];
+    p_lDst[2] = _p_stVector->i[2];
+    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+__inline struct tdstFamilyList_* fn_h3dDataGetFamily(struct tdst3dData_* h_3dData) { return h_3dData->h_Family; }
+
+void TFMT_vInitTextAfficheStructure(void)
+{
+    int iCpt;
+
+    for (iCpt = 0; iCpt < 30; iCpt++)
+    {
+        memset(&g_stInfoTextAffiche[iCpt], 0, sizeof(struct stInfoTextAffiche_));
+        g_stInfoTextAffiche[iCpt].bFirstInit = 1;
+        g_bFreeTextAfficheBlocs[iCpt] = 1;
+        gp_SuperObjPersoGenerated[iCpt] = 0;
+    }
+}
+
+void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated)
+{
+    unsigned char i;
+
+    for (i = 0; i < 30; i++)
+    {
+        if ((int)p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
+        {
+            g_bFreeTextAfficheBlocs[i] = 1;
+            gp_SuperObjPersoGenerated[i] = 0;
+            memset(&g_stInfoTextAffiche[i], 0, sizeof(struct stInfoTextAffiche_));
+            g_stInfoTextAffiche[i].bFirstInit = 1;
+            break;
+        }
+    }
+}

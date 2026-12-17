@@ -1,0 +1,15 @@
+# Publishes the objdiff progress report for recomp.fyi. The report is generated locally
+# before each push (measuring needs the retail exe and VC6, which CI does not have).
+name: progress
+on:
+  push:
+    branches: [main]
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rayman3.exe_report
+          path: docs/progress/report.json

@@ -1,0 +1,144 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Mat.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "LDR/Specif/u_memory.h"
+
+#define MAXF(a, b) ((a) > (b) ? (a) : (b))
+
+#define MINF(a, b) ((a) < (b) ? (a) : (b))
+
+#define CAM_M_vCopyHistoryVector(dst, src) do { \
+    *(unsigned int*)&(dst).xX = *(unsigned int*)&(src).xX; \
+    *(unsigned int*)&(dst).xY = *(unsigned int*)&(src).xY; \
+    *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
+} while (0)
+
+void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
+{
+    if (!_p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo->hInit) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo->hCurrent) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo->hVisibility) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo->hWork) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
+void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject)
+{
+    if (!_p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!_p_stObject->h_Cineinfo) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
+struct HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+{
+    return _hIntCineinfo->hSuperObjectTargeted;
+}
+
+char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+{
+    return _hIntCineinfo->cChannel;
+}
+
+unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+{
+    return _hIntCineinfo->bDebugCamera;
+}
+
+void CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_* _hCineinfo)
+{
+    if (!(_hCineinfo->ucVolIAFlags & 1)) {
+        _hCineinfo->ucVolIAFlags |= 1;
+        memcpy(_hCineinfo->hWork, _hCineinfo->hCurrent, sizeof(struct tdstInternalStructurCineinfo_));
+    }
+}
+
+void CAM_fn_vSetCineinfoVisibilityFromCurrent(struct tdstCineinfo_* _hCineinfo)
+{
+    if (!(_hCineinfo->ucPerIAFlags & 2)) {
+        memcpy(_hCineinfo->hVisibility, _hCineinfo->hCurrent, sizeof(struct tdstInternalStructurCineinfo_));
+        _hCineinfo->ucPerIAFlags |= 2;
+    }
+}
+
+void CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_* _hCineinfo)
+{
+    memcpy(_hCineinfo->hCurrent, _hCineinfo->hVisibility, sizeof(struct tdstInternalStructurCineinfo_));
+    _hCineinfo->ucPerIAFlags &= 0xfd;
+}
+
+void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_* param0)
+{
+    memcpy(param0->hWork, param0->hVisibility, sizeof(struct tdstInternalStructurCineinfo_));
+}
+
+void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera)
+{
+    struct tdstNodeCamera_* p_stTempNodeCamera;
+
+    p_stTempNodeCamera = (struct tdstNodeCamera_*)HMU_fn_p_vMalloc(0x10, 0);
+    p_stTempNodeCamera->p_stSuperObjectCamera = _hSupObjectCamera;
+    p_stTempNodeCamera->hNextBrotherDyn = NULL; p_stTempNodeCamera->hPrevBrotherDyn = NULL; p_stTempNodeCamera->hFatherDyn = NULL;
+    if (p_stTempNodeCamera->hNextBrotherDyn) p_stTempNodeCamera->hNextBrotherDyn->hPrevBrotherDyn = p_stTempNodeCamera->hPrevBrotherDyn; if (p_stTempNodeCamera->hPrevBrotherDyn) p_stTempNodeCamera->hPrevBrotherDyn->hNextBrotherDyn = p_stTempNodeCamera->hNextBrotherDyn; if (p_stTempNodeCamera->hFatherDyn) { p_stTempNodeCamera->hFatherDyn->lNumberOfElementsDyn--; if (p_stTempNodeCamera->hFatherDyn->hFirstElementDyn == p_stTempNodeCamera) p_stTempNodeCamera->hFatherDyn->hFirstElementDyn = p_stTempNodeCamera->hNextBrotherDyn; if (p_stTempNodeCamera->hFatherDyn->hLastElementDyn == p_stTempNodeCamera) p_stTempNodeCamera->hFatherDyn->hLastElementDyn = p_stTempNodeCamera->hPrevBrotherDyn; } p_stTempNodeCamera->hNextBrotherDyn = NULL; p_stTempNodeCamera->hPrevBrotherDyn = NULL; p_stTempNodeCamera->hFatherDyn = NULL; p_stTempNodeCamera->hNextBrotherDyn = NULL; p_stTempNodeCamera->hPrevBrotherDyn = g_stEngineStructure.hCameraList.hLastElementDyn; p_stTempNodeCamera->hFatherDyn = &g_stEngineStructure.hCameraList; if (g_stEngineStructure.hCameraList.hFirstElementDyn == NULL) g_stEngineStructure.hCameraList.hFirstElementDyn = p_stTempNodeCamera; else g_stEngineStructure.hCameraList.hLastElementDyn->hNextBrotherDyn = p_stTempNodeCamera; g_stEngineStructure.hCameraList.hLastElementDyn = p_stTempNodeCamera; g_stEngineStructure.hCameraList.lNumberOfElementsDyn++;
+}
+
+void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject)
+{
+    _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
+}
+
+void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo)
+{
+    struct tdstTransparentSuperObjectForCamera_* param0;
+    struct tdstTransparentSuperObjectForCamera_* p_stFirst;
+    p_stFirst = _hCineinfo->a10_stTransparentSuperObjectForCamera;
+    param0 = p_stFirst + _hCineinfo->xNumberOfTransparentSuperObjectForCamera;
+    if (p_stFirst < param0) {
+        do {
+            p_stFirst->bIncrease = 0;
+            p_stFirst++;
+        } while (p_stFirst < param0);
+    }
+}
+
+void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
+{
+    _hCineinfo->bCameraIsMirrored = _bFlag;
+}
+
+unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->bCameraIsMirrored;
+}
+
+unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->bLightComputation;
+}
+
+unsigned int fn_ulBrainSizeOf(void)
+{
+    return 0xC;
+}

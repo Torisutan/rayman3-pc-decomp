@@ -1,0 +1,28 @@
+#include "AI.h"
+#include "MTH.h"
+#include "COL.h"
+#include "GAM.h"
+#include "IPT.h"
+
+float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
+{
+    return _hWayPoint->m_xRadius;
+}
+
+void WP_fnv_WayPoint_ComputeLocation(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _p_stVertex)
+{
+    struct MTH3D_tdstVector_ stWPVertex;
+
+    if (_hWayPoint->m_hSuperObject)
+    {
+        stWPVertex = _hWayPoint->m_stVertex;
+        MAT_fn_vApplyOnVertex(_p_stVertex, _hWayPoint->m_hSuperObject->hGlobalMatrix, &stWPVertex);
+    }
+    else
+        *_p_stVertex = _hWayPoint->m_stVertex;
+}
+
+void WPG_fn_vSetAllocMode(void)
+{
+    GAM_fn_vPushAllocMode(2);
+}

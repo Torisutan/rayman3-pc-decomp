@@ -1,0 +1,104 @@
+#include <stddef.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Mat.h"
+#include "Ago.h"
+#include "COL.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "GLI.h"
+#include "HMU.h"
+#include "IPO.h"
+#include "IPT.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "TXT.h"
+#include "Tmr.h"
+
+#define HIE_VU_COPY_MATRIX(m_src, m_dst) PS2_ASM_UNPORTED()
+
+#define HIE_VU_MULTIPLY_MATRIX(m_a, m_b, m_c, m_d) PS2_ASM_UNPORTED()
+
+#define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
+
+__inline void HIE_fn_vFastPS2PopMatrix(void)
+{
+    if (PS2_MatStackIndex)
+    {
+        struct MAT_tdstTransformation_* p_stMatrix;
+
+        p_stMatrix = &PS2_MatStack[--PS2_MatStackIndex];
+        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+    }
+}
+
+__inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask)
+{
+    float xAlpha;
+    float xLevel;
+    void* hRLI;
+
+    if (!(unsigned char)(_hSprObj->ulFlags & 2))
+    {
+        xLevel = GEO_xGetZFarTransparencyLevel();
+        xAlpha = xLevel * _hSprObj->fTransparenceLevel;
+        if (xAlpha > 10.0f)
+        {
+            GLI_vSetGlobalAlpha(xAlpha);
+            Global_CharacterModuleBeingDisplayed = (int)_hSprObj;
+            if (_hSprObj->ulTypeOfLinkedObject == 8)
+                GLIPS2_vSendCharacterVisualSetToViewport(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_stPhysicalObject), _DrawMask);
+            else if (_hSprObj->ulTypeOfLinkedObject == 0x20)
+            {
+                hRLI = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
+                GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0, _DrawMask, hRLI);
+            }
+        }
+    }
+}
+
+int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    struct HIE_tdstSuperObject_* hChild;
+
+    if (_hSprObj->ulTypeOfLinkedObject & 0x250)
+        return 1;
+
+    for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (HIE_fn_bFindMirrorInHierarchy(hChild))
+            return 1;
+    }
+
+    return 0;
+}
+
+unsigned char HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask)
+{
+    short xI;
+    struct HIE_tdstSuperObject_** hSPO;
+    char cSaveSinusEffectState;
+    char cSaveGlobalFog;
+
+    cSaveGlobalFog = GLI_cGlobalFogIsOn;
+    GLI_cGlobalFogIsOn = 0;
+    GLI_vFogOff();
+    cSaveSinusEffectState = GLI_fn_SinusEffect_vGetState();
+    if (!GLI_fn_SinusEffect_cIsSecondViewportAffected())
+        GLI_fn_SinusEffect_vSetState(0);
+    HIE_fn_bInitCameraMatrixStack(p_stFixViewportAttr);
+    for (xI = 0, hSPO = (struct HIE_tdstSuperObject_**)gd_hFixSPO; xI < g_xFixIndex; xI++, hSPO++)
+    {
+        if ((*hSPO)->ulFlags |= 0x40000)
+            GAM_fn_vClipFixObject(p_stFixViewportAttr);
+        HIE_fn_vSendSPOToFixViewport(p_stFixViewportAttr, (*hSPO), _lDrawMask & (*hSPO)->lDrawModeMask, 0);
+        if ((*hSPO)->ulFlags |= 0x40000)
+            GAM_fn_vResetClipFixObject(p_stFixViewportAttr);
+    }
+    GLI_fn_SinusEffect_vSetState(cSaveSinusEffectState);
+    GLI_cGlobalFogIsOn = cSaveGlobalFog;
+    if (cSaveGlobalFog)
+        GLI_vFogOn();
+    return 1;
+}

@@ -1,0 +1,150 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "HMU.h"
+#include "AIMacros.h"
+
+static __inline struct HIE_tdstSuperObject_* fn_p_stGetPersoInListInline(struct tdstList_* p_List, unsigned char ucPosition)
+{
+    struct HIE_tdstSuperObject_* pNull;
+
+    if (p_List->ucNbElt == 0)
+    {
+        pNull = NULL;
+        return pNull;
+    }
+
+    if ((ucPosition >= p_List->ucNbElt) && (ucPosition != 0xff))
+        return NULL;
+
+    if (ucPosition == 0xff)
+        return p_List->p_hTabElt[p_List->ucNbElt - 1];
+    else
+        return p_List->p_hTabElt[ucPosition];
+}
+
+char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
+{
+    unsigned char ucPosition;
+    unsigned char ucI;
+
+    for (ucPosition = 0; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition] != p_Perso); ucPosition++)
+        ;
+
+    if (p_List->p_hTabElt[ucPosition] == p_Perso)
+    {
+        for (ucI = ucPosition; ucI <= p_List->ucNbElt - 2; ucI++)
+            p_List->p_hTabElt[ucI] = p_List->p_hTabElt[ucI + 1];
+        p_List->ucNbElt--;
+        return 1;
+    }
+    return 0;
+}
+
+void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucPosition)
+{
+    unsigned char ucI;
+
+    if (ucPosition == 0xff)
+        ucPosition = p_List->ucNbElt - 1;
+
+    if (ucPosition <= p_List->ucNbElt - 1)
+    {
+        for (ucI = ucPosition; ucI <= p_List->ucNbElt - 2; ucI++)
+            p_List->p_hTabElt[ucI] = p_List->p_hTabElt[ucI + 1];
+        p_List->ucNbElt--;
+    }
+    else
+        Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
+}
+
+struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, unsigned char ucPosition)
+{
+    struct HIE_tdstSuperObject_* pNull;
+    int lOffset;
+
+    if (p_List->ucNbElt == 0)
+    {
+        pNull = NULL;
+        return pNull;
+    }
+
+    if ((ucPosition >= p_List->ucNbElt) && (ucPosition != 0xff))
+        return NULL;
+
+    if (ucPosition == 0xff)
+        return *(struct HIE_tdstSuperObject_**)((int)p_List->p_hTabElt - 4 + (lOffset = p_List->ucNbElt * 4));
+    else
+        return p_List->p_hTabElt[ucPosition];
+}
+
+struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned char ucWantedNbElt, char b_cIncrease, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_** p_p_stPerso;
+    struct HIE_tdstSuperObject_* p_stPerso;
+    unsigned char ucI;
+    unsigned char ucJ;
+    float* a_xCriteraResult;
+    float* p_xCriteraResult;
+    float xValue;
+    unsigned char ucId;
+    struct tdstNodeInterpret_* p_stTreeSv;
+    struct tdstGetSetParam_ stParam;
+
+    ucId = 0;
+    p_stTreeSv = p_stTree;
+    p_p_stPerso = p_List->p_hTabElt;
+    a_xCriteraResult = (float*)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+    for (p_xCriteraResult = a_xCriteraResult; p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt; p_p_stPerso++, p_xCriteraResult++)
+    {
+        p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
+        *p_xCriteraResult = (stParam.eType == 8) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
+    }
+
+    if (b_cIncrease == 0)
+    {
+        xValue = -3.402822e38f;
+        for (ucI = 0; (ucI < p_List->ucNbElt - 1) && (ucI < ucWantedNbElt); ucI++)
+        {
+            for (ucJ = ucI; ucJ < p_List->ucNbElt; ucJ++)
+            {
+                if (a_xCriteraResult[ucJ] > xValue)
+                {
+                    xValue = a_xCriteraResult[ucJ];
+                    ucId = ucJ;
+                }
+            }
+            a_xCriteraResult[ucId] = a_xCriteraResult[ucI];
+            p_stPerso = p_List->p_hTabElt[ucId];
+            p_List->p_hTabElt[ucId] = p_List->p_hTabElt[ucI];
+            p_List->p_hTabElt[ucI] = p_stPerso;
+        }
+    }
+    else
+    {
+        xValue = 3.402822e38f;
+        for (ucI = 0; (ucI < p_List->ucNbElt - 1) && (ucI < ucWantedNbElt); ucI++)
+        {
+            for (ucJ = ucI; ucJ < p_List->ucNbElt; ucJ++)
+            {
+                if (a_xCriteraResult[ucJ] < xValue)
+                {
+                    xValue = a_xCriteraResult[ucJ];
+                    ucId = ucJ;
+                }
+            }
+            a_xCriteraResult[ucId] = a_xCriteraResult[ucI];
+            p_stPerso = p_List->p_hTabElt[ucId];
+            p_List->p_hTabElt[ucId] = p_List->p_hTabElt[ucI];
+            p_List->p_hTabElt[ucI] = p_stPerso;
+        }
+    }
+
+    p_List->ucNbElt = (p_List->ucNbElt > ucWantedNbElt) ? ucWantedNbElt : p_List->ucNbElt;
+    HMU_fn_vFree((void**)&a_xCriteraResult, 1);
+    return p_stTree;
+}

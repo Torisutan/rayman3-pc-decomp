@@ -1,0 +1,74 @@
+#include <stddef.h>
+#include "AI.h"
+#include "GAM.h"
+#include "MTH.h"
+#include "Mat.h"
+#include "ERM.h"
+#include "HMU.h"
+#include "PLD.h"
+#include "SCT.h"
+#include "SPO.h"
+
+void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_SectInfo) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_MapLoaded:
+    case OTI_ReinitTheMap:
+    case OTI_LoadSavedGame:
+    case OTI_AlwaysCreated:
+    case OTI_PlayerDead:
+        if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame))
+            fn_vRemoveObjectInSectorList(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame));
+        break;
+    }
+}
+
+void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter)
+{
+    struct tdstSectInfo_* p_stSectInfo;
+
+    p_stSectInfo = hCharacter->hLinkedObject.p_stCharacter->h_SectInfo;
+    SECT_fn_vIsolateCharListNode(p_stSectInfo->hNodeInSector);
+
+    if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+        SECT_fn_vAddHeadCharListNode(hSector, p_stSectInfo->hNodeInSector);
+    else
+        SECT_fn_vAddTailCharListNode(hSector, p_stSectInfo->hNodeInSector);
+
+    if (hCharacter->hLinkedObject.p_stCharacter->h_MSLight)
+        fn_vInsertLightInSectorList(hSector, hCharacter);
+}
+
+void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter)
+{
+    struct tdstMSLight_* hMSLight;
+
+    hMSLight = hCharacter->hLinkedObject.p_stCharacter->h_MSLight;
+
+    if (fn_bMSLightGetLocalLight(hMSLight))
+    {
+        if (fn_bMSLightGetOnlyLocalLight(hMSLight)) hCharacter->ulFlags |= 0x20000; else hCharacter->ulFlags &= ~0x20000;
+        return;
+    }
+
+    SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+    SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
+}
+
+void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_tdstSuperObject_* hCurrentSector)
+{
+    h_SectInfo->hCurrentSector = hCurrentSector;
+}
+
+unsigned int fn_ulMicroSizeOf(void)
+{
+    return sizeof(struct tdstMicro_);
+}

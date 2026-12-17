@@ -1,0 +1,43 @@
+#ifndef __AI_AIGAME_ENUMVAR_H__
+#define __AI_AIGAME_ENUMVAR_H__
+
+enum tdeDsgVarTypeId_ {
+    eDsgVarType_Boolean = 0,
+    eDsgVarType__128To127 = 1,
+    eDsgVarType_0To255 = 2,
+    eDsgVarType__32768To32767 = 3,
+    eDsgVarType_0To65535 = 4,
+    eDsgVarType_Integer = 5,
+    eDsgVarType_PositiveInteger = 6,
+    eDsgVarType_Float = 7,
+    eDsgVarType_Vector = 8,
+    eDsgVarType_List = 9,
+    eDsgVarType_Comport = 10,
+    eDsgVarType_Action = 11,
+    eDsgVarType_Caps = 12,
+    eDsgVarType_Input = 13,
+    eDsgVarType_SoundEvent = 14,
+    eDsgVarType_Light = 15,
+    eDsgVarType_GameMaterial = 16,
+    eDsgVarType_VisualMaterial = 17,
+    eDsgVarType_Perso = 18,
+    eDsgVarType_WayPoint = 19,
+    eDsgVarType_Graph = 20,
+    eDsgVarType_Text = 21,
+    eDsgVarType_SuperObject = 22,
+    eDsgVarType_SOLinks = 23,
+    eDsgVarType_IntegerArray = 24,
+    eDsgVarType_FloatArray = 25,
+    eDsgVarType_VectorArray = 26,
+    eDsgVarType_PersoArray = 27,
+    eDsgVarType_WayPointArray = 28,
+    eDsgVarType_GraphArray = 29,
+    eDsgVarType_TextArray = 30,
+    eDsgVarType_SuperObjectArray = 31,
+    eDsgVarType_SOLinksArray = 32,
+    eDsgVarType_SoundEventArray = 33,
+    eDsgVarType_VisualMatArray = 34,
+    eNbDsgVarType = 35,
+};
+
+#endif

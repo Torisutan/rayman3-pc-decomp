@@ -1,0 +1,231 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "ERM.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "HMU.h"
+#include "SAI.h"
+#include "VID.h"
+
+__inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        _hCollSet->ulFBZddPriviligedZones = _ulFB;
+        break;
+    case 3:
+        _hCollSet->ulFBZdrPriviligedZones = _ulFB;
+        break;
+    case 2:
+        _hCollSet->ulFBZdePriviligedZones = _ulFB;
+        break;
+    case 1:
+        _hCollSet->ulFBZdmPriviligedZones = _ulFB;
+        break;
+    }
+}
+
+__inline struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->hZddActivationList;
+    case 2:
+        return _hCollSet->hZdeActivationList;
+    case 1:
+        return _hCollSet->hZdmActivationList;
+    case 3:
+        return _hCollSet->hZdrActivationList;
+    }
+    return NULL;
+}
+
+struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
+{
+    struct tdstCollSet_* h_CollSet;
+
+    h_CollSet = (struct tdstCollSet_*)HMU_fn_p_vMalloc(sizeof(struct tdstCollSet_), 0);
+
+    h_CollSet->ucCharacterPriority = 0;
+    h_CollSet->hZddList = NULL;
+    h_CollSet->hZdeList = NULL;
+    h_CollSet->hZdmList = NULL;
+    h_CollSet->hZdrList = NULL;
+    h_CollSet->hZddActivationList = NULL;
+    h_CollSet->hZdeActivationList = NULL;
+    h_CollSet->hZdmActivationList = NULL;
+    h_CollSet->hZdrActivationList = NULL;
+
+    h_CollSet->stColliderInfo.ucColliderPriority = 0;
+
+    h_CollSet->ulFBZddPriviligedZones = 0;
+    h_CollSet->ulFBZdePriviligedZones = 0;
+    h_CollSet->ulFBZdmPriviligedZones = 0;
+    h_CollSet->ulFBZdrPriviligedZones = 0;
+    h_CollSet->ucCollComputeFrequency = 1;
+
+    return h_CollSet;
+}
+
+unsigned char fn_ucCollSetGetColliderPriority(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->stColliderInfo.ucColliderPriority;
+}
+
+unsigned char fn_ucCollSetGetColliderType(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->stColliderInfo.ucColliderType;
+}
+
+struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex)
+{
+    struct MTH3D_tdstVector_ stNullVect = { 0.0f, 0.0f, 0.0f };
+
+    return ((_wIndex >= 0) && (_wIndex < 2)) ? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] : stNullVect;
+}
+
+void fn_vCollSetSetColliderPriority(struct tdstCollSet_* _hCollSet, unsigned char _ucPri)
+{
+    _hCollSet->stColliderInfo.ucColliderPriority = _ucPri;
+}
+
+void fn_vCollSetSetColliderType(struct tdstCollSet_* _hCollSet, unsigned char _ucType)
+{
+    _hCollSet->stColliderInfo.ucColliderType = _ucType;
+}
+
+void fn_vCollSetSetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex, struct MTH3D_tdstVector_* _p_stVector)
+{
+    if (_wIndex >= 0 && _wIndex < 2)
+        ((struct MTH3D_tdstVector_*)((char*)&_hCollSet->stColliderInfo.a_stColliderVectors[0]))[_wIndex] = *_p_stVector;
+}
+
+void fn_vCollSetSetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex, struct HIE_tdstSuperObject_* _hActor)
+{
+
+    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
+        *(int*)((char*)&_hCollSet->stColliderInfo.a_stColliderActors[0] + o) = (int)_hActor;
+}
+
+void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, float _xReal)
+{
+
+    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
+        *(float*)((char*)&_hCollSet->stColliderInfo.a_xColliderReals[0] + o) = _xReal;
+}
+
+unsigned char CS_fn_ucGetCharacterPriority(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCharacterPriority;
+}
+
+void CS_fn_vSetCharacterPriority(struct tdstCollSet_* hCollSet, unsigned char _ucPriority)
+{
+    hCollSet->ucCharacterPriority = _ucPriority;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 1;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 2;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 4;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 8;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 0x20;
+}
+
+unsigned char fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet)
+{
+    return _hCollSet->ucCollisionFlag & 0x40;
+}
+
+unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperObject_* _hSuperObject)
+{
+    struct tdstCollSet_* hCollSet = _hSuperObject != NULL ? _hSuperObject->hLinkedObject.p_stCharacter->h_CollSet : NULL;
+    unsigned int bResult = hCollSet != NULL ? hCollSet->ucCollisionFlag & 0x10 : 0;
+    return bResult;
+}
+
+unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex)
+{
+    unsigned int ulFB;
+
+    ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet);
+
+    if (!ulFB)
+        return 0;
+
+    ulFB &= 3 << (short)(_wIndex * 2);
+    switch ((unsigned char)(ulFB >> (short)(_wIndex * 2)))
+    {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        return 2;
+    }
+    return 3;
+}
+
+void CAM_fn_vLoadCameraConstants(void)
+{
+
+    struct CAM_tdstCameraConstants_ *pSrc = (struct CAM_tdstCameraConstants_*)((char*)&CAM_g_stCameraConstants + 0);
+    CAM_g_stCameraConstants.xRayCameraSphereToGo1 = 0.35f;
+    CAM_g_stCameraConstants.xRayCameraSphereToGo2 = 0.35f;
+    CAM_g_stCameraConstants.xRayCameraSphereToSee1 = 0.1f;
+    CAM_g_stCameraConstants.xRayCameraSphereToSee2 = 0.1f;
+    CAM_g_stCameraConstants.xBaseAngleComputePosNormal = 0.7853982f;
+    CAM_g_stCameraConstants.xBaseAngleComputePosFailure = 0.7853982f;
+    CAM_g_stCameraConstants.xBaseCutAngle = 0.3926991f;
+    CAM_g_stCameraConstants.xAverageForComputePos = 0.4f;
+    CAM_g_stCameraConstants.xAverageForComputeLinearSpeed = 0.4f;
+    CAM_g_stCameraConstants.xMinLinearSpeedCamera = 0.005f;
+    CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso = 0.01f;
+    CAM_g_stCameraConstants.xMinAngularSpeedTgtPerso = 0.01f;
+    CAM_g_stCameraConstants.xEpsilonDynTgtAngle = 0.7853982f;
+    CAM_g_stCameraConstants.xEpsilonDynTgtFocalAngle = 0.19634954f;
+    CAM_g_stCameraConstants.xEpsilonForEqualVectors = 0.5f;
+    CAM_g_stCameraConstants.xOffsetMinDistPerso = 0.05f;
+    CAM_g_stCameraConstants.xDistanceForNoCut = 5.0f;
+    CAM_g_stCameraConstants.xNumRayCameraCanGo = 3;
+    CAM_g_stCameraConstants.xNumRayCameraCanSee = 1;
+    CAM_g_stCameraConstants.xTickTestVisibility = 4;
+    CAM_g_stCameraConstants.xTickFindBetterPos = 20;
+    CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove = 60;
+    CAM_g_stCameraConstants.xTickFailureCantSee = 60;
+    CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_LinearMax = 10.0f;
+    CAM_g_stCameraConstants.xDynSpeed_LinearMulPerso = 1.5f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularFactNorm = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularMax = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularMulPerso = 0.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetFactNorm = 4.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetMax = 10.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetMulPerso = 1.0f;
+    CAM_g_stCameraConstants.xCutAngleFactorPos = 1.0f;
+    CAM_g_stCameraConstants.xCutAngleFactorTgt = 1.0f;
+    CAM_g_stCameraConstants.wFlags = 0;
+    memcpy(&CAM_g_stCopyCameraConstants, pSrc, sizeof(struct CAM_tdstCameraConstants_));
+}

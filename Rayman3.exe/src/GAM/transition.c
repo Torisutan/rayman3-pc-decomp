@@ -1,0 +1,40 @@
+#include <string.h>
+#include "AI.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPO.h"
+#include "IPT.h"
+#include "PLD.h"
+#include "SCT.h"
+#include "SPO.h"
+
+__inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild)
+{
+    struct HIE_tdstSuperObject_* hTmp;
+    if ((hTmp = hChild->hNextBrotherDyn) != 0) hTmp->hPrevBrotherDyn = hChild->hPrevBrotherDyn;
+    if (hChild->hPrevBrotherDyn) hChild->hPrevBrotherDyn->hNextBrotherDyn = hChild->hNextBrotherDyn;
+    if (hChild->hFatherDyn) { hChild->hFatherDyn->lNumberOfElementsDyn--;
+    if (hChild->hFatherDyn->hFirstElementDyn == hChild) hChild->hFatherDyn->hFirstElementDyn = hChild->hNextBrotherDyn;
+    if (hChild->hFatherDyn->hLastElementDyn == hChild) hChild->hFatherDyn->hLastElementDyn = hChild->hPrevBrotherDyn;
+    } hChild->hNextBrotherDyn = 0;
+    hChild->hPrevBrotherDyn = 0;
+    hChild->hFatherDyn = 0;
+    hChild->hNextBrotherDyn = 0;
+    hChild->hPrevBrotherDyn = hFather->hLastElementDyn;
+    hChild->hFatherDyn = hFather;
+    if (hFather->hFirstElementDyn == 0) hFather->hFirstElementDyn = hChild;
+    else hFather->hLastElementDyn->hNextBrotherDyn = hChild;
+    hFather->hLastElementDyn = hChild;
+    hFather->lNumberOfElementsDyn++;
+
+}
+
+void fn_vSetLevelHasTransitionMemory(unsigned char bValue)
+{
+    g_bLevelHasTransitionMemory = bValue;
+}
+
+unsigned char fn_bScriptTransitionDeallocationCondition(void)
+{
+    return 1;
+}

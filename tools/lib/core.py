@@ -1,0 +1,302 @@
+"""Shared core: paths, PE reading, x86 normalisation, VC6 compile + reloc-masked compare."""
+import os
+import re
+import struct
+import subprocess
+import sys
+import zlib
+
+import capstone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import objfn  # noqa: E402  (copied from the Rayman 2 decomp)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Machine paths live in <repo>/local.json (gitignored; see local.json.example).
+_LOCAL = os.path.join(ROOT, "local.json")
+LOCAL = __import__("json").load(open(_LOCAL)) if os.path.exists(_LOCAL) else {}
+R2 = LOCAL.get("r2_repo", "")  # Rayman 2 decomp checkout: sibling source (index building only)
+
+EXE = os.path.join(ROOT, "retail", "PC", "Rayman3.exe")
+GAME = os.path.join(ROOT, "Rayman3.exe")  # src/ and include/ of the target
+SHIM = os.path.join(ROOT, "tools", "shim")  # C99 stdint.h/intrin.h shims for VC6
+CC_INCLUDE = [os.path.join(GAME, "include"), os.path.join(GAME, "src"), SHIM]  # public, then private headers
+CC_DEFS = ["/Dinline=__inline", "/DWIN32"]
+
+# Rayman3.exe Rich header (same as Rayman3.exe): c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
+VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
+VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
+CC_FLAGS = ["/nologo", "/c"] + os.environ.get("R3_CC_FLAGS", "/O2 /Gy").split()  # see docs/toolchain.md
+
+
+# ---------------------------------------------------------------- PE
+class PE:
+    def __init__(self, path):
+        self.path = path
+        self.data = open(path, "rb").read()
+        d = self.data
+        pe = struct.unpack_from("<I", d, 0x3C)[0]
+        nsec = struct.unpack_from("<H", d, pe + 6)[0]
+        opt = pe + 24
+        self.base = struct.unpack_from("<I", d, opt + 28)[0]
+        self.image_size = struct.unpack_from("<I", d, opt + 56)[0]
+        so = opt + struct.unpack_from("<H", d, pe + 20)[0]
+        self.sections = []
+        for i in range(nsec):
+            name = d[so + 40 * i:so + 40 * i + 8].rstrip(b"\0").decode("latin1")
+            vs, va, rs, ro = struct.unpack_from("<IIII", d, so + 40 * i + 8)
+            ch = struct.unpack_from("<I", d, so + 40 * i + 36)[0]
+            self.sections.append((name, self.base + va, max(vs, rs), ro, rs, ch))
+
+    def section_of(self, va):
+        for s in self.sections:
+            if s[1] <= va < s[1] + s[2]:
+                return s
+        return None
+
+    def is_code(self, va):
+        s = self.section_of(va)
+        return bool(s and s[5] & 0x20000000)
+
+    def read(self, va, n):
+        s = self.section_of(va)
+        if not s:
+            return b"\0" * n
+        off = va - s[1]
+        raw = self.data[s[3] + off:s[3] + min(off + n, s[4])] if off < s[4] else b""
+        return raw + b"\0" * (n - len(raw))  # .bss tail
+
+    def cstring(self, va):
+        b = self.read(va, 96)
+        end = b.find(b"\0")
+        if end < 4:
+            return None
+        s = b[:end]
+        if all(32 <= c < 127 or c in (9, 10, 13) for c in s):
+            return s.decode("latin1")
+        return None
+
+
+# ---------------------------------------------------------------- x86 normalisation
+_cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+_cs.detail = True
+_X86_OP_REG, _X86_OP_IMM, _X86_OP_MEM = 1, 2, 3
+
+
+def normalise(pe, va, code):
+    """Compiler-tolerant view of one function.
+
+    Returns (tokens, features, calls): tokens = mnemonic+operand-kinds per instruction;
+    features = set of strings / float constants / large immediates it references;
+    calls = direct call targets in call order.
+    """
+    toks, feats, calls = [], set(), []
+    lo, hi = pe.base, pe.base + pe.image_size
+    for ins in _cs.disasm(code, va):
+        kinds = ""
+        for op in ins.operands:
+            if op.type == _X86_OP_REG:
+                kinds += "r"
+            elif op.type == _X86_OP_IMM:
+                v = op.imm & 0xFFFFFFFF
+                if ins.group(capstone.CS_GRP_CALL):
+                    calls.append(v)
+                    kinds += "c"
+                    continue
+                if ins.group(capstone.CS_GRP_JUMP):
+                    kinds += "j"
+                    continue
+                if lo <= v < hi:
+                    kinds += "a"
+                    _addr_feature(pe, v, 4, feats)
+                else:
+                    kinds += "i"
+                    if 0x100 <= v <= 0xFFFFFF00:
+                        feats.add("k:%x" % v)
+            elif op.type == _X86_OP_MEM:
+                d = op.mem.disp & 0xFFFFFFFF
+                if op.mem.base == 0 and op.mem.index == 0 and lo <= d < hi:
+                    kinds += "A"
+                    _addr_feature(pe, d, op.size, feats)
+                elif op.mem.index != 0 and lo <= d < hi:
+                    kinds += "T"  # table / array of globals
+                else:
+                    kinds += "m"
+        toks.append(ins.mnemonic + "_" + kinds)
+    return toks, feats, calls
+
+
+def _addr_feature(pe, va, size, feats):
+    if pe.is_code(va):
+        return
+    s = pe.cstring(va)
+    if s:
+        feats.add("s:" + s[:48])
+        return
+    if size == 4:
+        f = struct.unpack("<f", pe.read(va, 4))[0]
+        if f == f and f != 0 and 1e-6 < abs(f) < 1e7:
+            feats.add("f:%.6g" % f)
+    elif size == 8:
+        f = struct.unpack("<d", pe.read(va, 8))[0]
+        if f == f and f != 0 and 1e-9 < abs(f) < 1e9:
+            feats.add("f:%.6g" % f)
+
+
+def shingles(tokens, n=3):
+    if len(tokens) < n:
+        return {zlib.crc32("|".join(tokens).encode())}
+    return {zlib.crc32("|".join(tokens[i:i + n]).encode()) for i in range(len(tokens) - n + 1)}
+
+
+# ---------------------------------------------------------------- VC6 compile + compare
+def compile_c(src, outdir, extra=(), include=()):
+    """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error."""
+    os.makedirs(outdir, exist_ok=True)
+    env = dict(os.environ)
+    env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
+    env["INCLUDE"] = ";".join(list(include) + [os.path.join(VC6, "VC98", "Include")])
+    obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
+    cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + CC_FLAGS + list(extra) + ["/Fo" + obj, src]
+    p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
+    ok = p.returncode == 0 and os.path.exists(obj)
+    return (obj if ok else None), p.stdout + p.stderr
+
+
+def obj_functions(obj):
+    """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function."""
+    out = {}
+    data, sections, symbols = objfn._read_coff(obj)
+    for s in symbols:
+        if s["sclass"] == 2 and s["secnum"] > 0 and s["typ"] == 0x20:
+            try:
+                raw, relocs, _sec = objfn.extract(obj, s["name"])
+            except (ValueError, StopIteration):
+                continue
+            name = s["name"].lstrip("_@").split("@", 1)[0]
+            end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
+            raw = raw[:end]  # drop /Gy alignment padding
+            out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
+    return out
+
+
+def masked_diff(code, relocs, pe, va):
+    """Count differing bytes between obj code (relocation fields masked) and the exe at `va`."""
+    exe = pe.read(va, len(code))
+    mask = set()
+    for off in relocs:
+        mask.update(range(off, off + 4))
+    return sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
+
+
+def _disasm(code, va, masked):
+    out = []
+    for ins in _cs.disasm(code, va):
+        off = ins.address - va
+        text = "%s %s" % (ins.mnemonic, ins.op_str)
+        if any(off + k in masked for k in range(ins.size)):
+            text = ins.mnemonic + " <reloc>"
+        out.append((off, text))
+    return out
+
+
+def asm_diff(code, relocs, pe, va):
+    """Aligned instruction diff, ours vs the exe at `va`: [(side '-'|'+', offset, text)], relocations masked."""
+    import difflib
+    masked = {o + k for o in relocs for k in range(4)}
+    ours = _disasm(code, va, masked)
+    theirs = [t for t in _disasm(pe.read(va, len(code) + 32), va, masked) if t[0] < len(code)]
+    sm = difflib.SequenceMatcher(None, [t[1] for t in ours], [t[1] for t in theirs], autojunk=False)
+    out = []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op != "equal":
+            out += [("-", o, t) for o, t in ours[i1:i2]] + [("+", o, t) for o, t in theirs[j1:j2]]
+    return out
+
+
+def diff_hint(code, relocs, pe, va, n=2):
+    """The first differing instructions, one line: 'ours: a | b  retail: c | d'."""
+    d = asm_diff(code, relocs, pe, va)
+    ours = [t for s, _o, t in d if s == "-"][:n]
+    theirs = [t for s, _o, t in d if s == "+"][:n]
+    return "ours: %s  retail: %s" % (" | ".join(ours) or "-", " | ".join(theirs) or "-")
+
+
+# ---------------------------------------------------------------- C body extraction
+_DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\),]*?\b(\w+)\s*\([^;]*\)\s*$")
+
+
+_DEF_BRACE = re.compile(r"^(?!typedef|struct|union|enum|extern)[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{}]*\)\s*\{\s*(?:/\*.*)?$")
+
+
+def c_functions(path):
+    """Yield (name, start_line, end_line) for top-level function definitions (column-0 braces)."""
+    try:
+        lines = open(path, encoding="latin1").read().split("\n")
+    except OSError:
+        return
+    i, n = 0, len(lines)
+    while i < n:
+        if lines[i].startswith("{"):
+            # walk back over the (possibly multi-line, possibly K&R) declarator
+            j, head = i - 1, ""
+            while j >= 0 and j > i - 12 and lines[j].strip() and not lines[j].rstrip().endswith((";", "}")) \
+                    and not lines[j].startswith("#") and not lines[j].strip().startswith(("/*", "*", "//")):
+                head = lines[j].strip() + " " + head
+                j -= 1
+            head = re.sub(r"/\*.*?(\*/|$)|//.*", " ", head)
+            m = re.search(r"\b(\w+)\s*\(", head)
+            k = i + 1  # function bodies close with a column-0 brace (CPA and R2 style)
+            while k < n and not lines[k].startswith("}"):
+                k += 1
+            if m and m.group(1) not in ("if", "while", "for", "switch", "return", "sizeof"):
+                yield m.group(1), j + 2, k + 1
+            i = k + 1
+        elif _DEF_BRACE.match(lines[i]):  # CPA also writes `type name (args){` on one line
+            k = i + 1
+            while k < n and not lines[k].startswith("}"):
+                k += 1
+            name = _DEF_BRACE.match(lines[i]).group(1)
+            if name not in ("if", "while", "for", "switch", "return", "sizeof") and k < n:
+                yield name, i + 1, k + 1
+            i = k + 1
+        else:
+            i += 1
+
+
+def read_lines(path, a, b):
+    return "\n".join(open(path, encoding="latin1").read().split("\n")[a - 1:b])
+
+
+# ---------------------------------------------------------------- measurement (one path for every tool)
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
+    """Compile `src` once and byte-check each {name: va} in `want` against Rayman3.exe.
+
+    Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
+    `hints` (a dict) receives diff_hint() for each DIFF.
+    """
+    import tempfile
+    pe = pe or PE(EXE)
+    with tempfile.TemporaryDirectory() as tmp:
+        obj, log = compile_c(os.path.abspath(src), tmp, CC_DEFS + list(defs), list(inc) + CC_INCLUDE)
+        if not obj:
+            return {n: ("CCERR", None, None) for n in want}, log
+        fns = obj_functions(obj)
+    out = {}
+    for name, va in want.items():
+        f = fns.get(name.lstrip("_@").split("@", 1)[0])
+        if not f:
+            out[name] = ("NOSYM", None, None)
+            continue
+        d = masked_diff(f[0], f[1], pe, va)
+        out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
+        if d and hints is not None:
+            hints[name] = diff_hint(f[0], f[1], pe, va)
+    return out, log
+
+
+def first_error(log):
+    for ln in log.split("\n"):
+        if " error " in ln or "fatal error" in ln:
+            return ln.split("\\")[-1].strip()[:200]
+    return log.strip().split("\n")[-1][:200]

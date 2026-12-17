@@ -1,0 +1,23 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Rayman 3: Hoodlum Havoc",
+  "system": "PC (Windows)",
+  "type": "decomp",
+  "original": {
+    "sha1": "c7508f0867e2894a8c638c143b3f852160a67b31"
+  },
+  "project": "rayman3-pc-decomp",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": "MSVC 6.0",
+  "approach": "Byte-matching C decompilation of Rayman3.exe (GOG build), built with Visual C++ 6.0 SP5 + Processor Pack, generated from the Rayman 3 PS2 decomp into CPA-style source",
+  "started": "2026-12-17",
+  "maintainers": [
+    { "name": "Torisutan", "link": "https://github.com/Torisutan" }
+  ],
+  "links": [
+    { "label": "Rayman 3 PS2 decomp", "url": "https://github.com/LawlessCowboy/ray3" },
+    { "label": "Rayman M decomp", "url": "https://github.com/Torisutan/raymanM-pc-decomp" }
+  ],
+  "notes": "Same engine as Rayman 2 and Rayman M (CPA / OpenSpace). The PS2 decomp's C is converted mechanically to PC source (PS2 vector-unit code left out, structures packed as on PC, type dumps folded into shared CPA headers); each function is compared byte for byte with the retail Rayman3.exe."
+}

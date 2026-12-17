@@ -1,0 +1,20 @@
+#include <stddef.h>
+#include <stdio.h>
+#include "AI.h"
+#include "Ago.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "SPO.h"
+#include "SVG.h"
+
+struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive)
+{
+    struct tdstAlwaysActiveCharacter_* hNextCharNode;
+
+    hNextCharNode = hCharNode->hNextBrotherDyn;
+    if (bTestDynamicAlwaysActive)
+        while (hNextCharNode && !hNextCharNode->bDynamicAlwaysActive)
+            hNextCharNode = hNextCharNode->hNextBrotherDyn;
+    return hNextCharNode;
+}

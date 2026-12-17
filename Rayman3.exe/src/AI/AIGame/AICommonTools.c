@@ -1,0 +1,40 @@
+#include "AI.h"
+#include "MTH.h"
+#include "Mat.h"
+#include "GAM.h"
+#include "MEC.h"
+#include "SPO.h"
+#include "AI/AIGame/Specif/AITools.h"
+
+#define MTH_SQR3_OF(_result, _v) \
+    do { \
+        float _mthX = (_v).xX; \
+        float _mthY = (_v).xY; \
+        float _mthZ = (_v).xZ; \
+        MTH_SQR3_TO(_result, _mthX, _mthY, _mthZ); \
+    } while (0)
+
+#define MTH_DOT3_OF(_result, _a, _b) \
+    do { \
+        float _mthBX = (_b).xX; \
+        float _mthAX = (_a).xX; \
+        float _mthBY = (_b).xY; \
+        float _mthAY = (_a).xY; \
+        float _mthBZ = (_b).xZ; \
+        float _mthAZ = (_a).xZ; \
+        _result = _mthAX * _mthBX + _mthAY * _mthBY + _mthAZ * _mthBZ; \
+    } while (0)
+
+#define MTH_CROSS_Z_OF(_result, _a, _b) \
+    do { \
+        float _mthAX = (_a).xX; \
+        float _mthBX = (_b).xX; \
+        float _mthAY = (_a).xY; \
+        float _mthBY = (_b).xY; \
+        _result = _mthAX * _mthBY - _mthAY * _mthBX; \
+    } while (0)
+
+int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
+{
+    return pPerso != 0;
+}

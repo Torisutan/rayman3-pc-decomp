@@ -1,0 +1,77 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "GAM.h"
+#include "MTH.h"
+#include "ERM.h"
+#include "GEO.h"
+#include "GLI.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "SAI.h"
+#include "SPO.h"
+#include "TXT.h"
+
+void fn_vMSSoundSetSaturationDistance(struct tdstMSSound_* h_MSSound, int _xSaturationDistance)
+{
+    *(int*)((unsigned char*)h_MSSound + 0x0) = _xSaturationDistance;
+}
+
+void fn_vMSSoundSetBackGroundDistance(struct tdstMSSound_* h_MSSound, int _xBackGroundDistance)
+{
+    *(int*)((unsigned char*)h_MSSound + 0x4) = _xBackGroundDistance;
+}
+
+struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h_MSSound)
+{
+    return *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC);
+}
+
+void fn_vMSSoundSetMechaCharacter(struct tdstMSSound_* h_MSSound, struct HIE_tdstSuperObject_* _hMechaCharacter)
+{
+    *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
+}
+
+struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
+{
+    struct GEO_tdstGeometricObject_* p_stSphere;
+    struct MTH3D_tdstVector_ stCenter;
+    short hElement;
+    struct GLI_tdstMaterial_* hMaterial;
+    struct GEO_tdstColor_ stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 1, 1);
+    stCenter.xX = x;
+    stCenter.xY = y;
+    stCenter.xZ = z;
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+    GEO_vCreateElementSpheres(p_stSphere, &hElement, 1);
+    GEO_vSetCenterPointOfIndexedSphere(p_stSphere, hElement, 0, 0);
+    GEO_vSetRadiusOfIndexedSphere(p_stSphere, hElement, 0, xRadius);
+
+    GLI_xCreateMaterial(&hMaterial);
+    stColor.xR = 0.1f;
+    stColor.xG = 0.1f;
+    stColor.xB = 0.1f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = 0.7f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    stColor.xA = 0.0f;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = 0.8f;
+    stColor.xG = 0.8f;
+    stColor.xB = 0.8f;
+    stColor.xA = -400000000.0f;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+    GLI_xSetMaterialType(hMaterial, 0x7fa);
+    GEO_vSetVisualMaterialOfIndexedSphere(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
+}
