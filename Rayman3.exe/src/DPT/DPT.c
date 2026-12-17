@@ -10,3 +10,8 @@ void fn_vSetGameDataPath(char* _p_szPath)
     strcpy(g_stDataPath.szGameData, _p_szPath);
     strupr(g_stDataPath.szGameData);
 }
+
+struct tdstDataPath_* fn_szGetGameDataPath(void)
+{
+    return &g_stDataPath;
+}

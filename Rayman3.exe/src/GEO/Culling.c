@@ -27,6 +27,16 @@ __inline unsigned char MAT_M_bTransformHasScale(struct MAT_tdstTransformation_* 
         || _hTransform->eType == MAT_eTransform_ComplexRotationScale;
 }
 
+void GEO_vSetZFar(float _xZ)
+{
+    GEO_g_xZFar = _xZ;
+}
+
+float GEO_xGetZFarTransparencyZone(void)
+{
+    return GEO_g_xZFarTransparencyZone;
+}
+
 void GEO_vSetZFarTransparencyZone(float _xZ)
 {
     GEO_g_xZFarTransparencyZone = _xZ;

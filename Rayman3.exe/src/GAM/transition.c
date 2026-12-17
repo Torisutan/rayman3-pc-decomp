@@ -29,6 +29,16 @@ __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE
 
 }
 
+void fn_vSetDoTransition(unsigned char bValue)
+{
+    g_bDoTransition = bValue;
+}
+
+unsigned char fn_bIsLoadInProgress(void)
+{
+    return g_bLoadInProgress;
+}
+
 unsigned char fn_bIsTransitionInProgress(void)
 {
     return g_bTransitionInProgress;

@@ -22,6 +22,15 @@ __inline unsigned char ENG_bIsModeDeadLoop(void)
     return b;
 }
 
+unsigned char fn_bEndOfGame(void)
+{
+    unsigned char ucReturn;
+    ucReturn = 0;
+    if (g_stEngineStructure.eEngineMode == 2)
+        ucReturn = 1;
+    return ucReturn;
+}
+
 unsigned char fn_bEndOfOneStep(void)
 {
     unsigned char ucReturn;

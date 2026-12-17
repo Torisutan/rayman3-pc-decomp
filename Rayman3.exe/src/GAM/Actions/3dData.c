@@ -171,3 +171,8 @@ void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
         HMU_fn_vFree((void**)&hSubAnimInUse, 1);
     }
 }
+
+int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
+}

@@ -5,6 +5,12 @@
   "len": 7,
   "status": "EXACT"
  },
+ "0043e1c0": {
+  "name": "Erm_fn_vSetCallBackForExit",
+  "src": "Rayman3.exe/src/Erm/CpaError.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0043e310": {
   "name": "Erm_fn_ClearLastError",
   "src": "Rayman3.exe/src/Erm/CpaError.c",
@@ -21,6 +27,12 @@
   "name": "COL_xGetCollideObjectNumberOfElementsMax",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 9,
+  "status": "EXACT"
+ },
+ "0043f920": {
+  "name": "TXT_PauseInvIWantToDrawThisStringNumber",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 27,
   "status": "EXACT"
  },
  "0043f940": {
@@ -117,6 +129,12 @@
   "name": "EngineIsFrozen",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
   "len": 6,
+  "status": "EXACT"
+ },
+ "004447e0": {
+  "name": "fn_bEndOfGame",
+  "src": "Rayman3.exe/src/GAM/Engine.c",
+  "len": 16,
   "status": "EXACT"
  },
  "004447f0": {
@@ -219,6 +237,18 @@
   "name": "fn_vResetEngineFromPaused",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 27,
+  "status": "EXACT"
+ },
+ "00447590": {
+  "name": "fn_vSetDoTransition",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004475d0": {
+  "name": "fn_bIsLoadInProgress",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
   "status": "EXACT"
  },
  "004475e0": {
@@ -1323,6 +1353,12 @@
   "name": "fn_vRemoveAllSubAnimations",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 179,
+  "status": "EXACT"
+ },
+ "00464960": {
+  "name": "fn_bSubAnimRunning",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 23,
   "status": "EXACT"
  },
  "004653f0": {
@@ -2447,6 +2483,18 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004fb920": {
+  "name": "GEO_vSetZFar",
+  "src": "Rayman3.exe/src/GEO/Culling.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004fb930": {
+  "name": "GEO_xGetZFarTransparencyZone",
+  "src": "Rayman3.exe/src/GEO/Culling.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "004fb940": {
   "name": "GEO_vSetZFarTransparencyZone",
   "src": "Rayman3.exe/src/GEO/Culling.c",
@@ -3129,6 +3177,12 @@
   "name": "fn_vSetGameDataPath",
   "src": "Rayman3.exe/src/DPT/DPT.c",
   "len": 34,
+  "status": "EXACT"
+ },
+ "0055a900": {
+  "name": "fn_szGetGameDataPath",
+  "src": "Rayman3.exe/src/DPT/DPT.c",
+  "len": 6,
   "status": "EXACT"
  },
  "0055ae70": {

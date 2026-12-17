@@ -12,6 +12,11 @@ struct tdstLastErrorInfo_ {
 
 struct tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];
 
+void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
+{
+    p_fn_ExitAppliCallBack = (int)_p_fn_ExitAppliCallBack;
+}
+
 void Erm_fn_ClearLastError(unsigned int ulChannelId)
 {
     unsigned char ucI;
