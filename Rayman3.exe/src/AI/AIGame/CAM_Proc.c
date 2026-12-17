@@ -69,6 +69,45 @@ void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xI
     }
 }
 
+void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange, unsigned char _bActive)
+{
+    struct tdstInternalStructurCineinfo_* hCineInfoTest;
+    struct tdstInternalStructurCineinfo_* param0;
+
+    if (_lTypeOfChange == 1)
+    {
+        CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
+        param0 = _hCineInfo->hWork;
+        hCineInfoTest = param0;
+    }
+    else
+    {
+        param0 = _hCineInfo->hCurrent;
+        if (_hCineInfo->ucVolIAFlags & 1)
+            hCineInfoTest = _hCineInfo->hWork;
+        else
+            hCineInfoTest = param0;
+    }
+
+    if (hCineInfoTest->bIsActive != _bActive)
+    {
+        param0->bIsActive = _bActive;
+        if (_bActive == 0)
+            param0->eTypeOfViewport = CAM_e_NoViewport;
+
+        if (_lTypeOfChange != 1)
+        {
+            if (_bActive == 0)
+            {
+                _hCineInfo->hVisibility->eTypeOfViewport = CAM_e_NoViewport;
+                _hCineInfo->hWork->eTypeOfViewport = CAM_e_NoViewport;
+            }
+            _hCineInfo->hVisibility->bIsActive = _bActive;
+            _hCineInfo->hWork->bIsActive = _bActive;
+        }
+    }
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstCineinfo_* hCineInfo;

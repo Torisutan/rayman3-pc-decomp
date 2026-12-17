@@ -72,6 +72,16 @@ void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, cha
     }
 }
 
+int MSWay_fn_lGetNumberWayPointInPath(struct tdstMSWay_* hWay)
+{
+    if (hWay != NULL)
+    {
+        if (hWay->m_hPath != NULL)
+            return hWay->m_hPath->m_hListOfNode.lNumberOfElementsDyn;
+    }
+    return -1;
+}
+
 int MSWay_fn_lGetCurrentIndexInPath(struct tdstMSWay_* hWay)
 {
     if (hWay != NULL)

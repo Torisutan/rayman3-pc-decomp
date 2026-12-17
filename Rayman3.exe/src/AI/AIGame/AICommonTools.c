@@ -38,3 +38,13 @@ int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
 {
     return pPerso != 0;
 }
+
+int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
+{
+    struct DNM_stReport* p_stDynamReport;
+    p_stDynamReport = fn_pstGetDNMReport(hPerso);
+    if (p_stDynamReport == 0) {
+        return 0;
+    }
+    return (p_stDynamReport->m_ulCurrSurfaceState & 1) == 1;
+}

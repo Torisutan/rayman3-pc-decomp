@@ -772,6 +772,34 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuper
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stSkipLoop(struct tdstNodeInterpret_* p_stTreeInit)
+{
+    struct tdstNodeInterpret_* p_stTree;
+    int iLevel;
+    iLevel = 0;
+    p_stTree = p_stTreeInit;
+    if (p_stTreeInit->uwNodeToSkip) {
+        p_stTree = p_stTreeInit + p_stTreeInit->uwNodeToSkip;
+    } else {
+        while (p_stTree->eType != 8) {
+            if (p_stTree->eType == 4) {
+                if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Boucle)
+                    iLevel++;
+                else if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_FinBoucle) {
+                    iLevel--;
+                    if (iLevel <= 0) {
+                        p_stTree++;
+                        break;
+                    }
+                }
+            }
+            p_stTree++;
+        }
+        p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEndLoopKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     if (!iNumLoop)

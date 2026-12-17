@@ -79,6 +79,22 @@ void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_t
     h_SectInfo->hCurrentSector = hCurrentSector;
 }
 
+void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter)
+{
+    struct MTH3D_tdstVector_* p_stPosition;
+
+    hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hSectorSynchroCharacter = hSynchroCharacter;
+
+    if (hSynchroCharacter == NULL)
+    {
+        p_stPosition = POS_fn_p_stGetTranslationVector(&hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix);
+        fn_vSectInfoInitForSingleCharacter(hCharacter, p_stPosition);
+        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
+        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
+        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+    }
+}
+
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(struct tdstMicro_);
