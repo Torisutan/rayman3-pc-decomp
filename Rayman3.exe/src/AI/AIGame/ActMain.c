@@ -28,6 +28,34 @@ struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+unsigned char fn_ucExecuteAction(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct tdstState_* h_WantedState;
+
+    h_WantedState = fn_xGetActionParamStateValue(1, p_SuperObjPerso);
+    if (fn_lGetActionParamlValue(0, p_SuperObjPerso) == 0)
+        return 4;
+    if (PLA_fn_bTestCurrentAction(p_SuperObjPerso, h_WantedState) == 0)
+        return 4;
+    if (PLA_fn_bTestIfEndOfAction(p_SuperObjPerso))
+        return 4;
+    return 1;
+}
+
+unsigned char fn_ucWaitEndOfAction(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    if (PLA_fn_bTestIfEndOfAction(p_SuperObjPerso))
+        return 4;
+    return 1;
+}
+
+unsigned char fn_ucWaitEndOfAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    if (PLA_fn_bTestIfEndOfAnim(p_SuperObjPerso))
+        return 4;
+    return 1;
+}
+
 struct tdstNodeInterpret_* fn_p_stFrozenWaitInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso, p_stTree);

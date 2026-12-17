@@ -3947,6 +3947,24 @@
   "len": 174,
   "status": "EXACT"
  },
+ "004f94a0": {
+  "name": "fn_ucExecuteAction",
+  "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
+  "len": 75,
+  "status": "EXACT"
+ },
+ "004f94f0": {
+  "name": "fn_ucWaitEndOfAction",
+  "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "004f9510": {
+  "name": "fn_ucWaitEndOfAnim",
+  "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "004f9530": {
   "name": "fn_p_stFrozenWaitInit",
   "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
