@@ -2975,6 +2975,12 @@
   "len": 39,
   "status": "EXACT"
  },
+ "0051bb70": {
+  "name": "GEO_fn_hCreateMatrix",
+  "src": "Rayman3.exe/src/SPO/HiePick.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "0051bbb0": {
   "name": "HIE_fn_vInitMatrixStack",
   "src": "Rayman3.exe/src/SPO/HieMtStk.c",
