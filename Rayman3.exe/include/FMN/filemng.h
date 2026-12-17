@@ -10,6 +10,6 @@ extern unsigned char g_ucFILModuleId;
 
 void FIL_fn_vFirstInit(void);
 char* FMN_SCE_AddBaseDirectory(char* buffer);
-void FMN_SCE_ConvertPath2DVD(char* buffer);
+char* FMN_SCE_ConvertPath2DVD(char* buffer);
 
 #endif

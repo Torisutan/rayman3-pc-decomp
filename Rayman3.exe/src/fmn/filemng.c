@@ -21,7 +21,7 @@ static int gs_iUseCounter;
 
 struct stSCEFile g_a_stSCEFile[64];
 
-void FMN_SCE_ConvertPath2DVD(char* buffer)
+char* FMN_SCE_ConvertPath2DVD(char* buffer)
 {
     GLI_PrintDebugString();
     sceCdDiskReady(0);

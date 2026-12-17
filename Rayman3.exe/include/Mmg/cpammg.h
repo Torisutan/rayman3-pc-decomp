@@ -30,7 +30,7 @@ void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, un
 void PS2_fn_vEnterCriticalSection(struct _stCriticalSection* p_stCS);
 void PS2_fn_vLeaveCriticalSection(struct _stCriticalSection* p_stCS);
 unsigned __int64* fn_p_vDynAlloc(unsigned int ulSize);
-void fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
+void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
 void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);

@@ -173,6 +173,12 @@
   "len": 27,
   "status": "EXACT"
  },
+ "004475f0": {
+  "name": "fn_bLevelHasTransitionMemory",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00447600": {
   "name": "fn_vSetLevelHasTransitionMemory",
   "src": "Rayman3.exe/src/GAM/transition.c",
@@ -1037,6 +1043,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "004859f0": {
+  "name": "MNC_fn_vDefaultDeallocator",
+  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
+  "len": 16,
+  "status": "EXACT"
+ },
  "00485b30": {
   "name": "SECT_fn_vSetHandleOfLightsInDNMLightsList",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -1047,6 +1059,12 @@
   "name": "fn_bRetObjectLinkBisNull",
   "src": "Rayman3.exe/src/GAM/Micros.c",
   "len": 6,
+  "status": "EXACT"
+ },
+ "0049ad70": {
+  "name": "HMU_fn_p_vMalloc",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 308,
   "status": "EXACT"
  },
  "0049b030": {
@@ -1071,6 +1089,162 @@
   "name": "HMU_fn_bIsInitialized",
   "src": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
   "len": 6,
+  "status": "EXACT"
+ },
+ "0049b370": {
+  "name": "HMU_fn_vFirstInit",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 159,
+  "status": "EXACT"
+ },
+ "0049b410": {
+  "name": "HMU_fn_vInitNormalFixMemory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b460": {
+  "name": "HMU_fn_vInitTempFixMemory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b4b0": {
+  "name": "HMU_fn_vInitNormalLevelMemory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b500": {
+  "name": "HMU_fn_vInitTempLevelMemory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b550": {
+  "name": "HMU_fn_vDeleteLevelMemories",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 77,
+  "status": "EXACT"
+ },
+ "0049b5a0": {
+  "name": "HMU_fn_vSetMemoriesInFixMode",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049b5c0": {
+  "name": "HMU_fn_vSetMemoriesInLevelMode",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049b5e0": {
+  "name": "HMU_fn_vSetActualNormalMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "0049b600": {
+  "name": "HMU_fn_vSetActualTempMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "0049b620": {
+  "name": "HMU_fn_ucGetActualNormalMemoryBlockUsed",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "0049b640": {
+  "name": "HMU_fn_ucGetActualTempMemoryBlockUsed",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "0049b660": {
+  "name": "HMU_fn_ucGetFixNormalMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "0049b670": {
+  "name": "HMU_fn_ucGetLevelNormalMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "0049b680": {
+  "name": "HMU_fn_vInitNormalTransition1Memory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b6d0": {
+  "name": "HMU_fn_vInitTempTransition1Memory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b720": {
+  "name": "HMU_fn_vInitNormalTransition2Memory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b770": {
+  "name": "HMU_fn_vInitTempTransition2Memory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b7c0": {
+  "name": "HMU_fn_vDeleteTransition1Memories",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 77,
+  "status": "EXACT"
+ },
+ "0049b810": {
+  "name": "HMU_fn_vDeleteTransition2Memories",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 77,
+  "status": "EXACT"
+ },
+ "0049b860": {
+  "name": "HMU_fn_vSetMemoriesInTransition1Mode",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049b880": {
+  "name": "HMU_fn_vSetMemoriesInTransition2Mode",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049b8a0": {
+  "name": "HMU_fn_ucGetTransition1NormalMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "0049b8b0": {
+  "name": "HMU_fn_ucGetTransition2NormalMemoryBlock",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "0049b8c0": {
+  "name": "HMU_fn_vInitBinaryMemory",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "0049b910": {
+  "name": "HMU_fn_vSetMemoriesInBinaryMode",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
+  "len": 20,
   "status": "EXACT"
  },
  "0049de20": {
@@ -1155,6 +1329,24 @@
   "name": "fn_vReinitDesignerVariablesWithFlags",
   "src": "Rayman3.exe/src/AI/AIBase/AI_Proto.c",
   "len": 277,
+  "status": "EXACT"
+ },
+ "004bb220": {
+  "name": "fn_vFillListWithAllPersoOfAFamilly",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 78,
+  "status": "EXACT"
+ },
+ "004bb270": {
+  "name": "fn_vFillListWithAllPersoOfAModel",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 84,
+  "status": "EXACT"
+ },
+ "004bc210": {
+  "name": "fn_vInternalChangeComportProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 54,
   "status": "EXACT"
  },
  "004cdca0": {
@@ -1625,6 +1817,24 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004ffcf0": {
+  "name": "MNC_fn_vUnLoadAreaWithDeallocator",
+  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
+  "len": 159,
+  "status": "EXACT"
+ },
+ "004ffd90": {
+  "name": "MNC_fn_pcLoadArea",
+  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004ffdb0": {
+  "name": "MNC_fn_pcUnLoadArea",
+  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
+  "len": 24,
+  "status": "EXACT"
+ },
  "004ffe80": {
   "name": "SECT_fn_hCreateElementLstDNMLights",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -1974,8 +2184,8 @@
   "status": "EXACT"
  },
  "00567100": {
-  "name": "fn_uiOpenStream",
-  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "name": "MNC_fn_pvDefaultAllocator",
+  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
   "len": 16,
   "status": "EXACT"
  },
