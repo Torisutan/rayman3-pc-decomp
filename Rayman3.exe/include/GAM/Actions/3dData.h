@@ -44,7 +44,7 @@ struct tdstSubAnimInUse_ {
     struct tdstSubAnimInUse_* hPrevBrotherDyn;
     struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn* hFatherDyn;
     struct tdstSubAnim_* p_stTheSubAnim;
-    int d_ucEventActivation;
+    unsigned char* d_ucEventActivation;
     unsigned int ulStartFrame;
     unsigned int ulCustombit;
     unsigned int ulLoop;

@@ -57,7 +57,6 @@
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/PlayAnim/playevts.h"
 #include "GAM/SOL.h"
 #include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/STRUCTUR/Input_s.h"

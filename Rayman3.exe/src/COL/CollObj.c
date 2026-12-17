@@ -12,11 +12,6 @@ static int gs_pstGeoObject;
 
 static int gs_aGeoITElements[25];
 
-short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement)
-{
-    return *(short*)(hObject->d_xListOfElementsTypes + xElement * 2);
-}
-
 void COL_vGetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];
@@ -44,20 +39,6 @@ short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, 
         return ((struct COL_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
     }
     return -1;
-}
-
-void COL_vGetNormalOfGeometricObjectElement(struct COL_tdstCollideObject_* hObject, short xElementIndex, short xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal)
-{
-    struct COL_tdstElementIndexedTriangles_* param0;
-
-    p_stNormal->xX = 0.0f; p_stNormal->xY = 0.0f; p_stNormal->xZ = 0.0f;
-
-    switch (*(short*)(hObject->d_xListOfElementsTypes + xElementIndex * 2)) {
-        case 1:
-            param0 = *(struct COL_tdstElementIndexedTriangles_**)(hObject->d_stListOfElements + xElementIndex * 4);
-            MTH3D_M_vCopyVector(p_stNormal, &param0->d_stListOfFacesNormals[xDataElementIndex]);
-            break;
-    }
 }
 
 struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)

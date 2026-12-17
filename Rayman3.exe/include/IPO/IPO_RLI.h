@@ -8,8 +8,8 @@ struct PO_tdstPhysicalObject_;
 
 struct IPO_tdstInstanciatedPhysicalObject_ {
     struct PO_tdstPhysicalObject_* _hPhysicalObject;
-    int _hCurrentRadiosity;
-    int a_hRadiosity;
+    void* _hCurrentRadiosity;
+    void** a_hRadiosity;
     struct HIE_tdstSuperObject_* hPortalCamera;
     unsigned int ulLastTransitionID;
     float fLastRatioUsed;

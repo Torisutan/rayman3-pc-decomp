@@ -105,7 +105,7 @@ struct tdst3dData_ {
     float xCurrentFrame;
     unsigned char ucRepeatAnimation;
     unsigned char ucNextEvent;
-    int d_ucEventActivation;
+    unsigned char* d_ucEventActivation;
     struct tdstCouple_* p_stCurrentHieCouples;
     unsigned short wCurrentHieNbCouples;
     unsigned short wSizeOfArrayOfElts3d;

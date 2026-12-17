@@ -1,0 +1,274 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Ago.h"
+#include "FIL.h"
+#include "GAM.h"
+#include "Mat.h"
+#include "IPT.h"
+#include "SVG.h"
+#include "TXT.h"
+#include "GLI/Specif/u_draw.h"
+#include "LDR/Specif/u_script.h"
+#include "LDR/Specif/u_string.h"
+
+struct _JFFTXT_ {
+    int pString;
+    float a3_Pos[3];
+    float xTempSize;
+    unsigned int ulColor;
+    unsigned char ucTransparency;
+    unsigned char bFrozenDisplay;
+    unsigned char bOther;
+    int EffectParameter;
+    unsigned char ucForcedColor;
+    unsigned char DestinationViewport;
+    unsigned char ucDrawThisStringDuringPauseGame;
+    unsigned char ucDrawThisStringDuringPauseInventory;
+    unsigned char ucDrawThisStringDuringSaveGame;
+};
+
+static int TXT_bFirstAlert;
+
+struct _JFFTXT_ g_JFFTXT[200];
+
+#define TXT_M_vAfficheSimple(_stVpt, _String, _x, _y, _z)   \
+    {                                                        \
+        struct _JFFTXT_* _p;                                        \
+        struct _JFFTXT_ _DummyString;                               \
+        _p = &_DummyString;                                  \
+        if (_String) {                                      \
+            _p->pString = (int)(_String);                    \
+            _p->ucTransparency = 255;                        \
+            _p->a3_Pos[0] = (_x);                            \
+            _p->a3_Pos[1] = (_y);                            \
+            _p->a3_Pos[2] = (_z);                            \
+            _p->ulColor = TXT_g_ulDefaultColor;              \
+            _p->bOther = 0;                                  \
+            g_GLI_bForceAAAColor = 0;                        \
+            TXT_g_GettingExtents = 0;                        \
+            TXT_vDrawString((_stVpt), _p);                   \
+            GLI_vEnd2DSpritesWithUVs();                      \
+        }                                                    \
+    }
+
+__inline float MTH_M_xMul(float _xA, float _xB)
+{
+    return _xA * _xB;
+}
+
+static __inline unsigned int TXT_strlen(const char* s)
+{
+    unsigned int n = 0;
+    while (*s++) n++;
+    return n;
+}
+
+__inline char* TXT_strchr(char* s, char c)
+{
+    while (*s && *s != c) s++;
+    return *s ? s : NULL;
+}
+
+__inline void TXT_memcpy(char* d, char* s, unsigned int n)
+{
+    while (n--) *d++ = *s++;
+}
+
+__inline int TXT_atoi(char* s)
+{
+    int n = 0;
+    while (*s) n = n * 10 + (*s++ - '0');
+    return n;
+}
+
+__inline float TXT_fn_fGetCharPixelWidth(unsigned char ucFont, unsigned char cChar, float fSizeW)
+{
+    struct _tdstDefCharacter* p_stDefC = &g_ListOfFonts[ucFont].TabOfCharacter[cChar];
+
+    if (!p_stDefC->ucDef)
+        return 16.0f;
+    return fSizeW * (TXT_g_CurrentWidthRatio * ((float)p_stDefC->uwW * (0.0015625f * (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth)));
+}
+
+__inline float TXT_fn_fGetCharPixelHeight(unsigned char ucFont, unsigned char cChar, float fSizeH)
+{
+    if (!g_ListOfFonts[ucFont].TabOfCharacter[cChar].ucDef)
+        return 66.0f;
+    return fSizeH * (TXT_g_CurrentHeightRatio * ((float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwH * (0.0020833f * (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight))
+                   + TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].wYBaseLine)));
+}
+
+#define RAND_MAX 0x7fffffff
+
+__inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, struct _tdstDefCharacter* p_stDefC)
+{
+    unsigned short i;
+    struct _tdstFont* p_stFont = &g_ListOfFonts[g_ucCurrentNumFont];
+
+    for (i = 0; i < p_stFont->uwNbKerning; i++)
+    {
+        if (p_stFont->TabOfKerningPairsNotNull[i].wFirst == ucFirst && p_stFont->TabOfKerningPairsNotNull[i].wSecond == ucSecond)
+        {
+            if (p_stDefC->uwXBlackBox == 0)
+                return 0.0f;
+            return (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox * (float)p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+        }
+    }
+    return 0.0f;
+}
+
+void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter)
+{
+    struct _JFFTXT_* p;
+    if (StringNumber < 200)
+    {
+
+        p = &g_JFFTXT[StringNumber];
+        p->pString = (int)pszString;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->ucTransparency = ucParameter;
+        p->bFrozenDisplay = 0;
+        p->a3_Pos[0] = p_stPosition->xX;
+        p->a3_Pos[1] = p_stPosition->xY;
+        p->a3_Pos[2] = p_stPosition->xZ;
+        p->bOther = 0;
+        if (ViewportNumber == 0)
+        {
+            p->DestinationViewport = 0xff;
+        }
+        else
+        {
+            p->DestinationViewport = ViewportNumber - 1;
+        }
+    }
+}
+
+void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter)
+{
+    struct _JFFTXT_* p;
+    if (StringNumber < 200)
+    {
+
+        p = &g_JFFTXT[StringNumber];
+        p->pString = (int)pszString;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->ucTransparency = ucParameter;
+        p->bFrozenDisplay = 0;
+        p->a3_Pos[0] = p_stPosition->xX;
+        p->a3_Pos[1] = p_stPosition->xY;
+        p->a3_Pos[2] = p_stPosition->xZ;
+        p->xTempSize = xSize;
+        p->bOther = 0x60;
+        if (ViewportNumber == 0)
+        {
+            p->DestinationViewport = 0xff;
+        }
+        else
+        {
+            p->DestinationViewport = ViewportNumber - 1;
+        }
+    }
+}
+
+void JFFTXT_vAddText(int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter)
+{
+    struct _JFFTXT_* p;
+    if (StringNumber < 200) {
+        p = &g_JFFTXT[StringNumber];
+        p->pString = (int)pszString;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->ucTransparency = ucParameter;
+        p->ucDrawThisStringDuringSaveGame = 1;
+        p->bFrozenDisplay = 0;
+        p->a3_Pos[0] = p_stPosition->xX;
+        p->a3_Pos[1] = p_stPosition->xY;
+        p->a3_Pos[2] = p_stPosition->xZ;
+        p->bOther = 0;
+        p->DestinationViewport = 255;
+    }
+}
+
+void TXT_vSetColor(int StringNumber, unsigned int ulRed, unsigned int ulGreen, unsigned int ulBlue)
+{
+    struct _JFFTXT_* param0;
+    if (StringNumber < 200) {
+        param0 = &g_JFFTXT[StringNumber];
+        param0->ulColor = (ulRed << 16) | (ulGreen << 8) | ulBlue;
+    }
+}
+
+void TXT_vSetTransparence(int StringNumber, unsigned int ulTransparence)
+{
+    struct _JFFTXT_* param0;
+    if (StringNumber < 200) {
+        param0 = &g_JFFTXT[StringNumber];
+        param0->ucTransparency = ulTransparence;
+    }
+}
+
+void TXT_vDoFadeIn(int StringNumber)
+{
+    struct _JFFTXT_* param0;
+    if (StringNumber < 200) {
+        param0 = &g_JFFTXT[StringNumber];
+        param0->bOther = 1;
+        param0->ucTransparency = 1;
+    }
+}
+
+void TXT_vDoFadeOut(int StringNumber)
+{
+    struct _JFFTXT_* param0;
+    if (StringNumber < 200) {
+        param0 = &g_JFFTXT[StringNumber];
+        param0->bOther = 2;
+    }
+}
+
+void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
+{
+    struct _JFFTXT_* param0;
+    if (StringNumber < 200) {
+        param0 = &g_JFFTXT[StringNumber];
+        if (bOnOff)
+            param0->bOther |= 8;
+        else
+            param0->bOther &= ~8;
+    }
+}
+
+void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar)
+{
+    struct _JFFTXT_* p;
+    unsigned char* s;
+
+    if (StringNumber < 200)
+    {
+        p = &g_JFFTXT[StringNumber];
+        if (p->pString != 0)
+        {
+            s = (unsigned char*)p->pString;
+            s += Position;
+            *s = newcar;
+        }
+    }
+}
+
+void TXT_ChangeDefaultColor(float xR, float xG, float xB)
+{
+    TXT_g_ulDefaultColor = (int)(xR * 255.0f) << 16;
+    TXT_g_ulDefaultColor |= (int)(xG * 255.0f) << 8;
+    TXT_g_ulDefaultColor |= (int)(xB * 255.0f);
+}
+
+void fn_vInitFont(void)
+{
+    g_NbFont = 0;
+    g_ucNbFontBitmap = 0;
+    TXT_ChangeDefaultColor(1.0f, 1.0f, 1.0f);
+    TXT_vInit();
+}

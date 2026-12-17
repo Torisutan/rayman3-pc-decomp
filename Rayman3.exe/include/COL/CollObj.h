@@ -13,8 +13,8 @@ struct COL_tdstCollideObject_ {
     short xNbElements;
     short xNbParallelBoxes;
     struct MTH3D_tdstVector_* d_stListOfPoints;
-    int d_xListOfElementsTypes;
-    int d_stListOfElements;
+    short* d_xListOfElementsTypes;
+    void** d_stListOfElements;
     struct COL_tdstOctree_* p_stOctree;
     struct COL_tdstParallelBox_* d_stListOfParallelBoxes;
     float xBoudingSphereRadius;

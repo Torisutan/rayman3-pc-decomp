@@ -25,7 +25,7 @@ struct COL_tdstElementIndexedTriangles_ {
     struct GEO_tdstElementIndexedTriangles_* p_stGeometricElementForVisualisation;
     struct COL_tdstTripledIndex_* d_stListOfFacesEdges;
     struct MTH3D_tdstVector_* d_stListOfEdgesNormals;
-    int d_xListOfEdgesCoeff;
+    float* d_xListOfEdgesCoeff;
     short xNbEdges;
 };
 

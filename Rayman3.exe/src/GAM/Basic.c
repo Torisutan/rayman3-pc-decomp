@@ -1,0 +1,142 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "ERM.h"
+#include "FIL.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "RND.h"
+#include "TXT.h"
+#include "Erm/PrivErm.h"
+#include "LDR/Specif/u_script.h"
+#include "LDR/Specif/u_string.h"
+
+struct stLoadingLevelProperty {
+    unsigned short uwMaskValue;
+    char szScriptTag[2];
+};
+
+static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
+
+struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
+
+char* fn_p_szGetFirstLevelName(void)
+{
+    return g_stEngineStructure.szFirstLevelName;
+}
+
+char* fn_p_szGetNextLevelName(void)
+{
+    return g_stEngineStructure.szNextLevelName;
+}
+
+void fn_vFreeNextLevelName(void)
+{
+    g_stEngineStructure.szNextLevelName[0] = 0;
+}
+
+void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
+{
+    fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);
+}
+
+void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue)
+{
+    if (ulFlag == 0)
+    {
+        if (ucValue == 1)
+            *p_DisplayMode |= 0xFFFFFFFF;
+        else
+            *p_DisplayMode &= 0;
+    }
+    else if (ulFlag == 2)
+    {
+        if (ucValue == 1)
+            *p_DisplayMode |= 1;
+        else
+            *p_DisplayMode &= ~1;
+    }
+    else if (ulFlag == 1)
+    {
+        if (ucValue == 1)
+            *p_DisplayMode |= 2;
+        else
+            *p_DisplayMode &= ~2;
+    }
+    else if (ulFlag == 3)
+    {
+        if (ucValue == 0)
+            *p_DisplayMode |= 0x8000;
+        else
+            *p_DisplayMode &= ~0x8000;
+    }
+    else if (ulFlag == 4)
+    {
+        if (ucValue == 1)
+            *p_DisplayMode |= 0x1000;
+        else
+            *p_DisplayMode &= ~0x1000;
+    }
+    else if (ulFlag == 5)
+    {
+        if (ucValue == 0)
+            *p_DisplayMode |= 4;
+        else
+            *p_DisplayMode &= ~4;
+    }
+    else if (ulFlag == 6)
+    {
+        if (ucValue == 0)
+            *p_DisplayMode |= 0x400000;
+        else
+            *p_DisplayMode &= ~0x400000;
+    }
+}
+
+unsigned char GAM_fn_bIsEngineInFixMode(void)
+{
+    return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
+}
+
+unsigned char GAM_fn_bIsEngineInLevelMode(void)
+{
+    return (GAM_gs_tdeLoadingMode == GAM_eLevelLoading) ? (char)1 : (char)0;
+}
+
+unsigned char GAM_fn_bIsEngineInTransitionMode(void)
+{
+    return GAM_gs_tdeLoadingMode == GAM_eTransitionLoading ? 1 : 0;
+}
+
+void fn_vSetEngineInPaused(void)
+{
+    g_stEngineStructure.bEngineIsInPaused = 1;
+    g_lCurrentFrameSave = HIE_gs_lCurrentFrame;
+    fn_vSaveEngineClock();
+    SND_fn_vPauseSound();
+}
+
+void fn_vResetEngineFromPaused(void)
+{
+    HIE_gs_lCurrentFrame = g_lCurrentFrameSave;
+    g_stEngineStructure.bEngineIsInPaused = 0;
+    fn_vLoadEngineClock();
+    SND_fn_vResumeSound();
+}
+
+unsigned char GAM_fn_bLoadBitmapForAGO(void)
+{
+    return 1;
+}
+
+void fn_vLastDesinitAlwaysStructure(void)
+{
+    fn_vKillAllAlways();
+    if (g_stAlways.ulMaxNumberOfAlways != 0) {
+        g_stAlways.d_stAlwaysEngineObjectInit = NULL;
+        g_stAlways.d_stAlwaysSuperObject = NULL;
+        g_stAlways.d_hAlwaysGenerator = NULL;
+    }
+}

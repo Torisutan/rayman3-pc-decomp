@@ -35,7 +35,7 @@ struct GLD_tdstViewportAttributes_ {
     int iOffsetPosY;
     int p_cVirtualScreen;
     int lPitch;
-    int p_vSpecificToXD;
+    int* p_vSpecificToXD;
     short hDevice;
     short hViewport;
 };

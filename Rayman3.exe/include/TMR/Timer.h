@@ -1,7 +1,19 @@
 #ifndef __TMR_TIMER_H__
 #define __TMR_TIMER_H__
 
-#include "TMR/Timer.h"
+#include "TMR/Struct.h"
+
+struct _stTimerCount;
+
+struct _tdstTimer {
+    short m_wTimerType;
+    short m_wTimerState;
+    struct _stTimerCount m_stTimerCount_InitValue;
+    struct _stTimerCount m_stTimerCount_LastValue;
+    struct _stTimerCount m_stTimerCount_TotalValue;
+    unsigned int m_ulEventId;
+    void (*m_p_fn_vEventCallback)(void);
+};
 
 extern unsigned char g_ucIndex1;
 extern unsigned char g_ucIndex2;
@@ -12,5 +24,12 @@ extern struct _tdstTimer a_stTimerTab[16];
 extern unsigned char g_ucTmrModuleId;
 
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent);
+short TMR_fn_wCreateTimer(short wTimerType);
+short TMR_fn_wReadTimer(short wTimerHandle, struct _stTimerCount* p_stTimerCount);
+short TMR_fn_wResetTimer(short wTimerHandle);
+short TMR_fn_wSetTimerValue(short wTimerHandle, struct _stTimerCount* p_stValue);
+short TMR_fn_wStartTimer(short wTimerHandle);
+short TMR_fn_wWait(unsigned int ulTimeToWait);
+short TMR_fn_wInitLibrary(void);
 
 #endif

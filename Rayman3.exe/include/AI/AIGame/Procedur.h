@@ -7,6 +7,7 @@
 
 struct AI_tdstAIModel_;
 struct AI_tdstMind_;
+struct COL_tdstBoundingSphere_;
 struct GLI_tdstMaterial_;
 struct GMT_tdstGameMaterial_;
 struct MAT_tdstTransformation_;
@@ -40,8 +41,8 @@ struct HIE_tdstSuperObject_ {
     int lLastComputeFrame;
     int lDrawModeMask;
     unsigned int ulFlags;
-    int hVisualBoundingVolume;
-    int hCollideBoundingVolume;
+    struct COL_tdstBoundingSphere_* hVisualBoundingVolume;
+    struct COL_tdstBoundingSphere_* hCollideBoundingVolume;
     struct MTH3D_tdstVector_ stSemiLookAtVector;
     float fTransparenceLevel;
     unsigned int ulOutlineColor;

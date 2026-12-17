@@ -5,6 +5,5 @@
 
 #include "Ino/inomain.h"
 #include "Ino/joyinit.h"
-#include "Ino/joystick.h"
 
 #endif

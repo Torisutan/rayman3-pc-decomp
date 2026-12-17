@@ -9,13 +9,13 @@ struct COL_tdstOctreeNode_ {
     struct MTH3D_tdstVector_ stMinPart;
     struct MTH3D_tdstVector_ stMaxPart;
     struct COL_tdstOctreeNode_** p_pstChildList;
-    int d_xFaceIndexList;
+    short* d_xFaceIndexList;
 };
 
 struct COL_tdstOctree_ {
     struct COL_tdstOctreeNode_* p_stOctreeRoot;
     short xNbFaces;
-    int d_xElementBasesTable;
+    unsigned short* d_xElementBasesTable;
     struct MTH3D_tdstVector_ stMinBoundingBox;
     struct MTH3D_tdstVector_ stMaxBoundingBox;
 };

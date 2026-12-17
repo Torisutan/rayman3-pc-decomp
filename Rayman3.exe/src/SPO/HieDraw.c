@@ -13,8 +13,8 @@
 #include "PO.h"
 #include "SCT.h"
 #include "SPO.h"
+#include "TMR.h"
 #include "TXT.h"
-#include "Tmr.h"
 
 #define HIE_VU_COPY_MATRIX(m_src, m_dst) PS2_ASM_UNPORTED()
 

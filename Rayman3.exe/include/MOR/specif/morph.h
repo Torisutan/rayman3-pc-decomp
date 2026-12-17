@@ -24,7 +24,7 @@ struct MOR_stMorphVector_ {
 
 struct tdstObjectsTableElement_ {
     struct MTH3D_tdstVector_* p_stCustomZoom;
-    int h_Target;
+    struct PO_tdstPhysicalObject_* h_Target;
     unsigned int uwChannelNumber;
     unsigned short wTypeOfTarget;
     unsigned char ucPhoneme;

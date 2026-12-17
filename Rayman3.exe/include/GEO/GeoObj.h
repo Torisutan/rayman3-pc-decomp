@@ -36,7 +36,7 @@ struct GEO_tdstElementIndexedTriangles_ {
     struct ACP_tdst2DUVValues_* d_stListOfElementUV;
     struct GEO_tdstTripledIndex_* d_stListOfFacesEdges;
     struct GEO_tdstTripledIndex_* d_stListOfFacesAdjacent;
-    int d_stListOfIndexUsedByThisElement;
+    short* d_stListOfIndexUsedByThisElement;
     short xNumberOfIndexsUsed;
     short xIndexOfParallelBox;
     unsigned int glDisplayList;
@@ -70,8 +70,8 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;
     int d_dfVertexTransparency;
-    int d_xListOfElementsTypes;
-    int d_stListOfElements;
+    short* d_xListOfElementsTypes;
+    void** d_stListOfElements;
     struct GEO_tdstEdge_* d_stListOfEdges;
     struct GEO_tdstParallelBox_* d_stListOfParallelBoxes;
     unsigned int ulType;

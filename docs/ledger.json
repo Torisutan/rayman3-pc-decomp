@@ -11,6 +11,72 @@
   "len": 9,
   "status": "EXACT"
  },
+ "0043f940": {
+  "name": "MJ_JFFTXT_vAddText",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 93,
+  "status": "EXACT"
+ },
+ "0043f9a0": {
+  "name": "MJ_JFFTXT_vAddText3D",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 98,
+  "status": "EXACT"
+ },
+ "0043fa10": {
+  "name": "JFFTXT_vAddText",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 83,
+  "status": "EXACT"
+ },
+ "0043fa70": {
+  "name": "TXT_vSetColor",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "0043faa0": {
+  "name": "TXT_vSetTransparence",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "0043fac0": {
+  "name": "TXT_vDoFadeIn",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0043fae0": {
+  "name": "TXT_vDoFadeOut",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "0043fb00": {
+  "name": "TXT_vSetFrameMode",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 50,
+  "status": "EXACT"
+ },
+ "0043fc90": {
+  "name": "JFFTXT_vModifyCaracter",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "0043ff60": {
+  "name": "TXT_ChangeDefaultColor",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "00441e10": {
+  "name": "fn_vInitFont",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 40,
+  "status": "EXACT"
+ },
  "00442ee0": {
   "name": "fn_vInitGameLoop",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
@@ -33,6 +99,60 @@
   "name": "fn_vChangeEngineMode",
   "src": "Rayman3.exe/src/GAM/Caps.c",
   "len": 107,
+  "status": "EXACT"
+ },
+ "00444eb0": {
+  "name": "fn_p_szGetFirstLevelName",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00444f90": {
+  "name": "fn_p_szGetNextLevelName",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00444fa0": {
+  "name": "fn_vFreeNextLevelName",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00444fc0": {
+  "name": "fn_vSetDisplayFlag",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00444fe0": {
+  "name": "fn_vSetGLIDisplayFlag",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 217,
+  "status": "EXACT"
+ },
+ "00445420": {
+  "name": "GAM_fn_bIsEngineInFixMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 14,
+  "status": "EXACT"
+ },
+ "00445430": {
+  "name": "GAM_fn_bIsEngineInTransitionMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "00446420": {
+  "name": "fn_vSetEngineInPaused",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "00446440": {
+  "name": "fn_vResetEngineFromPaused",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 27,
   "status": "EXACT"
  },
  "00447600": {
@@ -59,6 +179,48 @@
   "len": 98,
   "status": "EXACT"
  },
+ "0044eaf0": {
+  "name": "GAM_MultiVP_fn_vSetPlayerForViewPort",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 70,
+  "status": "EXACT"
+ },
+ "0044eb80": {
+  "name": "GAM_MultiVP_fn_vSetAspectRatio",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0044ebb0": {
+  "name": "GAM_MultiVP_fn_vInvertViewPorts",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "0044ef40": {
+  "name": "GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 89,
+  "status": "EXACT"
+ },
+ "0044f580": {
+  "name": "GAM_fn_vDestroyGameDeviceAndViewPorts",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0044f5b0": {
+  "name": "fn_vReputGameViewportCamera",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 76,
+  "status": "EXACT"
+ },
+ "0044f900": {
+  "name": "GAM_fn_vActualizeAllGameViewportSize",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 184,
+  "status": "EXACT"
+ },
  "00450d60": {
   "name": "TFMT_vInitTextAfficheStructure",
   "src": "Rayman3.exe/src/GAM/TextFrmt.c",
@@ -75,6 +237,12 @@
   "name": "MC_fn_vSetCharacterInMainCharacterNode",
   "src": "Rayman3.exe/src/GAM/MainChar.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00452db0": {
+  "name": "fn_vLastDesinitAlwaysStructure",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 33,
   "status": "EXACT"
  },
  "00452e30": {
@@ -785,6 +953,12 @@
   "len": 21,
   "status": "EXACT"
  },
+ "00470b50": {
+  "name": "GAM_fn_bIsEngineInLevelMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 15,
+  "status": "EXACT"
+ },
  "004858b0": {
   "name": "fn_hGetNextStateInState",
   "src": "Rayman3.exe/src/GAM/State.c",
@@ -1307,6 +1481,18 @@
   "len": 43,
   "status": "EXACT"
  },
+ "004fcea0": {
+  "name": "GEO_vSetPointOfObject",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 38,
+  "status": "EXACT"
+ },
+ "004fced0": {
+  "name": "GEO_vGetPointOfObject",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 38,
+  "status": "EXACT"
+ },
  "004ffe80": {
   "name": "SECT_fn_hCreateElementLstDNMLights",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -1347,6 +1533,24 @@
   "name": "MOR_fn_vDeletePhysicalObject",
   "src": "Rayman3.exe/src/MOR/specif/dupobjmp.c",
   "len": 105,
+  "status": "EXACT"
+ },
+ "00504080": {
+  "name": "IPO_fn_vLevelReInitRLI",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 92,
+  "status": "EXACT"
+ },
+ "00504400": {
+  "name": "IPO_fn_vFrameInitForRLITables",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 284,
+  "status": "EXACT"
+ },
+ "005049e0": {
+  "name": "IPO_fn_vInternalComputeRLI_Add",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 380,
   "status": "EXACT"
  },
  "0050dd00": {
@@ -1407,12 +1611,6 @@
   "name": "fn_bIsValidObject",
   "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
   "len": 12,
-  "status": "EXACT"
- },
- "0051b3f0": {
-  "name": "SPO_ReinitSuperimposedArray",
-  "src": "Rayman3.exe/src/SPO/Specif/HiePcDrw.c",
-  "len": 72,
   "status": "EXACT"
  },
  "0051b440": {
@@ -1505,10 +1703,34 @@
   "len": 241,
   "status": "EXACT"
  },
- "005556f0": {
-  "name": "COL_xGetElementType",
-  "src": "Rayman3.exe/src/COL/CollObj.c",
-  "len": 17,
+ "00554fe0": {
+  "name": "COL_vGetGameMaterialOfIndexedTriangles",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00555060": {
+  "name": "COL_hGetGameMaterialOfIndexedSphere",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "00555080": {
+  "name": "COL_lGetAlignedBoxNbBoxes",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00555170": {
+  "name": "COL_vGetMinMaxPointOfIndexedAlignedBox",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "005551b0": {
+  "name": "COL_hGetGameMaterialOfIndexedAlignedBox",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 27,
   "status": "EXACT"
  },
  "00555740": {
@@ -1527,12 +1749,6 @@
   "name": "COL_xGetParallelBoxIndexOfElement",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 65,
-  "status": "EXACT"
- },
- "005557f0": {
-  "name": "COL_vGetNormalOfGeometricObjectElement",
-  "src": "Rayman3.exe/src/COL/CollObj.c",
-  "len": 81,
   "status": "EXACT"
  },
  "00555860": {
