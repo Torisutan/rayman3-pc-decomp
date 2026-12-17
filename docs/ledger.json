@@ -2933,6 +2933,12 @@
   "len": 127,
   "status": "EXACT"
  },
+ "004cc1b0": {
+  "name": "fn_p_stJFFTXTSettings",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 264,
+  "status": "EXACT"
+ },
  "004cca30": {
   "name": "fn_p_stSetVSyncWait",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",

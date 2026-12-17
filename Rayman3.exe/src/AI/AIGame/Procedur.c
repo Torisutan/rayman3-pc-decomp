@@ -1222,6 +1222,48 @@ struct tdstNodeInterpret_* fn_p_stCheatCodeProcedure(struct tdstNodeInterpret_* 
     return p_stTree2;
 }
 
+struct tdstNodeInterpret_* fn_p_stJFFTXTSettings(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    unsigned long ulRed;
+    unsigned long ulGreen;
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    int StringNumber;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    StringNumber = stParam.uDummy.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_JffTxt_SetColor:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulRed = stParam.uDummy.uParam.ulValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulGreen = stParam.uDummy.uParam.ulValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetColor(StringNumber, ulRed, ulGreen, stParam.uDummy.uParam.ulValue);
+        return p_stTree;
+    case eProc_JffTxt_SetTransp:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetTransparence(StringNumber, stParam.uDummy.uParam.ulValue);
+        return p_stTree;
+    case eProc_JffTxt_DoFadeIn:
+        TXT_vDoFadeIn(StringNumber);
+        return p_stTree;
+    case eProc_JffTxt_DoFadeOut:
+        TXT_vDoFadeOut(StringNumber);
+        return p_stTree;
+    case eProc_JffTxt_SetFrameMode:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetFrameMode(StringNumber, stParam.uDummy.uParam.ucValue);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSetVSyncWait(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
