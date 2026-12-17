@@ -15,6 +15,58 @@ void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject)
     p_stObject->h_SectInfo = NULL;
 }
 
+void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    struct tdstMSLight_* hLight;
+    struct HIE_tdstSuperObject_* h_SO;
+    struct MTH3D_tdstVector_* p_stPosition;
+
+    fn_vPushAllocModeAccordingToEngineObject(p_stObject);
+
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_SectInfo) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_MapLoaded:
+        p_stObject->h_SectInfo->hCurrentSector = NULL;
+    case OTI_LoadSavedGame:
+    case OTI_ReinitTheMap:
+    case OTI_PlayerDead:
+        if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame))
+        {
+            p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
+            fn_vSectInfoInitForSingleCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stPosition = (struct MTH3D_tdstVector_*)&p_stObject->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3);
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+        }
+        break;
+    case OTI_AlwaysCreated:
+        if (fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame))
+        {
+            p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
+            h_SO = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
+            p_stPosition = (struct MTH3D_tdstVector_*)&h_SO->hGlobalMatrix->stTransformMatrix.stCol_3;
+            fn_vInsertObjectInSectorList(p_stObject->h_SectInfo->hCurrentSector, h_SO);
+            SECT_fn_vSetCharacterPointerInCharacterList(p_stObject->h_SectInfo->hNodeInSector, h_SO);
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
+            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+            hLight = h_SO->hLinkedObject.p_stCharacter->h_MSLight;
+            if (hLight)
+                SECT_fn_vSetHandleOfLightsInDNMLightsList(fn_hMSLightGetLightNodeInSector(hLight), fn_p_stMSLightGetLight(hLight));
+        }
+        break;
+    }
+
+    GAM_fn_vPopAllocMode();
+}
+
 void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {

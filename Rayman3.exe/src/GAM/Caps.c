@@ -20,6 +20,27 @@ void fn_vSubCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int _ub
     p_stStandardGame->ubf32Capabilities -= p_stStandardGame->ubf32Capabilities & _ubf32Capabilities;
 }
 
+void fn_vChangeCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities, int lValue)
+{
+    switch (lValue)
+    {
+    case 0:
+    case 2:
+        _p_stObject->h_StandardGame->ubf32Capabilities |= _ubf32Capabilities;
+        break;
+    case 1:
+    case 3:
+        _p_stObject->h_StandardGame->ubf32Capabilities = _ubf32Capabilities;
+        break;
+    case 4:
+        _p_stObject->h_StandardGame->ubf32Capabilities -= _p_stObject->h_StandardGame->ubf32Capabilities & _ubf32Capabilities;
+        break;
+    case 5:
+        _p_stObject->h_StandardGame->ubf32Capabilities = 0;
+        break;
+    }
+}
+
 void fn_vChangeEngineMode(unsigned char eNewMode)
 {
     if (g_stEngineStructure.eEngineMode == 0)

@@ -267,6 +267,57 @@ struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 
 struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
+void fn_StateConstructor(struct LinkActorType_* p_link)
+{
+    float xTemp;
+    struct MTH3D_tdstVector_* vPointCP_K;
+    struct MTH3D_tdstVector_* vPointK;
+    unsigned char cp_2;
+    unsigned char k;
+
+    switch (p_link->State) {
+    case LS_CheckCollision:
+        *(int*)&p_link->a_Cutpoint[1].Position.xX = *(int*)&p_link->a_Cutpoint[2].Position.xX;
+        *(int*)&p_link->a_Cutpoint[1].Position.xY = *(int*)&p_link->a_Cutpoint[2].Position.xY;
+        *(int*)&p_link->a_Cutpoint[1].Position.xZ = *(int*)&p_link->a_Cutpoint[2].Position.xZ;
+        vPointK = &p_link->a_Cutpoint[1].Position;
+        AGO_vAddParticle(45, vPointK, vPointK, hVisualMaterial[p_link->ui_Material], 4.0f);
+        break;
+    case LS_Launch:
+        p_link->ulInitTime = p_link->ulPrevFrameTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        ((tdstRawVector*)&p_link->a_Cutpoint[2].Position)->xX = ((tdstRawVector*)&p_link->a_Cutpoint[0].Position)->xX;
+        ((tdstRawVector*)&p_link->a_Cutpoint[2].Position)->xY = ((tdstRawVector*)&p_link->a_Cutpoint[0].Position)->xY;
+        ((tdstRawVector*)&p_link->a_Cutpoint[2].Position)->xZ = ((tdstRawVector*)&p_link->a_Cutpoint[0].Position)->xZ;
+        break;
+    case LS_Unlaunch:
+        p_link->ulInitTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        break;
+    case LS_Destroying:
+        p_link->ulInitTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        cp_2 = p_link->ui_CutPointNb / 2;
+        for (k = 0; k < cp_2; k++) {
+            vPointK = &p_link->a_Cutpoint[k].Position;
+            vPointCP_K = &p_link->a_Cutpoint[p_link->ui_CutPointNb - 1 - k].Position;
+            xTemp = vPointK->xX;
+            vPointK->xX = vPointCP_K->xX;
+            vPointCP_K->xX = xTemp;
+            xTemp = vPointK->xY;
+            vPointK->xY = vPointCP_K->xY;
+            vPointCP_K->xY = xTemp;
+            xTemp = vPointK->xZ;
+            vPointK->xZ = vPointCP_K->xZ;
+            vPointCP_K->xZ = xTemp;
+        }
+        break;
+    case LS_Sleep:
+        fn_NetSendEvent(p_link, (enum LinkNetEventType_)0x6a, 0, &vNullVector, 0.0f);
+        p_link->iLinkID = -1;
+        p_link->p_GhostLinkSPO = 0;
+        p_link->p_LinkSPO = 0;
+        break;
+    }
+}
+
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     *(int*)&g_stCollideParameterPoint.xX = *(int*)&p_vPoint->xX; *(int*)&g_stCollideParameterPoint.xY = *(int*)&p_vPoint->xY; *(int*)&g_stCollideParameterPoint.xZ = *(int*)&p_vPoint->xZ;

@@ -126,6 +126,27 @@ void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, f
         *(float*)((char*)&_hCollSet->stColliderInfo.a_xColliderReals[0] + o) = _xReal;
 }
 
+struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj)
+{
+    struct tdstCollSet_* hCollSet = hSuperObj->hLinkedObject.p_stCharacter->h_CollSet;
+
+    if (!hCollSet)
+        return NULL;
+
+    switch (ucZoneType)
+    {
+    case 0:
+        return hCollSet->hZddList;
+    case 2:
+        return hCollSet->hZdeList;
+    case 1:
+        return hCollSet->hZdmList;
+    case 3:
+        return hCollSet->hZdrList;
+    }
+    return NULL;
+}
+
 unsigned char CS_fn_ucGetCharacterPriority(struct tdstCollSet_* _hCollSet)
 {
     return _hCollSet->ucCharacterPriority;
@@ -273,6 +294,57 @@ void fn_vCorrectAllActivationLists(struct tdstEngineObject_* _p_stObject)
             Erm_fn_ClearLastError(0);
         }
     }
+}
+
+void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, struct tdstZoneSetList_* _hCurrentZoneSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        _hCollSet->hZddCurrentActivation = _hCurrentZoneSet;
+        break;
+    case 3:
+        _hCollSet->hZdrCurrentActivation = _hCurrentZoneSet;
+        break;
+    case 2:
+        _hCollSet->hZdeCurrentActivation = _hCurrentZoneSet;
+        break;
+    case 1:
+        _hCollSet->hZdmCurrentActivation = _hCurrentZoneSet;
+        break;
+    }
+}
+
+struct tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->hZddCurrentActivation;
+    case 3:
+        return _hCollSet->hZdrCurrentActivation;
+    case 2:
+        return _hCollSet->hZdeCurrentActivation;
+    case 1:
+        return _hCollSet->hZdmCurrentActivation;
+    }
+    return NULL;
+}
+
+unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->ulFBZddPriviligedZones;
+    case 3:
+        return _hCollSet->ulFBZdrPriviligedZones;
+    case 2:
+        return _hCollSet->ulFBZdePriviligedZones;
+    case 1:
+        return _hCollSet->ulFBZdmPriviligedZones;
+    }
+    return 0;
 }
 
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex)

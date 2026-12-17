@@ -6,6 +6,40 @@
 #include "IPT.h"
 #include "AIMacros.h"
 
+int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int ulCapability, int lValue)
+{
+    struct WP_tdstArc_* param0;
+
+    if (hListOfArc && hNode)
+    {
+        for (param0 = hListOfArc->m_hArc.hFirstElementDyn; param0; param0 = param0->hNextBrotherDyn)
+        {
+            if (param0->m_hNode == hNode)
+            {
+                switch (lValue)
+                {
+                    case 0:
+                    case 2:
+                        param0->m_ulCapability |= ulCapability;
+                        break;
+                    case 1:
+                    case 3:
+                        param0->m_ulCapability = ulCapability;
+                        break;
+                    case 4:
+                        param0->m_ulCapability &= ~ulCapability;
+                        break;
+                    case 5:
+                        param0->m_ulCapability = 0;
+                        break;
+                }
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
 int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int* p_ulCapability)
 {
     struct WP_tdstArc_* hElement;

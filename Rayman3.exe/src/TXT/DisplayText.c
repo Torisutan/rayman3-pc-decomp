@@ -249,6 +249,78 @@ void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
     }
 }
 
+void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter)
+{
+    struct _JFFTXT_* p;
+    if (StringNumber < 200) {
+        p = &g_JFFTXT[StringNumber];
+        switch (ID) {
+        case 0:
+            p->ucTransparency = (int)xParameter;
+            break;
+        case 2:
+            p->bOther = 1;
+            if (!p->ucTransparency) {
+                p->ucTransparency = 1;
+            }
+            break;
+        case 3:
+            p->bOther = 2;
+            break;
+        case 4:
+            p->a3_Pos[2] = xParameter;
+            break;
+        case 5:
+            if ((int)xParameter == 0) {
+                p->bOther &= ~4;
+                break;
+            }
+            else {
+                p->bOther |= 4;
+                p->EffectParameter = (int)xParameter;
+            }
+            break;
+        case 6:
+            if (xParameter == 1.0f) {
+                p->bOther |= 8;
+            }
+            else {
+                p->bOther &= ~8;
+            }
+            break;
+        case 7:
+            switch ((int)xParameter) {
+            case 0:
+                p->bOther &= ~0x10;
+                p->ucForcedColor = 0;
+                break;
+            case 1:
+                p->bOther |= 0x10;
+                p->ucForcedColor = 1;
+                break;
+            case 2:
+                p->bOther |= 0x10;
+                p->ucForcedColor = 2;
+                break;
+            case 3:
+                p->bOther |= 0x10;
+                p->ucForcedColor = 3;
+                break;
+            }
+            break;
+        case 8:
+            switch ((int)xParameter) {
+            case 0:
+                p->bOther &= ~0x80;
+                break;
+            case 1:
+                p->bOther |= 0x80;
+            }
+            break;
+        }
+    }
+}
+
 void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar)
 {
     struct _JFFTXT_* p;

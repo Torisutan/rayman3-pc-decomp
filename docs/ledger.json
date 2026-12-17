@@ -89,6 +89,12 @@
   "len": 50,
   "status": "EXACT"
  },
+ "0043fb40": {
+  "name": "JFFTXT_vExtendText",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 332,
+  "status": "EXACT"
+ },
  "0043fc90": {
   "name": "JFFTXT_vModifyCaracter",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -791,6 +797,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0045e000": {
+  "name": "fn_vSectInfoInit",
+  "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
+  "len": 392,
+  "status": "EXACT"
+ },
  "0045e190": {
   "name": "fn_vSectInfoDesinit",
   "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
@@ -1295,6 +1307,12 @@
   "len": 32,
   "status": "EXACT"
  },
+ "00462410": {
+  "name": "CS_fn_hGetZdxList",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 72,
+  "status": "EXACT"
+ },
  "004624e0": {
   "name": "CS_fn_ucGetCharacterPriority",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -1407,6 +1425,24 @@
   "name": "fn_vCorrectAllActivationLists",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
   "len": 204,
+  "status": "EXACT"
+ },
+ "00462770": {
+  "name": "fn_vSetCurrentZoneSetOfType",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 88,
+  "status": "EXACT"
+ },
+ "004627d0": {
+  "name": "fn_hGetCurrentZoneSetOfType",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "00462820": {
+  "name": "CS_fn_ulGetPrivilegedActivationZoneInCollSet",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 72,
   "status": "EXACT"
  },
  "00462970": {
@@ -3053,6 +3089,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "004e05d0": {
+  "name": "fn_ulSizeOfDsgVar",
+  "src": "Rayman3.exe/src/AI/AIBase/Getset.c",
+  "len": 228,
+  "status": "EXACT"
+ },
  "004e06c0": {
   "name": "fn_ucGetDsgVarFloat",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
@@ -3347,6 +3389,12 @@
   "len": 43,
   "status": "EXACT"
  },
+ "004e1d20": {
+  "name": "WPARCLST_fn_lChangeCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WParc.c",
+  "len": 132,
+  "status": "EXACT"
+ },
  "004e1db0": {
   "name": "WPARCLST_fn_lGetCapabilities",
   "src": "Rayman3.exe/src/AI/AIBase/WParc.c",
@@ -3459,6 +3507,12 @@
   "name": "fn_p_fn_pGetMetaActionFunctionPtr",
   "src": "Rayman3.exe/src/AI/AIGame/ConvAct.c",
   "len": 15,
+  "status": "EXACT"
+ },
+ "004e6f50": {
+  "name": "fn_StateConstructor",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 312,
   "status": "EXACT"
  },
  "004e70c0": {
@@ -4959,6 +5013,12 @@
   "name": "fn_vSubCapabilities",
   "src": "Rayman3.exe/src/GAM/Caps.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "00590010": {
+  "name": "fn_vChangeCapabilities",
+  "src": "Rayman3.exe/src/GAM/Caps.c",
+  "len": 112,
   "status": "EXACT"
  },
  "00595500": {
