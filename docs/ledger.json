@@ -593,6 +593,12 @@
   "len": 22,
   "status": "EXACT"
  },
+ "0045d080": {
+  "name": "fn_otFindFamilyTypeOfFamilyTypeName",
+  "src": "Rayman3.exe/src/GAM/ObjType.c",
+  "len": 56,
+  "status": "EXACT"
+ },
  "0045d0c0": {
   "name": "fn_ucFindPersonalIdOfPersonalType",
   "src": "Rayman3.exe/src/GAM/ObjType.c",
@@ -777,6 +783,12 @@
   "name": "CAM_fn_vResetArrayOfTransparentSuperObject",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 40,
+  "status": "EXACT"
+ },
+ "00460440": {
+  "name": "CAM_fn_vRestoreTransparencyOnSuperObject",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 57,
   "status": "EXACT"
  },
  "004604a0": {
@@ -3369,6 +3381,12 @@
   "name": "fn_hSearchAnElementInList",
   "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
   "len": 50,
+  "status": "EXACT"
+ },
+ "0058f050": {
+  "name": "SAI_fn_bFreeAnElementFromList",
+  "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
+  "len": 101,
   "status": "EXACT"
  },
  "0058f420": {

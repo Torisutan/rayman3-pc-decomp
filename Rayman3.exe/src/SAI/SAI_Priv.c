@@ -24,6 +24,37 @@ struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStru
     return NULL;
 }
 
+unsigned char SAI_fn_bFreeAnElementFromList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_stData, unsigned short eUserFlags)
+{
+    struct SAI_tdstListEntry_* p_stPreviousListEntry = NULL;
+    struct SAI_tdstListEntry_* p_stListEntry = p_stInternalStructure->p_stFirstEntry;
+    unsigned char bFound = 0;
+
+    eUserFlags = SAI_fn_eVerifyFlags(eUserFlags);
+
+    while (p_stListEntry != NULL)
+    {
+        if ((void*)p_stListEntry->p_vDataPointer == p_stData && (p_stListEntry->eFlags & 0x3ff) == eUserFlags)
+        {
+            bFound = 1;
+            break;
+        }
+        p_stPreviousListEntry = p_stListEntry;
+        p_stListEntry = p_stListEntry->p_stNextEntry;
+    }
+
+    if (bFound)
+    {
+        if (p_stPreviousListEntry) p_stPreviousListEntry->p_stNextEntry = p_stListEntry->p_stNextEntry;
+        else p_stInternalStructure->p_stFirstEntry = p_stListEntry->p_stNextEntry;
+
+        if (p_stListEntry->p_stNextEntry == NULL)
+            p_stInternalStructure->p_stLastEntry = p_stPreviousListEntry;
+    }
+
+    return bFound;
+}
+
 unsigned char SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_* p_stInternalStructure, unsigned short eUserFlags)
 {
     struct SAI_tdstListEntry_* hListEntry;

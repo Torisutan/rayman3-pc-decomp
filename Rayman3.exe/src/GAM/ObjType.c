@@ -13,6 +13,21 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
+int fn_otFindFamilyTypeOfFamilyTypeName(char* szType)
+{
+    int otType = -1;
+    unsigned int i = 0;
+    struct tdstObjectTypeElement_* hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn;
+
+    while (hHandleToObjectTypeElement) {
+        if (!strcasecmp(szType, (char*)hHandleToObjectTypeElement->szName))
+            otType = i;
+        hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn;
+        i++;
+    }
+    return otType;
+}
+
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;

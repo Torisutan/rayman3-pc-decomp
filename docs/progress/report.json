@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6612,
+"fuzzyMatchPercent": 3.6622,
 "totalCode": "1198469",
-"matchedCode": "37162",
-"matchedCodePercent": 3.1008,
+"matchedCode": "37376",
+"matchedCodePercent": 3.1186,
 "totalFunctions": 5430,
-"matchedFunctions": 534,
-"matchedFunctionsPercent": 9.8343,
+"matchedFunctions": 537,
+"matchedFunctionsPercent": 9.8895,
 "completeCode": "0",
 "totalUnits": 109,
 "completeUnits": 109
@@ -2128,13 +2128,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "854",
-"matchedCode": "854",
+"totalCode": "911",
+"matchedCode": "911",
 "matchedCodePercent": 100.0,
-"totalFunctions": 16,
-"matchedFunctions": 16,
+"totalFunctions": 17,
+"matchedFunctions": 17,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "854"
+"completeCode": "911"
 },
 "functions": [
 {
@@ -2214,6 +2214,12 @@
 "size": "40",
 "fuzzyMatchPercent": 100.0,
 "address": "4588336"
+},
+{
+"name": "CAM_fn_vRestoreTransparencyOnSuperObject",
+"size": "57",
+"fuzzyMatchPercent": 100.0,
+"address": "4588608"
 },
 {
 "name": "CAM_fn_vSetMirrorFlag",
@@ -2953,13 +2959,13 @@
 "name": "Rayman3.exe/src/GAM/ObjType.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "73",
-"matchedCode": "73",
+"totalCode": "129",
+"matchedCode": "129",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "73"
+"completeCode": "129"
 },
 "functions": [
 {
@@ -2967,6 +2973,12 @@
 "size": "22",
 "fuzzyMatchPercent": 100.0,
 "address": "4575328"
+},
+{
+"name": "fn_otFindFamilyTypeOfFamilyTypeName",
+"size": "56",
+"fuzzyMatchPercent": 100.0,
+"address": "4575360"
 },
 {
 "name": "fn_ucFindPersonalIdOfPersonalType",
@@ -4225,13 +4237,13 @@
 "name": "Rayman3.exe/src/SAI/SAI_Priv.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "97",
-"matchedCode": "97",
+"totalCode": "198",
+"matchedCode": "198",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "97"
+"completeCode": "198"
 },
 "functions": [
 {
@@ -4239,6 +4251,12 @@
 "size": "50",
 "fuzzyMatchPercent": 100.0,
 "address": "5828624"
+},
+{
+"name": "SAI_fn_bFreeAnElementFromList",
+"size": "101",
+"fuzzyMatchPercent": 100.0,
+"address": "5828688"
 },
 {
 "name": "SAI_fn_bInitAllTableWhen",
@@ -4854,11 +4872,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.5783,
-"totalCode": "1161307",
+"fuzzyMatchPercent": 0.561,
+"totalCode": "1161093",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4896,
+"totalFunctions": 4893,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -15233,12 +15251,6 @@
 "address": "4575248"
 },
 {
-"name": "FUN_0045d080",
-"size": "56",
-"fuzzyMatchPercent": 92.8571,
-"address": "4575360"
-},
-{
 "name": "FUN_0045d130",
 "size": "62",
 "fuzzyMatchPercent": 0.0,
@@ -15585,12 +15597,6 @@
 "size": "223",
 "fuzzyMatchPercent": 0.0,
 "address": "4588384"
-},
-{
-"name": "FUN_00460440",
-"size": "57",
-"fuzzyMatchPercent": 92.9825,
-"address": "4588608"
 },
 {
 "name": "FUN_004604e0",
@@ -33183,12 +33189,6 @@
 "size": "56",
 "fuzzyMatchPercent": 0.0,
 "address": "5828400"
-},
-{
-"name": "FUN_0058f050",
-"size": "101",
-"fuzzyMatchPercent": 96.0396,
-"address": "5828688"
 },
 {
 "name": "FUN_0058f0c0",

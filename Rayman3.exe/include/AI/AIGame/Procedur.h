@@ -56,6 +56,16 @@ struct HIE_tdstSuperObject_ {
     unsigned char xTransition;
 };
 
+static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_* _hSprObj, long _lDrawMask)
+{
+    _hSprObj->lDrawModeMask = _lDrawMask;
+}
+
+static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_* _hSuperObj, float _fTransparenceLevel)
+{
+    _hSuperObj->fTransparenceLevel = _fTransparenceLevel;
+}
+
 struct _tdstCheapCharacter {
     struct MTH4D_tdstVector_ stPosition;
     struct MTH4D_tdstVector_ stDirection;

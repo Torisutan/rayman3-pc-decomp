@@ -147,6 +147,23 @@ void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo
     }
 }
 
+void CAM_fn_vRestoreTransparencyOnSuperObject(struct tdstCineinfo_* _hCineinfo)
+{
+    struct tdstTransparentSuperObjectForCamera_* p_stTransparent;
+    struct tdstTransparentSuperObjectForCamera_* p_stLast;
+
+    p_stTransparent = _hCineinfo->a10_stTransparentSuperObjectForCamera;
+    p_stLast = p_stTransparent + _hCineinfo->xNumberOfTransparentSuperObjectForCamera;
+    for (; p_stTransparent < p_stLast; p_stTransparent++)
+    {
+        if (p_stTransparent->hSuperObject)
+        {
+            HIE_fn_vSetSuperObjectDrawMask(p_stTransparent->hSuperObject, p_stTransparent->lInitialDrawMask);
+            HIE_fn_vSetSuperObjectTransparenceLevel(p_stTransparent->hSuperObject, p_stTransparent->fInitialTransparenceLevel);
+        }
+    }
+}
+
 void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
 {
     _hCineinfo->bCameraIsMirrored = _bFlag;
