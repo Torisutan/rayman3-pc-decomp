@@ -12,7 +12,7 @@ public headers per module with an umbrella header, private headers beside the so
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
-| GAM | 257 | 15,855 |
+| GAM | 258 | 15,863 |
 | AI | 109 | 9,799 |
 | Ago | 26 | 3,985 |
 | GEO | 21 | 3,187 |
@@ -27,8 +27,8 @@ public headers per module with an umbrella header, private headers beside the so
 | SAI | 11 | 642 |
 | RND | 3 | 279 |
 | Erm | 2 | 253 |
-| GMT | 11 | 249 |
 | MNC | 5 | 244 |
+| GMT | 10 | 241 |
 | MOR | 3 | 180 |
 | ISI | 4 | 172 |
 | Mat | 2 | 137 |

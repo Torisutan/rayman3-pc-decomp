@@ -54,8 +54,8 @@
   "status": "EXACT"
  },
  "0043e700": {
-  "name": "GMT_fn_hGetCollideMaterial",
-  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "name": "MC_fn_hGetCharacterInMainCharacterNode",
+  "src": "Rayman3.exe/src/GAM/MainChar.c",
   "len": 8,
   "status": "EXACT"
  },
@@ -1404,8 +1404,8 @@
   "status": "EXACT"
  },
  "00461a00": {
-  "name": "fn_ulBrainSizeOf",
-  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "name": "fn_ulMSWaySizeOf",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
   "len": 6,
   "status": "EXACT"
  },
@@ -4212,8 +4212,8 @@
   "status": "EXACT"
  },
  "004e93d0": {
-  "name": "fn_p_stGcResetToIpl",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "name": "LNK_fn_p_SetLag",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
   "len": 5,
   "status": "EXACT"
  },

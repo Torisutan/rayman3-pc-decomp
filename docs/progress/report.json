@@ -3061,15 +3061,21 @@
 "name": "Rayman3.exe/src/GAM/MainChar.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "112",
-"matchedCode": "112",
+"totalCode": "120",
+"matchedCode": "120",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 2,
+"matchedFunctions": 2,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "112"
+"completeCode": "120"
 },
 "functions": [
+{
+"name": "MC_fn_hGetCharacterInMainCharacterNode",
+"size": "8",
+"fuzzyMatchPercent": 100.0,
+"address": "4450048"
+},
 {
 "name": "fn_bGetVectorFromPhonem",
 "size": "112",
@@ -3913,13 +3919,13 @@
 "name": "Rayman3.exe/src/GMT/GmtFunc.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "249",
-"matchedCode": "249",
+"totalCode": "241",
+"matchedCode": "241",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "249"
+"completeCode": "241"
 },
 "functions": [
 {
@@ -3933,12 +3939,6 @@
 "size": "24",
 "fuzzyMatchPercent": 100.0,
 "address": "4450000"
-},
-{
-"name": "GMT_fn_hGetCollideMaterial",
-"size": "8",
-"fuzzyMatchPercent": 100.0,
-"address": "4450048"
 },
 {
 "name": "GMT_fn_xTestCollideIdentifierTypeOfGameMaterial",
