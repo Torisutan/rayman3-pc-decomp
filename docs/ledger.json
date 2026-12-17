@@ -2699,6 +2699,30 @@
   "len": 22,
   "status": "EXACT"
  },
+ "004e0750": {
+  "name": "fn_ucGetDsgVarSoundEvent",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "004e0770": {
+  "name": "fn_ucGetDsgVarLight",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "004e0790": {
+  "name": "fn_ucGetDsgVarSuperObject",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "004e07b0": {
+  "name": "fn_ucGetDsgVarSOLinks",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "004e07d0": {
   "name": "fn_ucGetDsgVarVector",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",

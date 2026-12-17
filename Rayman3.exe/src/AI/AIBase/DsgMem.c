@@ -19,6 +19,58 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
+unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct _SND_tdstBlockEvent* hEntryElement;
+    int eType;
+    hEntryElement = *(struct _SND_tdstBlockEvent**)pMyVarAddr;
+    eType = E_vt_SoundEvent;
+    p_stGetSetParam->uDummy.uParam.pSoundEvent = hEntryElement;
+    p_stGetSetParam->eType = eType;
+    if (hEntryElement == NULL)
+        return 0;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct GLI_tdstLight_* hEntryElement;
+    int eType;
+    hEntryElement = *(struct GLI_tdstLight_**)pMyVarAddr;
+    eType = E_vt_Light;
+    p_stGetSetParam->uDummy.uParam.p_stLight = hEntryElement;
+    p_stGetSetParam->eType = eType;
+    if (hEntryElement == NULL)
+        return 0;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct HIE_tdstSuperObject_* hSuperObject;
+    int eType;
+    hSuperObject = *(struct HIE_tdstSuperObject_**)pMyVarAddr;
+    eType = E_vt_SuperObject;
+    p_stGetSetParam->uDummy.uParam.hSuperObject = hSuperObject;
+    p_stGetSetParam->eType = eType;
+    if (hSuperObject == NULL)
+        return 0;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct tdstSuperObjectLinks_* hSOL;
+    int eType;
+    hSOL = *(struct tdstSuperObjectLinks_**)pMyVarAddr;
+    eType = E_vt_SOLinks;
+    p_stGetSetParam->uDummy.uParam.hSOLinks = hSOL;
+    p_stGetSetParam->eType = eType;
+    if (hSOL == NULL)
+        return 0;
+    return 1;
+}
+
 unsigned char fn_ucGetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     unsigned int* pSrc = (unsigned int*)pMyVarAddr;
