@@ -1367,6 +1367,12 @@
   "len": 20,
   "status": "EXACT"
  },
+ "0049dd30": {
+  "name": "AGO_vDestroyAllParts",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 106,
+  "status": "EXACT"
+ },
  "0049de20": {
   "name": "AGO_vSetGauge",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -1377,6 +1383,36 @@
   "name": "AGO_vSetIcon",
   "src": "Rayman3.exe/src/Ago/AGO.c",
   "len": 244,
+  "status": "EXACT"
+ },
+ "004a0c90": {
+  "name": "CreateType72AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 204,
+  "status": "EXACT"
+ },
+ "004a0d60": {
+  "name": "CreateType52AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 287,
+  "status": "EXACT"
+ },
+ "004a1460": {
+  "name": "CreateType21AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 281,
+  "status": "EXACT"
+ },
+ "004a15f0": {
+  "name": "CreateType65AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 132,
+  "status": "EXACT"
+ },
+ "004a26d0": {
+  "name": "CreateType13AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 189,
   "status": "EXACT"
  },
  "004a78c0": {

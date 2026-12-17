@@ -8,6 +8,8 @@ struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 struct MTH4D_tdstVector_;
 
+#define FLOAT_RANGED_RANDOM(x, y) ((x) + ((float)rand() / (float)RAND_MAX) * ((y) - (x)))
+
 extern struct GLI_tdstMaterial_* hVisualMaterial[3];
 extern unsigned int AGO_G_CurrentVU1Frame;
 extern float AGO_G_fCurrentTime;
