@@ -2639,6 +2639,12 @@
   "len": 40,
   "status": "EXACT"
  },
+ "004df1b0": {
+  "name": "fn_p_stEvalTree",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "004df4f0": {
   "name": "fn_ucIntelligenceScheduleEngine",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
