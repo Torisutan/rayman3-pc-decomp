@@ -21,6 +21,36 @@ void fn_vSetNextStateInState(struct tdstState_* h_State, struct tdstState_* h_Ne
     h_State->h_NextState = h_NextState;
 }
 
+void fn_vSetRepeatAnimationInState(struct tdstState_* h_State, unsigned char ucRepeatAnimation)
+{
+    h_State->ucRepeatAnimation = ucRepeatAnimation;
+}
+
+signed char fn_scGetSpeedInState(struct tdstState_* h_State)
+{
+    return h_State->scSpeedAnim;
+}
+
+void fn_vSetSpeedInState(struct tdstState_* h_State, signed char scSpeedAnim)
+{
+    h_State->scSpeedAnim = scSpeedAnim;
+}
+
+int fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
+{
+    return h_State->h_LinkedMechanicsIdCard;
+}
+
+struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transition)
+{
+    return h_Transition->h_StateToGo;
+}
+
+unsigned char fn_ucGetLinkingTypeInTransition(struct tdstTransition_* h_Transition)
+{
+    return h_Transition->ucLinkingType;
+}
+
 void fn_h_TmpStateFree(struct tdstState_* h_State)
 {
     extern void HMU_fn_vFree(void*, int);

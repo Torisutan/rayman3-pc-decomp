@@ -55,6 +55,7 @@ struct tdstSubAnimInUse_ {
 };
 
 struct tdstSubAnim_ {
+    struct tdstSubAnim_* hNextBrotherSLk;
     struct tdstAnim3d_* p_stSubAnim;
 };
 

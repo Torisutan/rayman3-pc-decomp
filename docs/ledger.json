@@ -263,6 +263,24 @@
   "len": 98,
   "status": "EXACT"
  },
+ "0044e980": {
+  "name": "fn_vDesinitFamilyStructureForPriority",
+  "src": "Rayman3.exe/src/GAM/Family.c",
+  "len": 109,
+  "status": "EXACT"
+ },
+ "0044e9f0": {
+  "name": "fn_vGetBoundingVolumeOfFamily",
+  "src": "Rayman3.exe/src/GAM/Family.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "0044ea20": {
+  "name": "fn_bGetFamilyProperty",
+  "src": "Rayman3.exe/src/GAM/Family.c",
+  "len": 14,
+  "status": "EXACT"
+ },
  "0044eaf0": {
   "name": "GAM_MultiVP_fn_vSetPlayerForViewPort",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
@@ -318,8 +336,8 @@
   "status": "EXACT"
  },
  "00452d90": {
-  "name": "MC_fn_vSetCharacterInMainCharacterNode",
-  "src": "Rayman3.exe/src/GAM/MainChar.c",
+  "name": "fn_vSetAnimInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
   "len": 12,
   "status": "EXACT"
  },
@@ -756,8 +774,8 @@
   "status": "EXACT"
  },
  "004612b0": {
-  "name": "fn_vGetBoundingVolumeOfFamily",
-  "src": "Rayman3.exe/src/GAM/Family.c",
+  "name": "fn_p_stMSLightGetLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
   "len": 8,
   "status": "EXACT"
  },
@@ -1271,6 +1289,48 @@
   "len": 192,
   "status": "EXACT"
  },
+ "00469590": {
+  "name": "fn_hGetNextStateInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "004695a0": {
+  "name": "fn_vSetNextStateInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "004695b0": {
+  "name": "fn_vSetRepeatAnimationInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "004695c0": {
+  "name": "fn_scGetSpeedInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "004695d0": {
+  "name": "fn_vSetSpeedInState",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "004695e0": {
+  "name": "fn_hGetStateMechanicsIdCard",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00469600": {
+  "name": "fn_ucGetLinkingTypeInTransition",
+  "src": "Rayman3.exe/src/GAM/State.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "00469720": {
   "name": "GAM_fn_bIsMovedOne",
   "src": "Rayman3.exe/src/GAM/SOL.c",
@@ -1331,6 +1391,30 @@
   "len": 56,
   "status": "EXACT"
  },
+ "0046a790": {
+  "name": "fn_vCopyObjectFromObjectTabletoAnother",
+  "src": "Rayman3.exe/src/GAM/ObjsTbls.c",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "0046a7d0": {
+  "name": "fn_uwGetObjectTableNumberOfelements",
+  "src": "Rayman3.exe/src/GAM/ObjsTbls.c",
+  "len": 17,
+  "status": "EXACT"
+ },
+ "0046a7f0": {
+  "name": "fn_vReInitObjectTable",
+  "src": "Rayman3.exe/src/GAM/ObjsTbls.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0046a820": {
+  "name": "fn_bObjectTableHasZde",
+  "src": "Rayman3.exe/src/GAM/ObjsTbls.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "0046ade0": {
   "name": "fn_v_ExpandQuat",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_int.c",
@@ -1355,6 +1439,12 @@
   "len": 25,
   "status": "EXACT"
  },
+ "0046b0b0": {
+  "name": "fn_bGetVectorFromPhonem",
+  "src": "Rayman3.exe/src/GAM/MainChar.c",
+  "len": 112,
+  "status": "EXACT"
+ },
  "0046e880": {
   "name": "fn_vSetStereoGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/SoundMenu2D.c",
@@ -1365,18 +1455,6 @@
   "name": "GAM_fn_bIsEngineInLevelMode",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 15,
-  "status": "EXACT"
- },
- "004858b0": {
-  "name": "fn_hGetNextStateInState",
-  "src": "Rayman3.exe/src/GAM/State.c",
-  "len": 8,
-  "status": "EXACT"
- },
- "004858c0": {
-  "name": "fn_vSetNextStateInState",
-  "src": "Rayman3.exe/src/GAM/State.c",
-  "len": 12,
   "status": "EXACT"
  },
  "004859f0": {
@@ -2399,6 +2477,18 @@
   "len": 24,
   "status": "EXACT"
  },
+ "004ffdd0": {
+  "name": "SECT_fn_vGetMinPointInBorder",
+  "src": "Rayman3.exe/src/SHW/ShadDraw.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "004ffdf0": {
+  "name": "SECT_fn_vGetMaxPointInBorder",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 26,
+  "status": "EXACT"
+ },
  "004ffe80": {
   "name": "SECT_fn_hCreateElementLstDNMLights",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -2421,6 +2511,42 @@
   "name": "SECT_fn_vAddHeadCharListNode",
   "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 153,
+  "status": "EXACT"
+ },
+ "00500310": {
+  "name": "SECT_fn_vAddTailDNMLightsListNode",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 160,
+  "status": "EXACT"
+ },
+ "005003b0": {
+  "name": "SECT_fn_bIsThisSectorVirtual",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "00500540": {
+  "name": "fn_xGetSectorZFar",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "00500550": {
+  "name": "SECT_fn_p_stGetMinPointInBorder",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00500560": {
+  "name": "SECT_fn_p_stGetMaxPointInBorder",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00501c10": {
+  "name": "SECT_fn_hGetActiveSectorListNext",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 14,
   "status": "EXACT"
  },
  "005039d0": {
@@ -2826,8 +2952,8 @@
   "status": "EXACT"
  },
  "0055ae70": {
-  "name": "MC_fn_hGetNextMainCharNode",
-  "src": "Rayman3.exe/src/GAM/MainChar.c",
+  "name": "fn_hGetStateToGoInTransition",
+  "src": "Rayman3.exe/src/GAM/State.c",
   "len": 8,
   "status": "EXACT"
  },

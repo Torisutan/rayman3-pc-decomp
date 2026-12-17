@@ -151,21 +151,25 @@ struct DNM_stReport {
 };
 
 struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt {
-    struct tdstCollideZdxList_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstCollideZdxList_* hFirstElementSLk;
+    struct tdstCollideZdxList_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt {
-    struct tdstZdxIndexList_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstZdxIndexList_* hFirstElementSLk;
+    struct tdstZdxIndexList_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt {
-    struct tdstZoneSetEncapsulation_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstZoneSetEncapsulation_* hFirstElementSLk;
+    struct tdstZoneSetEncapsulation_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
+    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hNextBrotherSLk;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
 };
 
@@ -182,6 +186,7 @@ struct tdstAChannel_ {
 };
 
 struct tdstCollideZdxList_ {
+    struct tdstCollideZdxList_* hNextBrotherSLk;
     struct COL_tdstCollideObject_* hGeoObj;
 };
 
@@ -197,6 +202,7 @@ struct tdstPhysicalCollSet_ {
 };
 
 struct tdstZdxIndexList_ {
+    struct tdstZdxIndexList_* hNextBrotherSLk;
     unsigned short uwZdxIndex;
 };
 
@@ -206,6 +212,7 @@ struct tdstZdxList_ {
 };
 
 struct tdstZoneSetEncapsulation_ {
+    struct tdstZoneSetEncapsulation_* hNextBrotherSLk;
     struct tdstZoneSetList_* p_stZoneSetList;
     unsigned short uwIndex;
 };

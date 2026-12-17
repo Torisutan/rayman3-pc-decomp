@@ -13,18 +13,21 @@ struct LST2_tdstAnchorTotdxHandleToFamilyListDyn {
 };
 
 struct LST2_tdstAnchorTotdxHandleToObjectsTablesListOpt {
-    struct tdstObjectsTablesList_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstObjectsTablesList_* hFirstElementSLk;
+    struct tdstObjectsTablesList_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorTotdxHandleToStateOpt {
-    struct tdstState_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstState_* hFirstElementSLk;
+    struct tdstState_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorTotdxHandleToSubAnimOpt {
-    struct tdstSubAnim_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstSubAnim_* hFirstElementSLk;
+    struct tdstSubAnim_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct tdstFamilyList_ {

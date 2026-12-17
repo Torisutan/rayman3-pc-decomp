@@ -4,20 +4,24 @@
 struct tdstAnim3d_;
 
 struct LST2_tdstAnchorTotdxHandleToProhibitOpt {
-    struct tdstProhibit_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstProhibit_* hFirstElementSLk;
+    struct tdstProhibit_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorTotdxHandleToTransitionOpt {
-    struct tdstTransition_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct tdstTransition_* hFirstElementSLk;
+    struct tdstTransition_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct tdstProhibit_ {
+    struct tdstProhibit_* hNextBrotherSLk;
     struct tdstState_* h_ProhibitedState;
 };
 
 struct tdstState_ {
+    struct tdstState_* hNextBrotherSLk;
     struct tdstAnim3d_* p_stAnim;
     struct LST2_tdstAnchorTotdxHandleToTransitionOpt hForTransitionArray;
     struct LST2_tdstAnchorTotdxHandleToProhibitOpt hForProhibitArray;
@@ -32,6 +36,7 @@ struct tdstState_ {
 };
 
 struct tdstTransition_ {
+    struct tdstTransition_* hNextBrotherSLk;
     struct tdstState_* h_TargetState;
     struct tdstState_* h_StateToGo;
     unsigned char ucLinkingType;

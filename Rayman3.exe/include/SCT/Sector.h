@@ -21,13 +21,15 @@ typedef union {
 } SECT_tduVectorWords_;
 
 struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    struct SCT_tdstListOfSoundEvent_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SCT_tdstListOfSoundEvent_* hFirstElementSLk;
+    struct SCT_tdstListOfSoundEvent_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementSLk;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
@@ -37,8 +39,9 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementSLk;
+    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
@@ -48,13 +51,15 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementSLk;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    struct SECT_tdstListOfStaticLights_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SECT_tdstListOfStaticLights_* hFirstElementSLk;
+    struct SECT_tdstListOfStaticLights_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct SECT_tdstListOfDNMLights_ {

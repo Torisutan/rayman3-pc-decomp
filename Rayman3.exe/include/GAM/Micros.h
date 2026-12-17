@@ -33,11 +33,13 @@ union HIE_tduLinkedObject_ {
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementOpt;
-    int lNumberOfElementsOpt;
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementSLk;
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hLastElementSLk;
+    int lNumberOfElementsSLk;
 };
 
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
     int lVolume;
 };

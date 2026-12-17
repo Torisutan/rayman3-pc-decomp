@@ -4,6 +4,7 @@
 struct tdstObjectsTableElement_;
 
 struct tdstObjectsTablesList_ {
+    struct tdstObjectsTablesList_* hNextBrotherSLk;
     struct tdstObjectsTableElement_* d_stObjectsTable;
     struct tdstObjectsTableElement_* d_stInitObjectsTable;
     unsigned short wNumberOfElement;

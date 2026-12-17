@@ -9,12 +9,14 @@ struct MTH3D_tdstVector_;
 struct SECT_tdstSector_;
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
     short wLevelOfDetail;
     char cDisplayMode;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
 };
 
 struct SECT_tdstListOfStaticLights_ {
+    struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;
     struct GLI_tdstLight_* hStaticLights;
 };
 
