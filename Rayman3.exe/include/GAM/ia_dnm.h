@@ -8,7 +8,7 @@ struct MTH3D_tdstVector_;
 struct tdstEngineObject_;
 
 extern char gcGlobAleat;
-extern int g_a_pfnDynamicFunction[2];
+extern struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
 
 void GAM_vClearCop0Register24Sync(void);
 void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_* p_stSuperObj, struct MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex);

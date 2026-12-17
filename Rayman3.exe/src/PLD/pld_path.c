@@ -1,0 +1,71 @@
+#include <string.h>
+#include <stdio.h>
+#include "AI.h"
+#include "DPT.h"
+#include "FMN.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "PLD.h"
+#include "SVG.h"
+#include "LDR/Specif/u_string.h"
+
+char* PLD_szLevelName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%s\\%s", szName, szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szTransitionName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%s\\transit", szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szVertexBufferName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%s\\%s_vb", szName, szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szAnimationName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%s", szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szLvlKeyFramesName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%s/%sKf", szName, szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szKeyFramesName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "%sKf", szName, szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* PLD_szLanguageName(char* szName)
+{
+    sprintf(PLD_g_szAreaFileName, "Texts/%s", szName);
+    return PLD_g_szAreaFileName;
+}
+
+char* MNC_fn_pcGetCurrentDirectory(void)
+{
+    static char str[256];
+
+    sprintf(str, "%s%s", bUseMultiPath ? g_stDataPath.szGameData : "DATA", "BIN");
+
+    return str;
+}
+
+char* PLD_szPrependGamedataName(char* szName)
+{
+    char szTmpCopy[256];
+
+    strcpy(szTmpCopy, szName);
+    sprintf(PLD_g_szAreaFileName, "%s\\%s", MNC_fn_pcGetCurrentDirectory(), szTmpCopy);
+
+    return PLD_g_szAreaFileName;
+}

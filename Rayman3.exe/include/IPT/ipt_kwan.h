@@ -13,10 +13,10 @@ struct IPT_tdstJoystickState_ {
 
 extern struct IPT_tdstKeyWordElement_* IPT_g_hNextParameter;
 extern unsigned int IPT_g_ulPadAndJoyButtonFlag[16];
+extern unsigned char (*IPT_p_fn_bIsKeyWordValid[28])(void);
 extern struct IPT_tdstEntryElement_* g_h_ActualEntryInput;
 extern float IPT_g_fNormCorrectionTable[46];
 extern unsigned int IPT_g_ulSequenceAnalyseNumber;
-extern int IPT_p_fn_bIsKeyWordValid[28];
 
 float PS2SQRTF(float x);
 unsigned short INO_fn_uwJoyPreviousDirections(struct stDevice* _hDev);

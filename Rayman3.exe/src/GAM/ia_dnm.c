@@ -1,0 +1,118 @@
+#include <stddef.h>
+#include "MAT.h"
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "COL.h"
+#include "FIL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "PLD.h"
+
+static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
+{
+    int bFlag = 0;
+    if (p_stStdGame->ucMiscFlags & 0x80) bFlag = 1;
+    return bFlag;
+}
+
+static __inline int fn_bHasEndFlag4000(struct DNM_stDynamics* p_stDyn)
+{
+    int bFlag = 0;
+    if (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) bFlag = 1;
+    return bFlag;
+}
+
+#define MAKE_CHARACTER_REACT_DYNAMICS()  \
+{ \
+struct DNM_stParsingDatas* p_stParsingDatas; \
+struct DNM_stDynamics* p_stDynamics; \
+struct tdstState_* h_State; \
+struct tdstDynam_* h_Dynam; \
+int hIdCard; \
+h_Dynam = p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam; \
+if (h_Dynam != NULL) \
+{ \
+    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) != NULL) \
+    { \
+        GAM_vClearCop0Register24Sync(); \
+        h_State = p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState; \
+        if (h_State == NULL) \
+            hIdCard = 0; \
+        else \
+            hIdCard = fn_hGetStateMechanicsIdCard(h_State); \
+        if (p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != hIdCard) \
+            DNM_fn_vChangeIdCard(p_stDynamics, hIdCard); \
+        if (hIdCard != 0) \
+        { \
+            p_stParsingDatas = fn_p_stDynamGetParsingDatas(p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam); \
+            g_a_pfnDynamicFunction[DNM_fn_eIdentityCardGetType((void*)hIdCard)](p_stDynamics, p_stSuperObj, p_stParsingDatas, (void*)hIdCard, (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 1000.0f); \
+            if (fn_bHasEndFlag4000(p_stDynamics)) \
+                p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulPrevSurfaceState = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulCurrSurfaceState; \
+            fn_vDynamSetUsedMechanics(h_Dynam, DNM_fn_eIdentityCardGetType((void*)hIdCard)); \
+        } \
+        GAM_vClearCop0Register24Sync(); \
+    } \
+} \
+}
+
+static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_* p_stObject)
+{
+    unsigned short uwCounter = 0;
+    if (p_stObject->h_3dData != NULL) uwCounter = p_stObject->h_3dData->uwBrainMainCounter;
+    return uwCounter;
+}
+
+void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float))
+{
+    p_fnDynamicFunction[0] = DNM_p_stDynamicsCameraMechanics;
+    p_fnDynamicFunction[1] = MEC_p_stDynamicsBaseMechanics;
+}
+
+int fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct tdstState_* h_State;
+
+    h_State = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState;
+
+    if (h_State == NULL) return 0;
+
+    return fn_hGetStateMechanicsIdCard(h_State);
+}
+
+void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, float xLastFrame)
+{
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics* p_stDynamics;
+    struct MTH3D_tdstVector_* p_MthVector;
+    struct MTH3D_tdstMatrix_* p_MthRotationMatrix;
+
+    if ((h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam) != NULL)
+    {
+        if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) != NULL)
+        {
+            p_MthVector = PLA_fn_stGetLinearSpeedVector(p_SuperObjPerso, xLastFrame);
+            p_MthRotationMatrix = PLA_fn_stGetAngularSpeedMatrix(p_SuperObjPerso, xLastFrame);
+            if (p_MthVector != NULL)
+            {
+                *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xX = *(int*)&p_MthVector->xX; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xY = *(int*)&p_MthVector->xY; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xZ = *(int*)&p_MthVector->xZ;
+            }
+            if (p_MthRotationMatrix != NULL)
+            {
+                MEC_vImposeRelativeRotation(p_stDynamics, p_MthRotationMatrix);
+            }
+        }
+    }
+}
+
+unsigned char fn_ucGetHitPoints(struct tdstEngineObject_* _p_stObject)
+{
+    return _p_stObject->h_StandardGame->ucHitPoints;
+}

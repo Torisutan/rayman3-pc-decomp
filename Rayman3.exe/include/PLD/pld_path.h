@@ -4,6 +4,7 @@
 #include "PLD/pld_call.h"
 
 extern char PLD_g_szAreaFileName[256];
+extern char* (*a_p_fn_szNameFunction[217])(char*);
 extern unsigned char bUseMultiPath;
 
 char* MNC_fn_pcGetCurrentDirectory(void);

@@ -785,6 +785,24 @@
   "len": 5,
   "status": "EXACT"
  },
+ "0045d640": {
+  "name": "InitArrayOfDynamicFunction",
+  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "0045d660": {
+  "name": "fn_h_GetCurrentDNMIdCard",
+  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "0045d680": {
+  "name": "fn_vTransferSpeedInformationPLA_DNM",
+  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "len": 96,
+  "status": "EXACT"
+ },
  "0045d940": {
   "name": "FMN_SCE_ConvertPath2DVD",
   "src": "Rayman3.exe/src/fmn/filemng.c",
@@ -2199,6 +2217,60 @@
   "name": "HMU_fn_vSetMemoriesInBinaryMode",
   "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
   "len": 20,
+  "status": "EXACT"
+ },
+ "0049d470": {
+  "name": "PLD_szLevelName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049d490": {
+  "name": "PLD_szTransitionName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0049d4b0": {
+  "name": "PLD_szVertexBufferName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049d4d0": {
+  "name": "PLD_szAnimationName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0049d510": {
+  "name": "PLD_szLvlKeyFramesName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049d530": {
+  "name": "PLD_szKeyFramesName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0049d550": {
+  "name": "PLD_szLanguageName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0049d590": {
+  "name": "MNC_fn_pcGetCurrentDirectory",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 49,
+  "status": "EXACT"
+ },
+ "0049d5d0": {
+  "name": "PLD_szPrependGamedataName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 67,
   "status": "EXACT"
  },
  "0049d7d0": {
@@ -5469,6 +5541,12 @@
   "name": "SAI_fn_bInitAllTableWhen",
   "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
   "len": 47,
+  "status": "EXACT"
+ },
+ "0058fe30": {
+  "name": "fn_ucGetHitPoints",
+  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "len": 11,
   "status": "EXACT"
  },
  "0058fe40": {
