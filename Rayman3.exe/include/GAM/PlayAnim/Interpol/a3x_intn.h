@@ -33,6 +33,7 @@ extern struct MTH3D_tdstVector_ g_stTempoVector;
 extern int* gp_FramesKFIndex;
 extern unsigned short* gp_FramesNumOfNTTO;
 extern struct MTH3D_tdstVector_* gp_a3_xVectors;
+extern short (*gp_a4_xQuaternions)[4];
 extern struct tdstChannel_* gp_stChannels;
 extern struct tdstPLA_DeformationLink_* gp_stDeformations;
 extern struct tdstCouple_* gp_stHierarchies;

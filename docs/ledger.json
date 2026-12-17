@@ -653,6 +653,30 @@
   "len": 17,
   "status": "EXACT"
  },
+ "004544d0": {
+  "name": "fn_v_InitInterpol",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "00454540": {
+  "name": "fn_p_stFindFreeMergeA3dGeneral",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 61,
+  "status": "EXACT"
+ },
+ "00454580": {
+  "name": "fn_vReleaseMergeA3dGeneral",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "004545a0": {
+  "name": "fn_p_GetA3dGENERALForTransitions",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 18,
+  "status": "EXACT"
+ },
  "00458cf0": {
   "name": "COL_fn_pGetMinPointOfParallelBox",
   "src": "Rayman3.exe/src/COL/CollObj.c",
@@ -1929,6 +1953,42 @@
   "name": "fn_bGetVectorFromPhonem",
   "src": "Rayman3.exe/src/GAM/MainChar.c",
   "len": 112,
+  "status": "EXACT"
+ },
+ "0046b6a0": {
+  "name": "fn_vUpdateFrame",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 632,
+  "status": "EXACT"
+ },
+ "0046bbd0": {
+  "name": "fn_p_stGetLinearSpeedVector",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 133,
+  "status": "EXACT"
+ },
+ "0046bef0": {
+  "name": "fn_vUpdateFrameForInterAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 604,
+  "status": "EXACT"
+ },
+ "0046c420": {
+  "name": "fn_p_stGetHierarchy",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 107,
+  "status": "EXACT"
+ },
+ "0046c770": {
+  "name": "fn_vDeleteIntermediateAnimation",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "0046c7b0": {
+  "name": "fn_uwGetFrameInNextAnimForIntermAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 22,
   "status": "EXACT"
  },
  "0046e880": {
