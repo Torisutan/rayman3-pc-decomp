@@ -2849,10 +2849,118 @@
   "len": 164,
   "status": "EXACT"
  },
+ "004d8c60": {
+  "name": "fn_p_st_SFX_IsWaterCirclesPossible",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "004d9200": {
   "name": "DNM_fn_eIdentityCardGetType",
   "src": "Rayman3.exe/src/MEC/MECBase.c",
   "len": 7,
+  "status": "EXACT"
+ },
+ "004d9d60": {
+  "name": "fn_p_stGetMyAbsolutePosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "004d9d90": {
+  "name": "fn_p_stGetRadiusWP",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 49,
+  "status": "EXACT"
+ },
+ "004db2c0": {
+  "name": "fn_p_stGetWpAbsolutePosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 110,
+  "status": "EXACT"
+ },
+ "004db760": {
+  "name": "fn_p_stMathFunctionInt",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "004dc380": {
+  "name": "fn_p_stHitPointsAndHitPointsMaxFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 488,
+  "status": "EXACT"
+ },
+ "004dc570": {
+  "name": "fn_p_stTimeFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 75,
+  "status": "EXACT"
+ },
+ "004dc5c0": {
+  "name": "fn_p_stListFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 170,
+  "status": "EXACT"
+ },
+ "004dd1f0": {
+  "name": "fn_p_stEvalRedOrGreenOrBlueOrAlpha",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 94,
+  "status": "EXACT"
+ },
+ "004dd310": {
+  "name": "fn_lAddColor",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 200,
+  "status": "EXACT"
+ },
+ "004dd450": {
+  "name": "fn_p_stGetFrameLength",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "004dd470": {
+  "name": "fn_vReInitAllDynamicActors",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "004dd490": {
+  "name": "fn_vReinitActors",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 81,
+  "status": "EXACT"
+ },
+ "004dda20": {
+  "name": "fn_p_stGetTransitionSectorIDFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "004ddcf0": {
+  "name": "fn_p_st_SinusEffect_GetPosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 102,
+  "status": "EXACT"
+ },
+ "004dde40": {
+  "name": "fn_p_stIsMcValid",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "004dde50": {
+  "name": "fn_p_st_FormatMC",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "004ddee0": {
+  "name": "fn_p_st_AGO_GetHandle",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 23,
   "status": "EXACT"
  },
  "004ddf00": {
