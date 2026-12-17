@@ -1727,6 +1727,24 @@
   "len": 5,
   "status": "EXACT"
  },
+ "004cde70": {
+  "name": "WPG_fn_lChangeLinkCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 91,
+  "status": "EXACT"
+ },
+ "004cded0": {
+  "name": "WPG_fn_lGetLinkCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 86,
+  "status": "EXACT"
+ },
+ "004cdf30": {
+  "name": "WPG_fn_lChangeLinkWeight",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 86,
+  "status": "EXACT"
+ },
  "004cdf90": {
   "name": "WPG_fn_lGetLinkWeight",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -1747,6 +1765,12 @@
  },
  "004ce8e0": {
   "name": "WPG_fn_lGetArcCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004ce910": {
+  "name": "WPG_fn_lChangeArcWeight",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 36,
   "status": "EXACT"
@@ -1773,6 +1797,12 @@
   "name": "HIE_fn_hForceGetSuperObjectPrevBrother",
   "src": "Rayman3.exe/src/SPO/HieSpObj.c",
   "len": 15,
+  "status": "EXACT"
+ },
+ "004cee90": {
+  "name": "WPG_fn_lChangeArcCapabilities",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 36,
   "status": "EXACT"
  },
  "004cef10": {

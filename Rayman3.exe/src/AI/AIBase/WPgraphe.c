@@ -81,7 +81,97 @@ void WPG_fn_vClearAllocMode(void)
     GAM_fn_vPopAllocMode();
 }
 
+int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue);
+int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability);
+int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
+
+int WPG_fn_lChangeLinkCapabilities(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, unsigned int ulCapability, int lValue)
+{
+    struct WP_tdstGraphNode_* hDstNode;
+    struct WP_tdstGraphNode_* hSrcNode;
+
+    if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
+    {
+        hDstNode = hGraph->m_hListOfNode.hFirstElementDyn;
+        while (hDstNode != NULL)
+        {
+            if (hDstNode->m_hWayPoint == hDstWayPoint) { break; }
+            hDstNode = hDstNode->hNextBrotherDyn;
+        }
+        if (hDstNode != NULL)
+        {
+            hSrcNode = hGraph->m_hListOfNode.hFirstElementDyn;
+            while (hSrcNode != NULL)
+            {
+                if (hSrcNode->m_hWayPoint == hSrcWayPoint)
+                {
+                    return WPG_fn_lChangeArcCapabilities(hSrcNode, hDstNode, ulCapability, lValue);
+                }
+                hSrcNode = hSrcNode->hNextBrotherDyn;
+            }
+        }
+    }
+    return -1;
+}
+
+int WPG_fn_lGetLinkCapabilities(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, unsigned int* p_ulCapability)
+{
+    struct WP_tdstGraphNode_* hDstNode;
+    struct WP_tdstGraphNode_* hSrcNode;
+
+    if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
+    {
+        hDstNode = hGraph->m_hListOfNode.hFirstElementDyn;
+        while (hDstNode != NULL)
+        {
+            if (hDstNode->m_hWayPoint == hDstWayPoint) { break; }
+            hDstNode = hDstNode->hNextBrotherDyn;
+        }
+        if (hDstNode != NULL)
+        {
+            hSrcNode = hGraph->m_hListOfNode.hFirstElementDyn;
+            while (hSrcNode != NULL)
+            {
+                if (hSrcNode->m_hWayPoint == hSrcWayPoint)
+                {
+                    return WPG_fn_lGetArcCapabilities(hSrcNode, hDstNode, p_ulCapability);
+                }
+                hSrcNode = hSrcNode->hNextBrotherDyn;
+            }
+        }
+    }
+    return -1;
+}
+
+int WPG_fn_lChangeLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, int lWeight)
+{
+    struct WP_tdstGraphNode_* hDstNode;
+    struct WP_tdstGraphNode_* hSrcNode;
+
+    if ((hGraph != NULL) && (hSrcWayPoint != NULL) && (hDstWayPoint != NULL))
+    {
+        hDstNode = hGraph->m_hListOfNode.hFirstElementDyn;
+        while (hDstNode != NULL)
+        {
+            if (hDstNode->m_hWayPoint == hDstWayPoint) { break; }
+            hDstNode = hDstNode->hNextBrotherDyn;
+        }
+        if (hDstNode != NULL)
+        {
+            hSrcNode = hGraph->m_hListOfNode.hFirstElementDyn;
+            while (hSrcNode != NULL)
+            {
+                if (hSrcNode->m_hWayPoint == hSrcWayPoint)
+                {
+                    return WPG_fn_lChangeArcWeight(hSrcNode, hDstNode, lWeight);
+                }
+                hSrcNode = hSrcNode->hNextBrotherDyn;
+            }
+        }
+    }
+    return -1;
+}
 
 int WPG_fn_lGetLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, int* p_lWeight)
 {
@@ -184,6 +274,13 @@ int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_
 {
     if (hSrcNode && hDstNode)
         return WPARCLST_fn_lChangeCapabilities(hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue);
+    return -1;
+}
+
+int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight)
+{
+    if (hSrcNode && hDstNode)
+        return WPARCLST_fn_lChangeWeight(hSrcNode->m_hListOfArc, hDstNode, lWeight);
     return -1;
 }
 
