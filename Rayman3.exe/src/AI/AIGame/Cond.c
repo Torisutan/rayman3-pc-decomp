@@ -217,6 +217,40 @@ struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam1 = {0};
+    struct tdstGetSetParam_ stParam2 = {0};
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    *p_lValue = stParam1.uDummy.uParam.p_stEngObjValue == stParam2.uDummy.uParam.p_stEngObjValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCineIsPlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct CINE_tdstCine_* hCine;
+    struct tdstGetSetParam_ stParam;
+    char* p_szString;
+    enum tdeCondId_ eCondId;
+
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    switch (eCondId) {
+    case 149:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
+        hCine = CINE_fn_pFindCine(p_szString);
+        if (hCine)
+            *p_lValue = CINE_fn_bIsCinePlaying(hCine);
+        else
+            *p_lValue = 0;
+        return p_stTree;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stDummyCondition(int lUnused, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = 1;

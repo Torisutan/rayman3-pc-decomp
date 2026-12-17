@@ -103,6 +103,27 @@ unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdst
     return 1;
 }
 
+unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct tdstState_* hAction = *(struct tdstState_**)pMyVarAddr;
+    p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction; p_stGetSetParam->eType = E_vt_Action;
+
+    if (hAction == NULL) return 0; return 1;
+}
+
+unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct tdstComport_* p_stComport;
+    int eType;
+    p_stComport = *(struct tdstComport_**)pMyVarAddr;
+    eType = E_vt_Comport;
+    p_stGetSetParam->uDummy.uParam.pComport = p_stComport;
+    p_stGetSetParam->eType = eType;
+    if (p_stComport == NULL)
+        return 0;
+    return 1;
+}
+
 unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.p_stEngObjValue = pMyVarAddr;
@@ -122,6 +143,41 @@ unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, void* param0, struct tdstG
 unsigned char fn_ucGetDsgVar_128To127(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.lValue = *(char*)pMyVarAddr;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVar0To255(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.ulValue = *(unsigned char*)pMyVarAddr;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVar_32768To32767(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.lValue = *(short*)pMyVarAddr;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVar0To65535(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.ulValue = *(unsigned short*)pMyVarAddr;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVarInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.lValue = *(int*)pMyVarAddr;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucGetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.ulValue = *(unsigned int*)pMyVarAddr;
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }

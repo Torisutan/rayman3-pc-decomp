@@ -123,6 +123,13 @@ struct tdstNodeInterpret_* fn_p_stEvalFamilyRef(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, struct tdstNodeInterpret_* p_stTree)
+{
+    (void)p_stContext;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_* (*p_fn_p_stFunctionFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
@@ -211,4 +218,11 @@ unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_Sup
     }
 
     return ucReturn;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalCineRef(void* p_stContext, struct tdstNodeInterpret_* p_stTree)
+{
+    (void)p_stContext;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    return p_stTree;
 }
