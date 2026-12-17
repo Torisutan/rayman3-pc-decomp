@@ -893,6 +893,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004622c0": {
+  "name": "fn_stCollSetGetColliderActor",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 31,
+  "status": "EXACT"
+ },
  "004622e0": {
   "name": "fn_stCollSetGetColliderVector",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -1017,6 +1023,18 @@
   "name": "fn_bGetCharacterForceCollisionWhenNotMoving",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
   "len": 28,
+  "status": "EXACT"
+ },
+ "00462650": {
+  "name": "fn_ucCollSetGetCollComputeFrequency",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00462670": {
+  "name": "fn_ucCollSetGetCollComputeFrequencySO",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 39,
   "status": "EXACT"
  },
  "00462970": {

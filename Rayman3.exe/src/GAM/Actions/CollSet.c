@@ -82,6 +82,13 @@ unsigned char fn_ucCollSetGetColliderType(struct tdstCollSet_* _hCollSet)
     return _hCollSet->stColliderInfo.ucColliderType;
 }
 
+struct HIE_tdstSuperObject_* fn_stCollSetGetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex)
+{
+    if (_wIndex >= 0 && _wIndex < 2)
+        return (struct HIE_tdstSuperObject_*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex];
+    return NULL;
+}
+
 struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex)
 {
     struct MTH3D_tdstVector_ stNullVect = { 0.0f, 0.0f, 0.0f };
@@ -212,6 +219,18 @@ unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperOb
     struct tdstCollSet_* hCollSet = _hSuperObject != NULL ? _hSuperObject->hLinkedObject.p_stCharacter->h_CollSet : NULL;
     unsigned int bResult = hCollSet != NULL ? hCollSet->ucCollisionFlag & 0x10 : 0;
     return bResult;
+}
+
+unsigned char fn_ucCollSetGetCollComputeFrequency(struct tdstCollSet_* _hCollSet)
+{
+    return (unsigned char)(_hCollSet ? _hCollSet->ucCollComputeFrequency : 1);
+}
+
+unsigned char fn_ucCollSetGetCollComputeFrequencySO(struct HIE_tdstSuperObject_* hSuperObj)
+{
+    struct tdstCollSet_* h_CollSet = hSuperObj ? hSuperObj->hLinkedObject.p_stCharacter->h_CollSet : NULL;
+
+    return (unsigned char)(h_CollSet ? fn_ucCollSetGetCollComputeFrequency(h_CollSet) : 1);
 }
 
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex)

@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.2874,
+"fuzzyMatchPercent": 3.2949,
 "totalCode": "1198469",
-"matchedCode": "33976",
-"matchedCodePercent": 2.835,
+"matchedCode": "34066",
+"matchedCodePercent": 2.8425,
 "totalFunctions": 5430,
-"matchedFunctions": 452,
-"matchedFunctionsPercent": 8.3241,
+"matchedFunctions": 455,
+"matchedFunctionsPercent": 8.3794,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -1315,13 +1315,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/CollSet.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1031",
-"matchedCode": "1031",
+"totalCode": "1121",
+"matchedCode": "1121",
 "matchedCodePercent": 100.0,
-"totalFunctions": 26,
-"matchedFunctions": 26,
+"totalFunctions": 29,
+"matchedFunctions": 29,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1031"
+"completeCode": "1121"
 },
 "functions": [
 {
@@ -1347,6 +1347,12 @@
 "size": "8",
 "fuzzyMatchPercent": 100.0,
 "address": "4596400"
+},
+{
+"name": "fn_stCollSetGetColliderActor",
+"size": "31",
+"fuzzyMatchPercent": 100.0,
+"address": "4596416"
 },
 {
 "name": "fn_stCollSetGetColliderVector",
@@ -1473,6 +1479,18 @@
 "size": "28",
 "fuzzyMatchPercent": 100.0,
 "address": "4597280"
+},
+{
+"name": "fn_ucCollSetGetCollComputeFrequency",
+"size": "20",
+"fuzzyMatchPercent": 100.0,
+"address": "4597328"
+},
+{
+"name": "fn_ucCollSetGetCollComputeFrequencySO",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "4597360"
 },
 {
 "name": "CS_fn_eGetPrivilegedActivationZone",
@@ -4288,10 +4306,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.4656,
-"totalCode": "1164493",
+"totalCode": "1164403",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4978,
+"totalFunctions": 4975,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -15386,12 +15404,6 @@
 "address": "4595904"
 },
 {
-"name": "FUN_004622c0",
-"size": "31",
-"fuzzyMatchPercent": 0.0,
-"address": "4596416"
-},
-{
 "name": "FUN_00462340",
 "size": "35",
 "fuzzyMatchPercent": 0.0,
@@ -15408,18 +15420,6 @@
 "size": "94",
 "fuzzyMatchPercent": 0.0,
 "address": "4596832"
-},
-{
-"name": "FUN_00462650",
-"size": "20",
-"fuzzyMatchPercent": 0.0,
-"address": "4597328"
-},
-{
-"name": "FUN_00462670",
-"size": "39",
-"fuzzyMatchPercent": 0.0,
-"address": "4597360"
 },
 {
 "name": "FUN_004626a0",
