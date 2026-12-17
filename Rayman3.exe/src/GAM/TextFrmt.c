@@ -2,13 +2,14 @@
 #include <string.h>
 #include <stdlib.h>
 #include "AI.h"
+#include "GAM.h"
 #include "MAT.h"
 #include "MTH.h"
-#include "GAM.h"
 #include "IPT.h"
+#include "MEC.h"
 #include "MOR.h"
 #include "PO.h"
-#include "MEC.h"
+#include "SCT.h"
 #include "RND.h"
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_script.h"

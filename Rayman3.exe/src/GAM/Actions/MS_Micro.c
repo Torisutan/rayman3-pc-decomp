@@ -1,13 +1,18 @@
 #include <stddef.h>
 #include <string.h>
 #include "AI.h"
-#include "MAT.h"
 #include "MTH.h"
-#include "ERM.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "ERM.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "SCT.h"
+#include "PLD.h"
 #include "SPO.h"
 #include "LDR/Specif/u_memory.h"
 

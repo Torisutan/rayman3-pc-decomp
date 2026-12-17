@@ -1,10 +1,13 @@
 #include <stddef.h>
 #include <string.h>
 #include "AI.h"
-#include "ERM.h"
 #include "GAM.h"
+#include "ERM.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "MEC.h"
+#include "PO.h"
+#include "SCT.h"
 
 #define MSWay_M_vDesinitPath(_hWay)                                            \
     {                                                                          \

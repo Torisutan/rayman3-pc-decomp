@@ -1,6 +1,7 @@
 #include "AI.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "MEC.h"
 
 struct tdst3DOSLinkTable_ {
     char cNotEmpty;

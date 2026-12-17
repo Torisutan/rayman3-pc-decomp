@@ -1,12 +1,16 @@
 #include <stddef.h>
 #include "AI.h"
+#include "GAM.h"
 #include "MAT.h"
 #include "MTH.h"
 #include "COL.h"
-#include "GAM.h"
+#include "GEO.h"
 #include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "PO.h"
+#include "SCT.h"
+#include "MEC.h"
 #include "SPO.h"
 #include "GMT/GmtMacro.h"
 

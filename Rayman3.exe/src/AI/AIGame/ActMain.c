@@ -1,8 +1,19 @@
 #include <stddef.h>
 #include "AI.h"
-#include "GAM.h"
-#include "IPT.h"
+#include "MTH.h"
 #include "AI/AIBase/ActParam.h"
+#include "MAT.h"
+#include "GAM.h"
+#include "COL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
+#include "IPT.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "MEC.h"
+#include "PLD.h"
 
 struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

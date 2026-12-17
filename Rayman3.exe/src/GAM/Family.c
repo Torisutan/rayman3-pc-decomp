@@ -3,6 +3,7 @@
 #include "COL.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "MEC.h"
 
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
 {

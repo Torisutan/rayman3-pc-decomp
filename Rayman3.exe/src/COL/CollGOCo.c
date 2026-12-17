@@ -3,6 +3,7 @@
 #include "MTH.h"
 #include "COL.h"
 #include "MAT.h"
+#include "GEO.h"
 #include "GMT.h"
 #include "IPT.h"
 #include "GMT/GmtMacro.h"

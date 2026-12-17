@@ -1,11 +1,15 @@
 #include "AI.h"
-#include "MTH.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "MTH.h"
+#include "COL.h"
 #include "GEO.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "SCT.h"
-#include "SHW.h"
 #include "SPO.h"
+#include "MEC.h"
+#include "SHW.h"
 #include "ago.h"
 
 void SHW_fn_vGlobalInitShadowCounter(void)

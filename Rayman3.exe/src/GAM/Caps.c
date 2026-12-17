@@ -1,8 +1,11 @@
 #include <stddef.h>
 #include "AI.h"
-#include "ERM.h"
 #include "GAM.h"
+#include "ERM.h"
 #include "IPT.h"
+#include "MEC.h"
+#include "PO.h"
+#include "SCT.h"
 
 unsigned int fn_ulGetCapabilities(struct tdstEngineObject_* _p_stObject)
 {

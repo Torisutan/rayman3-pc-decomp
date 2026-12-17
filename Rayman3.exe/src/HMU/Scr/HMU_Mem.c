@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "AI.h"
 #include "ERM.h"
+#include "GAM.h"
 #include "HMU.h"
 #include "IPT.h"
 #include "MMG.h"

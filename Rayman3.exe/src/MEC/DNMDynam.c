@@ -2,7 +2,10 @@
 #include <string.h>
 #include "AI.h"
 #include "MTH.h"
+#include "MAT.h"
 #include "GAM.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
 

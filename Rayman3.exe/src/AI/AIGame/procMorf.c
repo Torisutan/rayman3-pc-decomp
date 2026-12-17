@@ -1,9 +1,20 @@
 #include <stddef.h>
 #include "AI.h"
-#include "ERM.h"
+#include "MTH.h"
+#include "AI/AIBase/ActParam.h"
+#include "MAT.h"
 #include "GAM.h"
+#include "COL.h"
+#include "ERM.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "MEC.h"
 
 struct tdstNodeInterpret_* fn_p_stStopMorph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

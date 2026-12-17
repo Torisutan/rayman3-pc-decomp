@@ -1,10 +1,16 @@
 #include <stddef.h>
 #include "AI.h"
 #include "MTH.h"
-#include "MAT.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "COL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "SCT.h"
+#include "PLD.h"
 #include "SPO.h"
 
 __inline void MEC_vCopyVectorWords(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)

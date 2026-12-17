@@ -2,6 +2,7 @@
 #include "AI.h"
 #include "MAT.h"
 #include "GAM.h"
+#include "MEC.h"
 #include "PLD.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 

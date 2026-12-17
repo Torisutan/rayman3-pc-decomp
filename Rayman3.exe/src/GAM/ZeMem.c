@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include "AI.h"
-#include "COL.h"
 #include "GAM.h"
+#include "COL.h"
 #include "HMU.h"
 #include "IPT.h"
 #include "MEC.h"

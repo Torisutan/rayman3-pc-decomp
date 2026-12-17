@@ -3,10 +3,21 @@
 #include <math.h>
 #include "AI.h"
 #include "MTH.h"
+#include "AI/AIBase/ActParam.h"
 #include "MAT.h"
 #include "GAM.h"
+#include "COL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "PLD.h"
 
 #define CAM_MTH_SQR3_TO(_result, _x, _y, _z) \
     _result = _x * _x + _y * _y + _z * _z;

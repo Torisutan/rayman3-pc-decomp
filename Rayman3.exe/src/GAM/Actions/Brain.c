@@ -5,6 +5,7 @@
 #include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "MEC.h"
 #include "PLD.h"
 
 static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* p_stObject) { return p_stObject->h_Brain->p_stMind; }

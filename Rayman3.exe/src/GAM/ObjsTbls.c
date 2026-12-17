@@ -3,7 +3,10 @@
 #include "AI.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "MEC.h"
 #include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
 
 void fn_vCopyObjectFromObjectTabletoAnother(struct tdstObjectsTablesList_* _hTargetTable, struct tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject)
 {

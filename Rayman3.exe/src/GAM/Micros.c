@@ -2,12 +2,16 @@
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
-#include "GAM.h"
 #include "AI.h"
+#include "GAM.h"
 #include "MTH.h"
 #include "MAT.h"
+#include "COL.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "SCT.h"
 #include "SVG.h"
 #include "GMT/GmtMacro.h"
 #include "LDR/Specif/u_memory.h"

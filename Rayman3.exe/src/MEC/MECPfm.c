@@ -1,10 +1,14 @@
 #include <stddef.h>
 #include <math.h>
 #include "AI.h"
+#include "GAM.h"
 #include "MAT.h"
 #include "MTH.h"
-#include "GAM.h"
+#include "COL.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "MEC.h"
+#include "SCT.h"
 #include "SPO.h"
 
 #define MEC_M_vPfmCopyCol3ToVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }

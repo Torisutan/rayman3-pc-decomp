@@ -293,6 +293,12 @@
   "len": 74,
   "status": "EXACT"
  },
+ "00446f30": {
+  "name": "fn_vToggleCinemascope",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 72,
+  "status": "EXACT"
+ },
  "00447590": {
   "name": "fn_vSetDoTransition",
   "src": "Rayman3.exe/src/GAM/transition.c",
@@ -501,6 +507,18 @@
   "name": "TFMT_vUpdateScaleTable",
   "src": "Rayman3.exe/src/GAM/TextFrmt.c",
   "len": 132,
+  "status": "EXACT"
+ },
+ "00452300": {
+  "name": "fn_vReputCharacterSuperObjectAtTheWorld",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "00452650": {
+  "name": "fn_vDesinitInactivePerso",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 159,
   "status": "EXACT"
  },
  "00452d90": {

@@ -2,10 +2,15 @@
 #include <string.h>
 #include <math.h>
 #include "AI.h"
-#include "MTH.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "MTH.h"
+#include "COL.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "SCT.h"
 #include "MMG.h"
 
 __inline unsigned char MEC_fn_bIsEdgeEntity(short xEntity)

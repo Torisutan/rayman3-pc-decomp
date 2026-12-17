@@ -1,12 +1,23 @@
 #include <stddef.h>
 #include <string.h>
+#include "MAT.h"
 #include "AI.h"
+#include "MTH.h"
 #include "GAM.h"
+#include "ActParam.h"
+#include "COL.h"
 #include "ERM.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
-#include "SAI.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "MEC.h"
+#include "SAI.h"
 #include "LDR/Specif/u_memory.h"
 
 __inline struct tdstIntelligence_* fn_p_stSimulateAllocIntelligence(char** p_ptr, struct tdstScriptAI_** p_p_stScriptAI)

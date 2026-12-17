@@ -2,13 +2,18 @@
 #include <math.h>
 #include "AI.h"
 #include "MTH.h"
-#include "COL.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "COL.h"
 #include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
 #include "IPT.h"
 #include "SCT.h"
-#include "SHW.h"
 #include "SPO.h"
+#include "MEC.h"
+#include "PLD.h"
+#include "SHW.h"
 #include "ago.h"
 
 static int bNotCreateDefaultMaterial;

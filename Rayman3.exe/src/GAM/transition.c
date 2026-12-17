@@ -1,12 +1,22 @@
 #include <string.h>
 #include "AI.h"
+#include "MTH.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "COL.h"
+#include "FIL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
 #include "HMU.h"
 #include "IPO.h"
 #include "IPT.h"
-#include "PLD.h"
+#include "MEC.h"
+#include "MOR.h"
+#include "PO.h"
 #include "SCT.h"
 #include "SPO.h"
+#include "PLD.h"
 
 __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild)
 {

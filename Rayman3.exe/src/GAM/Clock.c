@@ -1,11 +1,19 @@
 #include <stddef.h>
 #include "AI.h"
-#include "TMR.h"
+#include "MTH.h"
 #include "GAM.h"
+#include "MAT.h"
+#include "COL.h"
+#include "FIL.h"
+#include "TMR.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "MEC.h"
-#include "MTH.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "PLD.h"
 
 void fn_vInitCSOList(struct tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels)
 {

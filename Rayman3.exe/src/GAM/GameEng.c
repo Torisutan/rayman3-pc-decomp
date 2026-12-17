@@ -1,0 +1,216 @@
+#include <stddef.h>
+#include <math.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "MAT.h"
+#include "COL.h"
+#include "FIL.h"
+#include "GEO.h"
+#include "TMR.h"
+#include "GMT.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "PLD.h"
+
+__inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
+{
+    return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
+}
+
+__inline void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char bIsAnInit)
+{
+    struct tdstEngineObject_* p_stCharacter;
+
+    p_stCharacter = hActor->hLinkedObject.p_stCharacter;
+    if (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1
+        && p_stCharacter->h_StandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
+        && !((!bIsAnInit || (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
+             && ((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+        && hActor->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
+    {
+        if (hActor->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+            HIE_fn_vSuperObjectAddHead((struct HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
+        else
+            HIE_fn_vSuperObjectAddTail((struct HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
+        p_stCharacter->h_StandardGame->ucMiscFlags |= 4;
+    }
+}
+
+#define GAM_M_ListIsolate(h) \
+    if ((h)->hNextBrotherDyn != NULL) \
+        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn; \
+    if ((h)->hPrevBrotherDyn != NULL) \
+        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn; \
+    if ((h)->hFatherDyn != NULL) \
+    { \
+        (h)->hFatherDyn->lNumberOfElementsDyn--; \
+        if ((h)->hFatherDyn->hFirstElementDyn == (h)) \
+            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn; \
+        if ((h)->hFatherDyn->hLastElementDyn == (h)) \
+            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn; \
+    } \
+    (h)->hNextBrotherDyn = NULL; \
+    (h)->hPrevBrotherDyn = NULL; \
+    (h)->hFatherDyn = NULL;
+
+#define GAM_M_ListAddHead(w, h) \
+    (h)->hPrevBrotherDyn = NULL; \
+    (h)->hNextBrotherDyn = (w)->hFirstElementDyn; \
+    (h)->hFatherDyn = (w); \
+    if ((w)->hLastElementDyn == NULL) \
+        (w)->hLastElementDyn = (h); \
+    else \
+        (w)->hFirstElementDyn->hPrevBrotherDyn = (h); \
+    (w)->hFirstElementDyn = (h); \
+    (w)->lNumberOfElementsDyn++;
+
+#define GAM_M_ListAddTail(w, h) \
+    (h)->hNextBrotherDyn = NULL; \
+    (h)->hPrevBrotherDyn = (w)->hLastElementDyn; \
+    (h)->hFatherDyn = (w); \
+    if ((w)->hFirstElementDyn == NULL) \
+        (w)->hFirstElementDyn = (h); \
+    else \
+        (w)->hLastElementDyn->hNextBrotherDyn = (h); \
+    (w)->hLastElementDyn = (h); \
+    (w)->lNumberOfElementsDyn++;
+
+__inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, char cActivity)
+{
+    int i;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+
+    SECT_fn_cSetWantedActivity(hSector, cActivity);
+    for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityList++)
+        SECT_fn_cSetWantedActivity(hActivityList->hPointerOfSectorSO, cActivity);
+}
+
+__inline int GAM_fn_lGetNbPersoActiveInSector(struct SECT_tdstSector_* hSector)
+{
+    struct SECT_tdstListOfSOCharacters_* hCharList;
+    int lCount;
+
+    lCount = 0;
+    for (hCharList = hSector->stListOfCharacters.hFirstElementDyn; hCharList != NULL; hCharList = hCharList->hNextBrotherDyn)
+    {
+        if (((unsigned char)((hCharList->hPointerOfCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1)
+            lCount++;
+    }
+    return lCount;
+}
+
+__inline void fn_vDestructFatherSonLinksOfWorld(struct HIE_tdstSuperObject_* hWorld)
+{
+    struct HIE_tdstSuperObject_* hChild;
+    struct HIE_tdstSuperObject_* hNextChild;
+    struct HIE_tdstSuperObject_* hGrandChild;
+    struct HIE_tdstSuperObject_* hNextGrandChild;
+
+    for (hChild = hWorld->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+    {
+        if (hChild->ulTypeOfLinkedObject == 2)
+        {
+            if (!hChild->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+                break;
+            for (hGrandChild = hChild->hFirstElementDyn, hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hGrandChild); hGrandChild != NULL; hGrandChild = hNextGrandChild, hNextGrandChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextGrandChild))
+            {
+                if (hGrandChild->ulTypeOfLinkedObject == 2)
+                    HIE_fn_vChangeFather(hGrandChild, hWorld, 0);
+            }
+        }
+    }
+}
+
+static __inline int fn_bDynamicEndFlag2(struct DNM_stDynamics* p_stDyn)
+{
+    return (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0;
+}
+
+static __inline int fn_bDynamicFlag2(struct DNM_stDynamics* p_stDyn)
+{
+    return (p_stDyn->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0;
+}
+
+static __inline int fn_hGetFixedCamera(void)
+{
+    int hCamera;
+    if (g_stEngineStructure.stCineManager == NULL)
+        hCamera = 0;
+    else
+        hCamera = (int)g_stEngineStructure.stCineManager->gp_stSPOHandleCamera;
+    return hCamera;
+}
+
+static __inline void GAM_vCopyCurrentSector(struct tdstEngineObject_* p_stDest, struct HIE_tdstSuperObject_* hSource)
+{
+    fn_vSectInfoSetCurrentSector(p_stDest->h_SectInfo, fn_h_SectInfoGetCurrentSector(hSource->hLinkedObject.p_stCharacter->h_SectInfo));
+}
+
+__inline unsigned char GAM_ucTestMiscFlag(struct tdstStandardGame_* p_stGame, unsigned char ucMask)
+{
+    return (p_stGame->ucMiscFlags & ucMask) ? 1 : 0;
+}
+
+__inline float GAM_xAbs(float x)
+{
+    float r;
+    r = (float)fabs((double)(x));
+    return r;
+}
+
+void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject)
+{
+    struct HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
+    HIE_fn_vChangeFather(h_SupObject,
+                         (struct HIE_tdstSuperObject_*)gp_stDynamicWorld,
+                         *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
+}
+
+void fn_vDesinitInactivePerso(void)
+{
+    struct HIE_tdstSuperObject_* hCharacter;
+    struct HIE_tdstSuperObject_* hChild;
+
+    for (hCharacter = ((struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)->hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn)
+    {
+        if (((unsigned char)((hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0)) == 1)
+        {
+            if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+            {
+                for (hChild = hCharacter->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+                {
+                    if (hChild->ulTypeOfLinkedObject == 2)
+                    {
+                        PLA_fn_vDesInitAllChildOfCharacter(hChild, hChild->hLinkedObject.p_stCharacter);
+                        hChild->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~4;
+                        SND_fn_vKillObjectSound2(hChild, g_lSoundObjectTypeAnim);
+                    }
+                }
+            }
+            PLA_fn_vDesInitAllChildOfCharacter(hCharacter, hCharacter->hLinkedObject.p_stCharacter);
+            hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~4;
+            SND_fn_vKillObjectSound2(hCharacter, g_lSoundObjectTypeAnim);
+        }
+    }
+}
+
+void fn_vToggleCinemascope(int bValue)
+{
+    if (bValue && (g_bCinemascopeOn != 1))
+    {
+
+        g_bCinemascopeOn = bValue;
+        g_a2_ulSize[0] = 100;
+        g_a2_ulSize[1] = 100;
+        g_a2_ulPos[0] = 0;
+        g_a2_ulPos[1] = 0;
+    }
+
+    else if (!bValue && (g_bCinemascopeOn == 1))
+        g_bCinemascopeOn = -1;
+}

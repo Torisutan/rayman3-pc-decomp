@@ -1,9 +1,21 @@
 #include <stddef.h>
 #include "AI.h"
-#include "ERM.h"
+#include "MTH.h"
+#include "ActParam.h"
+#include "MAT.h"
 #include "GAM.h"
+#include "COL.h"
+#include "ERM.h"
+#include "GEO.h"
+#include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "MOR.h"
+#include "PO.h"
+#include "SCT.h"
+#include "SPO.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "MEC.h"
 #include "AIMacros.h"
 
 int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int ulCapability, int lValue)
