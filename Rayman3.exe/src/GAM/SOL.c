@@ -98,6 +98,19 @@ int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_Treat
     return bAlreadyDone;
 }
 
+void fn_v_SetOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation)
+{
+    struct MAT_tdstTransformation_* p_stMatrix = _hLinkedSpo->hGlobalMatrix;
+    if (p_stMatrix->eType == MAT_eTransform_Identity)
+        p_stMatrix->eType = MAT_eTransform_Translation;
+    p_stMatrix->stTransformMatrix.stCol_3.xX = _p_stTranslation->xX;
+    p_stMatrix->stTransformMatrix.stCol_3.xY = _p_stTranslation->xY;
+    p_stMatrix->stTransformMatrix.stCol_3.xZ = _p_stTranslation->xZ;
+    p_stMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
+}
+
 void fn_v_SetRotationMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {

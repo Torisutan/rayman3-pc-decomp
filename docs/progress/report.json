@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.2648,
+"fuzzyMatchPercent": 3.2654,
 "totalCode": "1198469",
-"matchedCode": "33444",
-"matchedCodePercent": 2.7906,
+"matchedCode": "33657",
+"matchedCodePercent": 2.8083,
 "totalFunctions": 5430,
-"matchedFunctions": 440,
-"matchedFunctionsPercent": 8.1031,
+"matchedFunctions": 443,
+"matchedFunctionsPercent": 8.1584,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -2194,13 +2194,13 @@
 "name": "Rayman3.exe/src/GAM/ChanList.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "136",
-"matchedCode": "136",
+"totalCode": "224",
+"matchedCode": "224",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "136"
+"completeCode": "224"
 },
 "functions": [
 {
@@ -2208,6 +2208,12 @@
 "size": "30",
 "fuzzyMatchPercent": 100.0,
 "address": "4577760"
+},
+{
+"name": "fn_vTakeControlOfChannel",
+"size": "88",
+"fuzzyMatchPercent": 100.0,
+"address": "4577792"
 },
 {
 "name": "fn_vUpdateSPOFlagsOfChannelForActivation",
@@ -2737,13 +2743,13 @@
 "name": "Rayman3.exe/src/GAM/SOL.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "860",
-"matchedCode": "860",
+"totalCode": "926",
+"matchedCode": "926",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "860"
+"completeCode": "926"
 },
 "functions": [
 {
@@ -2775,6 +2781,12 @@
 "size": "40",
 "fuzzyMatchPercent": 100.0,
 "address": "4626992"
+},
+{
+"name": "fn_v_SetOneSpoImmediateTeleportation",
+"size": "66",
+"fuzzyMatchPercent": 100.0,
+"address": "4627040"
 },
 {
 "name": "fn_v_SetRotationMechanicsImmediateTeleportation",
@@ -3952,13 +3964,13 @@
 "name": "Rayman3.exe/src/SPO/HieMtStk.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "105",
-"matchedCode": "105",
+"totalCode": "164",
+"matchedCode": "164",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "105"
+"completeCode": "164"
 },
 "functions": [
 {
@@ -3972,6 +3984,12 @@
 "size": "52",
 "fuzzyMatchPercent": 100.0,
 "address": "5356528"
+},
+{
+"name": "HIE_fn_bInitCameraMatrixStack",
+"size": "59",
+"fuzzyMatchPercent": 100.0,
+"address": "5356704"
 }
 ]
 },
@@ -4215,11 +4233,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4879,
-"totalCode": "1165025",
+"fuzzyMatchPercent": 0.4703,
+"totalCode": "1164812",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4990,
+"totalFunctions": 4987,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -14786,12 +14804,6 @@
 "address": "4577568"
 },
 {
-"name": "FUN_0045da00",
-"size": "88",
-"fuzzyMatchPercent": 97.7273,
-"address": "4577792"
-},
-{
 "name": "FUN_0045da60",
 "size": "100",
 "fuzzyMatchPercent": 0.0,
@@ -16026,12 +16038,6 @@
 "size": "135",
 "fuzzyMatchPercent": 0.0,
 "address": "4626688"
-},
-{
-"name": "FUN_00469a60",
-"size": "66",
-"fuzzyMatchPercent": 93.9394,
-"address": "4627040"
 },
 {
 "name": "FUN_00469ab0",
@@ -24180,12 +24186,6 @@
 "size": "50",
 "fuzzyMatchPercent": 0.0,
 "address": "5356640"
-},
-{
-"name": "FUN_0051bca0",
-"size": "59",
-"fuzzyMatchPercent": 98.3051,
-"address": "5356704"
 },
 {
 "name": "FUN_0051bce0",

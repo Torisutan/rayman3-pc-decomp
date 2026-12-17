@@ -503,6 +503,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "0045da00": {
+  "name": "fn_vTakeControlOfChannel",
+  "src": "Rayman3.exe/src/GAM/ChanList.c",
+  "len": 88,
+  "status": "EXACT"
+ },
  "0045db10": {
   "name": "fn_vUpdateSPOFlagsOfChannelForActivation",
   "src": "Rayman3.exe/src/GAM/ChanList.c",
@@ -1209,6 +1215,12 @@
   "name": "fn_b_ObjectAlreadyTreatedWithSPO",
   "src": "Rayman3.exe/src/GAM/SOL.c",
   "len": 40,
+  "status": "EXACT"
+ },
+ "00469a60": {
+  "name": "fn_v_SetOneSpoImmediateTeleportation",
+  "src": "Rayman3.exe/src/GAM/SOL.c",
+  "len": 66,
   "status": "EXACT"
  },
  "00469c60": {
@@ -2517,6 +2529,12 @@
   "name": "HIE_fn_bLoadIdentity",
   "src": "Rayman3.exe/src/SPO/HieMtStk.c",
   "len": 52,
+  "status": "EXACT"
+ },
+ "0051bca0": {
+  "name": "HIE_fn_bInitCameraMatrixStack",
+  "src": "Rayman3.exe/src/SPO/HieMtStk.c",
+  "len": 59,
   "status": "EXACT"
  },
  "0051cae0": {

@@ -56,6 +56,32 @@ void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
     }
 }
 
+void fn_vTakeControlOfChannel(struct tdstEngineObject_* _hActor, unsigned short _uwChannel, unsigned char _bControlled)
+{
+    unsigned int ulI;
+    struct tdstAChannel_* p_stChannel;
+    struct tdst3dData_* hCurrent3dData;
+    unsigned int ulNumberOfChannels;
+
+    hCurrent3dData = _hActor->h_3dData;
+    p_stChannel = hCurrent3dData->hArrayOfChannels;
+    if (p_stChannel != NULL)
+    {
+        ulNumberOfChannels = hCurrent3dData->ulNumberOfChannels;
+        if (_uwChannel != 0xffff)
+        {
+            p_stChannel[_uwChannel].bControlledChannel = _bControlled;
+        }
+        else
+        {
+            for (ulI = 0; ulI < ulNumberOfChannels; ulI++, p_stChannel++)
+            {
+                p_stChannel->bControlledChannel = _bControlled;
+            }
+        }
+    }
+}
+
 void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, unsigned char _bActivate)
 {
     unsigned int ulSpoFlags;
