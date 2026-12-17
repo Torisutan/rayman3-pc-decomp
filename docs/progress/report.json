@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6668,
+"fuzzyMatchPercent": 3.6692,
 "totalCode": "1198469",
-"matchedCode": "37805",
-"matchedCodePercent": 3.1544,
+"matchedCode": "38223",
+"matchedCodePercent": 3.1893,
 "totalFunctions": 5430,
-"matchedFunctions": 542,
-"matchedFunctionsPercent": 9.9816,
+"matchedFunctions": 544,
+"matchedFunctionsPercent": 10.0184,
 "completeCode": "0",
 "totalUnits": 110,
 "completeUnits": 110
@@ -4783,13 +4783,13 @@
 "name": "Rayman3.exe/src/TXT/DisplayText.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "689",
-"matchedCode": "689",
+"totalCode": "1107",
+"matchedCode": "1107",
 "matchedCodePercent": 100.0,
-"totalFunctions": 13,
-"matchedFunctions": 13,
+"totalFunctions": 15,
+"matchedFunctions": 15,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "689"
+"completeCode": "1107"
 },
 "functions": [
 {
@@ -4865,6 +4865,18 @@
 "address": "4456288"
 },
 {
+"name": "TXT_GetBoundingBox2",
+"size": "373",
+"fuzzyMatchPercent": 100.0,
+"address": "4463248"
+},
+{
+"name": "TXT_vReinitStates",
+"size": "45",
+"fuzzyMatchPercent": 100.0,
+"address": "4463776"
+},
+{
 "name": "fn_vInitFont",
 "size": "40",
 "fuzzyMatchPercent": 100.0,
@@ -4917,11 +4929,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.529,
-"totalCode": "1160664",
+"fuzzyMatchPercent": 0.4957,
+"totalCode": "1160246",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4888,
+"totalFunctions": 4886,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -12858,18 +12870,6 @@
 "size": "879",
 "fuzzyMatchPercent": 0.0,
 "address": "4462368"
-},
-{
-"name": "FUN_00441a90",
-"size": "373",
-"fuzzyMatchPercent": 97.8552,
-"address": "4463248"
-},
-{
-"name": "FUN_00441ca0",
-"size": "45",
-"fuzzyMatchPercent": 53.3333,
-"address": "4463776"
 },
 {
 "name": "FUN_00441cd0",

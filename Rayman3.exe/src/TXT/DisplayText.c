@@ -310,3 +310,63 @@ void fn_vInitFont(void)
     TXT_ChangeDefaultColor(1.0f, 1.0f, 1.0f);
     TXT_vInit();
 }
+
+void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText)
+{
+    float fRatioVpt;
+    float W;
+    float H;
+
+    if (String)
+    {
+        TXT_g_CurrentWidthRatio = 1.0f;
+        TXT_g_CurrentHeightRatio = 1.0f;
+        g_p_stVpt = (int)p_stVpt;
+        fRatioVpt = (float)p_stVpt->dwHeight / (float)p_stVpt->dwWidth;
+        if (fRatioVpt > 0.75f)
+        {
+            TXT_g_CurrentHeightRatio = 0.75f / fRatioVpt;
+        }
+        else if (fRatioVpt < 0.75f)
+        {
+            TXT_g_CurrentWidthRatio = fRatioVpt / 0.75f;
+        }
+
+        g_ucCurrentNumFont = 0;
+        ComputePixelWidthAndHeightOfString(String, &W, &H);
+        *x1 = XPosText;
+        if (String[0] == '\\')
+        {
+            switch (String[1])
+            {
+            case 'j':
+                switch (String[2])
+                {
+                case 'c':
+                    *x1 = (int)((float)XPosText - 50.0f * W / (float)p_stVpt->dwWidth);
+                    break;
+                case 'l':
+                    *x1 = XPosText;
+                    break;
+                case 'r':
+                    *x1 = (int)((float)XPosText - 100.0f * W / (float)p_stVpt->dwWidth);
+                    break;
+                }
+                break;
+            }
+        }
+
+        *y2 = YPosText;
+        *y1f = (int)((float)*y2 - 100.0f * H / (float)p_stVpt->dwHeight);
+        *x2 = (int)((float)*x1 + 100.0f * W / (float)p_stVpt->dwWidth);
+    }
+}
+
+void TXT_vReinitStates(void)
+{
+    g_ucCurrentNumTextureFont = 50;
+    g_fCurrentSizeFontW = 1.0f;
+    g_fCurrentSizeFontH = 1.0f;
+    g_fInterLetterRatio = 1.0f;
+    g_ucCurrentNumFont = 0;
+}

@@ -101,6 +101,18 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00441a90": {
+  "name": "TXT_GetBoundingBox2",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 373,
+  "status": "EXACT"
+ },
+ "00441ca0": {
+  "name": "TXT_vReinitStates",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "00441e10": {
   "name": "fn_vInitFont",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
