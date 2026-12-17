@@ -37,6 +37,32 @@ void GEO_vGetNormalOfGeometricObjectElement(struct GEO_tdstGeometricObject_* hOb
     }
 }
 
+void GEO_vCreateObjectListOfParallelBox(struct GEO_tdstGeometricObject_* hObject, short xNumberOfParallelBoxes)
+{
+    short xIndex;
+
+    hObject->xNbParallelBoxes = xNumberOfParallelBoxes;
+    if (hObject->xNbParallelBoxes != 0)
+    {
+        if (hObject->d_stListOfParallelBoxes == NULL)
+        {
+            hObject->d_stListOfParallelBoxes = (struct GEO_tdstParallelBox_*)HMU_fn_p_vMalloc(hObject->xNbParallelBoxes * sizeof(struct GEO_tdstParallelBox_), 0);
+            for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
+            {
+                hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xX = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xY = 3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xZ = 3.402822e38f;
+                hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xX = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xY = -3.402822e38f; hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xZ = -3.402822e38f;
+            }
+        }
+    }
+}
+
+struct GEO_tdstParallelBox_* GEO_hGetParallelBox(struct GEO_tdstGeometricObject_* hObject, short xParallelBox)
+{
+    if (xParallelBox < hObject->xNbParallelBoxes)
+        return hObject->d_stListOfParallelBoxes + xParallelBox;
+    return 0;
+}
+
 void GEO_vCreateElementIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages)
 {
     short xElementToBuild;

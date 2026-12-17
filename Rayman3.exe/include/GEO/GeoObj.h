@@ -3,6 +3,7 @@
 
 #include "GEO/GEO_Ed/ElemEd.h"
 #include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstEdge_;
@@ -95,8 +96,8 @@ struct GEO_tdstGeometricObject_ {
 };
 
 struct GEO_tdstParallelBox_ {
-    struct MTH4D_tdstVector_ stMinPoint;
-    struct MTH4D_tdstVector_ stMaxPoint;
+    struct MTH3D_tdstVector_ stMinPoint;
+    struct MTH3D_tdstVector_ stMaxPoint;
 };
 
 void GLI_xGetMaterialTextureScrollingCoef(struct GLI_tdstMaterial_* hMaterial, int lUnused, int* p_bSwitch, float* p_fUSpeed, float* p_fVSpeed);

@@ -1,9 +1,9 @@
 #ifndef __GEO_GEOOBJ2_H__
 #define __GEO_GEOOBJ2_H__
 
+#include "MTH/MTH3d.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH2d.h"
-#include "MTH/MTH3d.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstDoubledIndex_;

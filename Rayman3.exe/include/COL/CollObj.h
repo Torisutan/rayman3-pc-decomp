@@ -2,6 +2,7 @@
 #define __COL_COLLOBJ_H__
 
 #include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
 
 struct COL_tdstIndexedSphere_;
 struct COL_tdstOctree_;
@@ -28,8 +29,8 @@ struct COL_tdstElementSpheres_ {
 };
 
 struct COL_tdstParallelBox_ {
-    struct MTH4D_tdstVector_ stMinPoint;
-    struct MTH4D_tdstVector_ stMaxPoint;
+    struct MTH3D_tdstVector_ stMinPoint;
+    struct MTH3D_tdstVector_ stMaxPoint;
 };
 
 struct COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(struct COL_tdstCollideObject_* _hGeoObj, struct COL_tdstCollideObject_** a_hTableOfGeoObj, short xNbOfObjects);

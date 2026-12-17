@@ -2135,6 +2135,18 @@
   "len": 131,
   "status": "EXACT"
  },
+ "004fd2f0": {
+  "name": "GEO_vCreateObjectListOfParallelBox",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 130,
+  "status": "EXACT"
+ },
+ "004fd3c0": {
+  "name": "GEO_hGetParallelBox",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 31,
+  "status": "EXACT"
+ },
  "004fd470": {
   "name": "GEO_vSetFaceOfIndexedTriangles",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoBdvEd.c",
@@ -2547,6 +2559,18 @@
   "name": "COL_hGetGameMaterialOfIndexedAlignedBox",
   "src": "Rayman3.exe/src/COL/CollElts.c",
   "len": 27,
+  "status": "EXACT"
+ },
+ "00555270": {
+  "name": "COL_vCreateObjectListOfParallelBox",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 130,
+  "status": "EXACT"
+ },
+ "00555300": {
+  "name": "COL_vComputeObjectParallelBox",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 867,
   "status": "EXACT"
  },
  "00555740": {
