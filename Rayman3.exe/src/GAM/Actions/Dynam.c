@@ -83,6 +83,18 @@ void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
     h_Dynam->eUsedMechanics = eUsedMechanics;
 }
 
+struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hSupObj)
+{
+    struct DNM_stDynamics* p_stDynamics = NULL;
+
+    if (hSupObj->hLinkedObject.p_stCharacter != NULL)
+    {
+        if (hSupObj->hLinkedObject.p_stCharacter->h_Dynam != NULL)
+            p_stDynamics = fn_p_stDynamGetDynamics(hSupObj->hLinkedObject.p_stCharacter->h_Dynam);
+    }
+    return p_stDynamics;
+}
+
 unsigned int fn_ulCollSetSizeOf(void)
 {
     return(sizeof(struct tdstCollSet_));

@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 4.865,
+"fuzzyMatchPercent": 4.8663,
 "totalCode": "1198469",
-"matchedCode": "42667",
-"matchedCodePercent": 3.5601,
+"matchedCode": "42728",
+"matchedCodePercent": 3.5652,
 "totalFunctions": 5430,
-"matchedFunctions": 597,
-"matchedFunctionsPercent": 10.9945,
+"matchedFunctions": 599,
+"matchedFunctionsPercent": 11.0313,
 "completeCode": "0",
 "totalUnits": 111,
 "completeUnits": 111
@@ -1798,13 +1798,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/Dynam.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "322",
-"matchedCode": "322",
+"totalCode": "352",
+"matchedCode": "352",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "322"
+"completeCode": "352"
 },
 "functions": [
 {
@@ -1830,6 +1830,12 @@
 "size": "12",
 "fuzzyMatchPercent": 100.0,
 "address": "4600144"
+},
+{
+"name": "fn_p_stDynamGetDynamicsSO",
+"size": "30",
+"fuzzyMatchPercent": 100.0,
+"address": "4600160"
 }
 ]
 },
@@ -2131,13 +2137,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "704",
-"matchedCode": "704",
+"totalCode": "735",
+"matchedCode": "735",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "704"
+"completeCode": "735"
 },
 "functions": [
 {
@@ -2163,6 +2169,12 @@
 "size": "94",
 "fuzzyMatchPercent": 100.0,
 "address": "4580112"
+},
+{
+"name": "GAM_fn_hGetCurrentSector",
+"size": "31",
+"fuzzyMatchPercent": 100.0,
+"address": "4580272"
 }
 ]
 },
@@ -5262,11 +5274,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.353,
-"totalCode": "1155802",
+"fuzzyMatchPercent": 1.3492,
+"totalCode": "1155741",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4833,
+"totalFunctions": 4831,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -15779,12 +15791,6 @@
 "address": "4580208"
 },
 {
-"name": "FUN_0045e3b0",
-"size": "31",
-"fuzzyMatchPercent": 68.0,
-"address": "4580272"
-},
-{
 "name": "FUN_0045e3d0",
 "size": "70",
 "fuzzyMatchPercent": 0.0,
@@ -16281,12 +16287,6 @@
 "size": "262",
 "fuzzyMatchPercent": 0.0,
 "address": "4599872"
-},
-{
-"name": "FUN_00463160",
-"size": "30",
-"fuzzyMatchPercent": 78.2609,
-"address": "4600160"
 },
 {
 "name": "FUN_00463190",

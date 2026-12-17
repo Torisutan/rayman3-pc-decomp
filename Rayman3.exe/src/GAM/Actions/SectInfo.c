@@ -131,6 +131,14 @@ void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_t
     h_SectInfo->hCurrentSector = hCurrentSector;
 }
 
+struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    if (_hCharacter->ulTypeOfLinkedObject != 2)
+        return 0;
+    else
+        return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? fn_h_SectInfoGetCurrentSector(_hCharacter->hLinkedObject.p_stCharacter->h_SectInfo) : 0;
+}
+
 void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter)
 {
     struct MTH3D_tdstVector_* p_stPosition;

@@ -821,6 +821,12 @@
   "len": 94,
   "status": "EXACT"
  },
+ "0045e3b0": {
+  "name": "GAM_fn_hGetCurrentSector",
+  "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
+  "len": 31,
+  "status": "EXACT"
+ },
  "0045e730": {
   "name": "GAM_fn_vSetObjectSectorSynchro",
   "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
@@ -1485,6 +1491,12 @@
   "name": "fn_vDynamSetUsedMechanics",
   "src": "Rayman3.exe/src/GAM/Actions/Dynam.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00463160": {
+  "name": "fn_p_stDynamGetDynamicsSO",
+  "src": "Rayman3.exe/src/GAM/Actions/Dynam.c",
+  "len": 30,
   "status": "EXACT"
  },
  "00463180": {
