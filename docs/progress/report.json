@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.336,
+"fuzzyMatchPercent": 3.3471,
 "totalCode": "1198469",
-"matchedCode": "34559",
-"matchedCodePercent": 2.8836,
+"matchedCode": "34692",
+"matchedCodePercent": 2.8947,
 "totalFunctions": 5430,
-"matchedFunctions": 463,
-"matchedFunctionsPercent": 8.5267,
+"matchedFunctions": 465,
+"matchedFunctionsPercent": 8.5635,
 "completeCode": "0",
 "totalUnits": 104,
 "completeUnits": 104
@@ -355,15 +355,21 @@
 "name": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "679",
-"matchedCode": "679",
+"totalCode": "812",
+"matchedCode": "812",
 "matchedCodePercent": 100.0,
-"totalFunctions": 13,
-"matchedFunctions": 13,
+"totalFunctions": 15,
+"matchedFunctions": 15,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "679"
+"completeCode": "812"
 },
 "functions": [
+{
+"name": "WPG_fn_lAddArcToWayPoint",
+"size": "93",
+"fuzzyMatchPercent": 100.0,
+"address": "5037584"
+},
 {
 "name": "WPG_fn_lChangeLinkCapabilities",
 "size": "91",
@@ -429,6 +435,12 @@
 "size": "32",
 "fuzzyMatchPercent": 100.0,
 "address": "5041552"
+},
+{
+"name": "WPG_fn_vAddArc",
+"size": "40",
+"fuzzyMatchPercent": 100.0,
+"address": "5041744"
 },
 {
 "name": "WPG_fn_lChangeArcCapabilities",
@@ -4353,11 +4365,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4658,
-"totalCode": "1163910",
+"fuzzyMatchPercent": 0.4659,
+"totalCode": "1163777",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4967,
+"totalFunctions": 4965,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -21068,12 +21080,6 @@
 "address": "5037408"
 },
 {
-"name": "FUN_004cde10",
-"size": "93",
-"fuzzyMatchPercent": 0.0,
-"address": "5037584"
-},
-{
 "name": "FUN_004ce1e0",
 "size": "897",
 "fuzzyMatchPercent": 0.0,
@@ -21114,12 +21120,6 @@
 "size": "60",
 "fuzzyMatchPercent": 0.0,
 "address": "5041680"
-},
-{
-"name": "FUN_004cee50",
-"size": "40",
-"fuzzyMatchPercent": 0.0,
-"address": "5041744"
 },
 {
 "name": "FUN_004cf010",

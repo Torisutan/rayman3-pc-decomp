@@ -1727,6 +1727,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "004cde10": {
+  "name": "WPG_fn_lAddArcToWayPoint",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 93,
+  "status": "EXACT"
+ },
  "004cde70": {
   "name": "WPG_fn_lChangeLinkCapabilities",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -1791,6 +1797,12 @@
   "name": "WPG_fn_hGetWaypointOfGraph",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 32,
+  "status": "EXACT"
+ },
+ "004cee50": {
+  "name": "WPG_fn_vAddArc",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 40,
   "status": "EXACT"
  },
  "004cee80": {
