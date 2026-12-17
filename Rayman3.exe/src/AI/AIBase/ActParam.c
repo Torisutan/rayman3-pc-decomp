@@ -7,6 +7,13 @@
 #include "ActParam.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+float fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct tdstActionTable_* p_stActionTable;
+    p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;
+    return p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].xValue;
+}
+
 void fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, int lValue)
 {
     struct tdstActionTable_* p_stActionTable;

@@ -39,6 +39,11 @@ int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
     return pPerso != 0;
 }
 
+void fn_GetPersoNegativeSighting(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+{
+    MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);
+}
+
 void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
 {
     HIE_fn_vUpdateGlobalMatrix(hSuperObjPerso);

@@ -131,6 +131,13 @@ struct tdstNodeInterpret_* fn_p_stNoGMTKeyWord(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stNoVMTKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hVisualMaterial = NULL;
+    p_stValue->eType = E_vt_VisualMaterial;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stThenKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     return fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, p_stValue);

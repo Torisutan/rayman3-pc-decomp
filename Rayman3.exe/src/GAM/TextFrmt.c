@@ -72,6 +72,18 @@ void TFMT_vInitTextAfficheStructure(void)
     }
 }
 
+unsigned char TFMT_ucNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated)
+{
+    unsigned char i;
+
+    for (i = 0; i < 30; i++)
+    {
+        if ((int)p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
+            return i;
+    }
+    return i;
+}
+
 unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void)
 {
     unsigned char i;

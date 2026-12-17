@@ -27,3 +27,10 @@ struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_*
     fn_vSetActionParamStateValue(1, p_SuperObjPerso, h_WantedState);
     return p_stTree;
 }
+
+struct tdstNodeInterpret_* fn_p_stFrozenWaitInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso, p_stTree);
+    fn_vSetActionParamlValue(0, p_SuperObjPerso, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + fn_lGetActionParamlValue(0, p_SuperObjPerso));
+    return p_stTree;
+}

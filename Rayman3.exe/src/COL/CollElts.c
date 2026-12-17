@@ -28,6 +28,11 @@ short COL_lGetIndexedSphereNbSpheres(struct COL_tdstCollideObject_* _hObject, sh
     return (*(struct COL_tdstElementSpheres_***)&_hObject->d_stListOfElements)[hElement]->xNbSpheres;
 }
 
+void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere, float xRadius)
+{
+    (*(struct COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
+}
+
 void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint)
 {
     *p_xMinPoint = (*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMinPoint;

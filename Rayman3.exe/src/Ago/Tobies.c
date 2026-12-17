@@ -21,6 +21,11 @@ struct _TobyContainer_ {
     struct _Toby_ pTobies[5];
 };
 
+void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial)
+{
+    AGO_g_TobyMaterial = (int)hVisualMaterial;
+}
+
 void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue)
 {
     char* pc;

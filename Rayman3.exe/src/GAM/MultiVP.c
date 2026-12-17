@@ -13,6 +13,11 @@ unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
     return 4;
 }
 
+unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void)
+{
+    return g_stEngineStructure.ucNumberOfColumnsInMultiMode;
+}
+
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct HIE_tdstSuperObject_* hCameraTargetSO)
 {
     struct HIE_tdstSuperObject_* hSprObjCamera;

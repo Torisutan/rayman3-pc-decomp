@@ -152,6 +152,25 @@ void GAM_fn_vSetEngineInTransitionMode(void)
     }
 }
 
+void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
+{
+    char cI;
+    unsigned short uwMask;
+
+    GAM_g_uwLoadingLevel = 0;
+    if (_szLevelTag == NULL) return;
+    cI = 0;
+    for (cI = 0; cI < 2; cI++)
+    {
+        if (strcasecmp(GAM_g_a_stLoadingLevel_Properties[cI].szScriptTag, _szLevelTag) == 0)
+        {
+            uwMask = GAM_g_a_stLoadingLevel_Properties[cI].uwMaskValue;
+            GAM_g_uwLoadingLevel = uwMask;
+            break;
+        }
+    }
+}
+
 unsigned char fn_bIsEngineInPause(void)
 {
     return g_stEngineStructure.bEngineIsInPaused;
@@ -171,6 +190,19 @@ void fn_vResetEngineFromPaused(void)
     g_stEngineStructure.bEngineIsInPaused = 0;
     fn_vLoadEngineClock();
     SND_fn_vResumeSound();
+}
+
+void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
+{
+    long lRandomValue;
+    *pp_cMapName = 0;
+    *pp_cDemoName = 0;
+    if (g_stEngineStructure.ucNumberOfDemos > 0)
+    {
+        lRandomValue = RND_fn_lGetLongRandomValue(0, 0, g_stEngineStructure.ucNumberOfDemos - 1);
+        *pp_cMapName = g_stEngineStructure.a_szDemoLevelName[lRandomValue];
+        *pp_cDemoName = g_stEngineStructure.a_szDemoName[lRandomValue];
+    }
 }
 
 unsigned char GAM_fn_bLoadBitmapForAGO(void)

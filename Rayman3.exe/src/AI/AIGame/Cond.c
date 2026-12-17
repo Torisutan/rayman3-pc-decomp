@@ -170,6 +170,22 @@ struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_S
     }
 }
 
+struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    unsigned int ulCurrentTime;
+    unsigned int ulSavedTime;
+    unsigned int ulLimitDeltaTime;
+
+    ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulSavedTime = stParam.uDummy.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulLimitDeltaTime = stParam.uDummy.uParam.ulValue;
+    *p_lValue = (ulCurrentTime >= ulSavedTime ? ulCurrentTime - ulSavedTime : -(ulCurrentTime - ulSavedTime)) >= ulLimitDeltaTime;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -195,6 +211,70 @@ struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p
         *p_lValue = 0;
         return p_stTree;
     }
+}
+
+struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeCondId_ eCondId;
+    struct tdstMSLight_* h_MSLight;
+    int lValue;
+
+    lValue = 0;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    h_MSLight = M_GetEngineObject(hNewSuperObjPerso)->h_MSLight;
+    if (h_MSLight != NULL) {
+        switch (eCondId) {
+        case 62:
+            lValue = fn_ucMSLightGetOnOff(h_MSLight);
+            break;
+        case 63:
+            lValue = fn_bMSLightGetPulse(h_MSLight);
+            break;
+        case 64:
+            lValue = fn_bMSLightGetGiroPhare(h_MSLight);
+            break;
+        }
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    int lValue;
+    lValue = 0;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    switch (eCondId) {
+    case eCond_IsRLITransitionInProgress:
+        lValue = IPO_fn_bRLITransitionInProgress();
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    int lValue;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+
+    lValue = 0;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case 66:
+        lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterList(hNewSuperObjPerso);
+        break;
+    case 67:
+        lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(hNewSuperObjPerso);
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)

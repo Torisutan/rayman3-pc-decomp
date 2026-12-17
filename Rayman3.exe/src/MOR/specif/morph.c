@@ -62,6 +62,32 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
 
 #define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; ((short*)hObject2->d_xListOfElementsTypes)[hElement] = ((short*)hObject1->d_xListOfElementsTypes)[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
 
+unsigned char MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+    int bEveryTargetIsFinishedMorphing;
+    unsigned char j;
+
+    for (i = 0; i < 50; i++) {
+        mp = &g_MorphTasksList[i];
+        if (!mp->bInUse) continue;
+        if (mp->hActorSuperObject != _hActorSuperObject) continue;
+        if (mp->xChannelIndex != _xChannelIndex) continue;
+        bEveryTargetIsFinishedMorphing = 1;
+        for (j = 0; j < mp->ucNbTarget && bEveryTargetIsFinishedMorphing; j++) {
+            if ((mp->axEnd[j] - mp->axCurrent[j]) * (mp->axEnd[j] - mp->axStart[j]) > 0.0f) {
+                bEveryTargetIsFinishedMorphing = 0;
+            }
+        }
+        if (mp->ucMorphType == 3 || !bEveryTargetIsFinishedMorphing) {
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+
 struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex)
 {
     return g_MorphTasksList[(int)_xIndex].pMorphedPhysicalObject;

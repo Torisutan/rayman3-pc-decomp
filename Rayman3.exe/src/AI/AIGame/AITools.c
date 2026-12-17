@@ -46,6 +46,19 @@ struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjP
     p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam); return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
 }
 
+float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
+{
+    xValue -= xFrom;
+    while (xValue < 0.0f) {
+        xValue += xModulus;
+    }
+    while (xValue >= xModulus) {
+        xValue -= xModulus;
+    }
+    xValue += xFrom;
+    return xValue;
+}
+
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(struct tdstGetSetParam_* p_stParam)
 {
     int lValue;
