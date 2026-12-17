@@ -39,6 +39,40 @@ int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
     return pPerso != 0;
 }
 
+void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+{
+    HIE_fn_vUpdateGlobalMatrix(hSuperObjPerso);
+    MAT_fn_vGetRotationVectorBaseI(hSuperObjPerso->hGlobalMatrix, p_stDest);
+}
+
+void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+{
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics* p_stDynamic;
+    struct MAT_tdstTransformation_* hGlobalMatrix;
+    struct MTH3D_tdstVector_ stV1;
+    struct MTH3D_tdstVector_ stV2;
+
+    HIE_fn_vUpdateGlobalMatrix(hSuperObjPerso);
+    hGlobalMatrix = hSuperObjPerso->hGlobalMatrix;
+
+    h_Dynam = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam)
+    {
+        p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+        if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0))
+        {
+            p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 1.0f;
+        }
+        else
+        {
+            p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 0.0f;
+        }
+    }
+
+    MAT_fn_vGetRotationVectors(hGlobalMatrix, &stV1, &stV2, p_stDest);
+}
+
 int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
 {
     struct DNM_stReport* p_stDynamReport;

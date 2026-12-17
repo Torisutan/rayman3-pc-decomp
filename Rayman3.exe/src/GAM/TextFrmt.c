@@ -72,6 +72,21 @@ void TFMT_vInitTextAfficheStructure(void)
     }
 }
 
+unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void)
+{
+    unsigned char i;
+
+    for (i = 0; i < 30; i++)
+    {
+        if (g_bFreeTextAfficheBlocs[i])
+        {
+            g_bFreeTextAfficheBlocs[i] = 0;
+            break;
+        }
+    }
+    return i;
+}
+
 void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated)
 {
     unsigned char i;
@@ -87,6 +102,45 @@ void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_Super
             break;
         }
     }
+}
+
+void TFMT_vUpdateSpacingTable(char* szText)
+{
+    char* szCur;
+    int i;
+
+    szCur = strtok(szText, ":");
+    TFMT_ga_fLetterSpacing[0] = (float)atol(szCur) / 1000.0f;
+    i = 1;
+    while (szCur != NULL && i < 256)
+    {
+        szCur = strtok(NULL, ":");
+        if (szCur != NULL)
+        {
+            TFMT_ga_fLetterSpacing[i] = (float)atol(szCur) / 1000.0f; i++;
+            szCur[-1] = ':';
+        }
+    }
+}
+
+void TFMT_vUpdateScaleTable(char* szText)
+{
+    char* szCur;
+    int i;
+
+    szCur = strtok(szText, ":");
+    TFMT_ga_fLetterScale[0] = (float)atol(szCur) / 1000.0f;
+    i = 1;
+    while (szCur != NULL && i < 256)
+    {
+        szCur = strtok(NULL, ":");
+        if (szCur != NULL)
+        {
+            TFMT_ga_fLetterScale[i] = (float)atol(szCur) / 1000.0f; i++;
+            szCur[-1] = ':';
+        }
+    }
+    TFMT_ga_ulNbScale = i;
 }
 
 struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)

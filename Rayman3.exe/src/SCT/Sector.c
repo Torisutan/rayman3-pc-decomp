@@ -109,6 +109,11 @@ unsigned char SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObj
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }
 
+char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector)
+{
+    return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->cCameraType;
+}
+
 int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity)
 {
     struct SECT_tdstSector_* hSector;

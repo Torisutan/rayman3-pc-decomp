@@ -91,6 +91,39 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
     return hStdGame ? hStdGame->ucTransparencyZoneMax : 0x50;
 }
 
+void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
+{
+    struct tdstEngineObject_* p_stObject;
+    struct tdstStandardGame_* p_stStandardGame;
+    if ((_lIndex < 2) && (_lIndex >= 0))
+    {
+        float* p_xCustomFloat;
+        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; *p_xCustomFloat = _xValue;
+    }
+}
+
+void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue)
+{
+    struct tdstEngineObject_* p_stObject;
+    struct tdstStandardGame_* p_stStandardGame;
+    if ((_lIndex < 2) && (_lIndex >= 0))
+    {
+        int* p_lCustomLong;
+        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_lCustomLong = &p_stStandardGame->a_lCustomLongs[_lIndex]; *p_lCustomLong = _lValue;
+    }
+}
+
+void fn_vStandardGameSetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec)
+{
+    struct MTH3D_tdstVector_* p_stTmpVec;
+
+    if (_lIndex < 2 && _lIndex >= 0 && _p_stVec)
+    {
+        p_stTmpVec = &_hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_stCustomVectors[_lIndex];
+        *(int*)&p_stTmpVec->xX = *(int*)&_p_stVec->xX; *(int*)&p_stTmpVec->xY = *(int*)&_p_stVec->xY; *(int*)&p_stTmpVec->xZ = *(int*)&_p_stVec->xZ;
+    }
+}
+
 unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_* _h_SprObj)
 {
     return (unsigned char)(_h_SprObj->hLinkedObject.p_stCharacter->h_StandardGame != 0);

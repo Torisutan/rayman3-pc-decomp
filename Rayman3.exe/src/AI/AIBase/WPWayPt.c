@@ -9,6 +9,11 @@ float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
     return _hWayPoint->m_xRadius;
 }
 
+void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, float _xNewRadius)
+{
+    _hWayPoint->m_xRadius = _xNewRadius;
+}
+
 void WP_fnv_WayPoint_ComputeLocation(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _p_stVertex)
 {
     struct MTH3D_tdstVector_ stWPVertex;

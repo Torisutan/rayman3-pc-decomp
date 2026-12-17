@@ -39,6 +39,44 @@ void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
     }
 }
 
+void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
+{
+    char cMode;
+    struct MTH3D_tdstVector_ stCameraMove;
+
+    if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal) && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal))
+    {
+        return;
+    }
+    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || (_p_stStruct->hCineinfo->ucVolIAFlags & 2))
+    {
+        return;
+    }
+    if (!((_p_stStruct->p_stReport->m_cBitField & 1) ? 1 : 0))
+    {
+        return;
+    }
+    if (!((_p_stStruct->p_stReport->m_cBitField & 2) ? 1 : 0))
+    {
+        return;
+    }
+
+    _p_stStruct->hCineinfo->xCounter1 = 0.0f;
+    cMode = 3;
+    if (_p_stStruct->hCineinfoWork->uwIAFlags & 8)
+    {
+        cMode &= ~1;
+    }
+    if (!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stCameraMove, cMode))
+    {
+        CAM_fn_vForceFailureVisibility(_p_stStruct);
+    }
+    else
+    {
+        CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stCameraMove);
+    }
+}
+
 void CAM_fn_vComputeCineinfoCurrentForAPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition)
 {
     struct tdstInternalStructurCineinfo_* p_stMemo;

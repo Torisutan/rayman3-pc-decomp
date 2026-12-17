@@ -8,6 +8,11 @@
 #include "IPT.h"
 #include "SPO.h"
 
+unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
+{
+    return 4;
+}
+
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct HIE_tdstSuperObject_* hCameraTargetSO)
 {
     struct HIE_tdstSuperObject_* hSprObjCamera;
@@ -20,6 +25,26 @@ void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct
         CAM_fn_vCineInfoSetSuperObjectTargeted(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCameraTargetSO);
 
     g_stEngineStructure.a_hSO_CurrentMainPlayers[_ucViewPortIndex] = (int)hCameraTargetSO;
+}
+
+unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(struct HIE_tdstSuperObject_* hCameraTargetSO)
+{
+    int i;
+    int Found;
+
+    i = 0;
+    Found = 0;
+    do
+    {
+        if (g_stEngineStructure.a_hSO_CurrentMainPlayers[i] == (int)hCameraTargetSO)
+            Found = 1;
+        else
+            i++;
+    } while (i < g_stEngineStructure.ucNumberOfPlayersInMultiMode && !Found);
+
+    if (Found)
+        return i + 1;
+    return 0;
 }
 
 void GAM_MultiVP_fn_vSetAspectRatio(unsigned char _ucRatio)

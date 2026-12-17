@@ -41,6 +41,11 @@ int fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
     return h_State->h_LinkedMechanicsIdCard;
 }
 
+unsigned char fn_ucGetStateCustomBits(struct tdstState_* h_State)
+{
+    return h_State->ucCustomBits;
+}
+
 struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transition)
 {
     return h_Transition->h_StateToGo;

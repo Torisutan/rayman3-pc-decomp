@@ -89,6 +89,20 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(struct tdstGetSetParam_* p_stPa
     return ucIsThereFloat;
 }
 
+unsigned char fn_ucInternalTurn(struct HIE_tdstSuperObject_* p_SuperObjPerso, float xAngle)
+{
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics* pstDynamic;
+
+    h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam && (pstDynamic = fn_p_stDynamGetDynamics(h_Dynam)))
+    {
+        MEC_vTurnAroundZAxis(pstDynamic, xAngle);
+        return 1;
+    }
+    return 0;
+}
+
 void fn_vConvertParamToColor(struct tdstGetSetParam_* p_stParam, struct GEO_tdstColor_* p_stColor)
 {
     float fValue;

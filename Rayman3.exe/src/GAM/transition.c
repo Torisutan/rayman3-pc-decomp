@@ -34,6 +34,11 @@ void fn_vSetDoTransition(unsigned char bValue)
     g_bDoTransition = bValue;
 }
 
+void fn_vStopTransition(void)
+{
+    g_bTransitionIsRunning = 0;
+}
+
 unsigned char fn_bIsLoadInProgress(void)
 {
     return g_bLoadInProgress;

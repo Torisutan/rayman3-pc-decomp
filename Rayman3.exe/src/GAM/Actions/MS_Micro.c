@@ -203,6 +203,11 @@ void fn_vInitMicrosFunction(void)
     g_stIndexMicrosList.hMicrosList.hFirstElementDyn = NULL; g_stIndexMicrosList.hMicrosList.hLastElementDyn = NULL; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn = 0;
 }
 
+void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    g_stIndexMicrosList.hMicrosList.hFirstElementDyn->hMicroObj = _hCharacter->hLinkedObject.p_stCharacter;
+}
+
 unsigned int fn_ulMSWaySizeOf(void)
 {
     return(sizeof(struct tdstMSWay_));
