@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6692,
+"fuzzyMatchPercent": 3.6719,
 "totalCode": "1198469",
-"matchedCode": "38223",
-"matchedCodePercent": 3.1893,
+"matchedCode": "38304",
+"matchedCodePercent": 3.1961,
 "totalFunctions": 5430,
-"matchedFunctions": 544,
-"matchedFunctionsPercent": 10.0184,
+"matchedFunctions": 545,
+"matchedFunctionsPercent": 10.0368,
 "completeCode": "0",
 "totalUnits": 110,
 "completeUnits": 110
@@ -3799,13 +3799,13 @@
 "name": "Rayman3.exe/src/IPO/IPO_RLI.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "756",
-"matchedCode": "756",
+"totalCode": "837",
+"matchedCode": "837",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "756"
+"completeCode": "837"
 },
 "functions": [
 {
@@ -3813,6 +3813,12 @@
 "size": "92",
 "fuzzyMatchPercent": 100.0,
 "address": "5259392"
+},
+{
+"name": "IPO_fn_vReInitIPO",
+"size": "81",
+"fuzzyMatchPercent": 100.0,
+"address": "5259488"
 },
 {
 "name": "IPO_fn_vFrameInitForRLITables",
@@ -4929,11 +4935,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4957,
-"totalCode": "1160246",
+"fuzzyMatchPercent": 0.4915,
+"totalCode": "1160165",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4886,
+"totalFunctions": 4885,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -22890,12 +22896,6 @@
 "size": "233",
 "fuzzyMatchPercent": 0.0,
 "address": "5258992"
-},
-{
-"name": "FUN_005040e0",
-"size": "81",
-"fuzzyMatchPercent": 60.4938,
-"address": "5259488"
 },
 {
 "name": "FUN_00504520",

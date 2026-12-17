@@ -82,6 +82,31 @@ void IPO_fn_vLevelReInitRLI(void)
     IPO_fn_vReInitIPO((struct HIE_tdstSuperObject_*)gp_stActualWorld);
 }
 
+void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
+{
+    struct IPO_tdstInstanciatedPhysicalObject_* hIPO;
+    struct HIE_tdstSuperObject_* hChild;
+
+    for (hChild = _hSO->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        IPO_fn_vReInitIPO(hChild);
+    }
+
+    if (_hSO->ulTypeOfLinkedObject == 0x20)
+    {
+        hIPO = _hSO->hLinkedObject.p_stInstanciatedPhysicalObject;
+
+        if (hIPO->_hCurrentRadiosity)
+        {
+            IPO_fn_vSetRadiosityFromIndex(hIPO, 0);
+            hIPO->fLastRatioUsed = 0.0f;
+            hIPO->ulLastTransitionID = -1;
+        }
+
+        GLI_vResetVertexColorsForIPO(hIPO);
+    }
+}
+
 void IPO_fn_vFrameInitForRLITables(void)
 {
     unsigned int ulCurrentTime;

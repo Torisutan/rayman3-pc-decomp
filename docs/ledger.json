@@ -2867,6 +2867,12 @@
   "len": 92,
   "status": "EXACT"
  },
+ "005040e0": {
+  "name": "IPO_fn_vReInitIPO",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 81,
+  "status": "EXACT"
+ },
  "00504400": {
   "name": "IPO_fn_vFrameInitForRLITables",
   "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
