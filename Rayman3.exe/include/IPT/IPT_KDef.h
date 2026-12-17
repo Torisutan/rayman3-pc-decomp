@@ -1,8 +1,9 @@
 #ifndef __IPT_IPT_KDEF_H__
 #define __IPT_IPT_KDEF_H__
 
-#include "AI/AIGame/EnumVar.h"
+#include "AI/AIGame/EnumFild.h"
 
+struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 
 struct IPT_tdstConvertValue_ {
@@ -15,6 +16,6 @@ struct IPT_tdstScriptValue_ {
     short swKeyValue;
 };
 
-unsigned char (*fn_p_fn_pGetDsgVarGetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId))(void*, unsigned char, struct tdstGetSetParam_*);
+unsigned char (*fn_p_fn_pGetFieldGetFunctionPtr(enum tdeFieldId_ eFieldId))(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*);
 
 #endif

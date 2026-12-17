@@ -8,6 +8,11 @@ void MC_fn_vSetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMain
     hMainCharNode->hCharacter = hCharacter;
 }
 
+struct HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMainCharNode)
+{
+    return hMainCharNode->hCharacter;
+}
+
 struct tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void)
 {
     return g_stEngineStructure.hMainCharacterList.hFirstElementDyn;

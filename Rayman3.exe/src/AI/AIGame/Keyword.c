@@ -40,6 +40,102 @@ __inline struct tdstNodeInterpret_* fn_p_stSkipElseNode(struct tdstNodeInterpret
     return p_stNext;
 }
 
+struct tdstNodeInterpret_* fn_p_stNoActionKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.p_stMacro = NULL;
+    p_stValue->eType = E_vt_Action;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMeKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stValue->eType = E_vt_Perso;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMainActorKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
+    p_stValue->eType = E_vt_Perso;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoInputKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    *(unsigned int *)&p_stValue->uDummy.uParam.xMask = 0;
+    p_stValue->eType = E_vt_Button;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoSuperObjectKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hSuperObject = NULL;
+    p_stValue->eType = E_vt_SuperObject;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoSOLinksWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hSOLinks = NULL;
+    p_stValue->eType = E_vt_SOLinks;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoSoundEventKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.pSoundEvent = NULL;
+    p_stValue->eType = E_vt_SoundEvent;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNobodyKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.p_stEngObjValue = NULL;
+    p_stValue->eType = E_vt_Perso;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNowhereKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.m_hWayPoint = NULL;
+    p_stValue->eType = E_vt_WayPoint;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEmptyTextKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hText = -1;
+    p_stValue->eType = E_vt_Text;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCapsNullKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    *(unsigned int *)&p_stValue->uDummy.uParam.xMask = 0;
+    p_stValue->eType = E_vt_Caps;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoGraphKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hGraph = NULL;
+    p_stValue->eType = E_vt_Graph;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stNoGMTKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hGameMaterial = NULL;
+    p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stThenKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    return fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, p_stValue);
+}
+
 struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeInit)
 {
     struct tdstNodeInterpret_* p_stTree;
@@ -69,5 +165,18 @@ struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeI
         p_stTree++;
     }
     p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEndWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    struct tdst_WhileInfo_* p_stWhileInfo;
+
+    if (iNumWhile == 0) return p_stTree;
+    p_stWhileInfo = &a_stWhileInfo[iNumWhile - 1];
+    fn_p_stEvalTree(p_SuperObjPerso, p_stWhileInfo->TreeCondition, &stValue);
+    if (stValue.uDummy.uParam.lValue) return p_stWhileInfo->Tree;
+    iNumWhile--;
     return p_stTree;
 }

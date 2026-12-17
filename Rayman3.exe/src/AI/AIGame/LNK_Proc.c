@@ -306,6 +306,11 @@ void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, uns
     }
 }
 
+struct tdstNodeInterpret_* LNK_fn_p_SetLag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    return p_stTree;
+}
+
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV)
 {
     unsigned char k;

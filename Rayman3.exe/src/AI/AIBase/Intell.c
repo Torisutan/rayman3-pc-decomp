@@ -56,6 +56,73 @@ static __inline struct tdstNodeInterpret_* fn_p_stSkipArgumentInline(struct tdst
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stEvalField(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned char bResult;
+    bResult = fn_ucGetFieldValue(p_stTree->uDummy.uId.eFieldId, p_SuperObjPerso, p_stValue);
+    if (!bResult)
+        fn_vOnAIErm_M_UpdateLastError(10, 0);
+    return ++p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstNodeInterpret_* p_stTreeInit;
+    float x;
+    float y;
+    float z;
+
+    p_stTreeInit = p_stTree;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTreeInit + 1, p_stValue);
+    if (p_stValue->eType == E_vt_Float)
+        x = *(float *)&p_stValue->uDummy.uParam.ulValue;
+    else
+        x = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    if (p_stValue->eType == E_vt_Float)
+        y = *(float *)&p_stValue->uDummy.uParam.ulValue;
+    else
+        y = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    if (p_stValue->eType == E_vt_Float)
+        z = *(float *)&p_stValue->uDummy.uParam.ulValue;
+    else
+        z = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+
+    ((float *)&p_stValue->uDummy.uParam)[0] = x;
+    ((float *)&p_stValue->uDummy.uParam)[1] = y;
+    ((float *)&p_stValue->uDummy.uParam)[2] = z;
+    p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalConstantVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    ((int *)&p_stValue->uDummy.uParam)[0] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[0];
+    ((int *)&p_stValue->uDummy.uParam)[1] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[1];
+    ((int *)&p_stValue->uDummy.uParam)[2] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[2];
+    p_stValue->eType = E_vt_Vector;
+    return ++p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalDsgVarId(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.ulValue = p_stTree->uDummy.uParam.ulValue;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_DsgVarId;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalFamilyRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hFamily = p_stTree->uDummy.uParam.hFamily;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Family;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_* (*p_fn_p_stFunctionFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);

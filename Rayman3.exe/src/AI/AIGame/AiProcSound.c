@@ -1,0 +1,171 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "PLD.h"
+#include "AI/AIBase/AIMacros.h"
+#include "LDR/Specif/u_string.h"
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ e_ProcedureId;
+    struct tdstGetSetParam_ st_Param;
+    int s32_ObjectId;
+    int s32_TypeId;
+    int s32_Volume;
+    int s32_Handle;
+    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+    s32_Handle = (int)h_UltraAbleObject;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_Volume = st_Param.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_ObjectId = st_Param.uDummy.uParam.lValue;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_ChangeVolumeIdAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        s32_Handle = -1;
+        break;
+    case eProc_SND_ChangeVolumeIdVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_SND_ChangeVolumeIdMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        s32_Handle = -1;
+        break;
+    default:
+        s32_TypeId = -1;
+        s32_Handle = s32_TypeId;
+        break;
+    }
+
+    SND_fn_vChangeVolumeSound(s32_Handle, s32_Volume, s32_TypeId, s32_ObjectId);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedureResume(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int s32_TypeId;
+    struct tdstGetSetParam_ st_Param;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_ResumeSound:
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_SND_ResumeVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_SND_ResumeMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_SND_ResumeAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_SND_ResumeMenuSound:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_SND_ResumeAllRequests:
+        s32_TypeId = -2;
+        break;
+    default:
+        s32_TypeId = -1;
+    }
+
+    if (s32_TypeId == -2) { SND_fn_vResumeSound(); return p_stTree; }
+    SND_fn_vResumeAllObjectTypeSound(s32_TypeId);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolume(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int s32_LineId;
+    int s32_Volume;
+    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    struct tdstGetSetParam_ st_Param;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_Volume = st_Param.uDummy.uParam.lValue;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_ChangeVolumeSound:
+        s32_LineId = g_lSoundVolumeLineSound;
+        break;
+    case eProc_SND_ChangeVolumeVoice:
+        s32_LineId = g_lSoundVolumeLineVoices;
+        break;
+    case eProc_SND_ChangeVolumeMusic:
+        s32_LineId = g_lSoundVolumeLineMusic;
+        break;
+    case eProc_SND_ChangeVolumeAmbiance:
+        s32_LineId = g_lSoundVolumeLineAmbiance;
+        break;
+    case eProc_SND_ChangeVolumeMenuSnd:
+        s32_LineId = g_lSoundVolumeLineMenu;
+        break;
+    default:
+        s32_LineId = -1;
+    }
+
+    SND_fn_vSetVolumeLineSound(s32_LineId, s32_Volume);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedureSetVolume(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ st_Param;
+    int s32_Volume;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_Volume = st_Param.uDummy.uParam.lValue;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_SetVolumeSound:
+        GAM_fn_vSetVolumeSound(s32_Volume);
+        break;
+    case eProc_SND_SetVolumeVoice:
+        GAM_fn_vSetVolumeVoice(s32_Volume);
+        break;
+    case eProc_SND_SetVolumeMusic:
+        GAM_fn_vSetVolumeMusic(s32_Volume);
+        break;
+    case eProc_SND_SetVolumeAmbiance:
+        GAM_fn_vSetVolumeAmbiance(s32_Volume);
+        break;
+    case eProc_SND_SetVolumeMenuSnd:
+        GAM_fn_vSetVolumeMenu(s32_Volume);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetPrevMusicFadeOut(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    SND_fn_vSetMusicFadeOut((double)stParam.uDummy.uParam.xValue);
+    return p_stTree;
+}

@@ -9,8 +9,3 @@ int fn_bBbStartMonitoring(void)
 {
     return 0;
 }
-
-int fn_bBbStopMonitoring(void)
-{
-    return 0;
-}

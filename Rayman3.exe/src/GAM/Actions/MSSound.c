@@ -12,6 +12,16 @@
 #include "SPO.h"
 #include "TXT.h"
 
+void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_MSSound) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
 int fn_xMSSoundGetSaturationDistance(struct tdstMSSound_* h_MSSound)
 {
     return h_MSSound->stRollOff.rDistSatur;

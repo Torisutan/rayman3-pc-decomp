@@ -10,6 +10,11 @@
 #include "SCT.h"
 #include "SPO.h"
 
+void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject)
+{
+    p_stObject->h_SectInfo = NULL;
+}
+
 void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {

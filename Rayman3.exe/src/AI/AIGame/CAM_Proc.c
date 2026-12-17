@@ -68,3 +68,279 @@ void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xI
         *_p_xWorkValue = xActualValue;
     }
 }
+
+struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    int lChangingMode;
+    int lTypeOfChange;
+    struct tdstGetSetParam_ stValue;
+    struct MTH3D_tdstVector_* p_stValue;
+    struct MTH3D_tdstVector_* p_stInitialValue;
+    struct MTH3D_tdstVector_* p_stCurrentValue;
+    struct MTH3D_tdstVector_* p_stVisibilityValue;
+    struct MTH3D_tdstVector_* p_stWorkValue;
+    enum tdeProcedureId_ eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+
+    p_stValue = (struct MTH3D_tdstVector_*)&stValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_Cam_ChangeShiftTarget:
+        p_stInitialValue = &hCineInfo->hInit->stShiftTarget;
+        p_stCurrentValue = &hCineInfo->hCurrent->stShiftTarget;
+        p_stVisibilityValue = &hCineInfo->hVisibility->stShiftTarget;
+        p_stWorkValue = &hCineInfo->hWork->stShiftTarget;
+        break;
+    case eProc_Cam_ChangeShiftPos:
+        p_stInitialValue = &hCineInfo->hInit->stShiftPos;
+        p_stCurrentValue = &hCineInfo->hCurrent->stShiftPos;
+        p_stVisibilityValue = &hCineInfo->hVisibility->stShiftPos;
+        p_stWorkValue = &hCineInfo->hWork->stShiftPos;
+        break;
+    default:
+        return p_stTree;
+    }
+    CAM_fn_vChangeAVectorParameter(hCineInfo, p_stInitialValue, p_stCurrentValue, p_stVisibilityValue, p_stWorkValue, lTypeOfChange, lChangingMode, p_stValue);
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    int lTypeOfChange;
+    int lChangingMode;
+    unsigned short uwFlag;
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stValue;
+
+    uwFlag = 0;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    switch (eProcedureId)
+    {
+    case 0x255:
+        uwFlag = hCineInfo->hInit->uwIAFlags;
+        break;
+    case 0x256:
+        uwFlag = 0x1;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x1)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x257:
+        uwFlag = 0x2;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x2)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x258:
+        uwFlag = 0x4;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x4)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x259:
+        uwFlag = 0x8;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x8)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x25a:
+        uwFlag = 0x10;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x10)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x25b:
+        uwFlag = 0x20;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x20)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x25c:
+        uwFlag = 0x40;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x40)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x25d:
+        uwFlag = 0x80;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwIAFlags & 0x80)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    }
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, uwFlag);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    int lTypeOfChange;
+    int lChangingMode;
+    unsigned short uwFlag;
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stValue;
+
+    uwFlag = 0;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    switch (eProcedureId)
+    {
+    case 0x25e:
+        uwFlag = hCineInfo->hInit->uwDNMFlags;
+        break;
+    case 0x25f:
+        uwFlag = 0x1;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x1)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x260:
+        uwFlag = 0x2;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x2)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x261:
+        uwFlag = 0x4;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x4)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x262:
+        uwFlag = 0x8;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x8)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x263:
+        uwFlag = 0x10;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x10)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x264:
+        uwFlag = 0x20;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x20)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x265:
+        uwFlag = 0x80;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x80)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x266:
+        uwFlag = 0x40;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x40)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    case 0x267:
+        uwFlag = 0x100;
+        if (lChangingMode == -1)
+        {
+            if (hCineInfo->hInit->uwDNMFlags & 0x100)
+                lChangingMode = 1;
+            else
+                lChangingMode = 0;
+        }
+        break;
+    }
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, lTypeOfChange, lChangingMode, uwFlag);
+    return p_stTree;
+}

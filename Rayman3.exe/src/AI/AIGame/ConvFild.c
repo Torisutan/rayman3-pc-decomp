@@ -31,3 +31,13 @@ enum tdeFieldTypeId_ fn_eGetEngineFieldType(enum tdeFieldId_ eFieldId)
 {
     return a_stFieldTable[eFieldId].eType;
 }
+
+unsigned char (*fn_p_fn_pGetFieldGetFunctionPtr(enum tdeFieldId_ eFieldId))(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*)
+{
+    return a_stFieldTable[eFieldId].p_fn_cGetFieldFunction;
+}
+
+unsigned char (*fn_p_fn_pGetFieldSetFunctionPtr(enum tdeFieldId_ eFieldId))(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*)
+{
+    return a_stFieldTable[eFieldId].p_fn_cSetFieldFunction;
+}
