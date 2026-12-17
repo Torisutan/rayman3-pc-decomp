@@ -2693,6 +2693,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "004e06c0": {
+  "name": "fn_ucGetDsgVarFloat",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "004e07d0": {
   "name": "fn_ucGetDsgVarVector",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",

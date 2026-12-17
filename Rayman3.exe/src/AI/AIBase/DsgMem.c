@@ -10,6 +10,15 @@
 #define DSG_VAR_INFO_FIELD(mind, id, field, type) \
     (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))
 
+unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    float xValue = *(float*)pMyVarAddr;
+
+    p_stGetSetParam->uDummy.uParam.xValue = xValue;
+    p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
 unsigned char fn_ucGetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     unsigned int* pSrc = (unsigned int*)pMyVarAddr;
