@@ -164,5 +164,5 @@ unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
 
 unsigned int fn_ulBrainSizeOf(void)
 {
-    return 0xC;
+    return(sizeof(struct tdstBrain_));
 }

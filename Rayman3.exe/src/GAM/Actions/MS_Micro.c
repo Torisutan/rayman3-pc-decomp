@@ -205,5 +205,5 @@ void fn_vInitMicrosFunction(void)
 
 unsigned int fn_ulMSWaySizeOf(void)
 {
-    return 12;
+    return(sizeof(struct tdstMSWay_));
 }

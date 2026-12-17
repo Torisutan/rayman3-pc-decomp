@@ -61,6 +61,11 @@ void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
     }
 }
 
+unsigned int fn_ul3dDataSizeOf(void)
+{
+    return(sizeof(struct tdst3dData_));
+}
+
 void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate)
 {
     unsigned char ucFrameRate2;

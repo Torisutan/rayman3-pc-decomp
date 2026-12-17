@@ -85,5 +85,5 @@ void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
 
 unsigned int fn_ulCollSetSizeOf(void)
 {
-    return 0x70;
+    return(sizeof(struct tdstCollSet_));
 }

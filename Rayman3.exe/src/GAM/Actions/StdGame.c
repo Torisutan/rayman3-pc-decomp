@@ -88,5 +88,5 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
 
 unsigned int fn_ulSectInfoSizeOf(void)
 {
-    return 0x18;
+    return(sizeof(struct tdstSectInfo_));
 }

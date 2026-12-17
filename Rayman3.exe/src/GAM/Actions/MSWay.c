@@ -319,5 +319,5 @@ int MSWay_fn_lChangeWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIn
 
 unsigned int fn_ulMSSoundSizeOf(void)
 {
-    return 0x10;
+    return(sizeof(struct tdstMSSound_));
 }

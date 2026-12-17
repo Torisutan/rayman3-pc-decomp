@@ -1103,6 +1103,12 @@
   "len": 287,
   "status": "EXACT"
  },
+ "00464050": {
+  "name": "fn_ul3dDataSizeOf",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00464140": {
   "name": "fn_v3dDataSetFrameRate",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",

@@ -42,7 +42,7 @@ static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight,
 
 unsigned int fn_ulLightSizeOf(void)
 {
-    return 0x40;
+    return(sizeof(struct tdstMSLight_));
 }
 
 void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
@@ -123,5 +123,5 @@ struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* 
 
 unsigned int fn_ulDynamSizeOf(void)
 {
-    return 0x0C;
+    return(sizeof(struct tdstDynam_));
 }
