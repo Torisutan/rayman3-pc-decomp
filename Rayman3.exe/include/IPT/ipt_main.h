@@ -20,7 +20,7 @@ struct IPT_tdstDevice_ {
     unsigned char ucValideAndActiveDevice;
     unsigned char _unknown_00[3];
     struct stDevice* hDeviceHandle;
-    unsigned char ucPadAndJoyCounter[44];
+    unsigned char ucPadAndJoyCounter[76];
     signed char cJoystickXmin;
     signed char cJoystickXmax;
     signed char cJoystickYmin;

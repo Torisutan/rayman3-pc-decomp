@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 4.7788,
+"fuzzyMatchPercent": 4.865,
 "totalCode": "1198469",
-"matchedCode": "41213",
-"matchedCodePercent": 3.4388,
+"matchedCode": "42667",
+"matchedCodePercent": 3.5601,
 "totalFunctions": 5430,
-"matchedFunctions": 564,
-"matchedFunctionsPercent": 10.3867,
+"matchedFunctions": 597,
+"matchedFunctionsPercent": 10.9945,
 "completeCode": "0",
-"totalUnits": 110,
-"completeUnits": 110
+"totalUnits": 111,
+"completeUnits": 111
 },
 "units": [
 {
@@ -3997,6 +3997,219 @@
 ]
 },
 {
+"name": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "1454",
+"matchedCode": "1454",
+"matchedCodePercent": 100.0,
+"totalFunctions": 33,
+"matchedFunctions": 33,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "1454"
+},
+"functions": [
+{
+"name": "IPT_fn_vSetJoystickAxesForPadNumber",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "5276240"
+},
+{
+"name": "IPT_fn_vSetKeyboardAxesForPadNumber",
+"size": "69",
+"fuzzyMatchPercent": 100.0,
+"address": "5276288"
+},
+{
+"name": "IPT_fn_vSetKeyboardCancelInertiaForPadNumber",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5276368"
+},
+{
+"name": "IPT_fn_vGetJoystickAxesForPadNumber",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5276400"
+},
+{
+"name": "IPT_fn_vGetKeyboardAxesForPadNumber",
+"size": "79",
+"fuzzyMatchPercent": 100.0,
+"address": "5276448"
+},
+{
+"name": "IPT_fn_bGetKeyboardCancelInertiaForPadNumber",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5276528"
+},
+{
+"name": "IPT_fn_vGetMinMaxAxeXForPadNumber",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5276560"
+},
+{
+"name": "IPT_fn_vGetMinMaxAxeYForPadNumber",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5276608"
+},
+{
+"name": "IPT_fn_vGetCenterForPadNumber",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5276656"
+},
+{
+"name": "IPT_fn_vSetMinMaxAxeXForPadNumber",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "5276704"
+},
+{
+"name": "IPT_fn_vSetMinMaxAxeYForPadNumber",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "5276752"
+},
+{
+"name": "IPT_fn_vSetCenterForPadNumber",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "5276800"
+},
+{
+"name": "IPT_fn_vSetAllOutputValueForPadNumber",
+"size": "115",
+"fuzzyMatchPercent": 100.0,
+"address": "5276848"
+},
+{
+"name": "IPT_fn_vSetGlobalVectorForPadNumber",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5277104"
+},
+{
+"name": "IPT_fn_vGetGlobalVectorForPadNumber",
+"size": "48",
+"fuzzyMatchPercent": 100.0,
+"address": "5277152"
+},
+{
+"name": "IPT_fn_vSetHAxisForPadNumber",
+"size": "29",
+"fuzzyMatchPercent": 100.0,
+"address": "5277200"
+},
+{
+"name": "IPT_fn_vGetHAxisForPadNumber",
+"size": "24",
+"fuzzyMatchPercent": 100.0,
+"address": "5277232"
+},
+{
+"name": "IPT_fn_vSetVAxisForPadNumber",
+"size": "29",
+"fuzzyMatchPercent": 100.0,
+"address": "5277264"
+},
+{
+"name": "IPT_fn_wGetVAxisForPadNumber",
+"size": "24",
+"fuzzyMatchPercent": 100.0,
+"address": "5277296"
+},
+{
+"name": "IPT_fn_vSetAnalogForceForPadNumber",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5277328"
+},
+{
+"name": "IPT_fn_xGetAnalogForceForPadNumber",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5277360"
+},
+{
+"name": "IPT_fn_vSetTrueAnalogForceForPadNumber",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5277392"
+},
+{
+"name": "IPT_fn_xGetTrueAnalogForceForPadNumber",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5277424"
+},
+{
+"name": "IPT_fn_vSetRotationAngleForPadNumber",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5277456"
+},
+{
+"name": "IPT_fn_xGetRotationAngleForPadNumber",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5277488"
+},
+{
+"name": "IPT_fn_vSetSectorForPadNumber",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5277520"
+},
+{
+"name": "IPT_fn_xGetSectorForPadNumber",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5277552"
+},
+{
+"name": "IPT_fn_vSetKeyAndPadButtonForPadNumber",
+"size": "51",
+"fuzzyMatchPercent": 100.0,
+"address": "5277584"
+},
+{
+"name": "IPT_fn_bIsValidatedPadButton",
+"size": "73",
+"fuzzyMatchPercent": 100.0,
+"address": "5277776"
+},
+{
+"name": "IPT_fn_bIsJustInvalidatedPadButton",
+"size": "117",
+"fuzzyMatchPercent": 100.0,
+"address": "5277856"
+},
+{
+"name": "IPT_fn_bIsInvalidatedPadButton",
+"size": "73",
+"fuzzyMatchPercent": 100.0,
+"address": "5277984"
+},
+{
+"name": "IPT_fn_vSetJoystickAxesForPadNumber2",
+"size": "59",
+"fuzzyMatchPercent": 100.0,
+"address": "5278064"
+},
+{
+"name": "IPT_fn_vGetJoystickAxesForPadNumber2",
+"size": "43",
+"fuzzyMatchPercent": 100.0,
+"address": "5278128"
+}
+]
+},
+{
 "name": "Rayman3.exe/src/Ipt/ipt_anal.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
@@ -5049,11 +5262,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.3877,
-"totalCode": "1157256",
+"fuzzyMatchPercent": 1.353,
+"totalCode": "1155802",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4866,
+"totalFunctions": 4833,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -23338,7 +23551,7 @@
 {
 "name": "FUN_00508200",
 "size": "45",
-"fuzzyMatchPercent": 88.8889,
+"fuzzyMatchPercent": 93.3333,
 "address": "5276160"
 },
 {
@@ -23348,214 +23561,16 @@
 "address": "5276208"
 },
 {
-"name": "FUN_00508250",
-"size": "39",
-"fuzzyMatchPercent": 39.0244,
-"address": "5276240"
-},
-{
-"name": "FUN_00508280",
-"size": "69",
-"fuzzyMatchPercent": 39.4366,
-"address": "5276288"
-},
-{
-"name": "FUN_005082d0",
-"size": "27",
-"fuzzyMatchPercent": 32.1429,
-"address": "5276368"
-},
-{
-"name": "FUN_005082f0",
-"size": "43",
-"fuzzyMatchPercent": 26.6667,
-"address": "5276400"
-},
-{
-"name": "FUN_00508320",
-"size": "79",
-"fuzzyMatchPercent": 0.0,
-"address": "5276448"
-},
-{
-"name": "FUN_00508370",
-"size": "23",
-"fuzzyMatchPercent": 54.1667,
-"address": "5276528"
-},
-{
-"name": "FUN_00508390",
-"size": "43",
-"fuzzyMatchPercent": 24.4444,
-"address": "5276560"
-},
-{
-"name": "FUN_005083c0",
-"size": "43",
-"fuzzyMatchPercent": 24.4444,
-"address": "5276608"
-},
-{
-"name": "FUN_005083f0",
-"size": "43",
-"fuzzyMatchPercent": 24.4444,
-"address": "5276656"
-},
-{
-"name": "FUN_00508420",
-"size": "39",
-"fuzzyMatchPercent": 39.0244,
-"address": "5276704"
-},
-{
-"name": "FUN_00508450",
-"size": "39",
-"fuzzyMatchPercent": 39.0244,
-"address": "5276752"
-},
-{
-"name": "FUN_00508480",
-"size": "39",
-"fuzzyMatchPercent": 39.0244,
-"address": "5276800"
-},
-{
-"name": "FUN_005084b0",
-"size": "115",
-"fuzzyMatchPercent": 29.9145,
-"address": "5276848"
-},
-{
 "name": "FUN_00508530",
 "size": "127",
 "fuzzyMatchPercent": 0.0,
 "address": "5276976"
 },
 {
-"name": "FUN_005085b0",
-"size": "43",
-"fuzzyMatchPercent": 29.5455,
-"address": "5277104"
-},
-{
-"name": "FUN_005085e0",
-"size": "48",
-"fuzzyMatchPercent": 0.0,
-"address": "5277152"
-},
-{
-"name": "FUN_00508610",
-"size": "29",
-"fuzzyMatchPercent": 26.6667,
-"address": "5277200"
-},
-{
-"name": "FUN_00508630",
-"size": "24",
-"fuzzyMatchPercent": 52.0,
-"address": "5277232"
-},
-{
-"name": "FUN_00508650",
-"size": "29",
-"fuzzyMatchPercent": 26.6667,
-"address": "5277264"
-},
-{
-"name": "FUN_00508670",
-"size": "24",
-"fuzzyMatchPercent": 52.0,
-"address": "5277296"
-},
-{
-"name": "FUN_00508690",
-"size": "27",
-"fuzzyMatchPercent": 60.7143,
-"address": "5277328"
-},
-{
-"name": "FUN_005086b0",
-"size": "23",
-"fuzzyMatchPercent": 54.1667,
-"address": "5277360"
-},
-{
-"name": "FUN_005086d0",
-"size": "27",
-"fuzzyMatchPercent": 60.7143,
-"address": "5277392"
-},
-{
-"name": "FUN_005086f0",
-"size": "23",
-"fuzzyMatchPercent": 54.1667,
-"address": "5277424"
-},
-{
-"name": "FUN_00508710",
-"size": "27",
-"fuzzyMatchPercent": 60.7143,
-"address": "5277456"
-},
-{
-"name": "FUN_00508730",
-"size": "23",
-"fuzzyMatchPercent": 54.1667,
-"address": "5277488"
-},
-{
-"name": "FUN_00508750",
-"size": "27",
-"fuzzyMatchPercent": 32.1429,
-"address": "5277520"
-},
-{
-"name": "FUN_00508770",
-"size": "23",
-"fuzzyMatchPercent": 54.1667,
-"address": "5277552"
-},
-{
-"name": "FUN_00508790",
-"size": "51",
-"fuzzyMatchPercent": 30.1887,
-"address": "5277584"
-},
-{
 "name": "FUN_005087d0",
 "size": "119",
-"fuzzyMatchPercent": 36.1345,
+"fuzzyMatchPercent": 44.4444,
 "address": "5277648"
-},
-{
-"name": "FUN_00508850",
-"size": "73",
-"fuzzyMatchPercent": 16.0,
-"address": "5277776"
-},
-{
-"name": "FUN_005088a0",
-"size": "117",
-"fuzzyMatchPercent": 10.084,
-"address": "5277856"
-},
-{
-"name": "FUN_00508920",
-"size": "73",
-"fuzzyMatchPercent": 16.0,
-"address": "5277984"
-},
-{
-"name": "FUN_00508970",
-"size": "59",
-"fuzzyMatchPercent": 39.3443,
-"address": "5278064"
-},
-{
-"name": "FUN_005089b0",
-"size": "43",
-"fuzzyMatchPercent": 26.6667,
-"address": "5278128"
 },
 {
 "name": "FUN_005089e0",

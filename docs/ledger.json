@@ -4487,6 +4487,204 @@
   "len": 128,
   "status": "EXACT"
  },
+ "00508250": {
+  "name": "IPT_fn_vSetJoystickAxesForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00508280": {
+  "name": "IPT_fn_vSetKeyboardAxesForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 69,
+  "status": "EXACT"
+ },
+ "005082d0": {
+  "name": "IPT_fn_vSetKeyboardCancelInertiaForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "005082f0": {
+  "name": "IPT_fn_vGetJoystickAxesForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "00508320": {
+  "name": "IPT_fn_vGetKeyboardAxesForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "00508370": {
+  "name": "IPT_fn_bGetKeyboardCancelInertiaForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00508390": {
+  "name": "IPT_fn_vGetMinMaxAxeXForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "005083c0": {
+  "name": "IPT_fn_vGetMinMaxAxeYForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "005083f0": {
+  "name": "IPT_fn_vGetCenterForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "00508420": {
+  "name": "IPT_fn_vSetMinMaxAxeXForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00508450": {
+  "name": "IPT_fn_vSetMinMaxAxeYForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00508480": {
+  "name": "IPT_fn_vSetCenterForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "005084b0": {
+  "name": "IPT_fn_vSetAllOutputValueForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 115,
+  "status": "EXACT"
+ },
+ "005085b0": {
+  "name": "IPT_fn_vSetGlobalVectorForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "005085e0": {
+  "name": "IPT_fn_vGetGlobalVectorForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 48,
+  "status": "EXACT"
+ },
+ "00508610": {
+  "name": "IPT_fn_vSetHAxisForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00508630": {
+  "name": "IPT_fn_vGetHAxisForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00508650": {
+  "name": "IPT_fn_vSetVAxisForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00508670": {
+  "name": "IPT_fn_wGetVAxisForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00508690": {
+  "name": "IPT_fn_vSetAnalogForceForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "005086b0": {
+  "name": "IPT_fn_xGetAnalogForceForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "005086d0": {
+  "name": "IPT_fn_vSetTrueAnalogForceForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "005086f0": {
+  "name": "IPT_fn_xGetTrueAnalogForceForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00508710": {
+  "name": "IPT_fn_vSetRotationAngleForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "00508730": {
+  "name": "IPT_fn_xGetRotationAngleForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00508750": {
+  "name": "IPT_fn_vSetSectorForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "00508770": {
+  "name": "IPT_fn_xGetSectorForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00508790": {
+  "name": "IPT_fn_vSetKeyAndPadButtonForPadNumber",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "00508850": {
+  "name": "IPT_fn_bIsValidatedPadButton",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "005088a0": {
+  "name": "IPT_fn_bIsJustInvalidatedPadButton",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 117,
+  "status": "EXACT"
+ },
+ "00508920": {
+  "name": "IPT_fn_bIsInvalidatedPadButton",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "00508970": {
+  "name": "IPT_fn_vSetJoystickAxesForPadNumber2",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "005089b0": {
+  "name": "IPT_fn_vGetJoystickAxesForPadNumber2",
+  "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
+  "len": 43,
+  "status": "EXACT"
+ },
  "0050a9e0": {
   "name": "MEC_vImposeRotationVector",
   "src": "Rayman3.exe/src/MEC/MECBase.c",
