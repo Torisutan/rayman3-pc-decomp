@@ -1439,6 +1439,12 @@
   "len": 189,
   "status": "EXACT"
  },
+ "004a2f20": {
+  "name": "CreateType25AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 489,
+  "status": "EXACT"
+ },
  "004a78c0": {
   "name": "AGO_vCreateTriangle",
   "src": "Rayman3.exe/src/Ago/AGO.c",

@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 2.8527,
+"fuzzyMatchPercent": 2.8568,
 "totalCode": "1198469",
-"matchedCode": "27595",
-"matchedCodePercent": 2.3025,
+"matchedCode": "28084",
+"matchedCodePercent": 2.3433,
 "totalFunctions": 5430,
-"matchedFunctions": 398,
-"matchedFunctionsPercent": 7.3297,
+"matchedFunctions": 399,
+"matchedFunctionsPercent": 7.3481,
 "completeCode": "0",
 "totalUnits": 98,
 "completeUnits": 98
@@ -802,13 +802,13 @@
 "name": "Rayman3.exe/src/Ago/AGO.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2446",
-"matchedCode": "2446",
+"totalCode": "2935",
+"matchedCode": "2935",
 "matchedCodePercent": 100.0,
-"totalFunctions": 12,
-"matchedFunctions": 12,
+"totalFunctions": 13,
+"matchedFunctions": 13,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2446"
+"completeCode": "2935"
 },
 "functions": [
 {
@@ -870,6 +870,12 @@
 "size": "189",
 "fuzzyMatchPercent": 100.0,
 "address": "4859600"
+},
+{
+"name": "CreateType25AGO",
+"size": "489",
+"fuzzyMatchPercent": 100.0,
+"address": "4861728"
 },
 {
 "name": "AGO_vCreateTriangle",
@@ -3873,11 +3879,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.5632,
-"totalCode": "1170874",
+"fuzzyMatchPercent": 0.5258,
+"totalCode": "1170385",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5032,
+"totalFunctions": 5031,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -19750,7 +19756,7 @@
 {
 "name": "FUN_004a24b0",
 "size": "538",
-"fuzzyMatchPercent": 73.6059,
+"fuzzyMatchPercent": 76.2082,
 "address": "4859056"
 },
 {
@@ -19780,14 +19786,8 @@
 {
 "name": "FUN_004a2d50",
 "size": "456",
-"fuzzyMatchPercent": 91.0088,
+"fuzzyMatchPercent": 91.4474,
 "address": "4861264"
-},
-{
-"name": "FUN_004a2f20",
-"size": "489",
-"fuzzyMatchPercent": 93.2515,
-"address": "4861728"
 },
 {
 "name": "FUN_004a3110",

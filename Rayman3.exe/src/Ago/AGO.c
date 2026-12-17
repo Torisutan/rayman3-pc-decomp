@@ -413,6 +413,53 @@ void CreateType13AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     }
 }
 
+void CreateType25AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
+{
+    float* p2;
+    float* p1;
+    unsigned int ulCpt;
+    struct AGO_Part_* p;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO_gExtraParameter1[2] = 1.0f;
+        AGO_gExtraParameter2[0] = 2.0f;
+        AGO_gExtraParameter2[1] = 255.0f;
+        AGO_gExtraParameter2[2] = 0.5f;
+        AGO_gExtraMaterial = (int)hVisualMaterial;
+        AGO_gExtraFloatParameter = 0.0f;
+    }
+
+    ulCpt = (unsigned int)parameter;
+    while (ulCpt--)
+    {
+        p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+        Pos[2] += AGO_gExtraParameter1[1] * (FLOAT_RANGED_RANDOM(-0.2f, 0.2f));
+
+        Direction[0] = AGO_gExtraParameter1[2] * (FLOAT_RANGED_RANDOM(0.0f, 0.3f));
+        Direction[1] = AGO_gExtraParameter1[0] * (FLOAT_RANGED_RANDOM(16.0f, 20.0f));
+        Direction[2] = p_stDirection->xY * (FLOAT_RANGED_RANDOM(0.4f, 0.6f));
+        scale = p_stDirection->xX * (FLOAT_RANGED_RANDOM(0.4f, 0.6f));
+        p = AGO_vCreatePart(0xc014, Pos, Direction, 0.5f, scale, p_stDirection->xZ, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraParameter2[2];
+            p->Transparency = AGO_gExtraParameter2[1];
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+            p->AdditionnalMaterial = AGO_gExtraMaterial;
+            p->a3_fAdditionnalVector[0] = Direction[0];
+            p->a3_fAdditionnalVector[1] = 40.0f + AGO_gExtraFloatParameter;
+            if (p->a3_fAdditionnalVector[1] < 0.0f)
+                p->a3_fAdditionnalVector[1] = 0.0f;
+        }
+    }
+}
+
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)
 {
     struct AGO_Triangles_* p;
