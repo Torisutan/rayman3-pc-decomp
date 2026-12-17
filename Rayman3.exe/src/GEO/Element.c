@@ -1,0 +1,79 @@
+#include <stddef.h>
+#include "AI.h"
+#include "MTH.h"
+#include "Ago.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "HMU.h"
+#include "IPT.h"
+
+struct GEO_tdstInteriorPoints_ {
+    struct MTH3D_tdstVector_ st_4Points[4];
+};
+
+struct GEO_tdstElementIndexedQuads_ {
+    struct GLI_tdstMaterial_* hVisualMaterial;
+    short xNbFaces;
+    short xNbElementUV;
+    struct GEO_tdstQuadIndex_* d_stListOfFacesQuad;
+    struct MTH3D_tdstVector_* d_stListOfFacesNormals;
+    struct GEO_tdstQuadIndex_* d_stListOfFacesQuadIndexUV;
+    struct ACP_tdst2DUVValues_* d_stListOfElementUV;
+    struct GEO_tdstInteriorPoints_* d_stListOfInteriorPoints;
+};
+
+struct GEO_tdstQuadIndex_ {
+    short a4_xIndex[4];
+};
+
+void GEO_vSetCenterPointOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, short xIndexOfPoint)
+{
+    char* pc;
+    int iIndex;
+
+    pc = (char*)(*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres;
+    pc = pc + 8;
+    ((short*)pc)[iIndex = (int)xNumberOfSphere * 6] = xIndexOfPoint;
+}
+
+void GEO_vSetRadiusOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, float xRadius)
+{
+    (*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
+}
+
+void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial)
+{
+    char* pc;
+    int iIndex;
+
+    pc = (char*)(*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres;
+    pc = pc + 4;
+    ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfSphere * 3] = hVisualMaterial;
+}
+
+void GEO_vSetPointsOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfCone, short xTopPoint, short xBasePoint)
+{
+    ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones))[xNumberOfCone * 6] = xTopPoint;
+    ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones + 2))[xNumberOfCone * 6] = xBasePoint;
+}
+
+void GEO_vSetRadiusOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfCone, float xRadius)
+{
+    char* pc;
+    int iIndex;
+
+    pc = (char*)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones;
+    pc = pc + 4;
+    ((float*)pc)[iIndex = (int)xNumberOfCone * 3] = xRadius;
+}
+
+void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial)
+{
+    char* pc;
+    int iIndex;
+
+    pc = (char*)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones;
+    pc = pc + 8;
+    ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfCone * 3] = hVisualMaterial;
+}

@@ -241,7 +241,7 @@ void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
     }
 }
 
-void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar)
+void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar)
 {
     struct _JFFTXT_* p;
     unsigned char* s;

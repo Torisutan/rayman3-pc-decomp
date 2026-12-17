@@ -71,7 +71,7 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_*
 void GLI_xSetMaterialTextureForTXT(int hMaterial, int p_stTexture);
 void JFFTXT_vAddText(int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter);
-void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar);
+void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter);
 int TEX_fn_lGetTextureCaps(int p_stTexture);

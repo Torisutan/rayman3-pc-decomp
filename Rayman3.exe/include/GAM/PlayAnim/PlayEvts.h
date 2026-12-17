@@ -18,7 +18,7 @@ unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObjec
 void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* hNextState, int bStopEvents);
 void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
 void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
-void fn_vPlayEvent(struct tdstEvent_* p_stEvent, int iMode, struct HIE_tdstSuperObject_* p_stSuperObject);
+void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char iMode, struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);

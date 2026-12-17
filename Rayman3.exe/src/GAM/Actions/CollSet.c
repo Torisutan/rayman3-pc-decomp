@@ -159,6 +159,54 @@ unsigned char fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(struct tdstCol
     return _hCollSet->ucCollisionFlag & 0x40;
 }
 
+void fn_vCollSetSetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 1;
+    else
+        _hCollSet->ucCollisionFlag &= 0xfe;
+}
+
+void fn_vCollSetSetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 2;
+    else
+        _hCollSet->ucCollisionFlag &= 0xfd;
+}
+
+void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 4;
+    else
+        _hCollSet->ucCollisionFlag &= 0xfb;
+}
+
+void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 8;
+    else
+        _hCollSet->ucCollisionFlag &= 0xf7;
+}
+
+void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 0x20;
+    else
+        _hCollSet->ucCollisionFlag &= 0xdf;
+}
+
+void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet, unsigned char _bValue)
+{
+    if (_bValue != 0)
+        _hCollSet->ucCollisionFlag |= 0x40;
+    else
+        _hCollSet->ucCollisionFlag &= 0xbf;
+}
+
 unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperObject_* _hSuperObject)
 {
     struct tdstCollSet_* hCollSet = _hSuperObject != NULL ? _hSuperObject->hLinkedObject.p_stCharacter->h_CollSet : NULL;

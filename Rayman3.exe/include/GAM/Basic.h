@@ -25,7 +25,7 @@ void GAM_fn_vSetEngineInTransitionMode(void);
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag);
 void GAM_fn_vTreatExeParameters(void);
 int GLI_fnl_InitDll(void);
-void GLI_vSignalCurrentMemoryChannel(int ucCurrentChannel);
+void GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 unsigned char fn_bIsEngineInPause(void);
 unsigned char fn_bIsNextLevelNameValid(void);
 int fn_lGetSubMapNumber(void);

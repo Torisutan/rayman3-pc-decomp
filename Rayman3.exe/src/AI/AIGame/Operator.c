@@ -47,3 +47,17 @@ void fn_vSetUltraOperatorPerso(struct HIE_tdstSuperObject_* hCurrentSuperObjPers
     else
         g_hCurrentSuperObjPerso = hNewCurrentSuperObjPerso;
 }
+
+void fn_vGetUltraOperatorPerso(unsigned char bYouHaveRightToUseThisFunction, struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_** hNewSuperObjPerso)
+{
+    if (g_hCurrentSuperObjPerso != 0)
+    {
+        if (bYouHaveRightToUseThisFunction != 0)
+        {
+            *hNewSuperObjPerso = g_hCurrentSuperObjPerso;
+            g_hCurrentSuperObjPerso = 0;
+        }
+    }
+    else
+        *hNewSuperObjPerso = hCurrentSuperObjPerso;
+}

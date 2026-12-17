@@ -143,6 +143,24 @@
   "len": 15,
   "status": "EXACT"
  },
+ "00445440": {
+  "name": "GAM_fn_vSetEngineInFixMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "00445460": {
+  "name": "GAM_fn_vSetEngineInLevelMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "00445480": {
+  "name": "GAM_fn_vSetEngineInTransitionMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 67,
+  "status": "EXACT"
+ },
  "00446420": {
   "name": "fn_vSetEngineInPaused",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -165,6 +183,18 @@
   "name": "fn_bScriptTransitionDeallocationCondition",
   "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 3,
+  "status": "EXACT"
+ },
+ "00447cd0": {
+  "name": "fn_lGetTransitionBloc",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00447ce0": {
+  "name": "fn_vSetTransitionBloc",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 10,
   "status": "EXACT"
  },
  "00447f30": {
@@ -785,6 +815,42 @@
   "len": 11,
   "status": "EXACT"
  },
+ "00462560": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithMap",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00462580": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithProjectile",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004625a0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004625c0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithMainCharacter",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004625e0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithOtherSectors",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00462600": {
+  "name": "fn_vCollSetSetCharacterNoCollisionZdeWithProjectile",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "status": "EXACT"
+ },
  "00462620": {
   "name": "fn_bGetCharacterForceCollisionWhenNotMoving",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -1253,6 +1319,12 @@
   "len": 23,
   "status": "EXACT"
  },
+ "004e03c0": {
+  "name": "fn_vGetUltraOperatorPerso",
+  "src": "Rayman3.exe/src/AI/AIGame/Operator.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "004e0ca0": {
   "name": "fn_GetDsgVarType",
   "src": "Rayman3.exe/src/AI/AIGame/ConvVar.c",
@@ -1491,6 +1563,66 @@
   "name": "GEO_vGetPointOfObject",
   "src": "Rayman3.exe/src/GEO/GeoObj.c",
   "len": 38,
+  "status": "EXACT"
+ },
+ "004fcf50": {
+  "name": "GEO_vGetNormalOfGeometricObjectElement",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "004fd470": {
+  "name": "GEO_vSetFaceOfIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoBdvEd.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "004fd610": {
+  "name": "GEO_vCreateElementIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 92,
+  "status": "EXACT"
+ },
+ "004fd7c0": {
+  "name": "GEO_vSetCenterPointOfIndexedSphere",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004fd7f0": {
+  "name": "GEO_vSetRadiusOfIndexedSphere",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "004fd820": {
+  "name": "GEO_vSetVisualMaterialOfIndexedSphere",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "004fd8f0": {
+  "name": "GEO_vSetPointsOfIndexedCone",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004fd930": {
+  "name": "GEO_vSetRadiusOfIndexedCone",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "004fd960": {
+  "name": "GEO_vSetVisualMaterialOfIndexedCone",
+  "src": "Rayman3.exe/src/GEO/Element.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "004fdb90": {
+  "name": "GEO_bIsLookAt",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
+  "len": 8,
   "status": "EXACT"
  },
  "004ffe80": {

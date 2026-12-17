@@ -38,3 +38,13 @@ unsigned char fn_bScriptTransitionDeallocationCondition(void)
 {
     return 1;
 }
+
+int fn_lGetTransitionBloc(void)
+{
+    return g_lTransitionBloc;
+}
+
+void fn_vSetTransitionBloc(int lBloc)
+{
+    g_lTransitionBloc = lBloc;
+}

@@ -4,6 +4,7 @@
 #include "GEO/GEO_Ed/ElemEd.h"
 #include "Mat/matsprot.h"
 
+struct GEO_tdstColor_;
 struct GEO_tdstEdge_;
 struct GEO_tdstTripledIndex_;
 struct GLI_tdstMaterial_;
@@ -70,6 +71,7 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;
     int d_dfVertexTransparency;
+    struct GEO_tdstColor_* d_stListOfPointsReceivedLightIntensity;
     short* d_xListOfElementsTypes;
     void** d_stListOfElements;
     struct GEO_tdstEdge_* d_stListOfEdges;

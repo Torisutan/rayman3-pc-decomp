@@ -110,6 +110,38 @@ unsigned char GAM_fn_bIsEngineInTransitionMode(void)
     return GAM_gs_tdeLoadingMode == GAM_eTransitionLoading ? 1 : 0;
 }
 
+void GAM_fn_vSetEngineInFixMode(void)
+{
+    GAM_gs_tdeLoadingMode = GAM_eFixLoading;
+    HMU_fn_vSetMemoriesInFixMode();
+    GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
+}
+
+void GAM_fn_vSetEngineInLevelMode(void)
+{
+    GAM_gs_tdeLoadingMode = GAM_eLevelLoading;
+    HMU_fn_vSetMemoriesInLevelMode();
+    GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+}
+
+void GAM_fn_vSetEngineInTransitionMode(void)
+{
+    if (g_bLevelHasTransitionMemory)
+    {
+        GAM_gs_tdeLoadingMode = GAM_eTransitionLoading;
+        if (fn_lGetTransitionBloc() != 1)
+        {
+            HMU_fn_vSetMemoriesInTransition1Mode();
+            GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetTransition1NormalMemoryBlock());
+        }
+        else
+        {
+            HMU_fn_vSetMemoriesInTransition2Mode();
+            GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetTransition2NormalMemoryBlock());
+        }
+    }
+}
+
 void fn_vSetEngineInPaused(void)
 {
     g_stEngineStructure.bEngineIsInPaused = 1;

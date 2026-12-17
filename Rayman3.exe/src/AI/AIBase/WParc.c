@@ -60,7 +60,7 @@ int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstG
     return -1;
 }
 
-void fn_vOnAIErm_M_UpdateLastError(int FatalErrorNum, char* szMsg)
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
 {
     Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
 }

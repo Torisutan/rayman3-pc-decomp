@@ -112,12 +112,12 @@ void fn_vCollSetCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdst
 void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetFree(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, int _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet, int _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet, int _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet, int _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet, int _bValue);
-void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet, int _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
+void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet, unsigned char _bValue);
 void fn_vCollSetSetCollComputeFrequency(struct tdstCollSet_* _hCollSet, unsigned char _ucFrequency);
 void fn_vCollSetSetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex, struct HIE_tdstSuperObject_* _hActor);
 void fn_vCollSetSetColliderPriority(struct tdstCollSet_* _hCollSet, unsigned char _ucPri);
