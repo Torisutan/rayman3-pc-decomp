@@ -97,8 +97,6 @@ struct SECT_tdstSector_ {
     struct HIE_tdstSuperObject_* h_NextSectorInList;
     int lModifierMulIntensity;
     int lModifierAddIntensity;
-    unsigned int glOpaqueDisplayList;
-    unsigned int glTransparentDisplayList;
     char cCurrentActivity;
     char cWantedActivity;
     unsigned char ucInList;

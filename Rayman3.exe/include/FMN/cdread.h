@@ -14,6 +14,7 @@ int CD_Read(int FileHandle, char* Buffer, int Size);
 unsigned int CD_Seek(int FileHandle, int Position, int WhereFrom);
 char* FMN_SCE_ConvertPathDos2Unix(char* buffer);
 int PS2_fn_iGetCDMediaMode(void);
+void SCT_vClearCop0Register24Sched(void);
 extern int sceCdDiskReady(int mode);
 extern int sceCdInit(int mode);
 extern int sceCdMmode(int media);

@@ -13,7 +13,6 @@
 #include "IPT.h"
 #include "MEC.h"
 #include "MOR.h"
-#include "SCT.h"
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "INO.h"

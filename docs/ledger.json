@@ -2621,6 +2621,36 @@
   "len": 11,
   "status": "EXACT"
  },
+ "005003d0": {
+  "name": "SECT_fn_cSetWantedActivity",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 93,
+  "status": "EXACT"
+ },
+ "00500430": {
+  "name": "SECT_fn_bIsSectorNewlyActive",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "00500460": {
+  "name": "SECT_fn_bIsSectorNewlyInactive",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "00500490": {
+  "name": "SECT_fn_hResolveSectorNextActivity",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 106,
+  "status": "EXACT"
+ },
+ "00500500": {
+  "name": "SECT_fn_vInitActivationSector",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 53,
+  "status": "EXACT"
+ },
  "00500540": {
   "name": "fn_xGetSectorZFar",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -2639,6 +2669,30 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00501ab0": {
+  "name": "SECT_fn_vAddSectorInList",
+  "src": "Rayman3.exe/src/SCT/Sectdraw.c",
+  "len": 103,
+  "status": "EXACT"
+ },
+ "00501b20": {
+  "name": "SECT_fn_vActivateSector",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00501b40": {
+  "name": "SECT_fn_vRemoveSectorFromList",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 153,
+  "status": "EXACT"
+ },
+ "00501be0": {
+  "name": "SECT_fn_vDesactivateSector",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "00501c00": {
   "name": "SECT_fn_hGetActiveSectorListHead",
   "src": "Rayman3.exe/src/SCT/SectList.c",
@@ -2649,6 +2703,12 @@
   "name": "SECT_fn_hGetActiveSectorListNext",
   "src": "Rayman3.exe/src/SCT/SectList.c",
   "len": 14,
+  "status": "EXACT"
+ },
+ "00501c20": {
+  "name": "SECT_fnvInitGlobalsForActivity",
+  "src": "Rayman3.exe/src/SCT/SectList.c",
+  "len": 13,
   "status": "EXACT"
  },
  "005039d0": {

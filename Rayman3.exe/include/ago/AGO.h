@@ -11,6 +11,7 @@ struct MTH4D_tdstVector_;
 #define FLOAT_RANGED_RANDOM(x, y) ((x) + (((y) - (x)) * (float)rand()) / RAND_MAX)
 
 extern struct GLI_tdstMaterial_* hVisualMaterial[3];
+extern unsigned char g_bInGameMenu;
 extern unsigned int AGO_G_CurrentVU1Frame;
 extern float AGO_G_fCurrentTime;
 extern float AGO_G_fCurrentTime_Saved;
@@ -43,6 +44,7 @@ extern unsigned int LUM_g_NumberOfActiveLums;
 extern unsigned int LUM_g_NumberOfLums;
 extern float LUM_g_fSquaredDistance;
 extern int LUM_g_pMaterial;
+extern unsigned int SCT_g_DrawingMirrored;
 extern float g_AGO_AnimTimeLag;
 extern float g_AGO_AnimTimeScale;
 extern int g_AGO_MustReinitStaticVars;

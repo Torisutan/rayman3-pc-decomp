@@ -109,6 +109,87 @@ unsigned char SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObj
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }
 
+int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity)
+{
+    struct SECT_tdstSector_* hSector;
+
+    hSector = _hSectorObject->hLinkedObject.p_stSector;
+    if (_cWantedActivity == -1)
+        return 0;
+    if (hSector->cWantedActivity == _cWantedActivity)
+        return 0;
+    switch (hSector->cWantedActivity)
+    {
+    case -1:
+        hSector->cWantedActivity = _cWantedActivity;
+        break;
+    case 0:
+        if (_cWantedActivity == 1)
+        {
+            hSector->cWantedActivity = _cWantedActivity;
+        }
+        break;
+    }
+    if (_cWantedActivity == 1 && !hSector->ucInList)
+    {
+        SECT_fn_vAddSectorInList(_hSectorObject);
+    }
+    return 1;
+}
+
+int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject)
+{
+    struct SECT_tdstSector_* param0 = _hSectorObject->hLinkedObject.p_stSector;
+    return (param0->cWantedActivity == 1) && (param0->cCurrentActivity != param0->cWantedActivity);
+}
+
+int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject)
+{
+    struct SECT_tdstSector_* param0 = _hSectorObject->hLinkedObject.p_stSector;
+    return (param0->cWantedActivity == 0) && (param0->cCurrentActivity != param0->cWantedActivity);
+}
+
+struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject)
+{
+    struct SECT_tdstSector_* hSector;
+    struct HIE_tdstSuperObject_* hNextSector;
+
+    hSector = _hSectorObject->hLinkedObject.p_stSector;
+    if (!hSector->ucInList)
+        return NULL;
+    hNextSector = hSector->h_NextSectorInList;
+    if (SECT_fn_bIsSectorNewlyActive(_hSectorObject))
+        SECT_fn_vActivateSector(_hSectorObject);
+    else if (SECT_fn_bIsSectorNewlyInactive(_hSectorObject))
+    {
+        SECT_fn_vDesactivateSector(_hSectorObject);
+        SECT_fn_vRemoveSectorFromList(_hSectorObject);
+    }
+    hSector->cWantedActivity = -1;
+    return hNextSector;
+}
+
+void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot)
+{
+    struct HIE_tdstSuperObject_* hCurrentSector;
+    struct SECT_tdstSector_* param0;
+
+    hCurrentSector = hSectorRoot->hFirstElementDyn;
+    if (hCurrentSector)
+    {
+        do
+        {
+            param0 = hCurrentSector->hLinkedObject.p_stSector;
+            param0->cCurrentActivity = -1;
+            param0->ucInList = 0;
+            param0->h_PreviousSectorInList = 0;
+            param0->h_NextSectorInList = 0;
+            hCurrentSector = hCurrentSector->hNextBrotherDyn;
+        } while (hCurrentSector);
+    }
+    SECT_fnvInitGlobalsForActivity();
+}
+
 float fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
