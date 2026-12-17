@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6265,
+"fuzzyMatchPercent": 3.6338,
 "totalCode": "1198469",
-"matchedCode": "36034",
-"matchedCodePercent": 3.0067,
+"matchedCode": "36077",
+"matchedCodePercent": 3.0103,
 "totalFunctions": 5430,
-"matchedFunctions": 508,
-"matchedFunctionsPercent": 9.3554,
+"matchedFunctions": 511,
+"matchedFunctionsPercent": 9.4107,
 "completeCode": "0",
 "totalUnits": 105,
 "completeUnits": 105
@@ -727,15 +727,21 @@
 "name": "Rayman3.exe/src/AI/AIGame/ConvFild.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "30",
-"matchedCode": "30",
+"totalCode": "45",
+"matchedCode": "45",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "30"
+"completeCode": "45"
 },
 "functions": [
+{
+"name": "fn_p_fn_pGetFieldTypeGetFunctionPtr",
+"size": "15",
+"fuzzyMatchPercent": 100.0,
+"address": "5196880"
+},
 {
 "name": "fn_p_fn_pGetFieldTypeSetFunctionPtr",
 "size": "15",
@@ -2800,13 +2806,13 @@
 "name": "Rayman3.exe/src/GAM/Micros.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "31",
-"matchedCode": "31",
+"totalCode": "59",
+"matchedCode": "59",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "31"
+"completeCode": "59"
 },
 "functions": [
 {
@@ -2814,6 +2820,18 @@
 "size": "31",
 "fuzzyMatchPercent": 100.0,
 "address": "4489008"
+},
+{
+"name": "GAM_fn_vSaveBlockEventSlotMemory",
+"size": "16",
+"fuzzyMatchPercent": 100.0,
+"address": "4491184"
+},
+{
+"name": "GAM_p_stGetBlockEventSlotMemory",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "4491200"
 }
 ]
 },
@@ -4638,11 +4656,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.6391,
-"totalCode": "1162435",
+"fuzzyMatchPercent": 0.6429,
+"totalCode": "1162392",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4922,
+"totalFunctions": 4919,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -13253,18 +13271,6 @@
 "address": "4490832"
 },
 {
-"name": "FUN_004487b0",
-"size": "16",
-"fuzzyMatchPercent": 0.0,
-"address": "4491184"
-},
-{
-"name": "FUN_004487c0",
-"size": "12",
-"fuzzyMatchPercent": 0.0,
-"address": "4491200"
-},
-{
 "name": "FUN_004487d0",
 "size": "158",
 "fuzzyMatchPercent": 0.0,
@@ -15187,7 +15193,7 @@
 {
 "name": "FUN_0045dec0",
 "size": "46",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 95.6522,
 "address": "4579008"
 },
 {
@@ -22059,12 +22065,6 @@
 "size": "69",
 "fuzzyMatchPercent": 0.0,
 "address": "5193568"
-},
-{
-"name": "FUN_004f4c50",
-"size": "15",
-"fuzzyMatchPercent": 0.0,
-"address": "5196880"
 },
 {
 "name": "FUN_004f4c80",

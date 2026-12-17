@@ -1,4 +1,10 @@
 {
+ "00401270": {
+  "name": "fn_hGetGLDDevice",
+  "src": "Rayman3.exe/src/rm3/gameitf.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "0043e310": {
   "name": "Erm_fn_ClearLastError",
   "src": "Rayman3.exe/src/Erm/CpaError.c",
@@ -105,6 +111,12 @@
   "name": "fn_vReinitTheStaticHierarchie",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
   "len": 42,
+  "status": "EXACT"
+ },
+ "00443720": {
+  "name": "EngineIsFrozen",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 6,
   "status": "EXACT"
  },
  "004447f0": {
@@ -263,6 +275,18 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004487b0": {
+  "name": "GAM_fn_vSaveBlockEventSlotMemory",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "004487c0": {
+  "name": "GAM_p_stGetBlockEventSlotMemory",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "0044e910": {
   "name": "fn_vLastDesinitFamilyStructure",
   "src": "Rayman3.exe/src/GAM/GameDisp.c",
@@ -345,6 +369,12 @@
   "name": "fn_vSetAnimInState",
   "src": "Rayman3.exe/src/GAM/State.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00452da0": {
+  "name": "MC_fn_hGetFirstMainCharNode",
+  "src": "Rayman3.exe/src/GAM/MainChar.c",
+  "len": 6,
   "status": "EXACT"
  },
  "00452db0": {
@@ -2385,6 +2415,12 @@
   "name": "fn_p_stGetActionParamp_stVertex",
   "src": "Rayman3.exe/src/AI/AIBase/ActParam.c",
   "len": 64,
+  "status": "EXACT"
+ },
+ "004f4c50": {
+  "name": "fn_p_fn_pGetFieldTypeGetFunctionPtr",
+  "src": "Rayman3.exe/src/AI/AIGame/ConvFild.c",
+  "len": 15,
   "status": "EXACT"
  },
  "004f4c60": {

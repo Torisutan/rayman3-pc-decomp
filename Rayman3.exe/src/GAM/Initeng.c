@@ -84,3 +84,8 @@ void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
     for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
         fn_vReinitTheStaticHierarchie(hChild);
 }
+
+unsigned char EngineIsFrozen(void)
+{
+    return g_stEngineStructure.bEngineFrozen;
+}

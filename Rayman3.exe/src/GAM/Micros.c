@@ -80,3 +80,13 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     }
     return h_Answer;
 }
+
+void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
+{
+    ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;
+}
+
+struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
+{
+    return (struct _SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
+}
