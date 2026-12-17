@@ -1397,6 +1397,12 @@
   "len": 61,
   "status": "EXACT"
  },
+ "00462200": {
+  "name": "fn_vCollSetDesinit",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 98,
+  "status": "EXACT"
+ },
  "004622a0": {
   "name": "fn_ucCollSetGetColliderPriority",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -2585,6 +2591,18 @@
   "len": 143,
   "status": "EXACT"
  },
+ "004b9150": {
+  "name": "fn_p_stSoundProcedureStopRequest",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 176,
+  "status": "EXACT"
+ },
+ "004b9200": {
+  "name": "fn_p_stSoundProcedurePause",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 148,
+  "status": "EXACT"
+ },
  "004b92a0": {
   "name": "fn_p_stSoundProcedureResume",
   "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
@@ -2717,6 +2735,24 @@
   "len": 32,
   "status": "EXACT"
  },
+ "004bbaa0": {
+  "name": "fn_p_stChangeActivationChannelProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 121,
+  "status": "EXACT"
+ },
+ "004bc150": {
+  "name": "fn_p_stKeyboardProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "004bc1b0": {
+  "name": "fn_p_stTraceProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 81,
+  "status": "EXACT"
+ },
  "004bc210": {
   "name": "fn_vInternalChangeComportProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -2757,6 +2793,12 @@
   "name": "fn_p_stTurnProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 194,
+  "status": "EXACT"
+ },
+ "004ca160": {
+  "name": "fn_p_stChangeActionRandomProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 127,
   "status": "EXACT"
  },
  "004ca1e0": {
@@ -2897,10 +2939,22 @@
   "len": 62,
   "status": "EXACT"
  },
+ "004cd230": {
+  "name": "fn_p_stSCT_UltraProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 135,
+  "status": "EXACT"
+ },
  "004cd2c0": {
   "name": "fn_p_stPortalActivationProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "004cd4d0": {
+  "name": "fn_p_stHandleFamilyDynamicLoad",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 62,
   "status": "EXACT"
  },
  "004cd510": {
@@ -3141,6 +3195,12 @@
   "name": "fn_p_stGetWpAbsolutePosition",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 110,
+  "status": "EXACT"
+ },
+ "004db5f0": {
+  "name": "fn_p_stMathTernarReal",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 364,
   "status": "EXACT"
  },
  "004db760": {
@@ -4061,6 +4121,12 @@
   "len": 191,
   "status": "EXACT"
  },
+ "004f19b0": {
+  "name": "CAM_fn_p_stChangeRealParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 832,
+  "status": "EXACT"
+ },
  "004f2130": {
   "name": "CAM_fn_p_stSetIAFlags",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
@@ -4119,6 +4185,12 @@
   "name": "fn_p_stGetActionParamp_stVertex",
   "src": "Rayman3.exe/src/AI/AIBase/ActParam.c",
   "len": 64,
+  "status": "EXACT"
+ },
+ "004f3d60": {
+  "name": "fn_p_stOptionGetHandle",
+  "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
+  "len": 23,
   "status": "EXACT"
  },
  "004f4c50": {
@@ -4287,6 +4359,18 @@
   "name": "fn_p_stZDDCondition",
   "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
   "len": 372,
+  "status": "EXACT"
+ },
+ "004f6060": {
+  "name": "fn_p_stZDECondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "len": 1008,
+  "status": "EXACT"
+ },
+ "004f6450": {
+  "name": "fn_p_stReportOnSurfaceCondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "len": 244,
   "status": "EXACT"
  },
  "004f67d0": {

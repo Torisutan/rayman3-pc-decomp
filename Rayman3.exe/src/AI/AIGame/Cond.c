@@ -145,6 +145,184 @@ struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_Su
     }
 }
 
+struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hCharacter1 = NULL;
+    struct HIE_tdstSuperObject_* hCharacter2 = NULL;
+    enum tdeCondId_ eCondId = p_stTree[-1].uDummy.uId.eCondId;
+
+    switch (eCondId) {
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+        {
+            unsigned char ucChannelNumber1, ucChannelNumber2;
+            unsigned char ucModuleOrCharacter1 = 0, ucModuleOrCharacter2 = 0;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber1 = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber2 = stParam.uDummy.uParam.ucValue;
+
+            if (eCondId == 15) {
+                ucModuleOrCharacter1 = 0;
+                ucModuleOrCharacter2 = 0;
+            } else if (eCondId == 16) {
+                ucModuleOrCharacter1 = 1;
+                ucModuleOrCharacter2 = 0;
+            } else if (eCondId == 17) {
+                ucModuleOrCharacter1 = 0;
+                ucModuleOrCharacter2 = 1;
+            } else if (eCondId == 18) {
+                ucModuleOrCharacter1 = 1;
+                ucModuleOrCharacter2 = 1;
+            }
+
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisZdeFromOneVsThisZdeFromTwo(hCharacter1, ucModuleOrCharacter1, ucChannelNumber1, hCharacter2, ucModuleOrCharacter2, ucChannelNumber2);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 19:
+    case 20:
+        {
+            unsigned char ucChannelNumber;
+            unsigned char ucModuleOrCharacter = 0;
+            unsigned short xMask;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            xMask = stParam.uDummy.uParam.xMask;
+
+            if (eCondId == 19) {
+                ucModuleOrCharacter = 0;
+            } else if (eCondId == 20) {
+                ucModuleOrCharacter = 1;
+            }
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisZdeFromOneVsAllZdeFromTwo(hCharacter1, ucModuleOrCharacter, ucChannelNumber, hCharacter2, xMask);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 21:
+    case 23:
+    case 22:
+    case 24:
+        {
+            unsigned short xMask1;
+            unsigned short xMask2;
+
+            GMT_fn_vResetEntireMask(&xMask1);
+            GMT_fn_vResetEntireMask(&xMask2);
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            if (eCondId == 22) {
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            } else if (eCondId == 24) {
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                xMask2 = stParam.uDummy.uParam.xMask;
+            } else if (eCondId == 23) {
+                xMask1 = stParam.uDummy.uParam.xMask;
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            } else if (eCondId == 21) {
+                xMask1 = stParam.uDummy.uParam.xMask;
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                xMask2 = stParam.uDummy.uParam.xMask;
+            }
+
+            if (hCharacter1 != NULL && hCharacter2 != NULL)
+                *p_lValue = fn_bThisTypeFromOneVsThisTypeFromTwo(hCharacter1, xMask1, hCharacter2, xMask2);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    case 25:
+    case 26:
+        {
+            unsigned char ucModuleOrCharacter = (eCondId == 25) ? 0 : 1;
+            unsigned char ucChannelNumber;
+            unsigned short xMask;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            ucChannelNumber = stParam.uDummy.uParam.ucValue;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            xMask = stParam.uDummy.uParam.xMask;
+
+            if (hCharacter1 != NULL)
+                *p_lValue = fn_ucAtLeastOnePersoInZde(hCharacter1, ucModuleOrCharacter, ucChannelNumber, xMask);
+            else
+                *p_lValue = 0;
+        }
+        return p_stTree;
+    default:
+        break;
+    }
+    *p_lValue = 0;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    unsigned int ulSurfState;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeCondId_ eCondId;
+    struct DNM_stReport* p_stDynamReport;
+
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    if (p_stDynamReport == NULL) {
+        *p_lValue = 0;
+        return p_stTree;
+    }
+    ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
+    switch (eCondId) {
+    case 27:
+        *p_lValue = (ulSurfState & 1) == 1;
+        return p_stTree;
+    case 28:
+        *p_lValue = (ulSurfState & 4) == 4;
+        return p_stTree;
+    case 29:
+        *p_lValue = ulSurfState == 0;
+        return p_stTree;
+    case 30:
+        *p_lValue = (ulSurfState & 0x10) == 0x10;
+        return p_stTree;
+    case 31:
+        *p_lValue = (ulSurfState & 0x10000) == 0x10000;
+        return p_stTree;
+    case 32:
+        *p_lValue = (ulSurfState & 0x40) == 0x40;
+        return p_stTree;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;

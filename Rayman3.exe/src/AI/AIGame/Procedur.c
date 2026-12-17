@@ -543,9 +543,74 @@ struct tdstNodeInterpret_* fn_p_stSaveGameProcedure(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stChangeActivationChannelProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId;
+    unsigned short uwChannelNumber;
+    struct tdstGetSetParam_ stParam;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    uwChannelNumber = stParam.uDummy.uParam.uwValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_ActivateChannel:
+        fn_vActivateChannel(hNewSuperObjPerso, uwChannelNumber, 1);
+        return p_stTree;
+
+    case eProc_DeactivateChannel:
+        fn_vActivateChannel(hNewSuperObjPerso, uwChannelNumber, 0);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stKeyboardProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct IPT_tdstEntryElement_* IPT_xHandle;
+    struct tdstGetSetParam_ stValue;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    IPT_xHandle = (struct IPT_tdstEntryElement_*)stValue.uDummy.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_DeactivateBut:
+        IPT_fn_vDesactivateEntryElement(IPT_xHandle);
+        break;
+    case eProc_ActivateBut:
+        IPT_fn_vActivateEntryElement(IPT_xHandle);
+        break;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stNoneProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
 {
     return p_stTree2;
+}
+
+struct tdstNodeInterpret_* fn_p_stTraceProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    static int s_iActivated;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+
+    if (s_iActivated)
+        printf("trace %d\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
+
+    return p_stTree;
 }
 
 void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, unsigned char _bContinueExecution)
@@ -686,6 +751,39 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
                 break;
             }
         }
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stChangeActionRandomProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    void* hIdCard;
+    struct tdstDynam_* h_Dynam;
+    struct tdstState_* h_WantedState;
+    struct DNM_stDynamics* p_stDynamics;
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    h_WantedState = stParam.uDummy.uParam.tdxstHandleToState;
+
+    if (PLA_fn_bSetNewStateWithRandom(p_SuperObjPerso, h_WantedState))
+    {
+        h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+        if (h_Dynam)
+        {
+            p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+            if (p_stDynamics)
+            {
+                hIdCard = (void*)fn_hGetStateMechanicsIdCard(h_WantedState);
+                if ((void*)p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != hIdCard)
+                    DNM_fn_vChangeIdCard(p_stDynamics, hIdCard);
+            }
+        }
+    }
+    else
+    {
+        fn_vSetProcedureActionReturn(2);
     }
 
     return p_stTree;
@@ -1315,6 +1413,31 @@ struct tdstNodeInterpret_* fn_p_stDoNotLoadTextures(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stSCT_UltraProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    switch (eProcedureId)
+    {
+    case eProc_SCT_EnableSectorSynchro:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        GAM_fn_vSetObjectSectorSynchro(hNewSuperObjPerso, fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        return p_stTree;
+
+    case eProc_SCT_DisableSectorSynchro:
+        GAM_fn_vSetObjectSectorSynchro(hNewSuperObjPerso, NULL);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stPortalActivationProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct HIE_tdstSuperObject_* param0;
@@ -1342,6 +1465,27 @@ struct tdstNodeInterpret_* fn_p_stPortalActivationProcedure(struct HIE_tdstSuper
 struct tdstNodeInterpret_* fn_p_stLogFileProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
 {
     return p_stTree2;
+}
+
+struct tdstNodeInterpret_* fn_p_stHandleFamilyDynamicLoad(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstFamilyList_* hFamily;
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+    hFamily = stParam.uDummy.uParam.hFamily;
+    switch (eProcedureId)
+    {
+    case eProc_SetFamilyToLoad:
+        GAM_fn_vSetFamilyToLoad(hFamily);
+        break;
+    }
+
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stHandleActorDynamicLoad(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

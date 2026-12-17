@@ -115,6 +115,64 @@ struct tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stMathTernarReal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned char bTestResult;
+    float xRet;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    if (eFuncId == eFunc_TernOp)
+    {
+        bTestResult = p_stValue->uDummy.uParam.ucValue;
+    }
+    else
+    {
+        xRet = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        {
+            float xValue = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+            switch (eFuncId)
+            {
+            case eFunc_TernInf:
+                bTestResult = (xRet < xValue);
+                break;
+            case eFunc_TernSup:
+                bTestResult = (xRet > xValue);
+                break;
+            case eFunc_TernInfEq:
+                bTestResult = (xRet <= xValue);
+                break;
+            case eFunc_TernSupEq:
+                bTestResult = (xRet >= xValue);
+                break;
+            case eFunc_TernEq:
+                bTestResult = (xRet == xValue);
+                break;
+            default:
+                bTestResult = 0;
+                break;
+            }
+        }
+    }
+    if (bTestResult)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xRet = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+        p_stTree = fn_p_stSkipThisArgument(p_stTree);
+    }
+    else
+    {
+        p_stTree = fn_p_stSkipThisArgument(p_stTree);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        xRet = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+    }
+    p_stValue->uDummy.uParam.xValue = xRet;
+    p_stValue->eType = E_vt_Float;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stMathFunctionInt(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int lFirstValue;

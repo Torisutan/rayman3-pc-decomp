@@ -169,6 +169,160 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuper
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    float xValue;
+    int lChangingMode;
+    int lTypeOfChange;
+    struct tdstGetSetParam_ stValue;
+    float* p_xInitialValue;
+    float* p_xCurrentValue;
+    float* p_xVisibilityValue;
+    float* p_xWorkValue;
+    enum tdeProcedureId_ eProcedureId;
+
+    p_xInitialValue = NULL;
+    p_xCurrentValue = NULL;
+    p_xVisibilityValue = NULL;
+    p_xWorkValue = NULL;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    xValue = stValue.uDummy.uParam.xValue;
+    switch ((int)eProcedureId)
+    {
+    case 0x23c:
+        p_xInitialValue = &hCineInfo->hInit->xDistMin;
+        p_xCurrentValue = &hCineInfo->hCurrent->xDistMin;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xDistMin;
+        p_xWorkValue = &hCineInfo->hWork->xDistMin;
+        break;
+    case 0x23d:
+        p_xInitialValue = &hCineInfo->hInit->xDistMax;
+        p_xCurrentValue = &hCineInfo->hCurrent->xDistMax;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xDistMax;
+        p_xWorkValue = &hCineInfo->hWork->xDistMax;
+        break;
+    case 0x23e:
+        p_xInitialValue = &hCineInfo->hInit->xBoundDistMin;
+        p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMin;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMin;
+        p_xWorkValue = &hCineInfo->hWork->xBoundDistMin;
+        break;
+    case 0x23f:
+        p_xInitialValue = &hCineInfo->hInit->xBoundDistMax;
+        p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMax;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMax;
+        p_xWorkValue = &hCineInfo->hWork->xBoundDistMax;
+        break;
+    case 0x240:
+        p_xInitialValue = &hCineInfo->hInit->xAngleAlpha;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngleAlpha;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngleAlpha;
+        p_xWorkValue = &hCineInfo->hWork->xAngleAlpha;
+        break;
+    case 0x241:
+        p_xInitialValue = &hCineInfo->hInit->xAngleShiftAlpha;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftAlpha;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftAlpha;
+        p_xWorkValue = &hCineInfo->hWork->xAngleShiftAlpha;
+        break;
+    case 0x242:
+        p_xInitialValue = &hCineInfo->hInit->xAngleTheta;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngleTheta;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngleTheta;
+        p_xWorkValue = &hCineInfo->hWork->xAngleTheta;
+        break;
+    case 0x243:
+        p_xInitialValue = &hCineInfo->hInit->xAngleShiftTheta;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftTheta;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftTheta;
+        p_xWorkValue = &hCineInfo->hWork->xAngleShiftTheta;
+        break;
+    case 0x244:
+        p_xInitialValue = &hCineInfo->hInit->xLinearSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xLinearSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xLinearSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xLinearSpeed;
+        break;
+    case 0x245:
+        p_xInitialValue = &hCineInfo->hInit->xLinearIncreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xLinearIncreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xLinearIncreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xLinearIncreaseSpeed;
+        break;
+    case 0x246:
+        p_xInitialValue = &hCineInfo->hInit->xLinearDecreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xLinearDecreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xLinearDecreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xLinearDecreaseSpeed;
+        break;
+    case 0x247:
+        p_xInitialValue = &hCineInfo->hInit->xAngularSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngularSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngularSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xAngularSpeed;
+        break;
+    case 0x248:
+        p_xInitialValue = &hCineInfo->hInit->xAngularIncreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngularIncreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngularIncreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xAngularIncreaseSpeed;
+        break;
+    case 0x249:
+        p_xInitialValue = &hCineInfo->hInit->xAngularDecreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xAngularDecreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xAngularDecreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xAngularDecreaseSpeed;
+        break;
+    case 0x24a:
+        p_xInitialValue = &hCineInfo->hInit->xTargetSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xTargetSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xTargetSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xTargetSpeed;
+        break;
+    case 0x24b:
+        p_xInitialValue = &hCineInfo->hInit->xTargetIncreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xTargetIncreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xTargetIncreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xTargetIncreaseSpeed;
+        break;
+    case 0x24c:
+        p_xInitialValue = &hCineInfo->hInit->xTargetDecreaseSpeed;
+        p_xCurrentValue = &hCineInfo->hCurrent->xTargetDecreaseSpeed;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xTargetDecreaseSpeed;
+        p_xWorkValue = &hCineInfo->hWork->xTargetDecreaseSpeed;
+        break;
+    case 0x24d:
+        p_xInitialValue = &hCineInfo->hInit->xFocal;
+        p_xCurrentValue = &hCineInfo->hCurrent->xFocal;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xFocal;
+        p_xWorkValue = &hCineInfo->hWork->xFocal;
+        break;
+    case 0x24e:
+        p_xInitialValue = &hCineInfo->hInit->xZMin;
+        p_xCurrentValue = &hCineInfo->hCurrent->xZMin;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xZMin;
+        p_xWorkValue = &hCineInfo->hWork->xZMin;
+        break;
+    case 0x24f:
+        p_xInitialValue = &hCineInfo->hInit->xZMax;
+        p_xCurrentValue = &hCineInfo->hCurrent->xZMax;
+        p_xVisibilityValue = &hCineInfo->hVisibility->xZMax;
+        p_xWorkValue = &hCineInfo->hWork->xZMax;
+        break;
+    }
+    CAM_fn_vChangeARealParameter(hCineInfo, p_xInitialValue, p_xCurrentValue, p_xVisibilityValue, p_xWorkValue, lTypeOfChange, lChangingMode, xValue);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstCineinfo_* hCineInfo;

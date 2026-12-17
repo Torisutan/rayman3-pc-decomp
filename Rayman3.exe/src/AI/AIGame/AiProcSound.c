@@ -60,6 +60,81 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSu
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stSoundProcedureStopRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int s32_TypeId;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_StopMenuSnd:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_SND_StopSound:
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_SND_StopMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_SND_StopAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_SND_StopVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_SND_StopAllRequests:
+        s32_TypeId = -2;
+        break;
+    default:
+        s32_TypeId = -1;
+    }
+
+    SND_fn_vKillAllObjectTypeSound(s32_TypeId);
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedurePause(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int s32_TypeId;
+    struct tdstGetSetParam_ st_Param;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_PauseSound:
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_SND_PauseVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_SND_PauseMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_SND_PauseAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_SND_PauseMenuSound:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_SND_PauseAllRequests:
+        s32_TypeId = -2;
+        break;
+    default:
+        s32_TypeId = -1;
+    }
+
+    if (s32_TypeId == -2) { SND_fn_vPauseSound(); return p_stTree; }
+    SND_fn_vPauseAllObjectTypeSound(s32_TypeId);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSoundProcedureResume(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     int s32_TypeId;

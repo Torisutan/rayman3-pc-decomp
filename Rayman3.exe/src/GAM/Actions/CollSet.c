@@ -72,6 +72,16 @@ struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
     return h_CollSet;
 }
 
+void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_CollSet) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
 unsigned char fn_ucCollSetGetColliderPriority(struct tdstCollSet_* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderPriority;

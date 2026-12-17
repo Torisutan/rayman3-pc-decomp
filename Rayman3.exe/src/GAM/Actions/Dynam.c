@@ -87,6 +87,11 @@ struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam)
     return h_Dynam->p_stDynamics;
 }
 
+struct DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(struct tdstDynam_* h_Dynam)
+{
+    return h_Dynam->p_stParsingDatas;
+}
+
 void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
 {
     h_Dynam->eUsedMechanics = eUsedMechanics;
