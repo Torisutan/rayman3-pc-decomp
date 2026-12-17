@@ -2507,6 +2507,18 @@
   "len": 145,
   "status": "EXACT"
  },
+ "004cac30": {
+  "name": "fn_p_st_SPO_SetEngineDisplayModeFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 134,
+  "status": "EXACT"
+ },
+ "004cacc0": {
+  "name": "fn_p_st_ACT_SetDrawFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 174,
+  "status": "EXACT"
+ },
  "004cad70": {
   "name": "fn_p_stSkipLoop",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -2559,6 +2571,12 @@
   "name": "fn_p_stStartCine",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 170,
+  "status": "EXACT"
+ },
+ "004ccbc0": {
+  "name": "fn_p_stLoadingLevel",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 128,
   "status": "EXACT"
  },
  "004ccc40": {

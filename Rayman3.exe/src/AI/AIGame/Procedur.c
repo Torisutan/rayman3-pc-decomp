@@ -956,6 +956,79 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuper
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_st_SPO_SetEngineDisplayModeFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int lMask;
+    int lType;
+    int lBit;
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lBit = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lType = stParam.uDummy.uParam.lValue;
+
+    if ((lBit >= 0) && (lBit <= 31))
+    {
+        lMask = 1 << lBit;
+        if (lType == 2)
+            lType = (g_stEngineStructure.ulDisplayMode & lMask) ? 0 : 1;
+
+        switch (lType)
+        {
+        case 0:
+            g_stEngineStructure.ulDisplayMode &= ~lMask;
+            break;
+        case 1:
+            g_stEngineStructure.ulDisplayMode |= lMask;
+            break;
+        }
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_ACT_SetDrawFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdst3dData_* h3dData;
+    int lMask;
+    int lType;
+    int lDrawMask;
+    int lBit;
+    struct HIE_tdstSuperObject_* hCharact;
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hCharact = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lBit = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lType = stParam.uDummy.uParam.lValue;
+
+    if ((hCharact != NULL) && (lBit >= 0) && (lBit <= 31))
+    {
+        h3dData = hCharact->hLinkedObject.p_stCharacter->h_3dData;
+        lMask = 1 << lBit;
+        lDrawMask = h3dData->lDrawMask;
+        if (lType == 2)
+            lType = (lDrawMask & lMask) ? 0 : 1;
+
+        switch (lType)
+        {
+        case 0:
+            lDrawMask &= ~lMask;
+            break;
+        case 1:
+            lDrawMask |= lMask;
+            break;
+        }
+        hCharact->lDrawModeMask = lDrawMask;
+        h3dData->lDrawMask = lDrawMask;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSkipLoop(struct tdstNodeInterpret_* p_stTreeInit)
 {
     struct tdstNodeInterpret_* p_stTree;
@@ -1149,6 +1222,39 @@ struct tdstNodeInterpret_* fn_p_stStartCine(struct HIE_tdstSuperObject_* p_Super
         return p_stTree;
     }
 
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stLoadingLevel(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    char cLevel;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    if (eProcedureId != eProc_SkipLoading_SetLoadingLevel) return p_stTree;
+    else
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+        if (stParam.eType == E_vt_Float) cLevel = (char)MTH_M_xRealToLong(stParam.uDummy.uParam.xValue);
+        else cLevel = (char)stParam.uDummy.uParam.lValue;
+        switch (cLevel)
+        {
+        case 1:
+            GAM_fn_vSetLoadingLevel("S");
+            break;
+
+        case 2:
+            GAM_fn_vSetLoadingLevel("M");
+            break;
+
+        default:
+            GAM_fn_vSetLoadingLevel(NULL);
+
+        }
+
+    }
     return p_stTree;
 }
 
