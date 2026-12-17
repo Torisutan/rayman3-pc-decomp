@@ -6,7 +6,6 @@
 #include "COL.h"
 #include "GAM.h"
 #include "HMU.h"
-#include "IPT.h"
 
 static int gs_pstGeoObject;
 
@@ -148,6 +147,11 @@ short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, 
 struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
 {
     return (struct MTH3D_tdstVector_*)_p_stParallelBox;
+}
+
+struct MTH3D_tdstVector_* COL_fn_pGetMaxPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
+{
+    return &_p_stParallelBox->stMaxPoint;
 }
 
 void COL_fn_vGetInfoFromGeometricSphere(struct MTH3D_tdstVector_* _p_stSphereCenter, float* _p_xSphereRadius, struct COL_tdstCollideObject_* _hBoundingVolume)

@@ -14,12 +14,12 @@
 
 void fn_vMSSoundSetSaturationDistance(struct tdstMSSound_* h_MSSound, int _xSaturationDistance)
 {
-    *(int*)((unsigned char*)h_MSSound + 0x0) = _xSaturationDistance;
+    h_MSSound->stRollOff.rDistSatur = _xSaturationDistance;
 }
 
 void fn_vMSSoundSetBackGroundDistance(struct tdstMSSound_* h_MSSound, int _xBackGroundDistance)
 {
-    *(int*)((unsigned char*)h_MSSound + 0x4) = _xBackGroundDistance;
+    h_MSSound->stRollOff.rDistBackGround = _xBackGroundDistance;
 }
 
 struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h_MSSound)

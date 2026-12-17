@@ -2783,6 +2783,12 @@
   "len": 65,
   "status": "EXACT"
  },
+ "00555850": {
+  "name": "COL_fn_pGetMaxPointOfParallelBox",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "00555860": {
   "name": "COL_fn_vGetInfoFromGeometricSphere",
   "src": "Rayman3.exe/src/COL/CollObj.c",
