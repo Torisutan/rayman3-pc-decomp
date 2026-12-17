@@ -266,6 +266,78 @@ struct tdstNodeInterpret_* fn_p_stEvalBeginMacro(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stEvalEndMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.lValue = 0;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_MetaActionReturn;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalComportRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.pComport = p_stTree->uDummy.uParam.pComport;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Comport;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalTextRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hText = p_stTree->uDummy.uParam.hText;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Text;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalParticleGenerator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hParticleGenerator = p_stTree->uDummy.uParam.hParticleGenerator;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_ParticleGenerator;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalGameMaterialRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hGameMaterial = p_stTree->uDummy.uParam.hGameMaterial;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalVisualMaterialRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hVisualMaterial = p_stTree->uDummy.uParam.hVisualMaterial;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_VisualMaterial;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalLight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.p_stLight = p_stTree->uDummy.uParam.p_stLight;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Light;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalCaps(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.ulValue = p_stTree->uDummy.uParam.ulValue;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Caps;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalGraph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.hGraph = p_stTree->uDummy.uParam.hGraph;
+    p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
+    p_stValue->eType = E_vt_Graph;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, struct tdstNodeInterpret_* p_stTree)
 {
     (void)p_stContext;

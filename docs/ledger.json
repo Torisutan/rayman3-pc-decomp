@@ -3036,9 +3036,57 @@
   "status": "EXACT"
  },
  "004ded10": {
-  "name": "fn_p_stEvalBeginMacro",
+  "name": "fn_p_stEvalEndMacro",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
   "len": 25,
+  "status": "EXACT"
+ },
+ "004ded30": {
+  "name": "fn_p_stEvalComportRef",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004ded50": {
+  "name": "fn_p_stEvalTextRef",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004ded70": {
+  "name": "fn_p_stEvalParticleGenerator",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004ded90": {
+  "name": "fn_p_stEvalGameMaterialRef",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004dedb0": {
+  "name": "fn_p_stEvalVisualMaterialRef",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004dedd0": {
+  "name": "fn_p_stEvalLight",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004dedf0": {
+  "name": "fn_p_stEvalCaps",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "004dee10": {
+  "name": "fn_p_stEvalGraph",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 23,
   "status": "EXACT"
  },
  "004deeb0": {
@@ -3780,7 +3828,7 @@
   "status": "EXACT"
  },
  "004f4eb0": {
-  "name": "fn_p_stThenKeyWord",
+  "name": "fn_p_stBeginWhileKeyWord",
   "src": "Rayman3.exe/src/AI/AIGame/Keyword.c",
   "len": 5,
   "status": "EXACT"
@@ -4860,7 +4908,7 @@
   "status": "EXACT"
  },
  "00575d70": {
-  "name": "fn_bBbStartMonitoring",
+  "name": "fn_bBbStopMonitoring",
   "src": "Rayman3.exe/src/GAM/BlackBox.c",
   "len": 3,
   "status": "EXACT"

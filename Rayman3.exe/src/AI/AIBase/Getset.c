@@ -11,6 +11,11 @@ void fn_vSetFieldTypeFloat(struct tdstGetSetParam_* p_stGetSetParam)
     }
 }
 
+void fn_vSetFieldTypeInteger(struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+}
+
 void fn_vSetFieldType0To255(struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
