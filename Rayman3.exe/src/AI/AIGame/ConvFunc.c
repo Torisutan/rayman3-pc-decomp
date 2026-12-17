@@ -12,3 +12,8 @@ unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId)
 {
     return a_stFunctionTable[eFuncId].bUltraFunctionFlag;
 }
+
+tdstFunctionPointer_ fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId)
+{
+    return a_stFunctionTable[eFuncId].p_fn_p_stFunctionFunction;
+}

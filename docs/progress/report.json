@@ -1,6 +1,6 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6646,
+"fuzzyMatchPercent": 3.6706,
 "totalCode": "1198469",
 "matchedCode": "36838",
 "matchedCodePercent": 3.0738,
@@ -8,8 +8,8 @@
 "matchedFunctions": 528,
 "matchedFunctionsPercent": 9.7238,
 "completeCode": "0",
-"totalUnits": 107,
-"completeUnits": 107
+"totalUnits": 108,
+"completeUnits": 108
 },
 "units": [
 {
@@ -757,16 +757,37 @@
 ]
 },
 {
+"name": "Rayman3.exe/src/AI/AIGame/ConvFunc.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "12",
+"matchedCode": "12",
+"matchedCodePercent": 100.0,
+"totalFunctions": 1,
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "12"
+},
+"functions": [
+{
+"name": "fn_p_fn_pGetFunctionFunctionPtr",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5118816"
+}
+]
+},
+{
 "name": "Rayman3.exe/src/AI/AIGame/ConvProc.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "24",
-"matchedCode": "24",
+"totalCode": "12",
+"matchedCode": "12",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 1,
+"matchedFunctions": 1,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "24"
+"completeCode": "12"
 },
 "functions": [
 {
@@ -774,12 +795,6 @@
 "size": "12",
 "fuzzyMatchPercent": 100.0,
 "address": "5118800"
-},
-{
-"name": "fn_p_fn_pGetProcedureFunctionPtr",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5118816"
 }
 ]
 },
@@ -4788,7 +4803,7 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.6096,
+"fuzzyMatchPercent": 0.6158,
 "totalCode": "1161631",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
@@ -22027,7 +22042,7 @@
 {
 "name": "FUN_004e6130",
 "size": "12",
-"fuzzyMatchPercent": 91.6667,
+"fuzzyMatchPercent": 0.0,
 "address": "5136688"
 },
 {
@@ -23251,7 +23266,7 @@
 {
 "name": "FUN_00508200",
 "size": "45",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 88.8889,
 "address": "5276160"
 },
 {
@@ -23437,7 +23452,7 @@
 {
 "name": "FUN_005087d0",
 "size": "119",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 36.1345,
 "address": "5277648"
 },
 {

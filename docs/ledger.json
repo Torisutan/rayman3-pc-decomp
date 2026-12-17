@@ -2298,8 +2298,8 @@
   "status": "EXACT"
  },
  "004e1b60": {
-  "name": "fn_p_fn_pGetProcedureFunctionPtr",
-  "src": "Rayman3.exe/src/AI/AIGame/ConvProc.c",
+  "name": "fn_p_fn_pGetFunctionFunctionPtr",
+  "src": "Rayman3.exe/src/AI/AIGame/ConvFunc.c",
   "len": 12,
   "status": "EXACT"
  },
