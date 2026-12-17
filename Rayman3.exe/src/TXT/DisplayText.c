@@ -362,6 +362,20 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
     }
 }
 
+void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2)
+{
+    struct GLD_tdstViewportAttributes_* p_stVpt;
+    struct _JFFTXT_* p;
+    p = &g_JFFTXT[Index];
+    if (p->pString) {
+        if (p->DestinationViewport != 255)
+            p_stVpt = &g_stEngineStructure.a_stViewportAttr[p->DestinationViewport];
+        else
+            p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[0];
+        TXT_GetBoundingBox2(p_stVpt, (unsigned char*)p->pString, x1, y1f, x2, y2, (int)(p->a3_Pos[0] / 10.0f), (int)(p->a3_Pos[1] / 10.0f));
+    }
+}
+
 void TXT_vReinitStates(void)
 {
     g_ucCurrentNumTextureFont = 50;

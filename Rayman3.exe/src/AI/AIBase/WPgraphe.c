@@ -264,6 +264,33 @@ void WPG_fn_vReinitAllGraphs(void)
     }
 }
 
+struct WP_tdstGraph_* WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos)
+{
+    struct tdstGraphChainedListNode_* p_stGraphListNode;
+    struct WP_tdstGraph_* hCloserGraph;
+    float xTmp;
+    float xDistMin;
+
+    p_stGraphListNode = g_stEngineStructure.p_GraphChainedList;
+    if (p_stGraphListNode == NULL)
+    {
+        return NULL;
+    }
+    else
+    {
+        xDistMin = WPG_xGetCloserWPDistInGraph(p_stGraphListNode->GraphChainedListNodeInfo, _p_stPos);
+        hCloserGraph = p_stGraphListNode->GraphChainedListNodeInfo;
+        p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+        while (p_stGraphListNode != NULL)
+        {
+            xTmp = WPG_xGetCloserWPDistInGraph(p_stGraphListNode->GraphChainedListNodeInfo, _p_stPos);
+            if (xTmp < xDistMin) { hCloserGraph = p_stGraphListNode->GraphChainedListNodeInfo; }
+            p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+        }
+        return hCloserGraph;
+    }
+}
+
 struct WP_tdstGraph_* WPG_fn_lBuildRandomPath(struct WP_tdstGraph_* _hGraph, struct WP_tdstWayPoint_* _hStartWP, int _bIsCircular)
 {
     return WPG_fn_lBuildOrderedPath(_hGraph, _hStartWP, _bIsCircular, 1);

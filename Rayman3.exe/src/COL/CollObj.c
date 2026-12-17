@@ -120,6 +120,11 @@ short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement
     return hObject->d_xListOfElementsTypes[xElement];
 }
 
+void COL_vSetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
+{
+    hObject->d_stListOfPoints[xIndexOfPoint] = *p_stPoint;
+}
+
 void COL_vGetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];

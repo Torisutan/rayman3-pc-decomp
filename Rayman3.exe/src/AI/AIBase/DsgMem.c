@@ -19,6 +19,15 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
+unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct IPT_tdstEntryElement_* hEntryElement = *(struct IPT_tdstEntryElement_**)pMyVarAddr;
+
+    *(struct IPT_tdstEntryElement_**)&p_stGetSetParam->uDummy.uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
+
+    if (hEntryElement == NULL) return 0; return 1;
+}
+
 unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct _SND_tdstBlockEvent* hEntryElement;
@@ -124,6 +133,15 @@ unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstG
     return 1;
 }
 
+unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    int hText = *(int*)pMyVarAddr;
+
+    p_stGetSetParam->uDummy.uParam.hText = hText; p_stGetSetParam->eType = E_vt_Text;
+
+    if (hText == -1) return 0; return 1;
+}
+
 unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.p_stEngObjValue = pMyVarAddr;
@@ -180,6 +198,24 @@ unsigned char fn_ucGetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIn
     p_stGetSetParam->uDummy.uParam.ulValue = *(unsigned int*)pMyVarAddr;
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
+}
+
+unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct GMT_tdstGameMaterial_* hGameMaterial;
+    hGameMaterial = *(struct GMT_tdstGameMaterial_**)pMyVarAddr;
+    *(struct GMT_tdstGameMaterial_**)p_stGetSetParam = hGameMaterial;
+    *(&p_stGetSetParam->eType) = E_vt_GameMaterial;
+    return (unsigned char)(GMT_fn_b_ulIsValid(hGameMaterial) != 0);
+}
+
+unsigned char fn_ucGetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct GLI_tdstMaterial_* hVisualMaterial;
+    hVisualMaterial = *(struct GLI_tdstMaterial_**)pMyVarAddr;
+    p_stGetSetParam->uDummy.uParam.hVisualMaterial = hVisualMaterial;
+    p_stGetSetParam->eType = E_vt_VisualMaterial;
+    return (unsigned char)(hVisualMaterial != NULL);
 }
 
 unsigned char fn_ucGetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
@@ -312,6 +348,13 @@ unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdst
     return 1;
 }
 
+unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+    *(char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
+    return 1;
+}
+
 unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
@@ -323,6 +366,13 @@ unsigned char fn_ucSetDsgVar0To65535(void* pMyVarAddr, unsigned char param0, str
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(unsigned short*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.wValue;
+    return 1;
+}
+
+unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+    *(int*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.lValue;
     return 1;
 }
 

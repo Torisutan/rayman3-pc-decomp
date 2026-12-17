@@ -20,6 +20,11 @@
     *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
 } while (0)
 
+unsigned int CAM_fn_ulCineinfoSizeOf(void)
+{
+    return(sizeof(struct tdstCineinfo_));
+}
+
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
@@ -42,6 +47,51 @@ void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
     }
 }
 
+void CAM_fn_vCineinfoInit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    struct HIE_tdstSuperObject_* hSupObjectCamera;
+    struct HIE_tdstSuperObject_* hTarget;
+    struct tdstCineinfo_* hCineinfo;
+
+    if (!_p_stObject)
+    {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    hCineinfo = _p_stObject->h_Cineinfo;
+    if (!hCineinfo)
+    {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_WhenGameStart:
+        break;
+
+    case OTI_ReinitTheMap:
+    case OTI_LoadSavedGame:
+    case OTI_PlayerDead:
+    case OTI_AlwaysCreated:
+        hTarget = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+        hCineinfo->hInit->hSuperObjectTargeted = hTarget;
+        CAM_fn_vInitCompleteCineinfo(hCineinfo);
+        break;
+
+    case OTI_MapLoaded:
+        hSupObjectCamera = fn_h_StandardGameGetSuperObject(_p_stObject->h_StandardGame);
+        if (!hSupObjectCamera)
+        {
+            Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 16, -1, 255, 255, NULL);
+        }
+        CAM_fn_vSetCameraInList(hSupObjectCamera);
+
+        hTarget = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+        hCineinfo->hInit->hSuperObjectTargeted = hTarget;
+        CAM_fn_vInitCompleteCineinfo(hCineinfo);
+        break;
+    }
+}
+
 void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
@@ -50,6 +100,11 @@ void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject)
     if (!_p_stObject->h_Cineinfo) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
+}
+
+void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
+{
+    memcpy(_p_stObjectDest->h_Cineinfo->hInit, _p_stObjectSrc->h_Cineinfo->hInit, sizeof(struct tdstInternalStructurCineinfo_));
 }
 
 struct HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
@@ -128,6 +183,24 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
     }
 }
 
+void CAM_fn_vRemindSpeed(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Speed)
+{
+    memcpy(&_hCineinfo->AveragePosition.a_CheckedSpeed[0], &_hCineinfo->AveragePosition.a_CheckedSpeed[1], 7 * sizeof(struct MTH3D_tdstVector_));
+    CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedSpeed[7], _p_Speed->m_stLinear);
+}
+
+void CAM_fn_vRemindPos(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Pos)
+{
+    memcpy(&_hCineinfo->AveragePosition.a_CheckedPos[0], &_hCineinfo->AveragePosition.a_CheckedPos[1], 7 * sizeof(struct MTH3D_tdstVector_));
+    CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[7], _p_Pos->m_stLinear);
+}
+
+void CAM_fn_vRemindTime(struct tdstCineinfo_* _hCineinfo, float _dt)
+{
+    memcpy(&_hCineinfo->AveragePosition.a_CheckedTime[0], &_hCineinfo->AveragePosition.a_CheckedTime[1], 7 * sizeof(float));
+    _hCineinfo->AveragePosition.a_CheckedTime[7] = _dt;
+}
+
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject)
 {
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
@@ -164,6 +237,16 @@ void CAM_fn_vRestoreTransparencyOnSuperObject(struct tdstCineinfo_* _hCineinfo)
     }
 }
 
+void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _ucValue)
+{
+    _hCineinfo->ucTransparencyFlag = _ucValue;
+}
+
+unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->ucTransparencyFlag;
+}
+
 void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
 {
     _hCineinfo->bCameraIsMirrored = _bFlag;
@@ -177,6 +260,11 @@ unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
 unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->bLightComputation;
+}
+
+void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, unsigned char _bLightComputation)
+{
+    _hCineinfo->bLightComputation = _bLightComputation;
 }
 
 unsigned int fn_ulBrainSizeOf(void)

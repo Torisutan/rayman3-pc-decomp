@@ -14,6 +14,15 @@ __inline void MAT_M_vCopyMatrix(struct MAT_tdstTransformation_* _hDst, struct MA
     *_hDst = *_hSrc;
 }
 
+void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
+{
+    if (GAM_g_ucNbMovedOnes < 150) {
+        GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = (int)_hSpo;
+        MTH3D_M_vCopyVector(&GAM_a_stSolTableOfMoves[GAM_g_ucNbMovedOnes], _p_stMove);
+        GAM_g_ucNbMovedOnes++;
+    }
+}
+
 unsigned char GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
 {
     unsigned char i;
@@ -83,6 +92,18 @@ void GAM_fn_vDeleteObjetFromSOLinks(struct tdstSuperObjectLinks_* _hSOL, unsigne
         }
         (*p_ulNbLinkedObjects)--;
     }
+}
+
+struct tdstSuperObjectLinks_* SOL_SearchSOLFromSPO(struct HIE_tdstSuperObject_* _hSPO)
+{
+    struct tdstSuperObjectLinks_* hSOL;
+    unsigned int i;
+    for (i = 0; i < g_stEngineStructure.ulNumberOfSOLLoaded; i++) {
+        hSOL = g_stEngineStructure.p_hSOL[i];
+        if (hSOL->h_SPORef == _hSPO)
+            return hSOL;
+    }
+    return NULL;
 }
 
 int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_TreatedObjects, void* hObject)
@@ -158,4 +179,10 @@ void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, str
             MAT_fn_vNormalize(hPrevPreviousMatrix);
         }
     }
+}
+
+void fn_vReinitSOL(struct tdstSuperObjectLinks_* _hSOL)
+{
+    fn_vReinitSOLTranslation(_hSOL);
+    fn_vReinitSOLRotation(_hSOL);
 }

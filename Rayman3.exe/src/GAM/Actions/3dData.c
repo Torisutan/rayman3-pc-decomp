@@ -77,6 +77,13 @@ void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameR
     h_3dData->ucFrameRate = ucFrameRate2;
 }
 
+void fn_v3dDataSetGlobalAccelerationFactor(float fFactor)
+{
+    if (fFactor < 1.0f / 10.0f)
+        fFactor = 1.0f / 10.0f;
+    g_fGlobalAccelerationFactorForAnims = fFactor;
+}
+
 void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucBrainComputationFrequency = _ucFrequency;
@@ -114,6 +121,17 @@ void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsign
     h_3dData->ucLightComputationFrequency = _ucFrequency;
     if (h_3dData->cLightCounter >= h_3dData->ucLightComputationFrequency)
         h_3dData->cLightCounter = 0;
+}
+
+int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition)
+{
+    unsigned char ucMask;
+    ucMask = 1 << _ucFlagIndex;
+    if (_p_stPosition != NULL)
+    {
+        *_p_stPosition = h_3dData->stLastEventGlobalPosition;
+    }
+    return h_3dData->ucUserEventFlags & ucMask;
 }
 
 void fn_v3dDataSetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, int _bSet, struct MAT_tdstTransformation_* _p_stPosition)

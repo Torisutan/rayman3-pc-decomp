@@ -221,6 +221,11 @@ unsigned char fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperOb
     return bResult;
 }
 
+void fn_vCollSetSetCollComputeFrequency(struct tdstCollSet_* _hCollSet, unsigned char _ucFrequency)
+{
+    _hCollSet->ucCollComputeFrequency = _ucFrequency;
+}
+
 unsigned char fn_ucCollSetGetCollComputeFrequency(struct tdstCollSet_* _hCollSet)
 {
     return (unsigned char)(_hCollSet ? _hCollSet->ucCollComputeFrequency : 1);
@@ -231,6 +236,43 @@ unsigned char fn_ucCollSetGetCollComputeFrequencySO(struct HIE_tdstSuperObject_*
     struct tdstCollSet_* h_CollSet = hSuperObj ? hSuperObj->hLinkedObject.p_stCharacter->h_CollSet : NULL;
 
     return (unsigned char)(h_CollSet ? fn_ucCollSetGetCollComputeFrequency(h_CollSet) : 1);
+}
+
+void fn_vCorrectAllActivationLists(struct tdstEngineObject_* _p_stObject)
+{
+    int bWarningZdd;
+    int bWarningZde;
+    int bWarningZdm;
+    int bWarningZdr;
+    struct tdstCollSet_* hCollSet;
+    int lNumberOfState;
+
+    hCollSet = _p_stObject->h_CollSet; if (hCollSet)
+    {
+        bWarningZdd = 0; bWarningZde = 0; bWarningZdm = 0; bWarningZdr = 0;
+        lNumberOfState = _p_stObject->h_3dData->h_Family->hForStateArray.lNumberOfElementsSLk;
+        if (hCollSet->hZddActivationList)
+        {
+            bWarningZdd = fn_bHadToCorrectActivationList(hCollSet->hZddActivationList, lNumberOfState);
+        }
+        if (hCollSet->hZdeActivationList)
+        {
+            bWarningZde = fn_bHadToCorrectActivationList(hCollSet->hZdeActivationList, lNumberOfState);
+        }
+        if (hCollSet->hZdmActivationList)
+        {
+            bWarningZdm = fn_bHadToCorrectActivationList(hCollSet->hZdmActivationList, lNumberOfState);
+        }
+        if (hCollSet->hZdrActivationList)
+        {
+            bWarningZdr = fn_bHadToCorrectActivationList(hCollSet->hZdrActivationList, lNumberOfState);
+        }
+        if (bWarningZde || bWarningZdd || bWarningZdm || bWarningZdr)
+        {
+            Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 64, -1, 255, 255, NULL);
+            Erm_fn_ClearLastError(0);
+        }
+    }
 }
 
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex)

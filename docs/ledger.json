@@ -119,6 +119,12 @@
   "len": 373,
   "status": "EXACT"
  },
+ "00441c10": {
+  "name": "TXT_GetBoundingBox",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 129,
+  "status": "EXACT"
+ },
  "00441ca0": {
   "name": "TXT_vReinitStates",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -827,16 +833,34 @@
   "len": 364,
   "status": "EXACT"
  },
+ "0045f630": {
+  "name": "CAM_fn_ulCineinfoSizeOf",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "0045f860": {
   "name": "CAM_fn_vCineinfoFree",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 302,
   "status": "EXACT"
  },
+ "0045fad0": {
+  "name": "CAM_fn_vCineinfoInit",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 229,
+  "status": "EXACT"
+ },
  "0045fbc0": {
   "name": "CAM_fn_vCineinfoDesinit",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 98,
+  "status": "EXACT"
+ },
+ "0045fc30": {
+  "name": "CAM_fn_vCineinfoCopyClone",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 30,
   "status": "EXACT"
  },
  "0045fc50": {
@@ -893,6 +917,24 @@
   "len": 114,
   "status": "EXACT"
  },
+ "0045ff80": {
+  "name": "CAM_fn_vRemindSpeed",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 55,
+  "status": "EXACT"
+ },
+ "0045ffc0": {
+  "name": "CAM_fn_vRemindPos",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "00460000": {
+  "name": "CAM_fn_vRemindTime",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 38,
+  "status": "EXACT"
+ },
  "004602d0": {
   "name": "CAM_fn_vCineInfoSetSuperObjectTargeted",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
@@ -911,6 +953,18 @@
   "len": 57,
   "status": "EXACT"
  },
+ "00460480": {
+  "name": "CAM_fn_vSetTransparencyFlag",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "00460490": {
+  "name": "CAM_fn_ucGetTransparencyFlag",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 11,
+  "status": "EXACT"
+ },
  "004604a0": {
   "name": "CAM_fn_vSetMirrorFlag",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
@@ -927,6 +981,12 @@
   "name": "CAM_fn_bGetLightComputation",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 11,
+  "status": "EXACT"
+ },
+ "004604d0": {
+  "name": "CAM_fn_vSetLightComputation",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 15,
   "status": "EXACT"
  },
  "00460510": {
@@ -1325,6 +1385,12 @@
   "len": 28,
   "status": "EXACT"
  },
+ "00462640": {
+  "name": "fn_vCollSetSetCollComputeFrequency",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "00462650": {
   "name": "fn_ucCollSetGetCollComputeFrequency",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -1335,6 +1401,12 @@
   "name": "fn_ucCollSetGetCollComputeFrequencySO",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
   "len": 39,
+  "status": "EXACT"
+ },
+ "004626a0": {
+  "name": "fn_vCorrectAllActivationLists",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 204,
   "status": "EXACT"
  },
  "00462970": {
@@ -1487,6 +1559,12 @@
   "len": 123,
   "status": "EXACT"
  },
+ "00464230": {
+  "name": "fn_v3dDataSetGlobalAccelerationFactor",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 38,
+  "status": "EXACT"
+ },
  "00464260": {
   "name": "fn_v3dDataSetBrainComputationFrequency",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
@@ -1509,6 +1587,12 @@
   "name": "fn_v3dDataSetLightComputationFrequency",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 38,
+  "status": "EXACT"
+ },
+ "00464360": {
+  "name": "fn_b3dDataGetUserEventFlag",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 64,
   "status": "EXACT"
  },
  "004643a0": {
@@ -1631,6 +1715,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004696d0": {
+  "name": "GAM_fn_vAddMovedOneToTable",
+  "src": "Rayman3.exe/src/GAM/SOL.c",
+  "len": 73,
+  "status": "EXACT"
+ },
  "00469720": {
   "name": "GAM_fn_bIsMovedOne",
   "src": "Rayman3.exe/src/GAM/SOL.c",
@@ -1653,6 +1743,12 @@
   "name": "GAM_fn_vDeleteObjetFromSOLinks",
   "src": "Rayman3.exe/src/GAM/SOL.c",
   "len": 103,
+  "status": "EXACT"
+ },
+ "00469a00": {
+  "name": "SOL_SearchSOLFromSPO",
+  "src": "Rayman3.exe/src/GAM/SOL.c",
+  "len": 41,
   "status": "EXACT"
  },
  "00469a30": {
@@ -1683,6 +1779,12 @@
   "name": "fn_v_RotateOneSpoLinkedToOneSPO",
   "src": "Rayman3.exe/src/GAM/SOL.c",
   "len": 48,
+  "status": "EXACT"
+ },
+ "0046a6b0": {
+  "name": "fn_vReinitSOL",
+  "src": "Rayman3.exe/src/GAM/SOL.c",
+  "len": 22,
   "status": "EXACT"
  },
  "0046a6d0": {
@@ -2103,6 +2205,12 @@
   "name": "AGO2_DisplayFlow",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "004b3750": {
+  "name": "AGO2_CreateLightning",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 36,
   "status": "EXACT"
  },
  "004b3780": {
@@ -2531,6 +2639,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004ce180": {
+  "name": "WPG_fn_hGetNearestGraph",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 84,
+  "status": "EXACT"
+ },
  "004ce8e0": {
   "name": "WPG_fn_lGetArcCapabilities",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -2945,6 +3059,12 @@
   "len": 22,
   "status": "EXACT"
  },
+ "004e0730": {
+  "name": "fn_ucGetDsgVarInput",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "004e0750": {
   "name": "fn_ucGetDsgVarSoundEvent",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
@@ -3005,6 +3125,12 @@
   "len": 25,
   "status": "EXACT"
  },
+ "004e08a0": {
+  "name": "fn_ucGetDsgVarText",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 26,
+  "status": "EXACT"
+ },
  "004e08c0": {
   "name": "fn_ucGetDsgVarList",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
@@ -3039,6 +3165,18 @@
   "name": "fn_ucGetDsgVarPositiveInteger",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
   "len": 22,
+  "status": "EXACT"
+ },
+ "004e0980": {
+  "name": "fn_ucGetDsgVarGameMaterial",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "004e09b0": {
+  "name": "fn_ucGetDsgVarVisualMaterial",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 25,
   "status": "EXACT"
  },
  "004e09d0": {
@@ -3077,10 +3215,22 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004e0b60": {
+  "name": "fn_ucSetDsgVarBoolean",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 26,
+  "status": "EXACT"
+ },
  "004e0b80": {
   "name": "fn_ucSetDsgVar0To65535",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
   "len": 28,
+  "status": "EXACT"
+ },
+ "004e0ba0": {
+  "name": "fn_ucSetDsgVarInteger",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 26,
   "status": "EXACT"
  },
  "004e0be0": {
@@ -4133,6 +4283,18 @@
   "len": 81,
   "status": "EXACT"
  },
+ "00504190": {
+  "name": "IPO_fn_bRLITransitionInProgress",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "005041a0": {
+  "name": "IPO_fn_vSetRLITransitionsBlocking",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "00504400": {
   "name": "IPO_fn_vFrameInitForRLITables",
   "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
@@ -4281,6 +4443,12 @@
   "name": "MEC_fn_hGetFatherActor",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 25,
+  "status": "EXACT"
+ },
+ "00510c60": {
+  "name": "MEC_fn_vSetInitialFrameTranslation",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 19,
   "status": "EXACT"
  },
  "005198c0": {
@@ -4485,6 +4653,12 @@
   "name": "COL_xGetElementType",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 17,
+  "status": "EXACT"
+ },
+ "00555710": {
+  "name": "COL_vSetPointOfObject",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 39,
   "status": "EXACT"
  },
  "00555740": {

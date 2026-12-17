@@ -107,6 +107,16 @@ void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
     }
 }
 
+char IPO_fn_bRLITransitionInProgress(void)
+{
+    return IPO_g_cTransitionInProgress;
+}
+
+void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
+{
+    IPO_g_cBlockingTransitions = _cBlocking;
+}
+
 void IPO_fn_vFrameInitForRLITables(void)
 {
     unsigned int ulCurrentTime;

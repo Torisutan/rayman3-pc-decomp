@@ -323,6 +323,16 @@ void AGO2_DisplayFlow(struct AGO2_Part_* p)
     }
 }
 
+unsigned char AGO2_CreateLightning(unsigned int _unused, struct AGO2_Part_* p)
+{
+    p->xTransparencySpeed = 0.0f;
+    p->xSize[0] = 2.5f;
+    p->xSize[1] = 2.0f;
+    p->xShrinkingSpeed = 0.0f;
+    p->xTransparency = 255.0f;
+    return 1;
+}
+
 void AGO2_DisplayLightning(struct AGO2_Part_* p)
 {
     struct AGO2_Part_* pPart;
