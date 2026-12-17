@@ -141,6 +141,13 @@ void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue)
         HIE_gs_lCurrentFrame = lValue + 1;
 }
 
+void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    struct MAT_tdstTransformation_ stLocalMatrix;
+    MAT_fn_vInvert(&stLocalMatrix, _hSprObj->hFatherDyn->hGlobalMatrix);
+    MAT_fn_vCompose(_hSprObj->hLocalMatrix, &stLocalMatrix, _hSprObj->hGlobalMatrix);
+}
+
 void HIE_fn_vInvalidateHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct HIE_tdstSuperObject_* hChild;

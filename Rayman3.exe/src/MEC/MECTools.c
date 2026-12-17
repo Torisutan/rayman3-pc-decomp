@@ -51,6 +51,11 @@ __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
     return h;
 }
 
+int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic)
+{
+    return !MAT_fn_bAreEquivalent(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);
+}
+
 float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
 {
     float xSlide;
@@ -77,6 +82,21 @@ float MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObs
     return xRebound;
 }
 
+void MEC_fn_vInitMatrix(struct DNM_stDynamics* p_stDynamic)
+{
+    struct MAT_tdstTransformation_* hCurrentMatrix;
+    struct MAT_tdstTransformation_* hPreviousMatrix;
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    {
+        p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix = *hPreviousMatrix;
+        p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix = *hCurrentMatrix;
+    }
+    *hPreviousMatrix = *hCurrentMatrix;
+}
+
 void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
 {
     MAT_fn_vNormalize(hMatrix);
@@ -101,4 +121,27 @@ struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_*
             return hActor;
     }
     return hActor;
+}
+
+void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
+{
+    void* hIdCard;
+    struct MAT_tdstTransformation_* hCurrentMatrix;
+    struct HIE_tdstSuperObject_* hChild;
+    struct DNM_stDynamics* p_stChildDynamic;
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    for (hChild = hSupObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (hChild->ulTypeOfLinkedObject == 2)
+        {
+            p_stChildDynamic = fn_p_stDynamGetDynamicsSO(hChild);
+            if (p_stChildDynamic != NULL)
+            {
+                hIdCard = (void*)p_stChildDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard;
+                if ((hIdCard != NULL) && (DNM_fn_eIdentityCardGetType(hIdCard) == 1))
+                    MEC_fn_vDynamicComputeAbsoluteMatrix(p_stChildDynamic, hChild, hPreviousReferenceMatrix, hInvPreviousReferenceMatrix, hCurrentMatrix);
+            }
+        }
+    }
 }

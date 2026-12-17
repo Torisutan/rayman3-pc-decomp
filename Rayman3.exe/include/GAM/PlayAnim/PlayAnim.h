@@ -99,7 +99,6 @@ struct tdst3dData_ {
     struct tdstObjectsTablesList_* h_InitialObjectsTable;
     struct tdstObjectsTablesList_* h_CurrentObjectsTable;
     struct tdstFamilyList_* h_Family;
-    unsigned char _unknown_00[8];
     struct MAT_tdstTransformation_ stGLIObjectMatrix;
     struct MAT_tdstTransformation_* p_stGLIObjectAbsoluteMatrix;
     float xCurrentFrame;
@@ -136,7 +135,6 @@ struct tdst3dData_ {
     int lDrawMaskInit;
     int lDrawMask;
     int lLastComputeFrame;
-    unsigned char _unknown_01[12];
     struct MAT_tdstTransformation_ stLastEventGlobalPosition;
     unsigned char bAnimMatrixChanged;
     unsigned char ucUserEventFlags;

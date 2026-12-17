@@ -26,6 +26,65 @@ unsigned char GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3
     return 0;
 }
 
+void GAM_fn_vReAllocSOL(struct tdstSuperObjectLinks_* _hSOL, unsigned int Increment)
+{
+    unsigned int* p_ulNbLinkedObjects;
+    void** NewLinkedObj;
+    enum tdeSOL_ObjType_* eTypeOfNewLinkedObj;
+    enum tdeSOL_ObjPersistence_* ePersistenceOfNewLinkedObj;
+    struct MAT_tdstTransformation_* POS_NewInitOfLinkedObj;
+    unsigned int ul;
+    unsigned int* p_ulNbLinksAllocated;
+    p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
+    p_ulNbLinksAllocated = &_hSOL->ulNbLinksAllocated;
+    NewLinkedObj = (void**)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(void*), 0);
+    eTypeOfNewLinkedObj = (enum tdeSOL_ObjType_*)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(enum tdeSOL_ObjType_), 0);
+    ePersistenceOfNewLinkedObj = (enum tdeSOL_ObjPersistence_*)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(enum tdeSOL_ObjPersistence_), 0);
+    POS_NewInitOfLinkedObj = (struct MAT_tdstTransformation_*)HMU_fn_p_vMalloc((*p_ulNbLinksAllocated + Increment) * sizeof(struct MAT_tdstTransformation_), 0);
+    for (ul = 0; ul < *p_ulNbLinkedObjects; ul++) {
+        NewLinkedObj[ul] = ((void**)_hSOL->LinkedObj)[ul];
+        eTypeOfNewLinkedObj[ul] = _hSOL->eTypeOfLinkedObj[ul];
+        ePersistenceOfNewLinkedObj[ul] = _hSOL->ePersistenceOfLinkedObj[ul];
+        POS_NewInitOfLinkedObj[ul] = _hSOL->POS_InitOfLinkedObj[ul];
+    }
+    HMU_fn_vFree((void**)&_hSOL->LinkedObj, 0);
+    HMU_fn_vFree((void**)&_hSOL->eTypeOfLinkedObj, 0);
+    HMU_fn_vFree((void**)&_hSOL->ePersistenceOfLinkedObj, 0);
+    HMU_fn_vFree((void**)&_hSOL->POS_InitOfLinkedObj, 0);
+    _hSOL->LinkedObj = (int)NewLinkedObj;
+    _hSOL->eTypeOfLinkedObj = eTypeOfNewLinkedObj;
+    _hSOL->ePersistenceOfLinkedObj = ePersistenceOfNewLinkedObj;
+    _hSOL->POS_InitOfLinkedObj = POS_NewInitOfLinkedObj;
+    *p_ulNbLinkedObjects += Increment;
+    *p_ulNbLinksAllocated += Increment;
+}
+
+unsigned int GAM_AlreadyReferencedInSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj)
+{
+    unsigned int ul;
+    for (ul = 0; ul < _hSOL->ulNbLinkedObjects; ul++) {
+        if (((void**)_hSOL->LinkedObj)[ul] == _pLinkedObj)
+            return ul + 1;
+    }
+    return 0;
+}
+
+void GAM_fn_vDeleteObjetFromSOLinks(struct tdstSuperObjectLinks_* _hSOL, unsigned int ulPos)
+{
+    unsigned int ul;
+    unsigned int* p_ulNbLinkedObjects;
+    p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
+    if (ulPos) {
+        for (ul = ulPos; ul < *p_ulNbLinkedObjects; ul++) {
+            ((void**)_hSOL->LinkedObj)[ul - 1] = ((void**)_hSOL->LinkedObj)[ul];
+            _hSOL->eTypeOfLinkedObj[ul - 1] = _hSOL->eTypeOfLinkedObj[ul];
+            _hSOL->ePersistenceOfLinkedObj[ul - 1] = _hSOL->ePersistenceOfLinkedObj[ul];
+            MAT_M_vCopyMatrix(&_hSOL->POS_InitOfLinkedObj[ul - 1], &_hSOL->POS_InitOfLinkedObj[ul]);
+        }
+        (*p_ulNbLinkedObjects)--;
+    }
+}
+
 int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_TreatedObjects, void* hObject)
 {
     int n_obj;
@@ -39,6 +98,18 @@ int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_Treat
     return bAlreadyDone;
 }
 
+void fn_v_SetRotationMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+{
+    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
+        MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, _p_stI, _p_stJ, _p_stK);
+        MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix, _p_stI, _p_stJ, _p_stK);
+        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
+            MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix, _p_stI, _p_stJ, _p_stK);
+            MAT_fn_vSetRotationVectors(&_p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix, _p_stI, _p_stJ, _p_stK);
+        }
+    }
+}
+
 void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation)
 {
     struct MAT_tdstTransformation_* pGlobal = _hLinkedSpo->hGlobalMatrix;
@@ -46,4 +117,32 @@ void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, s
     MAT_fn_vNormalize(pGlobal);
     _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
+}
+
+void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, struct MAT_tdstTransformation_* _p_Transformation)
+{
+    struct MAT_tdstTransformation_* hCurrentMatrix;
+    struct MAT_tdstTransformation_* hAbsolutePreviousMatrix;
+    struct MAT_tdstTransformation_* hPrevPreviousMatrix;
+    struct MAT_tdstTransformation_* hPreviousMatrix;
+    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
+        hCurrentMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+        MAT_fn_vCompose(hCurrentMatrix, _p_Transformation, hCurrentMatrix);
+        MAT_fn_vNormalize(hCurrentMatrix);
+        hPreviousMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+
+        if (1) {
+        MAT_fn_vCompose(hPreviousMatrix, _p_Transformation, hPreviousMatrix);
+        MAT_fn_vNormalize(hPreviousMatrix);
+        hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
+        }
+        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
+            hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
+            MAT_fn_vCompose(hAbsolutePreviousMatrix, _p_Transformation, hAbsolutePreviousMatrix);
+            MAT_fn_vNormalize(hAbsolutePreviousMatrix);
+            hPrevPreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix;
+            MAT_fn_vCompose(hPrevPreviousMatrix, _p_Transformation, hPrevPreviousMatrix);
+            MAT_fn_vNormalize(hPrevPreviousMatrix);
+        }
+    }
 }

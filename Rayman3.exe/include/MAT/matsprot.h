@@ -22,7 +22,6 @@ struct MTH4D_tdstMatrix_ {
 
 struct MAT_tdstTransformation_ {
     enum MAT_tdeTranformationType_ eType;
-    unsigned char _unknown_00[12];
     struct MTH4D_tdstMatrix_ stTransformMatrix;
     struct MTH4D_tdstVector_ stScaleVector;
 };

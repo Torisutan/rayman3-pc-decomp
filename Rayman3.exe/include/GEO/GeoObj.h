@@ -82,7 +82,6 @@ struct GEO_tdstGeometricObject_ {
     short xNbEdges;
     short xNbParallelBoxes;
     float xBoudingSphereRadius;
-    unsigned char _unknown_00[4];
     struct MTH4D_tdstVector_ xBoudingSphereCenter;
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
     short xNbEdgesDI;

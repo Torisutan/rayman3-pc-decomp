@@ -29,6 +29,11 @@ __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE
 
 }
 
+unsigned char fn_bIsTransitionInProgress(void)
+{
+    return g_bTransitionInProgress;
+}
+
 unsigned char fn_bLevelHasTransitionMemory(void)
 {
     return g_bLevelHasTransitionMemory;

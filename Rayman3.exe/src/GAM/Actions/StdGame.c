@@ -53,6 +53,15 @@ struct HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(struct tdstStandard
     return h_StdGame != NULL ? h_StdGame->h_SuperObject : NULL;
 }
 
+void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject)
+{
+    h_StdGame->h_SuperObject = h_SuperObject;
+    if (h_SuperObject != NULL)
+    {
+        h_SuperObject->hLinkedObject.p_stCharacter->h_3dData->p_stGLIObjectAbsoluteMatrix = h_SuperObject->hGlobalMatrix;
+    }
+}
+
 unsigned int fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_* hSupObj)
 {
     return hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits;

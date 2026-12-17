@@ -188,6 +188,97 @@ void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned sho
     }
 }
 
+void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition)
+{
+    struct DNM_stReport* p_stReport;
+
+    p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
+
+    CAM_fn_vSetTranslationInline(_hSuperObjCamera->hGlobalMatrix, (float*)_p_stPosition);
+    CAM_fn_vSetTranslationInline(_hSuperObjCamera->hLocalMatrix, (float*)_p_stPosition);
+
+    p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xX = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xY = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xZ = 0.0f;
+
+    if (!fn_bIsTransitionInProgress())
+    {
+        fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
+    }
+}
+
+unsigned char CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed)
+{
+    float xAngle;
+    struct DNM_stReport* p_stReport;
+    struct DNM_stDynamics* p_stDynamics;
+    struct tdstDynam_* h_Dynam;
+
+    if (_p_xAngularSpeed)
+        *_p_xAngularSpeed = 0.0f;
+
+    h_Dynam = _h_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam == NULL)
+        return 0;
+    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    if (p_stDynamics == NULL)
+        return 0;
+    p_stReport = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+    if (p_stReport == NULL)
+        return 0;
+
+    xAngle = p_stReport->m_stAbsoluteCurrSpeed.m_stAngular.m_xAngle;
+
+    if (xAngle > CAM_g_stCameraConstants.xMinAngularSpeedTgtPerso)
+    {
+        if (_p_xAngularSpeed)
+            *_p_xAngularSpeed = xAngle;
+        return 1;
+    }
+
+    return 0;
+}
+
+unsigned char CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal)
+{
+    struct DNM_stReport* param0;
+    struct DNM_stDynamics* p_stDynamics;
+    struct tdstDynam_* h_Dynam;
+
+    h_Dynam = _h_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam == NULL)
+        return 0;
+    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    if (p_stDynamics == NULL)
+        return 0;
+    param0 = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+    if (param0 == NULL)
+        return 0;
+
+    if (!(param0->m_ulCurrSurfaceState & 1))
+        return 0;
+
+    *(int*)&_p_stNormal->xX = *(int*)&param0->m_stGround.m_stNorm.xX; *(int*)&_p_stNormal->xY = *(int*)&param0->m_stGround.m_stNorm.xY; *(int*)&_p_stNormal->xZ = *(int*)&param0->m_stGround.m_stNorm.xZ;
+    return 1;
+}
+
+struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_SuperObjPerso)
+{
+    struct DNM_stDynamics* p_stDynamics;
+    struct tdstDynam_* h_Dynam;
+
+    if (_h_SuperObjPerso == NULL)
+        return NULL;
+    h_Dynam = _h_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam == NULL)
+        return NULL;
+    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    if (p_stDynamics == NULL)
+        return NULL;
+
+    if (!((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)) return NULL;
+
+    return p_stDynamics->m_tdstDynamicsComplexBlock.m_hPlatform;
+}
+
 void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera)
 {
     struct CAM_tdstUpdateCamera_ stStruct;

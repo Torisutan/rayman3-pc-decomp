@@ -21,6 +21,31 @@ char* fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_* p_stValue)
     return pszString;
 }
 
+void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct MTH3D_tdstVector_* p_stVertex)
+{
+    struct COL_tdstBoundingSphere_* hBoundingSphere;
+    hBoundingSphere = (struct COL_tdstBoundingSphere_*)hPerso->hCollideBoundingVolume;
+    if (hBoundingSphere) {
+        MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (struct MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
+    } else {
+        unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+        ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
+        ((unsigned int*)p_stVertex)[1] = p_ulPos[1];
+        ((unsigned int*)p_stVertex)[2] = p_ulPos[2];
+    }
+}
+
+struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct DNM_stDynamics* p_stDynamics;
+    struct tdstDynam_* h_Dynam;
+
+    if (!(h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam))
+        return NULL;
+
+    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam); return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+}
+
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(struct tdstGetSetParam_* p_stParam)
 {
     int lValue;

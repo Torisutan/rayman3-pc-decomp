@@ -134,3 +134,23 @@ void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPerso
         }
     }
 }
+
+void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, short _xSkinIndex)
+{
+    unsigned int i;
+
+    for (i = 0; i < h_3dData->NbSkinMaterials; i++)
+    {
+        if (h_3dData->hSkinMaterial[i] == (int)hMaterial)
+        {
+            h_3dData->xSkinIndex[i] = _xSkinIndex;
+            return;
+        }
+    }
+    if (i != 4)
+    {
+        h_3dData->hSkinMaterial[i] = (int)hMaterial;
+        h_3dData->xSkinIndex[i] = _xSkinIndex;
+        h_3dData->NbSkinMaterials++;
+    }
+}

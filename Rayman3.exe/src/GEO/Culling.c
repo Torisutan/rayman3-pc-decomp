@@ -34,6 +34,41 @@ void GEO_vSetZFarTransparencyZone(float _xZ)
         GEO_g_xOoZFarTransparencyZone = 1.0f / _xZ;
 }
 
+float GEO_xGetZFarTransparencyLevel(void)
+{
+    return GEO_g_xZFarTransparencyLevel;
+}
+
+void GEO_xReinitZFarTransparencyLevel(void)
+{
+    GEO_g_xZFarTransparencyLevel = 1.0f;
+}
+
+void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, float _xZFar)
+{
+    struct GLI_tdstCamera_* hCamera;
+    struct MAT_tdstTransformation_ stMatrixInverse;
+
+    hCamera = *(struct GLI_tdstCamera_**)p_stVpt->p_vSpecificToXD;
+
+    MAT_fn_vInvertRotation(&stMatrixInverse, &hCamera->stMatrix);
+
+    gs_stCameraPosInGlobal.xX = 0.0f; gs_stCameraPosInGlobal.xY = 0.0f; gs_stCameraPosInGlobal.xZ = -1.0f;
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneNear, &stMatrixInverse, &gs_stCameraPosInGlobal);
+
+    *(int*)&gs_stCameraPosInGlobal.xX = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[0]; *(int*)&gs_stCameraPosInGlobal.xY = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[1]; *(int*)&gs_stCameraPosInGlobal.xZ = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[2];
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneLeft, &stMatrixInverse, &hCamera->stNormPlaneRight);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneRight, &stMatrixInverse, &hCamera->stNormPlaneLeft);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneUp, &stMatrixInverse, &hCamera->stNormPlaneUp);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneDown, &stMatrixInverse, &hCamera->stNormPlaneDown);
+
+    GEO_g_xZFar = _xZFar;
+}
+
 void GEO_xInitGEOError(void)
 {
     if (g_ucGEOModuleId == 255)

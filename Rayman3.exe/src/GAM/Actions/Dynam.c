@@ -73,6 +73,11 @@ void fn_vDynamDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
     }
 }
 
+struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam)
+{
+    return h_Dynam->p_stDynamics;
+}
+
 void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
 {
     h_Dynam->eUsedMechanics = eUsedMechanics;

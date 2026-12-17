@@ -1,0 +1,159 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "MAT.h"
+#include "ERM.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "RND.h"
+#include "SAI.h"
+#include "LDR/Specif/u_memory.h"
+
+void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    struct tdstSubAnimInUse_* hNextSubAnim;
+    struct tdstSubAnimInUse_* hThisSubAnim;
+
+    if (p_stObject == NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (p_stObject->h_3dData == NULL)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+    switch (eObjectInit)
+    {
+    case OTI_ReinitTheMap:
+        break;
+    case OTI_MapLoaded:
+        PLA_fn_vDesInitAllChildOfCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stObject);
+        fn_vFreeMorphList(&p_stObject->h_3dData->hMorphChannelList);
+        break;
+    case OTI_PlayerDead:
+        break;
+    }
+    for (hThisSubAnim = p_stObject->h_3dData->hForSubAnimInUseArray.hFirstElementDyn,
+         hNextSubAnim = hThisSubAnim ? hThisSubAnim->hNextBrotherDyn : NULL;
+         hThisSubAnim;
+         hThisSubAnim = hNextSubAnim, hNextSubAnim = hThisSubAnim ? hThisSubAnim->hNextBrotherDyn : NULL)
+    {
+        if (hThisSubAnim->hNextBrotherDyn)
+            hThisSubAnim->hNextBrotherDyn->hPrevBrotherDyn = hThisSubAnim->hPrevBrotherDyn;
+        if (hThisSubAnim->hPrevBrotherDyn)
+            hThisSubAnim->hPrevBrotherDyn->hNextBrotherDyn = hThisSubAnim->hNextBrotherDyn;
+        if (hThisSubAnim->hFatherDyn)
+        {
+            hThisSubAnim->hFatherDyn->lNumberOfElementsDyn--;
+            if (hThisSubAnim->hFatherDyn->hFirstElementDyn == hThisSubAnim)
+                hThisSubAnim->hFatherDyn->hFirstElementDyn = hThisSubAnim->hNextBrotherDyn;
+            if (hThisSubAnim->hFatherDyn->hLastElementDyn == hThisSubAnim)
+                hThisSubAnim->hFatherDyn->hLastElementDyn = hThisSubAnim->hPrevBrotherDyn;
+        }
+        hThisSubAnim->hNextBrotherDyn = NULL;
+        hThisSubAnim->hPrevBrotherDyn = NULL;
+        hThisSubAnim->hFatherDyn = NULL;
+        HMU_fn_vFree((void**)&hThisSubAnim, 1);
+    }
+}
+
+void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate)
+{
+    unsigned char ucFrameRate2;
+    ucFrameRate2 = ucFrameRate * g_fGlobalAccelerationFactorForAnims;
+    if (ucFrameRate > 1) {
+        h_3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount -
+            (h_3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_3dData->ulStartTime)) / ucFrameRate2;
+    }
+    h_3dData->ucFrameRate = ucFrameRate2;
+}
+
+void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency)
+{
+    h_3dData->ucBrainComputationFrequency = _ucFrequency;
+    if (h_3dData->cBrainCounter >= h_3dData->ucBrainComputationFrequency)
+        h_3dData->cBrainCounter = 0;
+}
+
+void fn_v3dDataUpdateBrainCounter(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    struct tdst3dData_* h_3dData;
+
+    if (_hCharacter)
+    {
+        h_3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+        if (h_3dData)
+        {
+            h_3dData->cBrainCounter++;
+            if (h_3dData->cBrainCounter >= h_3dData->ucBrainComputationFrequency)
+                h_3dData->cBrainCounter = 0;
+        }
+    }
+}
+
+void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency)
+{
+    h_3dData->ucLightComputationFrequency = _ucFrequency;
+    if (h_3dData->cLightCounter >= h_3dData->ucLightComputationFrequency)
+        h_3dData->cLightCounter = 0;
+}
+
+void fn_v3dDataSetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, int _bSet, struct MAT_tdstTransformation_* _p_stPosition)
+{
+    unsigned char ucMask;
+
+    ucMask = 1 << _ucFlagIndex;
+    if (_bSet)
+        h_3dData->ucUserEventFlags |= ucMask;
+    else
+        h_3dData->ucUserEventFlags &= ~ucMask;
+    if (_p_stPosition)
+        h_3dData->stLastEventGlobalPosition = *_p_stPosition;
+}
+
+void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
+{
+    struct tdstElement3d_* p_stElts3d;
+
+    p_stElts3d = h_3dData->stFrame3d.p_stArrayOfElts3d;
+    if (p_stElts3d)
+    {
+        HMU_fn_vFree((void**)&p_stElts3d, 1);
+    }
+    h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
+    h_3dData->wSizeOfArrayOfElts3d = 0;
+}
+
+void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+
+    for (hSubAnimInUse = _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.hFirstElementDyn,
+         hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+         hSubAnimInUse;
+         hSubAnimInUse = hNextSubAnimInUse, hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
+    {
+        if (hSubAnimInUse->hNextBrotherDyn)
+            hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn;
+        if (hSubAnimInUse->hPrevBrotherDyn)
+            hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn;
+        if (hSubAnimInUse->hFatherDyn)
+        {
+            hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
+            if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse)
+                hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn;
+            if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse)
+                hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn;
+        }
+        hSubAnimInUse->hNextBrotherDyn = NULL;
+        hSubAnimInUse->hPrevBrotherDyn = NULL;
+        hSubAnimInUse->hFatherDyn = NULL;
+        fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
+        HMU_fn_vFree((void**)&hSubAnimInUse, 1);
+    }
+}

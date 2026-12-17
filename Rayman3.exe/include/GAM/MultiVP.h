@@ -62,7 +62,6 @@ struct GLI_tdst2DVertex_ {
 
 struct GLI_tdstCamera_ {
     int lCameraMode;
-    unsigned char _unknown_00[12];
     struct MAT_tdstTransformation_ stMatrix;
     float xAlphaX;
     float xAlphaY;
@@ -135,7 +134,6 @@ struct tdstEngineStructure_ {
     struct HIE_tdstSuperObject_* h_DbgCamCharacter;
     struct tdstLanguageStructure_* p_stLanguageTable;
     struct FIL_tdstFileNameList_* hLevelNameList;
-    unsigned char _unknown_01[4];
     struct MAT_tdstTransformation_ stMainCharacterPosition;
     struct MAT_tdstTransformation_ stMainCameraPosition;
     int lSubMapNumber;
