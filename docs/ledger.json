@@ -35,6 +35,12 @@
   "len": 35,
   "status": "EXACT"
  },
+ "0043e690": {
+  "name": "GMT_fn_vCopyFor3DOS",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 19,
+  "status": "EXACT"
+ },
  "0043e6d0": {
   "name": "GMT_fn_b_ulIsValid",
   "src": "Rayman3.exe/src/GMT/GmtFunc.c",
@@ -357,6 +363,12 @@
   "name": "fn_vToggleCinemascope",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "00446fa0": {
+  "name": "GAM_fn_vCheckIfDebugCamera",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 22,
   "status": "EXACT"
  },
  "00447590": {
@@ -2477,10 +2489,34 @@
   "len": 61,
   "status": "EXACT"
  },
+ "004b3390": {
+  "name": "AGO2_FadeNormal",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 71,
+  "status": "EXACT"
+ },
+ "004b33e0": {
+  "name": "AGO2_ShrinkNormal",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "004b3430": {
+  "name": "AGO2_CreateFlow",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 293,
+  "status": "EXACT"
+ },
  "004b3630": {
   "name": "AGO2_DisplayFlow",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "004b36b0": {
+  "name": "AGO2_FadeFire",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 157,
   "status": "EXACT"
  },
  "004b3750": {
@@ -2495,6 +2531,12 @@
   "len": 44,
   "status": "EXACT"
  },
+ "004b3f60": {
+  "name": "AGO2_DisplayRainParticleSpriteGroup",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 76,
+  "status": "EXACT"
+ },
  "004b5300": {
   "name": "AGO2_DisplayLeaves",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
@@ -2505,6 +2547,36 @@
   "name": "AGO2_DisplayBees",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 77,
+  "status": "EXACT"
+ },
+ "004b5b50": {
+  "name": "AGO2_ShrinkFire",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 55,
+  "status": "EXACT"
+ },
+ "004b75a0": {
+  "name": "AGO2_DisplayForceField",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 164,
+  "status": "EXACT"
+ },
+ "004b7650": {
+  "name": "AGO2_DisplayBalloon",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 155,
+  "status": "EXACT"
+ },
+ "004b7910": {
+  "name": "AGO2_DisplayIce",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 846,
+  "status": "EXACT"
+ },
+ "004b8100": {
+  "name": "AGO2_ProcessDieAtOnce",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 8,
   "status": "EXACT"
  },
  "004b90c0": {

@@ -307,6 +307,71 @@ unsigned char AGO2_CreateOrdinaryParticle(void)
     return 1;
 }
 
+void AGO2_FadeNormal(struct AGO2_Part_* p)
+{
+    p->xTransparency -= g_fTimeDifference * p->xTransparencySpeed;
+    if (p->xTransparency < 0.0f)
+    {
+        p->xTransparency = 0.0f;
+        p->ulType |= 1;
+    }
+    else if (p->xTransparency >= 255.0f)
+
+        p->xTransparency = 255.0f;
+}
+
+void AGO2_ShrinkNormal(struct AGO2_Part_* p)
+{
+    p->xSize[0] -= g_fTimeDifference * p->xShrinkingSpeed;
+    p->xSize[1] -= g_fTimeDifference * p->xShrinkingSpeed;
+    if (p->xSize[0] <= 0.0f || p->xSize[1] <= 0.0f)
+
+        p->ulType |= 1;
+}
+
+unsigned char AGO2_CreateFlow(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    struct AGO2_FlowParticle_* pParticleArrayOrg;
+    unsigned int i;
+    struct AGO2_FlowParticle_* pParticleArray;
+
+    p->GroupNumber = ParticleNumber;
+    p->hGroup = AGO2_MEM_Alloc(ParticleNumber * sizeof(struct AGO2_FlowParticle_));
+    if (p->hGroup == 0)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return 0;
+    }
+    pParticleArrayOrg = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (pParticleArrayOrg == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return 0;
+    }
+    p->xTransparencySpeed = 100.0f;
+    p->xSize[0] = 0.1f;
+    p->xSize[1] = 0.1f;
+    p->xShrinkingSpeed = 0.1f;
+    pParticleArray = pParticleArrayOrg;
+    for (i = 0; i < ParticleNumber; i++)
+    {
+        rand();
+        rand();
+        rand();
+        pParticleArray->Position.xX = Position->xX;
+        pParticleArray->Position.xY = Position->xY;
+        pParticleArray->Position.xZ = Position->xZ;
+        pParticleArray->xTransparency = 255.0f;
+        pParticleArray->Direction.xX = Direction->xX + (FLOAT_RANGED_RANDOM(-5.0f, 5.0f));
+        pParticleArray->Direction.xY = Direction->xY + (FLOAT_RANGED_RANDOM(-5.0f, 5.0f));
+        pParticleArray->Direction.xZ = Direction->xZ + (FLOAT_RANGED_RANDOM(-6.5f, 25.5f));
+        pParticleArray->Flags = 0;
+        pParticleArray++;
+    }
+    return 1;
+}
+
 void AGO2_DisplayFlow(struct AGO2_Part_* p)
 {
     struct AGO2_FlowParticle_* pParticleArray;
@@ -320,6 +385,50 @@ void AGO2_DisplayFlow(struct AGO2_Part_* p)
             return;
         }
         GLI_vDisplaySerialFlow((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+    }
+}
+
+void AGO2_FadeFlow(struct AGO2_Part_* p)
+{
+    struct AGO2_FlowParticle_* param0;
+    unsigned int i;
+    unsigned int OneIsAlive;
+    float TimeDiffTrsp;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    param0 = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!param0)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    OneIsAlive = 0;
+    TimeDiffTrsp = g_fTimeDifference * p->xTransparencySpeed;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(param0->Flags & 1))
+        {
+            param0->xTransparency -= TimeDiffTrsp;
+            if (param0->xTransparency < 0.0f)
+            {
+                param0->xTransparency = 0.0f;
+                param0->Flags |= 1;
+            }
+            else
+            {
+                OneIsAlive = 1;
+            }
+        }
+        param0++;
+    }
+    if (!OneIsAlive)
+    {
+        p->ulType |= 1;
     }
 }
 
@@ -343,6 +452,23 @@ void AGO2_DisplayLightning(struct AGO2_Part_* p)
                             (struct MTH3D_tdstVector_*)&pPart->Direction,
                             pPart->pMaterial1, pPart->xSize[0]);
     pPart->ulType |= 1;
+}
+
+void AGO2_DisplayRainParticleSpriteGroup(struct AGO2_Part_* p)
+{
+    struct AGO2_RainParticle_* pParticleArray;
+
+    if (p->hGroup)
+    {
+        pParticleArray = (struct AGO2_RainParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+        if (!pParticleArray)
+        {
+            printf("AGO2MEM DECONNE UN MAX !!!\n");
+            return;
+        }
+        if (p->GroupNumber)
+            GLI_vDisplaySerialParticleRain((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+    }
 }
 
 void AGO2_DisplayLeaves(struct AGO2_Part_* p)
@@ -375,4 +501,208 @@ void AGO2_DisplayBees(struct AGO2_Part_* p)
         }
         GLI_vDisplaySerialBees((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (struct AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
     }
+}
+
+void AGO2_FadeFire(struct AGO2_Part_* p)
+{
+    struct AGO2_FlowParticle_* param0;
+    unsigned int i;
+    unsigned int OneIsAlive;
+    float TimeDiffTrsp;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    param0 = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!param0)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    OneIsAlive = 0;
+    TimeDiffTrsp = g_fTimeDifference * p->xTransparencySpeed;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(param0->Flags & 1))
+        {
+            param0->xTransparency -= TimeDiffTrsp;
+            if (param0->xTransparency < 0.0f)
+            {
+                param0->xTransparency = 0.0f;
+                param0->Flags |= 1;
+            }
+            else
+            {
+                OneIsAlive = 1;
+            }
+        }
+        param0++;
+    }
+    if (!OneIsAlive)
+    {
+        p->ulType |= 1;
+    }
+}
+
+void AGO2_ShrinkFire(struct AGO2_Part_* p)
+{
+    float Value;
+
+    Value = 1.0f - g_fTimeDifference * p->xShrinkingSpeed;
+
+    p->xSize[0] *= Value;
+    p->xSize[1] *= Value;
+
+    if (p->xSize[0] < 0.01f)
+
+        p->ulType |= 1;
+}
+
+void AGO2_DisplayForceField(struct AGO2_Part_* p)
+{
+    struct AGO2_BalloonPart_* pParticleArrayOrg;
+    unsigned int i;
+    struct AGO2_BalloonPart_* pParticleArray;
+
+    pParticleArrayOrg = (struct AGO2_BalloonPart_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArrayOrg)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        p->ulType |= 1;
+    }
+    else
+    {
+        i = 0;
+        pParticleArray = pParticleArrayOrg;
+        while (i < p->GroupNumber)
+        {
+            if (pParticleArray->fTransparency > 0.0f)
+            {
+                GLI_vSetGlobalAlpha(255.0f * pParticleArray->fTransparency);
+                GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport,
+                                             &pParticleArray->Points[0].xX,
+                                             &pParticleArray->Points[1].xX,
+                                             &pParticleArray->Points[2].xX,
+                                             &pParticleArray->Points[3].xX,
+                                             pParticleArray->VertexUVs[0][0],
+                                             pParticleArray->VertexUVs[0][1],
+                                             pParticleArray->VertexUVs[1][0],
+                                             pParticleArray->VertexUVs[1][1],
+                                             (struct GLI_tdstMaterial_*)p->pMaterial1);
+                pParticleArray->HasBeenDisplayed = 1;
+            }
+            pParticleArray++;
+            i++; }
+    }
+}
+
+void AGO2_DisplayBalloon(struct AGO2_Part_* p)
+{
+    struct AGO2_BalloonPart_* pParticleArrayOrg;
+    unsigned int i;
+    struct AGO2_BalloonPart_* pParticleArray;
+
+    pParticleArrayOrg = (struct AGO2_BalloonPart_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArrayOrg)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        p->ulType |= 1;
+    }
+    else
+    {
+        i = 0;
+        pParticleArray = pParticleArrayOrg;
+        while (i < p->GroupNumber)
+        {
+            if (pParticleArray->fTransparency > 0.0f)
+            {
+                GLI_vSetGlobalAlpha(pParticleArray->fTransparency);
+                GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport,
+                                             &pParticleArray->Points[0].xX,
+                                             &pParticleArray->Points[1].xX,
+                                             &pParticleArray->Points[2].xX,
+                                             &pParticleArray->Points[3].xX,
+                                             pParticleArray->VertexUVs[0][0],
+                                             pParticleArray->VertexUVs[0][1],
+                                             pParticleArray->VertexUVs[1][0],
+                                             pParticleArray->VertexUVs[1][1],
+                                             (struct GLI_tdstMaterial_*)p->pMaterial1);
+                pParticleArray->HasBeenDisplayed = 1;
+            }
+            pParticleArray++;
+            i++; }
+    }
+}
+
+void AGO2_ProcessIce(struct AGO2_Part_* p)
+{
+    p->ulType |= 1;
+}
+
+void AGO2_DisplayIce(struct AGO2_Part_* p)
+{
+    float radius;
+    float smallRadius;
+    struct MTH3D_tdstVector_ Temp1;
+    struct MTH3D_tdstVector_ Temp2;
+    struct MTH3D_tdstVector_ Temp3;
+
+    radius = 1.5f * p->Vector1.xX;
+    smallRadius = 0.25f * radius;
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.0f, 0.0f, 1.0f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, 1.0f, 0.0f, 0.0f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, -1.0f, 0.0f, 0.0f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.0f, 1.0f, 0.0f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.0f, -1.0f, 0.0f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    radius = 0.9f * p->Vector1.xX;
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.707f, 0.707f, 0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, -0.707f, 0.707f, 0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.707f, -0.707f, 0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, -0.707f, -0.707f, 0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    radius = 1.2f * p->Vector1.xX;
+
+    MTH3D_M_vSetVectorElements(&Temp1, 0.707f, 0.707f, -0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+
+    MTH3D_M_vSetVectorElements(&Temp1, -0.707f, -0.707f, -0.707f);
+    AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
+    DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+}
+
+void AGO2_ProcessDieAtOnce(struct AGO2_Part_* p)
+{
+    p->ulType |= 1;
 }

@@ -23,6 +23,12 @@ static int p_stGeoCurr4Gendoors;
 
 static int p_stGeoModel4Gendoors;
 
+void GAM_fn_vCheckIfDebugCamera(struct HIE_tdstSuperObject_** hCamera)
+{
+    if (g_ucDebugCamera != 0)
+        *hCamera = g_stEngineStructure.h_StdCamCaracter;
+}
+
 void fn_vLastDesinitFamilyStructure(void)
 {
     struct tdstFamilyList_* param0;
