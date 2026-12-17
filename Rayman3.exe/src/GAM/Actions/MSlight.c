@@ -93,6 +93,21 @@ void fn_vMSLightSetBigAlpha(struct tdstMSLight_* h_MSLight, float xBigAlpha)
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), xLittleIni, xBigAlpha);
 }
 
+void fn_vMSLightSetColor(struct tdstMSLight_* h_MSLight, struct GEO_tdstColor_* p_stColor)
+{
+    GLI_xSetLightColor(fn_p_stMSLightGetLight(h_MSLight), p_stColor);
+}
+
+void fn_vMSLightSetColorRGBA(struct tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA)
+{
+    struct GEO_tdstColor_ stColor;
+    stColor.xR = xR;
+    stColor.xG = xG;
+    stColor.xB = xB;
+    stColor.xA = xA;
+    fn_vMSLightSetColor(h_MSLight, &stColor);
+}
+
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;

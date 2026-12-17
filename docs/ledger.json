@@ -749,6 +749,12 @@
   "len": 65,
   "status": "EXACT"
  },
+ "00461270": {
+  "name": "fn_vMSLightSetColorRGBA",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 54,
+  "status": "EXACT"
+ },
  "004612b0": {
   "name": "fn_vGetBoundingVolumeOfFamily",
   "src": "Rayman3.exe/src/GAM/Family.c",
