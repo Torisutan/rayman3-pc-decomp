@@ -100,6 +100,15 @@ void fn_v3dDataUpdateBrainCounter(struct HIE_tdstSuperObject_* _hCharacter)
     }
 }
 
+unsigned char fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    if (_hCharacter && _hCharacter->hLinkedObject.p_stCharacter->h_3dData)
+
+        return (unsigned char)(_hCharacter->hLinkedObject.p_stCharacter->h_3dData->cBrainCounter == 0);
+
+    return 1;
+}
+
 void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucLightComputationFrequency = _ucFrequency;

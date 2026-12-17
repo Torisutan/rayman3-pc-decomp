@@ -72,6 +72,11 @@ void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_* hSupObj, unsig
     hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits = ulCustomBits;
 }
 
+unsigned char fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_* hSupObj)
+{
+    return (unsigned char)(hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType == 1);
+}
+
 unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_* hSupObj)
 {
     struct tdstStandardGame_* hStdGame;
@@ -84,6 +89,11 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
     struct tdstStandardGame_* hStdGame;
     hStdGame = hSupObj->hLinkedObject.p_stCharacter->h_StandardGame;
     return hStdGame ? hStdGame->ucTransparencyZoneMax : 0x50;
+}
+
+unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_* _h_SprObj)
+{
+    return (unsigned char)(_h_SprObj->hLinkedObject.p_stCharacter->h_StandardGame != 0);
 }
 
 unsigned int fn_ulSectInfoSizeOf(void)

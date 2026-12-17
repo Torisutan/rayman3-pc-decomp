@@ -1157,6 +1157,12 @@
   "len": 18,
   "status": "EXACT"
  },
+ "00463730": {
+  "name": "fn_bStandardGameIsAPlatform",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 18,
+  "status": "EXACT"
+ },
  "00463750": {
   "name": "fn_ucStandardGameGetTransparencyZoneMinSO",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
@@ -1167,6 +1173,12 @@
   "name": "fn_ucStandardGameGetTransparencyZoneMaxSO",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "004638a0": {
+  "name": "fn_ucStdGameCheckValidity",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 16,
   "status": "EXACT"
  },
  "00463f30": {
@@ -1197,6 +1209,12 @@
   "name": "fn_v3dDataUpdateBrainCounter",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 54,
+  "status": "EXACT"
+ },
+ "004642d0": {
+  "name": "fn_b3dDataCanComputeBrain",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 32,
   "status": "EXACT"
  },
  "004642f0": {
@@ -2055,6 +2073,18 @@
   "name": "fn_vDeletePersoAtPositionInList",
   "src": "Rayman3.exe/src/AI/AIBase/List.c",
   "len": 135,
+  "status": "EXACT"
+ },
+ "004e17c0": {
+  "name": "fn_ucAtLeastOnePersoInZdd",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 52,
+  "status": "EXACT"
+ },
+ "004e1800": {
+  "name": "fn_ucAtLeastOnePersoInZde",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 57,
   "status": "EXACT"
  },
  "004e1840": {

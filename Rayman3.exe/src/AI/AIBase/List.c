@@ -62,6 +62,22 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
         Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
 }
 
+unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId)
+{
+    unsigned short uwNbDetectedPerso;
+    uwNbDetectedPerso = 1;
+    fn_vGetAllObjectsInZdd(p_stPerso, ucModulOrCharact, xZoneId, (struct HIE_tdstSuperObject_**)g_a_hPersoInZone, &uwNbDetectedPerso);
+    return (unsigned char)(uwNbDetectedPerso != 0);
+}
+
+unsigned char fn_ucAtLeastOnePersoInZde(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId, unsigned short xMask)
+{
+    unsigned short uwNbDetectedPerso;
+    uwNbDetectedPerso = 1;
+    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, xZoneId, (struct HIE_tdstSuperObject_**)g_a_hPersoInZone, &uwNbDetectedPerso, xMask);
+    return (unsigned char)(uwNbDetectedPerso != 0);
+}
+
 struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, unsigned char ucPosition)
 {
     struct HIE_tdstSuperObject_* pNull;
