@@ -266,6 +266,31 @@ void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar
     }
 }
 
+void TXT_vInit(void)
+{
+    int i;
+    static unsigned char ucInitOnlyOnce = 1;
+
+    for (i = 0; i < 200; i++)
+    {
+        g_JFFTXT[i].pString = 0;
+        g_JFFTXT[i].ucTransparency = 0;
+        g_JFFTXT[i].bFrozenDisplay = 0;
+        g_JFFTXT[i].bOther = 0;
+        g_JFFTXT[i].EffectParameter = 0;
+        g_JFFTXT[i].ucDrawThisStringDuringPauseGame = 0;
+        g_JFFTXT[i].ucDrawThisStringDuringPauseInventory = 0;
+        if (ucInitOnlyOnce)
+        {
+            g_JFFTXT[i].ucDrawThisStringDuringPauseGame = 0;
+            g_JFFTXT[i].ucDrawThisStringDuringPauseInventory = 0;
+        }
+    }
+
+    TXT_g_ulDefaultColor = 0xffffffff;
+    ucInitOnlyOnce = 0;
+}
+
 void TXT_ChangeDefaultColor(float xR, float xG, float xB)
 {
     TXT_g_ulDefaultColor = (int)(xR * 255.0f) << 16;

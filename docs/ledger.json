@@ -83,6 +83,12 @@
   "len": 39,
   "status": "EXACT"
  },
+ "0043ff10": {
+  "name": "TXT_vInit",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 70,
+  "status": "EXACT"
+ },
  "0043ff60": {
   "name": "TXT_ChangeDefaultColor",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -3237,6 +3243,18 @@
   "name": "COL_fn_vExploreOctreeWithSegment",
   "src": "Rayman3.exe/src/COL/OctreeGO.c",
   "len": 47,
+  "status": "EXACT"
+ },
+ "005579f0": {
+  "name": "INT_fn_bIntersectSphereWithSphere",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 80,
+  "status": "EXACT"
+ },
+ "00558e20": {
+  "name": "INT_fn_bGetInclusionPointInSphere",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 74,
   "status": "EXACT"
  },
  "0055a190": {

@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6633,
+"fuzzyMatchPercent": 3.6668,
 "totalCode": "1198469",
-"matchedCode": "37581",
-"matchedCodePercent": 3.1358,
+"matchedCode": "37805",
+"matchedCodePercent": 3.1544,
 "totalFunctions": 5430,
-"matchedFunctions": 539,
-"matchedFunctionsPercent": 9.9263,
+"matchedFunctions": 542,
+"matchedFunctionsPercent": 9.9816,
 "completeCode": "0",
-"totalUnits": 109,
-"completeUnits": 109
+"totalUnits": 110,
+"completeUnits": 110
 },
 "units": [
 {
@@ -1314,6 +1314,33 @@
 "size": "318",
 "fuzzyMatchPercent": 100.0,
 "address": "5854464"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/COL/Inters.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "154",
+"matchedCode": "154",
+"matchedCodePercent": 100.0,
+"totalFunctions": 2,
+"matchedFunctions": 2,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "154"
+},
+"functions": [
+{
+"name": "INT_fn_bIntersectSphereWithSphere",
+"size": "80",
+"fuzzyMatchPercent": 100.0,
+"address": "5601776"
+},
+{
+"name": "INT_fn_bGetInclusionPointInSphere",
+"size": "74",
+"fuzzyMatchPercent": 100.0,
+"address": "5606944"
 }
 ]
 },
@@ -4756,13 +4783,13 @@
 "name": "Rayman3.exe/src/TXT/DisplayText.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "619",
-"matchedCode": "619",
+"totalCode": "689",
+"matchedCode": "689",
 "matchedCodePercent": 100.0,
-"totalFunctions": 12,
-"matchedFunctions": 12,
+"totalFunctions": 13,
+"matchedFunctions": 13,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "619"
+"completeCode": "689"
 },
 "functions": [
 {
@@ -4826,6 +4853,12 @@
 "address": "4455568"
 },
 {
+"name": "TXT_vInit",
+"size": "70",
+"fuzzyMatchPercent": 100.0,
+"address": "4456208"
+},
+{
 "name": "TXT_ChangeDefaultColor",
 "size": "66",
 "fuzzyMatchPercent": 100.0,
@@ -4884,11 +4917,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.5446,
-"totalCode": "1160888",
+"fuzzyMatchPercent": 0.529,
+"totalCode": "1160664",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4891,
+"totalFunctions": 4888,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -12783,12 +12816,6 @@
 "size": "578",
 "fuzzyMatchPercent": 0.0,
 "address": "4455616"
-},
-{
-"name": "FUN_0043ff10",
-"size": "70",
-"fuzzyMatchPercent": 82.8571,
-"address": "4456208"
 },
 {
 "name": "FUN_0043ffb0",
@@ -29489,12 +29516,6 @@
 "address": "5601584"
 },
 {
-"name": "FUN_005579f0",
-"size": "80",
-"fuzzyMatchPercent": 81.25,
-"address": "5601776"
-},
-{
 "name": "FUN_00557a40",
 "size": "140",
 "fuzzyMatchPercent": 0.0,
@@ -29571,12 +29592,6 @@
 "size": "293",
 "fuzzyMatchPercent": 0.0,
 "address": "5606640"
-},
-{
-"name": "FUN_00558e20",
-"size": "74",
-"fuzzyMatchPercent": 79.7297,
-"address": "5606944"
 },
 {
 "name": "FUN_00558e70",
