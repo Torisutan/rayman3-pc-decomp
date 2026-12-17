@@ -28,6 +28,15 @@ char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH
     return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
 }
 
+int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
+{
+    float xPound1;
+    float xPound2;
+    xPound1 = *((float*)_pv_Elem1 + 3);
+    xPound2 = *((float*)_pv_Elem2 + 3);
+    return (xPound2 > xPound1) ? -1 : ((xPound2 == xPound1) ? 0 : 1);
+}
+
 void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     if (_p_stStruct->hCineinfo->eState == CAM_e_State_FailureVisibility)

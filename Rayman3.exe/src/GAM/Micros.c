@@ -56,6 +56,16 @@ unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
     return 0;
 }
 
+void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+{
+    if (pr_Pitch != NULL)
+        *pr_Pitch = 0x10000;
+    if (pr_Pan != NULL)
+        *pr_Pan = 0x400000;
+    if (pr_Vol != NULL)
+        *pr_Vol = 0x400000;
+}
+
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;

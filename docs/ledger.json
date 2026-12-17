@@ -341,6 +341,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004483b0": {
+  "name": "fn_vRetObjectExtraCoefNull",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 43,
+  "status": "EXACT"
+ },
  "004487b0": {
   "name": "GAM_fn_vSaveBlockEventSlotMemory",
   "src": "Rayman3.exe/src/GAM/Micros.c",
@@ -2909,6 +2915,12 @@
   "len": 72,
   "status": "EXACT"
  },
+ "004e4fa0": {
+  "name": "CAM_fni_ComparePositions",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 51,
+  "status": "EXACT"
+ },
  "004e5710": {
   "name": "CAM_fn_vComputeFailureVisibility",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
@@ -3591,6 +3603,12 @@
   "name": "SECT_fn_p_stGetMaxPointInBorder",
   "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00500930": {
+  "name": "fn_iZCompare",
+  "src": "Rayman3.exe/src/SCT/Sectmir.c",
+  "len": 19,
   "status": "EXACT"
  },
  "00501ab0": {
