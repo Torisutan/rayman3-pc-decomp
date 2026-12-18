@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.0012,
+"fuzzyMatchPercent": 9.0139,
 "totalCode": "1235746",
-"matchedCode": "91687",
-"matchedCodePercent": 7.4196,
+"matchedCode": "91844",
+"matchedCodePercent": 7.4323,
 "totalFunctions": 5888,
-"matchedFunctions": 1153,
-"matchedFunctionsPercent": 19.5822,
+"matchedFunctions": 1154,
+"matchedFunctionsPercent": 19.5992,
 "completeCode": "0",
-"totalUnits": 145,
-"completeUnits": 145
+"totalUnits": 146,
+"completeUnits": 146
 },
 "units": [
 {
@@ -7834,6 +7834,27 @@
 ]
 },
 {
+"name": "Rayman3.exe/src/MEC/DNMCame.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "157",
+"matchedCode": "157",
+"matchedCodePercent": 100.0,
+"totalFunctions": 1,
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "157"
+},
+"functions": [
+{
+"name": "DNM_fn_xDynamicsCameraAngleParsing",
+"size": "157",
+"fuzzyMatchPercent": 100.0,
+"address": "5291040"
+}
+]
+},
+{
 "name": "Rayman3.exe/src/MEC/DNMDynam.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
@@ -9108,11 +9129,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.7084,
-"totalCode": "1144059",
+"fuzzyMatchPercent": 1.7087,
+"totalCode": "1143902",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4735,
+"totalFunctions": 4734,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -27099,12 +27120,6 @@
 "size": "516",
 "fuzzyMatchPercent": 0.0,
 "address": "5290512"
-},
-{
-"name": "FUN_0050bc20",
-"size": "157",
-"fuzzyMatchPercent": 0.0,
-"address": "5291040"
 },
 {
 "name": "FUN_0050bcc0",

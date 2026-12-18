@@ -6215,6 +6215,12 @@
   "len": 351,
   "status": "EXACT"
  },
+ "0050bc20": {
+  "name": "DNM_fn_xDynamicsCameraAngleParsing",
+  "src": "Rayman3.exe/src/MEC/DNMCame.c",
+  "len": 157,
+  "status": "EXACT"
+ },
  "0050dd00": {
   "name": "DNM_fn_vInitBaseMechanic",
   "src": "Rayman3.exe/src/MEC/DNMDynam.c",

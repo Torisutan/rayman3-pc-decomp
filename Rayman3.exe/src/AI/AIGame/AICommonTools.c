@@ -100,8 +100,8 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
 
 void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
-    MTH_COPY_VECTOR_WORDS(g_stCollideParameterPoint, *p_vPoint);
-    MTH_COPY_VECTOR_WORDS(g_stCollideParameterVector, *p_vDirection);
+    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
+    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;

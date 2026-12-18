@@ -41,12 +41,6 @@ struct stMACDPID {
     unsigned char m_bData14;
 };
 
-#define MTH_COPY_VECTOR_WORDS(_dst, _src) \
-    do { \
-        *(int*)&(_dst).xX = *(int*)&(_src).xX; \
-        *(int*)&(_dst).xY = *(int*)&(_src).xY; \
-        *(int*)&(_dst).xZ = *(int*)&(_src).xZ; \
-    } while (0)
 #define MTH_ABS_TO(_result, _value) \
     _result = (float)fabs((double)(_value));
 
