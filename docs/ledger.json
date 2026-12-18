@@ -3413,6 +3413,12 @@
   "len": 94,
   "status": "EXACT"
  },
+ "004cd890": {
+  "name": "fn_p_stMCProc",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 39,
+  "status": "EXACT"
+ },
  "004cd8c0": {
   "name": "fn_p_stBulletTimeProc",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -3771,6 +3777,12 @@
   "name": "fn_p_stGetTransitionSectorIDFunction",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 41,
+  "status": "EXACT"
+ },
+ "004ddc00": {
+  "name": "fn_p_stScreenFunctions",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 31,
   "status": "EXACT"
  },
  "004ddc20": {
@@ -5157,6 +5169,12 @@
   "name": "fn_p_stAlwaysActiveCond",
   "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
   "len": 120,
+  "status": "EXACT"
+ },
+ "004f72a0": {
+  "name": "fn_p_stScreenCondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "len": 45,
   "status": "EXACT"
  },
  "004f72d0": {

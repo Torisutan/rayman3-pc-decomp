@@ -735,6 +735,20 @@ struct tdstNodeInterpret_* fn_p_stGetTransitionSectorIDFunction(struct HIE_tdstS
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stScreenFunctions(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    switch (eFuncId)
+    {
+        case eFunc_GetScreenDisplayFrequency:
+            p_stValue->uDummy.uParam.lValue = 60;
+            p_stValue->eType = E_vt_Integer;
+            break;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stMCFunc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;

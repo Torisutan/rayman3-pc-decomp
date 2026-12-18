@@ -499,6 +499,24 @@ struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stScreenCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    int lValue;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    lValue = 0;
+    switch (eCondId) {
+    case eCond_IsWidescreen:
+        lValue = 0;
+        break;
+    case eCond_EngineIsInPAL:
+        lValue = 1;
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;

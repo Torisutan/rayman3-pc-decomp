@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.6018,
-"totalCode": "1235170",
-"matchedCode": "88753",
-"matchedCodePercent": 7.1855,
-"totalFunctions": 5875,
-"matchedFunctions": 1120,
-"matchedFunctionsPercent": 19.0638,
+"fuzzyMatchPercent": 8.6104,
+"totalCode": "1235285",
+"matchedCode": "88868",
+"matchedCodePercent": 7.1941,
+"totalFunctions": 5878,
+"matchedFunctions": 1123,
+"matchedFunctionsPercent": 19.1051,
 "completeCode": "0",
 "totalUnits": 141,
 "completeUnits": 141
@@ -1690,13 +1690,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Cond.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3354",
-"matchedCode": "3354",
+"totalCode": "3399",
+"matchedCode": "3399",
 "matchedCodePercent": 100.0,
-"totalFunctions": 16,
-"matchedFunctions": 16,
+"totalFunctions": 17,
+"matchedFunctions": 17,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3354"
+"completeCode": "3399"
 },
 "functions": [
 {
@@ -1770,6 +1770,12 @@
 "size": "120",
 "fuzzyMatchPercent": 100.0,
 "address": "5206448"
+},
+{
+"name": "fn_p_stScreenCondition",
+"size": "45",
+"fuzzyMatchPercent": 100.0,
+"address": "5206688"
 },
 {
 "name": "fn_p_stSAV2Condition",
@@ -2140,13 +2146,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Function.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "4484",
-"matchedCode": "4484",
+"totalCode": "4515",
+"matchedCode": "4515",
 "matchedCodePercent": 100.0,
-"totalFunctions": 33,
-"matchedFunctions": 33,
+"totalFunctions": 34,
+"matchedFunctions": 34,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "4484"
+"completeCode": "4515"
 },
 "functions": [
 {
@@ -2310,6 +2316,12 @@
 "size": "41",
 "fuzzyMatchPercent": 100.0,
 "address": "5102112"
+},
+{
+"name": "fn_p_stScreenFunctions",
+"size": "31",
+"fuzzyMatchPercent": 100.0,
+"address": "5102592"
 },
 {
 "name": "fn_p_stMCFunc",
@@ -2596,13 +2608,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Procedur.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "8945",
-"matchedCode": "8945",
+"totalCode": "8984",
+"matchedCode": "8984",
 "matchedCodePercent": 100.0,
-"totalFunctions": 62,
-"matchedFunctions": 62,
+"totalFunctions": 63,
+"matchedFunctions": 63,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "8945"
+"completeCode": "8984"
 },
 "functions": [
 {
@@ -2940,6 +2952,12 @@
 "size": "94",
 "fuzzyMatchPercent": 100.0,
 "address": "5035952"
+},
+{
+"name": "fn_p_stMCProc",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "5036176"
 },
 {
 "name": "fn_p_stBulletTimeProc",
