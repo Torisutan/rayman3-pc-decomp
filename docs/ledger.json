@@ -6203,6 +6203,18 @@
   "len": 90,
   "status": "EXACT"
  },
+ "00505c50": {
+  "name": "IPT_fn_hAllocKeyWord",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "00505c60": {
+  "name": "IPT_fn_ulGetNumberOfKeyAndPadDefine",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 27,
+  "status": "EXACT"
+ },
  "00505c80": {
   "name": "IPT_fn_p_szGetNameOfKeyName",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",

@@ -195,6 +195,20 @@ char* IPT_fn_szGetStringOf(struct IPT_tdstEntryElement_* _hElement)
     return NULL;
 }
 
+struct IPT_tdstKeyWordElement_* IPT_fn_hAllocKeyWord(void)
+{
+    return (struct IPT_tdstKeyWordElement_*)HMU_fn_p_vMalloc(sizeof(struct IPT_tdstKeyWordElement_), 1);
+}
+
+unsigned int IPT_fn_ulGetNumberOfKeyAndPadDefine(void)
+{
+    unsigned int i;
+
+    for (i = 0; IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff; i++);
+
+    return i;
+}
+
 char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
 {
     int i;
