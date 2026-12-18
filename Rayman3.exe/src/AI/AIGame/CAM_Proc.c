@@ -826,9 +826,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* 
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     if (!hCineinfo->bCanDoBestPos)
     {
-        *(int*)&hCineinfo->stForcePosition.xX = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-        *(int*)&hCineinfo->stForcePosition.xY = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-        *(int*)&hCineinfo->stForcePosition.xZ = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+        MTH3D_M_vCopyVector(&hCineinfo->stForcePosition, &hCamera->hGlobalMatrix->stTransformMatrix.stCol_3);
         CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags, &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
         return p_stTree;
     }

@@ -112,7 +112,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(struct HIE_tdstSuperO
     if (!p_stParsingDatas)
         return p_stTree;
 
-    *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&p_stParsingDatas->stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&p_stParsingDatas->stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&p_stParsingDatas->stVector.xZ;
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &p_stParsingDatas->stVector);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }

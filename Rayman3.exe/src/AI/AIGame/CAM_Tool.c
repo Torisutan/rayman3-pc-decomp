@@ -273,7 +273,7 @@ unsigned char CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso,
     if (!(param0->m_ulCurrSurfaceState & 1))
         return 0;
 
-    *(int*)&_p_stNormal->xX = *(int*)&param0->m_stGround.m_stNorm.xX; *(int*)&_p_stNormal->xY = *(int*)&param0->m_stGround.m_stNorm.xY; *(int*)&_p_stNormal->xZ = *(int*)&param0->m_stGround.m_stNorm.xZ;
+    MTH3D_M_vCopyVector(_p_stNormal, &param0->m_stGround.m_stNorm);
     return 1;
 }
 

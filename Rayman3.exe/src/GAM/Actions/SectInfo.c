@@ -47,9 +47,7 @@ void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
         {
             p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
             fn_vSectInfoInitForSingleCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stPosition = (struct MTH3D_tdstVector_*)&p_stObject->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3);
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+            MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition, p_stPosition);
         }
         break;
     case OTI_AlwaysCreated:
@@ -60,9 +58,7 @@ void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
             p_stPosition = (struct MTH3D_tdstVector_*)&h_SO->hGlobalMatrix->stTransformMatrix.stCol_3;
             fn_vInsertObjectInSectorList(p_stObject->h_SectInfo->hCurrentSector, h_SO);
             SECT_fn_vSetCharacterPointerInCharacterList(p_stObject->h_SectInfo->hNodeInSector, h_SO);
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
-            *(int*)&p_stObject->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+            MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition, p_stPosition);
             hLight = h_SO->hLinkedObject.p_stCharacter->h_MSLight;
             if (hLight)
                 SECT_fn_vSetHandleOfLightsInDNMLightsList(fn_hMSLightGetLightNodeInSector(hLight), fn_p_stMSLightGetLight(hLight));
@@ -169,9 +165,7 @@ void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, str
     {
         p_stPosition = POS_fn_p_stGetTranslationVector(&hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix);
         fn_vSectInfoInitForSingleCharacter(hCharacter, p_stPosition);
-        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xX = *(int*)&p_stPosition->xX;
-        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xY = *(int*)&p_stPosition->xY;
-        *(int*)&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition.xZ = *(int*)&p_stPosition->xZ;
+        MTH3D_M_vCopyVector(&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition, p_stPosition);
     }
 }
 

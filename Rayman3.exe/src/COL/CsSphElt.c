@@ -54,15 +54,9 @@ __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
         xRadius = p_stGV->xDynamicRadius;
         p_stGV->xDynamicRadius = p_stGV->xSwapRadius;
         p_stGV->xSwapRadius = xRadius;
-        *(int*)&stCenter.xX = *(int*)&p_stGV->stDinST0Point.xX;
-        *(int*)&stCenter.xY = *(int*)&p_stGV->stDinST0Point.xY;
-        *(int*)&stCenter.xZ = *(int*)&p_stGV->stDinST0Point.xZ;
-        *(int*)&p_stGV->stDinST0Point.xX = *(int*)&p_stGV->stSwapDinST0Point.xX;
-        *(int*)&p_stGV->stDinST0Point.xY = *(int*)&p_stGV->stSwapDinST0Point.xY;
-        *(int*)&p_stGV->stDinST0Point.xZ = *(int*)&p_stGV->stSwapDinST0Point.xZ;
-        *(int*)&p_stGV->stSwapDinST0Point.xX = *(int*)&stCenter.xX;
-        *(int*)&p_stGV->stSwapDinST0Point.xY = *(int*)&stCenter.xY;
-        *(int*)&p_stGV->stSwapDinST0Point.xZ = *(int*)&stCenter.xZ;
+        MTH3D_M_vCopyVector(&stCenter, &p_stGV->stDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stDinST0Point, &p_stGV->stSwapDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stSwapDinST0Point, &stCenter);
         p_stGV->bUseEnlargeSphere = 0;
     }
 }

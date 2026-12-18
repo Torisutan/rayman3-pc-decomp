@@ -11,7 +11,7 @@
 #include "SCT.h"
 #include "SPO.h"
 
-#define MEC_M_vPfmCopyCol3ToVector(_d, _s) { *(int*)&(_d)->xX = *(int*)&(_s)->xX; *(int*)&(_d)->xY = *(int*)&(_s)->xY; *(int*)&(_d)->xZ = *(int*)&(_s)->xZ; }
+#define MEC_M_vPfmCopyCol3ToVector(_d, _s) { MTH3D_M_vCopyVector((_d), (_s)); }
 
 __inline void MEC_vPfmSubVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {

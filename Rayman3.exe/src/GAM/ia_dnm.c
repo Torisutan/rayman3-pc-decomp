@@ -102,7 +102,7 @@ void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObj
             p_MthRotationMatrix = PLA_fn_stGetAngularSpeedMatrix(p_SuperObjPerso, xLastFrame);
             if (p_MthVector != NULL)
             {
-                *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xX = *(int*)&p_MthVector->xX; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xY = *(int*)&p_MthVector->xY; *(int*)&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim.xZ = *(int*)&p_MthVector->xZ;
+                MTH3D_M_vCopyVector(&p_stDynamics->m_tdstDynamicsBaseBlock.m_stSpeedAnim, p_MthVector);
             }
             if (p_MthRotationMatrix != NULL)
             {

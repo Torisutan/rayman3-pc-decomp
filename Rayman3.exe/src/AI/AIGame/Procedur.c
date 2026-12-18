@@ -246,7 +246,7 @@ struct tdstNodeInterpret_* fn_p_stDynamProcedure(struct HIE_tdstSuperObject_* p_
                 {
                     hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = 0.03f;
                     hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f; hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
-                    *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xX = *(int*)&p_stPos->xX; *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xY = *(int*)&p_stPos->xY; *(int*)&hCineinfo->AveragePosition.a_CheckedPos[ulIndex].xZ = *(int*)&p_stPos->xZ;
+                    MTH3D_M_vCopyVector(&hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stPos);
                 }
             }
         }

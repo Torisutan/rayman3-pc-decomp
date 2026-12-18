@@ -31,7 +31,7 @@ void MAT_fn_vGetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
     case MAT_eTransform_Scale:
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
-        *(int*)&_p_stScaleVector->xX = *(int*)&_hTransform->stScaleVector.xX; *(int*)&_p_stScaleVector->xY = *(int*)&_hTransform->stScaleVector.xY; *(int*)&_p_stScaleVector->xZ = *(int*)&_hTransform->stScaleVector.xZ;
+        MTH3D_M_vCopyVector(_p_stScaleVector, &_hTransform->stScaleVector);
         break;
 
     case MAT_eTransform_ComplexRotationScale:

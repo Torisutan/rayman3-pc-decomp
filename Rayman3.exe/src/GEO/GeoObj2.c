@@ -50,12 +50,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
             case 1:
                 p_stETIT = ((struct GEO_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stETIT->xNbFaces) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stETIT->xNbFaces; xIndexInElement++) {
@@ -67,12 +63,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 2:
                 p_stEFMD = ((struct GEO_tdstElementFaceMapDescriptors_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEFMD->xNbFaces) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEFMD->xNbFaces; xIndexInElement++) {
@@ -84,12 +76,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 3:
                 p_stESt = ((struct GEO_tdstElementSprite_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stESt->xNbSprites) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stESt->xNbSprites; xIndexInElement++) {
@@ -114,12 +102,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 6:
                 p_stEL = ((struct GEO_tdstElementLines_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEL->xNbLines) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEL->xNbLines; xIndexInElement++) {
@@ -130,12 +114,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 7:
                 p_stES = ((struct GEO_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stES->xNbSpheres) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stES->xNbSpheres; xIndexInElement++) {
@@ -145,12 +125,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 8:
                 p_stEAB = ((struct GEO_tdstElementAlignedBoxes_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEAB->xNbAlignedBoxes) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEAB->xNbAlignedBoxes; xIndexInElement++) {
@@ -161,12 +137,8 @@ void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, sho
                     case 9:
                 p_stEC = ((struct GEO_tdstElementCones_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEC->xNbCones) {
-                    *(int*)&p_stMinPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xX;
-                    *(int*)&p_stMinPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xY;
-                    *(int*)&p_stMinPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xZ;
-                    *(int*)&p_stMaxPoint->xX = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xX;
-                    *(int*)&p_stMaxPoint->xY = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xY;
-                    *(int*)&p_stMaxPoint->xZ = *(int*)&hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint].xZ;
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEC->xNbCones; xIndexInElement++) {

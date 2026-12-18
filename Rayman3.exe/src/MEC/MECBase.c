@@ -29,16 +29,12 @@ __inline void MEC_vCopyVectorWords(struct MTH3D_tdstVector_* _p_stDst, struct MT
 
 __inline void MEC_vCopyCol3ToVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH4D_tdstVector_* _p_stSrc)
 {
-    *(int*)&_p_stDst->xX = *(int*)&_p_stSrc->xX;
-    *(int*)&_p_stDst->xY = *(int*)&_p_stSrc->xY;
-    *(int*)&_p_stDst->xZ = *(int*)&_p_stSrc->xZ;
+    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
 }
 
 __inline void MEC_vCopyVectorToCol3(struct MTH4D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
 {
-    *(int*)&_p_stDst->xX = *(int*)&_p_stSrc->xX;
-    *(int*)&_p_stDst->xY = *(int*)&_p_stSrc->xY;
-    *(int*)&_p_stDst->xZ = *(int*)&_p_stSrc->xZ;
+    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
 }
 
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)

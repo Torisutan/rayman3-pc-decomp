@@ -58,7 +58,7 @@ void fn_vSetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_
         p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence;
     else
         p_stIntelligence = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex;
-    *(int*)&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue.xX = *(int*)&p_stVertex->xX; *(int*)&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue.xY = *(int*)&p_stVertex->xY; *(int*)&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue.xZ = *(int*)&p_stVertex->xZ;
+    MTH3D_M_vCopyVector(&p_stIntelligence->p_stActionTable->p_stEntry[p_stIntelligence->p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].stVectorValue, p_stVertex);
 }
 
 struct MTH3D_tdstVector_* fn_p_stGetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
