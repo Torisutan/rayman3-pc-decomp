@@ -37,13 +37,6 @@ __inline float MTH3D_M_xSqrVector(struct MTH3D_tdstVector_* _p_stV)
 
 #define MTH3D_M_bIsNullVector(_p) ((_p)->xX == 0.0f && (_p)->xY == 0.0f && (_p)->xZ == 0.0f)
 
-__inline void MTH3D_M_vCrossProductVectorWithoutBuffer(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
-{
-    _p_stDest->xX = MTH_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
-    _p_stDest->xY = MTH_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
-    _p_stDest->xZ = MTH_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
-}
-
 __inline void CAM_fn_vCheckValidityOfComputedAngles(struct MTH3D_tdstVector_* _p_stUnusedVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle)
 {
     float xAbsHorizontalAngle, xAbsVerticalAngle;

@@ -68,6 +68,39 @@ __inline void MTH3D_M_vSubVectorASM(struct MTH3D_tdstVector_ *VectDest, struct M
 #define MTH3D_M_vAddVector( VectDest, VectA, VectB)    MTH3D_M_vAddVectorASM( VectDest, VectA, VectB)
 #define MTH3D_M_vSubVector( VectDest, VectA, VectB)    MTH3D_M_vSubVectorASM( VectDest, VectA, VectB)
 
+__inline void MTH3D_M_vCrossProductVectorWithoutBufferASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+{
+    __asm
+    {
+        mov eax,VectA
+        mov ebx,VectB
+        mov edx,VectDest
+        fld  dword ptr [eax+4]
+        fmul dword ptr [ebx+8]
+        fld  dword ptr [eax+8]
+        fmul dword ptr [ebx]
+        fld  dword ptr [eax]
+        fmul dword ptr [ebx+4]
+        fld  dword ptr [eax+8]
+        fmul dword ptr [ebx+4]
+        fld  dword ptr [eax]
+        fmul dword ptr [ebx+8]
+        fld  dword ptr [eax+4]
+        fmul dword ptr [ebx]
+        fxch st(2)
+        fsubp st(5),st
+        fsubp st(3),st
+        fsubp st(1),st
+        fxch st(2)
+        fstp  dword ptr [edx]
+        fstp  dword ptr [edx+4]
+        fstp  dword ptr [edx+8]
+    }
+}
+
+#define MTH3D_M_vCrossProductVectorWithoutBuffer( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVectorWithoutBufferASM( VectDest, VectA, VectB)
+#define MTH3D_M_vCrossProductVector( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVectorWithoutBufferASM( VectDest, VectA, VectB)
+
 #define MTH3D_M_vMulScalarVector( VectDest, a, VectA) \
                 { register MTH_tdxReal xTempMTH3D_M_vMulScalarVectorC=(a); \
                 (VectDest)->xX = MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xX); \
