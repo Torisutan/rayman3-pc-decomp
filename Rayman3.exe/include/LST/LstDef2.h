@@ -57,20 +57,6 @@ for														\
 }
 #define LST2_M_DynamicForEachElementOf(hAnchor, hElement, i)		    LST2_M_DoubleLinkForEachElementOf(Dyn, hAnchor, hElement, i)
 #define LST2_M_DynamicGetElementNumber(hAnchor, hElement, k, i)     LST2_M_DoubleLinkGetElementNumber(Dyn, hAnchor, hElement, k, i)
-#define LST2_M_DoubleLinkAddTail(n, hAnchor, hElement)							\
-{																			\
-	LST2_M_DoubleLinkIsolate(n, (hElement));										\
-	LST2_M_DoubleLinkGetNextElement(n, (hElement)) = LST2_C_DoubleLinkInvalid;			\
-	LST2_M_DoubleLinkGetPrevElement(n, (hElement)) = LST2_M_DoubleLinkGetLastElement(n, (hAnchor));		\
-	LST2_M_DoubleLinkGetFather(n, (hElement)) = (hAnchor);						\
-	if (LST2_M_DoubleLinkGetFirstElement(n, (hAnchor))==LST2_C_DoubleLinkInvalid)		\
-		LST2_M_DoubleLinkGetFirstElement(n, (hAnchor)) = (hElement);				\
-	else																	\
-		LST2_M_DoubleLinkGetNextElement(n, LST2_M_DoubleLinkGetLastElement(n, (hAnchor))) = (hElement);	\
-	LST2_M_DoubleLinkGetLastElement(n, (hAnchor)) = (hElement);						\
-	LST2_M_DoubleLinkGetNumberOfElements(n, (hAnchor))++;							\
-}
-#define LST2_M_DynamicAddTail(hAnchor, hElement)			LST2_M_DoubleLinkAddTail(Dyn, hAnchor, hElement)
 #define LST2_M_DoubleLinkAddHead(n, hAnchor,hElement)									\
 {																			\
 	LST2_M_DoubleLinkIsolate(n, (hElement));										\
@@ -84,6 +70,20 @@ for														\
 	LST2_M_DoubleLinkGetFirstElement(n, (hAnchor)) = (hElement);							\
 	LST2_M_DoubleLinkGetNumberOfElements(n, (hAnchor))++;							\
 }
+#define LST2_M_DoubleLinkAddTail(n, hAnchor, hElement)							\
+{																			\
+	LST2_M_DoubleLinkIsolate(n, (hElement));										\
+	LST2_M_DoubleLinkGetNextElement(n, (hElement)) = LST2_C_DoubleLinkInvalid;			\
+	LST2_M_DoubleLinkGetPrevElement(n, (hElement)) = LST2_M_DoubleLinkGetLastElement(n, (hAnchor));		\
+	LST2_M_DoubleLinkGetFather(n, (hElement)) = (hAnchor);						\
+	if (LST2_M_DoubleLinkGetFirstElement(n, (hAnchor))==LST2_C_DoubleLinkInvalid)		\
+		LST2_M_DoubleLinkGetFirstElement(n, (hAnchor)) = (hElement);				\
+	else																	\
+		LST2_M_DoubleLinkGetNextElement(n, LST2_M_DoubleLinkGetLastElement(n, (hAnchor))) = (hElement);	\
+	LST2_M_DoubleLinkGetLastElement(n, (hAnchor)) = (hElement);						\
+	LST2_M_DoubleLinkGetNumberOfElements(n, (hAnchor))++;							\
+}
 #define LST2_M_DynamicAddHead(hAnchor, hElement)			LST2_M_DoubleLinkAddHead(Dyn, hAnchor, hElement)
+#define LST2_M_DynamicAddTail(hAnchor, hElement)			LST2_M_DoubleLinkAddTail(Dyn, hAnchor, hElement)
 
 #endif

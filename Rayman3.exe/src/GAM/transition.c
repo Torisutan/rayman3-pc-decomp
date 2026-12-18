@@ -25,23 +25,7 @@ void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
 
 __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild)
 {
-    struct HIE_tdstSuperObject_* hTmp;
-    if ((hTmp = hChild->hNextBrotherDyn) != 0) hTmp->hPrevBrotherDyn = hChild->hPrevBrotherDyn;
-    if (hChild->hPrevBrotherDyn) hChild->hPrevBrotherDyn->hNextBrotherDyn = hChild->hNextBrotherDyn;
-    if (hChild->hFatherDyn) { hChild->hFatherDyn->lNumberOfElementsDyn--;
-    if (hChild->hFatherDyn->hFirstElementDyn == hChild) hChild->hFatherDyn->hFirstElementDyn = hChild->hNextBrotherDyn;
-    if (hChild->hFatherDyn->hLastElementDyn == hChild) hChild->hFatherDyn->hLastElementDyn = hChild->hPrevBrotherDyn;
-    } hChild->hNextBrotherDyn = 0;
-    hChild->hPrevBrotherDyn = 0;
-    hChild->hFatherDyn = 0;
-    hChild->hNextBrotherDyn = 0;
-    hChild->hPrevBrotherDyn = hFather->hLastElementDyn;
-    hChild->hFatherDyn = hFather;
-    if (hFather->hFirstElementDyn == 0) hFather->hFirstElementDyn = hChild;
-    else hFather->hLastElementDyn->hNextBrotherDyn = hChild;
-    hFather->hLastElementDyn = hChild;
-    hFather->lNumberOfElementsDyn++;
-
+    LST2_M_DynamicAddTail(hFather, hChild);
 }
 
 void fn_vSetDoTransition(unsigned char bValue)

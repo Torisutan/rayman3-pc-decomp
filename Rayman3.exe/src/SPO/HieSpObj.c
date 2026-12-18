@@ -93,24 +93,7 @@ void HIE_fn_SO_SwitchSuperImposedTab(int lParam)
 
 void HIE_fn_vIsolate(struct HIE_tdstSuperObject_* _hSprObj)
 {
-    if (_hSprObj->hNextBrotherDyn) {
-        _hSprObj->hNextBrotherDyn->hPrevBrotherDyn = _hSprObj->hPrevBrotherDyn;
-    }
-    if (_hSprObj->hPrevBrotherDyn) {
-        _hSprObj->hPrevBrotherDyn->hNextBrotherDyn = _hSprObj->hNextBrotherDyn;
-    }
-    if (_hSprObj->hFatherDyn) {
-        _hSprObj->hFatherDyn->lNumberOfElementsDyn--;
-        if (_hSprObj->hFatherDyn->hFirstElementDyn == _hSprObj) {
-            _hSprObj->hFatherDyn->hFirstElementDyn = _hSprObj->hNextBrotherDyn;
-        }
-        if (_hSprObj->hFatherDyn->hLastElementDyn == _hSprObj) {
-            _hSprObj->hFatherDyn->hLastElementDyn = _hSprObj->hPrevBrotherDyn;
-        }
-    }
-    _hSprObj->hNextBrotherDyn = NULL;
-    _hSprObj->hPrevBrotherDyn = NULL;
-    _hSprObj->hFatherDyn = NULL;
+    LST2_M_DynamicIsolate(_hSprObj);
 }
 
 struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj)
