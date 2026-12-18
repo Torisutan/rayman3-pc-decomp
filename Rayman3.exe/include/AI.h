@@ -1,8 +1,6 @@
 #ifndef __AI_H__
 #define __AI_H__
 
-#include "AI/AIGame/EnumFild.h"
-#include "AI/AIGame/ConvFild.h"
 #include "AI/AIBase/AI_Proto.h"
 #include "AI/AIBase/AI_Struc.h"
 #include "AI/AIBase/VarType.h"
@@ -13,6 +11,7 @@
 #include "AI/AIBase/Array.h"
 #include "AI/AIBase/DsgMem.h"
 #include "AI/AIBase/EnumType.h"
+#include "AI/AIGame/EnumFild.h"
 #include "AI/AIBase/Getset.h"
 #include "AI/AIBase/Intell.h"
 #include "AI/AIBase/List.h"
@@ -44,6 +43,7 @@
 #include "AI/AIGame/Cond.h"
 #include "AI/AIGame/ConvAct.h"
 #include "AI/AIGame/ConvCond.h"
+#include "AI/AIGame/ConvFild.h"
 #include "AI/AIGame/ConvFunc.h"
 #include "AI/AIGame/ConvKey.h"
 #include "AI/AIGame/ConvOper.h"

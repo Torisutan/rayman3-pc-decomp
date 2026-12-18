@@ -10,6 +10,15 @@ __inline int MTH_M_xRealToLong(float _xValue)
     return _lResult;
 }
 
+typedef float MTH_tdxReal;
+
+#define MTH_M_xAdd( A, B) \
+                ((A) + (B))
+#define MTH_M_xSub( A, B) \
+                ((A) - (B))
+#define MTH_M_xMul( A, B) \
+                ((A) * (B))
+
 #define MTH_M_xInterpretLongAsFloat(a) (*((float*)&(a)))
 
 __inline float MTH_M_xNegOpt(float xA)

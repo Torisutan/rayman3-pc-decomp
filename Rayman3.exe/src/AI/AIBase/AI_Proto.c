@@ -1,9 +1,9 @@
 #include <stddef.h>
 #include <string.h>
 #include "MAT.h"
-#include "AI.h"
 #include "MTH.h"
 #include "GAM.h"
+#include "AI.h"
 #include "ActParam.h"
 #include "COL.h"
 #include "ERM.h"

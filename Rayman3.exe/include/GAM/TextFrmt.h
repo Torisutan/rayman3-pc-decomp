@@ -4,7 +4,6 @@
 #include <stddef.h>
 
 #include "AI/AIBase/AI_Struc.h"
-#include "AI/AIGame/EnumFild.h"
 #include "MTH/MTH3d.h"
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIBase/ActParam.h"
@@ -16,6 +15,7 @@
 #include "AI/AIBase/DsgMem.h"
 #include "AI/AIGame/EnumAct.h"
 #include "AI/AIGame/EnumCond.h"
+#include "AI/AIGame/EnumFild.h"
 #include "AI/AIGame/EnumFunc.h"
 #include "AI/AIGame/EnumKey.h"
 #include "AI/AIGame/EnumOper.h"

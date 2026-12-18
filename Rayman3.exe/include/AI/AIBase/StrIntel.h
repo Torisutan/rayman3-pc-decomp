@@ -1,10 +1,10 @@
 #ifndef __AI_AIBASE_STRINTEL_H__
 #define __AI_AIBASE_STRINTEL_H__
 
-#include "AI/AIGame/EnumFild.h"
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIGame/EnumAct.h"
 #include "AI/AIGame/EnumCond.h"
+#include "AI/AIGame/EnumFild.h"
 #include "AI/AIGame/EnumFunc.h"
 #include "AI/AIGame/EnumKey.h"
 #include "AI/AIGame/EnumOper.h"

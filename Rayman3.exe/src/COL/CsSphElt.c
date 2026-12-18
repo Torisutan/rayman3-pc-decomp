@@ -1,7 +1,7 @@
 #include <stddef.h>
 #include <math.h>
-#include "AI.h"
 #include "MTH.h"
+#include "AI.h"
 #include "COL.h"
 #include "MAT.h"
 #include "GEO.h"

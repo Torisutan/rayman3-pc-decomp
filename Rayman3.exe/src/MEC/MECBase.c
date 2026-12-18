@@ -1,6 +1,6 @@
 #include <stddef.h>
-#include "AI.h"
 #include "MTH.h"
+#include "AI.h"
 #include "GAM.h"
 #include "MAT.h"
 #include "COL.h"
@@ -18,16 +18,6 @@ __inline void MEC_vCopyVectorWords(struct MTH3D_tdstVector_* _p_stDst, struct MT
     ((int*)_p_stDst)[0] = ((int*)_p_stSrc)[0];
     ((int*)_p_stDst)[1] = ((int*)_p_stSrc)[1];
     ((int*)_p_stDst)[2] = ((int*)_p_stSrc)[2];
-}
-
-__inline float MTH3D_M_xDotProductVector(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
-{
-    float _xAX, _xAY, _xAZ, _xBX, _xBY, _xBZ, _xResult;
-
-    _xBX = _p_stB->xX; _xBY = _p_stB->xY; _xBZ = _p_stB->xZ;
-    _xAX = _p_stA->xX; _xAY = _p_stA->xY; _xAZ = _p_stA->xZ;
-    _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
-    return _xResult;
 }
 
 #define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \

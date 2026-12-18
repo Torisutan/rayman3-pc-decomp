@@ -55,11 +55,6 @@ struct _JFFTXT_ g_JFFTXT[200];
         }                                                    \
     }
 
-__inline float MTH_M_xMul(float _xA, float _xB)
-{
-    return _xA * _xB;
-}
-
 static __inline unsigned int TXT_strlen(const char* s)
 {
     unsigned int n = 0;
