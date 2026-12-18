@@ -8,7 +8,10 @@
 #include "IPT.h"
 #include "LDR/Specif/u_memory.h"
 
+#define IPT_E_KeyWord_KeyPressed ((short)0xf006)
 #define IPT_E_KeyWord_ActionValidated ((short)0xf00a)
+
+#define IPT_E_KeyWord_JoystickOrPadPressed ((short)0xf01a)
 
 struct anon_0 {
     unsigned char m_ucStatus;
@@ -71,6 +74,17 @@ unsigned char IPT_fn_bIsEnabled(void)
     return IPT_g_bInputEnabled;
 }
 
+void IPT_fn_vActivateAllEntryElements(void)
+{
+    struct IPT_tdstEntryElement_* hEntryElement;
+    unsigned int ulI;
+
+    for (ulI = 0, hEntryElement = IPT_g_hInputStructure.d_stEntryElementArray;
+         ulI < IPT_g_hInputStructure.ulNumberOfEntryElement;
+         ulI++, hEntryElement++)
+        IPT_fn_vActivateEntryElement(hEntryElement);
+}
+
 void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     if (_hEntryElement != NULL)
@@ -98,6 +112,59 @@ void IPT_fn_vDesactiveJoystickAndPadControl(void)
             INO_fn_wDeactivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
         }
     }
+}
+
+void IPT_fn_vActiveJoystickControl(void)
+{
+    unsigned int i;
+
+    for (i = 2; i <= 17; i++) {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 1) {
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 2;
+            INO_fn_wActivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+        }
+    }
+}
+
+struct IPT_tdstEntryElement_* IPT_fn_hSearchElementInOptionWithKeyWord(short _swEntryType, short swPadNumber, short _swKeyValue)
+{
+    unsigned int i;
+    struct IPT_tdstEntryElement_* hEntryElement;
+    struct IPT_tdstEntryElement_* hAction = NULL;
+    struct IPT_tdstKeyWordElement_* hNextElement;
+
+    for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
+    {
+        hEntryElement = &IPT_g_hInputStructure.d_stEntryElementArray[i];
+        if (hEntryElement->p_szEntryName != NULL)
+        {
+            if (_swEntryType == IPT_E_KeyWord_KeyPressed)
+            {
+                hNextElement = &(hEntryElement->d_stKeyWordElementArray)[0];
+                if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
+                {
+                    hNextElement = &(hEntryElement->d_stKeyWordElementArray)[1];
+                    if (hNextElement->u_ElementUnion.swKey == _swKeyValue)
+                        hAction = hEntryElement;
+                }
+            }
+            else if (_swEntryType == IPT_E_KeyWord_JoystickOrPadPressed)
+            {
+                hNextElement = &(hEntryElement->d_stKeyWordElementArray)[0];
+                if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+                {
+                    hNextElement = &(hEntryElement->d_stKeyWordElementArray)[1];
+                    if (hNextElement->u_ElementUnion.swPadNumber == swPadNumber)
+                    {
+                        hNextElement = &(hEntryElement->d_stKeyWordElementArray)[2];
+                        if (hNextElement->u_ElementUnion.swKey == _swKeyValue)
+                            hAction = hEntryElement;
+                    }
+                }
+            }
+        }
+    }
+    return hAction;
 }
 
 unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement)

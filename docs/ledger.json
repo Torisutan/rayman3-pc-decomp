@@ -6149,6 +6149,12 @@
   "len": 6,
   "status": "EXACT"
  },
+ "00505490": {
+  "name": "IPT_fn_vActivateAllEntryElements",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 44,
+  "status": "EXACT"
+ },
  "005054f0": {
   "name": "IPT_fn_vActivateEntryElement",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
@@ -6165,6 +6171,18 @@
   "name": "IPT_fn_vDesactiveJoystickAndPadControl",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 53,
+  "status": "EXACT"
+ },
+ "00505680": {
+  "name": "IPT_fn_vActiveJoystickControl",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "005056c0": {
+  "name": "IPT_fn_hSearchElementInOptionWithKeyWord",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 109,
   "status": "EXACT"
  },
  "00505730": {
