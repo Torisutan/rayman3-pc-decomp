@@ -1,0 +1,182 @@
+#include <stddef.h>
+#include <string.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "HMU.h"
+#include "INO.h"
+#include "IPT.h"
+#include "LDR/Specif/u_memory.h"
+
+struct anon_0 {
+    unsigned char m_ucStatus;
+};
+
+struct IPT_tdstDeviceState_ {
+    unsigned char aKeyState[0x202];
+    short sCurrentRow;
+    unsigned short usReserved;
+    signed char cLastKeyPressed;
+};
+
+struct stDevice {
+    unsigned short m_uwType;
+    short m_wPort;
+    int m_p_stCaps;
+    struct IPT_tdstDeviceState_* m_p_stState;
+    struct anon_0* m_p_stLastState;
+    short (*m_pfnRead)(struct stDevice*);
+};
+
+struct IPT_tdstLineCommand_ {
+    char szAction[78];
+    char szAllParameters[78];
+    char szParameters[10][78];
+    unsigned char ucNumberOfParameters;
+};
+
+struct IPT_tdstLineCommand_ IPT_g_hLineCommand;
+
+extern struct stDevice INO_g_a_stDIDevice[];
+
+static __inline char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
+{
+    int i;
+    char* szReturn = NULL;
+
+    for (i = 0; IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff && uwKeyCode != IPT_gd_hKeyAndPadDefine[i].uwBasedKey; i++);
+
+    if (IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff)
+    {
+        if (ucFrenchOrAmerican == 0)
+            szReturn = (char*)IPT_gd_hKeyAndPadDefine[i].p_szFrenchKey;
+    }
+
+    return szReturn;
+}
+
+void IPT_fn_vDesinitInput(void)
+{
+    int i;
+    INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+    for (i = 0; i < 18; i++)
+        INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+    INO_fn_vRelease();
+}
+
+unsigned char IPT_fn_bIsEnabled(void)
+{
+    return IPT_g_bInputEnabled;
+}
+
+void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+{
+    if (_hEntryElement != NULL)
+    {
+        _hEntryElement->bIsActivate = 1;
+        _hEntryElement->lState = -2;
+    }
+}
+
+void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+{
+    if (_hEntryElement != NULL)
+    {
+        _hEntryElement->bIsActivate = 0;
+        _hEntryElement->lState = -2;
+    }
+}
+
+void IPT_fn_vDesactiveJoystickAndPadControl(void)
+{
+    unsigned int i;
+    for (i = 2; i <= 17; i++) {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2) {
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 1;
+            INO_fn_wDeactivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+        }
+    }
+}
+
+void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
+{
+    unsigned long i;
+
+    for (i = 0; i < _hElement->ulNumberOfKeyWordElement; i++)
+    {
+        *(float *)&_hElement->d_stKeyWordElementArray[i].u_ElementUnion =
+            *(float *)&_hElement->d_stKeyWordElementArray[i].u_ElementUnionDefault;
+    }
+}
+
+unsigned char IPT_fn_ucScanForAnASCIIKey(void)
+{
+    signed char cKey;
+
+    cKey = IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle->m_p_stState->cLastKeyPressed;
+    if (cKey == 27 || cKey == 13 || cKey == 8)
+        return (unsigned char)cKey;
+    if (Strchr(IPT_g_p_szValidKey, cKey) == NULL)
+        cKey = 0;
+    return (unsigned char)cKey;
+}
+
+signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+{
+    return INO_fn_cPreCreateConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
+}
+
+void IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber)
+{
+    INO_fn_vDeletePreCreatedConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
+}
+
+void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(unsigned char ucPadNumber)
+{
+    INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle);
+}
+
+void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
+{
+    INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+}
+
+void IPT_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+{
+    INO_fn_vStartPreCreatedFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
+}
+
+void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+{
+    INO_fn_vStopPreCreatedFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
+}
+
+signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+{
+    return INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
+}
+
+void IPT_fn_vStopFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber)
+{
+    INO_fn_vStopFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
+}
+
+void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned int ulCurrentTime, unsigned char ucPadNumber)
+{
+    INO_fn_vStopAllFFBEffectForDevice(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle);
+}
+
+void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
+{
+    INO_fn_vStopAllFFBEffectForAllDevice();
+}
+
+void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
+{
+    INO_fn_vPauseAllFFBEffectForAllDevice();
+}
+
+void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
+{
+    INO_fn_vResumeAllFFBEffectForAllDevice();
+}

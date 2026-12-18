@@ -5783,6 +5783,36 @@
   "len": 66,
   "status": "EXACT"
  },
+ "004fd4c0": {
+  "name": "GEO_vGetFaceOfIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004fd510": {
+  "name": "GEO_vSetIndexedUVOfFaceOfIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "004fd560": {
+  "name": "GEO_lGetIndexedTriangleNbFaces",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "004fd580": {
+  "name": "GEO_vSetUVOfIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 42,
+  "status": "EXACT"
+ },
+ "004fd5b0": {
+  "name": "GEO_vSetVisualMaterialOfIndexedTriangles",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "004fd610": {
   "name": "GEO_vCreateElementIndexedTriangles",
   "src": "Rayman3.exe/src/GEO/GeoObj.c",
@@ -6063,6 +6093,120 @@
   "name": "IPO_fn_vInternalComputeRLI_Add",
   "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
   "len": 380,
+  "status": "EXACT"
+ },
+ "005052a0": {
+  "name": "IPT_fn_vDesinitInput",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "005053b0": {
+  "name": "IPT_fn_bIsEnabled",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "005054f0": {
+  "name": "IPT_fn_vActivateEntryElement",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00505510": {
+  "name": "IPT_fn_vDesactivateEntryElement",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00505640": {
+  "name": "IPT_fn_vDesactiveJoystickAndPadControl",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "00505a40": {
+  "name": "IPT_fn_vResetIPTValueToDefault",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 38,
+  "status": "EXACT"
+ },
+ "00505ce0": {
+  "name": "IPT_fn_ucScanForAnASCIIKey",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "00505d90": {
+  "name": "IPT_fn_cPreCreateConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "00505de0": {
+  "name": "IPT_fn_vDeletePreCreatedConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00505e10": {
+  "name": "IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "00505e30": {
+  "name": "IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "00505e40": {
+  "name": "IPT_fn_vStartPreCreatedFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00505e70": {
+  "name": "IPT_fn_vStopPreCreatedFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00505ea0": {
+  "name": "IPT_fn_cCreateAndLaunchConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "00505ef0": {
+  "name": "IPT_fn_vStopFFBEffect",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00505f20": {
+  "name": "IPT_fn_vStopAllConstantFFBEffectForDevice",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "00505f40": {
+  "name": "IPT_fn_vStopAllConstantFFBEffectForAllDevices",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "00505f90": {
+  "name": "IPT_fn_vPauseAllConstantFFBEffectForAllDevices",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "00505fa0": {
+  "name": "IPT_fn_vResumeAllConstantFFBEffectForAllDevices",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 5,
   "status": "EXACT"
  },
  "00506140": {
@@ -7023,6 +7167,12 @@
   "name": "ANI_fn_vUnFreeze",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Anim.c",
   "len": 59,
+  "status": "EXACT"
+ },
+ "00592280": {
+  "name": "GEO_lCullingSphere",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 69,
   "status": "EXACT"
  },
  "00595500": {

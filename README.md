@@ -8,18 +8,18 @@ public headers per module with an umbrella header, private headers beside the so
 
 ## Status
 
-**`Rayman3.exe`**: 5893 functions in `.text` (1,236,884 bytes, statically linked C runtime included). **1172 are byte-exact** (7.65% of the code); 157 more compile to the right length but differ.
+**`Rayman3.exe`**: 5898 functions in `.text` (1,236,910 bytes, statically linked C runtime included). **1197 are byte-exact** (7.73% of the code); 168 more compile to the right length but differ.
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
 | AI | 416 | 41,587 |
 | GAM | 419 | 26,414 |
 | Ago | 46 | 6,707 |
-| GEO | 25 | 3,454 |
+| GEO | 31 | 3,745 |
 | COL | 25 | 2,396 |
+| Ipt | 58 | 2,326 |
 | HMU | 34 | 2,256 |
 | MEC | 26 | 1,874 |
-| Ipt | 39 | 1,695 |
 | TXT | 18 | 1,573 |
 | SCT | 26 | 1,388 |
 | SPO | 21 | 1,312 |

@@ -7,7 +7,6 @@
 #include "MTH/MTH3d.h"
 
 struct GEO_tdstGeometricObject_;
-struct GEO_tdstTripledIndex_;
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 
@@ -21,26 +20,6 @@ struct GEO_tdstElementFaceMapDescriptors_ {
     struct GEO_tdstFaceMapTriangle_* d_stListOfFacesQuadrupled;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
     short xIndexOfParallelBox;
-};
-
-struct GEO_tdstElementIndexedTriangles_ {
-    struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbFaces;
-    short xNbElementUV;
-    short xNbUVStages;
-    struct GEO_tdstTripledIndex_* d_stListOfFacesTripled;
-    struct GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV;
-    struct MTH3D_tdstVector_* d_stListOfFacesNormals;
-    struct ACP_tdst2DUVValues_* d_stListOfElementUV;
-    struct GEO_tdstTripledIndex_* d_stListOfFacesEdges;
-    struct GEO_tdstTripledIndex_* d_stListOfFacesAdjacent;
-    short* d_stListOfIndexUsedByThisElement;
-    short xNumberOfIndexsUsed;
-    short xIndexOfParallelBox;
-    unsigned int glDisplayList;
-    int p_xSpecialValue;
-    unsigned char bVisibleInPortal;
-    unsigned int pVertexArrays[4];
 };
 
 struct GEO_tdstElementTMeshes_ {
