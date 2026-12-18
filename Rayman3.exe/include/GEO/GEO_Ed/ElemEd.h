@@ -26,7 +26,6 @@ struct GEO_tdstElementIndexedTriangles_ {
     short* d_stListOfIndexUsedByThisElement;
     short xNumberOfIndexsUsed;
     short xIndexOfParallelBox;
-    unsigned int glDisplayList;
     int p_xSpecialValue;
     unsigned char bVisibleInPortal;
     unsigned int pVertexArrays[4];

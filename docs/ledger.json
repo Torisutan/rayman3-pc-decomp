@@ -5825,6 +5825,12 @@
   "len": 22,
   "status": "EXACT"
  },
+ "004fd5f0": {
+  "name": "GEO_vSetElementVisibleInPortalFlag",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
+  "len": 23,
+  "status": "EXACT"
+ },
  "004fd610": {
   "name": "GEO_vCreateElementIndexedTriangles",
   "src": "Rayman3.exe/src/GEO/GeoObj.c",
