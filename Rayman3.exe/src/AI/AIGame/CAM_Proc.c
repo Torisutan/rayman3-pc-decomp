@@ -870,6 +870,16 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceNormalState(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stCameraMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    g_stEngineStructure.cCameraMode = (char)stValue.uDummy.uParam.lValue;
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stCameraSetTransparencyFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;

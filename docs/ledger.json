@@ -4613,6 +4613,12 @@
   "len": 82,
   "status": "EXACT"
  },
+ "004f3000": {
+  "name": "CAM_fn_p_stCameraMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 37,
+  "status": "EXACT"
+ },
  "004f3030": {
   "name": "CAM_fn_p_stCameraSetTransparencyFlag",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
