@@ -91,6 +91,14 @@ void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, un
     }
 }
 
+void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
+{
+    unsigned char uc_ViewPortIndex;
+
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        GLD_bDeleteViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[uc_ViewPortIndex]);
+}
+
 void fn_vReputGameViewportCamera(void)
 {
     unsigned char uc_ViewPortIndex;

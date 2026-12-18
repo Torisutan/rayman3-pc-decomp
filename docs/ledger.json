@@ -587,6 +587,12 @@
   "len": 89,
   "status": "EXACT"
  },
+ "0044f580": {
+  "name": "GAM_fn_vDestroyGameDeviceAndViewPorts",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 41,
+  "status": "EXACT"
+ },
  "0044f5b0": {
   "name": "fn_vReputGameViewportCamera",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
