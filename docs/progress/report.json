@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.0139,
-"totalCode": "1235746",
-"matchedCode": "91844",
-"matchedCodePercent": 7.4323,
-"totalFunctions": 5888,
-"matchedFunctions": 1154,
-"matchedFunctionsPercent": 19.5992,
+"fuzzyMatchPercent": 9.0977,
+"totalCode": "1236884",
+"matchedCode": "92982",
+"matchedCodePercent": 7.5174,
+"totalFunctions": 5893,
+"matchedFunctions": 1159,
+"matchedFunctionsPercent": 19.6674,
 "completeCode": "0",
-"totalUnits": 146,
-"completeUnits": 146
+"totalUnits": 147,
+"completeUnits": 147
 },
 "units": [
 {
@@ -1581,6 +1581,51 @@
 "size": "85",
 "fuzzyMatchPercent": 100.0,
 "address": "5189680"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "1138",
+"matchedCode": "1138",
+"matchedCodePercent": 100.0,
+"totalFunctions": 5,
+"matchedFunctions": 5,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "1138"
+},
+"functions": [
+{
+"name": "fn_p_GetViewFinderVMT",
+"size": "64",
+"fuzzyMatchPercent": 100.0,
+"address": "5156000"
+},
+{
+"name": "fn_p_SetGCubeVersion",
+"size": "64",
+"fuzzyMatchPercent": 100.0,
+"address": "5157024"
+},
+{
+"name": "fn_InitCSH_Common",
+"size": "280",
+"fuzzyMatchPercent": 100.0,
+"address": "5157088"
+},
+{
+"name": "fn_ChangeCameraVectorParameter",
+"size": "98",
+"fuzzyMatchPercent": 100.0,
+"address": "5157376"
+},
+{
+"name": "fn_ChangeCameraRealParameter",
+"size": "632",
+"fuzzyMatchPercent": 100.0,
+"address": "5157488"
 }
 ]
 },

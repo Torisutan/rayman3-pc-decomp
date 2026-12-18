@@ -4877,6 +4877,36 @@
   "len": 110,
   "status": "EXACT"
  },
+ "004eaca0": {
+  "name": "fn_p_GetViewFinderVMT",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "004eb0a0": {
+  "name": "fn_p_SetGCubeVersion",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "004eb0e0": {
+  "name": "fn_InitCSH_Common",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 280,
+  "status": "EXACT"
+ },
+ "004eb200": {
+  "name": "fn_ChangeCameraVectorParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 98,
+  "status": "EXACT"
+ },
+ "004eb270": {
+  "name": "fn_ChangeCameraRealParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 632,
+  "status": "EXACT"
+ },
  "004f16d0": {
   "name": "CAM_fn_vChangeARealParameter",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",

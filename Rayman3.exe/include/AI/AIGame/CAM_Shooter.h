@@ -31,6 +31,7 @@ extern int bMovedCameraX;
 extern int bMovedCameraY;
 extern int bMovedX;
 extern int bMovedY;
+extern struct MTH3D_tdstVector_ g_stCollideResultPoint;
 extern struct MTH3D_tdstVector_ g_stCollideResultVector;
 extern struct tdstCineinfo_* hCineInfo;
 extern int lInputAxisV;
@@ -39,7 +40,6 @@ extern int lInputAxisY;
 extern int lInputAxisZ;
 extern float xCameraDelayAlign;
 extern float xMouseSensitivityFactor[4];
-extern struct MTH3D_tdstVector_ g_stCollideResultPoint;
 
 float fabsf(float x);
 unsigned char fn_BackMode(struct CAM_Shooter_* pcs);
