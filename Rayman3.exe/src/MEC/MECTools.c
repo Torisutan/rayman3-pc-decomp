@@ -166,3 +166,9 @@ void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstS
         }
     }
 }
+
+unsigned char MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj)
+{
+
+    return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
+}

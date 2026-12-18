@@ -74,4 +74,6 @@ __inline float MAT_M_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
     return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
 }
 
+#define HIE_C_ulActor	0x00000002
+
 #endif

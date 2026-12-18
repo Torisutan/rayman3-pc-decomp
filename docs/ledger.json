@@ -659,6 +659,12 @@
   "len": 132,
   "status": "EXACT"
  },
+ "004514d0": {
+  "name": "CAM_fn_bSuperObjectIsACamera",
+  "src": "Rayman3.exe/src/GAM/ToolCam.c",
+  "len": 24,
+  "status": "EXACT"
+ },
  "00452300": {
   "name": "fn_vReputCharacterSuperObjectAtTheWorld",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
@@ -765,6 +771,12 @@
   "name": "fn_hGetNextAlwaysActiveCharNode",
   "src": "Rayman3.exe/src/GAM/AlwAct.c",
   "len": 32,
+  "status": "EXACT"
+ },
+ "00453810": {
+  "name": "fn_vReInitAllDynamicAlwaysActiveState",
+  "src": "Rayman3.exe/src/GAM/AlwAct.c",
+  "len": 30,
   "status": "EXACT"
  },
  "00453860": {
@@ -5829,6 +5841,12 @@
   "name": "MEC_fn_vSetInitialFrameTranslation",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 19,
+  "status": "EXACT"
+ },
+ "00510d80": {
+  "name": "MEC_fn_bMainActor",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 31,
   "status": "EXACT"
  },
  "005198c0": {

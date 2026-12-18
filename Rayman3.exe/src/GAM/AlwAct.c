@@ -45,3 +45,11 @@ struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAl
             hNextCharNode = hNextCharNode->hNextBrotherDyn;
     return hNextCharNode;
 }
+
+void fn_vReInitAllDynamicAlwaysActiveState(void)
+{
+    struct tdstAlwaysActiveCharacter_* hCharNode;
+
+    for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
+        hCharNode->bDynamicAlwaysActive = 1;
+}

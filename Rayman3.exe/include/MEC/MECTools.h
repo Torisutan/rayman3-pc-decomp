@@ -303,4 +303,6 @@ __inline unsigned char MEC_fn_bMaterialsHaveType(struct DNM_stMecObstacle* p_stO
     return bResult;
 }
 
+#define C_ulDNM_RAYMAN_CUSTOM_BIT	(0x80000000)
+
 #endif
