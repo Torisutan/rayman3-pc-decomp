@@ -59,6 +59,14 @@ void fn_vFreeNextLevelName(void)
     g_stEngineStructure.szNextLevelName[0] = 0;
 }
 
+unsigned char fn_bIsNextLevelNameValid(void)
+{
+    if (g_stEngineStructure.szNextLevelName[0] == 0)
+        return 0;
+    else
+        return 1;
+}
+
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
 {
     fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);

@@ -115,7 +115,7 @@ void fn_vMSLightSetOnOff(struct tdstMSLight_* h_MSLight, unsigned char ucOnOff);
 void fn_vMSLightSetOnlyLocalLight(struct tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight);
 void fn_vMSLightSetPulse(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange);
 void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent);
-void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, unsigned short lTypeOfLight);
+void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, long lTypeOfLight);
 void fn_vUpdateLight(struct HIE_tdstSuperObject_* hSupObject);
 float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 

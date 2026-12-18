@@ -128,4 +128,6 @@ void fn_vCorrectAllActivationLists(struct tdstEngineObject_* _p_stObject);
 void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, struct tdstZoneSetList_* _hCurrentZoneSet);
 float fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex);
 
+#define C_wCollsetNbCollisionReals	2
+
 #endif

@@ -287,6 +287,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00444fb0": {
+  "name": "fn_bIsNextLevelNameValid",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 11,
+  "status": "EXACT"
+ },
  "00444fc0": {
   "name": "fn_vSetDisplayFlag",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -1325,6 +1331,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00461110": {
+  "name": "fn_vMSLightSetTypeOfLight",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 28,
+  "status": "EXACT"
+ },
  "00461130": {
   "name": "fn_ucMSLightGetOnOff",
   "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
@@ -1353,6 +1365,12 @@
   "name": "fn_vMSLightSetBigAlpha",
   "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
   "len": 65,
+  "status": "EXACT"
+ },
+ "00461250": {
+  "name": "fn_vMSLightSetColor",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 28,
   "status": "EXACT"
  },
  "00461270": {
@@ -1563,6 +1581,12 @@
   "name": "fn_stCollSetGetColliderVector",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
   "len": 91,
+  "status": "EXACT"
+ },
+ "00462340": {
+  "name": "fn_xCollSetGetColliderReal",
+  "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
+  "len": 35,
   "status": "EXACT"
  },
  "00462370": {

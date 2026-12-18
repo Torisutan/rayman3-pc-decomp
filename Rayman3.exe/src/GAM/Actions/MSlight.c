@@ -60,6 +60,11 @@ int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
     return (int)_hMSLight->hLightInSector;
 }
 
+void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, long lTypeOfLight)
+{
+    GLI_vSetLightType(fn_p_stMSLightGetLight(h_MSLight), lTypeOfLight);
+}
+
 unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight)
 {
     int lOnOff;

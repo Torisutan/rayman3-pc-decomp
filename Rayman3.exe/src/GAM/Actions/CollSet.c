@@ -106,6 +106,13 @@ struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(struct tdstCollSet_* _hCo
     return ((_wIndex >= 0) && (_wIndex < 2)) ? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] : stNullVect;
 }
 
+float fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex)
+{
+    return (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
+    ? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
+    : 0.0f;
+}
+
 void fn_vCollSetSetColliderPriority(struct tdstCollSet_* _hCollSet, unsigned char _ucPri)
 {
     _hCollSet->stColliderInfo.ucColliderPriority = _ucPri;
