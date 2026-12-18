@@ -725,6 +725,12 @@
   "len": 52,
   "status": "EXACT"
  },
+ "00453720": {
+  "name": "fn_bGetIfCharacterIsInAlwaysActiveCharacterList",
+  "src": "Rayman3.exe/src/GAM/AlwAct.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "00453780": {
   "name": "fn_hGetFirstAlwaysActiveCharNode",
   "src": "Rayman3.exe/src/GAM/AlwAct.c",
@@ -4773,6 +4779,12 @@
   "name": "fn_p_stFrozenWaitInit",
   "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
   "len": 50,
+  "status": "EXACT"
+ },
+ "004f9570": {
+  "name": "fn_ucFrozenWait",
+  "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
+  "len": 30,
   "status": "EXACT"
  },
  "004f95d0": {

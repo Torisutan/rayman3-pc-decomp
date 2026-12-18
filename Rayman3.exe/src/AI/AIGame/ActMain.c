@@ -73,3 +73,14 @@ struct tdstNodeInterpret_* fn_p_stFrozenWaitInit(struct HIE_tdstSuperObject_* p_
     fn_vSetActionParamlValue(0, p_SuperObjPerso, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + fn_lGetActionParamlValue(0, p_SuperObjPerso));
     return p_stTree;
 }
+
+unsigned char fn_ucFrozenWait(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    unsigned char ucReturn;
+
+    ucReturn = (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount < (unsigned int)fn_lGetActionParamlValue(0, p_SuperObjPerso))
+        ? 1
+        : 4;
+
+    return ucReturn;
+}

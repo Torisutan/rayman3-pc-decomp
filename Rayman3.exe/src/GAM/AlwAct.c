@@ -20,6 +20,16 @@
 #include "SVG.h"
 #include "ago.h"
 
+static __inline unsigned char fn_bStandardGameIsAlwaysActive(struct tdstStandardGame_* h_StdGame)
+{
+    return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AlwaysActive ? 1 : 0);
+}
+
+unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterList(struct HIE_tdstSuperObject_* hCharacter)
+{
+    return fn_bStandardGameIsAlwaysActive(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame);
+}
+
 struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void)
 {
     return g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn;
