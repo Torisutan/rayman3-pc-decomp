@@ -977,6 +977,90 @@
   "len": 18,
   "status": "EXACT"
  },
+ "00454840": {
+  "name": "fn_iCompareMorphData",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "00454940": {
+  "name": "PLA_fn_vStopCurrentMorphAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 95,
+  "status": "EXACT"
+ },
+ "00455680": {
+  "name": "PLA_fn_vRefreshFrameNumber",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 352,
+  "status": "EXACT"
+ },
+ "00456430": {
+  "name": "PLA_fn_hFindNextFreeSupObj",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 213,
+  "status": "EXACT"
+ },
+ "00456d80": {
+  "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "00457310": {
+  "name": "PLA_fn_vSetCurrFrame",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "00457440": {
+  "name": "PLA_fn_uwGetNbFrameInCurrAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "00457460": {
+  "name": "PLA_fn_vInitNewState",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 213,
+  "status": "EXACT"
+ },
+ "004575a0": {
+  "name": "PLA_fn_bTestCurrentAction",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "00457bd0": {
+  "name": "PLA_fn_bTestIfEndOfAction",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "00457c00": {
+  "name": "PLA_fn_bTestIfEndOfAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 23,
+  "status": "EXACT"
+ },
+ "00457c20": {
+  "name": "PLA_fn_bTestIfActorIsInSmoothAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "00458290": {
+  "name": "fn_vClearPlayanimTempGeometricObjects",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "00458920": {
+  "name": "fn_hMergeAnimForInterpolation",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 395,
+  "status": "EXACT"
+ },
  "00458cf0": {
   "name": "COL_fn_pGetMinPointOfParallelBox",
   "src": "Rayman3.exe/src/COL/CollObj.c",
@@ -6783,6 +6867,12 @@
   "name": "fn_vChangeCapabilities",
   "src": "Rayman3.exe/src/GAM/Caps.c",
   "len": 112,
+  "status": "EXACT"
+ },
+ "00590080": {
+  "name": "ANI_fn_vFreeze",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 31,
   "status": "EXACT"
  },
  "005900a0": {
