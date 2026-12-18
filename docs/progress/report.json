@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4168,
+"fuzzyMatchPercent": 9.4187,
 "totalCode": "1236910",
-"matchedCode": "95874",
-"matchedCodePercent": 7.7511,
+"matchedCode": "95985",
+"matchedCodePercent": 7.7601,
 "totalFunctions": 5898,
-"matchedFunctions": 1202,
-"matchedFunctionsPercent": 20.3798,
+"matchedFunctions": 1204,
+"matchedFunctionsPercent": 20.4137,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -3373,13 +3373,13 @@
 "name": "Rayman3.exe/src/Ago/AGO2_Mem.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "486",
-"matchedCode": "486",
+"totalCode": "597",
+"matchedCode": "597",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "486"
+"completeCode": "597"
 },
 "functions": [
 {
@@ -3387,6 +3387,18 @@
 "size": "42",
 "fuzzyMatchPercent": 100.0,
 "address": "4839040"
+},
+{
+"name": "AGO2_MEM_GetPointerFromHandle",
+"size": "55",
+"fuzzyMatchPercent": 100.0,
+"address": "4950720"
+},
+{
+"name": "AGO2_MEM_Init",
+"size": "56",
+"fuzzyMatchPercent": 100.0,
+"address": "4950784"
 },
 {
 "name": "AGO2_MEM_FreeFromHandle",
@@ -9537,11 +9549,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.8056,
-"totalCode": "1141036",
+"fuzzyMatchPercent": 1.7982,
+"totalCode": "1140925",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4696,
+"totalFunctions": 4694,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -25152,18 +25164,6 @@
 "size": "293",
 "fuzzyMatchPercent": 89.0785,
 "address": "4950416"
-},
-{
-"name": "FUN_004b8ac0",
-"size": "55",
-"fuzzyMatchPercent": 90.9091,
-"address": "4950720"
-},
-{
-"name": "FUN_004b8b00",
-"size": "56",
-"fuzzyMatchPercent": 66.0714,
-"address": "4950784"
 },
 {
 "name": "FUN_004b8b40",

@@ -3215,6 +3215,18 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004b8ac0": {
+  "name": "AGO2_MEM_GetPointerFromHandle",
+  "src": "Rayman3.exe/src/Ago/AGO2_Mem.c",
+  "len": 55,
+  "status": "EXACT"
+ },
+ "004b8b00": {
+  "name": "AGO2_MEM_Init",
+  "src": "Rayman3.exe/src/Ago/AGO2_Mem.c",
+  "len": 56,
+  "status": "EXACT"
+ },
  "004b8c40": {
   "name": "AGO2_MEM_FreeFromHandle",
   "src": "Rayman3.exe/src/Ago/AGO2_Mem.c",

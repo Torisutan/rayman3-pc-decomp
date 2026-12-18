@@ -18,6 +18,31 @@ static char g_AGO2_Main_Memory[1048576];
 
 static struct AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];
 
+char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle)
+{
+    unsigned int i;
+
+    for (i = 0; i < g_AGO2_MEM_NbOfAllocatedBlocs; i++) {
+        if (g_AGO2_MEM_HandleDescriptors[i].Handle == Handle) {
+            break;
+        }
+    }
+    if (i == g_AGO2_MEM_NbOfAllocatedBlocs) {
+        return 0;
+    }
+    return (char*)(g_AGO2_MEM_HandleDescriptors[i].Pointer + 16);
+}
+
+void AGO2_MEM_Init(void)
+{
+    g_AGO2_MEM_NbOfAllocatedBlocs = 0;
+    g_AGO2_MEM_CurrentHandle = 1;
+    g_AGO2_MEM_NumberOfFreeZones = 1;
+    g_AGO2_MEM_FreeZones[0].pStart = (int)g_AGO2_Main_Memory;
+    g_AGO2_MEM_FreeZones[0].pEnd = (int)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
+    g_AGO2_MEM_FreeZones[0].Size = sizeof(g_AGO2_Main_Memory);
+}
+
 void AGO2_MEM_FreeFromHandle(unsigned int Handle)
 {
     unsigned int HandleDescIndex;
