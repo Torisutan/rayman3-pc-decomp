@@ -11,6 +11,36 @@ static int gs_pstGeoObject;
 
 static int gs_aGeoITElements[25];
 
+void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, struct MTH3D_tdstVector_* p_stPoint)
+{
+    struct MTH3D_tdstVector_* p_stPointToTest = p_stPoint;
+
+    if (p_stPointToTest->xX < p_stMinPoint->xX)
+    {
+        p_stMinPoint->xX = p_stPointToTest->xX;
+    }
+    else if (p_stPointToTest->xX > p_stMaxPoint->xX)
+    {
+        p_stMaxPoint->xX = p_stPointToTest->xX;
+    }
+    if (p_stPointToTest->xY < p_stMinPoint->xY)
+    {
+        MTH3D_M_vSetYofVector(p_stMinPoint, MTH3D_M_xGetYofVector(p_stPointToTest));
+    }
+    else if (p_stPointToTest->xY > p_stMaxPoint->xY)
+    {
+        MTH3D_M_vSetYofVector(p_stMaxPoint, MTH3D_M_xGetYofVector(p_stPointToTest));
+    }
+    if (p_stPointToTest->xZ < p_stMinPoint->xZ)
+    {
+        MTH3D_M_vSetZofVector(p_stMinPoint, MTH3D_M_xGetZofVector(p_stPointToTest));
+    }
+    else if (p_stPointToTest->xZ > p_stMaxPoint->xZ)
+    {
+        MTH3D_M_vSetZofVector(p_stMaxPoint, MTH3D_M_xGetZofVector(p_stPointToTest));
+    }
+}
+
 void COL_vCreateObjectListOfParallelBox(struct COL_tdstCollideObject_* hObject, short xNumberOfParallelBoxes)
 {
     short xIndex;

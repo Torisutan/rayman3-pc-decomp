@@ -231,8 +231,23 @@ def masked_diff(code, relocs, pe, va, targets=(), bases=None):
     for off in relocs:
         mask.update(range(off, off + 4))
     d = sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
-    return d + sum(4 for off, sym in targets if off + 4 <= len(exe) and
-                   (_real_differs(pe, exe, off, str(sym)) or _global_differs(code, exe, off, str(sym), bases)))
+    return d + _base_split(code, exe, targets) + sum(
+        4 for off, sym in targets if off + 4 <= len(exe) and
+        (_real_differs(pe, exe, off, str(sym)) or _global_differs(code, exe, off, str(sym), bases)))
+
+
+def _base_split(code, exe, targets):
+    """Every absolute relocation to one symbol must name one exe base (the exe operand less our addend):
+    members or elements at other distances from each other than ours (a struct member moved, an array bound
+    off by one) split the base. Counts 4 for each relocation outside the most common base of its symbol."""
+    by_sym = {}
+    for off, sym in targets:
+        if off >= 1 and off + 4 <= len(exe) and code[off - 1] not in (0xE8, 0xE9):
+            by_sym.setdefault(str(sym), []).append(data_base(code, exe, off))
+    n = 0
+    for b in by_sym.values():
+        n += 4 * (len(b) - max(b.count(x) for x in set(b)))
+    return n
 
 
 def _disasm(code, va, masked):

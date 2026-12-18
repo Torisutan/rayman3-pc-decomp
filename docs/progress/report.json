@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4669,
+"fuzzyMatchPercent": 9.31,
 "totalCode": "1236949",
-"matchedCode": "96701",
-"matchedCodePercent": 7.8177,
+"matchedCode": "97097",
+"matchedCodePercent": 7.8497,
 "totalFunctions": 5899,
-"matchedFunctions": 1220,
-"matchedFunctionsPercent": 20.6815,
+"matchedFunctions": 1223,
+"matchedFunctionsPercent": 20.7323,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -3529,13 +3529,13 @@
 "name": "Rayman3.exe/src/COL/CollObj.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1234",
-"matchedCode": "1234",
+"totalCode": "1361",
+"matchedCode": "1361",
 "matchedCodePercent": 100.0,
-"totalFunctions": 10,
-"matchedFunctions": 10,
+"totalFunctions": 11,
+"matchedFunctions": 11,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1234"
+"completeCode": "1361"
 },
 "functions": [
 {
@@ -3543,6 +3543,12 @@
 "size": "5",
 "fuzzyMatchPercent": 100.0,
 "address": "4558064"
+},
+{
+"name": "COL_fn_vUpdateMinMaxBoxWithPoint",
+"size": "127",
+"fuzzyMatchPercent": 100.0,
+"address": "5234816"
 },
 {
 "name": "COL_vCreateObjectListOfParallelBox",
@@ -3625,13 +3631,13 @@
 "name": "Rayman3.exe/src/COL/Inters.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "154",
-"matchedCode": "154",
+"totalCode": "423",
+"matchedCode": "423",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "154"
+"completeCode": "423"
 },
 "functions": [
 {
@@ -3639,6 +3645,18 @@
 "size": "80",
 "fuzzyMatchPercent": 100.0,
 "address": "5601776"
+},
+{
+"name": "INT_fn_ulGetPositionPointWithBox",
+"size": "140",
+"fuzzyMatchPercent": 100.0,
+"address": "5601856"
+},
+{
+"name": "INT_fn_bGetInclusionPointInBox",
+"size": "129",
+"fuzzyMatchPercent": 100.0,
+"address": "5602304"
 },
 {
 "name": "INT_fn_bGetInclusionPointInSphere",
@@ -9645,11 +9663,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.789,
-"totalCode": "1140248",
+"fuzzyMatchPercent": 1.5846,
+"totalCode": "1139852",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4679,
+"totalFunctions": 4676,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -17494,7 +17512,7 @@
 {
 "name": "FUN_004405a0",
 "size": "2573",
-"fuzzyMatchPercent": 67.6147,
+"fuzzyMatchPercent": 63.2158,
 "address": "4457888"
 },
 {
@@ -17518,7 +17536,7 @@
 {
 "name": "FUN_00441720",
 "size": "879",
-"fuzzyMatchPercent": 66.7047,
+"fuzzyMatchPercent": 61.2315,
 "address": "4462368"
 },
 {
@@ -17716,13 +17734,13 @@
 {
 "name": "FUN_004432d0",
 "size": "460",
-"fuzzyMatchPercent": 34.9558,
+"fuzzyMatchPercent": 20.7965,
 "address": "4469456"
 },
 {
 "name": "FUN_004434b0",
 "size": "478",
-"fuzzyMatchPercent": 40.625,
+"fuzzyMatchPercent": 26.4583,
 "address": "4469936"
 },
 {
@@ -18658,7 +18676,7 @@
 {
 "name": "FUN_0044eab0",
 "size": "59",
-"fuzzyMatchPercent": 14.2857,
+"fuzzyMatchPercent": 7.9365,
 "address": "4516528"
 },
 {
@@ -18724,7 +18742,7 @@
 {
 "name": "FUN_0044fa90",
 "size": "593",
-"fuzzyMatchPercent": 31.1012,
+"fuzzyMatchPercent": 28.7202,
 "address": "4520592"
 },
 {
@@ -18736,7 +18754,7 @@
 {
 "name": "FUN_0044fe10",
 "size": "920",
-"fuzzyMatchPercent": 18.8248,
+"fuzzyMatchPercent": 16.2133,
 "address": "4521488"
 },
 {
@@ -18832,7 +18850,7 @@
 {
 "name": "FUN_00451530",
 "size": "428",
-"fuzzyMatchPercent": 16.0839,
+"fuzzyMatchPercent": 9.5571,
 "address": "4527408"
 },
 {
@@ -18856,7 +18874,7 @@
 {
 "name": "FUN_00451bd0",
 "size": "277",
-"fuzzyMatchPercent": 13.5531,
+"fuzzyMatchPercent": 3.2967,
 "address": "4529104"
 },
 {
@@ -18952,7 +18970,7 @@
 {
 "name": "FUN_00452ef0",
 "size": "1169",
-"fuzzyMatchPercent": 13.4126,
+"fuzzyMatchPercent": 9.3379,
 "address": "4534000"
 },
 {
@@ -19006,7 +19024,7 @@
 {
 "name": "FUN_00453c40",
 "size": "131",
-"fuzzyMatchPercent": 79.562,
+"fuzzyMatchPercent": 73.7226,
 "address": "4537408"
 },
 {
@@ -19108,7 +19126,7 @@
 {
 "name": "FUN_004557e0",
 "size": "2415",
-"fuzzyMatchPercent": 58.6479,
+"fuzzyMatchPercent": 56.8229,
 "address": "4544480"
 },
 {
@@ -19228,7 +19246,7 @@
 {
 "name": "FUN_00458120",
 "size": "97",
-"fuzzyMatchPercent": 17.3469,
+"fuzzyMatchPercent": 13.2653,
 "address": "4555040"
 },
 {
@@ -19438,7 +19456,7 @@
 {
 "name": "FUN_00459710",
 "size": "2469",
-"fuzzyMatchPercent": 19.3288,
+"fuzzyMatchPercent": 0.0,
 "address": "4560656"
 },
 {
@@ -19474,13 +19492,13 @@
 {
 "name": "FUN_0045a320",
 "size": "153",
-"fuzzyMatchPercent": 14.9351,
+"fuzzyMatchPercent": 0.0,
 "address": "4563744"
 },
 {
 "name": "FUN_0045a3c0",
 "size": "154",
-"fuzzyMatchPercent": 7.1895,
+"fuzzyMatchPercent": 0.0,
 "address": "4563904"
 },
 {
@@ -19498,7 +19516,7 @@
 {
 "name": "FUN_0045a650",
 "size": "41",
-"fuzzyMatchPercent": 35.1351,
+"fuzzyMatchPercent": 13.5135,
 "address": "4564560"
 },
 {
@@ -19948,7 +19966,7 @@
 {
 "name": "FUN_00460360",
 "size": "223",
-"fuzzyMatchPercent": 63.3484,
+"fuzzyMatchPercent": 61.5385,
 "address": "4588384"
 },
 {
@@ -20446,7 +20464,7 @@
 {
 "name": "FUN_00465690",
 "size": "384",
-"fuzzyMatchPercent": 83.2547,
+"fuzzyMatchPercent": 74.7642,
 "address": "4609680"
 },
 {
@@ -20482,7 +20500,7 @@
 {
 "name": "FUN_004661b0",
 "size": "550",
-"fuzzyMatchPercent": 18.0464,
+"fuzzyMatchPercent": 4.8013,
 "address": "4612528"
 },
 {
@@ -20806,7 +20824,7 @@
 {
 "name": "FUN_0046a420",
 "size": "121",
-"fuzzyMatchPercent": 29.661,
+"fuzzyMatchPercent": 26.2712,
 "address": "4629536"
 },
 {
@@ -20878,13 +20896,13 @@
 {
 "name": "FUN_0046b2b0",
 "size": "996",
-"fuzzyMatchPercent": 17.5124,
+"fuzzyMatchPercent": 5.5721,
 "address": "4633264"
 },
 {
 "name": "FUN_0046b920",
 "size": "687",
-"fuzzyMatchPercent": 73.7226,
+"fuzzyMatchPercent": 73.1387,
 "address": "4634912"
 },
 {
@@ -20908,7 +20926,7 @@
 {
 "name": "FUN_0046c490",
 "size": "724",
-"fuzzyMatchPercent": 14.0518,
+"fuzzyMatchPercent": 13.5061,
 "address": "4637840"
 },
 {
@@ -24298,7 +24316,7 @@
 {
 "name": "FUN_0049d3c0",
 "size": "72",
-"fuzzyMatchPercent": 40.5797,
+"fuzzyMatchPercent": 34.7826,
 "address": "4838336"
 },
 {
@@ -24364,13 +24382,13 @@
 {
 "name": "FUN_0049e010",
 "size": "197",
-"fuzzyMatchPercent": 89.8477,
+"fuzzyMatchPercent": 81.7259,
 "address": "4841488"
 },
 {
 "name": "FUN_0049e0e0",
 "size": "199",
-"fuzzyMatchPercent": 89.9497,
+"fuzzyMatchPercent": 81.9095,
 "address": "4841696"
 },
 {
@@ -24388,13 +24406,13 @@
 {
 "name": "FUN_0049e310",
 "size": "386",
-"fuzzyMatchPercent": 31.5385,
+"fuzzyMatchPercent": 28.4615,
 "address": "4842256"
 },
 {
 "name": "FUN_0049e4a0",
 "size": "218",
-"fuzzyMatchPercent": 27.6498,
+"fuzzyMatchPercent": 25.8065,
 "address": "4842656"
 },
 {
@@ -24418,25 +24436,25 @@
 {
 "name": "FUN_0049fd50",
 "size": "2900",
-"fuzzyMatchPercent": 10.5352,
+"fuzzyMatchPercent": 0.2371,
 "address": "4848976"
 },
 {
 "name": "FUN_004a0900",
 "size": "537",
-"fuzzyMatchPercent": 89.7579,
+"fuzzyMatchPercent": 87.5233,
 "address": "4851968"
 },
 {
 "name": "FUN_004a0b20",
 "size": "363",
-"fuzzyMatchPercent": 36.2881,
+"fuzzyMatchPercent": 34.072,
 "address": "4852512"
 },
 {
 "name": "FUN_004a0e80",
 "size": "263",
-"fuzzyMatchPercent": 23.3962,
+"fuzzyMatchPercent": 18.8679,
 "address": "4853376"
 },
 {
@@ -24466,19 +24484,19 @@
 {
 "name": "FUN_004a1680",
 "size": "447",
-"fuzzyMatchPercent": 18.0804,
+"fuzzyMatchPercent": 10.0446,
 "address": "4855424"
 },
 {
 "name": "FUN_004a1840",
 "size": "453",
-"fuzzyMatchPercent": 17.8414,
+"fuzzyMatchPercent": 9.9119,
 "address": "4855872"
 },
 {
 "name": "FUN_004a1a10",
 "size": "430",
-"fuzzyMatchPercent": 17.4014,
+"fuzzyMatchPercent": 9.0487,
 "address": "4856336"
 },
 {
@@ -24490,13 +24508,13 @@
 {
 "name": "FUN_004a1e30",
 "size": "379",
-"fuzzyMatchPercent": 25.266,
+"fuzzyMatchPercent": 17.8191,
 "address": "4857392"
 },
 {
 "name": "FUN_004a1fb0",
 "size": "365",
-"fuzzyMatchPercent": 22.6776,
+"fuzzyMatchPercent": 12.8415,
 "address": "4857776"
 },
 {
@@ -24526,7 +24544,7 @@
 {
 "name": "FUN_004a24b0",
 "size": "538",
-"fuzzyMatchPercent": 73.2342,
+"fuzzyMatchPercent": 70.2602,
 "address": "4859056"
 },
 {
@@ -24544,19 +24562,19 @@
 {
 "name": "FUN_004a29c0",
 "size": "468",
-"fuzzyMatchPercent": 28.8747,
+"fuzzyMatchPercent": 19.5329,
 "address": "4860352"
 },
 {
 "name": "FUN_004a2ba0",
 "size": "430",
-"fuzzyMatchPercent": 86.2791,
+"fuzzyMatchPercent": 84.4186,
 "address": "4860832"
 },
 {
 "name": "FUN_004a2d50",
 "size": "456",
-"fuzzyMatchPercent": 90.5702,
+"fuzzyMatchPercent": 88.8158,
 "address": "4861264"
 },
 {
@@ -25228,7 +25246,7 @@
 {
 "name": "FUN_004b8990",
 "size": "293",
-"fuzzyMatchPercent": 89.0785,
+"fuzzyMatchPercent": 83.6177,
 "address": "4950416"
 },
 {
@@ -26200,7 +26218,7 @@
 {
 "name": "FUN_004e9500",
 "size": "890",
-"fuzzyMatchPercent": 41.5584,
+"fuzzyMatchPercent": 29.0043,
 "address": "5149952"
 },
 {
@@ -26534,12 +26552,6 @@
 "address": "5233568"
 },
 {
-"name": "FUN_004fe080",
-"size": "127",
-"fuzzyMatchPercent": 0.0,
-"address": "5234816"
-},
-{
 "name": "FUN_004fe900",
 "size": "14",
 "fuzzyMatchPercent": 0.0,
@@ -26812,7 +26824,7 @@
 {
 "name": "FUN_00503ef0",
 "size": "233",
-"fuzzyMatchPercent": 75.7463,
+"fuzzyMatchPercent": 66.791,
 "address": "5258992"
 },
 {
@@ -26908,7 +26920,7 @@
 {
 "name": "FUN_00505320",
 "size": "102",
-"fuzzyMatchPercent": 39.8148,
+"fuzzyMatchPercent": 0.0,
 "address": "5264160"
 },
 {
@@ -27052,7 +27064,7 @@
 {
 "name": "FUN_00506320",
 "size": "60",
-"fuzzyMatchPercent": 27.1186,
+"fuzzyMatchPercent": 6.7797,
 "address": "5268256"
 },
 {
@@ -27364,7 +27376,7 @@
 {
 "name": "FUN_0050dc50",
 "size": "169",
-"fuzzyMatchPercent": 77.0588,
+"fuzzyMatchPercent": 74.7059,
 "address": "5299280"
 },
 {
@@ -27496,7 +27508,7 @@
 {
 "name": "FUN_00510240",
 "size": "154",
-"fuzzyMatchPercent": 13.2911,
+"fuzzyMatchPercent": 8.2278,
 "address": "5308992"
 },
 {
@@ -27796,7 +27808,7 @@
 {
 "name": "FUN_0051b4a0",
 "size": "105",
-"fuzzyMatchPercent": 59.6154,
+"fuzzyMatchPercent": 44.2308,
 "address": "5354656"
 },
 {
@@ -27946,7 +27958,7 @@
 {
 "name": "FUN_0051cd60",
 "size": "650",
-"fuzzyMatchPercent": 19.5956,
+"fuzzyMatchPercent": 18.3515,
 "address": "5360992"
 },
 {
@@ -33050,12 +33062,6 @@
 "address": "5601584"
 },
 {
-"name": "FUN_00557a40",
-"size": "140",
-"fuzzyMatchPercent": 42.4242,
-"address": "5601856"
-},
-{
 "name": "FUN_00557ad0",
 "size": "89",
 "fuzzyMatchPercent": 0.0,
@@ -33072,12 +33078,6 @@
 "size": "89",
 "fuzzyMatchPercent": 0.0,
 "address": "5602208"
-},
-{
-"name": "FUN_00557c00",
-"size": "129",
-"fuzzyMatchPercent": 0.0,
-"address": "5602304"
 },
 {
 "name": "FUN_00557c90",
@@ -35926,7 +35926,7 @@
 {
 "name": "FUN_00584000",
 "size": "90",
-"fuzzyMatchPercent": 30.5882,
+"fuzzyMatchPercent": 21.1765,
 "address": "5783552"
 },
 {
@@ -36328,7 +36328,7 @@
 {
 "name": "FUN_00588390",
 "size": "306",
-"fuzzyMatchPercent": 29.878,
+"fuzzyMatchPercent": 25.0,
 "address": "5800848"
 },
 {
@@ -36430,7 +36430,7 @@
 {
 "name": "FUN_0058add0",
 "size": "431",
-"fuzzyMatchPercent": 19.7619,
+"fuzzyMatchPercent": 15.9524,
 "address": "5811664"
 },
 {
@@ -36448,13 +36448,13 @@
 {
 "name": "FUN_0058b500",
 "size": "316",
-"fuzzyMatchPercent": 9.6774,
+"fuzzyMatchPercent": 5.8065,
 "address": "5813504"
 },
 {
 "name": "FUN_0058b640",
 "size": "242",
-"fuzzyMatchPercent": 16.5289,
+"fuzzyMatchPercent": 13.2231,
 "address": "5813824"
 },
 {
@@ -36580,7 +36580,7 @@
 {
 "name": "FUN_0058dd00",
 "size": "521",
-"fuzzyMatchPercent": 11.6279,
+"fuzzyMatchPercent": 6.9767,
 "address": "5823744"
 },
 {
@@ -36634,7 +36634,7 @@
 {
 "name": "FUN_0058e570",
 "size": "55",
-"fuzzyMatchPercent": 36.5385,
+"fuzzyMatchPercent": 28.8462,
 "address": "5825904"
 },
 {
@@ -36742,7 +36742,7 @@
 {
 "name": "FUN_0058f6a0",
 "size": "298",
-"fuzzyMatchPercent": 52.2184,
+"fuzzyMatchPercent": 39.9317,
 "address": "5830304"
 },
 {
@@ -36754,7 +36754,7 @@
 {
 "name": "FUN_0058f920",
 "size": "201",
-"fuzzyMatchPercent": 45.5959,
+"fuzzyMatchPercent": 35.2332,
 "address": "5830944"
 },
 {
@@ -36832,7 +36832,7 @@
 {
 "name": "FUN_00590100",
 "size": "225",
-"fuzzyMatchPercent": 23.913,
+"fuzzyMatchPercent": 20.4348,
 "address": "5832960"
 },
 {

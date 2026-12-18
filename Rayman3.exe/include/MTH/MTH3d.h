@@ -49,4 +49,11 @@ struct MTH3D_tdstMatrix_ {
                 ), \
                 MTH_M_xMul((VectA)->xZ, (VectB)->xZ) )
 
+#define MTH3D_M_xGetXofVector( VectA )          (VectA)->xX
+#define MTH3D_M_xGetYofVector( VectA )          ((MTH_tdxReal)(VectA)->xY)
+#define MTH3D_M_xGetZofVector( VectA )          ((MTH_tdxReal)(VectA)->xZ)
+#define MTH3D_M_vSetXofVector( VectDest, Vx)    { (VectDest)->xX = (Vx); }
+#define MTH3D_M_vSetYofVector( VectDest, Vy)    { (VectDest)->xY = (Vy); }
+#define MTH3D_M_vSetZofVector( VectDest, Vz)    { (VectDest)->xZ = (Vz); }
+
 #endif

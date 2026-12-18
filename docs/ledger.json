@@ -5939,6 +5939,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "004fe080": {
+  "name": "COL_fn_vUpdateMinMaxBoxWithPoint",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 127,
+  "status": "EXACT"
+ },
  "004fe100": {
   "name": "GEO_vComputeObjectParallelBox",
   "src": "Rayman3.exe/src/GEO/GeoObj2.c",
@@ -6993,6 +6999,18 @@
   "name": "INT_fn_bIntersectSphereWithSphere",
   "src": "Rayman3.exe/src/COL/Inters.c",
   "len": 80,
+  "status": "EXACT"
+ },
+ "00557a40": {
+  "name": "INT_fn_ulGetPositionPointWithBox",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 140,
+  "status": "EXACT"
+ },
+ "00557c00": {
+  "name": "INT_fn_bGetInclusionPointInBox",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 129,
   "status": "EXACT"
  },
  "00558e20": {
