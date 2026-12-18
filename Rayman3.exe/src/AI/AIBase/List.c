@@ -44,6 +44,28 @@ void fn_vInsertPersoAtPositionInList(struct tdstList_* p_List, struct HIE_tdstSu
         fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }
 
+char fn_bFindPersoInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
+{
+    unsigned char ucPosition;
+
+    if (p_List->ucNbElt == 0)
+        return 0;
+
+    for (ucPosition = 0; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition] != p_Perso); ucPosition++) {};
+    return (char)(ucPosition < p_List->ucNbElt);
+}
+
+char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_stModel)
+{
+    unsigned char ucPosition;
+
+    if (p_List->ucNbElt == 0)
+        return 0;
+
+    for (ucPosition = 0; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel != _p_stModel); ucPosition++) {};
+    return (char)(ucPosition < p_List->ucNbElt);
+}
+
 char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
 {
     unsigned char ucPosition;

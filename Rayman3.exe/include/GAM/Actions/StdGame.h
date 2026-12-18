@@ -63,6 +63,7 @@ void fn_vStdGameFree(struct tdstEngineObject_* p_stObject);
 void fn_vStdGameInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
 
+#define GAM_C_Always	0x10
 #define GAM_C_AlwaysActive	0x40
 
 #endif

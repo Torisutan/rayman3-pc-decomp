@@ -60,7 +60,7 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAtt
     if (!fn_bIsTransitionInProgress())
     {
         hGraphicInteractionChild = hSectorObject->stListOfSectorsInGraphicInteraction.hFirstElementSLk;
-        for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsSLk; xI++, hGraphicInteractionChild++)
+        for (xI = 0; xI < hSectorObject->stListOfSectorsInGraphicInteraction.lNumberOfElementsSLk; xI++, hGraphicInteractionChild = hGraphicInteractionChild->hNextBrotherSLk)
         {
             SECT_M_vSendDynamicLightsOfASector(_p_stVpt, hGraphicInteractionChild->hPointerOfSectorSO->hLinkedObject.p_stSector);
         }
@@ -81,7 +81,7 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_* _p_stVpt, st
         return;
     }
     hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;
-    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementSLk, xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsSLk; xI++, hStaticLightsElement++)
+    for (hStaticLightsElement = hSectorObject->stListOfStaticLights.hFirstElementSLk, xI = 0; xI < hSectorObject->stListOfStaticLights.lNumberOfElementsSLk; xI++, hStaticLightsElement = hStaticLightsElement->hNextBrotherSLk)
     {
         hStaticLight = hStaticLightsElement->hStaticLights;
         if (GLI_lGetLightType(hStaticLight) == 6)
@@ -186,7 +186,7 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_* _p_stAbsolute
                 GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
                 xNbLights++;
             }
-            hStaticLightsElement++;
+            hStaticLightsElement = hStaticLightsElement->hNextBrotherSLk;
         }
     }
     GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));

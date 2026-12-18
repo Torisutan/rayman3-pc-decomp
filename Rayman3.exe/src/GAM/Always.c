@@ -50,6 +50,16 @@ void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
     }
 }
 
+static __inline unsigned char fn_bStandardGameIsAlways(struct tdstStandardGame_* h_StdGame)
+{
+    return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_Always ? 1 : 0);
+}
+
+unsigned char fn_ucIsAnAlwaysObject(struct tdstEngineObject_* p_stEngineObject)
+{
+    return fn_bStandardGameIsAlways(p_stEngineObject->h_StandardGame);
+}
+
 unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_* p_stEngineObject)
 {
     struct tdstAlwaysModelList_* h_AlwaysModelChild;

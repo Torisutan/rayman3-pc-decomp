@@ -56,6 +56,22 @@ unsigned char fn_ucGetLinkingTypeInTransition(struct tdstTransition_* h_Transiti
     return h_Transition->ucLinkingType;
 }
 
+int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_TargetState)
+{
+    struct tdstProhibit_* p_stProhibit;
+    int i;
+    int max;
+
+    p_stProhibit = h_State->hForProhibitArray.hFirstElementSLk;
+    max = h_State->hForProhibitArray.lNumberOfElementsSLk;
+    for (i = 0; (p_stProhibit != NULL) && (i < max); p_stProhibit = p_stProhibit->hNextBrotherSLk, i++)
+    {
+        if (p_stProhibit->h_ProhibitedState == h_TargetState)
+            return 1;
+    }
+    return 0;
+}
+
 void fn_h_TmpStateFree(struct tdstState_* h_State)
 {
     extern void HMU_fn_vFree(void*, int);
