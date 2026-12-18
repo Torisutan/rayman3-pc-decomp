@@ -4811,6 +4811,18 @@
   "len": 34,
   "status": "EXACT"
  },
+ "004f9e90": {
+  "name": "fn_ucGetFieldShadowScaleX",
+  "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "004f9ed0": {
+  "name": "fn_ucGetFieldShadowScaleY",
+  "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
+  "len": 31,
+  "status": "EXACT"
+ },
  "004f9f10": {
   "name": "fn_ucGetFieldPosition",
   "src": "Rayman3.exe/src/AI/AIGame/Fields.c",

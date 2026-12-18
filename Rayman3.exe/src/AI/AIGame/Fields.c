@@ -41,6 +41,30 @@ unsigned char fn_ucGetFieldPrevComportReflex(struct HIE_tdstSuperObject_* hSuper
     return 1;
 }
 
+static __inline float fn_x3dDataGetShadowScaleXFromSO(struct HIE_tdstSuperObject_* _hSO)
+{
+    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX;
+}
+
+static __inline float fn_x3dDataGetShadowScaleYFromSO(struct HIE_tdstSuperObject_* _hSO)
+{
+    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY;
+}
+
+unsigned char fn_ucGetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleXFromSO(hSuperObjPerso);
+    p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
+unsigned char fn_ucGetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleYFromSO(hSuperObjPerso);
+    p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
 unsigned char fn_ucGetFieldPosition(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     ((int*)p_stGetSetParam)[0] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[0];
