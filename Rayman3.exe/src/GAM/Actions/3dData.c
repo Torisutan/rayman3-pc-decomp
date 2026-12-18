@@ -205,3 +205,54 @@ int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter)
 {
     return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
 }
+
+void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue)
+{
+    struct tdstSubAnim_* hSubAnimInFamily;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    struct tdst3dData_* h3dData;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+
+    for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+
+    hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn;
+    hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+    while (hSubAnimInUse != NULL)
+    {
+        if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
+        {
+            if (!bValue)
+                hSubAnimInUse->ulCustombit &= ~(1U << ulBitNumber);
+            else
+                hSubAnimInUse->ulCustombit |= 1U << ulBitNumber;
+        }
+        hSubAnimInUse = hNextSubAnimInUse;
+        hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+    }
+}
+
+int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber)
+{
+    struct tdstSubAnim_* hSubAnimInFamily;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    struct tdst3dData_* h3dData;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+
+    hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn;
+    hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+    while (hSubAnimInUse != NULL)
+    {
+        if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
+            return (hSubAnimInUse->ulCustombit & (1U << ulBitNumber)) != 0;
+        hSubAnimInUse = hNextSubAnimInUse;
+        hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+    }
+    return 0;
+}

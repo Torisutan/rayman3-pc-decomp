@@ -2003,6 +2003,18 @@
   "len": 53,
   "status": "EXACT"
  },
+ "00464750": {
+  "name": "fn_vSetCustombitSubAnim",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 97,
+  "status": "EXACT"
+ },
+ "004647c0": {
+  "name": "fn_bTestCustomBitSubAnim",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 81,
+  "status": "EXACT"
+ },
  "00464860": {
   "name": "fn_vRemoveAllSubAnimations",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",

@@ -65,7 +65,7 @@ unsigned char CINE_fn_bIsCinePlaying(struct CINE_tdstCine_* hCine);
 unsigned char fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter);
 int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition);
 int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter);
-int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber);
+int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber);
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
 int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
 struct tdst3dData_* fn_h_3dDataRealAlloc(void);
@@ -87,7 +87,7 @@ void fn_vAllocArrayOfElts3d(struct tdst3dData_* h_3dData, unsigned short _wNumbe
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData);
 void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter);
 void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
-void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
+void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
 void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
 
 #endif

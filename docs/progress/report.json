@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.6342,
+"fuzzyMatchPercent": 5.6423,
 "totalCode": "1198469",
-"matchedCode": "48669",
-"matchedCodePercent": 4.0609,
+"matchedCode": "48766",
+"matchedCodePercent": 4.069,
 "totalFunctions": 5430,
-"matchedFunctions": 648,
-"matchedFunctionsPercent": 11.9337,
+"matchedFunctions": 649,
+"matchedFunctionsPercent": 11.9521,
 "completeCode": "0",
 "totalUnits": 121,
 "completeUnits": 121
@@ -1528,13 +1528,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/3dData.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "976",
-"matchedCode": "976",
+"totalCode": "1073",
+"matchedCode": "1073",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "976"
+"completeCode": "1073"
 },
 "functions": [
 {
@@ -1590,6 +1590,12 @@
 "size": "53",
 "fuzzyMatchPercent": 100.0,
 "address": "4605008"
+},
+{
+"name": "fn_vSetCustombitSubAnim",
+"size": "97",
+"fuzzyMatchPercent": 100.0,
+"address": "4605776"
 },
 {
 "name": "fn_vRemoveAllSubAnimations",
@@ -5718,11 +5724,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.6399,
-"totalCode": "1149800",
+"fuzzyMatchPercent": 1.64,
+"totalCode": "1149703",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4782,
+"totalFunctions": 4781,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -16677,12 +16683,6 @@
 "size": "243",
 "fuzzyMatchPercent": 0.0,
 "address": "4605520"
-},
-{
-"name": "FUN_00464750",
-"size": "97",
-"fuzzyMatchPercent": 0.0,
-"address": "4605776"
 },
 {
 "name": "FUN_00464820",
