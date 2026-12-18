@@ -3587,6 +3587,12 @@
   "len": 7,
   "status": "EXACT"
  },
+ "004d9a30": {
+  "name": "fn_p_stR3GetValue",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 97,
+  "status": "EXACT"
+ },
  "004d9d00": {
   "name": "fn_p_stGetPersoAbsolutePosition",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
@@ -3653,6 +3659,18 @@
   "len": 170,
   "status": "EXACT"
  },
+ "004dc940": {
+  "name": "fn_p_stMiscFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 656,
+  "status": "EXACT"
+ },
+ "004dcc30": {
+  "name": "fn_p_stGameMaterialFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 229,
+  "status": "EXACT"
+ },
  "004dd1f0": {
   "name": "fn_p_stEvalRedOrGreenOrBlueOrAlpha",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
@@ -3689,10 +3707,46 @@
   "len": 81,
   "status": "EXACT"
  },
+ "004dd4f0": {
+  "name": "fn_p_st_MultiPlayerFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 130,
+  "status": "EXACT"
+ },
+ "004dd6e0": {
+  "name": "fn_p_st_RLIFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "004dd730": {
+  "name": "fn_p_st_PAD2_Function",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 356,
+  "status": "EXACT"
+ },
+ "004dd8a0": {
+  "name": "fn_p_st_TXT_Function",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 132,
+  "status": "EXACT"
+ },
+ "004dd930": {
+  "name": "fn_p_stSAV2SaveFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 234,
+  "status": "EXACT"
+ },
  "004dda20": {
   "name": "fn_p_stGetTransitionSectorIDFunction",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 41,
+  "status": "EXACT"
+ },
+ "004ddc20": {
+  "name": "fn_p_stMCFunc",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 31,
   "status": "EXACT"
  },
  "004ddcf0": {
@@ -4769,10 +4823,28 @@
   "len": 23,
   "status": "EXACT"
  },
+ "004f3d80": {
+  "name": "fn_p_stOptionGetHandleState",
+  "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
+  "len": 148,
+  "status": "EXACT"
+ },
+ "004f3e20": {
+  "name": "fn_p_stOptionGetTypeVolume",
+  "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
+  "len": 112,
+  "status": "EXACT"
+ },
  "004f3e90": {
   "name": "fn_p_stIsSoundPlaying",
   "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
   "len": 67,
+  "status": "EXACT"
+ },
+ "004f3ee0": {
+  "name": "fn_p_stMusicMarkerSlotControlFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
+  "len": 117,
   "status": "EXACT"
  },
  "004f4410": {
@@ -4787,6 +4859,12 @@
   "len": 190,
   "status": "EXACT"
  },
+ "004f45d0": {
+  "name": "CAM_fn_p_stGetCameraOfViewport",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 239,
+  "status": "EXACT"
+ },
  "004f47c0": {
   "name": "CAM_fn_p_stComputeCurrentTarget",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
@@ -4797,6 +4875,12 @@
   "name": "CAM_fn_p_stGetBestPos",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
   "len": 357,
+  "status": "EXACT"
+ },
+ "004f49e0": {
+  "name": "CAM_fn_p_stGetSetMirrorFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 166,
   "status": "EXACT"
  },
  "004f4c50": {

@@ -73,6 +73,33 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned int ulIndEnv;
+    struct tdstGetSetParam_ stParam;
+    enum tdeFuncId_ eFuncId;
+    unsigned int ulValue;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    ulValue = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulIndEnv = stParam.uDummy.uParam.ulValue;
+
+    switch (eFuncId)
+    {
+    case eFunc_R3GetScore:
+        ulValue = fn_ulR3GetEnvScoreWithRevisit(ulIndEnv);
+        break;
+    case eFunc_R3GetNbCage:
+        ulValue = fn_ulR3GetEnvNbCage(ulIndEnv);
+        break;
+    }
+
+    p_stValue->uDummy.uParam.ulValue = ulValue;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -341,6 +368,107 @@ struct tdstNodeInterpret_* fn_p_stListFunction(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stMiscFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct MAT_tdstTransformation_ stMatrix;
+    struct HIE_tdstSuperObject_* p_SuperObjPersoGenerated;
+    struct tdstEngineObject_* p_stEngineObject;
+    int lNbAlways;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    switch (eFuncId)
+    {
+    case eFunc_GetSubMapId:
+        p_stValue->uDummy.uParam.lValue = (fn_lGetSubMapNumber() & 0xFFFF0000) >> 16; p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    case eFunc_GetGlobalCounter:
+        p_stValue->uDummy.uParam.lValue = g_stEngineStructure.ucLevelGlobalCounter;
+        p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    case eFunc_CountGeneratedObjects:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lNbAlways = fn_ulGetNumberOfAlwaysBelongingToMe(fn_h_StandardGameGetSuperObject(p_stValue->uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        p_stValue->uDummy.uParam.lValue = lNbAlways; p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    case eFunc_CastIntegerToChannel:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stValue->eType = E_vt_Module;
+        return p_stTree;
+    case eFunc_GenerateObject:
+        p_SuperObjPersoGenerated = NULL;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stEngineObject = p_stValue->uDummy.uParam.p_stEngObjValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        if (p_stEngineObject)
+        {
+            if (fn_ucIsAnAlwaysModel(p_stEngineObject))
+            {
+                int otModel = p_stEngineObject->h_StandardGame->otObjectModelType;
+                MAT_fn_vSetIdentity(&stMatrix);
+                if (stMatrix.eType == MAT_eTransform_Identity) stMatrix.eType = MAT_eTransform_Translation; MAT_M_vSetTranslation(&stMatrix.stTransformMatrix.stCol_3, &p_stValue->uDummy.uParam.stVectorValue); stMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
+                p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otModel, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
+            }
+        }
+        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPersoGenerated == NULL) ? NULL : ((p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter);
+        p_stValue->eType = E_vt_Perso;
+        return p_stTree;
+    default:
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned short xMask;
+    struct GMT_tdstCollideMaterial_* hMaterialCollide;
+    struct tdstBrain_* hBrain;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct DNM_stReport* p_stDynamReport;
+    struct GMT_tdstGameMaterial_* hGameMaterial;
+    enum tdeFuncId_ eFuncId;
+
+    hGameMaterial = (struct GMT_tdstGameMaterial_*)0xcdcdcdcd;
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eFuncId)
+    {
+    case eFunc_GetLastTraversedMaterialType:
+    case eFunc_GetLastTraversedMaterial:
+        hBrain = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain; if (hBrain)
+        {
+            hGameMaterial = hBrain->hLastCollidedGoThroughMaterial;
+            if (GMT_fn_b_ulIsValid(hGameMaterial))
+            {
+                if (eFuncId == eFunc_GetLastTraversedMaterialType)
+                {
+                    hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
+                    xMask = 0;
+                    if ((int)hMaterialCollide != -1)
+                        xMask = GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
+                    p_stValue->uDummy.uParam.ulValue = xMask; p_stValue->eType = E_vt_Mask;
+                }
+            }
+            else
+            {
+                p_stValue->uDummy.uParam.lValue = 0;
+            }
+            p_stValue->eType = E_vt_Mask;
+        }
+        return p_stTree;
+    case eFunc_GetCurrentCollidedGMT:
+        p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso); if (p_stDynamReport)
+            hGameMaterial = p_stDynamReport->m_stGround.hCollidedMaterial;
+        break;
+    default:
+        break;
+    }
+    p_stValue->uDummy.uParam.lValue = (int)hGameMaterial;
+    p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -432,9 +560,192 @@ void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj)
             fn_vReinitActors(hChild);
 }
 
+struct tdstNodeInterpret_* fn_p_st_MultiPlayerFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_MP_GetNumberOfPlayers:
+        p_stValue->uDummy.uParam.ulValue = GAM_MultiVP_fn_ucGetNumberOfPlayers();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_MP_GetMaxNumberOfPlayers:
+        p_stValue->uDummy.uParam.ulValue = GAM_MultiVP_fn_ucGetMaxNumberOfPlayers();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_MP_GetViewPortOfPlayer:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_stValue->uDummy.uParam.ulValue = GAM_MultiVP_fn_vGetViewPortFromPlayer(fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_RLIFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    char* pszString;
+    struct tdstGetSetParam_ stParam;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_GetRLITableIndex:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        pszString = fn_szGetStringFromTextOrStringParam(&stParam);
+        p_stValue->uDummy.uParam.ulValue = IPO_fn_ucGetRLITableIndex(pszString);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_PAD2_Function(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct MTH3D_tdstVector_ stVector;
+    unsigned char ucPadNumber;
+    struct tdstGetSetParam_ stParam;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucPadNumber = stParam.uDummy.uParam.ucValue;
+    if (ucPadNumber > 15)
+        ucPadNumber = 0;
+
+    switch (eFuncId)
+    {
+    case eFunc_PAD2_GetGlobalVector:
+        IPT_fn_vGetGlobalVectorForPadNumber(ucPadNumber, &stVector);
+        *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&stVector.xZ;
+        p_stValue->eType = E_vt_Vector;
+        break;
+    case eFunc_PAD2_GetHorizontalAxis:
+        p_stValue->uDummy.uParam.lValue = IPT_fn_vGetHAxisForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_PAD2_GetVerticalAxis:
+        p_stValue->uDummy.uParam.lValue = IPT_fn_wGetVAxisForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_PAD2_GetAnalogForce:
+        p_stValue->uDummy.uParam.xValue = IPT_fn_xGetAnalogForceForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetTrueAnalogForce:
+        p_stValue->uDummy.uParam.xValue = IPT_fn_xGetTrueAnalogForceForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetRotationAngle:
+        p_stValue->uDummy.uParam.xValue = IPT_fn_xGetRotationAngleForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetPadSector:
+        p_stValue->uDummy.uParam.lValue = IPT_fn_xGetSectorForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_TXT_Function(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    char* pszString;
+    long lNumberOfLines;
+    char* pszTempString;
+    struct tdstGetSetParam_ stParam;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    lNumberOfLines = 0;
+
+    switch (eFuncId)
+    {
+    case eFunc_TXT_GetNumberOfLines:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        pszString = fn_szGetStringFromTextOrStringParam(&stParam);
+        pszTempString = pszString;
+        while (pszTempString != NULL)
+        {
+            pszTempString = strstr(pszTempString, "\\l");
+            if (pszTempString != NULL)
+            {
+                lNumberOfLines++;
+                pszTempString += strlen("\\l");
+                if ((unsigned int)(pszTempString - pszString) >= strlen(pszString))
+                    pszTempString = NULL;
+            }
+        }
+        p_stValue->uDummy.uParam.lValue = lNumberOfLines + 1;
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSAV2SaveFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    char* p_szElementName;
+    struct tdstGetSetParam_ stParam;
+    int lIndex;
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    p_szElementName = NULL;
+    if (eFuncId != eProc_SAV2_GetNumberOfExistingSave)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_szElementName = fn_szGetStringFromTextOrStringParam(&stParam);
+    }
+    switch (eFuncId)
+    {
+    case eProc_SAV2_GetValue:
+        SAV2_fn_xGetASingleValue(p_szElementName, p_stValue);
+        SAV2_fn_vDeletePipelineElement(p_szElementName);
+        break;
+    case eProc_SAV2_GetValueIndex:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lIndex = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+        SAV2_fn_xGetAValueAtIndex(p_szElementName, lIndex, p_stValue);
+        break;
+    case eProc_SAV2_GetTimeSaveGame:
+        break;
+    case eProc_SAV2_GetDateSaveGame:
+        break;
+    case eProc_SAV2_GetNumberOfExistingSave:
+        p_stValue->uDummy.uParam.ulValue = SAV2_fn_ucGetNumberOfExistingSave();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetTransitionSectorIDFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.lValue = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->hLinkedObject.p_stSector->xTransition; p_stValue->eType = (enum tdeVariableType_)6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMCFunc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_GetLastSaveGameOperationResult:
+        p_stValue->uDummy.uParam.lValue = 0;
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
     return p_stTree;
 }
 

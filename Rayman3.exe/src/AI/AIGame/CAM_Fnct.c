@@ -76,6 +76,26 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stGetCameraOfViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+    switch (eFuncId)
+    {
+    case eFct_Cam_GetCameraOfViewport:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue) == 0 ? 0 : (CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        return p_stTree;
+    case eFct_Cam_GetMainCamera:
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : (CAM_fn_hGetActiveCamera(0)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(0)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(0x27, 0);
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct DNM_stParsingDatas* p_stParsingDatas;
@@ -137,5 +157,37 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     stStruct.hCineinfo->eState = 0;
     ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&stVec)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&stVec)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&stVec)[2];
     p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    unsigned char bValue;
+    struct tdstCineinfo_* hCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+
+    eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    switch (eFuncId)
+    {
+    case eFct_Cam_SetMirrorFlag:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        bValue = p_stValue->uDummy.uParam.ucValue;
+        CAM_fn_vSetMirrorFlag(hCineinfo, bValue);
+        p_stValue->uDummy.uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+
+        p_stValue->uDummy.uParam.ucValue = bValue; return p_stTree;
+
+    case eFct_Cam_GetMirrorFlag:
+        bValue = CAM_fn_bGetMirrorFlag(hCineinfo);
+        p_stValue->uDummy.uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
+
     return p_stTree;
 }
