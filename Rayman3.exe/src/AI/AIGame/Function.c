@@ -147,7 +147,7 @@ struct tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(struct HIE_tdstSuperObje
     }
     else
     {
-        *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = 0; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = 0; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = 0; p_stValue->eType = E_vt_Vector;
+        MTH3D_M_vNullVector(&p_stValue->uDummy.uParam.stVectorValue); p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
 }

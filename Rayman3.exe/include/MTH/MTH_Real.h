@@ -12,6 +12,7 @@ __inline int MTH_M_xRealToLong(float _xValue)
 
 typedef float MTH_tdxReal;
 
+#define MTH_C_ZERO              (float)  0.0
 #define MTH_M_xAdd( A, B) \
                 ((A) + (B))
 #define MTH_M_xSub( A, B) \

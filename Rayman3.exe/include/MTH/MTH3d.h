@@ -23,6 +23,8 @@ struct MTH3D_tdstMatrix_ {
       ((unsigned long *) (VectDest))[2] = ((unsigned long *) (VectA))[2]; \
     }
 
+#define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
+
 #define MTH3D_M_vAddVector( VectDest, VectA, VectB) \
         {       (VectDest)->xX = MTH_M_xAdd((VectA)->xX, (VectB)->xX); \
                 (VectDest)->xY = MTH_M_xAdd((VectA)->xY, (VectB)->xY); \

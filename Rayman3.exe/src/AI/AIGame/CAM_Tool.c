@@ -155,7 +155,7 @@ __inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_*
 
     if (_p_stMove)
     {
-        *(int*)&_p_stMove->xX = 0; *(int*)&_p_stMove->xY = 0; *(int*)&_p_stMove->xZ = 0;
+        MTH3D_M_vNullVector(_p_stMove);
     }
 
     return 0;
