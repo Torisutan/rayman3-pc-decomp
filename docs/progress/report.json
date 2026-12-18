@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.6423,
+"fuzzyMatchPercent": 5.706,
 "totalCode": "1198469",
-"matchedCode": "48766",
-"matchedCodePercent": 4.069,
+"matchedCode": "49562",
+"matchedCodePercent": 4.1354,
 "totalFunctions": 5430,
-"matchedFunctions": 649,
-"matchedFunctionsPercent": 11.9521,
+"matchedFunctions": 653,
+"matchedFunctionsPercent": 12.0258,
 "completeCode": "0",
 "totalUnits": 121,
 "completeUnits": 121
@@ -1528,13 +1528,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/3dData.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1073",
-"matchedCode": "1073",
+"totalCode": "1869",
+"matchedCode": "1869",
 "matchedCodePercent": 100.0,
-"totalFunctions": 12,
-"matchedFunctions": 12,
+"totalFunctions": 16,
+"matchedFunctions": 16,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1073"
+"completeCode": "1869"
 },
 "functions": [
 {
@@ -1592,16 +1592,40 @@
 "address": "4605008"
 },
 {
+"name": "fn_vAddSubAnimation",
+"size": "437",
+"fuzzyMatchPercent": 100.0,
+"address": "4605072"
+},
+{
+"name": "fn_vRemoveSubAnimation",
+"size": "243",
+"fuzzyMatchPercent": 100.0,
+"address": "4605520"
+},
+{
 "name": "fn_vSetCustombitSubAnim",
 "size": "97",
 "fuzzyMatchPercent": 100.0,
 "address": "4605776"
 },
 {
+"name": "fn_bTestSubAnim",
+"size": "58",
+"fuzzyMatchPercent": 100.0,
+"address": "4605984"
+},
+{
 "name": "fn_vRemoveAllSubAnimations",
 "size": "179",
 "fuzzyMatchPercent": 100.0,
 "address": "4606048"
+},
+{
+"name": "fn_vStopSubAnimationAtEnd",
+"size": "58",
+"fuzzyMatchPercent": 100.0,
+"address": "4606240"
 },
 {
 "name": "fn_bSubAnimRunning",
@@ -5724,11 +5748,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.64,
-"totalCode": "1149703",
+"fuzzyMatchPercent": 1.6383,
+"totalCode": "1148907",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4781,
+"totalFunctions": 4777,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -16671,30 +16695,6 @@
 "size": "54",
 "fuzzyMatchPercent": 0.0,
 "address": "4604704"
-},
-{
-"name": "FUN_00464490",
-"size": "437",
-"fuzzyMatchPercent": 0.0,
-"address": "4605072"
-},
-{
-"name": "FUN_00464650",
-"size": "243",
-"fuzzyMatchPercent": 0.0,
-"address": "4605520"
-},
-{
-"name": "FUN_00464820",
-"size": "58",
-"fuzzyMatchPercent": 28.8462,
-"address": "4605984"
-},
-{
-"name": "FUN_00464920",
-"size": "58",
-"fuzzyMatchPercent": 26.9231,
-"address": "4606240"
 },
 {
 "name": "FUN_00464a20",

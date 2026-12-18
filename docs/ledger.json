@@ -2003,6 +2003,18 @@
   "len": 53,
   "status": "EXACT"
  },
+ "00464490": {
+  "name": "fn_vAddSubAnimation",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 437,
+  "status": "EXACT"
+ },
+ "00464650": {
+  "name": "fn_vRemoveSubAnimation",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 243,
+  "status": "EXACT"
+ },
  "00464750": {
   "name": "fn_vSetCustombitSubAnim",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
@@ -2015,10 +2027,22 @@
   "len": 81,
   "status": "EXACT"
  },
+ "00464820": {
+  "name": "fn_bTestSubAnim",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 58,
+  "status": "EXACT"
+ },
  "00464860": {
   "name": "fn_vRemoveAllSubAnimations",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 179,
+  "status": "EXACT"
+ },
+ "00464920": {
+  "name": "fn_vStopSubAnimationAtEnd",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 58,
   "status": "EXACT"
  },
  "00464960": {

@@ -171,6 +171,23 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
     h_3dData->wSizeOfArrayOfElts3d = 0;
 }
 
+int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdst3dData_* h3dData;
+    struct tdstSubAnim_* hSubAnimInFamily;
+    struct tdstSubAnimInUse_* param0;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+    for (param0 = h3dData->hForSubAnimInUseArray.hFirstElementDyn; param0; param0 = param0->hNextBrotherDyn)
+    {
+        if (param0->p_stTheSubAnim == hSubAnimInFamily)
+            return 1;
+    }
+    return 0;
+}
+
 void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
 {
     struct tdstSubAnimInUse_* hNextSubAnimInUse;
@@ -201,9 +218,152 @@ void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
     }
 }
 
+void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnim_* param0;
+    struct tdst3dData_* h3dData;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0, param0 = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, param0 = param0->hNextBrotherSLk);
+    for (hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
+    {
+        if (hSubAnimInUse->p_stTheSubAnim == param0)
+        {
+            hSubAnimInUse->ulLoop = 1;
+            break;
+        }
+    }
+}
+
 int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter)
 {
     return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
+}
+
+void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame)
+{
+    struct tdst3dData_* h3dData;
+    struct tdstSubAnimInUse_* hNewSubAnimInUse;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnim_* hSubAnimInFamily;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    fn_vPushAllocModeAccordingToObject(_hCharacter);
+    if (fn_bTestSubAnim(_hCharacter, ulNumberOfSubAnim) == 1)
+    {
+        for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+        for (hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
+        {
+            if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
+            {
+                if (xFrame > (float)(unsigned int)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
+                    xFrame = (float)(hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames - 1);
+                if (xFrame < 0.0f)
+                    xFrame = 0.0f;
+                hSubAnimInUse->xFrameNumber = xFrame;
+                hSubAnimInUse->bStop = bStop;
+                hSubAnimInUse->ulLoop = ulLoop;
+                hSubAnimInUse->ulStartFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+                fn_vInitAllSubEvents(_hCharacter, hSubAnimInUse);
+                break;
+            }
+        }
+    }
+    else
+    {
+        for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+        if (hSubAnimInFamily)
+        {
+            hNewSubAnimInUse = (struct tdstSubAnimInUse_*)HMU_fn_p_vMalloc(sizeof(struct tdstSubAnimInUse_), 1);
+            hNewSubAnimInUse->p_stTheSubAnim = hSubAnimInFamily;
+            hNewSubAnimInUse->ulCustombit = 0;
+            if (xFrame > (float)(unsigned int)hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
+                xFrame = (float)(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames - 1);
+            if (xFrame < 0.0f)
+                xFrame = 0.0f;
+            hNewSubAnimInUse->xFrameNumber = xFrame;
+            hNewSubAnimInUse->bStop = bStop;
+            hNewSubAnimInUse->ulLoop = ulLoop;
+            hNewSubAnimInUse->bMerge = bMerge;
+            hNewSubAnimInUse->ulStartFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+            fn_vInitAllSubEvents(_hCharacter, hNewSubAnimInUse);
+            hNewSubAnimInUse->hNextBrotherDyn = NULL;
+            hNewSubAnimInUse->hPrevBrotherDyn = NULL;
+            hNewSubAnimInUse->hFatherDyn = NULL;
+            if (hNewSubAnimInUse->hNextBrotherDyn)
+                hNewSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hNewSubAnimInUse->hPrevBrotherDyn;
+            if (hNewSubAnimInUse->hPrevBrotherDyn)
+                hNewSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hNewSubAnimInUse->hNextBrotherDyn;
+            if (hNewSubAnimInUse->hFatherDyn)
+            {
+                hNewSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
+                if (hNewSubAnimInUse->hFatherDyn->hFirstElementDyn == hNewSubAnimInUse)
+                    hNewSubAnimInUse->hFatherDyn->hFirstElementDyn = hNewSubAnimInUse->hNextBrotherDyn;
+                if (hNewSubAnimInUse->hFatherDyn->hLastElementDyn == hNewSubAnimInUse)
+                    hNewSubAnimInUse->hFatherDyn->hLastElementDyn = hNewSubAnimInUse->hPrevBrotherDyn;
+            }
+            hNewSubAnimInUse->hNextBrotherDyn = NULL;
+            hNewSubAnimInUse->hPrevBrotherDyn = NULL;
+            hNewSubAnimInUse->hFatherDyn = NULL;
+            hNewSubAnimInUse->hNextBrotherDyn = NULL;
+            hNewSubAnimInUse->hPrevBrotherDyn = h3dData->hForSubAnimInUseArray.hLastElementDyn;
+            hNewSubAnimInUse->hFatherDyn = &h3dData->hForSubAnimInUseArray;
+            if (h3dData->hForSubAnimInUseArray.hFirstElementDyn == NULL)
+                h3dData->hForSubAnimInUseArray.hFirstElementDyn = hNewSubAnimInUse;
+            else
+                h3dData->hForSubAnimInUseArray.hLastElementDyn->hNextBrotherDyn = hNewSubAnimInUse;
+            h3dData->hForSubAnimInUseArray.hLastElementDyn = hNewSubAnimInUse;
+            h3dData->hForSubAnimInUseArray.lNumberOfElementsDyn++;
+        }
+    }
+    GAM_fn_vPopAllocMode();
+}
+
+void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnim_* hSubAnimInFamily;
+    struct tdst3dData_* h3dData;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    if (ulNumberOfSubAnim < (unsigned int)h3dData->h_Family->hForSubAnimArray.lNumberOfElementsSLk)
+    {
+        fn_vPushAllocModeAccordingToObject(_hCharacter);
+        for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+        for (hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn,
+             hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+             hSubAnimInUse;
+             hSubAnimInUse = hNextSubAnimInUse, hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
+        {
+            if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
+            {
+                if (hSubAnimInUse->hNextBrotherDyn)
+                    hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn;
+                if (hSubAnimInUse->hPrevBrotherDyn)
+                    hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn;
+                if (hSubAnimInUse->hFatherDyn)
+                {
+                    hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
+                    if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse)
+                        hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn;
+                    if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse)
+                        hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn;
+                }
+                hSubAnimInUse->hNextBrotherDyn = NULL;
+                hSubAnimInUse->hPrevBrotherDyn = NULL;
+                hSubAnimInUse->hFatherDyn = NULL;
+                fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
+                HMU_fn_vFree((void**)&hSubAnimInUse, 1);
+                break;
+            }
+        }
+        GAM_fn_vPopAllocMode();
+    }
 }
 
 void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue)

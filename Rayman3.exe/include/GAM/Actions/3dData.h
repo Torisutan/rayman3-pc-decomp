@@ -66,8 +66,8 @@ unsigned char fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter
 int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition);
 int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter);
 int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber);
-int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
-int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
+int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
+int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 struct tdst3dData_* fn_h_3dDataRealAlloc(void);
 unsigned int fn_ul3dDataSizeOf(void);
 void fn_v3dDataCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
@@ -82,12 +82,12 @@ void fn_v3dDataSetGlobalAccelerationFactor(float fFactor);
 void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 void fn_v3dDataSetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, int _bSet, struct MAT_tdstTransformation_* _p_stPosition);
 void fn_v3dDataUpdateBrainCounter(struct HIE_tdstSuperObject_* _hCharacter);
-void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame);
+void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame);
 void fn_vAllocArrayOfElts3d(struct tdst3dData_* h_3dData, unsigned short _wNumberOfElts3d);
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData);
 void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter);
-void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
+void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
-void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, unsigned int ulNumberOfSubAnim);
+void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
 #endif
