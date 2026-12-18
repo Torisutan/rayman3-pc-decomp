@@ -545,6 +545,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "0044ea00": {
+  "name": "fn_hGetObjectsTableOfFamilyByIndex",
+  "src": "Rayman3.exe/src/GAM/Family.c",
+  "len": 28,
+  "status": "EXACT"
+ },
  "0044ea20": {
   "name": "fn_bGetFamilyProperty",
   "src": "Rayman3.exe/src/GAM/Family.c",
@@ -2049,6 +2055,12 @@
   "name": "fn_bSubAnimRunning",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
   "len": 23,
+  "status": "EXACT"
+ },
+ "00464980": {
+  "name": "fn_bTestSubAnimNearEnd",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 158,
   "status": "EXACT"
  },
  "004653f0": {

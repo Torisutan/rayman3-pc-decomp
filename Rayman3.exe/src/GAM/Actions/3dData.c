@@ -416,3 +416,24 @@ int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNu
     }
     return 0;
 }
+
+int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnim_* hSubAnimInFamily;
+    int i;
+
+    for (i = 0, hSubAnimInFamily = _hCharacter->hLinkedObject.p_stCharacter->h_3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+    for (hSubAnimInUse = _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
+    {
+        if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
+        {
+            if (((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - hSubAnimInUse->ulStartFrame) / 1000.0f)
+                * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
+                > (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
+                return 1;
+            return 0;
+        }
+    }
+    return 0;
+}

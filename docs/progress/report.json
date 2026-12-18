@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.706,
+"fuzzyMatchPercent": 5.7084,
 "totalCode": "1198469",
-"matchedCode": "49562",
-"matchedCodePercent": 4.1354,
+"matchedCode": "49590",
+"matchedCodePercent": 4.1378,
 "totalFunctions": 5430,
-"matchedFunctions": 653,
-"matchedFunctionsPercent": 12.0258,
+"matchedFunctions": 654,
+"matchedFunctionsPercent": 12.0442,
 "completeCode": "0",
 "totalUnits": 121,
 "completeUnits": 121
@@ -2812,13 +2812,13 @@
 "name": "Rayman3.exe/src/GAM/Family.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "131",
-"matchedCode": "131",
+"totalCode": "159",
+"matchedCode": "159",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "131"
+"completeCode": "159"
 },
 "functions": [
 {
@@ -2832,6 +2832,12 @@
 "size": "8",
 "fuzzyMatchPercent": 100.0,
 "address": "4516336"
+},
+{
+"name": "fn_hGetObjectsTableOfFamilyByIndex",
+"size": "28",
+"fuzzyMatchPercent": 100.0,
+"address": "4516352"
 },
 {
 "name": "fn_bGetFamilyProperty",
@@ -5748,11 +5754,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.6383,
-"totalCode": "1148907",
+"fuzzyMatchPercent": 1.6384,
+"totalCode": "1148879",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4777,
+"totalFunctions": 4776,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -14823,12 +14829,6 @@
 "size": "11",
 "fuzzyMatchPercent": 0.0,
 "address": "4516080"
-},
-{
-"name": "FUN_0044ea00",
-"size": "28",
-"fuzzyMatchPercent": 0.0,
-"address": "4516352"
 },
 {
 "name": "FUN_0044ea30",
