@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.6104,
+"fuzzyMatchPercent": 8.6133,
 "totalCode": "1235285",
-"matchedCode": "88868",
-"matchedCodePercent": 7.1941,
+"matchedCode": "88934",
+"matchedCodePercent": 7.1995,
 "totalFunctions": 5878,
-"matchedFunctions": 1123,
-"matchedFunctionsPercent": 19.1051,
+"matchedFunctions": 1126,
+"matchedFunctionsPercent": 19.1562,
 "completeCode": "0",
 "totalUnits": 141,
 "completeUnits": 141
@@ -7210,13 +7210,13 @@
 "name": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "6",
-"matchedCode": "6",
+"totalCode": "72",
+"matchedCode": "72",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "6"
+"completeCode": "72"
 },
 "functions": [
 {
@@ -7224,6 +7224,24 @@
 "size": "6",
 "fuzzyMatchPercent": 100.0,
 "address": "4830048"
+},
+{
+"name": "HMU_fn_vCreateCriticalSection",
+"size": "28",
+"fuzzyMatchPercent": 100.0,
+"address": "4831536"
+},
+{
+"name": "HMU_fn_vEnterCriticalSection",
+"size": "26",
+"fuzzyMatchPercent": 100.0,
+"address": "4831568"
+},
+{
+"name": "HMU_fn_vLeaveCriticalSection",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "4831600"
 }
 ]
 },
@@ -8868,11 +8886,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.526,
-"totalCode": "1146417",
+"fuzzyMatchPercent": 1.5235,
+"totalCode": "1146351",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4755,
+"totalFunctions": 4752,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -23631,24 +23649,6 @@
 "size": "178",
 "fuzzyMatchPercent": 0.0,
 "address": "4829856"
-},
-{
-"name": "FUN_0049b930",
-"size": "28",
-"fuzzyMatchPercent": 70.0,
-"address": "4831536"
-},
-{
-"name": "FUN_0049b950",
-"size": "26",
-"fuzzyMatchPercent": 0.0,
-"address": "4831568"
-},
-{
-"name": "FUN_0049b970",
-"size": "12",
-"fuzzyMatchPercent": 83.3333,
-"address": "4831600"
 },
 {
 "name": "FUN_0049b980",

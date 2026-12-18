@@ -2639,6 +2639,24 @@
   "len": 20,
   "status": "EXACT"
  },
+ "0049b930": {
+  "name": "HMU_fn_vCreateCriticalSection",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "0049b950": {
+  "name": "HMU_fn_vEnterCriticalSection",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "0049b970": {
+  "name": "HMU_fn_vLeaveCriticalSection",
+  "src": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "0049d460": {
   "name": "PLD_szFixName",
   "src": "Rayman3.exe/src/PLD/pld_path.c",

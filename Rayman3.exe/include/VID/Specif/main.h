@@ -9,15 +9,8 @@ extern int defaultTh;
 extern int g_start_it;
 extern int videoDecTh;
 
-int CreateThread(struct ThreadParam* param);
-int DeleteThread(int th);
 void ErrMessage(char* message);
 int GAM_fn_iGetCurrentLanguageNb(void);
-int GetThreadId(void);
-int ReferThreadStatus(int tid, struct ThreadParam* info);
-int RotateThreadReadyQueue(int prio);
-int StartThread(int th, void* arg);
-int TerminateThread(int th);
 void defMain(void);
 void fn_vAllocBuffers64(void);
 void initAll(char* bsfilename, float fVolume);

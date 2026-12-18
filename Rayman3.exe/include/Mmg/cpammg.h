@@ -1,20 +1,19 @@
 #ifndef __MMG_CPAMMG_H__
 #define __MMG_CPAMMG_H__
 
+#include <windows.h>
 #include <stddef.h>
 #include <stdlib.h>
 
-#include "RND/RND_Main.h"
 #include "acp_base.h"
 
 struct DNM_stDynamics;
 struct MTH3D_tdstVector_;
-struct _stCriticalSection;
 
 extern unsigned char g_ucMmgModuleId;
 extern unsigned char g_ucErmNbOfModule;
 extern unsigned char Mmg_g_bAllocationError;
-extern struct _stCriticalSection g_MmgCriticalSection;
+extern CRITICAL_SECTION g_MmgCriticalSection;
 extern unsigned char g_a_ucBlocksNbInModule[255];
 extern int g_d_stCurrentModeInfo;
 
@@ -28,8 +27,6 @@ void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModule
 void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_vBeginAdr);
 void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb);
 void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
-void PS2_fn_vEnterCriticalSection(struct _stCriticalSection* p_stCS);
-void PS2_fn_vLeaveCriticalSection(struct _stCriticalSection* p_stCS);
 unsigned __int64* fn_p_vDynAlloc(unsigned int ulSize);
 void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
 void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);

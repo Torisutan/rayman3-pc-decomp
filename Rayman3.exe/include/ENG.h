@@ -9,6 +9,12 @@ struct _sceDmaTag {
     unsigned int p[2];
 };
 
+struct _stCriticalSection {
+    int Sid;
+    int OwnerThreadId;
+    int ReentrancyCount;
+};
+
 struct tagGLArrayInfo {
     int size;
     unsigned int type;
