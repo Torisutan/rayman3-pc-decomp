@@ -725,6 +725,12 @@
   "len": 24,
   "status": "EXACT"
  },
+ "004516e0": {
+  "name": "fn_hGetDebugCamera",
+  "src": "Rayman3.exe/src/GAM/ToolCam.c",
+  "len": 67,
+  "status": "EXACT"
+ },
  "00452300": {
   "name": "fn_vReputCharacterSuperObjectAtTheWorld",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
