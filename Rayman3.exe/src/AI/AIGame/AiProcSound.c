@@ -340,6 +340,51 @@ struct tdstNodeInterpret_* fn_p_stSetPrevMusicFadeOut(struct HIE_tdstSuperObject
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stSetRollOffDistances(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstMSSound_* h_MSSound;
+    struct _RollOffParam st_RollOff;
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    float xSatur;
+    float xBackGround;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xSatur = (stParam.eType == 8) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xBackGround = (stParam.eType == 8) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
+
+    st_RollOff.rDistSatur = (int)(65536.0f * xSatur);
+    st_RollOff.rDistBackGround = (int)(65536.0f * xBackGround);
+
+    switch (eProcedureId)
+    {
+    case eProc_SND_SetRollOffDistances:
+        {
+            struct HIE_tdstSuperObject_* h_UltraAbleObject;
+
+            fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+            h_MSSound = h_UltraAbleObject->hLinkedObject.p_stCharacter->h_MSSound;
+            if (h_MSSound != NULL)
+            {
+                fn_vMSSoundSetSaturationDistance(h_MSSound, st_RollOff.rDistSatur);
+                fn_vMSSoundSetBackGroundDistance(h_MSSound, st_RollOff.rDistBackGround);
+            }
+        }
+        break;
+    case eProc_SND_SetDefaultRollOffDistances:
+        SND_fn_vSetDefaultRollOff(&st_RollOff);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSaveCurrentSoundRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     union _SND_tduRefEvt u_RefEvt;

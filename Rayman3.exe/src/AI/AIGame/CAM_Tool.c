@@ -161,6 +161,23 @@ __inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_*
     return 0;
 }
 
+void CAM_memcpy(void* dest, void* src, int size)
+{
+    register int* psrc = (int*)src;
+    register int* pdest = (int*)dest;
+    register int lsize = size;
+    while (lsize >= 4)
+    {
+        *pdest++ = *psrc++;
+        lsize -= 4;
+    }
+    while (lsize)
+    {
+        *((char*)pdest++) = *((char*)psrc++);
+        lsize--;
+    }
+}
+
 void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
 {
     if (_lTypeOfChange == 1)

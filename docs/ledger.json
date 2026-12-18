@@ -2999,6 +2999,12 @@
   "len": 46,
   "status": "EXACT"
  },
+ "004b9760": {
+  "name": "fn_p_stSetRollOffDistances",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 257,
+  "status": "EXACT"
+ },
  "004b9870": {
   "name": "fn_p_stSaveCurrentSoundRequest",
   "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
@@ -3513,6 +3519,12 @@
   "name": "WPG_fn_lChangeArcCapabilities",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 36,
+  "status": "EXACT"
+ },
+ "004ceec0": {
+  "name": "CAM_memcpy",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 68,
   "status": "EXACT"
  },
  "004cef10": {
