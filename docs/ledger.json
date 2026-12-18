@@ -503,6 +503,12 @@
   "len": 43,
   "status": "EXACT"
  },
+ "004483e0": {
+  "name": "fn_bRetObjectRollOffNull",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 21,
+  "status": "EXACT"
+ },
  "004484f0": {
   "name": "fn_s32ObjectTypeAnimationX",
   "src": "Rayman3.exe/src/GAM/Micros.c",

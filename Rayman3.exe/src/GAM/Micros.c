@@ -85,6 +85,18 @@ int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
     return 1;
 }
 
+int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff)
+{
+    int b_Answer = 0;
+    if (pst_RollOff != NULL)
+    {
+        pst_RollOff->rDistBackGround = 0;
+        pst_RollOff->rDistSatur = 0;
+        b_Answer = 1;
+    }
+    return b_Answer;
+}
+
 struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
 {
     struct HIE_tdstSuperObject_* h_Object;
