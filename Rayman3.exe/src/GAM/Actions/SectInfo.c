@@ -127,6 +127,20 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
+static __inline void* HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    return _hSprObj->hLinkedObject.p_stCharacter;
+}
+
+void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter)
+{
+    SECT_fn_vIsolateCharListNode(((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo->hNodeInSector);
+    if (((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_MSLight)
+    {
+        SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_MSLight));
+    }
+}
+
 struct HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo)
 {
     return h_SectInfo->hCurrentSector;

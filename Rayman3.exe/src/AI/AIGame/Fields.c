@@ -56,6 +56,11 @@ static __inline void fn_v3dDataSetShadowScaleXInSO(struct HIE_tdstSuperObject_* 
     _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX = _xScaleX;
 }
 
+static __inline void fn_v3dDataSetShadowScaleYInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleY)
+{
+    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY = _xScaleY;
+}
+
 unsigned char fn_ucGetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleXFromSO(hSuperObjPerso);
@@ -73,6 +78,12 @@ unsigned char fn_ucGetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPe
 {
     p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleYFromSO(hSuperObjPerso);
     p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
+unsigned char fn_ucSetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_v3dDataSetShadowScaleYInSO(hSuperObjPerso, p_stGetSetParam->uDummy.uParam.xValue);
     return 1;
 }
 

@@ -1139,6 +1139,12 @@
   "len": 94,
   "status": "EXACT"
  },
+ "0045e370": {
+  "name": "fn_vRemoveObjectInSectorList",
+  "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
+  "len": 55,
+  "status": "EXACT"
+ },
  "0045e3b0": {
   "name": "GAM_fn_hGetCurrentSector",
   "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
@@ -5055,6 +5061,12 @@
   "name": "fn_ucGetFieldShadowScaleY",
   "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "004f9ef0": {
+  "name": "fn_ucSetFieldShadowScaleY",
+  "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
+  "len": 24,
   "status": "EXACT"
  },
  "004f9f10": {
