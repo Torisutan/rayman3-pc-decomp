@@ -3695,6 +3695,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "004de6b0": {
+  "name": "WP_fnb_WayPoint_IsDynamic",
+  "src": "Rayman3.exe/src/AI/AIBase/WPWayPt.c",
+  "len": 15,
+  "status": "EXACT"
+ },
  "004de6c0": {
   "name": "WP_fnv_WayPoint_ComputeLocation",
   "src": "Rayman3.exe/src/AI/AIBase/WPWayPt.c",
@@ -5039,6 +5045,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004f9eb0": {
+  "name": "fn_ucSetFieldShadowScaleX",
+  "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
+  "len": 24,
+  "status": "EXACT"
+ },
  "004f9ed0": {
   "name": "fn_ucGetFieldShadowScaleY",
   "src": "Rayman3.exe/src/AI/AIGame/Fields.c",
@@ -6303,6 +6315,12 @@
   "name": "SAI_fn_bInsertPointerInTable",
   "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "0058ed80": {
+  "name": "SAI_fn_bInsertMTHVectorInTable",
+  "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
+  "len": 21,
   "status": "EXACT"
  },
  "0058eda0": {

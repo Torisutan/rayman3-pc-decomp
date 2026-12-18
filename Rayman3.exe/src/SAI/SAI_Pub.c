@@ -24,6 +24,11 @@ unsigned char SAI_fn_bInsertMTHRealInTable(void* _p_vValue, int _eFlags)
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 4, 0x3000, _eFlags);
 }
 
+unsigned char SAI_fn_bInsertMTHVectorInTable(void* _p_vValue, int _eFlags)
+{
+    return SAI_fn_bInsertArrayInTable(_p_vValue, 3 * 4, _eFlags);
+}
+
 unsigned char SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags)
 {
     return SAI_fn_bFreeAnElementFromList(&SAI_g_stInternalStructure, _p_vValue, _eFlags);
