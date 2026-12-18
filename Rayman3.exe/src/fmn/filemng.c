@@ -27,3 +27,10 @@ char* FMN_SCE_ConvertPath2DVD(char* buffer)
     sceCdDiskReady(0);
     FMN_SCE_ConvertPathDos2Unix(buffer);
 }
+
+void FIL_fn_vFirstInit(void)
+{
+    if (g_ucFILModuleId == 255)
+        g_ucFILModuleId = Erm_fn_ucInitErrMsg();
+    g_stInternalGeneral.ucDisplayInformation = 255;
+}

@@ -69,3 +69,11 @@ unsigned char SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_* p_stIn
 
     return 1;
 }
+
+void SAI_fn_vFirstInit(void)
+{
+    if (g_ucSAIModuleId == 255)
+        g_ucSAIModuleId = Erm_fn_ucInitErrMsg();
+    SAI_g_stInternalStructure.p_stFirstEntry = NULL;
+    SAI_g_stInternalStructure.p_stLastEntry = NULL;
+}

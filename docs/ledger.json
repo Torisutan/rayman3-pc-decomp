@@ -47,6 +47,12 @@
   "len": 19,
   "status": "EXACT"
  },
+ "0043e6b0": {
+  "name": "GMT_fn_vInitGameMaterialErrorAndMemory",
+  "src": "Rayman3.exe/src/GMT/GmtFunc.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "0043e6d0": {
   "name": "GMT_fn_b_ulIsValid",
   "src": "Rayman3.exe/src/GMT/GmtFunc.c",
@@ -2945,6 +2951,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "004b9b10": {
+  "name": "AI_fn_vFirstInit",
+  "src": "Rayman3.exe/src/AI/AIBase/AI_Proto.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "004b9b30": {
   "name": "fn_bDoIntelligencePerso",
   "src": "Rayman3.exe/src/AI/AIBase/AI_Proto.c",
@@ -5789,6 +5801,12 @@
   "len": 37,
   "status": "EXACT"
  },
+ "0050eae0": {
+  "name": "MEC_fn_bGroundNormal",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 27,
+  "status": "EXACT"
+ },
  "0050eb70": {
   "name": "MEC_fn_bDynamicsNeedCollide",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
@@ -6149,6 +6167,12 @@
   "len": 6,
   "status": "EXACT"
  },
+ "0055ab30": {
+  "name": "FIL_fn_vFirstInit",
+  "src": "Rayman3.exe/src/fmn/filemng.c",
+  "len": 27,
+  "status": "EXACT"
+ },
  "0055ae70": {
   "name": "fn_hGetStateToGoInTransition",
   "src": "Rayman3.exe/src/GAM/State.c",
@@ -6215,10 +6239,22 @@
   "len": 8,
   "status": "EXACT"
  },
+ "0058eb70": {
+  "name": "RND_fn_vFirstInitRandom",
+  "src": "Rayman3.exe/src/SAI/Sai_main.c",
+  "len": 30,
+  "status": "EXACT"
+ },
  "0058eb90": {
   "name": "RND_fn_hReserveANewHandleIndex",
   "src": "Rayman3.exe/src/RND/RND_Main.c",
   "len": 63,
+  "status": "EXACT"
+ },
+ "0058ebd0": {
+  "name": "RDN_fn_vSetRandomSeed",
+  "src": "Rayman3.exe/src/RND/RND_Main.c",
+  "len": 42,
   "status": "EXACT"
  },
  "0058ec00": {
@@ -6279,6 +6315,12 @@
   "name": "SAI_fn_bInitAllWhen",
   "src": "Rayman3.exe/src/SAI/SAI_Pub.c",
   "len": 19,
+  "status": "EXACT"
+ },
+ "0058ee90": {
+  "name": "SAI_fn_vFirstInit",
+  "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
+  "len": 32,
   "status": "EXACT"
  },
  "0058ef70": {

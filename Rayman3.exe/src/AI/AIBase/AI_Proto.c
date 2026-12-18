@@ -118,6 +118,12 @@ struct AI_tdstMind_* fn_pstAllocMind(void)
     return p_stMind;
 }
 
+void AI_fn_vFirstInit(void)
+{
+    if (g_ucAIModuleId == 255)
+        g_ucAIModuleId = Erm_fn_ucInitErrMsg();
+}
+
 unsigned char fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct AI_tdstMind_* p_stPerso;

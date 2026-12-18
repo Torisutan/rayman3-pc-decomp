@@ -51,6 +51,15 @@ __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
     return h;
 }
 
+unsigned char MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal)
+{
+
+    if (p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope <= p_stNormal->xZ)
+        return 1;
+    else
+        return 0;
+}
+
 int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic)
 {
     return !MAT_fn_bAreEquivalent(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);

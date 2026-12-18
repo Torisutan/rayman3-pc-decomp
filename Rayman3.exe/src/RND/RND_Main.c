@@ -16,6 +16,16 @@ unsigned int RND_fn_hReserveANewHandleIndex(void)
     return RND_g_stRandomStructure.hLastUsedIndex - 1;
 }
 
+void RDN_fn_vSetRandomSeed(unsigned int _lIndexNumber, int _lNewSeed)
+{
+    if (_lNewSeed < 0)
+        _lNewSeed = 0;
+    else
+        _lNewSeed = _lNewSeed % RND_g_stRandomStructure.ulSizeOfTable;
+
+    RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = _lNewSeed;
+}
+
 unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int _lIndexNumber, unsigned int _ulMin, unsigned int _ulMax)
 {
     unsigned int ulValue = _ulMin + ((_ulMax + 1 - _ulMin) * ((unsigned int*)RND_g_stRandomStructure.p_ulTable)[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]) / (RND_g_stRandomStructure.ulMaxValueInTable + 1);

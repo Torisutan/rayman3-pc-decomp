@@ -86,6 +86,12 @@ void GMT_fn_vDestroyFor3DOS(struct GMT_tdstGameMaterial_* hGameMat)
     HMU_fn_vFree((void**)&hGameMat, 0);
 }
 
+void GMT_fn_vInitGameMaterialErrorAndMemory(void)
+{
+    if (g_ucGmtModuleId == 255)
+        g_ucGmtModuleId = Erm_fn_ucInitErrMsg();
+}
+
 int GMT_fn_b_ulIsValid(struct GMT_tdstGameMaterial_* hGameMat)
 {
     return hGameMat != (struct GMT_tdstGameMaterial_*)0xCDCDCDCD && hGameMat != NULL;
