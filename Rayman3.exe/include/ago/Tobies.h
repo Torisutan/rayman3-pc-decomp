@@ -6,7 +6,7 @@ struct MTH3D_tdstVector_;
 
 extern float AGO2_g_pfCosTable[512];
 extern int AGO_g_TobyMaterial;
-extern int Toby_g_Container;
+extern struct _TobyContainer_* Toby_g_Container;
 extern unsigned char bIsInitAllDone;
 
 void AGO2_vReInit(void);

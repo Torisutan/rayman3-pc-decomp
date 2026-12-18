@@ -2783,6 +2783,12 @@
   "len": 147,
   "status": "EXACT"
  },
+ "004a8070": {
+  "name": "Toby_Destroy",
+  "src": "Rayman3.exe/src/Ago/Tobies.c",
+  "len": 92,
+  "status": "EXACT"
+ },
  "004a80d0": {
   "name": "Toby_SetMaterial",
   "src": "Rayman3.exe/src/Ago/Tobies.c",

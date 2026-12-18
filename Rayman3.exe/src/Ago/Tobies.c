@@ -21,6 +21,18 @@ struct _TobyContainer_ {
     struct _Toby_ pTobies[5];
 };
 
+void Toby_Destroy(unsigned int IDNumber)
+{
+    if (Toby_g_Container->pTobies[IDNumber].pSegments)
+    {
+        HMU_fn_vFree((void**)&Toby_g_Container->pTobies[IDNumber].pSegments, 1);
+        Toby_g_Container->pTobies[IDNumber].NbAllocatedSegments = 0;
+        Toby_g_Container->pTobies[IDNumber].NbActualSegments = 0;
+        Toby_g_Container->pTobies[IDNumber].fTransparency = 0;
+        Toby_g_Container->pTobies[IDNumber].pSegments = NULL;
+    }
+}
+
 void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial)
 {
     AGO_g_TobyMaterial = (int)hVisualMaterial;
@@ -28,13 +40,9 @@ void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial)
 
 void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue)
 {
-    char* pc;
-    int iIndex;
-
     if (fAlphaValue < 0.0f)
         fAlphaValue = 0.0f;
     if (fAlphaValue > 1.0f)
         fAlphaValue = 1.0f;
-    pc = (char*)&((struct _Toby_*)Toby_g_Container)->fTransparency;
-    *(float*)(pc + (iIndex = IDNumber * sizeof(struct _Toby_))) = fAlphaValue;
+    Toby_g_Container->pTobies[IDNumber].fTransparency = fAlphaValue;
 }
