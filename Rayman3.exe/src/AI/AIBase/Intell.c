@@ -56,6 +56,13 @@ static __inline struct tdstNodeInterpret_* fn_p_stSkipArgumentInline(struct tdst
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stEvalMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstMacro_* p_stMacro = p_stTree->uDummy.uParam.p_stMacro;
+
+    return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree, p_stValue, p_stMacro);
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalColor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.ulValue = p_stTree->uDummy.uParam.ulValue;

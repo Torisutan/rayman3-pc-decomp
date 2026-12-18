@@ -3551,6 +3551,12 @@
   "len": 70,
   "status": "EXACT"
  },
+ "004de970": {
+  "name": "fn_p_stEvalMacro",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 27,
+  "status": "EXACT"
+ },
  "004de990": {
   "name": "fn_p_stEvalColor",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
