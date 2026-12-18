@@ -1,4 +1,3 @@
-#include <stddef.h>
 #include <math.h>
 #include "AI.h"
 #include "GAM.h"
@@ -58,7 +57,7 @@ void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdst
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = hFatherSupObj;
         LST2_M_DynamicIsolate(hSupObj);
-        LST2_M_DynamicIsolate(hSupObj); hSupObj->hNextBrotherDyn = NULL; hSupObj->hPrevBrotherDyn = hFatherSupObj->hLastElementDyn; hSupObj->hFatherDyn = hFatherSupObj; if (hFatherSupObj->hFirstElementDyn == NULL) hFatherSupObj->hFirstElementDyn = hSupObj; else hFatherSupObj->hLastElementDyn->hNextBrotherDyn = hSupObj; hFatherSupObj->hLastElementDyn = hSupObj; hFatherSupObj->lNumberOfElementsDyn++;
+        LST2_M_DynamicAddTail(hFatherSupObj, hSupObj);
     }
 }
 

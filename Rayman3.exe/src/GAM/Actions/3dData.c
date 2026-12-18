@@ -266,16 +266,7 @@ void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumber
             hNewSubAnimInUse->hNextBrotherDyn = NULL;
             hNewSubAnimInUse->hPrevBrotherDyn = NULL;
             hNewSubAnimInUse->hFatherDyn = NULL;
-            LST2_M_DynamicIsolate(hNewSubAnimInUse);
-            hNewSubAnimInUse->hNextBrotherDyn = NULL;
-            hNewSubAnimInUse->hPrevBrotherDyn = h3dData->hForSubAnimInUseArray.hLastElementDyn;
-            hNewSubAnimInUse->hFatherDyn = &h3dData->hForSubAnimInUseArray;
-            if (h3dData->hForSubAnimInUseArray.hFirstElementDyn == NULL)
-                h3dData->hForSubAnimInUseArray.hFirstElementDyn = hNewSubAnimInUse;
-            else
-                h3dData->hForSubAnimInUseArray.hLastElementDyn->hNextBrotherDyn = hNewSubAnimInUse;
-            h3dData->hForSubAnimInUseArray.hLastElementDyn = hNewSubAnimInUse;
-            h3dData->hForSubAnimInUseArray.lNumberOfElementsDyn++;
+            LST2_M_DynamicAddTail(&h3dData->hForSubAnimInUseArray, hNewSubAnimInUse);
         }
     }
     GAM_fn_vPopAllocMode();
