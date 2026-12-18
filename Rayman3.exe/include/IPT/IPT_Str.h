@@ -54,8 +54,8 @@ struct IPT_tdstInput_ {
 
 struct IPT_tdstKeyAndPadDefine_ {
     unsigned short uwBasedKey;
-    int p_szFrenchKey;
-    int p_szAmericanKey;
+    char* p_szFrenchKey;
+    char* p_szAmericanKey;
 };
 
 union tdu_KeyWordElementUnion_ {

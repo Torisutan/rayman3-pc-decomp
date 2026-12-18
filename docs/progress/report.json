@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4399,
+"fuzzyMatchPercent": 9.4531,
 "totalCode": "1236910",
-"matchedCode": "96298",
-"matchedCodePercent": 7.7854,
+"matchedCode": "96476",
+"matchedCodePercent": 7.7998,
 "totalFunctions": 5898,
-"matchedFunctions": 1209,
-"matchedFunctionsPercent": 20.4985,
+"matchedFunctions": 1211,
+"matchedFunctionsPercent": 20.5324,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -8101,13 +8101,13 @@
 "name": "Rayman3.exe/src/Ipt/ipt_main.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "944",
-"matchedCode": "944",
+"totalCode": "1122",
+"matchedCode": "1122",
 "matchedCodePercent": 100.0,
-"totalFunctions": 24,
-"matchedFunctions": 24,
+"totalFunctions": 26,
+"matchedFunctions": 26,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "944"
+"completeCode": "1122"
 },
 "functions": [
 {
@@ -8169,6 +8169,18 @@
 "size": "38",
 "fuzzyMatchPercent": 100.0,
 "address": "5265984"
+},
+{
+"name": "IPT_fn_szGetStringOf",
+"size": "90",
+"fuzzyMatchPercent": 100.0,
+"address": "5266032"
+},
+{
+"name": "IPT_fn_p_szGetNameOfKeyName",
+"size": "88",
+"fuzzyMatchPercent": 100.0,
+"address": "5266560"
 },
 {
 "name": "IPT_fn_ucScanForAnASCIIKey",
@@ -9579,11 +9591,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.7942,
-"totalCode": "1140612",
+"fuzzyMatchPercent": 1.7932,
+"totalCode": "1140434",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4689,
+"totalFunctions": 4687,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -26972,12 +26984,6 @@
 "address": "5265360"
 },
 {
-"name": "FUN_00505a70",
-"size": "90",
-"fuzzyMatchPercent": 16.8539,
-"address": "5266032"
-},
-{
 "name": "FUN_00505ad0",
 "size": "174",
 "fuzzyMatchPercent": 0.0,
@@ -27000,12 +27006,6 @@
 "size": "27",
 "fuzzyMatchPercent": 0.0,
 "address": "5266528"
-},
-{
-"name": "FUN_00505c80",
-"size": "88",
-"fuzzyMatchPercent": 0.0,
-"address": "5266560"
 },
 {
 "name": "FUN_00505d20",

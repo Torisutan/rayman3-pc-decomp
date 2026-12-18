@@ -6197,6 +6197,18 @@
   "len": 38,
   "status": "EXACT"
  },
+ "00505a70": {
+  "name": "IPT_fn_szGetStringOf",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "00505c80": {
+  "name": "IPT_fn_p_szGetNameOfKeyName",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 88,
+  "status": "EXACT"
+ },
  "00505ce0": {
   "name": "IPT_fn_ucScanForAnASCIIKey",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",

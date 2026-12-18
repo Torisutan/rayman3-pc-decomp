@@ -44,22 +44,6 @@ struct IPT_tdstLineCommand_ IPT_g_hLineCommand;
 
 extern struct stDevice INO_g_a_stDIDevice[];
 
-static __inline char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
-{
-    int i;
-    char* szReturn = NULL;
-
-    for (i = 0; IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff && uwKeyCode != IPT_gd_hKeyAndPadDefine[i].uwBasedKey; i++);
-
-    if (IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff)
-    {
-        if (ucFrenchOrAmerican == 0)
-            szReturn = (char*)IPT_gd_hKeyAndPadDefine[i].p_szFrenchKey;
-    }
-
-    return szReturn;
-}
-
 void IPT_fn_vDesinitInput(void)
 {
     int i;
@@ -189,6 +173,44 @@ void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
         *(float *)&_hElement->d_stKeyWordElementArray[i].u_ElementUnion =
             *(float *)&_hElement->d_stKeyWordElementArray[i].u_ElementUnionDefault;
     }
+}
+
+char* IPT_fn_szGetStringOf(struct IPT_tdstEntryElement_* _hElement)
+{
+    struct IPT_tdstKeyWordElement_* hNextElement;
+
+    hNextElement = &(_hElement->d_stKeyWordElementArray)[0];
+    if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
+    {
+        hNextElement++;
+        if (IPT_g_hInputStructure.ucKeyboardType == 1)
+            return IPT_fn_p_szGetNameOfKeyName(hNextElement->u_ElementUnion.swKey, 0);
+        return IPT_fn_p_szGetNameOfKeyName(hNextElement->u_ElementUnion.swKey, 1);
+    }
+    if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+    {
+        hNextElement = &(_hElement->d_stKeyWordElementArray)[2];
+        return IPT_fn_p_szGetNameOfKeyName((unsigned short)(hNextElement->u_ElementUnion.swKey | 0x8000), 0);
+    }
+    return NULL;
+}
+
+char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
+{
+    int i;
+    char* szReturn = NULL;
+
+    for (i = 0; IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff && uwKeyCode != IPT_gd_hKeyAndPadDefine[i].uwBasedKey; i++);
+
+    if (IPT_gd_hKeyAndPadDefine[i].uwBasedKey != 0xffff)
+    {
+        if (ucFrenchOrAmerican == 0)
+            szReturn = IPT_gd_hKeyAndPadDefine[i].p_szFrenchKey;
+        else if (ucFrenchOrAmerican == 1)
+            szReturn = IPT_gd_hKeyAndPadDefine[i].p_szAmericanKey;
+    }
+
+    return szReturn;
 }
 
 unsigned char IPT_fn_ucScanForAnASCIIKey(void)
