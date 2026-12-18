@@ -43,6 +43,8 @@ struct IPT_tdstDevice_ {
     struct IPT_tdstPadReadingOutput_ stPadReadingOutput;
 };
 
+#define IPT_E_NumberOfDeviceEvent 19
+
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
 extern unsigned char IPT_g_bInputEnabled;
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61];

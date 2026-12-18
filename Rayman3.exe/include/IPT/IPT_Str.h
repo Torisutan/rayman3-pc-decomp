@@ -31,7 +31,7 @@ struct IPT_tdstHistoricElement_ {
 
 struct IPT_tdstInput_ {
     unsigned char ucOnePadActivate;
-    struct IPT_tdstDevice_ a_stDevice[18];
+    struct IPT_tdstDevice_ a_stDevice[IPT_E_NumberOfDeviceEvent];
     unsigned char p_ucKeyboardCounter[256];
     unsigned char ucKeyboardType;
     unsigned char p_ucMouseButtonsCounter[9];

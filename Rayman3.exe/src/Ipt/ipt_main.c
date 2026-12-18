@@ -48,7 +48,7 @@ void IPT_fn_vDesinitInput(void)
 {
     int i;
     INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
         INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
     INO_fn_vRelease();
 }
@@ -302,4 +302,13 @@ void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 {
     INO_fn_vResumeAllFFBEffectForAllDevice();
+}
+
+void IPT_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime)
+{
+    unsigned int i;
+    if (ulCurrentTime != 0) {
+        for (i = 1; i < IPT_E_NumberOfDeviceEvent; i++)
+            INO_fn_vForceFeedBackRunTime(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+    }
 }

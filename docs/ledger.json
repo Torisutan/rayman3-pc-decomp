@@ -6305,6 +6305,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00505fb0": {
+  "name": "IPT_fn_vForceFeedBackRunTime",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 48,
+  "status": "EXACT"
+ },
  "00506140": {
   "name": "IPT_fn_bIsJustValidated",
   "src": "Rayman3.exe/src/Ipt/ipt_anal.c",

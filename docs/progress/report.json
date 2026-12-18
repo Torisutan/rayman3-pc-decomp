@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4563,
+"fuzzyMatchPercent": 9.4565,
 "totalCode": "1236910",
-"matchedCode": "96516",
-"matchedCodePercent": 7.803,
+"matchedCode": "96564",
+"matchedCodePercent": 7.8069,
 "totalFunctions": 5898,
-"matchedFunctions": 1213,
-"matchedFunctionsPercent": 20.5663,
+"matchedFunctions": 1214,
+"matchedFunctionsPercent": 20.5832,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -8101,13 +8101,13 @@
 "name": "Rayman3.exe/src/Ipt/ipt_main.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1162",
-"matchedCode": "1162",
+"totalCode": "1210",
+"matchedCode": "1210",
 "matchedCodePercent": 100.0,
-"totalFunctions": 28,
-"matchedFunctions": 28,
+"totalFunctions": 29,
+"matchedFunctions": 29,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1162"
+"completeCode": "1210"
 },
 "functions": [
 {
@@ -8277,6 +8277,12 @@
 "size": "5",
 "fuzzyMatchPercent": 100.0,
 "address": "5267360"
+},
+{
+"name": "IPT_fn_vForceFeedBackRunTime",
+"size": "48",
+"fuzzyMatchPercent": 100.0,
+"address": "5267376"
 }
 ]
 },
@@ -9603,11 +9609,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.7932,
-"totalCode": "1140394",
+"fuzzyMatchPercent": 1.7893,
+"totalCode": "1140346",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4685,
+"totalFunctions": 4684,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -27012,12 +27018,6 @@
 "size": "99",
 "fuzzyMatchPercent": 0.0,
 "address": "5266720"
-},
-{
-"name": "FUN_00505fb0",
-"size": "48",
-"fuzzyMatchPercent": 95.8333,
-"address": "5267376"
 },
 {
 "name": "FUN_00505fe0",
