@@ -214,3 +214,55 @@ struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned ch
     HMU_fn_vFree((void**)&a_xCriteraResult, 1);
     return p_stTree;
 }
+
+struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue, struct tdstMacro_* p_stMacro)
+{
+    struct tdstNodeInterpret_* p_stTreeTmp;
+    unsigned char ucIndTabAction;
+    struct tdstNodeInterpret_* p_stTreeSave;
+    unsigned char ucActionReturn;
+
+    p_stTreeSave = g_p_stTreeMacro;
+    g_p_stTreeMacro = p_stTree;
+    g_ucIsInMacro++;
+
+    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
+    if (ucIndTabAction >= g_p_stIntelligence->p_stActionTable->ucNbEntries)
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+    else if (fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction) != g_p_stTreeMacro)
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+
+    fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stMacro->p_stCurrentTree->p_stNodeInterpret, p_stValue);
+    ucActionReturn = p_stValue->uDummy.uParam.ucValue;
+    g_ucIsInMacro--;
+
+    if ((ucActionReturn & 0x10) == 0x10)
+    {
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+        p_stValue->uDummy.uParam.lValue = 0;
+        p_stValue->eType = 20;
+        g_p_stTreeMacro = p_stTreeSave;
+        return ++p_stTree;
+    }
+
+    if ((ucActionReturn & 8) == 8)
+    {
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+        g_p_stTreeMacro = p_stTreeSave;
+        return ++p_stTree;
+    }
+
+    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
+    if (ucIndTabAction < g_p_stIntelligence->p_stActionTable->ucNbEntries)
+    {
+        p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
+        if (p_stTreeTmp->eType != 41)
+        {
+            p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stTreeTmp;
+            fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
+            fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, g_p_stTreeMacro);
+        }
+        g_p_stTreeMacro = p_stTreeSave;
+    }
+    return p_stTree;
+}

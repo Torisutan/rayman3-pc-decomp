@@ -3887,6 +3887,12 @@
   "len": 70,
   "status": "EXACT"
  },
+ "004de800": {
+  "name": "fn_p_stEvalSubRoutine",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 355,
+  "status": "EXACT"
+ },
  "004de970": {
   "name": "fn_p_stEvalMacro",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
