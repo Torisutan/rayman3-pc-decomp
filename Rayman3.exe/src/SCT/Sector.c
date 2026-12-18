@@ -51,9 +51,7 @@ struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)
     struct SECT_tdstListOfSOCharacters_* hCharacterElement;
 
     hCharacterElement = (struct SECT_tdstListOfSOCharacters_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfSOCharacters_), 0);
-    hCharacterElement->hNextBrotherDyn = NULL;
-    hCharacterElement->hPrevBrotherDyn = NULL;
-    hCharacterElement->hFatherDyn = NULL;
+    LST2_M_DynamicInitElement(hCharacterElement);
     return hCharacterElement;
 }
 
@@ -67,9 +65,7 @@ struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
     struct SECT_tdstListOfDNMLights_* hDNMLightsElement;
 
     hDNMLightsElement = (struct SECT_tdstListOfDNMLights_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfDNMLights_), 0);
-    hDNMLightsElement->hNextBrotherDyn = NULL;
-    hDNMLightsElement->hPrevBrotherDyn = NULL;
-    hDNMLightsElement->hFatherDyn = NULL;
+    LST2_M_DynamicInitElement(hDNMLightsElement);
     return hDNMLightsElement;
 }
 

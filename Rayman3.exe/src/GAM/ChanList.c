@@ -3,6 +3,7 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "LST.h"
 #include "MOR.h"
 #include "PO.h"
 #include "MEC.h"
@@ -139,9 +140,7 @@ void fn_vInitMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** 
     if (*p_hMorphList == NULL)
     {
         *p_hMorphList = (struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn*)HMU_fn_p_vMalloc(sizeof(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn), 1);
-        (*p_hMorphList)->hFirstElementDyn = NULL;
-        (*p_hMorphList)->hLastElementDyn = NULL;
-        (*p_hMorphList)->lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(*p_hMorphList);
     }
 }
 

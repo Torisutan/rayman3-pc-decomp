@@ -4,6 +4,7 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "LST.h"
 #include "LDR/Specif/u_memory.h"
 
 void fn_vSetAnimInState(struct tdstState_* h_State, struct tdstAnim3d_* p_stAnim)
@@ -80,7 +81,7 @@ void fn_h_TmpStateFree(struct tdstState_* h_State)
 
 void fn_vFirstInitObjectTypeStructure(void)
 {
-    g_stObjectTypes.hFamilyType.hFirstElementDyn = NULL; g_stObjectTypes.hFamilyType.hLastElementDyn = NULL; g_stObjectTypes.hFamilyType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hModelType.hFirstElementDyn = NULL; g_stObjectTypes.hModelType.hLastElementDyn = NULL; g_stObjectTypes.hModelType.lNumberOfElementsDyn = 0;
-    g_stObjectTypes.hPersonalType.hFirstElementDyn = NULL; g_stObjectTypes.hPersonalType.hLastElementDyn = NULL; g_stObjectTypes.hPersonalType.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hFamilyType);
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hModelType);
+    LST2_M_DynamicInitAnchor(&g_stObjectTypes.hPersonalType);
 }

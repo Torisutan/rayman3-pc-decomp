@@ -38,28 +38,6 @@ struct tdstGraphChainedListNode_ {
     struct tdstGraphChainedListNode_* p_NextGraphChainedListNode;
 };
 
-#define LST2_M_vAddElementToList(_p_stList, _hElement) \
-{ \
-    if ((_hElement)->hNextBrotherDyn) (_hElement)->hNextBrotherDyn->hPrevBrotherDyn = (_hElement)->hPrevBrotherDyn; \
-    if ((_hElement)->hPrevBrotherDyn) (_hElement)->hPrevBrotherDyn->hNextBrotherDyn = (_hElement)->hNextBrotherDyn; \
-    if ((_hElement)->hFatherDyn) \
-    { \
-        (_hElement)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((_hElement)->hFatherDyn->hFirstElementDyn == (_hElement)) (_hElement)->hFatherDyn->hFirstElementDyn = (_hElement)->hNextBrotherDyn; \
-        if ((_hElement)->hFatherDyn->hLastElementDyn == (_hElement)) (_hElement)->hFatherDyn->hLastElementDyn = (_hElement)->hPrevBrotherDyn; \
-    } \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = NULL; \
-    (_hElement)->hFatherDyn = NULL; \
-    (_hElement)->hNextBrotherDyn = NULL; \
-    (_hElement)->hPrevBrotherDyn = (_p_stList)->hLastElementDyn; \
-    (_hElement)->hFatherDyn = (_p_stList); \
-    if ((_p_stList)->hFirstElementDyn == NULL) (_p_stList)->hFirstElementDyn = (_hElement); \
-    else (_p_stList)->hLastElementDyn->hNextBrotherDyn = (_hElement); \
-    (_p_stList)->hLastElementDyn = (_hElement); \
-    (_p_stList)->lNumberOfElementsDyn++; \
-}
-
 struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
 struct WP_tdstGraph_* WPG_fn_hBuildOrderedPathFromAtoB(struct WP_tdstGraph_* _hGraph, struct WP_tdstGraphNode_* _hStartingNode, struct WP_tdstGraphNode_* _hEndingNode, int bIsRandom);
 struct WP_tdstListOfArc_* WPG_fn_hGetArcList(struct WP_tdstGraphNode_* hSrcNode);

@@ -30,9 +30,7 @@ __inline struct WP_tdstGraph_* WPG_fn_hCreateGraph(void)
     hGraph = (struct WP_tdstGraph_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraph_), 1);
     if (hGraph != NULL)
     {
-        hGraph->m_hListOfNode.hFirstElementDyn = NULL;
-        hGraph->m_hListOfNode.hLastElementDyn = NULL;
-        hGraph->m_hListOfNode.lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&hGraph->m_hListOfNode);
     }
     GAM_fn_vPopAllocMode();
     return hGraph;
@@ -49,9 +47,7 @@ __inline struct WP_tdstGraphNode_* WPG_fn_hCreateGraphNode(struct WP_tdstWayPoin
         hNode = (struct WP_tdstGraphNode_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraphNode_), 1);
         if (hNode != NULL)
         {
-            hNode->hNextBrotherDyn = NULL;
-            hNode->hPrevBrotherDyn = NULL;
-            hNode->hFatherDyn = NULL;
+            LST2_M_DynamicInitElement(hNode);
             hNode->m_hWayPoint = hWayPoint;
             hNode->m_lTypeOfWP = lTypeOfWP;
             hNode->m_lTypeOfWPInit = lTypeOfWP;
@@ -366,7 +362,7 @@ struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void)
 
     if (hList)
     {
-        hList->m_hArc.hFirstElementDyn = NULL; hList->m_hArc.hLastElementDyn = NULL; hList->m_hArc.lNumberOfElementsDyn = 0;
+        LST2_M_DynamicInitAnchor(&hList->m_hArc);
     }
     WPG_fn_vClearAllocMode();
 

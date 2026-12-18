@@ -262,7 +262,7 @@ void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
     struct tdstIndexMicros_* hMicro;
 
     hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
-    hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
+    LST2_M_DynamicInitElement(hMicro);
     hMicro->lIndex = SND_fn_lCreateMicroSound();
     hMicro->hMicroObj = hEngObj;
     LST2_M_DynamicAddTail(&g_stIndexMicrosList.hMicrosList, hMicro);
@@ -312,7 +312,7 @@ void fn_vInitMicrosFunction(void)
     st_pfnRetMicroSound.pfnTangent = fn_bGetMicroTangent;
 
     SND_fn_vSetRetMicroSound(&st_pfnRetMicroSound);
-    g_stIndexMicrosList.hMicrosList.hFirstElementDyn = NULL; g_stIndexMicrosList.hMicrosList.hLastElementDyn = NULL; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn = 0;
+    LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
 }
 
 void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_* _hCharacter)

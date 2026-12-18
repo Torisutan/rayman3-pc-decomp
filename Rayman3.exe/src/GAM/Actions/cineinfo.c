@@ -156,7 +156,7 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera)
 
     p_stTempNodeCamera = (struct tdstNodeCamera_*)HMU_fn_p_vMalloc(sizeof(struct tdstNodeCamera_), 0);
     p_stTempNodeCamera->p_stSuperObjectCamera = _hSupObjectCamera;
-    p_stTempNodeCamera->hNextBrotherDyn = NULL; p_stTempNodeCamera->hPrevBrotherDyn = NULL; p_stTempNodeCamera->hFatherDyn = NULL;
+    LST2_M_DynamicInitElement(p_stTempNodeCamera);
     LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList, p_stTempNodeCamera);
 }
 

@@ -263,9 +263,7 @@ void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumber
             hNewSubAnimInUse->bMerge = bMerge;
             hNewSubAnimInUse->ulStartFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             fn_vInitAllSubEvents(_hCharacter, hNewSubAnimInUse);
-            hNewSubAnimInUse->hNextBrotherDyn = NULL;
-            hNewSubAnimInUse->hPrevBrotherDyn = NULL;
-            hNewSubAnimInUse->hFatherDyn = NULL;
+            LST2_M_DynamicInitElement(hNewSubAnimInUse);
             LST2_M_DynamicAddTail(&h3dData->hForSubAnimInUseArray, hNewSubAnimInUse);
         }
     }
