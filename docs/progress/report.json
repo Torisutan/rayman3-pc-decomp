@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.618,
-"totalCode": "1235347",
-"matchedCode": "89066",
-"matchedCodePercent": 7.2098,
-"totalFunctions": 5879,
-"matchedFunctions": 1128,
-"matchedFunctionsPercent": 19.1869,
+"fuzzyMatchPercent": 8.6294,
+"totalCode": "1235502",
+"matchedCode": "89221",
+"matchedCodePercent": 7.2214,
+"totalFunctions": 5881,
+"matchedFunctions": 1130,
+"matchedFunctionsPercent": 19.2144,
 "completeCode": "0",
 "totalUnits": 141,
 "completeUnits": 141
@@ -1408,13 +1408,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1223",
-"matchedCode": "1223",
+"totalCode": "1378",
+"matchedCode": "1378",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1223"
+"completeCode": "1378"
 },
 "functions": [
 {
@@ -1428,6 +1428,12 @@
 "size": "190",
 "fuzzyMatchPercent": 100.0,
 "address": "5194944"
+},
+{
+"name": "CAM_fn_p_stGetSectorCameraType",
+"size": "78",
+"fuzzyMatchPercent": 100.0,
+"address": "5195136"
 },
 {
 "name": "CAM_fn_p_stGetCameraOfViewport",
@@ -1446,6 +1452,12 @@
 "size": "357",
 "fuzzyMatchPercent": 100.0,
 "address": "5195808"
+},
+{
+"name": "CAM_fn_p_stGetSetTransparencyFlag",
+"size": "77",
+"fuzzyMatchPercent": 100.0,
+"address": "5196176"
 },
 {
 "name": "CAM_fn_p_stGetSetMirrorFlag",

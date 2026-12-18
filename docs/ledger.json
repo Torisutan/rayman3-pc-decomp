@@ -4949,6 +4949,12 @@
   "len": 190,
   "status": "EXACT"
  },
+ "004f4580": {
+  "name": "CAM_fn_p_stGetSectorCameraType",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 78,
+  "status": "EXACT"
+ },
  "004f45d0": {
   "name": "CAM_fn_p_stGetCameraOfViewport",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
@@ -4965,6 +4971,12 @@
   "name": "CAM_fn_p_stGetBestPos",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
   "len": 357,
+  "status": "EXACT"
+ },
+ "004f4990": {
+  "name": "CAM_fn_p_stGetSetTransparencyFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 77,
   "status": "EXACT"
  },
  "004f49e0": {

@@ -76,6 +76,19 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stGetSectorCameraType(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstSectInfo_* hSectInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hSectInfo = hCamera->hLinkedObject.p_stCharacter->h_SectInfo;
+    p_stValue->uDummy.uParam.lValue = fn_cGetSectorCameraType(fn_h_SectInfoGetCurrentSector(hSectInfo));
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stGetCameraOfViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
@@ -157,6 +170,19 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     stStruct.hCineinfo->eState = 0;
     MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVec);
     p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stGetSetTransparencyFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstCineinfo_* hCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stValue->uDummy.uParam.lValue = CAM_fn_ucGetTransparencyFlag(hCineinfo);
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
