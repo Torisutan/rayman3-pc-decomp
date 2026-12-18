@@ -1157,6 +1157,42 @@
   "len": 10,
   "status": "EXACT"
  },
+ "0045b970": {
+  "name": "fn_hIsTypeExistsInGeoObj",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 258,
+  "status": "EXACT"
+ },
+ "0045be20": {
+  "name": "fn_vGetAllCharactersInContactWithThisZde",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 154,
+  "status": "EXACT"
+ },
+ "0045cd40": {
+  "name": "fn_hMakeOneObjectFromManyZdx",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "0045cd60": {
+  "name": "fn_hStaticMakeOneObjectFromManyZdx",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "0045cf00": {
+  "name": "fn_vFirstTimeInitCollisionGeometricObject",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 133,
+  "status": "EXACT"
+ },
+ "0045cff0": {
+  "name": "fn_lGetZdxListNumberOfElements",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 29,
+  "status": "EXACT"
+ },
  "0045d030": {
   "name": "fn_vFirstInitObjectTypeStructure",
   "src": "Rayman3.exe/src/GAM/State.c",
@@ -2495,6 +2531,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0046a830": {
+  "name": "fn_uiGetSomeBytes",
+  "src": "Rayman3.exe/src/GEO/GeoMem.c",
+  "len": 172,
+  "status": "EXACT"
+ },
  "0046a8e0": {
   "name": "fn_iAppendKey",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/KeyMenu2D.c",
@@ -2879,6 +2921,12 @@
   "len": 67,
   "status": "EXACT"
  },
+ "0049d680": {
+  "name": "AGO_GetMainCharacterPosition",
+  "src": "Rayman3.exe/src/Ago/AGO2_Mem.c",
+  "len": 42,
+  "status": "EXACT"
+ },
  "0049d7d0": {
   "name": "AGO_ulGetElderOne",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -3141,6 +3189,12 @@
   "name": "AGO2_ProcessDieAtOnce",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "004b8c40": {
+  "name": "AGO2_MEM_FreeFromHandle",
+  "src": "Rayman3.exe/src/Ago/AGO2_Mem.c",
+  "len": 444,
   "status": "EXACT"
  },
  "004b90c0": {
