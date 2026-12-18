@@ -6167,6 +6167,12 @@
   "len": 53,
   "status": "EXACT"
  },
+ "00505730": {
+  "name": "IPT_fn_bModifyIPTAction",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 52,
+  "status": "EXACT"
+ },
  "00505a40": {
   "name": "IPT_fn_vResetIPTValueToDefault",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",

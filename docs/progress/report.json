@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4187,
+"fuzzyMatchPercent": 9.4188,
 "totalCode": "1236910",
-"matchedCode": "95985",
-"matchedCodePercent": 7.7601,
+"matchedCode": "96037",
+"matchedCodePercent": 7.7643,
 "totalFunctions": 5898,
-"matchedFunctions": 1204,
-"matchedFunctionsPercent": 20.4137,
+"matchedFunctions": 1205,
+"matchedFunctionsPercent": 20.4307,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -8101,13 +8101,13 @@
 "name": "Rayman3.exe/src/Ipt/ipt_main.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "631",
-"matchedCode": "631",
+"totalCode": "683",
+"matchedCode": "683",
 "matchedCodePercent": 100.0,
-"totalFunctions": 19,
-"matchedFunctions": 19,
+"totalFunctions": 20,
+"matchedFunctions": 20,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "631"
+"completeCode": "683"
 },
 "functions": [
 {
@@ -8139,6 +8139,12 @@
 "size": "53",
 "fuzzyMatchPercent": 100.0,
 "address": "5264960"
+},
+{
+"name": "IPT_fn_bModifyIPTAction",
+"size": "52",
+"fuzzyMatchPercent": 100.0,
+"address": "5265200"
 },
 {
 "name": "IPT_fn_vResetIPTValueToDefault",
@@ -9549,11 +9555,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.7982,
-"totalCode": "1140925",
+"fuzzyMatchPercent": 1.7938,
+"totalCode": "1140873",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4694,
+"totalFunctions": 4693,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -26940,12 +26946,6 @@
 "size": "109",
 "fuzzyMatchPercent": 0.0,
 "address": "5265088"
-},
-{
-"name": "FUN_00505730",
-"size": "52",
-"fuzzyMatchPercent": 98.0769,
-"address": "5265200"
 },
 {
 "name": "FUN_00505770",

@@ -8,6 +8,8 @@
 #include "IPT.h"
 #include "LDR/Specif/u_memory.h"
 
+#define IPT_E_KeyWord_ActionValidated ((short)0xf00a)
+
 struct anon_0 {
     unsigned char m_ucStatus;
 };
@@ -96,6 +98,19 @@ void IPT_fn_vDesactiveJoystickAndPadControl(void)
             INO_fn_wDeactivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
         }
     }
+}
+
+unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement)
+{
+    int lI;
+
+    for (lI = 0; lI < (int)_hElementToChange->ulNumberOfKeyWordElement; lI++) {
+        if (_hElementToChange->d_stKeyWordElementArray[lI].u_ElementUnion.swKeyWord == IPT_E_KeyWord_ActionValidated) {
+            _hElementToChange->d_stKeyWordElementArray[lI + 1].u_ElementUnion.hEntryElement = _hReplacingElement;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
