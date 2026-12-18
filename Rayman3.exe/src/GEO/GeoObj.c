@@ -1,9 +1,10 @@
 #include <stddef.h>
 #include <string.h>
 #include "AI.h"
+#include "acp_base.h"
+#include "HDL.h"
 #include "MAT.h"
 #include "MTH.h"
-#include "acp_base.h"
 #include "COL.h"
 #include "GEO.h"
 #include "HMU.h"
@@ -11,17 +12,17 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
-void GEO_vSetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
+void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
 {
     hObject->d_stListOfPoints[xIndexOfPoint] = *p_stPoint;
 }
 
-void GEO_vGetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
+void GEO_vGetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];
 }
 
-void GEO_vGetNormalOfGeometricObjectElement(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xElementIndex, ACP_tdxIndex xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal)
+void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElementIndex, ACP_tdxIndex xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal)
 {
     struct GEO_tdstElementFaceMapDescriptors_* param0;
     struct GEO_tdstElementIndexedTriangles_* param1;
@@ -40,7 +41,7 @@ void GEO_vGetNormalOfGeometricObjectElement(struct GEO_tdstGeometricObject_* hOb
     }
 }
 
-void GEO_vCreateObjectListOfParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xNumberOfParallelBoxes)
+void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xNumberOfParallelBoxes)
 {
     short xIndex;
 
@@ -59,14 +60,14 @@ void GEO_vCreateObjectListOfParallelBox(struct GEO_tdstGeometricObject_* hObject
     }
 }
 
-struct GEO_tdstParallelBox_* GEO_hGetParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xParallelBox)
+struct GEO_tdstParallelBox_* GEO_hGetParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox)
 {
     if (xParallelBox < hObject->xNbParallelBoxes)
         return hObject->d_stListOfParallelBoxes + xParallelBox;
     return 0;
 }
 
-ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xIndexElement)
+ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xIndexElement)
 {
     switch (hObject->d_xListOfElementsTypes[xIndexElement])
     {
@@ -94,7 +95,7 @@ ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(struct GEO_tdstGeometricObject_* 
     }
 }
 
-void GEO_vCreateElementIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
+void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
 {
     short xElementToBuild;
 

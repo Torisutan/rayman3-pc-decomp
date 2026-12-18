@@ -1,11 +1,11 @@
 #ifndef __TXT_DISPLAYTEXT_H__
 #define __TXT_DISPLAYTEXT_H__
 
+#include "HDL.h"
 #include "AI/AIGame/Procedur.h"
 
 struct GEO_tdstColor_;
 struct GLD_tdstViewportAttributes_;
-struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 struct MTH3D_tdstVector_;
 
@@ -64,7 +64,7 @@ extern unsigned char g_ucCurrentNumFont;
 extern unsigned char g_ucCurrentNumTextureFont;
 extern unsigned char g_ucPreviousChar;
 
-void GLI_xSetMaterialAmbientCoef(struct GLI_tdstMaterial_* hMaterial, struct GEO_tdstColor_* p_stColor);
+void GLI_xSetMaterialAmbientCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_vEnd2DSpritesWithUVs(void);
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, int hMaterial);

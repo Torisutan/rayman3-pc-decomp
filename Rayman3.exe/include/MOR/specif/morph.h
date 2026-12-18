@@ -1,8 +1,9 @@
 #ifndef __MOR_SPECIF_MORPH_H__
 #define __MOR_SPECIF_MORPH_H__
 
-#include "MTH/MTH3d.h"
 #include "acp_base.h"
+#include "HDL.h"
+#include "MTH/MTH3d.h"
 
 struct GEO_tdstGeometricObject_;
 struct GEO_tdstVisualSet_;
@@ -48,7 +49,7 @@ void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_* mp);
 void MOR_fn_vRemoveAllMorphedObjects(void);
 void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject);
 void MOR_fn_vTerminateMorphsForThisFrame(void);
-struct GEO_tdstGeometricObject_* MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_* hObject1);
+ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_* hObject1);
 short MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex);
 ACP_tdxIndex MOR_fn_xMorphing(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);
 short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xStartIndexInObjectTable, short* _xEndIndexInObjectTable, unsigned char _ucNbTargets, float* _xRatio, short _xChannelIndex, unsigned char _ucMorphType);

@@ -1,59 +1,17 @@
 #ifndef __GAM_ACTIONS_MSLIGHT_H__
 #define __GAM_ACTIONS_MSLIGHT_H__
 
-#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
-#include "AI/AIGame/Procedur.h"
 #include "GAM/Objinit.h"
+#include "HDL.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstGeometricObject_;
-struct GLI_tdstMaterial_;
+struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct SECT_tdstListOfDNMLights_;
 struct tdstEngineObject_;
-
-struct GLI_tdstZBufferForLight_ {
-    int lSizeX;
-    int lSizeY;
-    float fCoefX;
-    float fCoefY;
-    int p_stZBufferMap;
-    int p_stMiddleZBufferMap;
-};
-
-struct GLI_tdstLight_ {
-    int b_lOnOff;
-    int bThisLightIsZBuffered;
-    int lTypeOfLight;
-    float xFar;
-    float xNear;
-    float xLittleAlpha;
-    float xBigAlpha;
-    float xLittleTangent;
-    float xBigTangent;
-    struct MAT_tdstTransformation_ stMatrix;
-    struct GEO_tdstColor_ stColor;
-    float SqNear;
-    float SqFar;
-    float OOSqDiv;
-    struct GLI_tdstZBufferForLight_ stZBuffer;
-    unsigned char bValid;
-    unsigned char ucObjectLighted;
-    unsigned char bIsPainting;
-    unsigned char ucIsAlpha;
-    struct MTH3D_tdstVector_ xInter_Min_Pos;
-    struct MTH3D_tdstVector_ xExter_Min_Pos;
-    struct MTH3D_tdstVector_ xInter_Max_Pos;
-    struct MTH3D_tdstVector_ xExter_Max_Pos;
-    struct MTH3D_tdstVector_ xCenterBox;
-    float xRadius;
-    float xIntensity_Min;
-    float xIntensity_Max;
-    struct GEO_tdstColor_ stBackgroundColor;
-    int bCreatesShadows;
-};
 
 struct tdstMSLight_ {
     unsigned char bLocalLight;
@@ -77,7 +35,7 @@ struct tdstMSLight_ {
 
 extern unsigned char g_bShowLight;
 
-void GLI_xSetMaterialColor(struct GLI_tdstMaterial_* hMaterial, struct GEO_tdstColor_* p_stColor);
+void GLI_xSetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_vCopyLight(struct GLI_tdstLight_* p_stDest, struct GLI_tdstLight_* p_stSrc);
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha);
 void GLI_vRemoveLightForInit(struct GLI_tdstLight_* p_stLight, unsigned short eUserFlags);
@@ -87,7 +45,7 @@ void GLI_vStoreLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUser
 void GLI_xCreateLight(struct GLI_tdstLight_** h_stLight, int lTypeOfLight);
 void GLI_xSetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetLightMatrix(struct GLI_tdstLight_* p_stLight, struct MAT_tdstTransformation_* p_stMatrix);
-struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso);
+GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight);

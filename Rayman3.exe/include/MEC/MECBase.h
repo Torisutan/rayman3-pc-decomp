@@ -1,6 +1,7 @@
 #ifndef __MEC_MECBASE_H__
 #define __MEC_MECBASE_H__
 
+#include "HDL.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 #include "MEC/DNMCame.h"
@@ -44,7 +45,7 @@ struct MTH_stMove {
 extern float MEC_g_xClimbSpeedLimit;
 extern int g_iNewMecaTribe;
 
-int DNM_fn_eIdentityCardGetType(void* _hCurrent);
+int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent);
 void DNM_fn_vSetHangingLimit(struct DNM_stDynamics* p_stDynamic, float xValue);
 void MEC_fn_vImposeActorMatrix(struct HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vUpdateSpeed(struct HIE_tdstSuperObject_* hSupObj);

@@ -2,6 +2,7 @@
 #include "MTH.h"
 #include "AI.h"
 #include "GAM.h"
+#include "HDL.h"
 #include "MAT.h"
 #include "COL.h"
 #include "GEO.h"
@@ -93,7 +94,7 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
     }
 }
 
-int DNM_fn_eIdentityCardGetType(void* _hCurrent)
+int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
 {
     return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
 }

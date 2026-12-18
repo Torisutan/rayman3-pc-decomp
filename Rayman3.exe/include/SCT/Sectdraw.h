@@ -1,11 +1,55 @@
 #ifndef __SCT_SECTDRAW_H__
 #define __SCT_SECTDRAW_H__
 
+#include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
+#include "AI/AIGame/Procedur.h"
+
 struct GEO_tdstColor_;
 struct GLD_tdstViewportAttributes_;
-struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
+
+struct GLI_tdstZBufferForLight_ {
+    int lSizeX;
+    int lSizeY;
+    float fCoefX;
+    float fCoefY;
+    int p_stZBufferMap;
+    int p_stMiddleZBufferMap;
+};
+
+struct GLI_tdstLight_ {
+    int b_lOnOff;
+    int bThisLightIsZBuffered;
+    int lTypeOfLight;
+    float xFar;
+    float xNear;
+    float xLittleAlpha;
+    float xBigAlpha;
+    float xLittleTangent;
+    float xBigTangent;
+    struct MAT_tdstTransformation_ stMatrix;
+    struct GEO_tdstColor_ stColor;
+    float SqNear;
+    float SqFar;
+    float OOSqDiv;
+    struct GLI_tdstZBufferForLight_ stZBuffer;
+    unsigned char bValid;
+    unsigned char ucObjectLighted;
+    unsigned char bIsPainting;
+    unsigned char ucIsAlpha;
+    struct MTH3D_tdstVector_ xInter_Min_Pos;
+    struct MTH3D_tdstVector_ xExter_Min_Pos;
+    struct MTH3D_tdstVector_ xInter_Max_Pos;
+    struct MTH3D_tdstVector_ xExter_Max_Pos;
+    struct MTH3D_tdstVector_ xCenterBox;
+    float xRadius;
+    float xIntensity_Min;
+    float xIntensity_Max;
+    struct GEO_tdstColor_ stBackgroundColor;
+    int bCreatesShadows;
+};
 
 struct SECT_tdstListOfStaticLights_ {
     struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;

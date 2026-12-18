@@ -171,7 +171,7 @@ void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int l
     }
 }
 
-struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct tdstMSLight_* hMSLight;
 

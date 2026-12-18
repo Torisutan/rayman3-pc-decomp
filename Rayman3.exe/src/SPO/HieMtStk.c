@@ -25,7 +25,7 @@ ACP_tdxBool HIE_fn_bLoadIdentity(void)
     return 1;
 }
 
-ACP_tdxBool HIE_fn_bInitCameraMatrixStack(struct GLD_tdstViewportAttributes_* _hVpt)
+ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVpt)
 {
     HIE_g_lNbMatrixInCameraStack = 0;
     HIE_g_a_stCameraMatrixStack[0] = ((struct GLI_tdstSpecificAttributesFor3D_*)_hVpt->p_vSpecificToXD)->p_stCam->stMatrix;

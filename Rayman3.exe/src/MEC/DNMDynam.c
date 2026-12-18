@@ -4,6 +4,7 @@
 #include "AI.h"
 #include "MAT.h"
 #include "GAM.h"
+#include "HDL.h"
 #include "GEO.h"
 #include "GMT.h"
 #include "IPT.h"
@@ -41,7 +42,7 @@ void DNM_fn_vInitBaseMechanic(struct DNM_stDynamics* p_stDynamic)
     DNM_fn_vDynamicsInitDefault(p_stDynamic);
 }
 
-void DNM_fn_vChangeIdCard(struct DNM_stDynamics* _p_stDynamics, void* _hNewIdCard)
+void DNM_fn_vChangeIdCard(struct DNM_stDynamics* _p_stDynamics, DNM_tdxHandleToMecIdentityCard _hNewIdCard)
 {
     struct DNM_stMecBaseIdCard* pIdCard = (struct DNM_stMecBaseIdCard*)_hNewIdCard;
     if (pIdCard->m_eIdentity == 1)

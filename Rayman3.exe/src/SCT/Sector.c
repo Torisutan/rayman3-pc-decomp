@@ -2,9 +2,10 @@
 #include <math.h>
 #include "AI.h"
 #include "GAM.h"
+#include "acp_base.h"
+#include "HDL.h"
 #include "MAT.h"
 #include "MTH.h"
-#include "acp_base.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "IPT.h"
@@ -70,7 +71,7 @@ struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
     return hDNMLightsElement;
 }
 
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, struct GLI_tdstLight_* hDNMLights)
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights)
 {
     hDNMLightsElement->hDNMLights = hDNMLights;
 }

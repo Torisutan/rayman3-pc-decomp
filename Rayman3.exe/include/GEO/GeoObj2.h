@@ -2,13 +2,13 @@
 #define __GEO_GEOOBJ2_H__
 
 #include "acp_base.h"
+#include "HDL.h"
 #include "MTH/MTH3d.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH2d.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstDoubledIndex_;
-struct GEO_tdstGeometricObject_;
 struct GEO_tdstIndexedAlignedBox_;
 struct GLI_tdstMaterial_;
 struct MTH2D_tdstVector_;
@@ -62,6 +62,6 @@ struct GEO_tdstSprite_ {
     struct GLI_tdstMaterial_** d_hVisualMaterial;
 };
 
-void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xParallelBox);
+void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox);
 
 #endif

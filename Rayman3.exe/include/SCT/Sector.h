@@ -3,8 +3,9 @@
 
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/Micros.h"
-#include "MTH/MTH3d.h"
 #include "acp_base.h"
+#include "HDL.h"
+#include "MTH/MTH3d.h"
 
 struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
@@ -126,7 +127,7 @@ void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot);
 void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode);
 void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject);
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, struct GLI_tdstLight_* hDNMLights);
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights);
 char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector);
 float fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector);
 

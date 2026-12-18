@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "HDL.h"
 #include "AI/AIGame/Procedur.h"
 
 struct GLI_tdstTexture_;
@@ -155,7 +156,7 @@ void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
 void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
-int GLI_Material_fn_lSetTextureOp(struct GLI_tdstMaterial_* _hVisualMat, int _lIndex, int _lTextureOp);
+int GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, int _lIndex, int _lTextureOp);
 int GLI_bLoadSnapShotTexture(char* _pFileName, int* p_hMaterial);
 void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, float xAngle, struct GLI_tdstMaterial_* hMaterial);
