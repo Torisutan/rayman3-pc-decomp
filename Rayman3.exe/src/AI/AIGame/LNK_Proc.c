@@ -201,11 +201,6 @@ __inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, floa
 
 #define LNK_M_vAddVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX + _pb->xX; _pd->xY = _pa->xY + _pb->xY; _pd->xZ = _pa->xZ + _pb->xZ; }
 
-static __inline void LNK_vMoveCutPointCopy(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s)
-{
-    MTH3D_M_vCopyVector(_d, _s);
-}
-
 static __inline void LNK_vMoveCutPointAdd(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
     _d->xX = _a->xX + _k * _x; _d->xY = _a->xY + _k * _y; _d->xZ = _a->xZ + _k * _z;

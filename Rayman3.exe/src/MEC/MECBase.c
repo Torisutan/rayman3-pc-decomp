@@ -13,27 +13,12 @@
 #include "PLD.h"
 #include "SPO.h"
 
-__inline void MEC_vCopyVectorWords(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
-{
-    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
-}
-
 #define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \
     {                                                                          \
         (_d)->xX = MEC_M_xCrossComponent((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
         (_d)->xY = MEC_M_xCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
         (_d)->xZ = MEC_M_xCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
     }
-
-__inline void MEC_vCopyCol3ToVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH4D_tdstVector_* _p_stSrc)
-{
-    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
-}
-
-__inline void MEC_vCopyVectorToCol3(struct MTH4D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
-{
-    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
-}
 
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
