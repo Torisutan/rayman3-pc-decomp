@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.6274,
+"fuzzyMatchPercent": 5.6342,
 "totalCode": "1198469",
-"matchedCode": "48587",
-"matchedCodePercent": 4.0541,
+"matchedCode": "48669",
+"matchedCodePercent": 4.0609,
 "totalFunctions": 5430,
-"matchedFunctions": 647,
-"matchedFunctionsPercent": 11.9153,
+"matchedFunctions": 648,
+"matchedFunctionsPercent": 11.9337,
 "completeCode": "0",
 "totalUnits": 121,
 "completeUnits": 121
@@ -1855,15 +1855,21 @@
 "name": "Rayman3.exe/src/GAM/Actions/Dynam.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "352",
-"matchedCode": "352",
+"totalCode": "434",
+"matchedCode": "434",
 "matchedCodePercent": 100.0,
-"totalFunctions": 5,
-"matchedFunctions": 5,
+"totalFunctions": 6,
+"matchedFunctions": 6,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "352"
+"completeCode": "434"
 },
 "functions": [
+{
+"name": "fn_v_DynamicFree",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4599456"
+},
 {
 "name": "fn_vDynamFree",
 "size": "109",
@@ -5712,11 +5718,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.6398,
-"totalCode": "1149882",
+"fuzzyMatchPercent": 1.6399,
+"totalCode": "1149800",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4783,
+"totalFunctions": 4782,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -16551,12 +16557,6 @@
 "size": "320",
 "fuzzyMatchPercent": 66.9872,
 "address": "4599136"
-},
-{
-"name": "FUN_00462ea0",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4599456"
 },
 {
 "name": "FUN_00463040",

@@ -17,6 +17,24 @@
 #include "SPO.h"
 #include "LDR/Specif/u_memory.h"
 
+void fn_v_DynamicFree(struct tdstDynam_* h_Dynam)
+{
+    struct DNM_stDynamics* p_stDynamic;
+
+    if ((p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return;
+
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+    {
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+            HMU_fn_vFree((void**)&p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport, 1);
+        HMU_fn_vFree((void**)&p_stDynamic, 1);
+    }
+
+    fn_vDynamSetDynamics(h_Dynam, NULL);
+    p_stDynamic = NULL;
+}
+
 void fn_vDynamFree(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

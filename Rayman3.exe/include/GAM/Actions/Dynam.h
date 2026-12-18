@@ -41,4 +41,6 @@ void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics);
 void fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize, unsigned char bCollision, unsigned char bAlways);
 void fn_v_DynamicFree(struct tdstDynam_* h_Dynam);
 
+void fn_vDynamSetDynamics(struct tdstDynam_* h_Dynam, struct DNM_stDynamics* p_stDynam);
+
 #endif

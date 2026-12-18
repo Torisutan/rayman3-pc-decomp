@@ -1793,6 +1793,12 @@
   "len": 29,
   "status": "EXACT"
  },
+ "00462ea0": {
+  "name": "fn_v_DynamicFree",
+  "src": "Rayman3.exe/src/GAM/Actions/Dynam.c",
+  "len": 82,
+  "status": "EXACT"
+ },
  "00462f00": {
   "name": "fn_vDynamFree",
   "src": "Rayman3.exe/src/GAM/Actions/Dynam.c",
