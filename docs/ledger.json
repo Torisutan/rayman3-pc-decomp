@@ -551,6 +551,12 @@
   "len": 19,
   "status": "EXACT"
  },
+ "00448650": {
+  "name": "fn_bObjectTypeAnimationRollOff",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 70,
+  "status": "EXACT"
+ },
  "00448770": {
   "name": "fn_bObjectTypeMusicInfo",
   "src": "Rayman3.exe/src/GAM/Micros.c",

@@ -188,6 +188,31 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
     return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
 }
 
+int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
+{
+    struct HIE_tdstSuperObject_* h_Object;
+    struct tdstMSSound_* h_MSSound;
+    int b_Answer = 0;
+
+    h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+    if (h_Object != NULL)
+    {
+        h_MSSound = h_Object->hLinkedObject.p_stCharacter->h_MSSound;
+        if (h_MSSound != NULL)
+        {
+            pst_RollOff->rDistSatur = h_MSSound->stRollOff.rDistSatur;
+            pst_RollOff->rDistBackGround = h_MSSound->stRollOff.rDistBackGround;
+            pst_RollOff->ucBackgroundVol = h_MSSound->stRollOff.ucBackgroundVol;
+        }
+        else
+        {
+            SND_fn_vGetDefaultRollOff(pst_RollOff);
+        }
+        b_Answer = 1;
+    }
+    return b_Answer;
+}
+
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
     sprintf(pch_String, "Object type music n\xb0 %d\n", s32_ObjectId);
