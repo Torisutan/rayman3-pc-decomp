@@ -9,8 +9,8 @@ extern unsigned char bUseMultiPath;
 
 char* MNC_fn_pcGetCurrentDirectory(void);
 char* PLD_szAnimationName(char* szName);
-void PLD_szFixKeyFramesName(void);
-void PLD_szFixName(void);
+char* PLD_szFixKeyFramesName(void);
+char* PLD_szFixName(void);
 char* PLD_szKeyFramesName(char* szName);
 char* PLD_szLanguageName(char* szName);
 char* PLD_szLevelName(char* szName);

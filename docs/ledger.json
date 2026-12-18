@@ -2411,6 +2411,12 @@
   "len": 20,
   "status": "EXACT"
  },
+ "0049d460": {
+  "name": "PLD_szFixName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 16,
+  "status": "EXACT"
+ },
  "0049d470": {
   "name": "PLD_szLevelName",
   "src": "Rayman3.exe/src/PLD/pld_path.c",
@@ -2433,6 +2439,12 @@
   "name": "PLD_szAnimationName",
   "src": "Rayman3.exe/src/PLD/pld_path.c",
   "len": 29,
+  "status": "EXACT"
+ },
+ "0049d4f0": {
+  "name": "PLD_szFixKeyFramesName",
+  "src": "Rayman3.exe/src/PLD/pld_path.c",
+  "len": 30,
   "status": "EXACT"
  },
  "0049d510": {

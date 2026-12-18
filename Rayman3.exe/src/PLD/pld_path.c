@@ -9,6 +9,11 @@
 #include "SVG.h"
 #include "LDR/Specif/u_string.h"
 
+char* PLD_szFixName(void)
+{
+    return strcpy(PLD_g_szAreaFileName, "fix");
+}
+
 char* PLD_szLevelName(char* szName)
 {
     sprintf(PLD_g_szAreaFileName, "%s\\%s", szName, szName);
@@ -31,6 +36,11 @@ char* PLD_szAnimationName(char* szName)
 {
     sprintf(PLD_g_szAreaFileName, "%s", szName);
     return PLD_g_szAreaFileName;
+}
+
+char* PLD_szFixKeyFramesName(void)
+{
+    return strcpy(PLD_g_szAreaFileName, "FixKf");
 }
 
 char* PLD_szLvlKeyFramesName(char* szName)
