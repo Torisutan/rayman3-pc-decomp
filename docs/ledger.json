@@ -2435,6 +2435,18 @@
   "len": 22,
   "status": "EXACT"
  },
+ "0046e3c0": {
+  "name": "GAM_fn_ucGetTypeOfEvent",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "0046e3e0": {
+  "name": "GAM_fn_ucGetFirstCallOfEvent",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0046e760": {
   "name": "fn_vPlaySoundInGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/SoundMenu2D.c",

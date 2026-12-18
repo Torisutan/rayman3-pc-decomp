@@ -59,5 +59,6 @@ void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, struct tdstFrame3
 void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, struct tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim);
 void fn_v_InitSinTab(void);
 int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized);
+unsigned char PLA_bCheckDistForInterpol(struct HIE_tdstSuperObject_* p_stActorSO);
 
 #endif

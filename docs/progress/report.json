@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.6297,
+"fuzzyMatchPercent": 8.6542,
 "totalCode": "1235502",
-"matchedCode": "89288",
-"matchedCodePercent": 7.2269,
+"matchedCode": "89308",
+"matchedCodePercent": 7.2285,
 "totalFunctions": 5881,
-"matchedFunctions": 1131,
-"matchedFunctionsPercent": 19.2314,
+"matchedFunctions": 1133,
+"matchedFunctionsPercent": 19.2654,
 "completeCode": "0",
-"totalUnits": 141,
-"completeUnits": 141
+"totalUnits": 142,
+"completeUnits": 142
 },
 "units": [
 {
@@ -6256,6 +6256,33 @@
 ]
 },
 {
+"name": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "20",
+"matchedCode": "20",
+"matchedCodePercent": 100.0,
+"totalFunctions": 2,
+"matchedFunctions": 2,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "20"
+},
+"functions": [
+{
+"name": "GAM_fn_ucGetTypeOfEvent",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4645824"
+},
+{
+"name": "GAM_fn_ucGetFirstCallOfEvent",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4645856"
+}
+]
+},
+{
 "name": "Rayman3.exe/src/GAM/SOL.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
@@ -8916,11 +8943,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5121,
-"totalCode": "1146214",
+"fuzzyMatchPercent": 1.5368,
+"totalCode": "1146194",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4750,
+"totalFunctions": 4748,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -20425,26 +20452,14 @@
 {
 "name": "FUN_0046e3a0",
 "size": "17",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 88.2353,
 "address": "4645792"
-},
-{
-"name": "FUN_0046e3c0",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4645824"
 },
 {
 "name": "FUN_0046e3d0",
 "size": "9",
 "fuzzyMatchPercent": 0.0,
 "address": "4645840"
-},
-{
-"name": "FUN_0046e3e0",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4645856"
 },
 {
 "name": "FUN_0046e3f0",
@@ -20467,25 +20482,25 @@
 {
 "name": "FUN_0046e420",
 "size": "239",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 21.0084,
 "address": "4645920"
 },
 {
 "name": "FUN_0046e510",
 "size": "121",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 59.4828,
 "address": "4646160"
 },
 {
 "name": "FUN_0046e590",
 "size": "176",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 23.6025,
 "address": "4646288"
 },
 {
 "name": "FUN_0046e640",
 "size": "148",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 70.7483,
 "address": "4646464"
 },
 {
