@@ -29,28 +29,6 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 
-static __inline unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
-{
-    unsigned char bFound = 0;
-    unsigned int i = 0;
-    for (; !bFound && i < pList->u32NbElements; i++) {
-        bFound = ucId == pList->a_ucId[i];
-    }
-    return bFound;
-}
-
-static __inline void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
-{
-    unsigned int i;
-    for (i = 0; i < pList->u32NbElements; i++) {
-        if (pList->a_ucId[i] == ucId)
-            return;
-    }
-    pList->a_ucId[pList->u32NbElements++] = ucId;
-}
-
-__inline void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
-
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {
     return h_StdGame->eInitFlagWhenDeadOrTaken;
@@ -173,4 +151,67 @@ void fn_vSnifThePlayerIsDead(void)
     g_stEngineStructure.bResurection = 0;
     SND_fn_vKillAllObjectSound();
     fn_vChangeEngineMode(8);
+}
+
+static void FUN_00449530(struct stListOfFamiliesToLoad_* pList)
+{
+    pList->u32NbElements = 0;
+}
+
+static void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned int i;
+    for (i = 0; i < pList->u32NbElements; i++) {
+        if (pList->a_ucId[i] == ucId)
+            return;
+    }
+    pList->a_ucId[pList->u32NbElements++] = ucId;
+}
+
+static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned char bFound = 0;
+    unsigned int i = 0;
+    for (; !bFound && i < pList->u32NbElements; i++) {
+        bFound = pList->a_ucId[i] == ucId;
+    }
+    return bFound;
+}
+
+void GAM_fn_vInitFamiliesToLoad(void)
+{
+    FUN_00449530(&GAM_g_stTheListOfFamiliesToLoad);
+}
+
+void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family)
+{
+    unsigned char ucFamilyPermanentId;
+
+    ucFamilyPermanentId = fn_ucFindFamilyIdOfFamilyType(h_Family->otObjectFamilyType);
+
+    GAM_vAddIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyPermanentId);
+}
+
+unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
+{
+    return GAM_bIsIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyId);
+}
+
+void GAM_fn_vInitActorsToLoad(void)
+{
+    FUN_00449530(&GAM_g_stTheListOfActorsToLoad);
+}
+
+void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject)
+{
+    unsigned char ucActorPermanentId;
+
+    ucActorPermanentId = fn_ucFindPersonalIdOfPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
+
+    GAM_vAddIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorPermanentId);
+}
+
+unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId)
+{
+    return GAM_bIsIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorId);
 }

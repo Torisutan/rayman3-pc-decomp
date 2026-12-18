@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.4565,
-"totalCode": "1236910",
-"matchedCode": "96564",
-"matchedCodePercent": 7.8069,
-"totalFunctions": 5898,
-"matchedFunctions": 1214,
-"matchedFunctionsPercent": 20.5832,
+"fuzzyMatchPercent": 9.4669,
+"totalCode": "1236949",
+"matchedCode": "96701",
+"matchedCodePercent": 7.8177,
+"totalFunctions": 5899,
+"matchedFunctions": 1220,
+"matchedFunctionsPercent": 20.6815,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -6181,13 +6181,13 @@
 "name": "Rayman3.exe/src/GAM/Objinit.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "418",
-"matchedCode": "418",
+"totalCode": "555",
+"matchedCode": "555",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "418"
+"completeCode": "555"
 },
 "functions": [
 {
@@ -6213,6 +6213,42 @@
 "size": "44",
 "fuzzyMatchPercent": 100.0,
 "address": "4493824"
+},
+{
+"name": "GAM_fn_vInitFamiliesToLoad",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "4494752"
+},
+{
+"name": "GAM_fn_vSetFamilyToLoad",
+"size": "36",
+"fuzzyMatchPercent": 100.0,
+"address": "4494768"
+},
+{
+"name": "GAM_fn_bIsFamilyToLoad",
+"size": "19",
+"fuzzyMatchPercent": 100.0,
+"address": "4494816"
+},
+{
+"name": "GAM_fn_vInitActorsToLoad",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "4494848"
+},
+{
+"name": "GAM_fn_vSetActorToLoad",
+"size": "39",
+"fuzzyMatchPercent": 100.0,
+"address": "4494864"
+},
+{
+"name": "GAM_fn_bIsActorToLoad",
+"size": "19",
+"fuzzyMatchPercent": 100.0,
+"address": "4494912"
 }
 ]
 },
@@ -9609,11 +9645,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.7893,
-"totalCode": "1140346",
+"fuzzyMatchPercent": 1.789,
+"totalCode": "1140248",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4684,
+"totalFunctions": 4679,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -18198,36 +18234,6 @@
 "size": "35",
 "fuzzyMatchPercent": 0.0,
 "address": "4494704"
-},
-{
-"name": "FUN_004495a0",
-"size": "12",
-"fuzzyMatchPercent": 0.0,
-"address": "4494752"
-},
-{
-"name": "FUN_004495b0",
-"size": "36",
-"fuzzyMatchPercent": 0.0,
-"address": "4494768"
-},
-{
-"name": "FUN_004495e0",
-"size": "19",
-"fuzzyMatchPercent": 0.0,
-"address": "4494816"
-},
-{
-"name": "FUN_00449600",
-"size": "12",
-"fuzzyMatchPercent": 36.3636,
-"address": "4494848"
-},
-{
-"name": "FUN_00449640",
-"size": "19",
-"fuzzyMatchPercent": 0.0,
-"address": "4494912"
 },
 {
 "name": "FUN_00449660",

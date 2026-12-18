@@ -605,6 +605,42 @@
   "len": 44,
   "status": "EXACT"
  },
+ "004495a0": {
+  "name": "GAM_fn_vInitFamiliesToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "004495b0": {
+  "name": "GAM_fn_vSetFamilyToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004495e0": {
+  "name": "GAM_fn_bIsFamilyToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "00449600": {
+  "name": "GAM_fn_vInitActorsToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "00449610": {
+  "name": "GAM_fn_vSetActorToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "00449640": {
+  "name": "GAM_fn_bIsActorToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 19,
+  "status": "EXACT"
+ },
  "0044e910": {
   "name": "fn_vLastDesinitFamilyStructure",
   "src": "Rayman3.exe/src/GAM/GameDisp.c",
