@@ -2819,6 +2819,12 @@
   "len": 55,
   "status": "EXACT"
  },
+ "004b6410": {
+  "name": "AGO2_CreateFFRing",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 28,
+  "status": "EXACT"
+ },
  "004b75a0": {
   "name": "AGO2_DisplayForceField",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
@@ -2831,10 +2837,22 @@
   "len": 155,
   "status": "EXACT"
  },
+ "004b76f0": {
+  "name": "AGO2_CreateIce",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 17,
+  "status": "EXACT"
+ },
  "004b7910": {
   "name": "AGO2_DisplayIce",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 846,
+  "status": "EXACT"
+ },
+ "004b80e0": {
+  "name": "AGO2_CreateCylinder",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 27,
   "status": "EXACT"
  },
  "004b8100": {

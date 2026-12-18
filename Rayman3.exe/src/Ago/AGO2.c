@@ -561,6 +561,15 @@ void AGO2_ShrinkFire(struct AGO2_Part_* p)
         p->ulType |= 1;
 }
 
+unsigned char AGO2_CreateFFRing(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    (void)unused;
+    p->xSize[0] = xParam1;
+    p->xSize[1] = 1.0f;
+    p->xTransparency = 255.0f;
+    return 1;
+}
+
 void AGO2_DisplayForceField(struct AGO2_Part_* p)
 {
     struct AGO2_BalloonPart_* pParticleArrayOrg;
@@ -637,6 +646,12 @@ void AGO2_DisplayBalloon(struct AGO2_Part_* p)
     }
 }
 
+unsigned char AGO2_CreateIce(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    p->Vector1.xX = xParam1;
+    return 1;
+}
+
 void AGO2_ProcessIce(struct AGO2_Part_* p)
 {
     p->ulType |= 1;
@@ -700,6 +715,13 @@ void AGO2_DisplayIce(struct AGO2_Part_* p)
     MTH3D_M_vSetVectorElements(&Temp1, -0.707f, -0.707f, -0.707f);
     AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
     DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+}
+
+unsigned char AGO2_CreateCylinder(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    p->Vector1.xX = xParam1;
+    p->Vector1.xY = xParam2;
+    return 1;
 }
 
 void AGO2_ProcessDieAtOnce(struct AGO2_Part_* p)
