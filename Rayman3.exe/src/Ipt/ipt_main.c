@@ -253,6 +253,11 @@ void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
     INO_fn_vStopAllFFBEffectForAllDevice();
 }
 
+signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
+{
+    return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber, xFadeOutStopValue, xFadeOutTime);
+}
+
 void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 {
     INO_fn_vPauseAllFFBEffectForAllDevice();

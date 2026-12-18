@@ -51,7 +51,7 @@ extern char* IPT_g_p_szValidKey;
 void IPT_fn_vInitCommandLines(void);
 extern signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int, struct stDevice*, float, float, float, float, float, float);
 extern signed char INO_fn_cPreCreateConstantFFBEffect(struct stDevice*, float, float, float, float, float, float);
-extern signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, struct stDevice* pDevice, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, struct stDevice* pDevice, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(struct stDevice*);
 extern void INO_fn_vDeletePreCreatedConstantFFBEffect(struct stDevice*, signed char);

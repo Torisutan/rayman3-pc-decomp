@@ -6263,6 +6263,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00505f50": {
+  "name": "IPT_fn_cStopFFBEffectWithFade",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 55,
+  "status": "EXACT"
+ },
  "00505f90": {
   "name": "IPT_fn_vPauseAllConstantFFBEffectForAllDevices",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
