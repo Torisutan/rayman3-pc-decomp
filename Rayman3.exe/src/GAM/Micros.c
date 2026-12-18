@@ -105,6 +105,39 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     return h_Answer;
 }
 
+int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32x = 0.0f;
+    fn_bObjectTypeAnimationPosition(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32x * 65536.0f;
+    return s32_Answer;
+}
+
+int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32y = 0.0f;
+    fn_bObjectTypeAnimationPosition(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32y * 65536.0f;
+    return s32_Answer;
+}
+
+int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
+{
+    struct _stVector st_Answer;
+    int s32_Answer;
+
+    st_Answer.f32z = 0.0f;
+    fn_bObjectTypeAnimationPosition(s32_ObjectId, -1, &st_Answer);
+    s32_Answer = st_Answer.f32z * 65536.0f;
+    return s32_Answer;
+}
+
 int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
 {
     struct _stVector st_Answer;

@@ -503,6 +503,24 @@
   "len": 43,
   "status": "EXACT"
  },
+ "004484f0": {
+  "name": "fn_s32ObjectTypeAnimationX",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "00448520": {
+  "name": "fn_s32ObjectTypeAnimationY",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "00448550": {
+  "name": "fn_s32ObjectTypeAnimationZ",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 46,
+  "status": "EXACT"
+ },
  "00448580": {
   "name": "fn_s32ObjectTypeAnimationVX",
   "src": "Rayman3.exe/src/GAM/Micros.c",
