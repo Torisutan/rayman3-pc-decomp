@@ -3893,6 +3893,12 @@
   "len": 136,
   "status": "EXACT"
  },
+ "004cf100": {
+  "name": "CAM_fn_bPersoIsMoving",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 130,
+  "status": "EXACT"
+ },
  "004cf190": {
   "name": "CAM_fn_bPersoIsTurning",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
@@ -3909,6 +3915,42 @@
   "name": "CAM_fn_hGetFather",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
   "len": 50,
+  "status": "EXACT"
+ },
+ "004cf280": {
+  "name": "CAM_fn_vComputeProjection",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 171,
+  "status": "EXACT"
+ },
+ "004cf330": {
+  "name": "CAM_fn_xComputeRotation",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 596,
+  "status": "EXACT"
+ },
+ "004cf590": {
+  "name": "CAM_fn_bEqualVectorWithEpsilon",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 108,
+  "status": "EXACT"
+ },
+ "004cf600": {
+  "name": "CAM_fn_vCheckValidityOfComputedAngles",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 128,
+  "status": "EXACT"
+ },
+ "004cf680": {
+  "name": "CAM_fn_vComputeAnglesBetweenTwoVectors",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "004cf6d0": {
+  "name": "CAM_fn_xSetAngleInIntervalPiPi",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
+  "len": 88,
   "status": "EXACT"
  },
  "004cf730": {

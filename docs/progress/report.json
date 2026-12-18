@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 9.9209,
+"fuzzyMatchPercent": 10.0785,
 "totalCode": "1238444",
-"matchedCode": "100722",
-"matchedCodePercent": 8.1329,
+"matchedCode": "102008",
+"matchedCodePercent": 8.2368,
 "totalFunctions": 5904,
-"matchedFunctions": 1235,
-"matchedFunctionsPercent": 20.918,
+"matchedFunctions": 1242,
+"matchedFunctionsPercent": 21.0366,
 "completeCode": "0",
 "totalUnits": 155,
 "completeUnits": 155
@@ -1669,13 +1669,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/CAM_Tool.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "756",
-"matchedCode": "756",
+"totalCode": "2042",
+"matchedCode": "2042",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 15,
+"matchedFunctions": 15,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "756"
+"completeCode": "2042"
 },
 "functions": [
 {
@@ -1697,6 +1697,12 @@
 "address": "5042048"
 },
 {
+"name": "CAM_fn_bPersoIsMoving",
+"size": "130",
+"fuzzyMatchPercent": 100.0,
+"address": "5042432"
+},
+{
 "name": "CAM_fn_bPersoIsTurning",
 "size": "95",
 "fuzzyMatchPercent": 100.0,
@@ -1713,6 +1719,42 @@
 "size": "50",
 "fuzzyMatchPercent": 100.0,
 "address": "5042752"
+},
+{
+"name": "CAM_fn_vComputeProjection",
+"size": "171",
+"fuzzyMatchPercent": 100.0,
+"address": "5042816"
+},
+{
+"name": "CAM_fn_xComputeRotation",
+"size": "596",
+"fuzzyMatchPercent": 100.0,
+"address": "5042992"
+},
+{
+"name": "CAM_fn_bEqualVectorWithEpsilon",
+"size": "108",
+"fuzzyMatchPercent": 100.0,
+"address": "5043600"
+},
+{
+"name": "CAM_fn_vCheckValidityOfComputedAngles",
+"size": "128",
+"fuzzyMatchPercent": 100.0,
+"address": "5043712"
+},
+{
+"name": "CAM_fn_vComputeAnglesBetweenTwoVectors",
+"size": "65",
+"fuzzyMatchPercent": 100.0,
+"address": "5043840"
+},
+{
+"name": "CAM_fn_xSetAngleInIntervalPiPi",
+"size": "88",
+"fuzzyMatchPercent": 100.0,
+"address": "5043920"
 },
 {
 "name": "CAM_fn_xSetAngleInInterval02Pi",
@@ -9750,11 +9792,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.9463,
-"totalCode": "1137722",
+"fuzzyMatchPercent": 2.007,
+"totalCode": "1136436",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4669,
+"totalFunctions": 4662,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -25597,50 +25639,8 @@
 {
 "name": "FUN_004cf010",
 "size": "232",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 25.6522,
 "address": "5042192"
-},
-{
-"name": "FUN_004cf100",
-"size": "130",
-"fuzzyMatchPercent": 0.0,
-"address": "5042432"
-},
-{
-"name": "FUN_004cf280",
-"size": "171",
-"fuzzyMatchPercent": 0.0,
-"address": "5042816"
-},
-{
-"name": "FUN_004cf330",
-"size": "596",
-"fuzzyMatchPercent": 0.0,
-"address": "5042992"
-},
-{
-"name": "FUN_004cf590",
-"size": "108",
-"fuzzyMatchPercent": 0.0,
-"address": "5043600"
-},
-{
-"name": "FUN_004cf600",
-"size": "128",
-"fuzzyMatchPercent": 0.0,
-"address": "5043712"
-},
-{
-"name": "FUN_004cf680",
-"size": "65",
-"fuzzyMatchPercent": 0.0,
-"address": "5043840"
-},
-{
-"name": "FUN_004cf6d0",
-"size": "88",
-"fuzzyMatchPercent": 0.0,
-"address": "5043920"
 },
 {
 "name": "FUN_004cf770",
@@ -25657,7 +25657,7 @@
 {
 "name": "FUN_004d01d0",
 "size": "666",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 90.991,
 "address": "5046736"
 },
 {
