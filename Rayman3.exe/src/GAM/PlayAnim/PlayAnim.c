@@ -606,6 +606,34 @@ void fn_vClearPlayanimTempGeometricObjects(void)
     gulVectorAllocationIndex = 0;
 }
 
+void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation)
+{
+    unsigned int ulIndex;
+    struct tdstPLA_DeformationLink_* p_stLink;
+
+    p_stDeformation->d_stDeformationLinks = NULL;
+    p_stDeformation->ulNbOfDeformationLinks = 0;
+
+    for (ulIndex = 0; ulIndex < gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks; ulIndex++)
+    {
+        p_stLink = &gh_st3dData->stFrame3d.stDeformation.d_stDeformationLinks[ulIndex];
+        if (ulChannelNumber == p_stLink->wChannel1)
+        {
+            p_stDeformation->d_stDeformationLinks = p_stLink;
+            for (; ulIndex < gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks; ulIndex++)
+            {
+                if (gh_st3dData->stFrame3d.stDeformation.d_stDeformationLinks[ulIndex].wChannel1 == ulChannelNumber)
+                    p_stDeformation->ulNbOfDeformationLinks++;
+                else
+                    return;
+            }
+            continue;
+        }
+        if (p_stLink->wChannel1 > ulChannelNumber)
+            return;
+    }
+}
+
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter)
 {
     struct tdstState_* h_Result;

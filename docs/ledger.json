@@ -1079,6 +1079,12 @@
   "len": 13,
   "status": "EXACT"
  },
+ "004582e0": {
+  "name": "fn_vGetDeformationInfoForChannel",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 122,
+  "status": "EXACT"
+ },
  "00458920": {
   "name": "fn_hMergeAnimForInterpolation",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -2613,6 +2619,12 @@
   "name": "fn_uwGetFrameInNextAnimForIntermAnim",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
   "len": 22,
+  "status": "EXACT"
+ },
+ "0046e3a0": {
+  "name": "fn_uwGetNbEngineFrameSinceLastMechEvent",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 17,
   "status": "EXACT"
  },
  "0046e3c0": {
