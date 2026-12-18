@@ -6365,6 +6365,12 @@
   "len": 112,
   "status": "EXACT"
  },
+ "005900a0": {
+  "name": "ANI_fn_vUnFreeze",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Anim.c",
+  "len": 59,
+  "status": "EXACT"
+ },
  "00595500": {
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElements",
   "src": "Rayman3.exe/src/COL/CsSphElt.c",
