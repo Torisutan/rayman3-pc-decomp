@@ -121,6 +121,11 @@ void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject)
     }
 }
 
+void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
+{
+    memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, fn_ulMicroSizeOf());
+}
+
 void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive)
 {
     if (_bActive)

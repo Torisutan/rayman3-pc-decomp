@@ -388,6 +388,21 @@ void AGO2_DisplayFlow(struct AGO2_Part_* p)
     }
 }
 
+void AGO2_DisplayFlowMotionBlur(struct AGO2_Part_* p)
+{
+    struct AGO2_FlowParticle_* pParticleArray;
+
+    if (p->hGroup)
+    {
+        pParticleArray = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+        if (!pParticleArray)
+        {
+            printf("AGO2MEM DECONNE UN MAX !!!\n");
+            return;
+        }
+    }
+}
+
 void AGO2_FadeFlow(struct AGO2_Part_* p)
 {
     struct AGO2_FlowParticle_* param0;

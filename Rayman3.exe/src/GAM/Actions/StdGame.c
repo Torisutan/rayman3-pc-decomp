@@ -57,6 +57,11 @@ void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_* _p_stObject)
     _p_stObject->h_StandardGame->ucHitPointsMax = _p_stObject->h_StandardGame->ucSaveHitPointsMax;
 }
 
+void fn_vStdGameCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
+{
+    memcpy(_p_stObjectDest->h_StandardGame, _p_stObjectSrc->h_StandardGame, fn_ulStdGameSizeOf());
+}
+
 struct HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(struct tdstStandardGame_* h_StdGame)
 {
     return h_StdGame != NULL ? h_StdGame->h_SuperObject : NULL;

@@ -845,6 +845,12 @@
   "len": 98,
   "status": "EXACT"
  },
+ "00453a60": {
+  "name": "fn_vMicroCopyClone",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 40,
+  "status": "EXACT"
+ },
  "00453aa0": {
   "name": "fn_vMicroSetActivationFlag",
   "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
@@ -1937,6 +1943,12 @@
   "len": 14,
   "status": "EXACT"
  },
+ "004636a0": {
+  "name": "fn_vStdGameCopyClone",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 40,
+  "status": "EXACT"
+ },
  "004636d0": {
   "name": "fn_h_StandardGameGetSuperObject",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
@@ -2865,6 +2877,12 @@
   "name": "AGO2_DisplayFlow",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "004b3680": {
+  "name": "AGO2_DisplayFlowMotionBlur",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 38,
   "status": "EXACT"
  },
  "004b36b0": {

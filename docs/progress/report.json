@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.5931,
-"totalCode": "1235052",
-"matchedCode": "88635",
-"matchedCodePercent": 7.1766,
-"totalFunctions": 5872,
-"matchedFunctions": 1117,
-"matchedFunctionsPercent": 19.0225,
+"fuzzyMatchPercent": 8.6018,
+"totalCode": "1235170",
+"matchedCode": "88753",
+"matchedCodePercent": 7.1855,
+"totalFunctions": 5875,
+"matchedFunctions": 1120,
+"matchedFunctionsPercent": 19.0638,
 "completeCode": "0",
 "totalUnits": 141,
 "completeUnits": 141
@@ -3127,13 +3127,13 @@
 "name": "Rayman3.exe/src/Ago/AGO2.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2713",
-"matchedCode": "2713",
+"totalCode": "2751",
+"matchedCode": "2751",
 "matchedCodePercent": 100.0,
-"totalFunctions": 24,
-"matchedFunctions": 24,
+"totalFunctions": 25,
+"matchedFunctions": 25,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2713"
+"completeCode": "2751"
 },
 "functions": [
 {
@@ -3195,6 +3195,12 @@
 "size": "72",
 "fuzzyMatchPercent": 100.0,
 "address": "4929072"
+},
+{
+"name": "AGO2_DisplayFlowMotionBlur",
+"size": "38",
+"fuzzyMatchPercent": 100.0,
+"address": "4929152"
 },
 {
 "name": "AGO2_FadeFire",
@@ -4219,13 +4225,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1203",
-"matchedCode": "1203",
+"totalCode": "1243",
+"matchedCode": "1243",
 "matchedCodePercent": 100.0,
-"totalFunctions": 17,
-"matchedFunctions": 17,
+"totalFunctions": 18,
+"matchedFunctions": 18,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1203"
+"completeCode": "1243"
 },
 "functions": [
 {
@@ -4233,6 +4239,12 @@
 "size": "98",
 "fuzzyMatchPercent": 100.0,
 "address": "4536816"
+},
+{
+"name": "fn_vMicroCopyClone",
+"size": "40",
+"fuzzyMatchPercent": 100.0,
+"address": "4536928"
 },
 {
 "name": "fn_vMicroSetActivationFlag",
@@ -4552,13 +4564,13 @@
 "name": "Rayman3.exe/src/GAM/Actions/StdGame.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "521",
-"matchedCode": "521",
+"totalCode": "561",
+"matchedCode": "561",
 "matchedCodePercent": 100.0,
-"totalFunctions": 17,
-"matchedFunctions": 17,
+"totalFunctions": 18,
+"matchedFunctions": 18,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "521"
+"completeCode": "561"
 },
 "functions": [
 {
@@ -4584,6 +4596,12 @@
 "size": "14",
 "fuzzyMatchPercent": 100.0,
 "address": "4601488"
+},
+{
+"name": "fn_vStdGameCopyClone",
+"size": "40",
+"fuzzyMatchPercent": 100.0,
+"address": "4601504"
 },
 {
 "name": "fn_h_StandardGameGetSuperObject",
