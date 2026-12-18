@@ -445,6 +445,28 @@ struct tdstNodeInterpret_* LNK_fn_SetSendDataRate(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* LNK_fn_SetSendStatusPeriod(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct LinkActorType_* p_link;
+    struct tdstGetSetParam_ stValue;
+    unsigned int k;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        k = stValue.uDummy.uParam.ulValue;
+        if (k > 0) {
+            p_link->ulSendStatusPeriod = k;
+        } else {
+            p_link->ulSendStatusPeriod = 2000;
+        }
+    }
+    return p_stTree;
+}
+
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV)
 {
     unsigned char k;

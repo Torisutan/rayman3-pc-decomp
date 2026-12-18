@@ -4667,6 +4667,12 @@
   "len": 130,
   "status": "EXACT"
  },
+ "004e9470": {
+  "name": "LNK_fn_SetSendStatusPeriod",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 119,
+  "status": "EXACT"
+ },
  "004e98a0": {
   "name": "fn_NetSendEvent",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
