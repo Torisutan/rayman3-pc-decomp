@@ -82,6 +82,44 @@ void fn_vTakeControlOfChannel(struct tdstEngineObject_* _hActor, unsigned short 
     }
 }
 
+void fn_vTakeControlOfLipChannel(struct tdstEngineObject_* _hActor, unsigned short _uwChannel)
+{
+    static struct tdstAChannel_* p_stLastControlledChannel = NULL;
+    struct tdstAChannel_* p_stChannel;
+
+    if (_hActor == NULL && _uwChannel == 0)
+    {
+        p_stLastControlledChannel = NULL;
+    }
+    else
+    {
+        p_stChannel = _hActor->h_3dData->hArrayOfChannels;
+        if (p_stChannel != NULL)
+        {
+            if (p_stLastControlledChannel != NULL)
+            {
+                p_stLastControlledChannel->bLipsChannel = 0;
+                SND_fn_vResetLastMarker();
+            }
+
+            p_stChannel[_uwChannel].bLipsChannel = 1;
+            p_stLastControlledChannel = &p_stChannel[_uwChannel];
+        }
+    }
+}
+
+void fn_vLooseControlOfLipChannel(struct tdstEngineObject_* _hActor, unsigned short _uwChannel)
+{
+    struct tdstAChannel_* p_stChannel;
+
+    p_stChannel = _hActor->h_3dData->hArrayOfChannels;
+    if (p_stChannel != NULL)
+    {
+        p_stChannel[_uwChannel].bLipsChannel = 0;
+        SND_fn_vResetLastMarker();
+    }
+}
+
 void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, unsigned char _bActivate)
 {
     unsigned int ulSpoFlags;

@@ -371,6 +371,12 @@
   "len": 74,
   "status": "EXACT"
  },
+ "00446f10": {
+  "name": "fn_vEngineReadInput",
+  "src": "Rayman3.exe/src/GAM/Input.c",
+  "len": 29,
+  "status": "EXACT"
+ },
  "00446f30": {
   "name": "fn_vToggleCinemascope",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
@@ -1029,6 +1035,18 @@
   "name": "fn_vTakeControlOfChannel",
   "src": "Rayman3.exe/src/GAM/ChanList.c",
   "len": 88,
+  "status": "EXACT"
+ },
+ "0045da60": {
+  "name": "fn_vTakeControlOfLipChannel",
+  "src": "Rayman3.exe/src/GAM/ChanList.c",
+  "len": 100,
+  "status": "EXACT"
+ },
+ "0045dad0": {
+  "name": "fn_vLooseControlOfLipChannel",
+  "src": "Rayman3.exe/src/GAM/ChanList.c",
+  "len": 51,
   "status": "EXACT"
  },
  "0045db10": {

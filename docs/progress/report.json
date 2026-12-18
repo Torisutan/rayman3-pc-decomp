@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.6166,
+"fuzzyMatchPercent": 5.6274,
 "totalCode": "1198469",
-"matchedCode": "48458",
-"matchedCodePercent": 4.0433,
+"matchedCode": "48587",
+"matchedCodePercent": 4.0541,
 "totalFunctions": 5430,
-"matchedFunctions": 645,
-"matchedFunctionsPercent": 11.8785,
+"matchedFunctions": 647,
+"matchedFunctionsPercent": 11.9153,
 "completeCode": "0",
-"totalUnits": 120,
-"completeUnits": 120
+"totalUnits": 121,
+"completeUnits": 121
 },
 "units": [
 {
@@ -2671,13 +2671,13 @@
 "name": "Rayman3.exe/src/GAM/ChanList.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "270",
-"matchedCode": "270",
+"totalCode": "370",
+"matchedCode": "370",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "270"
+"completeCode": "370"
 },
 "functions": [
 {
@@ -2691,6 +2691,12 @@
 "size": "88",
 "fuzzyMatchPercent": 100.0,
 "address": "4577792"
+},
+{
+"name": "fn_vTakeControlOfLipChannel",
+"size": "100",
+"fuzzyMatchPercent": 100.0,
+"address": "4577888"
 },
 {
 "name": "fn_vUpdateSPOFlagsOfChannelForActivation",
@@ -3123,6 +3129,27 @@
 "size": "42",
 "fuzzyMatchPercent": 100.0,
 "address": "4470416"
+}
+]
+},
+{
+"name": "Rayman3.exe/src/GAM/Input.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "29",
+"matchedCode": "29",
+"matchedCodePercent": 100.0,
+"totalFunctions": 1,
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "29"
+},
+"functions": [
+{
+"name": "fn_vEngineReadInput",
+"size": "29",
+"fuzzyMatchPercent": 100.0,
+"address": "4484880"
 }
 ]
 },
@@ -5685,11 +5712,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.6396,
-"totalCode": "1150011",
+"fuzzyMatchPercent": 1.6398,
+"totalCode": "1149882",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4785,
+"totalFunctions": 4783,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -14036,12 +14063,6 @@
 "address": "4484144"
 },
 {
-"name": "FUN_00446f10",
-"size": "29",
-"fuzzyMatchPercent": 0.0,
-"address": "4484880"
-},
-{
 "name": "FUN_00447130",
 "size": "201",
 "fuzzyMatchPercent": 0.0,
@@ -16008,12 +16029,6 @@
 "size": "29",
 "fuzzyMatchPercent": 0.0,
 "address": "4577568"
-},
-{
-"name": "FUN_0045da60",
-"size": "100",
-"fuzzyMatchPercent": 0.0,
-"address": "4577888"
 },
 {
 "name": "FUN_0045dbe0",
