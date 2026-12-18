@@ -8,7 +8,11 @@ struct stDevice {
     short m_wPort;
     int m_p_stCaps;
     struct anon_0* m_p_stState;
-    struct anon_0* m_p_stLastState;
+    unsigned long m_ulLastTimeCount;
+    short m_wHistoricSize;
+    short m_wHistoricHead;
+    short m_wRecordNumber;
+    void* m_pvHistoric;
     short (*m_pfnRead)(struct stDevice*);
 };
 

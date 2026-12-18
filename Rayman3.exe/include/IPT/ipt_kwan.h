@@ -19,6 +19,7 @@ extern float IPT_g_fNormCorrectionTable[46];
 extern unsigned int IPT_g_ulSequenceAnalyseNumber;
 
 float PS2SQRTF(float x);
+unsigned long INO_PC_ulGetHistoricRecordFirstDword(struct stDevice* pDevice, short wHistoryNum);
 unsigned short INO_fn_uwJoyPreviousDirections(struct stDevice* _hDev);
 unsigned char IPT_fn_bIsKeyWordValid_ActionInvalidated(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_ActionJustInvalidated(struct IPT_tdstKeyWordElement_* _hKeyWordElement);

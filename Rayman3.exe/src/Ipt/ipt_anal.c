@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include "AI.h"
 #include "ERM.h"
-#include "INO.h"
 #include "IPT.h"
 #include "acp_base.h"
 
@@ -16,7 +15,11 @@ struct stDevice {
     short m_wPort;
     int m_p_stCaps;
     struct anon_0* m_p_stState;
-    struct anon_0* m_p_stLastState;
+    unsigned long m_ulLastTimeCount;
+    short m_wHistoricSize;
+    short m_wHistoricHead;
+    short m_wRecordNumber;
+    void* m_pvHistoric;
     short (*m_pfnRead)(struct stDevice*);
 };
 
@@ -90,6 +93,32 @@ ACP_tdxBool IPT_fn_bAKeyJustPressed(void)
             }
         }
         p_hScriptKeyValue++;
+    }
+    return 0;
+}
+
+ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void)
+{
+    int j;
+    int i;
+    struct stDevice* hPad;
+
+    if (IPT_g_hInputStructure.ucOnePadActivate == 2)
+    {
+        for (i = 2; i < IPT_E_NumberOfDeviceEvent; i++)
+        {
+            j = 12;
+            hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
+            do
+            {
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_ulGetHistoricRecordFirstDword(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                {
+                    return 1;
+                }
+                j++;
+            } while (j <= IPT_E_PadLastButton);
+        }
     }
     return 0;
 }

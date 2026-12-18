@@ -2,11 +2,11 @@
 "measures": {
 "fuzzyMatchPercent": 9.31,
 "totalCode": "1236949",
-"matchedCode": "97097",
-"matchedCodePercent": 7.8497,
+"matchedCode": "97195",
+"matchedCodePercent": 7.8576,
 "totalFunctions": 5899,
-"matchedFunctions": 1223,
-"matchedFunctionsPercent": 20.7323,
+"matchedFunctions": 1224,
+"matchedFunctionsPercent": 20.7493,
 "completeCode": "0",
 "totalUnits": 154,
 "completeUnits": 154
@@ -8104,13 +8104,13 @@
 "name": "Rayman3.exe/src/Ipt/ipt_anal.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "241",
-"matchedCode": "241",
+"totalCode": "339",
+"matchedCode": "339",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "241"
+"completeCode": "339"
 },
 "functions": [
 {
@@ -8148,6 +8148,12 @@
 "size": "128",
 "fuzzyMatchPercent": 100.0,
 "address": "5268000"
+},
+{
+"name": "IPT_fn_bAButtonPadJustPressed",
+"size": "98",
+"fuzzyMatchPercent": 100.0,
+"address": "5268128"
 }
 ]
 },
@@ -9663,11 +9669,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5846,
-"totalCode": "1139852",
+"fuzzyMatchPercent": 1.5762,
+"totalCode": "1139754",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4676,
+"totalFunctions": 4675,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -27056,12 +27062,6 @@
 "address": "5267936"
 },
 {
-"name": "FUN_005062a0",
-"size": "98",
-"fuzzyMatchPercent": 0.0,
-"address": "5268128"
-},
-{
 "name": "FUN_00506320",
 "size": "60",
 "fuzzyMatchPercent": 6.7797,
@@ -35926,19 +35926,19 @@
 {
 "name": "FUN_00584000",
 "size": "90",
-"fuzzyMatchPercent": 21.1765,
+"fuzzyMatchPercent": 0.0,
 "address": "5783552"
 },
 {
 "name": "FUN_00584060",
 "size": "73",
-"fuzzyMatchPercent": 18.0556,
+"fuzzyMatchPercent": 0.0,
 "address": "5783648"
 },
 {
 "name": "FUN_005840b0",
 "size": "29",
-"fuzzyMatchPercent": 17.8571,
+"fuzzyMatchPercent": 0.0,
 "address": "5783728"
 },
 {
@@ -35968,7 +35968,7 @@
 {
 "name": "FUN_00584470",
 "size": "46",
-"fuzzyMatchPercent": 10.4167,
+"fuzzyMatchPercent": 0.0,
 "address": "5784688"
 },
 {
@@ -35992,7 +35992,7 @@
 {
 "name": "FUN_005845a0",
 "size": "50",
-"fuzzyMatchPercent": 16.6667,
+"fuzzyMatchPercent": 0.0,
 "address": "5784992"
 },
 {
@@ -36004,7 +36004,7 @@
 {
 "name": "FUN_00584790",
 "size": "297",
-"fuzzyMatchPercent": 15.7895,
+"fuzzyMatchPercent": 0.0,
 "address": "5785488"
 },
 {

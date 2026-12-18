@@ -6389,6 +6389,12 @@
   "len": 128,
   "status": "EXACT"
  },
+ "005062a0": {
+  "name": "IPT_fn_bAButtonPadJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 98,
+  "status": "EXACT"
+ },
  "00508200": {
   "name": "IPT_fn_ucGetFirstValidJoystick",
   "src": "Rayman3.exe/src/ISI/ISI.c",
