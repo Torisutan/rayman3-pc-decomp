@@ -41,45 +41,6 @@ __inline void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned c
     }
 }
 
-#define GAM_M_ListIsolate(h) \
-    if ((h)->hNextBrotherDyn != NULL) \
-        (h)->hNextBrotherDyn->hPrevBrotherDyn = (h)->hPrevBrotherDyn; \
-    if ((h)->hPrevBrotherDyn != NULL) \
-        (h)->hPrevBrotherDyn->hNextBrotherDyn = (h)->hNextBrotherDyn; \
-    if ((h)->hFatherDyn != NULL) \
-    { \
-        (h)->hFatherDyn->lNumberOfElementsDyn--; \
-        if ((h)->hFatherDyn->hFirstElementDyn == (h)) \
-            (h)->hFatherDyn->hFirstElementDyn = (h)->hNextBrotherDyn; \
-        if ((h)->hFatherDyn->hLastElementDyn == (h)) \
-            (h)->hFatherDyn->hLastElementDyn = (h)->hPrevBrotherDyn; \
-    } \
-    (h)->hNextBrotherDyn = NULL; \
-    (h)->hPrevBrotherDyn = NULL; \
-    (h)->hFatherDyn = NULL;
-
-#define GAM_M_ListAddHead(w, h) \
-    (h)->hPrevBrotherDyn = NULL; \
-    (h)->hNextBrotherDyn = (w)->hFirstElementDyn; \
-    (h)->hFatherDyn = (w); \
-    if ((w)->hLastElementDyn == NULL) \
-        (w)->hLastElementDyn = (h); \
-    else \
-        (w)->hFirstElementDyn->hPrevBrotherDyn = (h); \
-    (w)->hFirstElementDyn = (h); \
-    (w)->lNumberOfElementsDyn++;
-
-#define GAM_M_ListAddTail(w, h) \
-    (h)->hNextBrotherDyn = NULL; \
-    (h)->hPrevBrotherDyn = (w)->hLastElementDyn; \
-    (h)->hFatherDyn = (w); \
-    if ((w)->hFirstElementDyn == NULL) \
-        (w)->hFirstElementDyn = (h); \
-    else \
-        (w)->hLastElementDyn->hNextBrotherDyn = (h); \
-    (w)->hLastElementDyn = (h); \
-    (w)->lNumberOfElementsDyn++;
-
 __inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, char cActivity)
 {
     int i;
