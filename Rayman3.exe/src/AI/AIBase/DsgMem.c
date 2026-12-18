@@ -348,6 +348,16 @@ unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdst
     return 1;
 }
 
+unsigned char fn_ucSetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct tdstList_* p_SrcList = *(struct tdstList_**)&p_stGetSetParam->uDummy.uParam;
+    struct tdstList_* p_TgtList = (struct tdstList_*)pMyVarAddr;
+
+    p_TgtList->ucNbElt = (unsigned char)M_Min(p_SrcList->ucNbElt, p_TgtList->ucMaxSize);
+    memcpy(p_TgtList->p_hTabElt, p_SrcList->p_hTabElt, p_TgtList->ucNbElt * sizeof(struct HIE_tdstSuperObject_*));
+    return 1;
+}
+
 unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
@@ -373,6 +383,16 @@ unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char param0, stru
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(int*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.lValue;
+    return 1;
+}
+
+unsigned char fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct GLI_tdstMaterial_* hVisualMaterial = p_stGetSetParam->uDummy.uParam.hVisualMaterial;
+
+    *(struct GLI_tdstMaterial_**)pMyVarAddr = hVisualMaterial;
+    if (hVisualMaterial == NULL)
+        return 0;
     return 1;
 }
 

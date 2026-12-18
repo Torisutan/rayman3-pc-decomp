@@ -75,7 +75,7 @@ unsigned char fn_ucSetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct td
 unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
-int fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVar_128To127(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);

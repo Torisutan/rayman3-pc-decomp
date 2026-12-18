@@ -4169,6 +4169,12 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004e0b10": {
+  "name": "fn_ucSetDsgVarList",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 72,
+  "status": "EXACT"
+ },
  "004e0b60": {
   "name": "fn_ucSetDsgVarBoolean",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
@@ -4185,6 +4191,12 @@
   "name": "fn_ucSetDsgVarInteger",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "004e0bc0": {
+  "name": "fn_ucSetDsgVarVisualMaterial",
+  "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
+  "len": 18,
   "status": "EXACT"
  },
  "004e0be0": {
