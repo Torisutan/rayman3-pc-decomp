@@ -121,8 +121,8 @@ int SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_* _p_stAbsolutePo
         {
         struct MTH3D_tdstVector_ stMinDiff;
         struct MTH3D_tdstVector_ stMaxDiff;
-        stMinDiff.xX = p_stBorderMinPoint->xX - p_stBdvMinPoint->xX; stMinDiff.xY = p_stBorderMinPoint->xY - p_stBdvMinPoint->xY; stMinDiff.xZ = p_stBorderMinPoint->xZ - p_stBdvMinPoint->xZ;
-        stMaxDiff.xX = p_stBorderMaxPoint->xX - p_stBdvMaxPoint->xX; stMaxDiff.xY = p_stBorderMaxPoint->xY - p_stBdvMaxPoint->xY; stMaxDiff.xZ = p_stBorderMaxPoint->xZ - p_stBdvMaxPoint->xZ;
+        MTH3D_M_vSubVector(&stMinDiff, p_stBorderMinPoint, p_stBdvMinPoint);
+        MTH3D_M_vSubVector(&stMaxDiff, p_stBorderMaxPoint, p_stBdvMaxPoint);
         if (!(SCT_M_xAbs(SCT_M_xAbs(stMinDiff.xX) + SCT_M_xAbs(stMinDiff.xY) + SCT_M_xAbs(stMinDiff.xZ)) < 0.01f
            && SCT_M_xAbs(SCT_M_xAbs(stMaxDiff.xX) + SCT_M_xAbs(stMaxDiff.xY) + SCT_M_xAbs(stMaxDiff.xZ)) < 0.01f))
         {

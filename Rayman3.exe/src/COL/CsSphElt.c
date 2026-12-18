@@ -61,6 +61,85 @@ __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
     }
 }
 
+void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct COL_tdstGVForCollision_* p_stGV)
+{
+    struct MTH3D_tdstVector_* p_stCenter;
+    int* pSrc;
+    struct MTH3D_tdstVector_* p_stEdgeNormal;
+    short xDynamicIndexedSphereIndex;
+    short xStaticEdgeIndex;
+
+    for (xDynamicIndexedSphereIndex = 0; xDynamicIndexedSphereIndex < p_stGV->p_stDynamicElementSpheres->xNbSpheres; xDynamicIndexedSphereIndex++)
+    {
+        if (p_stGV->lBitsFieldOfIndexedSpheresInCollision == -1 || (p_stGV->lBitsFieldOfIndexedSpheresInCollision & (1 << xDynamicIndexedSphereIndex)))
+        {
+            p_stGV->p_stDynamicIndexedSphere = &p_stGV->p_stDynamicElementSpheres->d_stListOfSpheres[xDynamicIndexedSphereIndex];
+            p_stGV->p_stDynamicCenter = &p_stGV->p_stDynamicColObj->d_stListOfPoints[p_stGV->p_stDynamicIndexedSphere->xCenterPoint];
+
+            MAT_fn_vApplyOnVertex(&p_stGV->stDinST0Point, &p_stGV->stD2ST0TransformMatrix, p_stGV->p_stDynamicCenter);
+
+            MAT_fn_vApplyOnVertex(&p_stGV->stDinST1Point, &p_stGV->stD2ST1TransformMatrix, p_stGV->p_stDynamicCenter);
+            MTH3D_M_vSubVector(&p_stGV->stDinST01Vector, &p_stGV->stDinST1Point, &p_stGV->stDinST0Point);
+
+            p_stGV->xDynamicRadius = p_stGV->p_stDynamicIndexedSphere->xRadius / p_stGV->xStaticScale;
+
+            COL_fn_vEnlargeSphereIfNecessary(p_stGV);
+
+            for (p_stGV->xStaticIndexedTriangleIndex = 0; p_stGV->xStaticIndexedTriangleIndex < p_stGV->p_stStaticElementIndexedTriangles->xNbFaces; p_stGV->xStaticIndexedTriangleIndex++)
+            {
+                p_stGV->hDynamicMaterial = p_stGV->p_stDynamicIndexedSphere->hMaterial;
+                p_stGV->hStaticMaterial = p_stGV->p_stStaticElementIndexedTriangles->hMaterial;
+
+                COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(p_stGV, 0);
+
+                for (xStaticEdgeIndex = 0; xStaticEdgeIndex < 3; xStaticEdgeIndex++)
+                {
+                    p_stGV->p_stVertex1 = &p_stGV->p_stStaticColObj->d_stListOfPoints[p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesTripled[p_stGV->xStaticIndexedTriangleIndex].a3_xIndex[xStaticEdgeIndex]];
+                    p_stGV->p_stVertex2 = &p_stGV->p_stStaticColObj->d_stListOfPoints[p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesTripled[p_stGV->xStaticIndexedTriangleIndex].a3_xIndex[(xStaticEdgeIndex + 1) % 3]];
+                    MTH3D_M_vSubVector(&p_stGV->stEdgeVector, p_stGV->p_stVertex2, p_stGV->p_stVertex1);
+                    p_stGV->p_stVertex2 = &p_stGV->p_stStaticColObj->d_stListOfPoints[p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesTripled[p_stGV->xStaticIndexedTriangleIndex].a3_xIndex[(xStaticEdgeIndex + 2) % 3]];
+
+                    p_stEdgeNormal = &p_stGV->p_stStaticElementIndexedTriangles->d_stListOfEdgesNormals[p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesEdges[p_stGV->xStaticIndexedTriangleIndex].a3_xIndex[xStaticEdgeIndex]];
+                    COL_g_xEdgeCoeffForNewComputations = p_stGV->p_stStaticElementIndexedTriangles->d_xListOfEdgesCoeff[p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesEdges[p_stGV->xStaticIndexedTriangleIndex].a3_xIndex[xStaticEdgeIndex]];
+                    COL_g_p_stEdgeNormalForNewComputations = &p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesNormals[p_stGV->xStaticIndexedTriangleIndex];
+
+                    COL_fn_vCollideStaticSphereWithStaticEdge(p_stGV, p_stEdgeNormal);
+                }
+            }
+        }
+    }
+}
+
+void COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(struct COL_tdstGVForCollision_* p_stGV)
+{
+    short xDynamicIndexedSphereIndex;
+    short xStaticIndexedSphereIndex;
+
+    g_pstGV = p_stGV;
+
+    for (xDynamicIndexedSphereIndex = 0; xDynamicIndexedSphereIndex < p_stGV->p_stDynamicElementSpheres->xNbSpheres; xDynamicIndexedSphereIndex++)
+    {
+        p_stGV->p_stDynamicIndexedSphere = &p_stGV->p_stDynamicElementSpheres->d_stListOfSpheres[xDynamicIndexedSphereIndex];
+        p_stGV->p_stDynamicCenter = &p_stGV->p_stDynamicColObj->d_stListOfPoints[p_stGV->p_stDynamicIndexedSphere->xCenterPoint];
+        p_stGV->xDynamicRadius = p_stGV->p_stDynamicIndexedSphere->xRadius / p_stGV->xStaticScale;
+
+        MAT_fn_vApplyOnVertex(&p_stGV->stDinST0Point, &p_stGV->stD2ST0TransformMatrix, p_stGV->p_stDynamicCenter);
+
+        MAT_fn_vApplyOnVertex(&p_stGV->stDinST1Point, &p_stGV->stD2ST1TransformMatrix, p_stGV->p_stDynamicCenter);
+        MTH3D_M_vSubVector(&p_stGV->stDinST01Vector, &p_stGV->stDinST1Point, &p_stGV->stDinST0Point);
+
+        COL_fn_vEnlargeSphereIfNecessary(p_stGV);
+
+        for (xStaticIndexedSphereIndex = 0; xStaticIndexedSphereIndex < p_stGV->p_stStaticElementSpheres->xNbSpheres; xStaticIndexedSphereIndex++)
+        {
+            p_stGV->p_stStaticIndexedSphere = &p_stGV->p_stStaticElementSpheres->d_stListOfSpheres[xStaticIndexedSphereIndex];
+            p_stGV->hDynamicMaterial = p_stGV->p_stDynamicIndexedSphere->hMaterial;
+            p_stGV->hStaticMaterial = p_stGV->p_stStaticIndexedSphere->hMaterial;
+            COL_fn_vCollideStaticSphereWithStaticSphere(p_stGV);
+        }
+    }
+}
+
 void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForCollision_* p_stGV)
 {
     short xIndexBox;

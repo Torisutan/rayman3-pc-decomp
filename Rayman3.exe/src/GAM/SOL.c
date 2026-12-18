@@ -153,6 +153,39 @@ void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, s
     HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
 }
 
+void fn_v_TranslateMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct MTH3D_tdstVector_* _p_stVector)
+{
+    struct MAT_tdstTransformation_* hCurrentMatrix;
+    struct MAT_tdstTransformation_* hPreviousMatrix;
+    struct MAT_tdstTransformation_* hAbsolutePreviousMatrix;
+    struct MAT_tdstTransformation_* hPrevPreviousMatrix;
+    struct MTH3D_tdstVector_ tmpVector;
+
+    if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
+        hCurrentMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+        MAT_M_vGetTranslation(hCurrentMatrix, &tmpVector);
+        MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
+        MAT_M_vSetTranslation(hCurrentMatrix, &tmpVector);
+
+        hPreviousMatrix = &_p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
+        MAT_M_vGetTranslation(hPreviousMatrix, &tmpVector);
+        MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
+        MAT_M_vSetTranslation(hPreviousMatrix, &tmpVector);
+
+        if ((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) {
+            hAbsolutePreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
+            MAT_M_vGetTranslation(hAbsolutePreviousMatrix, &tmpVector);
+            MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
+            MAT_M_vSetTranslation(hAbsolutePreviousMatrix, &tmpVector);
+
+            hPrevPreviousMatrix = &_p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix;
+            MAT_M_vGetTranslation(hPrevPreviousMatrix, &tmpVector);
+            MTH3D_M_vAddVector(&tmpVector, &tmpVector, _p_stVector);
+            MAT_M_vSetTranslation(hPrevPreviousMatrix, &tmpVector);
+        }
+    }
+}
+
 void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, struct MAT_tdstTransformation_* _p_Transformation)
 {
     struct MAT_tdstTransformation_* hCurrentMatrix;

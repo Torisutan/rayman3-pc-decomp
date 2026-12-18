@@ -14,9 +14,7 @@ static int bNotCreateDefaultMaterial;
 
 __inline void SCT_vSubVec3(struct MTH3D_tdstVector_* _p_stR, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    _p_stR->xX = _p_stA->xX - _p_stB->xX;
-    _p_stR->xY = _p_stA->xY - _p_stB->xY;
-    _p_stR->xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(_p_stR, _p_stA, _p_stB);
 }
 
 int fn_iZCompare(void* arg1, void* arg2)

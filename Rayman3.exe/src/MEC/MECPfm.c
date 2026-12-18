@@ -13,12 +13,10 @@
 
 __inline void MEC_vPfmSubVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    _p_stDst->xX = _p_stA->xX - _p_stB->xX;
-    _p_stDst->xY = _p_stA->xY - _p_stB->xY;
-    _p_stDst->xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(_p_stDst, _p_stA, _p_stB);
 }
 
-#define MEC_M_vPfmSubVector(_d, _a, _b) { (_d)->xX = (_a)->xX - (_b)->xX; (_d)->xY = (_a)->xY - (_b)->xY; (_d)->xZ = (_a)->xZ - (_b)->xZ; }
+#define MEC_M_vPfmSubVector(_d, _a, _b) { MTH3D_M_vSubVector((_d), (_a), (_b)); }
 
 __inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _xD)
 {

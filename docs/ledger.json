@@ -2531,6 +2531,12 @@
   "len": 102,
   "status": "EXACT"
  },
+ "00469f40": {
+  "name": "fn_v_TranslateMechanicsImmediateTeleportation",
+  "src": "Rayman3.exe/src/GAM/SOL.c",
+  "len": 588,
+  "status": "EXACT"
+ },
  "0046a190": {
   "name": "fn_v_RotateMechanicsLinkedToOneSPO",
   "src": "Rayman3.exe/src/GAM/SOL.c",
@@ -4865,6 +4871,12 @@
   "len": 49,
   "status": "EXACT"
  },
+ "004e23b0": {
+  "name": "CAM_fn_vComputeTarget",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Base.c",
+  "len": 358,
+  "status": "EXACT"
+ },
  "004e2f00": {
   "name": "CAM_fn_vComputeMovePosWithDynTheta",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Base.c",
@@ -5549,6 +5561,12 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004f8a10": {
+  "name": "fn_ucCamCineMoveAToBTgtC",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 323,
+  "status": "EXACT"
+ },
  "004f8db0": {
   "name": "fn_ucCamCinePosATgtB",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
@@ -5559,6 +5577,30 @@
   "name": "fn_ucCamCinePosAMoveTgtBToC",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
   "len": 318,
+  "status": "EXACT"
+ },
+ "004f8f30": {
+  "name": "fn_ucCamCinePosATgtBTurnPosH",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "004f9060": {
+  "name": "fn_ucCamCinePosATgtBTurnPosV",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "004f9190": {
+  "name": "fn_ucCamCinePosATgtBTurnTgtH",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 289,
+  "status": "EXACT"
+ },
+ "004f92c0": {
+  "name": "fn_ucCamCinePosATgtBTurnTgtV",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Act.c",
+  "len": 289,
   "status": "EXACT"
  },
  "004f93f0": {
@@ -6611,6 +6653,12 @@
   "len": 86,
   "status": "EXACT"
  },
+ "0050aac0": {
+  "name": "MEC_vImposeTranslation",
+  "src": "Rayman3.exe/src/MEC/MECBase.c",
+  "len": 119,
+  "status": "EXACT"
+ },
  "0050ab40": {
   "name": "MEC_vInitTranslation",
   "src": "Rayman3.exe/src/MEC/MECBase.c",
@@ -7115,6 +7163,12 @@
   "len": 78,
   "status": "EXACT"
  },
+ "0058a410": {
+  "name": "MAT_fn_vTranslate",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 108,
+  "status": "EXACT"
+ },
  "0058df30": {
   "name": "MAT_fn_vGetScale",
   "src": "Rayman3.exe/src/Mat/matspscl.c",
@@ -7335,6 +7389,18 @@
   "name": "GEO_lCullingSphere",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
   "len": 69,
+  "status": "EXACT"
+ },
+ "00594980": {
+  "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 568,
+  "status": "EXACT"
+ },
+ "00594ff0": {
+  "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 291,
   "status": "EXACT"
  },
  "00595500": {

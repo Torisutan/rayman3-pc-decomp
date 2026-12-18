@@ -28,9 +28,9 @@ __inline unsigned char MEC_fn_bObstacleNotDeleted(struct DNM_stMecObstacle* p_st
 
 static __inline void MEC_vCopyVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s) { MTH3D_M_vCopyVector((_d), (_s)); }
 
-static __inline void MEC_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { _d->xX = _a->xX - _b->xX; _d->xY = _a->xY - _b->xY; _d->xZ = _a->xZ - _b->xZ; }
+static __inline void MEC_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { MTH3D_M_vSubVector(_d, _a, _b); }
 
-static __inline void MEC_vAddVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { _d->xX = _a->xX + _b->xX; _d->xY = _a->xY + _b->xY; _d->xZ = _a->xZ + _b->xZ; }
+static __inline void MEC_vAddVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { MTH3D_M_vAddVector(_d, _a, _b); }
 
 static __inline void MEC_vDivScalarVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _s) { (_d)->xX = (_a)->xX / _s; (_d)->xY = (_a)->xY / _s; (_d)->xZ = (_a)->xZ / _s; }
 

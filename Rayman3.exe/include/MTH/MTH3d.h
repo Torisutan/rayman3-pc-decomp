@@ -25,15 +25,48 @@ struct MTH3D_tdstMatrix_ {
 
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
 
-#define MTH3D_M_vAddVector( VectDest, VectA, VectB) \
-        {       (VectDest)->xX = MTH_M_xAdd((VectA)->xX, (VectB)->xX); \
-                (VectDest)->xY = MTH_M_xAdd((VectA)->xY, (VectB)->xY); \
-                (VectDest)->xZ = MTH_M_xAdd((VectA)->xZ, (VectB)->xZ); }
+__inline void MTH3D_M_vAddVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+{
+    __asm
+    {
+        mov eax,VectA
+        mov ebx,VectB
+        mov ecx,VectDest
+        fld  dword ptr [eax]
+        fadd dword ptr [ebx]
+        fld  dword ptr [eax+4]
+        fadd dword ptr [ebx+4]
+        fld  dword ptr [eax+8]
+        fadd dword ptr [ebx+8]
+        fxch st(2)
+        fstp dword ptr [ecx]
+        fstp dword ptr [ecx+4]
+        fstp dword ptr [ecx+8]
+    }
+}
 
-#define MTH3D_M_vSubVector( VectDest, VectA, VectB) \
-        {       (VectDest)->xX = MTH_M_xSub((VectA)->xX, (VectB)->xX); \
-                (VectDest)->xY = MTH_M_xSub((VectA)->xY, (VectB)->xY); \
-                (VectDest)->xZ = MTH_M_xSub((VectA)->xZ, (VectB)->xZ); }
+__inline void MTH3D_M_vSubVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+{
+    __asm
+    {
+        mov eax,VectA
+        mov ebx,VectB
+        mov ecx,VectDest
+        fld  dword ptr [eax]
+        fsub dword ptr [ebx]
+        fld  dword ptr [eax+4]
+        fsub dword ptr [ebx+4]
+        fld  dword ptr [eax+8]
+        fsub dword ptr [ebx+8]
+        fxch st(2)
+        fstp dword ptr [ecx]
+        fstp dword ptr [ecx+4]
+        fstp dword ptr [ecx+8]
+    }
+}
+
+#define MTH3D_M_vAddVector( VectDest, VectA, VectB)    MTH3D_M_vAddVectorASM( VectDest, VectA, VectB)
+#define MTH3D_M_vSubVector( VectDest, VectA, VectB)    MTH3D_M_vSubVectorASM( VectDest, VectA, VectB)
 
 #define MTH3D_M_vMulScalarVector( VectDest, a, VectA) \
                 { register MTH_tdxReal xTempMTH3D_M_vMulScalarVectorC=(a); \

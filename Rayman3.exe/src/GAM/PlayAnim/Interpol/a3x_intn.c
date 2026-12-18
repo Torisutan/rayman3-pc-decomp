@@ -24,9 +24,7 @@ __inline unsigned int fn_ulFrameFromFloat(float xFrame)
 __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     struct MTH3D_tdstVector_ stTranslation;
-    stTranslation.xX = _p_stA->xX - _p_stB->xX;
-    stTranslation.xY = _p_stA->xY - _p_stB->xY;
-    stTranslation.xZ = _p_stA->xZ - _p_stB->xZ;
+    MTH3D_M_vSubVector(&stTranslation, _p_stA, _p_stB);
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 

@@ -90,9 +90,50 @@ __inline float CAM_xDot3(float _xAX, float _xBX, float _xAY, float _xBY, float _
 
 __inline void CAM_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b)
 {
-    _d->xX = _a->xX - _b->xX;
-    _d->xY = _a->xY - _b->xY;
-    _d->xZ = _a->xZ - _b->xZ;
+    MTH3D_M_vSubVector(_d, _a, _b);
+}
+
+void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
+{
+    unsigned char ucChannel;
+    struct HIE_tdstSuperObject_* h_Perso;
+    tduCamWordVector stTempLook;
+
+    if (_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000)
+    {
+        CAM_MTH_WORDCOPY3(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->hCineinfo->stForceTarget);
+        return;
+    }
+
+    h_Perso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
+    if (h_Perso == NULL)
+    {
+        _p_stStruct->stCptPos.stTarget.xX = 0.0f;
+        _p_stStruct->stCptPos.stTarget.xY = 0.0f;
+        _p_stStruct->stCptPos.stTarget.xZ = 0.0f;
+        return;
+    }
+
+    if (_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
+    {
+        CAM_MTH_WORDCOPY3(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos);
+        return;
+    }
+
+    ucChannel = CAM_fn_cCineInfoGetChannel(_p_stStruct->hCineinfoWork);
+    if (ucChannel != 0xFF)
+    {
+        h_Perso = h_Perso->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels != NULL
+            ? h_Perso->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[(unsigned short)ucChannel].hSupObject
+            : NULL;
+    }
+
+    stTempLook.i[0] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[0];
+    stTempLook.i[1] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[1];
+    stTempLook.i[2] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[2];
+    MAT_fn_vRotateVector(&stTempLook.v, h_Perso->hGlobalMatrix, &stTempLook.v);
+    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
+    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
 }
 
 void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct)

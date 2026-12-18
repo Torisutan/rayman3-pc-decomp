@@ -188,7 +188,7 @@ __inline float CSH_MTH_xSign(float _xValue)
 
 __inline void CSH_M_vSubVector(struct MTH3D_tdstVector_* p_vDest, struct MTH3D_tdstVector_* p_vA, struct MTH3D_tdstVector_* p_vB)
 {
-    p_vDest->xX = p_vA->xX - p_vB->xX; p_vDest->xY = p_vA->xY - p_vB->xY; p_vDest->xZ = p_vA->xZ - p_vB->xZ;
+    MTH3D_M_vSubVector(p_vDest, p_vA, p_vB);
 }
 
 __inline int CSH_fn_bIsInComport(struct AI_tdstMind_* p_stMind, struct tdstComport_* p_stComport)
@@ -224,7 +224,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
             AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
             vLocked.i[0] = ((int *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3)[0]; vLocked.i[1] = ((int *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3)[1]; vLocked.i[2] = ((int *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
             *(float *)&vLocked.v.xZ += 1.0f;
-            vDir.xX = vLocked.v.xX - vPos.v.xX; vDir.xY = vLocked.v.xY - vPos.v.xY; vDir.xZ = vLocked.v.xZ - vPos.v.xZ;
+            MTH3D_M_vSubVector(&vDir, &vLocked.v, &vPos.v);
             xX = vDir.xX; xY = vDir.xY; xZ = 0.0f; MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xNorm, xSquared);
             fn_GetPersoSighting(&vSighting, pcs->pTargetActor);
             vDir.xX = xNorm * vSighting.xX; vDir.xY = xNorm * vSighting.xY; vDir.xZ = xNorm * vSighting.xZ;
@@ -236,7 +236,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
                 fn_GetPersoHorizon(&vHorizon, pcs->pCamera);
                 fn_RotateVectorByAngle(&vDir, pcs->xThetaLock, &vHorizon);
             }
-            pcs->vViewFinderPosition.xX = vPos.v.xX + vDir.xX; pcs->vViewFinderPosition.xY = vPos.v.xY + vDir.xY; pcs->vViewFinderPosition.xZ = vPos.v.xZ + vDir.xZ;
+            MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vPos.v, &vDir);
         }
         else
             AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
@@ -253,7 +253,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
             fn_RotateVectorByAngle(&vDir, pcs->xThetaLock, &vHorizon);
         }
         vDir.xX = 5.0f * vDir.xX; vDir.xY = 5.0f * vDir.xY; vDir.xZ = 5.0f * vDir.xZ;
-        pcs->vViewFinderPosition.xX = vPos.v.xX + vDir.xX; pcs->vViewFinderPosition.xY = vPos.v.xY + vDir.xY; pcs->vViewFinderPosition.xZ = vPos.v.xZ + vDir.xZ;
+        MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vPos.v, &vDir);
     }
 
     fn_vGetViewportCoordinates(&pcs->v2DViewFinderPosition, &pcs->vViewFinderPosition, pcs->p_stViewport);
@@ -267,7 +267,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
     }
     else
     {
-        vDir.xX = pcs->vViewFinderPosition.xX - vPos.v.xX; vDir.xY = pcs->vViewFinderPosition.xY - vPos.v.xY; vDir.xZ = pcs->vViewFinderPosition.xZ - vPos.v.xZ;
+        MTH3D_M_vSubVector(&vDir, &pcs->vViewFinderPosition, &vPos.v);
         xX = vDir.xX; xY = vDir.xY; xZ = vDir.xZ; MTH_SQR3_TO(xSquared, xX, xY, xZ); MTH_SQRT_TO(xNorm, xSquared); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; ((struct MTH3D_tdstVector_ *)pcs->avExternDsgVarVector[0])->xX = xNorm * vDir.xX; ((struct MTH3D_tdstVector_ *)pcs->avExternDsgVarVector[0])->xY = xNorm * vDir.xY; ((struct MTH3D_tdstVector_ *)pcs->avExternDsgVarVector[0])->xZ = xNorm * vDir.xZ; } else *(struct MTH3D_tdstVector_ *)pcs->avExternDsgVarVector[0] = vDir;
     }
 
@@ -604,9 +604,7 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
         pcs->pLockedActor = *(struct HIE_tdstSuperObject_ **)pcs->apExternDsgVarPerso[0];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
-            vTemp1.xX = pcs->pTargetActor_position->xX - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
-            vTemp1.xY = pcs->pTargetActor_position->xY - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
-            vTemp1.xZ = pcs->pTargetActor_position->xZ - pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+            MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, &pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
             vTemp1.xZ = 0.0f;
             xX = vTemp1.xX;
             if (xX != 0.0f || vTemp1.xY != 0.0f || vTemp1.xZ != 0.0f)
