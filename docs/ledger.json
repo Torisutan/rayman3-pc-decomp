@@ -2141,6 +2141,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0046a8e0": {
+  "name": "fn_iAppendKey",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/KeyMenu2D.c",
+  "len": 275,
+  "status": "EXACT"
+ },
  "0046ade0": {
   "name": "fn_v_ExpandQuat",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_int.c",
