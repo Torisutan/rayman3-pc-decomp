@@ -581,6 +581,30 @@
   "len": 12,
   "status": "EXACT"
  },
+ "00448bc0": {
+  "name": "fn_vInitOneObject",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 160,
+  "status": "EXACT"
+ },
+ "00448c60": {
+  "name": "fn_vDesinitOneObject",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 149,
+  "status": "EXACT"
+ },
+ "00449060": {
+  "name": "fn_vInitAllObjectsWhenMapJustLoaded",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "00449200": {
+  "name": "fn_vSnifThePlayerIsDead",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 44,
+  "status": "EXACT"
+ },
  "0044e910": {
   "name": "fn_vLastDesinitFamilyStructure",
   "src": "Rayman3.exe/src/GAM/GameDisp.c",

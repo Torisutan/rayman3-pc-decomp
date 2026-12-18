@@ -42,7 +42,6 @@ void GAM_fn_vInitActorsToLoad(void);
 void GAM_fn_vInitFamiliesToLoad(void);
 void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject);
 void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family);
-void InitSectorCache(void);
 void fn_vDesactiveAnObject(struct tdstEngineObject_* p_stObject);
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vForceActiveAnObject(struct tdstEngineObject_* p_stObject);
