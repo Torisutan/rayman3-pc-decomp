@@ -10,6 +10,7 @@
 #include "MOR.h"
 #include "PO.h"
 #include "SCT.h"
+#include "LST.h"
 #include "RND.h"
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_script.h"

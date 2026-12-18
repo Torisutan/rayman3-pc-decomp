@@ -6,6 +6,7 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "LST.h"
 #include "MEC.h"
 #include "RND.h"
 #include "SAI.h"
@@ -42,21 +43,7 @@ void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
          hThisSubAnim;
          hThisSubAnim = hNextSubAnim, hNextSubAnim = hThisSubAnim ? hThisSubAnim->hNextBrotherDyn : NULL)
     {
-        if (hThisSubAnim->hNextBrotherDyn)
-            hThisSubAnim->hNextBrotherDyn->hPrevBrotherDyn = hThisSubAnim->hPrevBrotherDyn;
-        if (hThisSubAnim->hPrevBrotherDyn)
-            hThisSubAnim->hPrevBrotherDyn->hNextBrotherDyn = hThisSubAnim->hNextBrotherDyn;
-        if (hThisSubAnim->hFatherDyn)
-        {
-            hThisSubAnim->hFatherDyn->lNumberOfElementsDyn--;
-            if (hThisSubAnim->hFatherDyn->hFirstElementDyn == hThisSubAnim)
-                hThisSubAnim->hFatherDyn->hFirstElementDyn = hThisSubAnim->hNextBrotherDyn;
-            if (hThisSubAnim->hFatherDyn->hLastElementDyn == hThisSubAnim)
-                hThisSubAnim->hFatherDyn->hLastElementDyn = hThisSubAnim->hPrevBrotherDyn;
-        }
-        hThisSubAnim->hNextBrotherDyn = NULL;
-        hThisSubAnim->hPrevBrotherDyn = NULL;
-        hThisSubAnim->hFatherDyn = NULL;
+        LST2_M_DynamicIsolate(hThisSubAnim);
         HMU_fn_vFree((void**)&hThisSubAnim, 1);
     }
 }
@@ -198,21 +185,7 @@ void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
          hSubAnimInUse;
          hSubAnimInUse = hNextSubAnimInUse, hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
     {
-        if (hSubAnimInUse->hNextBrotherDyn)
-            hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn;
-        if (hSubAnimInUse->hPrevBrotherDyn)
-            hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn;
-        if (hSubAnimInUse->hFatherDyn)
-        {
-            hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
-            if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse)
-                hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn;
-            if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse)
-                hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn;
-        }
-        hSubAnimInUse->hNextBrotherDyn = NULL;
-        hSubAnimInUse->hPrevBrotherDyn = NULL;
-        hSubAnimInUse->hFatherDyn = NULL;
+        LST2_M_DynamicIsolate(hSubAnimInUse);
         fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
         HMU_fn_vFree((void**)&hSubAnimInUse, 1);
     }
@@ -293,21 +266,7 @@ void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumber
             hNewSubAnimInUse->hNextBrotherDyn = NULL;
             hNewSubAnimInUse->hPrevBrotherDyn = NULL;
             hNewSubAnimInUse->hFatherDyn = NULL;
-            if (hNewSubAnimInUse->hNextBrotherDyn)
-                hNewSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hNewSubAnimInUse->hPrevBrotherDyn;
-            if (hNewSubAnimInUse->hPrevBrotherDyn)
-                hNewSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hNewSubAnimInUse->hNextBrotherDyn;
-            if (hNewSubAnimInUse->hFatherDyn)
-            {
-                hNewSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
-                if (hNewSubAnimInUse->hFatherDyn->hFirstElementDyn == hNewSubAnimInUse)
-                    hNewSubAnimInUse->hFatherDyn->hFirstElementDyn = hNewSubAnimInUse->hNextBrotherDyn;
-                if (hNewSubAnimInUse->hFatherDyn->hLastElementDyn == hNewSubAnimInUse)
-                    hNewSubAnimInUse->hFatherDyn->hLastElementDyn = hNewSubAnimInUse->hPrevBrotherDyn;
-            }
-            hNewSubAnimInUse->hNextBrotherDyn = NULL;
-            hNewSubAnimInUse->hPrevBrotherDyn = NULL;
-            hNewSubAnimInUse->hFatherDyn = NULL;
+            LST2_M_DynamicIsolate(hNewSubAnimInUse);
             hNewSubAnimInUse->hNextBrotherDyn = NULL;
             hNewSubAnimInUse->hPrevBrotherDyn = h3dData->hForSubAnimInUseArray.hLastElementDyn;
             hNewSubAnimInUse->hFatherDyn = &h3dData->hForSubAnimInUseArray;
@@ -342,21 +301,7 @@ void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNum
         {
             if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
             {
-                if (hSubAnimInUse->hNextBrotherDyn)
-                    hSubAnimInUse->hNextBrotherDyn->hPrevBrotherDyn = hSubAnimInUse->hPrevBrotherDyn;
-                if (hSubAnimInUse->hPrevBrotherDyn)
-                    hSubAnimInUse->hPrevBrotherDyn->hNextBrotherDyn = hSubAnimInUse->hNextBrotherDyn;
-                if (hSubAnimInUse->hFatherDyn)
-                {
-                    hSubAnimInUse->hFatherDyn->lNumberOfElementsDyn--;
-                    if (hSubAnimInUse->hFatherDyn->hFirstElementDyn == hSubAnimInUse)
-                        hSubAnimInUse->hFatherDyn->hFirstElementDyn = hSubAnimInUse->hNextBrotherDyn;
-                    if (hSubAnimInUse->hFatherDyn->hLastElementDyn == hSubAnimInUse)
-                        hSubAnimInUse->hFatherDyn->hLastElementDyn = hSubAnimInUse->hPrevBrotherDyn;
-                }
-                hSubAnimInUse->hNextBrotherDyn = NULL;
-                hSubAnimInUse->hPrevBrotherDyn = NULL;
-                hSubAnimInUse->hFatherDyn = NULL;
+                LST2_M_DynamicIsolate(hSubAnimInUse);
                 fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
                 HMU_fn_vFree((void**)&hSubAnimInUse, 1);
                 break;
