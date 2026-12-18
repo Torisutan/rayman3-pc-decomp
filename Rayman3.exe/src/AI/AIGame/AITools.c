@@ -42,6 +42,26 @@ void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct M
     }
 }
 
+float fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
+{
+    float xRealX, xRealY, xAngle;
+
+    xRealX = p_stVector->xX;
+    xRealY = p_stVector->xY;
+
+    if (xRealX) xAngle = MTH_M_xATan(xRealY / xRealX);
+    else if (xRealY < 0.0f) xAngle = MTH_M_xNeg(1.57079632679489661923f);
+    else xAngle = 1.57079632679489661923f;
+
+    if (xRealX < 0.0f) xAngle = xAngle + 3.14159265358979323846f;
+    if (xAngle < 0.0f) xAngle = xAngle + 6.28318530717958647692f;
+
+    xAngle = xAngle + 1.57079632679489661923f;
+    if (xAngle > 6.28318530717958647692f) xAngle = xAngle - 6.28318530717958647692f;
+
+    return xAngle;
+}
+
 struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct DNM_stDynamics* p_stDynamics;

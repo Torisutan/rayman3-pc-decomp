@@ -24,4 +24,8 @@ __inline float MTH_M_xNegOpt(float xA)
 
 #define MTH_M_xNeg(a) (MTH_M_xNegOpt(a))
 
+#include <math.h>
+#define MTH_M_xATan(X) (float)atan(X)
+#define MTH_M_xACos(X) (float)acos((double)(X))
+
 #endif

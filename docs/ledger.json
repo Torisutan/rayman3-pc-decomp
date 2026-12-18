@@ -3731,6 +3731,12 @@
   "len": 55,
   "status": "EXACT"
  },
+ "004de210": {
+  "name": "fn_xComputeDirectionAngle",
+  "src": "Rayman3.exe/src/AI/AIGame/AITools.c",
+  "len": 159,
+  "status": "EXACT"
+ },
  "004de310": {
   "name": "fn_pstGetDNMReport",
   "src": "Rayman3.exe/src/AI/AIGame/AITools.c",

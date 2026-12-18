@@ -77,7 +77,6 @@ struct tdstMSLight_ {
 
 extern unsigned char g_bShowLight;
 
-float atanf(float);
 void GLI_xSetMaterialColor(struct GLI_tdstMaterial_* hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_vCopyLight(struct GLI_tdstLight_* p_stDest, struct GLI_tdstLight_* p_stSrc);
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha);
