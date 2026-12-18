@@ -68,9 +68,7 @@
 
 __inline void CAM_vWordCopy3(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s)
 {
-    ((int*)_d)[0] = ((int*)_s)[0];
-    ((int*)_d)[1] = ((int*)_s)[1];
-    ((int*)_d)[2] = ((int*)_s)[2];
+    MTH3D_M_vCopyVector(_d, _s);
 }
 
 __inline float CAM_xSqr3(float _x, float _y, float _z)

@@ -25,9 +25,7 @@ __inline void MAT_fn_vSetTranslationVector(struct MAT_tdstTransformation_* _hMat
 {
     if (_hMatrix->eType == 1)
         _hMatrix->eType = 2;
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[0] = ((int*)_p_stTrans)[0];
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[1] = ((int*)_p_stTrans)[1];
-    ((int*)&_hMatrix->stTransformMatrix.stCol_3)[2] = ((int*)_p_stTrans)[2];
+    MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 

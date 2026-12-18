@@ -203,7 +203,7 @@ __inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, floa
 
 static __inline void LNK_vMoveCutPointCopy(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s)
 {
-    ((int*)_d)[0] = ((int*)_s)[0]; ((int*)_d)[1] = ((int*)_s)[1]; ((int*)_d)[2] = ((int*)_s)[2];
+    MTH3D_M_vCopyVector(_d, _s);
 }
 
 static __inline void LNK_vMoveCutPointAdd(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
@@ -226,8 +226,8 @@ static __inline void LNK_vMoveCutPointSubSub(struct MTH3D_tdstVector_* _d, struc
 
 static __inline void LNK_vMoveCutPointRayCast(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
-    ((int*)&g_stCollideParameterPoint)[0] = ((int*)p_vPoint)[0]; ((int*)&g_stCollideParameterPoint)[1] = ((int*)p_vPoint)[1]; ((int*)&g_stCollideParameterPoint)[2] = ((int*)p_vPoint)[2];
-    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
+    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;
@@ -251,7 +251,7 @@ __inline float LNK_xSqrt(float _x)
 static __inline void LNK_vCollisionRayCastInline(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
-    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;
@@ -382,7 +382,7 @@ void fn_StateConstructor(struct LinkActorType_* p_link)
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
-    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
     g_ulMode = ulMode;
     g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     g_hSuperObjectHit = 0;

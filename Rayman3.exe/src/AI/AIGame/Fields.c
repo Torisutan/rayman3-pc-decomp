@@ -89,9 +89,7 @@ unsigned char fn_ucSetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPe
 
 unsigned char fn_ucGetFieldPosition(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    ((int*)p_stGetSetParam)[0] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[0];
-    ((int*)p_stGetSetParam)[1] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[1];
-    ((int*)p_stGetSetParam)[2] = ((int*)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVector(p_stGetSetParam, &hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
@@ -133,9 +131,7 @@ unsigned char fn_ucGetFieldAbsoluteAxisX(struct HIE_tdstSuperObject_* hSuperObjP
     struct MTH3D_tdstVector_* p_stVecJ = 0;
     struct MTH3D_tdstVector_* p_stVecK = 0;
     MAT_fn_vGetRotationVectors(hSuperObjPerso->hGlobalMatrix, p_stVecI, p_stVecJ, p_stVecK);
-    ((unsigned int*)p_stGetSetParam)[0] = ((unsigned int*)p_stVecI)[0];
-    ((unsigned int*)p_stGetSetParam)[1] = ((unsigned int*)p_stVecI)[1];
-    ((unsigned int*)p_stGetSetParam)[2] = ((unsigned int*)p_stVecI)[2];
+    MTH3D_M_vCopyVector(p_stGetSetParam, p_stVecI);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
@@ -147,9 +143,7 @@ unsigned char fn_ucGetFieldAbsoluteAxisY(struct HIE_tdstSuperObject_* hSuperObjP
     struct MTH3D_tdstVector_* p_stVecJ = 0;
     struct MTH3D_tdstVector_* p_stVecK = 0;
     MAT_fn_vGetRotationVectors(hSuperObjPerso->hGlobalMatrix, p_stVecI, p_stVecJ, p_stVecK);
-    ((unsigned int*)p_stGetSetParam)[0] = ((unsigned int*)p_stVecJ)[0];
-    ((unsigned int*)p_stGetSetParam)[1] = ((unsigned int*)p_stVecJ)[1];
-    ((unsigned int*)p_stGetSetParam)[2] = ((unsigned int*)p_stVecJ)[2];
+    MTH3D_M_vCopyVector(p_stGetSetParam, p_stVecJ);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
@@ -161,9 +155,7 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(struct HIE_tdstSuperObject_* hSuperObjP
     struct MTH3D_tdstVector_* p_stVecJ = 0;
     struct MTH3D_tdstVector_* p_stVecK = 0;
     MAT_fn_vGetRotationVectors(hSuperObjPerso->hGlobalMatrix, p_stVecI, p_stVecJ, p_stVecK);
-    ((unsigned int*)p_stGetSetParam)[0] = ((unsigned int*)p_stVecK)[0];
-    ((unsigned int*)p_stGetSetParam)[1] = ((unsigned int*)p_stVecK)[1];
-    ((unsigned int*)p_stGetSetParam)[2] = ((unsigned int*)p_stVecK)[2];
+    MTH3D_M_vCopyVector(p_stGetSetParam, p_stVecK);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }

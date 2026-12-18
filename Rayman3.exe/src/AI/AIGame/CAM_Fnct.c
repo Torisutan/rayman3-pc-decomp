@@ -129,7 +129,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     if (!hCineinfo->bCanDoBestPos)
     {
-        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &hCamera->hGlobalMatrix->stTransformMatrix.stCol_3);
         p_stValue->eType = E_vt_Vector;
         return p_stTree;
     }
@@ -147,7 +147,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     CAM_fn_vForceFailureVisibility(&stStruct);
     if (stStruct.hCineinfo->eState == 2)
     {
-        ((unsigned int*)&stVec)[0] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[0]; ((unsigned int*)&stVec)[1] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[1]; ((unsigned int*)&stVec)[2] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[2];
+        MTH3D_M_vCopyVector(&stVec, &stStruct.hCineinfo->stLastFailedWanted);
         hCineinfo->bCanDoBestPos = 0;
     }
     else
@@ -155,7 +155,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
         stVec.xX = 0.0f; stVec.xY = 0.0f; stVec.xZ = 0.0f;
     }
     stStruct.hCineinfo->eState = 0;
-    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&stVec)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&stVec)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&stVec)[2];
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVec);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }

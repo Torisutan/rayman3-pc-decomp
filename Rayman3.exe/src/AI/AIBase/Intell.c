@@ -187,9 +187,7 @@ struct tdstNodeInterpret_* fn_p_stEvalVector(struct HIE_tdstSuperObject_* p_Supe
 
 struct tdstNodeInterpret_* fn_p_stEvalConstantVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    ((int *)&p_stValue->uDummy.uParam)[0] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[0];
-    ((int *)&p_stValue->uDummy.uParam)[1] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[1];
-    ((int *)&p_stValue->uDummy.uParam)[2] = ((int *)p_stTree->uDummy.uParam.p_stVectorValue)[2];
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam, p_stTree->uDummy.uParam.p_stVectorValue);
     p_stValue->eType = E_vt_Vector;
     return ++p_stTree;
 }

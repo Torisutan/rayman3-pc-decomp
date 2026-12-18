@@ -15,9 +15,7 @@
 
 __inline void MEC_vCopyVectorWords(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDst)[0] = ((int*)_p_stSrc)[0];
-    ((int*)_p_stDst)[1] = ((int*)_p_stSrc)[1];
-    ((int*)_p_stDst)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
 }
 
 #define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \

@@ -158,8 +158,6 @@ void COL_fn_vGetInfoFromGeometricSphere(struct MTH3D_tdstVector_* _p_stSphereCen
     struct MTH3D_tdstVector_* p_stCenter;
     p_stOneSphere = (*(struct COL_tdstElementSpheres_***)&_hBoundingVolume->d_stListOfElements)[0]->d_stListOfSpheres;
     p_stCenter = &_hBoundingVolume->d_stListOfPoints[p_stOneSphere->xCenterPoint];
-    ((int*)_p_stSphereCenter)[0] = ((int*)p_stCenter)[0];
-    ((int*)_p_stSphereCenter)[1] = ((int*)p_stCenter)[1];
-    ((int*)_p_stSphereCenter)[2] = ((int*)p_stCenter)[2];
+    MTH3D_M_vCopyVector(_p_stSphereCenter, p_stCenter);
     *_p_xSphereRadius = p_stOneSphere->xRadius;
 }

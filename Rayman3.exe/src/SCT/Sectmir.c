@@ -14,9 +14,7 @@ static int bNotCreateDefaultMaterial;
 
 __inline void SCT_vCopyVec3(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDst)[0] = ((int*)_p_stSrc)[0];
-    ((int*)_p_stDst)[1] = ((int*)_p_stSrc)[1];
-    ((int*)_p_stDst)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVector(_p_stDst, _p_stSrc);
 }
 
 __inline void SCT_vSubVec3(struct MTH3D_tdstVector_* _p_stR, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)

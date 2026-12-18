@@ -84,7 +84,7 @@ __inline float CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, struct MT
 
 __inline void CAM_M_vCopyVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stSrc)
 {
-    ((int*)_p_stDest)[0] = ((int*)_p_stSrc)[0]; ((int*)_p_stDest)[1] = ((int*)_p_stSrc)[1]; ((int*)_p_stDest)[2] = ((int*)_p_stSrc)[2];
+    MTH3D_M_vCopyVector(_p_stDest, _p_stSrc);
 }
 
 __inline float CAM_M_xSqrDot(struct MTH3D_tdstVector_* _p_stA)
