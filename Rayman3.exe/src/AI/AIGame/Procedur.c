@@ -1647,6 +1647,22 @@ struct tdstNodeInterpret_* fn_p_stDemoProc(struct HIE_tdstSuperObject_* p_SuperO
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)&stParam[0]);
 }
 
+struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    if (p_stTree->eType == 2)
+        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+    else
+        p_stResultOwnerPerso = p_SuperObjPerso;
+
+    return p_stTree + 1;
+}
+
 struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateImpulse(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     int stParam[4];

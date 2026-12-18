@@ -73,6 +73,16 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xZ; p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetMyAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&p_SuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3.xZ; p_stValue->eType = E_vt_Vector;
@@ -198,8 +208,32 @@ struct tdstNodeInterpret_* fn_p_stMathFunctionInt(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stLocalToGlobal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MAT_fn_vRotateVector(&p_stValue->uDummy.uParam.stVectorValue, hNewSuperObjPerso->hGlobalMatrix, &p_stValue->uDummy.uParam.stVectorValue);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stDummyFunction(int lUnused, struct tdstNodeInterpret_* p_stTree)
 {
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stGlobalToLocal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct MAT_tdstTransformation_ stInvertRotation;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MAT_fn_vInvertRotation(&stInvertRotation, hNewSuperObjPerso->hGlobalMatrix);
+    MAT_fn_vApplyOnVector(&p_stValue->uDummy.uParam.stVectorValue, &stInvertRotation, &p_stValue->uDummy.uParam.stVectorValue);
     return p_stTree;
 }
 

@@ -323,6 +323,172 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperOb
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct HIE_tdstSuperObject_* hNewSuperObjectTargeted;
+    int lChangingMode;
+    int lTypeOfChange;
+    struct tdstGetSetParam_ stValue;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+
+    if (lTypeOfChange == 1)
+    {
+        CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
+        hCineInfoCurrent = hCineInfo->hWork;
+    }
+    else
+    {
+        hCineInfoCurrent = hCineInfo->hCurrent;
+    }
+
+    switch (lChangingMode)
+    {
+    case -1:
+        hNewSuperObjectTargeted = hCineInfo->hInit->hSuperObjectTargeted;
+        break;
+
+    case 0:
+        hNewSuperObjectTargeted = NULL;
+        break;
+
+    case 1:
+        break;
+    }
+
+    hCineInfoCurrent->hSuperObjectTargeted = hNewSuperObjectTargeted;
+    if (lTypeOfChange != 1)
+    {
+        hCineInfo->hVisibility->hSuperObjectTargeted = hNewSuperObjectTargeted;
+        hCineInfo->hWork->hSuperObjectTargeted = hNewSuperObjectTargeted;
+    }
+
+    CAM_fn_vUpdateTargetPosition(hCineInfo);
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    float xRatio;
+    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
+    struct HIE_tdstSuperObject_* hNewSuperObjectTargeted;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstGetSetParam_ stValue;
+    int lChangingMode;
+    int lTypeOfChange;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    xRatio = stValue.uDummy.uParam.xValue;
+    if (hCineInfo->ucPerIAFlags & 2)
+    {
+        CAM_fn_vSetCineinfoCurrentFromVisibility(hCineInfo);
+        if (hCineInfo->ucVolIAFlags & 1)
+            CAM_fn_vSetCineinfoWorkFromVisibility(hCineInfo);
+    }
+    if (lTypeOfChange == 1)
+    {
+        CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
+        hCineInfoCurrent = hCineInfo->hWork;
+    }
+    else
+    {
+        hCineInfoCurrent = hCineInfo->hCurrent;
+    }
+    switch (lChangingMode)
+    {
+    case -1:
+        hNewSuperObjectTargeted = hCineInfo->hInit->hSuperObjectTargeted;
+        break;
+    case 0:
+        hNewSuperObjectTargeted = NULL;
+        break;
+    case 1:
+        break;
+    }
+    hCineInfoCurrent->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
+    if (lTypeOfChange != 1)
+    {
+        hCineInfo->hVisibility->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
+        hCineInfo->hWork->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
+    }
+    hCineInfo->xApexRatio = xRatio;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
+    int lChangingMode;
+    int lTypeOfChange;
+    char cChannelNumber;
+    struct tdstGetSetParam_ stValue;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lTypeOfChange = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lChangingMode = stValue.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    cChannelNumber = stValue.uDummy.uParam.cValue;
+    if (lTypeOfChange == 1)
+    {
+        CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
+        hCineInfoCurrent = hCineInfo->hWork;
+    }
+    else
+    {
+        hCineInfoCurrent = hCineInfo->hCurrent;
+    }
+    switch (lChangingMode)
+    {
+    case -1:
+        cChannelNumber = hCineInfo->hInit->cChannel;
+        break;
+    case 0:
+        cChannelNumber = -1;
+        break;
+    case 1:
+        break;
+    }
+    hCineInfoCurrent->cChannel = cChannelNumber;
+    if (lTypeOfChange != 1)
+    {
+        hCineInfo->hVisibility->cChannel = cChannelNumber;
+        hCineInfo->hWork->cChannel = cChannelNumber;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -601,6 +767,24 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstGetSetParam_ stValue;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    switch (stValue.uDummy.uParam.lValue)
+    {
+    case 0: hCineInfo->ucPerIAFlags &= 0xFE; break;
+    case 1: hCineInfo->ucPerIAFlags |= 1; break;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
@@ -615,6 +799,91 @@ struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_S
         CAM_memcpy(&CAM_g_stCameraConstants, &CAM_g_stCopyCameraConstants, sizeof(struct CAM_tdstCameraConstants_));
         break;
     }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stReset(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    CAM_fn_vInitCompleteCineinfo(hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstCineinfo_* hCineinfo;
+    struct CAM_tdstUpdateCamera_ stStruct;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    if (!hCineinfo->bCanDoBestPos)
+    {
+        *(int*)&hCineinfo->stForcePosition.xX = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xX;
+        *(int*)&hCineinfo->stForcePosition.xY = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xY;
+        *(int*)&hCineinfo->stForcePosition.xZ = *(int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3.xZ;
+        CAM_fn_vSetResetInternalFlag(hCineinfo, &hCineinfo->hCurrent->uwIAFlags, &hCineinfo->hVisibility->uwIAFlags, &hCineinfo->hWork->uwIAFlags, 1, 1, 0x2000);
+        return p_stTree;
+    }
+    CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
+    CAM_fn_vInitCameraStructure(hCamera, &stStruct);
+    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
+    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & 0x20) ? 1 : 0;
+    cCanTestStatic = 1;
+    CAM_fn_vComputeReferencePoint(&stStruct);
+    CAM_fn_vComputeTarget(&stStruct);
+    CAM_fn_vComputeRealWantedPos(&stStruct);
+    CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+    if (stStruct.hCineinfoCurrent->hSuperObjectTargeted == NULL)
+        return p_stTree;
+    CAM_fn_vForceFailureVisibility(&stStruct);
+    CAM_fn_vComputeFailureVisibility(&stStruct);
+    stStruct.hCineinfoWork->uwDNMFlags |= 5;
+    if (!fn_bIsTransitionInProgress())
+        hCineinfo->bCanDoBestPos = 0;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stForceNormalState(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_* hCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    if (hCineinfo->ucPerIAFlags & 2)
+        CAM_fn_vSetCineinfoCurrentFromVisibility(hCineinfo);
+
+    hCineinfo->ucPerIAFlags &= ~8;
+    hCineinfo->eState = 0;
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stCameraSetTransparencyFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    struct tdstCineinfo_* hCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+
+    CAM_fn_vSetTransparencyFlag(hCineinfo, stValue.uDummy.uParam.ucValue);
 
     return p_stTree;
 }

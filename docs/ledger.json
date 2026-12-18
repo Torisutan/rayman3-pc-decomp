@@ -3137,6 +3137,12 @@
   "len": 39,
   "status": "EXACT"
  },
+ "004cd920": {
+  "name": "fn_p_stSetCurrentValueAsInit",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 74,
+  "status": "EXACT"
+ },
  "004cdbb0": {
   "name": "fn_p_stGcSetActiveMcSlot",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -3317,6 +3323,12 @@
   "len": 7,
   "status": "EXACT"
  },
+ "004d9d00": {
+  "name": "fn_p_stGetPersoAbsolutePosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 81,
+  "status": "EXACT"
+ },
  "004d9d60": {
   "name": "fn_p_stGetMyAbsolutePosition",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
@@ -3345,6 +3357,18 @@
   "name": "fn_p_stMathFunctionInt",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 131,
+  "status": "EXACT"
+ },
+ "004dbc20": {
+  "name": "fn_p_stLocalToGlobal",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "004dbc70": {
+  "name": "fn_p_stGlobalToLocal",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 97,
   "status": "EXACT"
  },
  "004dc380": {
@@ -4271,6 +4295,24 @@
   "len": 832,
   "status": "EXACT"
  },
+ "004f1cf0": {
+  "name": "CAM_fn_p_stChangeTgtPerso",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 196,
+  "status": "EXACT"
+ },
+ "004f1dc0": {
+  "name": "CAM_fn_p_stChangeSecondTgtPerso",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 260,
+  "status": "EXACT"
+ },
+ "004f1ed0": {
+  "name": "CAM_fn_p_stChangeChannel",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 182,
+  "status": "EXACT"
+ },
  "004f2010": {
   "name": "CAM_fn_p_stAssociateViewport",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
@@ -4289,16 +4331,58 @@
   "len": 444,
   "status": "EXACT"
  },
+ "004f24a0": {
+  "name": "CAM_fn_p_stShowInfo",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 102,
+  "status": "EXACT"
+ },
  "004f2670": {
   "name": "CAM_fn_p_stConstants",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
   "len": 72,
   "status": "EXACT"
  },
+ "004f2830": {
+  "name": "CAM_fn_p_stReset",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 56,
+  "status": "EXACT"
+ },
+ "004f2870": {
+  "name": "CAM_fn_p_stForceBestPos",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 325,
+  "status": "EXACT"
+ },
+ "004f29c0": {
+  "name": "CAM_fn_p_stForceNormalState",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004f3030": {
+  "name": "CAM_fn_p_stCameraSetTransparencyFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "004f3430": {
+  "name": "fn_p_stPrepareMorph",
+  "src": "Rayman3.exe/src/AI/AIGame/procMorf.c",
+  "len": 240,
+  "status": "EXACT"
+ },
  "004f3750": {
   "name": "fn_p_stStopMorph",
   "src": "Rayman3.exe/src/AI/AIGame/procMorf.c",
   "len": 141,
+  "status": "EXACT"
+ },
+ "004f37e0": {
+  "name": "fn_p_stIsMorphing",
+  "src": "Rayman3.exe/src/AI/AIGame/procMorf.c",
+  "len": 84,
   "status": "EXACT"
  },
  "004f3b50": {
@@ -4341,6 +4425,30 @@
   "name": "fn_p_stOptionGetHandle",
   "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
   "len": 23,
+  "status": "EXACT"
+ },
+ "004f4410": {
+  "name": "CAM_fn_p_stGetTargetedSuperObject",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 176,
+  "status": "EXACT"
+ },
+ "004f44c0": {
+  "name": "CAM_fn_p_stGetTypeOfViewport",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 190,
+  "status": "EXACT"
+ },
+ "004f47c0": {
+  "name": "CAM_fn_p_stComputeCurrentTarget",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 95,
+  "status": "EXACT"
+ },
+ "004f4820": {
+  "name": "CAM_fn_p_stGetBestPos",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Fnct.c",
+  "len": 357,
   "status": "EXACT"
  },
  "004f4c50": {

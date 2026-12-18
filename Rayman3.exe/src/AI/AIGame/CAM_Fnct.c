@@ -1,0 +1,141 @@
+#include <stddef.h>
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "SCT.h"
+#include "AI/AIBase/AIMacros.h"
+
+struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    int lCurrentValue;
+    struct HIE_tdstSuperObject_* param0;
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    lCurrentValue = p_stValue->uDummy.uParam.lValue;
+    if (lCurrentValue == 1)
+    {
+        if (hCineInfo->ucVolIAFlags & 1)
+            param0 = hCineInfo->hWork->hSuperObjectTargeted;
+        else
+            param0 = hCineInfo->hCurrent->hSuperObjectTargeted;
+    }
+    else if (lCurrentValue == -1)
+    {
+        param0 = hCineInfo->hInit->hSuperObjectTargeted;
+    }
+    else
+    {
+        if (hCineInfo->ucPerIAFlags & 2)
+            param0 = hCineInfo->hVisibility->hSuperObjectTargeted;
+        else
+            param0 = hCineInfo->hCurrent->hSuperObjectTargeted;
+    }
+    p_stValue->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    int lCurrentValue;
+    int lTypeOfViewport;
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    lCurrentValue = p_stValue->uDummy.uParam.lValue;
+    if (lCurrentValue == 1)
+    {
+        if (hCineInfo->ucVolIAFlags & 1)
+            lTypeOfViewport = hCineInfo->hWork->eTypeOfViewport;
+        else
+            lTypeOfViewport = hCineInfo->hCurrent->eTypeOfViewport;
+    }
+    else if (lCurrentValue == -1)
+    {
+        lTypeOfViewport = hCineInfo->hInit->eTypeOfViewport;
+    }
+    else
+    {
+        if (hCineInfo->ucPerIAFlags & 2)
+            lTypeOfViewport = hCineInfo->hVisibility->eTypeOfViewport;
+        else
+            lTypeOfViewport = hCineInfo->hCurrent->eTypeOfViewport;
+    }
+    p_stValue->uDummy.uParam.lValue = lTypeOfViewport; p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct DNM_stParsingDatas* p_stParsingDatas;
+    struct tdstDynam_* h_Dynam;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+
+    h_Dynam = hCamera->hLinkedObject.p_stCharacter->h_Dynam;
+    if (!h_Dynam)
+        return p_stTree;
+    p_stParsingDatas = fn_p_stDynamGetParsingDatas(h_Dynam);
+    if (!p_stParsingDatas)
+        return p_stTree;
+
+    *(int*)&p_stValue->uDummy.uParam.stVectorValue.xX = *(int*)&p_stParsingDatas->stVector.xX; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xY = *(int*)&p_stParsingDatas->stVector.xY; *(int*)&p_stValue->uDummy.uParam.stVectorValue.xZ = *(int*)&p_stParsingDatas->stVector.xZ;
+    p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct MTH3D_tdstVector_ stVec;
+    struct CAM_tdstUpdateCamera_ stStruct;
+    struct tdstCineinfo_* hCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    if (!hCineinfo->bCanDoBestPos)
+    {
+        ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&hCamera->hGlobalMatrix->stTransformMatrix.stCol_3)[2];
+        p_stValue->eType = E_vt_Vector;
+        return p_stTree;
+    }
+    CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
+    CAM_fn_vInitCameraStructure(hCamera, &stStruct);
+    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
+    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & 0x20) ? 1 : 0;
+    cCanTestStatic = 1;
+    CAM_fn_vComputeReferencePoint(&stStruct);
+    CAM_fn_vComputeTarget(&stStruct);
+    CAM_fn_vComputeRealWantedPos(&stStruct);
+    CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+    if (stStruct.hCineinfoCurrent->hSuperObjectTargeted == 0)
+        return p_stTree;
+    CAM_fn_vForceFailureVisibility(&stStruct);
+    if (stStruct.hCineinfo->eState == 2)
+    {
+        ((unsigned int*)&stVec)[0] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[0]; ((unsigned int*)&stVec)[1] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[1]; ((unsigned int*)&stVec)[2] = ((unsigned int*)&stStruct.hCineinfo->stLastFailedWanted)[2];
+        hCineinfo->bCanDoBestPos = 0;
+    }
+    else
+    {
+        stVec.xX = 0.0f; stVec.xY = 0.0f; stVec.xZ = 0.0f;
+    }
+    stStruct.hCineinfo->eState = 0;
+    ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[0] = ((unsigned int*)&stVec)[0]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[1] = ((unsigned int*)&stVec)[1]; ((unsigned int*)&p_stValue->uDummy.uParam.stVectorValue)[2] = ((unsigned int*)&stVec)[2];
+    p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
