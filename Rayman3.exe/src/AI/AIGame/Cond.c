@@ -323,6 +323,32 @@ struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperO
     }
 }
 
+struct tdstNodeInterpret_* fn_p_stReportThisPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct HIE_tdstSuperObject_* hSupObj;
+    struct HIE_tdstSuperObject_* hPersoSupObj;
+    struct tdstGetSetParam_ stParam;
+    struct DNM_stReport* p_stDynamReport;
+    enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hPersoSupObj = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    if (p_stDynamReport == NULL) {
+        *p_lValue = 0;
+        return p_stTree;
+    }
+    if ((p_stDynamReport->m_ulCurrSurfaceState & 0x10000) == 0x10000 && p_stDynamReport->m_stCharacter.mp_stSupObj != NULL) {
+        hSupObj = MEC_fn_hGetFatherActor(p_stDynamReport->m_stCharacter.mp_stSupObj);
+        *p_lValue = hSupObj == hPersoSupObj;
+        return p_stTree;
+    }
+    *p_lValue = 0;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;
@@ -424,6 +450,16 @@ struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_
         }
     }
     *p_lValue = lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    *p_lValue = (unsigned char)((M_GetEngineObject(hNewSuperObjPerso)->h_StandardGame->ucMiscFlags & 2) ? 1 : 0) == 1;
     return p_stTree;
 }
 

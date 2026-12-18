@@ -280,6 +280,56 @@ struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 
 struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
+struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct LinkActorType_* p_link;
+    struct tdstGetSetParam_ stValue;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_link->xGaugeSpeedFactor = (stValue.eType == 8) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct LinkActorType_* p_link;
+    struct tdstGetSetParam_ stValue;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_link->xLaunchSpeed = (float)stValue.uDummy.uParam.ulValue;
+        if (p_link->xLaunchSpeed <= 0) p_link->xLaunchSpeed = 5.0f;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct LinkActorType_* p_link;
+    struct tdstGetSetParam_ stValue;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_link->bStraightLink = stValue.uDummy.uParam.lValue;
+        p_link->xEnergy = p_link->bStraightLink ? 0 : 30;
+    }
+    return p_stTree;
+}
+
 void fn_StateConstructor(struct LinkActorType_* p_link)
 {
     float xTemp;
@@ -372,6 +422,26 @@ void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, uns
 
 struct tdstNodeInterpret_* LNK_fn_p_SetLag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_SetSendDataRate(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct LinkActorType_* p_link;
+    struct tdstGetSetParam_ stValue;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        if (stValue.uDummy.uParam.ucValue > 0) {
+            p_link->ulSendDataPeriod = 1000 / stValue.uDummy.uParam.ucValue;
+        } else {
+            p_link->ulSendDataPeriod = 166;
+        }
+    }
     return p_stTree;
 }
 
