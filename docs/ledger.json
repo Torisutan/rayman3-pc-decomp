@@ -1307,6 +1307,30 @@
   "len": 79,
   "status": "EXACT"
  },
+ "0045e8c0": {
+  "name": "CINE_fn_pFindCine",
+  "src": "Rayman3.exe/src/GAM/CineDef.c",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "0045e900": {
+  "name": "CINE_fn_pResetCineList",
+  "src": "Rayman3.exe/src/GAM/CineDef.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "0045eb60": {
+  "name": "CINE_SendRequestsEndSounds",
+  "src": "Rayman3.exe/src/GAM/CineDef.c",
+  "len": 197,
+  "status": "EXACT"
+ },
+ "0045ec30": {
+  "name": "CINE_SendRequestsBeginSounds",
+  "src": "Rayman3.exe/src/GAM/CineDef.c",
+  "len": 197,
+  "status": "EXACT"
+ },
  "0045f400": {
   "name": "GAM_fn_vSetFixClippingCoordinates",
   "src": "Rayman3.exe/src/GAM/specif/PC/DspFix.c",
@@ -6297,6 +6321,12 @@
   "name": "MEC_fn_bMainActor",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "00518820": {
+  "name": "MEC_fn_vImposeRotation",
+  "src": "Rayman3.exe/src/MEC/MECOpt.c",
+  "len": 26,
   "status": "EXACT"
  },
  "005198c0": {
