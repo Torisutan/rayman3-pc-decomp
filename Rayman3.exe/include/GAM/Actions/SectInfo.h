@@ -4,6 +4,7 @@
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
+#include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
@@ -26,7 +27,7 @@ struct tdstSectInfo_ {
 struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject_* _hCharacter);
 void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_* _hCharacter);
 void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter);
-unsigned char fn_bIsInFix(struct tdstEngineObject_* p_stObject);
+ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_* p_stObject);
 struct HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo);
 unsigned int fn_ulMicroSizeOf(void);
 void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);

@@ -2,6 +2,7 @@
 #include "AI.h"
 #include "MAT.h"
 #include "MTH.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "GAM.h"
 #include "GEO.h"
@@ -74,7 +75,7 @@ int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
     return 0;
 }
 
-unsigned char HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask)
+ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask)
 {
     short xI;
     struct HIE_tdstSuperObject_** hSPO;

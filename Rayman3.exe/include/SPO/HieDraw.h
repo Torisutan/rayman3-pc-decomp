@@ -1,6 +1,7 @@
 #ifndef __SPO_HIEDRAW_H__
 #define __SPO_HIEDRAW_H__
 
+#include "acp_base.h"
 #include "GAM/MultiVP.h"
 
 struct GEO_tdstColor_;
@@ -61,7 +62,7 @@ void GLI_xSetMaterialTexture(struct GLI_tdstMaterial_* hMaterial, struct GLI_tds
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_* _hVpt, struct _tdstCheapCharacterList* pCharList);
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
-unsigned char HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask);
+ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask);
 void HIE_fn_hFindAllMirrorsInHierarchy(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstSuperObject_** p_hHandleOfMirror, struct GEO_tdstGeometricObject_** p_hHandleOfGeometricMirror, short* p_shNbOfMirrors, short shNbMaxOfMirrors);
 struct GEO_tdstGeometricObject_* HIE_fn_p_stGetGeometricObjectFromSuperObject(struct HIE_tdstSuperObject_* h_SuperObject);
 void HIE_fn_vFastPS2PushMatrix(struct HIE_tdstSuperObject_* _hSprObj);

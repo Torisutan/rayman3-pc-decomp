@@ -4,6 +4,7 @@
 #include "MTH.h"
 #include "GAM.h"
 #include "MAT.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "ERM.h"
 #include "GEO.h"
@@ -80,7 +81,7 @@ void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_* hSupObj, unsig
     hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits = ulCustomBits;
 }
 
-unsigned char fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_* hSupObj)
+ACP_tdxBool fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_* hSupObj)
 {
     return (unsigned char)(hSupObj->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType == 1);
 }

@@ -1,6 +1,8 @@
 #ifndef __GAM_FAMILY_H__
 #define __GAM_FAMILY_H__
 
+#include "acp_base.h"
+
 struct COL_tdstBoundingSphere_;
 struct tdstObjectsTablesList_;
 struct tdstState_;
@@ -58,7 +60,7 @@ struct tdstLipsSynchValue_ {
 };
 
 unsigned char fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
-struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, short _xIndex);
+struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, ACP_tdxIndex _xIndex);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 void fn_vEmptyFunction2(void);
 struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(struct tdstFamilyList_* h_Family);

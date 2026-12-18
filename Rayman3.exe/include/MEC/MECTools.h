@@ -25,6 +25,7 @@
 #include "AI/AIBase/WPgraphe.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/Micros.h"
+#include "acp_base.h"
 #include "AI/AIGame/Procedur.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
@@ -227,22 +228,22 @@ extern struct MTH3D_tdstVector_ g_stPersoMoveForCollision;
 
 float powf(float x, float y);
 unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle);
-unsigned char MEC_fn_bCanCrashActor(struct DNM_stMecObstacle* p_stCollideObstacle);
-unsigned char MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
-unsigned char MEC_fn_bDetectStep(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stMecObstacle* p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection);
+ACP_tdxBool MEC_fn_bCanCrashActor(struct DNM_stMecObstacle* p_stCollideObstacle);
+ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
+ACP_tdxBool MEC_fn_bDetectStep(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stMecObstacle* p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection);
 int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic);
-unsigned char MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
-unsigned char MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj);
-unsigned char MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic);
+ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
+ACP_tdxBool MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj);
+ACP_tdxBool MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic);
 struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj);
 struct DNM_stMecObstacle* MEC_fn_pSelectGround(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct MTH3D_tdstVector_* p_stTangentMove, unsigned char* bFirstGround);
 void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);
 void MEC_fn_vAdjustSpeed(struct DNM_stDynamics* p_stDynamic, float xDT);
-unsigned char MEC_fn_vBasePlatformManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj);
+ACP_tdxBool MEC_fn_vBasePlatformManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vComputeCollisionTranslation(int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct MTH3D_tdstVector_* p_stMove);
 void MEC_fn_vComputeInertiaTranslation(struct DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vComputeSpeed(struct DNM_stDynamics* p_stDynamic, float xDT);
-void MEC_fn_vComputeStream(struct MTH3D_tdstVector_* p_stStream, struct DNM_stDynamics* p_stDynamic, float xDT, unsigned char bSlide);
+void MEC_fn_vComputeStream(struct MTH3D_tdstVector_* p_stStream, struct DNM_stDynamics* p_stDynamic, float xDT, ACP_tdxBool bSlide);
 void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hMatrix);
 void MEC_fn_vDeleteBaseBackFace(int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic);
 void MEC_fn_vDeleteClimbBackFace(int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);

@@ -51,7 +51,7 @@ __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
     return h;
 }
 
-unsigned char MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal)
+ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal)
 {
 
     if (p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope <= p_stNormal->xZ)
@@ -60,7 +60,7 @@ unsigned char MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MT
         return 0;
 }
 
-unsigned char MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
+ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
 {
 
     if (p_stObstacle->m_stNorm.xZ < MEC_fn_xWallLimit(p_stDynamic))
@@ -185,7 +185,7 @@ void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstS
     }
 }
 
-unsigned char MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj)
+ACP_tdxBool MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj)
 {
 
     return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;

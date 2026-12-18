@@ -222,7 +222,7 @@ void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struc
     }
 }
 
-unsigned char CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed)
+ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed)
 {
     float xAngle;
     struct DNM_stReport* p_stReport;
@@ -254,7 +254,7 @@ unsigned char CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPer
     return 0;
 }
 
-unsigned char CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal)
+ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal)
 {
     struct DNM_stReport* param0;
     struct DNM_stDynamics* p_stDynamics;

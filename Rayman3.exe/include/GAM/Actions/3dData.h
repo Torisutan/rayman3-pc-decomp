@@ -2,6 +2,7 @@
 #define __GAM_ACTIONS_3DDATA_H__
 
 #include "GAM/Objinit.h"
+#include "acp_base.h"
 
 struct CINE_tdstCine_;
 struct HIE_tdstSuperObject_;
@@ -62,7 +63,7 @@ struct tdstSubAnim_ {
 extern float g_fGlobalAccelerationFactorForAnims;
 
 unsigned char CINE_fn_bIsCinePlaying(struct CINE_tdstCine_* hCine);
-unsigned char fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter);
+ACP_tdxBool fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter);
 int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition);
 int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter);
 int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber);

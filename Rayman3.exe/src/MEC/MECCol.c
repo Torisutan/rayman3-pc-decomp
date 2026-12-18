@@ -5,6 +5,7 @@
 #include "GAM.h"
 #include "MAT.h"
 #include "MTH.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "GEO.h"
 #include "GMT.h"

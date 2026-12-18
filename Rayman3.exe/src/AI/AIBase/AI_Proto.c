@@ -3,6 +3,7 @@
 #include "MAT.h"
 #include "MTH.h"
 #include "GAM.h"
+#include "acp_base.h"
 #include "AI.h"
 #include "ActParam.h"
 #include "COL.h"
@@ -124,7 +125,7 @@ void AI_fn_vFirstInit(void)
         g_ucAIModuleId = Erm_fn_ucInitErrMsg();
 }
 
-unsigned char fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+ACP_tdxBool fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct AI_tdstMind_* p_stPerso;
     p_stPerso = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
@@ -136,7 +137,7 @@ unsigned char fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPer
     return 0;
 }
 
-unsigned char fn_bDoReflexPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+ACP_tdxBool fn_bDoReflexPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct AI_tdstMind_* p_stPerso;
 

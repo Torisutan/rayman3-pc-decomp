@@ -1,12 +1,14 @@
 #ifndef __AI_AIGAME_COND_H__
 #define __AI_AIGAME_COND_H__
 
+#include "acp_base.h"
+
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct tdstNodeInterpret_;
 
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2);
-unsigned char fn_bThisZdeFromOneVsThisZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacterForONE, unsigned char _ucChannelNumberForONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned char _ucModuleOrCharacterForTWO, unsigned char _ucChannelNumberForTWO);
+ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacterForONE, unsigned char _ucChannelNumberForONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned char _ucModuleOrCharacterForTWO, unsigned char _ucChannelNumberForTWO);
 struct tdstNodeInterpret_* fn_p_stAlw_IsMine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue);
 struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue);
 struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue);

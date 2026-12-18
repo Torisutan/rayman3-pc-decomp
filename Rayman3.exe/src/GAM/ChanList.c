@@ -57,7 +57,7 @@ void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
     }
 }
 
-void fn_vTakeControlOfChannel(struct tdstEngineObject_* _hActor, unsigned short _uwChannel, unsigned char _bControlled)
+void fn_vTakeControlOfChannel(struct tdstEngineObject_* _hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled)
 {
     unsigned int ulI;
     struct tdstAChannel_* p_stChannel;
@@ -121,7 +121,7 @@ void fn_vLooseControlOfLipChannel(struct tdstEngineObject_* _hActor, unsigned sh
     }
 }
 
-void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, unsigned char _bActivate)
+void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, ACP_tdxBool _bActivate)
 {
     unsigned int ulSpoFlags;
 
@@ -144,7 +144,7 @@ void fn_vInitMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** 
     }
 }
 
-short fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
+ACP_tdxIndex fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;
 

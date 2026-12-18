@@ -3,6 +3,7 @@
 #include "ERM.h"
 #include "INO.h"
 #include "IPT.h"
+#include "acp_base.h"
 
 struct anon_0 {
     unsigned char m_ucStatus;
@@ -66,7 +67,7 @@ float IPT_fn_xGetAnalogicValue(struct IPT_tdstEntryElement_* _hEntryElement)
     return 0.0f;
 }
 
-unsigned char IPT_fn_bAKeyJustPressed(void)
+ACP_tdxBool IPT_fn_bAKeyJustPressed(void)
 {
     unsigned short uwKeyCode;
     struct IPT_tdstScriptValue_* p_hScriptKeyValue;

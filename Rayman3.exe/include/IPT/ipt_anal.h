@@ -1,10 +1,12 @@
 #ifndef __IPT_IPT_ANAL_H__
 #define __IPT_IPT_ANAL_H__
 
+#include "acp_base.h"
+
 struct IPT_tdstEntryElement_;
 
-unsigned char IPT_fn_bAButtonPadJustPressed(void);
-unsigned char IPT_fn_bAKeyJustPressed(void);
+ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void);
+ACP_tdxBool IPT_fn_bAKeyJustPressed(void);
 unsigned char IPT_fn_bIsEntryActionValid(struct IPT_tdstEntryElement_* _hEntryElement);
 unsigned char IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement);
 unsigned char IPT_fn_bIsJustInvalidated(struct IPT_tdstEntryElement_* _hEntryElement);

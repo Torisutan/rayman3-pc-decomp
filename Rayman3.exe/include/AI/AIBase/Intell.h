@@ -1,6 +1,8 @@
 #ifndef __AI_AIBASE_INTELL_H__
 #define __AI_AIBASE_INTELL_H__
 
+#include "acp_base.h"
+
 struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 struct tdstIntelligence_;
@@ -12,7 +14,7 @@ extern unsigned char ucIsInSchedule;
 extern unsigned char ucProcedureActionReturn;
 extern struct tdstIntelligence_* g_p_stIntelligence;
 
-unsigned char fn_bIntelligenceEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
+ACP_tdxBool fn_bIntelligenceEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
 struct tdstNodeInterpret_* fn_p_stEvalActionRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalBeginMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalButton(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

@@ -70,7 +70,7 @@ void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xI
     }
 }
 
-void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange, unsigned char _bActive)
+void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive)
 {
     struct tdstInternalStructurCineinfo_* hCineInfoTest;
     struct tdstInternalStructurCineinfo_* param0;

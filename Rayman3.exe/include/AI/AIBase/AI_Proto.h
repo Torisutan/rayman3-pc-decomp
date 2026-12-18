@@ -2,6 +2,7 @@
 #define __AI_AIBASE_AI_PROTO_H__
 
 #include "GAM/Objinit.h"
+#include "acp_base.h"
 
 struct AI_tdstMind_;
 struct HIE_tdstSuperObject_;
@@ -10,8 +11,8 @@ struct tdstActionTable_;
 void AI_fn_vFirstInit(void);
 void AI_fn_vInsertDsgVarInSAI(struct AI_tdstMind_* p_stMind);
 void ReinitDesignerVariables(struct AI_tdstMind_* p_stMind);
-unsigned char fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
-unsigned char fn_bDoReflexPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
+ACP_tdxBool fn_bDoIntelligencePerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
+ACP_tdxBool fn_bDoReflexPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 struct tdstActionTable_* fn_p_stSimulateAllocActionTable(char** p_ptr, unsigned char ucActionTableNbEntry);
 struct AI_tdstMind_* fn_pstAllocMind(void);
 void fn_vReinitAI(struct AI_tdstMind_* p_stMind);

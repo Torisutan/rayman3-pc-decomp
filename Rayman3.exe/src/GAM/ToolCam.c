@@ -19,7 +19,7 @@
 #include "PLD.h"
 #include "VID.h"
 
-unsigned char CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
+ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
 {
     struct tdstCineinfo_* h_Cineinfo;
 

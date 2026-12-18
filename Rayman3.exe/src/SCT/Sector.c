@@ -4,6 +4,7 @@
 #include "GAM.h"
 #include "MAT.h"
 #include "MTH.h"
+#include "acp_base.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "IPT.h"
@@ -99,7 +100,7 @@ void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, str
     LST2_M_DynamicAddTail(&hSector->hLinkedObject.p_stSector->stListOfDNMLights, hNode);
 }
 
-unsigned char SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector)
+ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }

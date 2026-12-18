@@ -3,6 +3,7 @@
 #include "MTH.h"
 #include "AI.h"
 #include "MAT.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "IPT.h"
 #include "MEC.h"
@@ -65,13 +66,13 @@ __inline unsigned char INT_fn_bInXYRange(struct MTH3D_tdstVector_* p_stPoint, st
     return 1;
 }
 
-unsigned char INT_fn_bIntersectSphereWithSphere(struct MTH3D_tdstVector_* p_stCenter1, float xRadius1, struct MTH3D_tdstVector_* p_stCenter2, float xRadius2)
+ACP_tdxBool INT_fn_bIntersectSphereWithSphere(struct MTH3D_tdstVector_* p_stCenter1, float xRadius1, struct MTH3D_tdstVector_* p_stCenter2, float xRadius2)
 {
     float xDX; float xDY; float xDZ; float xDist;
     xDX = p_stCenter1->xX - p_stCenter2->xX; xDY = p_stCenter1->xY - p_stCenter2->xY; xDZ = p_stCenter1->xZ - p_stCenter2->xZ; MTH_SQR3_TO(xDist, xDX, xDY, xDZ); return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
 }
 
-unsigned char INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
+ACP_tdxBool INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     float xDx, xDy, xDz, xSqrNorm;
     xDx = p_stPoint->xX - p_stSphereCenter->xX; xDy = p_stPoint->xY - p_stSphereCenter->xY; xDz = p_stPoint->xZ - p_stSphereCenter->xZ; MTH_SQR3_TO(xSqrNorm, xDx, xDy, xDz); return (xSqrNorm <= xSphereRadius * xSphereRadius);

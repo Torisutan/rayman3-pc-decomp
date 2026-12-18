@@ -2,6 +2,7 @@
 #include <string.h>
 #include "AI.h"
 #include "GAM.h"
+#include "acp_base.h"
 #include "IPT.h"
 #include "MEC.h"
 #include "MOR.h"
@@ -32,7 +33,7 @@ struct tdstObjectsTableElement_* fn_d_hGetInitObjectsTable(struct tdstObjectsTab
     return h_ObjectsTablesListElement->d_stInitObjectsTable;
 }
 
-unsigned char fn_bObjectTableHasZde(struct tdstObjectsTablesList_* _hObjectTableList)
+ACP_tdxBool fn_bObjectTableHasZde(struct tdstObjectsTablesList_* _hObjectTableList)
 {
     return (unsigned char)((_hObjectTableList->wZDxUsed & 2) != 0);
 }

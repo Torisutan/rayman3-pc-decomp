@@ -1,6 +1,7 @@
 #include "AI.h"
 #include "MAT.h"
 #include "MTH.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "GEO.h"
 
@@ -21,7 +22,7 @@
         (_n)->xZ = _xResult;                                         \
     }
 
-void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, short xParallelBox)
+void GEO_vComputeObjectParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xParallelBox)
 {
     struct GEO_tdstElementIndexedTriangles_* p_stETIT;
     struct GEO_tdstElementFaceMapDescriptors_* p_stEFMD;

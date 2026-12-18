@@ -3,6 +3,7 @@
 
 #include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
+#include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
@@ -40,7 +41,7 @@ struct tdstStandardGame_ {
     struct MTH3D_tdstVector_ a_stCustomVectors[2];
 };
 
-unsigned char fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_* hSupObj);
+ACP_tdxBool fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_* hSupObj);
 struct HIE_tdstSuperObject_* fn_h_StandardGameGetSuperObject(struct tdstStandardGame_* h_StdGame);
 int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
 unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObject_* hSupObj);

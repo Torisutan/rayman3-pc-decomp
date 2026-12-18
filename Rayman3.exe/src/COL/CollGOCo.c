@@ -1,6 +1,7 @@
 #include <string.h>
 #include "AI.h"
 #include "MTH.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "MAT.h"
 #include "GEO.h"

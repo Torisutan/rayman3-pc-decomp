@@ -5,6 +5,7 @@
 #include "MTH.h"
 #include "GAM.h"
 #include "MAT.h"
+#include "acp_base.h"
 #include "COL.h"
 #include "GEO.h"
 #include "TMR.h"
@@ -70,7 +71,7 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
 
 #define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; ((short*)hObject2->d_xListOfElementsTypes)[hElement] = ((short*)hObject1->d_xListOfElementsTypes)[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
 
-unsigned char MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -96,12 +97,12 @@ unsigned char MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuper
     return 0;
 }
 
-struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(short _xIndex)
+struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(ACP_tdxIndex _xIndex)
 {
     return g_MorphTasksList[(int)_xIndex].pMorphedPhysicalObject;
 }
 
-void MOR_fn_vDoMorph(short _xIndex)
+void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
 {
     struct MOR_stMorphStruct_* mp;
 

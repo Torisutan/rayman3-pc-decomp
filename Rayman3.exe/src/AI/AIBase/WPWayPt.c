@@ -14,7 +14,7 @@ void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, float _xNewR
     _hWayPoint->m_xRadius = _xNewRadius;
 }
 
-unsigned char WP_fnb_WayPoint_IsDynamic(struct WP_tdstWayPoint_* _hWayPoint)
+ACP_tdxBool WP_fnb_WayPoint_IsDynamic(struct WP_tdstWayPoint_* _hWayPoint)
 {
     return _hWayPoint->m_hSuperObject != NULL;
 }

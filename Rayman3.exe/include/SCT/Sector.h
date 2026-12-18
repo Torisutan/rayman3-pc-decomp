@@ -4,6 +4,7 @@
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/Micros.h"
 #include "MTH/MTH3d.h"
+#include "acp_base.h"
 
 struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
@@ -109,7 +110,7 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector
 int SECT_fn_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector);
 int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject);
 int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject);
-unsigned char SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector);
+ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector);
 int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity);
 struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
 struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void);

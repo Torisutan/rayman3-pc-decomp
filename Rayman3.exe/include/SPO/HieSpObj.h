@@ -5,6 +5,7 @@
 #include "MAT/matsprot.h"
 #include "MAT/matspscl.h"
 #include "PO/Specif/PhObjs.h"
+#include "acp_base.h"
 
 struct COL_tdstCollideObject_;
 struct GEO_tdstGeometricObject_;
@@ -46,12 +47,12 @@ void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO);
 struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(struct HIE_tdstSuperObject_* _hSprObj);
 struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj);
 struct HIE_tdstSuperObject_* HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_* _hParent, int _lNumber);
-struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(short xIndex);
+struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(ACP_tdxIndex xIndex);
 struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void);
 struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void);
 struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize);
 void HIE_fn_vApplyFunctionOnHierarchy(struct HIE_tdstSuperObject_* _hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_*));
-void HIE_fn_vChangeFather(struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstSuperObject_* _hNewFather, unsigned char _bAtHead);
+void HIE_fn_vChangeFather(struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstSuperObject_* _hNewFather, ACP_tdxBool _bAtHead);
 void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj);
 void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue);
 void HIE_fn_vInitPS2MatStack(void);

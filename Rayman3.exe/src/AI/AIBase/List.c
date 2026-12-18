@@ -112,7 +112,7 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
         Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
 }
 
-unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId)
+unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {
     unsigned short uwNbDetectedPerso;
     uwNbDetectedPerso = 1;
@@ -120,7 +120,7 @@ unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, 
     return (unsigned char)(uwNbDetectedPerso != 0);
 }
 
-unsigned char fn_ucAtLeastOnePersoInZde(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, short xZoneId, unsigned short xMask)
+unsigned char fn_ucAtLeastOnePersoInZde(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, unsigned short xMask)
 {
     unsigned short uwNbDetectedPerso;
     uwNbDetectedPerso = 1;

@@ -13,7 +13,7 @@ void HIE_fn_vInitMatrixStack(void)
     g_p_stCurrentMatrix = (struct MAT_tdstTransformation_*)(HIE_g_hCurrentMatrix = HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1]);
 }
 
-unsigned char HIE_fn_bLoadIdentity(void)
+ACP_tdxBool HIE_fn_bLoadIdentity(void)
 {
     unsigned int uIndex;
     struct MAT_tdstTransformation_* p_stMatrix;
@@ -25,7 +25,7 @@ unsigned char HIE_fn_bLoadIdentity(void)
     return 1;
 }
 
-unsigned char HIE_fn_bInitCameraMatrixStack(struct GLD_tdstViewportAttributes_* _hVpt)
+ACP_tdxBool HIE_fn_bInitCameraMatrixStack(struct GLD_tdstViewportAttributes_* _hVpt)
 {
     HIE_g_lNbMatrixInCameraStack = 0;
     HIE_g_a_stCameraMatrixStack[0] = ((struct GLI_tdstSpecificAttributesFor3D_*)_hVpt->p_vSpecificToXD)->p_stCam->stMatrix;

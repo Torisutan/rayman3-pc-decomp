@@ -94,7 +94,7 @@ void fn_v3dDataUpdateBrainCounter(struct HIE_tdstSuperObject_* _hCharacter)
     }
 }
 
-unsigned char fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter)
+ACP_tdxBool fn_b3dDataCanComputeBrain(struct HIE_tdstSuperObject_* _hCharacter)
 {
     if (_hCharacter && _hCharacter->hLinkedObject.p_stCharacter->h_3dData)
 

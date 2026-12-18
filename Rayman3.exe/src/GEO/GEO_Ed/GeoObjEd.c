@@ -3,13 +3,13 @@
 #include "MTH.h"
 #include "AI.h"
 #include "MAT.h"
+#include "acp_base.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "HMU.h"
-#include "IPT.h"
 #include "LDR/Specif/u_memory.h"
 
-unsigned char GEO_bIsLookAt(struct GEO_tdstGeometricObject_* p_stObj)
+ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_* p_stObj)
 {
     return p_stObj->ulType;
 }

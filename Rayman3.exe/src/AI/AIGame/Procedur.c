@@ -613,7 +613,7 @@ struct tdstNodeInterpret_* fn_p_stTraceProcedure(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
-void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, unsigned char _bContinueExecution)
+void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, ACP_tdxBool _bContinueExecution)
 {
     if (p_stAimedPersoIntelligenceOrReflex->p_stCurrentComport != p_stComport)
     {

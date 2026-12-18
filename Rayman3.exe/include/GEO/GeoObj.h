@@ -1,6 +1,7 @@
 #ifndef __GEO_GEOOBJ_H__
 #define __GEO_GEOOBJ_H__
 
+#include "acp_base.h"
 #include "GEO/GEO_Ed/ElemEd.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
@@ -101,18 +102,18 @@ struct GEO_tdstParallelBox_ {
 };
 
 void GLI_xGetMaterialTextureScrollingCoef(struct GLI_tdstMaterial_* hMaterial, int lUnused, int* p_bSwitch, float* p_fUSpeed, float* p_fVSpeed);
-struct GEO_tdstParallelBox_* GEO_hGetParallelBox(struct GEO_tdstGeometricObject_* hObject, short xParallelBox);
-void GEO_vCreateElementIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages);
-void GEO_vCreateGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements);
-void GEO_vCreateObjectListOfParallelBox(struct GEO_tdstGeometricObject_* hObject, short xNumberOfParallelBoxes);
+struct GEO_tdstParallelBox_* GEO_hGetParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xParallelBox);
+void GEO_vCreateElementIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages);
+void GEO_vCreateGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vCreateObjectListOfParallelBox(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xNumberOfParallelBoxes);
 void GEO_vEndModifyObject(struct GEO_tdstGeometricObject_* hObject);
-unsigned char GEO_vGetFaceSurfaceSpeed(struct GEO_tdstGeometricObject_* hObject, short xElement, short xFace, struct MTH3D_tdstVector_* p_vSpeed, int lMTIndex);
-void GEO_vGetNormalOfGeometricObjectElement(struct GEO_tdstGeometricObject_* hObject, short xElementIndex, short xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal);
-void GEO_vGetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint);
-void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreate, short xNbPoints, short xNbElements);
-void GEO_vSetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint);
+unsigned char GEO_vGetFaceSurfaceSpeed(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xElement, ACP_tdxIndex xFace, struct MTH3D_tdstVector_* p_vSpeed, int lMTIndex);
+void GEO_vGetNormalOfGeometricObjectElement(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xElementIndex, ACP_tdxIndex xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal);
+void GEO_vGetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint);
+void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreate, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vSetPointOfObject(struct GEO_tdstGeometricObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint);
 void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_* p_stObj);
-short GEO_xGetParallelBoxIndexOfElement(struct GEO_tdstGeometricObject_* hObject, short xIndexElement);
+ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(struct GEO_tdstGeometricObject_* hObject, ACP_tdxIndex xIndexElement);
 void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 
 #endif

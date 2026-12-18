@@ -1,5 +1,6 @@
 #include "MTH.h"
 #include "AI.h"
+#include "acp_base.h"
 #include "GEO.h"
 #include "MAT.h"
 
@@ -8,7 +9,7 @@ struct GEO_tdstBoundingSphere_ {
     float xRadius;
 };
 
-void GEO_vSetFaceOfIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short hElement, short xIndexOfFace, short xPoint1, short xPoint2, short xPoint3)
+void GEO_vSetFaceOfIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxIndex xIndexOfFace, ACP_tdxIndex xPoint1, ACP_tdxIndex xPoint2, ACP_tdxIndex xPoint3)
 {
     struct GEO_tdstElementIndexedTriangles_* param0;
     param0 = hObject->d_stListOfElements[hElement];

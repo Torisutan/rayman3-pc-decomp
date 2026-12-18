@@ -25,6 +25,7 @@
 #include "AI/AIBase/WPgraphe.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/Micros.h"
+#include "acp_base.h"
 #include "AI/AIGame/Procedur.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
@@ -84,11 +85,11 @@ void qsort(void*, unsigned int, unsigned int, int (*)(void*, void*));
 struct COL_tdstCollideObject_* PCS_fn_hGetZdeGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
 struct COL_tdstCollideObject_* ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct MAT_tdstTransformation_** _p_hMatrix);
 int fn_bHadToCorrectActivationList(struct tdstCsaList_* _p_stCsaList);
-unsigned char fn_bIsCharacterTWODetectedByCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, struct HIE_tdstSuperObject_* _hCharacterTWO);
-unsigned char fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_* _hCharacterTWO);
-unsigned char fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _hMatrix, struct HIE_tdstSuperObject_* _hCharacter, unsigned short _wMaterialMask);
-unsigned char fn_bThisTypeFromOneVsThisTypeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned short _wMaterialMaskOfONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMaskOfTWO);
-unsigned char fn_bThisZdeFromOneVsAllZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMask);
+ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, struct HIE_tdstSuperObject_* _hCharacterTWO);
+ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_* _hCharacterTWO);
+ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _hMatrix, struct HIE_tdstSuperObject_* _hCharacter, unsigned short _wMaterialMask);
+ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned short _wMaterialMaskOfONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMaskOfTWO);
+ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned short _wMaterialMask);
 struct COL_tdstCollideObject_* fn_hGetCollideZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, struct HIE_tdstSuperObject_* hSuperObj);
 struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObject_* _hGeoObj, unsigned short _wMaterialMask);
 struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_* _hTargetObject);

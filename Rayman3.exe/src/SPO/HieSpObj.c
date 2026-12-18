@@ -21,7 +21,7 @@
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
-struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(short xIndex)
+struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(ACP_tdxIndex xIndex)
 {
     if (xIndex < g_xFixIndex) {
         return (struct HIE_tdstSuperObject_*)gd_hFixSPO[xIndex];

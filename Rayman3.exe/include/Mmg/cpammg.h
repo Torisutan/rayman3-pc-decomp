@@ -5,6 +5,7 @@
 #include <stdlib.h>
 
 #include "RND/RND_Main.h"
+#include "acp_base.h"
 
 struct DNM_stDynamics;
 struct MTH3D_tdstVector_;
@@ -18,7 +19,7 @@ extern unsigned char g_a_ucBlocksNbInModule[255];
 extern int g_d_stCurrentModeInfo;
 
 void* malloc(size_t size);
-unsigned char MEC_fn_bWallNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
+ACP_tdxBool MEC_fn_bWallNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, struct tdstBlockInfoPriv_* p_stMyBlocksInfo);
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);

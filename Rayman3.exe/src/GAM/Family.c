@@ -26,7 +26,7 @@ struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(struct tdstFamilyL
     return h_Family->hBoundingSphere;
 }
 
-struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, short _xIndex)
+struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, ACP_tdxIndex _xIndex)
 {
     short xForMacro = 0;
     struct tdstObjectsTablesList_* hTable;

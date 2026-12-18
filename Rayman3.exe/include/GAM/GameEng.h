@@ -1,6 +1,8 @@
 #ifndef __GAM_GAMEENG_H__
 #define __GAM_GAMEENG_H__
 
+#include "acp_base.h"
+
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
@@ -36,7 +38,7 @@ void fn_vDestructAllFatherSonLinks(void);
 void fn_vEngine(void);
 void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject);
 void fn_vToggleCinemascope(int bValue);
-void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, unsigned char bForcedActivity);
+void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBool bForcedActivity);
 void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HIE_tdstSuperObject_* hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation);
 void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj);
 
