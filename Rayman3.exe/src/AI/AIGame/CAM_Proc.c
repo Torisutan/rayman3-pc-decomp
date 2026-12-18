@@ -20,16 +20,6 @@
 
 #define CAM_PROC_FP_HELPERS
 
-__inline void CAM_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
-{
-    if (_hMatrix->eType == MAT_eTransform_Identity)
-        _hMatrix->eType = MAT_eTransform_Translation;
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xX = ((int*)_p_stVector)[0];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xY = ((int*)_p_stVector)[1];
-    *(int*)&_hMatrix->stTransformMatrix.stCol_3.xZ = ((int*)_p_stVector)[2];
-    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
 __inline float CAM_xAbs(float _xValue)
 {
     float _xResult;

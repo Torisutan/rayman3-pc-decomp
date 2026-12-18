@@ -66,7 +66,7 @@ void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes
     gs_stCameraPosInGlobal.xX = 0.0f; gs_stCameraPosInGlobal.xY = 0.0f; gs_stCameraPosInGlobal.xZ = -1.0f;
     MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneNear, &stMatrixInverse, &gs_stCameraPosInGlobal);
 
-    *(int*)&gs_stCameraPosInGlobal.xX = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[0]; *(int*)&gs_stCameraPosInGlobal.xY = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[1]; *(int*)&gs_stCameraPosInGlobal.xZ = ((int*)&stMatrixInverse.stTransformMatrix.stCol_3)[2];
+    MTH3D_M_vCopyVector(&gs_stCameraPosInGlobal, &stMatrixInverse.stTransformMatrix.stCol_3);
 
     MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneLeft, &stMatrixInverse, &hCamera->stNormPlaneRight);
 

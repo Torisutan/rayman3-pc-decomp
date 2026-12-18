@@ -21,21 +21,13 @@ __inline unsigned int fn_ulFrameFromFloat(float xFrame)
     return (unsigned int)xFrame;
 }
 
-__inline void MAT_fn_vSetTranslationVector(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
-{
-    if (_hMatrix->eType == 1)
-        _hMatrix->eType = 2;
-    MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
-    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
 __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     struct MTH3D_tdstVector_ stTranslation;
     stTranslation.xX = _p_stA->xX - _p_stB->xX;
     stTranslation.xY = _p_stA->xY - _p_stB->xY;
     stTranslation.xZ = _p_stA->xZ - _p_stB->xZ;
-    MAT_fn_vSetTranslationVector(_hMatrix, &stTranslation);
+    MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
 void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
