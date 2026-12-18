@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.7958,
+"fuzzyMatchPercent": 5.8099,
 "totalCode": "1198469",
-"matchedCode": "51443",
-"matchedCodePercent": 4.2924,
+"matchedCode": "51494",
+"matchedCodePercent": 4.2966,
 "totalFunctions": 5430,
-"matchedFunctions": 672,
-"matchedFunctionsPercent": 12.3757,
+"matchedFunctions": 673,
+"matchedFunctionsPercent": 12.3941,
 "completeCode": "0",
 "totalUnits": 124,
 "completeUnits": 124
@@ -4915,13 +4915,13 @@
 "name": "Rayman3.exe/src/MEC/MECTools.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "464",
-"matchedCode": "464",
+"totalCode": "515",
+"matchedCode": "515",
 "matchedCodePercent": 100.0,
-"totalFunctions": 12,
-"matchedFunctions": 12,
+"totalFunctions": 13,
+"matchedFunctions": 13,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "464"
+"completeCode": "515"
 },
 "functions": [
 {
@@ -4935,6 +4935,12 @@
 "size": "27",
 "fuzzyMatchPercent": 100.0,
 "address": "5303008"
+},
+{
+"name": "MEC_fn_bCeilObstacle",
+"size": "51",
+"fuzzyMatchPercent": 100.0,
+"address": "5303040"
 },
 {
 "name": "MEC_fn_bDynamicsNeedCollide",
@@ -5907,11 +5913,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5709,
-"totalCode": "1147026",
+"fuzzyMatchPercent": 1.5811,
+"totalCode": "1146975",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4758,
+"totalFunctions": 4757,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -24134,12 +24140,6 @@
 "address": "5302944"
 },
 {
-"name": "FUN_0050eb00",
-"size": "51",
-"fuzzyMatchPercent": 0.0,
-"address": "5303040"
-},
-{
 "name": "FUN_0050eb40",
 "size": "42",
 "fuzzyMatchPercent": 0.0,
@@ -24460,7 +24460,7 @@
 {
 "name": "FUN_00519520",
 "size": "928",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 12.6087,
 "address": "5346592"
 },
 {

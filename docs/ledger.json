@@ -5933,6 +5933,12 @@
   "len": 27,
   "status": "EXACT"
  },
+ "0050eb00": {
+  "name": "MEC_fn_bCeilObstacle",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 51,
+  "status": "EXACT"
+ },
  "0050eb70": {
   "name": "MEC_fn_bDynamicsNeedCollide",
   "src": "Rayman3.exe/src/MEC/MECTools.c",

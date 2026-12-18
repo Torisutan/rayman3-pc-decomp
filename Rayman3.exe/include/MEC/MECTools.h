@@ -305,4 +305,14 @@ __inline unsigned char MEC_fn_bMaterialsHaveType(struct DNM_stMecObstacle* p_stO
 
 #define C_ulDNM_RAYMAN_CUSTOM_BIT	(0x80000000)
 
+__inline float MEC_fn_xGroundLimit(struct DNM_stDynamics* p_stDynamic)
+{
+    return p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope;
+}
+
+__inline float MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
+{
+    return MTH_M_xNeg(MEC_fn_xGroundLimit(p_stDynamic));
+}
+
 #endif

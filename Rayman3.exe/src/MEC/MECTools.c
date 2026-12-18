@@ -60,6 +60,15 @@ unsigned char MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MT
         return 0;
 }
 
+unsigned char MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
+{
+
+    if (p_stObstacle->m_stNorm.xZ < MEC_fn_xWallLimit(p_stDynamic))
+        return 1;
+    else
+        return 0;
+}
+
 int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic)
 {
     return !MAT_fn_bAreEquivalent(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);
