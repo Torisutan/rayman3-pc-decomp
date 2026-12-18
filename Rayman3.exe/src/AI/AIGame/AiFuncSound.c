@@ -24,3 +24,19 @@ struct tdstNodeInterpret_* fn_p_stOptionGetHandle(struct HIE_tdstSuperObject_* p
     p_stValue->eType = 6;
     return p_stTree;
 }
+
+struct tdstNodeInterpret_* fn_p_stIsSoundPlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    union _SND_tduRefEvt u_RefEvt;
+    unsigned char bIsPlaying;
+    struct tdstGetSetParam_ st_Param;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    u_RefEvt.Id = st_Param.uDummy.uParam.ulValue;
+
+    bIsPlaying = SND_fn_bIsSoundPlaying(u_RefEvt);
+
+    p_stValue->uDummy.uParam.lValue = bIsPlaying;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}

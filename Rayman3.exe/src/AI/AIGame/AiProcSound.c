@@ -174,6 +174,70 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureResume(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stSoundProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* h_MechaCharacter;
+    struct tdstEngineObject_* pst_Object;
+    int s32_SemaphoreId;
+    char* pch_BankName;
+    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    union _SND_tduRefEvt u_RefEvtSaved;
+    struct tdstGetSetParam_ st_Param;
+    enum tdeProcedureId_ e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_KillSemaphore:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        SND_fn_bRemoveSemaphoreSound(st_Param.uDummy.uParam.lValue);
+        break;
+    case eProc_SND_SaveCurrentTheme:
+        SND_fn_vSaveLastTheme();
+        break;
+    case eProc_SND_RestoreLastTheme:
+        if (SND_fn_bGetLastTheme(&u_RefEvtSaved) == 1)
+        {
+            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, u_RefEvtSaved, 0, NULL);
+        }
+        break;
+    case eProc_SND_LoadBank:
+    case eProc_SND_UnloadBank:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        pch_BankName = FON_fn_szGetTextPointerForHandle(st_Param.uDummy.uParam.lValue);
+        if (e_ProcedureId == eProc_SND_LoadBank)
+            SND_fn_bLoadBank(pch_BankName);
+        if (e_ProcedureId == eProc_SND_UnloadBank)
+            SND_fn_bUnloadBank(pch_BankName);
+        break;
+    case eProc_SND_SetSemaphoreCapacity:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        s32_SemaphoreId = st_Param.uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        SND_fn_s32AddSemaphoreSound(s32_SemaphoreId, st_Param.uDummy.uParam.lValue);
+        break;
+    case eProc_SND_SetMicroActivation:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        pst_Object = h_UltraAbleObject->hLinkedObject.p_stCharacter;
+        fn_vMicroSetActivationFlag(pst_Object, pst_Object->h_Micro, st_Param.uDummy.uParam.ucValue);
+        break;
+    case eProc_SND_SetMechaSoundCharacter:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        h_MechaCharacter = fn_h_StandardGameGetSuperObject(st_Param.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+        pst_Object = h_UltraAbleObject->hLinkedObject.p_stCharacter;
+        if (pst_Object->h_MSSound != NULL)
+            fn_vMSSoundSetMechaCharacter(pst_Object->h_MSSound, h_MechaCharacter);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolume(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     int s32_LineId;
@@ -273,6 +337,37 @@ struct tdstNodeInterpret_* fn_p_stSetPrevMusicFadeOut(struct HIE_tdstSuperObject
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     SND_fn_vSetMusicFadeOut((double)stParam.uDummy.uParam.xValue);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSaveCurrentSoundRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    union _SND_tduRefEvt u_RefEvt;
+    struct _SND_tdstBlockEvent* pst_BlockEvent;
+    enum tdeProcedureId_ eProcedureId;
+    int s32_Index;
+    struct tdstGetSetParam_ stParam;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Index = stParam.uDummy.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_SND_SaveSoundEventInSlotMemory:
+        pst_BlockEvent = SND_fn_pstGetLastEventForObjectTypeSound(g_lSoundObjectTypeMusic);
+        GAM_fn_vSaveBlockEventSlotMemory(pst_BlockEvent, s32_Index);
+        break;
+    case eProc_SND_RestoreSoundEventInSlotMemory:
+        u_RefEvt.pstPtr = GAM_p_stGetBlockEventSlotMemory(s32_Index);
+        SND_fn_s32SendRequestSemaphoreSound(-3, -1, -1, g_lSoundObjectTypeMusic, u_RefEvt, 0, 0);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
+    }
+
     return p_stTree;
 }
 

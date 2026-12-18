@@ -70,6 +70,11 @@ void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, i
         *pr_Vol = 0x400000;
 }
 
+int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
+{
+    return 0;
+}
+
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;
@@ -147,6 +152,101 @@ int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, 
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size)
 {
     sprintf(pch_Buffer, "Object type ambiance n\xb0 %d\n", s32_ObjectId);
+    return 1;
+}
+
+int GAM_fn_bInitSoundTypes(void)
+{
+    struct _tdstAllRetObjectSound st_IObjectTypeAnimation = {
+        fn_s32ObjectTypeAnimationX,
+        fn_s32ObjectTypeAnimationY,
+        fn_s32ObjectTypeAnimationZ,
+        fn_s32ObjectTypeAnimationVX,
+        fn_s32ObjectTypeAnimationVY,
+        fn_s32ObjectTypeAnimationVZ,
+        fn_u8RetObjectReverbNull,
+        fn_s32ObjectTypeAnimationExtraCoef,
+        fn_s32ObjectTypeAnimationSwitch,
+        fn_bObjectTypeAnimationLink,
+        fn_bObjectTypeAnimationPosition,
+        fn_bObjectTypeAnimationVelocity,
+        fn_bObjectTypeAnimationLinkBis,
+        fn_bObjectTypeAnimationRollOff,
+        fn_bObjectTypeAnimationInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeVoice = {
+        fn_s32ObjectTypeAnimationX,
+        fn_s32ObjectTypeAnimationY,
+        fn_s32ObjectTypeAnimationZ,
+        fn_s32ObjectTypeAnimationVX,
+        fn_s32ObjectTypeAnimationVY,
+        fn_s32ObjectTypeAnimationVZ,
+        fn_u8RetObjectReverbNull,
+        fn_s32ObjectTypeAnimationExtraCoef,
+        fn_s32ObjectTypeAnimationSwitch,
+        fn_bObjectTypeAnimationLink,
+        fn_bObjectTypeAnimationPosition,
+        fn_bObjectTypeAnimationVelocity,
+        fn_bObjectTypeAnimationLinkBis,
+        fn_bObjectTypeAnimationRollOff,
+        fn_bObjectTypeVoiceInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeMusic = {
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_u8RetObjectReverbNull,
+        fn_vRetObjectExtraCoefNull,
+        fn_s32RetObjectSwitchNull,
+        fn_bRetObjectLinkNull,
+        fn_bObjectPositionNull,
+        fn_bObjectPositionNull,
+        fn_bRetObjectLinkBisNull,
+        fn_bRetObjectRollOffNull,
+        fn_bObjectTypeMusicInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeAmbiance = {
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_u8RetObjectReverbNull,
+        fn_vRetObjectExtraCoefNull,
+        fn_s32RetObjectSwitchNull,
+        fn_bRetObjectLinkNull,
+        fn_bObjectPositionNull,
+        fn_bObjectPositionNull,
+        fn_bRetObjectLinkBisNull,
+        fn_bRetObjectRollOffNull,
+        fn_bObjectTypeAmbianceInfo
+    };
+
+    g_lSoundVolumeLineSound = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAnimation, g_lSoundVolumeLineSound);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, 0x7F);
+
+    g_lSoundVolumeLineVoices = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeVoice = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeVoice, g_lSoundVolumeLineVoices);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, 0x7F);
+
+    g_lSoundVolumeLineMusic = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMusic);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, 0x7F);
+
+    g_lSoundVolumeLineMenu = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMenu);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, 0x7F);
+
+    g_lSoundVolumeLineAmbiance = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAmbiance = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAmbiance, g_lSoundVolumeLineAmbiance);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, 0x7F);
+
+    memset(ga_pstBlockEventSlotMemory, 0, sizeof(ga_pstBlockEventSlotMemory));
     return 1;
 }
 

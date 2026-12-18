@@ -17,6 +17,12 @@
   "len": 3,
   "status": "EXACT"
  },
+ "0040a290": {
+  "name": "fn_s32RetObjectSwitchNull",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 3,
+  "status": "EXACT"
+ },
  "0043e1c0": {
   "name": "Erm_fn_vSetCallBackForExit",
   "src": "Rayman3.exe/src/Erm/CpaError.c",
@@ -455,6 +461,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004478d0": {
+  "name": "fn_vInitTransitionHierarchy",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 492,
+  "status": "EXACT"
+ },
  "00447cd0": {
   "name": "fn_lGetTransitionBloc",
   "src": "Rayman3.exe/src/GAM/transition.c",
@@ -479,25 +491,31 @@
   "len": 31,
   "status": "EXACT"
  },
+ "004480c0": {
+  "name": "GAM_fn_bInitSoundTypes",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 740,
+  "status": "EXACT"
+ },
  "004483b0": {
   "name": "fn_vRetObjectExtraCoefNull",
   "src": "Rayman3.exe/src/GAM/Micros.c",
   "len": 43,
   "status": "EXACT"
  },
- "004484f0": {
+ "00448580": {
   "name": "fn_s32ObjectTypeAnimationVX",
   "src": "Rayman3.exe/src/GAM/Micros.c",
   "len": 46,
   "status": "EXACT"
  },
- "00448520": {
+ "004485b0": {
   "name": "fn_s32ObjectTypeAnimationVY",
   "src": "Rayman3.exe/src/GAM/Micros.c",
   "len": 46,
   "status": "EXACT"
  },
- "00448550": {
+ "004485e0": {
   "name": "fn_s32ObjectTypeAnimationVZ",
   "src": "Rayman3.exe/src/GAM/Micros.c",
   "len": 46,
@@ -2363,6 +2381,12 @@
   "len": 22,
   "status": "EXACT"
  },
+ "0046e760": {
+  "name": "fn_vPlaySoundInGameMenu2D",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/SoundMenu2D.c",
+  "len": 115,
+  "status": "EXACT"
+ },
  "0046e880": {
   "name": "fn_vSetStereoGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/SoundMenu2D.c",
@@ -2915,6 +2939,12 @@
   "len": 148,
   "status": "EXACT"
  },
+ "004b9340": {
+  "name": "fn_p_stSoundProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 501,
+  "status": "EXACT"
+ },
  "004b9540": {
   "name": "fn_p_stSoundProcedureChangeVolume",
   "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
@@ -2943,6 +2973,12 @@
   "name": "fn_p_stSetPrevMusicFadeOut",
   "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
   "len": 46,
+  "status": "EXACT"
+ },
+ "004b9870": {
+  "name": "fn_p_stSaveCurrentSoundRequest",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 144,
   "status": "EXACT"
  },
  "004b9900": {
@@ -4683,6 +4719,12 @@
   "name": "fn_p_stOptionGetHandle",
   "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
   "len": 23,
+  "status": "EXACT"
+ },
+ "004f3e90": {
+  "name": "fn_p_stIsSoundPlaying",
+  "src": "Rayman3.exe/src/AI/AIGame/AiFuncSound.c",
+  "len": 67,
   "status": "EXACT"
  },
  "004f4410": {

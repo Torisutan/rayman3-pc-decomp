@@ -93,6 +93,27 @@ void fn_vPlugMicroOnSO(struct HIE_tdstSuperObject_* hSO)
     }
 }
 
+void fn_vInitTransitionHierarchy(void)
+{
+    struct HIE_tdstSuperObject_* hActualWorld;
+    struct SECT_tdstSector_* hTransitionSector;
+    struct HIE_tdstSuperObject_* hTransitionSectorSO;
+
+    hTransitionSectorSO = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter);
+    hTransitionSector = hTransitionSectorSO->hLinkedObject.p_stSector;
+    g_xTransitionSector = hTransitionSector->xTransition;
+    hTransitionSector->stListOfSectorsInCollisionInteraction.lNumberOfElementsSLk = 0;
+    hTransitionSector->stListOfSectorsInGraphicInteraction.lNumberOfElementsSLk = 0;
+    hTransitionSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk = 0;
+    HIE_fn_vApplyFunctionOnHierarchy((struct HIE_tdstSuperObject_*)gp_stDynamicWorld, fn_vPlugMicroOnSO);
+    SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeAmbiance, hTransitionSector->hTransitionSoundEvent, 0, 0);
+    ((struct HIE_tdstSuperObject_*)gp_stActualWorld)->hFirstElementDyn = 0; ((struct HIE_tdstSuperObject_*)gp_stActualWorld)->hLastElementDyn = 0; ((struct HIE_tdstSuperObject_*)gp_stActualWorld)->lNumberOfElementsDyn = 0;
+    TRA_vChangeFather((struct HIE_tdstSuperObject_*)gp_stActualWorld, (struct HIE_tdstSuperObject_*)gp_stDynamicWorld);
+    TRA_vChangeFather((struct HIE_tdstSuperObject_*)gp_stActualWorld, (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld);
+    hActualWorld = (struct HIE_tdstSuperObject_*)gp_stActualWorld;
+    TRA_vChangeFather(hActualWorld, hTransitionSectorSO);
+}
+
 int fn_lGetTransitionBloc(void)
 {
     return g_lTransitionBloc;

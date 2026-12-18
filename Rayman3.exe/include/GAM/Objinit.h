@@ -34,7 +34,7 @@ extern struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
 extern unsigned char g_ucGameModuleId;
 
 void SND_fn_vKillAllObjectTypeSound(int s32_TypeId);
-void SND_fn_vKillAllObjectSound(void);
+void __stdcall SND_fn_vKillAllObjectSound(void);
 extern void SND_fn_vKillObjectSound2(struct HIE_tdstSuperObject_* p_stSuperObject, int s32_TypeId);
 unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);
 unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);

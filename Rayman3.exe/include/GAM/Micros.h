@@ -58,8 +58,8 @@ void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent
 struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index);
 unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter);
 int SND_fn_lAddObjectTypeSound2(struct _tdstAllRetObjectSound* pst_IActor, int s32_LineId);
-int SND_fn_s32AddVolumeLineSound(void);
-void SND_fn_vGetDefaultRollOff(struct _RollOffParam* pst_RollOff);
+int __stdcall SND_fn_s32AddVolumeLineSound(void);
+void __stdcall SND_fn_vGetDefaultRollOff(struct _RollOffParam* pst_RollOff);
 int fn_bObjectPositionNull(int s32_Unused0, int s32_Unused1, struct _stVector* pst_Vector);
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
