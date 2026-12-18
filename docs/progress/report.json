@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 8.6133,
-"totalCode": "1235285",
-"matchedCode": "88934",
-"matchedCodePercent": 7.1995,
-"totalFunctions": 5878,
-"matchedFunctions": 1126,
-"matchedFunctionsPercent": 19.1562,
+"fuzzyMatchPercent": 8.6179,
+"totalCode": "1235347",
+"matchedCode": "88996",
+"matchedCodePercent": 7.2041,
+"totalFunctions": 5879,
+"matchedFunctions": 1127,
+"matchedFunctionsPercent": 19.1699,
 "completeCode": "0",
 "totalUnits": 141,
 "completeUnits": 141
@@ -2608,13 +2608,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Procedur.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "8984",
-"matchedCode": "8984",
+"totalCode": "9046",
+"matchedCode": "9046",
 "matchedCodePercent": 100.0,
-"totalFunctions": 63,
-"matchedFunctions": 63,
+"totalFunctions": 64,
+"matchedFunctions": 64,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "8984"
+"completeCode": "9046"
 },
 "functions": [
 {
@@ -2952,6 +2952,12 @@
 "size": "94",
 "fuzzyMatchPercent": 100.0,
 "address": "5035952"
+},
+{
+"name": "fn_p_stScreenProc",
+"size": "62",
+"fuzzyMatchPercent": 100.0,
+"address": "5036112"
 },
 {
 "name": "fn_p_stMCProc",

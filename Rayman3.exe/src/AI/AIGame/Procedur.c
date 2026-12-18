@@ -1729,6 +1729,27 @@ struct tdstNodeInterpret_* fn_p_stTobySetMaterial(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stScreenProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_SetDisplayFrequency:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.uDummy.uParam.lValue == 50)
+            GLI_g_50_or_60_HzMode = 50;
+        else
+            GLI_g_50_or_60_HzMode = 60;
+        break;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stMCProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;

@@ -3431,6 +3431,12 @@
   "len": 94,
   "status": "EXACT"
  },
+ "004cd850": {
+  "name": "fn_p_stScreenProc",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 62,
+  "status": "EXACT"
+ },
  "004cd890": {
   "name": "fn_p_stMCProc",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
