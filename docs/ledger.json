@@ -653,6 +653,12 @@
   "len": 89,
   "status": "EXACT"
  },
+ "0044f4a0": {
+  "name": "fn_vInitCameraMatrix",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 203,
+  "status": "EXACT"
+ },
  "0044f580": {
   "name": "GAM_fn_vDestroyGameDeviceAndViewPorts",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",

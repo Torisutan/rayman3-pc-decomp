@@ -75,9 +75,4 @@ __inline void MAT_M_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix, st
     ((int*)_p_stTrans)[0] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
 }
 
-__inline void MAT_M_vSetTranslation(struct MTH4D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stSrc)
-{
-    *(int*)&p_stDest->xX = *(int*)&p_stSrc->xX; *(int*)&p_stDest->xY = *(int*)&p_stSrc->xY; *(int*)&p_stDest->xZ = *(int*)&p_stSrc->xZ;
-}
-
 #endif

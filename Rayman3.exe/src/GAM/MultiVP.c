@@ -91,6 +91,26 @@ void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, un
     }
 }
 
+void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera)
+{
+    struct MAT_tdstTransformation_ stCameraMatrix;
+    struct MAT_tdstTransformation_ stTransformMatrix;
+    struct MTH3D_tdstVector_ stTranslationVector;
+
+    GLI_xGetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
+    stTranslationVector.xX = 0.0f;
+    stTranslationVector.xY = 0.0f;
+    stTranslationVector.xZ = 5.0f;
+    MAT_fn_vSetIdentity(&stCameraMatrix);
+    MAT_M_vSetTranslation(&stCameraMatrix, &stTranslationVector);
+    MAT_fn_vSetXRotation(&stCameraMatrix, 1.5707964f);
+    MAT_fn_vSetIdentity(&stTransformMatrix);
+    MAT_fn_vSetZRotation(&stTransformMatrix, 3.1415927f);
+    MAT_fn_vCompose(&stCameraMatrix, &stTransformMatrix, &stCameraMatrix);
+    MAT_fn_vNormalize(&stCameraMatrix);
+    GLI_xSetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
+}
+
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
     unsigned char uc_ViewPortIndex;

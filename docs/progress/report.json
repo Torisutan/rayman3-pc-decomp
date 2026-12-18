@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.8099,
+"fuzzyMatchPercent": 5.8129,
 "totalCode": "1198469",
-"matchedCode": "51494",
-"matchedCodePercent": 4.2966,
+"matchedCode": "51697",
+"matchedCodePercent": 4.3136,
 "totalFunctions": 5430,
-"matchedFunctions": 673,
-"matchedFunctionsPercent": 12.3941,
+"matchedFunctions": 674,
+"matchedFunctionsPercent": 12.4125,
 "completeCode": "0",
 "totalUnits": 124,
 "completeUnits": 124
@@ -3316,13 +3316,13 @@
 "name": "Rayman3.exe/src/GAM/MultiVP.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "555",
-"matchedCode": "555",
+"totalCode": "758",
+"matchedCode": "758",
 "matchedCodePercent": 100.0,
-"totalFunctions": 7,
-"matchedFunctions": 7,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "555"
+"completeCode": "758"
 },
 "functions": [
 {
@@ -3348,6 +3348,12 @@
 "size": "89",
 "fuzzyMatchPercent": 100.0,
 "address": "4517696"
+},
+{
+"name": "fn_vInitCameraMatrix",
+"size": "203",
+"fuzzyMatchPercent": 100.0,
+"address": "4519072"
 },
 {
 "name": "GAM_fn_vDestroyGameDeviceAndViewPorts",
@@ -5913,11 +5919,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.5811,
-"totalCode": "1146975",
+"fuzzyMatchPercent": 1.567,
+"totalCode": "1146772",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4757,
+"totalFunctions": 4756,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -15026,12 +15032,6 @@
 "address": "4518960"
 },
 {
-"name": "FUN_0044f4a0",
-"size": "203",
-"fuzzyMatchPercent": 96.5517,
-"address": "4519072"
-},
-{
 "name": "FUN_0044f600",
 "size": "534",
 "fuzzyMatchPercent": 0.0,
@@ -17248,7 +17248,7 @@
 {
 "name": "FUN_0046a310",
 "size": "150",
-"fuzzyMatchPercent": 0.0,
+"fuzzyMatchPercent": 20.0,
 "address": "4629264"
 },
 {

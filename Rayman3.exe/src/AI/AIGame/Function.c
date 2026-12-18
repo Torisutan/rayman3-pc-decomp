@@ -406,7 +406,7 @@ struct tdstNodeInterpret_* fn_p_stMiscFunction(struct HIE_tdstSuperObject_* p_Su
             {
                 int otModel = p_stEngineObject->h_StandardGame->otObjectModelType;
                 MAT_fn_vSetIdentity(&stMatrix);
-                if (stMatrix.eType == MAT_eTransform_Identity) stMatrix.eType = MAT_eTransform_Translation; MAT_M_vSetTranslation(&stMatrix.stTransformMatrix.stCol_3, &p_stValue->uDummy.uParam.stVectorValue); stMatrix.stTransformMatrix.stCol_3.xW = 1.0f;
+                MAT_M_vSetTranslation(&stMatrix, &p_stValue->uDummy.uParam.stVectorValue);
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otModel, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
             }
         }

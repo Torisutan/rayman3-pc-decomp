@@ -48,4 +48,14 @@ void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, str
 void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle);
 void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle);
 
+#define MAT_M_vSetTranslation(_hMatrix, _p_stTrans) \
+    { \
+        if (((volatile struct MAT_tdstTransformation_*)(_hMatrix))->eType == MAT_eTransform_Identity) \
+            ((volatile struct MAT_tdstTransformation_*)(_hMatrix))->eType = MAT_eTransform_Translation; \
+        *(int*)&((volatile struct MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xX = *(int*)&((struct MTH3D_tdstVector_*)(_p_stTrans))->xX; \
+        *(int*)&((volatile struct MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xY = *(int*)&((struct MTH3D_tdstVector_*)(_p_stTrans))->xY; \
+        *(int*)&((volatile struct MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xZ = *(int*)&((struct MTH3D_tdstVector_*)(_p_stTrans))->xZ; \
+        ((volatile struct MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; \
+    }
+
 #endif
