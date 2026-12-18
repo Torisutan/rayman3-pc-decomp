@@ -1636,6 +1636,23 @@ struct tdstNodeInterpret_* fn_p_stTobySetMaterial(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stBulletTimeProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = *(enum tdeProcedureId_*)((char*)p_stTree - 8);
+    switch (eProcedureId)
+    {
+        case eProc_SetFakeSpeedPercentage:
+        {
+
+            int stParam[4];
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
+        }
+        break;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stDemoProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     int stParam[4];

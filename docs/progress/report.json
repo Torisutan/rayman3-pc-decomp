@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.5986,
+"fuzzyMatchPercent": 5.6081,
 "totalCode": "1198469",
-"matchedCode": "48240",
-"matchedCodePercent": 4.0251,
+"matchedCode": "48356",
+"matchedCodePercent": 4.0348,
 "totalFunctions": 5430,
-"matchedFunctions": 639,
-"matchedFunctionsPercent": 11.768,
+"matchedFunctions": 641,
+"matchedFunctionsPercent": 11.8048,
 "completeCode": "0",
 "totalUnits": 120,
 "completeUnits": 120
@@ -223,13 +223,13 @@
 "name": "Rayman3.exe/src/AI/AIBase/List.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1265",
-"matchedCode": "1265",
+"totalCode": "1336",
+"matchedCode": "1336",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1265"
+"completeCode": "1336"
 },
 "functions": [
 {
@@ -249,6 +249,12 @@
 "size": "73",
 "fuzzyMatchPercent": 100.0,
 "address": "5116144"
+},
+{
+"name": "fn_bFindFamilyInList",
+"size": "71",
+"fuzzyMatchPercent": 100.0,
+"address": "5116224"
 },
 {
 "name": "fn_bFindPersoAndDeleteInList",
@@ -3667,13 +3673,13 @@
 "name": "Rayman3.exe/src/GAM/specif/PC/DspFix.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "124",
-"matchedCode": "124",
+"totalCode": "169",
+"matchedCode": "169",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "124"
+"completeCode": "169"
 },
 "functions": [
 {
@@ -3687,6 +3693,12 @@
 "size": "85",
 "fuzzyMatchPercent": 100.0,
 "address": "4584496"
+},
+{
+"name": "GAM_fn_vResetClipFixObject",
+"size": "45",
+"fuzzyMatchPercent": 100.0,
+"address": "4584592"
 }
 ]
 },
@@ -5650,10 +5662,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 1.6394,
-"totalCode": "1150229",
+"totalCode": "1150113",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 4791,
+"totalFunctions": 4789,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -16112,12 +16124,6 @@
 "address": "4584064"
 },
 {
-"name": "FUN_0045f490",
-"size": "45",
-"fuzzyMatchPercent": 0.0,
-"address": "4584592"
-},
-{
 "name": "FUN_0045f840",
 "size": "16",
 "fuzzyMatchPercent": 0.0,
@@ -22254,12 +22260,6 @@
 "size": "79",
 "fuzzyMatchPercent": 0.0,
 "address": "5115728"
-},
-{
-"name": "FUN_004e1140",
-"size": "71",
-"fuzzyMatchPercent": 2.6667,
-"address": "5116224"
 },
 {
 "name": "FUN_004e12b0",

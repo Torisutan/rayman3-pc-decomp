@@ -32,3 +32,14 @@ void GAM_fn_vClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportA
     _p_stFixViewportAttr->dwClipRightInPix = GAM_g_dwClipping_Bottom;
     GLI_vSetScissors(_p_stFixViewportAttr);
 }
+
+void GLI_vRemoveScissors(void);
+
+void GAM_fn_vResetClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportAttr)
+{
+    _p_stFixViewportAttr->dwClipTopInPix = GAM_g_dwOldTop;
+    _p_stFixViewportAttr->dwClipLeftInPix = GAM_g_dwOldLeft;
+    _p_stFixViewportAttr->dwClipBottomInPix = GAM_g_dwOldBottom;
+    _p_stFixViewportAttr->dwClipRightInPix = GAM_g_dwOldRight;
+    GLI_vRemoveScissors();
+}

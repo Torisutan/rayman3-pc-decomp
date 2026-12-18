@@ -66,6 +66,17 @@ char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_st
     return (char)(ucPosition < p_List->ucNbElt);
 }
 
+char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
+{
+    unsigned char ucPosition;
+
+    if (p_List->ucNbElt == 0)
+        return 0;
+
+    for (ucPosition = 0; (ucPosition < p_List->ucNbElt) && (p_List->p_hTabElt[ucPosition]->hLinkedObject.p_stCharacter->h_3dData->h_Family != hFamily); ucPosition++) {};
+    return (char)(ucPosition < p_List->ucNbElt);
+}
+
 char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
 {
     unsigned char ucPosition;

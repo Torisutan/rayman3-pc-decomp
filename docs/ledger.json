@@ -1109,6 +1109,12 @@
   "len": 85,
   "status": "EXACT"
  },
+ "0045f490": {
+  "name": "GAM_fn_vResetClipFixObject",
+  "src": "Rayman3.exe/src/GAM/specif/PC/DspFix.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "0045f4c0": {
   "name": "CAM_fn_vLoadCameraConstants",
   "src": "Rayman3.exe/src/GAM/Actions/CollSet.c",
@@ -3155,6 +3161,12 @@
   "len": 94,
   "status": "EXACT"
  },
+ "004cd8c0": {
+  "name": "fn_p_stBulletTimeProc",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 39,
+  "status": "EXACT"
+ },
  "004cd8f0": {
   "name": "fn_p_stDemoProc",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -4101,6 +4113,12 @@
   "name": "fn_bFindModelInList",
   "src": "Rayman3.exe/src/AI/AIBase/List.c",
   "len": 73,
+  "status": "EXACT"
+ },
+ "004e1140": {
+  "name": "fn_bFindFamilyInList",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 71,
   "status": "EXACT"
  },
  "004e1190": {
