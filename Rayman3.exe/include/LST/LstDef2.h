@@ -39,6 +39,24 @@ LST2_M_DoubleLinkGetMember(n, (hElement), hPrevBrother)
 	LST2_M_DoubleLinkInitElement(n, (hElement));											\
 }
 #define LST2_M_DynamicIsolate(hElement)							  LST2_M_DoubleLinkIsolate(Dyn, hElement)
+#define LST2_M_DoubleLinkForEachElementOf(n, hAnchor, hElement, i)		\
+for														\
+(														\
+	(i)=0,(hElement)=LST2_M_DoubleLinkGetFirstElement(n, (hAnchor));	\
+	(hElement)!=LST2_C_DoubleLinkInvalid;							\
+	(i)++,hElement=LST2_M_DoubleLinkGetNextElement(n, (hElement))		\
+)
+#define LST2_M_DoubleLinkGetElementNumber(n, hAnchor, hElement, k, i)		\
+{														\
+	for													\
+	(													\
+		(i)=0,(hElement)=LST2_M_DoubleLinkGetFirstElement(n, (hAnchor));	\
+		(i)<(k);											\
+		(i)++,(hElement)=LST2_M_DoubleLinkGetNextElement(n, (hElement))		\
+	){}														\
+}
+#define LST2_M_DynamicForEachElementOf(hAnchor, hElement, i)		    LST2_M_DoubleLinkForEachElementOf(Dyn, hAnchor, hElement, i)
+#define LST2_M_DynamicGetElementNumber(hAnchor, hElement, k, i)     LST2_M_DoubleLinkGetElementNumber(Dyn, hAnchor, hElement, k, i)
 #define LST2_M_DoubleLinkAddTail(n, hAnchor, hElement)							\
 {																			\
 	LST2_M_DoubleLinkIsolate(n, (hElement));										\

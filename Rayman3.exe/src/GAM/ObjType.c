@@ -3,13 +3,14 @@
 #include "AI.h"
 #include "GAM.h"
 #include "IPT.h"
+#include "LST.h"
 #include "MOR.h"
 
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hFamilyType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
@@ -32,7 +33,7 @@ unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
@@ -40,7 +41,7 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
     unsigned int i;
-    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     if (hHandleToObjectTypeElement)
         return (char*)hHandleToObjectTypeElement->szName;
     return NULL;

@@ -5,6 +5,7 @@
 #include "ERM.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "LST.h"
 #include "MEC.h"
 #include "PO.h"
 #include "SCT.h"
@@ -147,7 +148,7 @@ int MSWay_fn_lLookForWPInMSWay(struct tdstMSWay_* _hWay, struct WP_tdstWayPoint_
     if ((_hWay != NULL) && (_hWay->m_hPath != NULL))
     {
         lNbOfElts = _hWay->m_hPath->m_hListOfNode.lNumberOfElementsDyn;
-        for (iIndex = 0, hElement = _hWay->m_hPath->m_hListOfNode.hFirstElementDyn; hElement != NULL; hElement = hElement->hNextBrotherDyn, iIndex++)
+        LST2_M_DynamicForEachElementOf(&_hWay->m_hPath->m_hListOfNode, hElement, iIndex)
         {
             if (_hWayPoint == hElement->m_hWayPoint)
                 return lNbOfElts - iIndex - 1;
@@ -210,7 +211,7 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
                 return NULL;
         }
         k = lNbOfElts - iIndex - 1;
-        for (i = 0, hElement = hWay->m_hPath->m_hListOfNode.hFirstElementDyn; i < k; i++, hElement = hElement->hNextBrotherDyn) ;
+        LST2_M_DynamicGetElementNumber(&hWay->m_hPath->m_hListOfNode, hElement, k, i);
         return hElement->m_hWayPoint;
     }
     return NULL;

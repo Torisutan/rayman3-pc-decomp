@@ -10,6 +10,7 @@
 #include "PO.h"
 #include "MEC.h"
 #include "HMU.h"
+#include "LST.h"
 #include "SPO.h"
 
 #define HIE_M_vInvalidateOneGlobalMatrix(p_stSprObj) \
@@ -122,7 +123,7 @@ struct HIE_tdstSuperObject_* HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_*
 {
     short i;
     struct HIE_tdstSuperObject_* hChild;
-    for (i = 0, hChild = _hParent->hFirstElementDyn; i < _lNumber; i++, hChild = hChild->hNextBrotherDyn) ;
+    LST2_M_DynamicGetElementNumber(_hParent, hChild, _lNumber, i);
 
     return hChild;
 }

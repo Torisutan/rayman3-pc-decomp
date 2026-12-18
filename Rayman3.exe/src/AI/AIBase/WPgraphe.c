@@ -5,6 +5,7 @@
 #include "MTH.h"
 #include "GAM.h"
 #include "HMU.h"
+#include "LST.h"
 #include "LDR/Specif/u_string.h"
 
 __inline int WPG_fn_lGetNodeLinkCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability)
@@ -306,7 +307,7 @@ struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph
     struct WP_tdstGraphNode_* hElement;
     int i;
 
-    for (i = 0, hElement = hGraph->m_hListOfNode.hFirstElementDyn; i < iIndex; i++, hElement = hElement->hNextBrotherDyn) ;
+    LST2_M_DynamicGetElementNumber(&hGraph->m_hListOfNode, hElement, iIndex, i);
 
     *_plTypeOfWP = hElement->m_lTypeOfWP;
     return hElement->m_hWayPoint;

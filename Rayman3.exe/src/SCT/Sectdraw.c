@@ -9,6 +9,7 @@
 #include "TMR.h"
 #include "GMT.h"
 #include "IPT.h"
+#include "LST.h"
 #include "SCT.h"
 #include "SPO.h"
 #include "MEC.h"
@@ -191,7 +192,7 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_* _p_stAbsolute
     }
     GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
     GEO_vSetZFarTransparencyZone(0.0f);
-    for (xI = 0, hCharacter = hSectorObject->stListOfCharacters.hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn, xI++)
+    LST2_M_DynamicForEachElementOf(&hSectorObject->stListOfCharacters, hCharacter, xI)
     {
         hCharacterSO = hCharacter->hPointerOfCharacter;
         lDrawmaskOfCharacter = hCharacterSO->lDrawModeMask;
