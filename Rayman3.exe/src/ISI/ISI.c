@@ -48,6 +48,14 @@ short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
     return hISI->d_stISILOD[_xNumISILOD].xNbVertexRLI;
 }
 
+struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD)
+{
+    struct ISI_tdstISI_* hISI;
+
+    hISI = (struct ISI_tdstISI_*)_hISI;
+    return hISI->d_stISILOD[_xNumISILOD].d_stVertexRLI;
+}
+
 int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 {
 
@@ -63,4 +71,18 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
 {
     return ((struct ISI_tdstISI_*)_hISI)->d_stISILOD->d_stVertexRLI;
+}
+
+unsigned char IPT_fn_ucGetFirstValidJoystick(void)
+{
+    unsigned char ucReturn;
+    unsigned int i;
+
+    ucReturn = 0xFF;
+    for (i = 2; i <= 17 && ucReturn == 0xFF; i++)
+    {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2)
+            ucReturn = (unsigned char)(i - 2);
+    }
+    return ucReturn;
 }

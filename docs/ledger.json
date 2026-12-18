@@ -959,6 +959,12 @@
   "len": 68,
   "status": "EXACT"
  },
+ "0045a0c0": {
+  "name": "fn_vInitInGameMenu2D",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0045d030": {
   "name": "fn_vFirstInitObjectTypeStructure",
   "src": "Rayman3.exe/src/GAM/State.c",
@@ -5513,6 +5519,12 @@
   "len": 128,
   "status": "EXACT"
  },
+ "00508200": {
+  "name": "IPT_fn_ucGetFirstValidJoystick",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "00508250": {
   "name": "IPT_fn_vSetJoystickAxesForPadNumber",
   "src": "Rayman3.exe/src/Ipt/IPT_Pad.c",
@@ -6145,6 +6157,12 @@
  },
  "005880a0": {
   "name": "ISI_fn_xGetNbVertexRLILOD",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "005880c0": {
+  "name": "ISI_fn_dGetVertexRLILOD",
   "src": "Rayman3.exe/src/ISI/ISI.c",
   "len": 20,
   "status": "EXACT"

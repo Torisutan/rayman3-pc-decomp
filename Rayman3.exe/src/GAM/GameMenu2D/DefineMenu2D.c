@@ -203,3 +203,10 @@ void CloseInGameMenu2D(void)
         IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
     }
 }
+
+void fn_vInitInGameMenu2D(void)
+{
+
+    fn_vInitMaterialForMenu();
+    fn_vInitMenuPages();
+}
