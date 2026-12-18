@@ -41,7 +41,7 @@ void HIE_fn_SO_SetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO, int _l
 void HIE_fn_SO_SwitchSuperImposedTab(int lParam);
 void HIE_fn_SO_UnsetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO);
 void HIE_fn_SO_vClearSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO);
-void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, int bMode, unsigned int ulColor);
+void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char bMode, unsigned int ulColor);
 void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO);
 struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(struct HIE_tdstSuperObject_* _hSprObj);
 struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj);

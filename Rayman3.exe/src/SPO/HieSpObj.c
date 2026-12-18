@@ -39,6 +39,16 @@ void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO)
     }
 }
 
+void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char bMode, unsigned int ulColor)
+{
+    if (bMode != 0) {
+        _hSO->ulFlags |= 0x80000;
+    } else {
+        _hSO->ulFlags &= ~0x80000;
+    }
+    _hSO->ulOutlineColor = ulColor;
+}
+
 void HIE_fn_SO_SetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight)
 {
     if ((_hSO->ulFlags & 0x20) == 0x20) {
