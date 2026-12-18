@@ -291,7 +291,7 @@ extern int gp_stNewInactiveDynamicWorld;
 extern int g_iLinkNumberA;
 extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
-extern struct tdstA3dGENERAL_* g_ax_pA3dGENERAL;
+extern struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
 extern int g_ax_pChannels[100];
 extern int g_ax_pDeformations[100];
 extern int g_ax_pEvents[100];

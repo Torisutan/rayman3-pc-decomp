@@ -1325,6 +1325,12 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0045dfd0": {
+  "name": "PLD_fn_bIsInFix",
+  "src": "Rayman3.exe/src/PLD/pld_call.c",
+  "len": 36,
+  "status": "EXACT"
+ },
  "0045e000": {
   "name": "fn_vSectInfoInit",
   "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
@@ -2853,6 +2859,12 @@
   "name": "HMU_fn_vLeaveCriticalSection",
   "src": "Rayman3.exe/src/HMU/Scr/HMU_Sync.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "0049d410": {
+  "name": "PLD_fn_vReinitPositionOfFixCharacters",
+  "src": "Rayman3.exe/src/PLD/pld_call.c",
+  "len": 72,
   "status": "EXACT"
  },
  "0049d460": {
