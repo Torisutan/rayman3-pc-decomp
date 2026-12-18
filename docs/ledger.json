@@ -3275,6 +3275,12 @@
   "len": 264,
   "status": "EXACT"
  },
+ "004cc460": {
+  "name": "fn_p_stMultiPlayerProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 677,
+  "status": "EXACT"
+ },
  "004cca30": {
   "name": "fn_p_stSetVSyncWait",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -3765,6 +3771,12 @@
   "name": "fn_p_st_FormatMC",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 39,
+  "status": "EXACT"
+ },
+ "004dde80": {
+  "name": "fn_p_st_GetPadInversions",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 95,
   "status": "EXACT"
  },
  "004ddee0": {

@@ -804,6 +804,25 @@ struct tdstNodeInterpret_* fn_p_st_FormatMC(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_st_GetPadInversions(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId = *(enum tdeFuncId_ *)((char *)p_stTree - 8);
+
+    switch (eFuncId)
+    {
+
+        case eFunc_PAD_GetHorizontalInvertion:
+            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionHor ? -1.0f : 1.0f; p_stValue->eType = E_vt_Float;
+            break;
+
+        case eFunc_PAD_GetVerticalInvertion:
+            p_stValue->uDummy.uParam.xValue = MENU_g_bInversionVert ? -1.0f : 1.0f; p_stValue->eType = E_vt_Float;
+            break;
+
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_st_AGO_GetHandle(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int iHandle;

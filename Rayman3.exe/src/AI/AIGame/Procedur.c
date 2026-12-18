@@ -1264,6 +1264,99 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTSettings(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stMultiPlayerProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucNumberOfPlayers;
+    unsigned char unNumberOfColumns;
+    unsigned char ucVpNum;
+    unsigned int a2_ulSize[2];
+    unsigned int a2_ulPos[2];
+
+    switch (eProcedureId)
+    {
+    case eProc_MultiPlayer_SetAspectRatio:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        GAM_MultiVP_fn_vSetAspectRatio(stParam.uDummy.uParam.ucValue);
+        return p_stTree;
+
+    case eProc_MultiPlayer_SetViewportDisplayOrder:
+    {
+        unsigned char a4_ucPrio[4];
+
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a4_ucPrio[0] = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a4_ucPrio[1] = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a4_ucPrio[2] = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a4_ucPrio[3] = stParam.uDummy.uParam.ucValue;
+
+        if (a4_ucPrio[0] >= 4 || a4_ucPrio[1] >= 4 || a4_ucPrio[2] >= 4 || a4_ucPrio[3] >= 4)
+        {
+            g_a4_ucSectorDisplayPriority[0] = 0;
+            g_a4_ucSectorDisplayPriority[1] = 1;
+            g_a4_ucSectorDisplayPriority[2] = 2;
+            g_a4_ucSectorDisplayPriority[3] = 3;
+            g_bSectorDisplayPriorityFixed = 0;
+        }
+        else
+        {
+            g_a4_ucSectorDisplayPriority[0] = a4_ucPrio[0];
+            g_a4_ucSectorDisplayPriority[1] = a4_ucPrio[1];
+            g_a4_ucSectorDisplayPriority[2] = a4_ucPrio[2];
+            g_a4_ucSectorDisplayPriority[3] = a4_ucPrio[3];
+            g_bSectorDisplayPriorityFixed = 1;
+        }
+        return p_stTree;
+    }
+
+    case eProc_MultiPlayer_SetViewportSizeAndPos:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucVpNum = stParam.uDummy.uParam.ucValue;
+        ucVpNum--;
+        if (ucVpNum == 255)
+            ucVpNum = 4;
+        else if (ucVpNum >= 4)
+            ucVpNum = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a2_ulSize[0] = (unsigned int)stParam.uDummy.uParam.stVectorValue.xX;
+        a2_ulSize[1] = (unsigned int)stParam.uDummy.uParam.stVectorValue.xY;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a2_ulPos[0] = (unsigned int)stParam.uDummy.uParam.stVectorValue.xX;
+        a2_ulPos[1] = (unsigned int)stParam.uDummy.uParam.stVectorValue.xY;
+        GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(ucVpNum, a2_ulSize, a2_ulPos);
+        return p_stTree;
+
+    case eProc_MultiPlayer_SetNumberOfPlayers:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucNumberOfPlayers = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        unNumberOfColumns = stParam.uDummy.uParam.ucValue;
+        GAM_MultiVP_fn_vSetNumberOfPlayers(ucNumberOfPlayers, unNumberOfColumns);
+        GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts();
+        return p_stTree;
+
+    case eProc_MultiPlayer_SetPlayerForViewport:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        unNumberOfColumns = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        GAM_MultiVP_fn_vSetPlayerForViewPort(unNumberOfColumns, fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame));
+        return p_stTree;
+
+    case eProc_MultiPlayer_InvertViewports:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucVpNum = stParam.uDummy.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        GAM_MultiVP_fn_vInvertViewPorts(ucVpNum, stParam.uDummy.uParam.ucValue);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSetVSyncWait(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;

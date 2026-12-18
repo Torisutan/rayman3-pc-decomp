@@ -54,7 +54,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     *p_lValue = stValue.uDummy.uParam.lValue;
     switch (eCondId) {
-    case 0:
+    case eCond_Et:
         if (*p_lValue == 0) {
             if (p_stTree->uwNodeToSkip) {
                 p_stTreeInit = p_stTree;
@@ -69,7 +69,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
             *p_lValue = stValue.uDummy.uParam.lValue;
         }
         return p_stTree;
-    case 1:
+    case eCond_Ou:
         if (*p_lValue != 0) {
             if (p_stTree->uwNodeToSkip) {
                 p_stTreeInit = p_stTree;
@@ -84,10 +84,10 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
             *p_lValue = stValue.uDummy.uParam.lValue;
         }
         return p_stTree;
-    case 2:
+    case eCond_Not:
         *p_lValue = (*p_lValue == 0) ? 1 : 0;
         return p_stTree;
-    case 3:
+    case eCond_XOr:
         l1 = *p_lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         *p_lValue = (l1 ^ *p_lValue) ? 1 : 0;
@@ -112,8 +112,8 @@ struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_Su
     hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     switch (eCondId) {
-    case 10:
-    case 11:
+    case eCond_CollidePersoZDDNoWithPerso:
+    case eCond_CollideModuleZDDNoWithPerso:
         ucModuleOrCharacter = (eCondId == 10) ? 0 : 1;
         ucChannelNumber = stParam.uDummy.uParam.ucValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -123,15 +123,15 @@ struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_Su
         else
             *p_lValue = 0;
         return p_stTree;
-    case 12:
+    case eCond_CollidePersoAllZDDWithPerso:
         hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
         if (hCharacter1 != NULL && hCharacter2 != NULL)
             *p_lValue = fn_bIsCharacterTWODetectedByCharacterOne(hCharacter1, hCharacter2);
         else
             *p_lValue = 0;
         return p_stTree;
-    case 13:
-    case 14:
+    case eCond_CollidePersoZDDWithAnyPerso:
+    case eCond_CollideModuleZDDWithAnyPerso:
         ucModuleOrCharacter = (eCondId == 13) ? 0 : 1;
         ucChannelNumber = stParam.uDummy.uParam.ucValue;
         if (hCharacter1 != NULL)
@@ -153,10 +153,10 @@ struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_Su
     enum tdeCondId_ eCondId = p_stTree[-1].uDummy.uId.eCondId;
 
     switch (eCondId) {
-    case 15:
-    case 16:
-    case 17:
-    case 18:
+    case eCond_CollidePersoZDENoWithPersoZDENo:
+    case eCond_CollideModuleZDENoWithPersoZDENo:
+    case eCond_CollidePersoZDENoWithModuleZDENo:
+    case eCond_CollideModuleZDENoWithModuleZDENo:
         {
             unsigned char ucChannelNumber1, ucChannelNumber2;
             unsigned char ucModuleOrCharacter1 = 0, ucModuleOrCharacter2 = 0;
@@ -190,8 +190,8 @@ struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_Su
                 *p_lValue = 0;
         }
         return p_stTree;
-    case 19:
-    case 20:
+    case eCond_CollidePersoZDENoWithPersoTypeZDE:
+    case eCond_CollideModuleZDENoWithPersoTypeZDE:
         {
             unsigned char ucChannelNumber;
             unsigned char ucModuleOrCharacter = 0;
@@ -217,10 +217,10 @@ struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_Su
                 *p_lValue = 0;
         }
         return p_stTree;
-    case 21:
-    case 23:
-    case 22:
-    case 24:
+    case eCond_CollidePersoTypeZDEWithPersoTypeZDE:
+    case eCond_CollidePersoTypeZDEWithPersoAllZDE:
+    case eCond_CollidePersoAllZDEWithPersoAllZDE:
+    case eCond_CollidePersoAllZDEWithPersoTypeZDE:
         {
             unsigned short xMask1;
             unsigned short xMask2;
@@ -256,8 +256,8 @@ struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_Su
                 *p_lValue = 0;
         }
         return p_stTree;
-    case 25:
-    case 26:
+    case eCond_CollidePersoZDENoWithTypeZDE:
+    case eCond_CollideModuleZDENoWithTypeZDE:
         {
             unsigned char ucModuleOrCharacter = (eCondId == 25) ? 0 : 1;
             unsigned char ucChannelNumber;
@@ -299,22 +299,22 @@ struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperO
     }
     ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
     switch (eCondId) {
-    case 27:
+    case eCond_CollideWithGround:
         *p_lValue = (ulSurfState & 1) == 1;
         return p_stTree;
-    case 28:
+    case eCond_CollideWithWall:
         *p_lValue = (ulSurfState & 4) == 4;
         return p_stTree;
-    case 29:
+    case eCond_CollideWithNothing:
         *p_lValue = ulSurfState == 0;
         return p_stTree;
-    case 30:
+    case eCond_CollideWithCeiling:
         *p_lValue = (ulSurfState & 0x10) == 0x10;
         return p_stTree;
-    case 31:
+    case eCond_CollideWithPerso:
         *p_lValue = (ulSurfState & 0x10000) == 0x10000;
         return p_stTree;
-    case 32:
+    case eCond_CollideWithWater:
         *p_lValue = (ulSurfState & 0x40) == 0x40;
         return p_stTree;
     default:
@@ -357,22 +357,22 @@ struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_S
 
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     switch (eCondId) {
-    case 38:
+    case eCond_IsPersoInList:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
         *p_lValue = fn_bFindPersoInList((struct tdstList_*)stParam1.uDummy.uParam.p_stEngObjValue, fn_h_StandardGameGetSuperObject(stParam2.uDummy.uParam.p_stEngObjValue->h_StandardGame));
         return p_stTree;
-    case 39:
+    case eCond_IsModelInList:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
         *p_lValue = fn_bFindModelInList((struct tdstList_*)stParam1.uDummy.uParam.p_stEngObjValue, stParam2.uDummy.uParam.p_stModel);
         return p_stTree;
-    case 40:
+    case eCond_IsFamilyInList:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
         *p_lValue = fn_bFindFamilyInList((struct tdstList_*)stParam1.uDummy.uParam.p_stEngObjValue, stParam2.uDummy.uParam.hFamily);
         return p_stTree;
-    case 41:
+    case eCond_ListEmptyTest:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         *p_lValue = ((struct tdstList_*)stParam1.uDummy.uParam.p_stEngObjValue)->ucNbElt == 0;
         return p_stTree;
@@ -411,7 +411,7 @@ struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 58:
+    case eCond_SeePerso:
         pPerso1 = hNewSuperObjPerso;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         pPerso2 = fn_h_StandardGameGetSuperObject(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame);
@@ -438,13 +438,13 @@ struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_
     h_MSLight = M_GetEngineObject(hNewSuperObjPerso)->h_MSLight;
     if (h_MSLight != NULL) {
         switch (eCondId) {
-        case 62:
+        case eCond_IsPersoLightOn:
             lValue = fn_ucMSLightGetOnOff(h_MSLight);
             break;
-        case 63:
+        case eCond_IsPersoLightPulseOn:
             lValue = fn_bMSLightGetPulse(h_MSLight);
             break;
-        case 64:
+        case eCond_IsPersoLightGyroPhareOn:
             lValue = fn_bMSLightGetGiroPhare(h_MSLight);
             break;
         }
@@ -488,10 +488,10 @@ struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* 
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eCondId) {
-    case 66:
+    case eCond_IsInAlwaysActiveList:
         lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterList(hNewSuperObjPerso);
         break;
-    case 67:
+    case eCond_IsAlwaysActive:
         lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(hNewSuperObjPerso);
         break;
     }
@@ -511,7 +511,7 @@ struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_S
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_szElementName = fn_szGetStringFromTextOrStringParam(&stParam);
     switch (eCondId) {
-    case 70:
+    case eCond_SAV2_IsValid:
         lValue = SAV2_fn_bIsExist(p_szElementName);
         break;
     }
@@ -538,7 +538,7 @@ struct tdstNodeInterpret_* fn_p_stCineIsPlaying(struct HIE_tdstSuperObject_* p_S
 
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     switch (eCondId) {
-    case 149:
+    case eCond_IsCinePlaying:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
         hCine = CINE_fn_pFindCine(p_szString);
