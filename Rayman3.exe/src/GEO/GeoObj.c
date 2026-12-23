@@ -12,7 +12,7 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
-ACP_tdxHandleOfObject GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject);
 
 void GEO_xComputeNormalWeightedBySurf(
     struct MTH3D_tdstVector_ *p_stPResult,
@@ -26,6 +26,40 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_M_vSubVector(&stEdgeAC, p_stPC, p_stPA);
 
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
+}
+
+struct GEO_tdstGeometricObject_* GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    struct GEO_tdstGeometricObject_* p_stLocalObject;
+
+    p_stLocalObject = (struct GEO_tdstGeometricObject_*)HMU_fn_p_vMalloc(sizeof(struct GEO_tdstGeometricObject_), 0);
+    p_stLocalObject->xNbElements = xNbElements;
+    p_stLocalObject->xNbPoints = xNbPoints;
+    p_stLocalObject->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
+    p_stLocalObject->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 0);
+    p_stLocalObject->d_stListOfPoints = (struct MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(struct MTH3D_tdstVector_), 0);
+    p_stLocalObject->d_stListOfPointsNormals = (struct MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(struct MTH3D_tdstVector_), 0);
+    p_stLocalObject->d_stListOfEdges = NULL;
+    p_stLocalObject->bIsStatic = 0;
+    return p_stLocalObject;
+}
+
+void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreate, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    short xInitCount;
+
+    for (xInitCount = 0; xInitCount < xNbElements; xInitCount++)
+        p_stObjectToCreate->d_xListOfElementsTypes[xInitCount] = 0;
+
+    p_stObjectToCreate->xNbParallelBoxes = 0;
+    p_stObjectToCreate->d_stListOfParallelBoxes = NULL;
+    p_stObjectToCreate->ulType = 0;
+    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->ucUnknown0C = 0;
+    p_stObjectToCreate->ucUnknown0D = 0;
+    p_stObjectToCreate->bUsedForShadowDrawing = 1;
+    p_stObjectToCreate->bUsedForShadowCreating = 1;
+    p_stObjectToCreate->ulUnknown58 = 0;
 }
 
 void GEO_vCreateGeometricObject(
@@ -45,6 +79,16 @@ void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVecto
 void GEO_vGetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];
+}
+
+void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject)
+{
+    GEO_xComputeObjectNormals(hObject);
+    GEO_xComputeIndexUsedByElements(hObject);
+    GEO_vComputeObjectListOfParallelBox(hObject);
+    hObject->xBoudingSphereCenter = *hObject->d_stListOfPoints;
+    hObject->xBoudingSphereRadius = 0.0f;
+    GEO_xComputeObjectSphereBox(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);
 }
 
 void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElementIndex, ACP_tdxIndex xDataElementIndex, struct MTH3D_tdstVector_* p_stNormal)

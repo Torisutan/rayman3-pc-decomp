@@ -6,6 +6,25 @@
 
 #include "TMR.h"
 
+void fn_vLastDesinitEngine(void)
+{
+    GAM_fn_vSetEngineInFixMode();
+
+    FUN_0044f570();
+
+    IPT_fn_vDesinitInput();
+
+    FUN_004fa610();
+    FUN_00552fb0();
+    SND_fn_iDesInitSound();
+
+    fn_vLastDesinitFamilyStructure();
+
+    FUN_0044e900();
+
+    FUN_00449710();
+}
+
 void fnIncDeltaTime(void)
 {
 	struct _stTimerCount stRealTimeCountTmp;

@@ -82,6 +82,8 @@ void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 void GLI_PS2GL_CleanSpecifForPO(struct PO_tdstPhysicalObject_* PO);
 void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, unsigned char bWithShadow);
 void GLI_vCleanDispTemporaryDataSPO(struct HIE_tdstSuperObject_* h_SuperObject);
+unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO);
+unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);
 ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, ACP_tdxBool bNoDisplay, ACP_tdxBool _bHandleSkippedEventsIfRelevant);
 ACP_tdxBool PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal);
 ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState);

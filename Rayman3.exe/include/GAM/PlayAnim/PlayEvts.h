@@ -13,7 +13,6 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned sh
 struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d);
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent);
-unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* hNextState, int bStopEvents);
 void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);

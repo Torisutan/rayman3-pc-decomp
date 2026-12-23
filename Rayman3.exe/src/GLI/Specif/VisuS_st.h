@@ -8,9 +8,9 @@ struct GEO_tdstVisualSet_ {
     float xLastDistance;
     short xNbLodDefinitions;
     short xType;
-    int d_xThresholdsTable;
+    float* d_xThresholdsTable;
     union GEO_tduVSObject_* d_p_stLodDefinitions;
-    int d_hRLI;
+    void** d_hRLI;
     int lNumberOfRLI;
 };
 

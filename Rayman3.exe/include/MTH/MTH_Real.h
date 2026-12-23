@@ -161,6 +161,11 @@ __inline MTH_tdxReal MTH_M_xACosOpt( MTH_tdxReal xA )
 }
 #define MTH_M_xACos(a) (MTH_M_xACosOpt(a))
 
+__inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
+{
+    return (xA*xA);
+}
+
 #define MTH_M_xConstFloatToReal(_x) ((MTH_tdxReal)(_x))
 #define MTH_M_xDoubleToFloat( X )           (float) (X)
 #define MTH_M_xDoubleToReal             MTH_M_xDoubleToFloat

@@ -17,6 +17,7 @@
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
+struct tdst3dData_* fn_h_3dDataRealAlloc(void);
 unsigned int fn_ul3dDataSizeOf(void);
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);
 void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
@@ -27,6 +28,17 @@ static __inline
 unsigned short fn_w3dDataGetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->wSizeOfArrayOfElts3d);
+}
+
+void fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_3dData != NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_3dData = fn_h_3dDataRealAlloc();
 }
 
 struct tdst3dData_* fn_h_3dDataRealAlloc(void)

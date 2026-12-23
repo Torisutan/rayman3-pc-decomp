@@ -195,6 +195,12 @@ void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
+void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
+{
+    SAV2_fn_vDeclareAField(p_szElementName, (unsigned char)SAV2_fn_eGiveElementTypeFromAIType(((struct tdstGetSetParam_*)p_stParam)->eType), 1, 1, 0);
+    SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
+}
+
 void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
 {
 

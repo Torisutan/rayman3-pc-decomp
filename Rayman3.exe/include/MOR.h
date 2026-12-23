@@ -10,6 +10,8 @@ struct GEO_tdstGeometricObject_;
 struct HIE_tdstSuperObject_;
 struct PO_tdstPhysicalObject_;
 
+typedef struct { float x, y, z, w; } MOR_tdstUnalignedVector4;
+
 #define R3_MOR_H
 
 ACP_tdxIndex MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, short* _axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float* _axStart, float* _axEnd, unsigned char _ucMorphType, short _xChannelIndex);

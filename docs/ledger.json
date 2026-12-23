@@ -335,6 +335,12 @@
   "len": 84,
   "status": "EXACT"
  },
+ "00442eb0": {
+  "name": "fn_vLastDesinitEngine",
+  "src": "Rayman3.exe/src/GAM/Input.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "00442ee0": {
   "name": "fn_vInitGameLoop",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
@@ -981,6 +987,12 @@
   "name": "SAV2_fn_vSetASingleValue",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 21,
+  "status": "EXACT"
+ },
+ "0044a2c0": {
+  "name": "SAV2_fn_vSetValueInPipeline",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 53,
   "status": "EXACT"
  },
  "0044a300": {
@@ -1667,6 +1679,30 @@
   "len": 18,
   "status": "EXACT"
  },
+ "004545e0": {
+  "name": "FUN_004545e0",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 161,
+  "status": "EXACT"
+ },
+ "00454690": {
+  "name": "PLA_bCheckDistForMorph",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 129,
+  "status": "EXACT"
+ },
+ "00454720": {
+  "name": "PLA_bCheckDistForDEnv",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 129,
+  "status": "EXACT"
+ },
+ "004547b0": {
+  "name": "PLA_bCheckDistForInterpol",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 129,
+  "status": "EXACT"
+ },
  "00454840": {
   "name": "fn_iCompareMorphData",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -1805,10 +1841,52 @@
   "len": 29,
   "status": "EXACT"
  },
+ "00458090": {
+  "name": "FUN_00458090",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 142,
+  "status": "EXACT"
+ },
+ "00458120": {
+  "name": "FUN_00458120",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 97,
+  "status": "EXACT"
+ },
+ "00458190": {
+  "name": "FUN_00458190",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 74,
+  "status": "EXACT"
+ },
+ "004581e0": {
+  "name": "FUN_004581e0",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "00458200": {
+  "name": "FUN_00458200",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "00458210": {
+  "name": "fn_vPutBackOldGeometricObjectsBeforeAnimPlayer",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 125,
+  "status": "EXACT"
+ },
  "00458290": {
   "name": "fn_vClearPlayanimTempGeometricObjects",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 13,
+  "status": "EXACT"
+ },
+ "004582a0": {
+  "name": "PLA_fn_hGetDeformationSetInfo",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 53,
   "status": "EXACT"
  },
  "004582e0": {
@@ -2093,6 +2171,18 @@
   "len": 34,
   "status": "EXACT"
  },
+ "0045d180": {
+  "name": "GAM_fn_vSetVolumeMusic",
+  "src": "Rayman3.exe/src/GAM/GamOpt.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "0045d1b0": {
+  "name": "GAM_fn_vSetVolumeSound",
+  "src": "Rayman3.exe/src/GAM/GamOpt.c",
+  "len": 57,
+  "status": "EXACT"
+ },
  "0045d1f0": {
   "name": "GAM_fn_vSetVolumeVoice",
   "src": "Rayman3.exe/src/GAM/GamOpt.c",
@@ -2109,6 +2199,12 @@
   "name": "GAM_fn_vSetVolumeMenu",
   "src": "Rayman3.exe/src/GAM/GamOpt.c",
   "len": 43,
+  "status": "EXACT"
+ },
+ "0045d280": {
+  "name": "fn_vInitDefaultValuesForSoundVolumes",
+  "src": "Rayman3.exe/src/GAM/GamOpt.c",
+  "len": 39,
   "status": "EXACT"
  },
  "0045d2b0": {
@@ -3485,6 +3581,12 @@
   "len": 16,
   "status": "EXACT"
  },
+ "004638b0": {
+  "name": "fn_v3dDataAlloc",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 103,
+  "status": "EXACT"
+ },
  "00463920": {
   "name": "fn_h_3dDataRealAlloc",
   "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
@@ -4719,6 +4821,24 @@
   "name": "FUN_00489aa0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 47,
+  "status": "EXACT"
+ },
+ "0048a0a0": {
+  "name": "GLI_vGetVisualSetLOD",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 60,
+  "status": "EXACT"
+ },
+ "0048a0f0": {
+  "name": "GLI_hGetVisualSetGeometricForADistance",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "0048a5f0": {
+  "name": "GLI_hGetRLI",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 28,
   "status": "EXACT"
  },
  "0048a610": {
@@ -9053,6 +9173,18 @@
   "len": 179,
   "status": "EXACT"
  },
+ "004fcda0": {
+  "name": "GEO_hAllocGeometricObject",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 120,
+  "status": "EXACT"
+ },
+ "004fce20": {
+  "name": "GEO_vInitGeometricObject",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 75,
+  "status": "EXACT"
+ },
  "004fce70": {
   "name": "GEO_vCreateGeometricObject",
   "src": "Rayman3.exe/src/GEO/GeoObj.c",
@@ -9069,6 +9201,12 @@
   "name": "GEO_vGetPointOfObject",
   "src": "Rayman3.exe/src/GEO/GeoObj.c",
   "len": 38,
+  "status": "EXACT"
+ },
+ "004fcf00": {
+  "name": "GEO_vEndModifyObject",
+  "src": "Rayman3.exe/src/GEO/GeoObj.c",
+  "len": 71,
   "status": "EXACT"
  },
  "004fcf50": {
@@ -9207,6 +9345,30 @@
   "name": "GEO_vSetVisualMaterialOfIndexedCone",
   "src": "Rayman3.exe/src/GEO/Element.c",
   "len": 34,
+  "status": "EXACT"
+ },
+ "004fd990": {
+  "name": "GEO_hAllocTMPGeometricObject",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
+  "len": 163,
+  "status": "EXACT"
+ },
+ "004fda40": {
+  "name": "FUN_004fda40",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "004fda80": {
+  "name": "GEO_vCreateTMPGeometricObject",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
+  "len": 47,
+  "status": "EXACT"
+ },
+ "004fdab0": {
+  "name": "GEO_vCreateTMPGeometricObjectWithEdges",
+  "src": "Rayman3.exe/src/GEO/GEO_Ed/GeoObjEd.c",
+  "len": 54,
   "status": "EXACT"
  },
  "004fdb90": {
@@ -9417,6 +9579,18 @@
   "name": "MOR_fn_bIsChannelMorphed",
   "src": "Rayman3.exe/src/MOR/specif/morph.c",
   "len": 163,
+  "status": "EXACT"
+ },
+ "00503850": {
+  "name": "MOR_fn_bIsCharacterMorphed",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 60,
+  "status": "EXACT"
+ },
+ "00503890": {
+  "name": "MOR_fn_xGetMorphTaskIndex",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 71,
   "status": "EXACT"
  },
  "00503970": {
@@ -11129,6 +11303,12 @@
   "len": 27,
   "status": "EXACT"
  },
+ "005551d0": {
+  "name": "FUN_005551d0",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 95,
+  "status": "EXACT"
+ },
  "00555230": {
   "name": "FUN_00555230",
   "src": "Rayman3.exe/src/COL/CollObj.c",
@@ -11149,6 +11329,12 @@
  },
  "00555670": {
   "name": "FUN_00555670",
+  "src": "Rayman3.exe/src/COL/CollObj.c",
+  "len": 60,
+  "status": "EXACT"
+ },
+ "005556b0": {
+  "name": "COL_vEndModifyObject",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 60,
   "status": "EXACT"

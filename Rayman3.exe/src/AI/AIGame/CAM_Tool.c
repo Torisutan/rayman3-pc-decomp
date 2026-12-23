@@ -66,11 +66,6 @@ __inline void CAM_fn_vSetTranslationInline(struct MAT_tdstTransformation_* hMatr
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-__inline float MTH_M_xSqrOpt( MTH_tdxReal xA )
-{
-    return (xA*xA);
-}
-
 __inline float CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xResult, xSqr, xZ, xY, xX;

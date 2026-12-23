@@ -3,6 +3,19 @@
 
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
 
+void GAM_fn_vSetVolumeMusic(long s32_Value)
+{
+    g_stGameOptions.s32VolumeMusic = M_ClampVolume(s32_Value);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, g_stGameOptions.s32VolumeMusic);
+}
+
+void GAM_fn_vSetVolumeSound(long s32_Value)
+{
+    g_stGameOptions.s32VolumeSound = M_ClampVolume(s32_Value);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound);
+    FUN_00442d00(g_stGameOptions.s32VolumeSound);
+}
+
 void GAM_fn_vSetVolumeVoice(long s32_Value)
 {
     g_stGameOptions.s32VolumeVoice = M_ClampVolume(s32_Value);
@@ -19,4 +32,13 @@ void GAM_fn_vSetVolumeMenu(long s32_Value)
 {
     g_stGameOptions.s32VolumeMenu = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);
+}
+
+void fn_vInitDefaultValuesForSoundVolumes(void)
+{
+    GAM_fn_vSetVolumeMusic(90);
+    GAM_fn_vSetVolumeSound(90);
+    GAM_fn_vSetVolumeVoice(127);
+    GAM_fn_vSetVolumeAmbiance(90);
+    GAM_fn_vSetVolumeMenu(90);
 }

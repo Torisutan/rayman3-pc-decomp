@@ -8,7 +8,6 @@
 #include "HMU.h"
 #include "GEO.h"
 
-struct COL_tdstCollideObject_ *FUN_005551d0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
 void GEO_xGrowSphereWithPoint( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stInCenter, MTH_tdxReal xInRadius, struct MTH3D_tdstVector_ *p_stPoint);
 void GEO_xMergeSpheres( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stCenterA, MTH_tdxReal xRadiusA, struct MTH3D_tdstVector_ *p_stCenterB, MTH_tdxReal xRadiusB);
 
@@ -17,6 +16,7 @@ static int gs_pstGeoObject;
 static int gs_aGeoITElements[25];
 
 short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, short xIndexElement);
+void COL_fn_vAddObjectToSphere( struct COL_tdstCollideObject_ *_hGeometricObject, struct MTH3D_tdstVector_ *_p_stSphereCenter, MTH_tdxReal *_p_xSphereRadius);
 
 struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
 {
@@ -51,6 +51,19 @@ void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, st
     {
         MTH3D_M_vSetZofVector(p_stMaxPoint, MTH3D_M_xGetZofVector(p_stPointToTest));
     }
+}
+
+struct COL_tdstCollideObject_* FUN_005551d0(short xNbPoints, short xNbElements)
+{
+    struct COL_tdstCollideObject_* hObject;
+
+    hObject = (struct COL_tdstCollideObject_*)HMU_fn_p_vMalloc(sizeof(struct COL_tdstCollideObject_), 0);
+    hObject->xNbElements = xNbElements;
+    hObject->xNbPoints = xNbPoints;
+    hObject->d_xListOfElementsTypes = (short*)HMU_fn_p_vMalloc(xNbElements * sizeof(short), 0);
+    hObject->d_stListOfElements = (void**)HMU_fn_p_vMalloc(xNbElements * sizeof(void*), 0);
+    hObject->d_stListOfPoints = (struct MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(struct MTH3D_tdstVector_), 0);
+    return hObject;
 }
 
 void FUN_00555230(struct COL_tdstCollideObject_ *hObject)
@@ -172,6 +185,15 @@ void FUN_00555670(struct COL_tdstCollideObject_ *hObject)
         COL_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes);
     for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
         COL_vComputeObjectParallelBox(hObject, xIndex);
+}
+
+void COL_vEndModifyObject(struct COL_tdstCollideObject_* hObject)
+{
+    FUN_00555670(hObject);
+
+    hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
+    hObject->xBoudingSphereRadius = 0.0f;
+    COL_fn_vAddObjectToSphere(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);
 }
 
 short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement)

@@ -106,6 +106,34 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperOb
     return 0;
 }
 
+unsigned char MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (mp->bInUse && mp->hActorSuperObject == _hActorSuperObject)
+            return 1;
+    }
+    return 0;
+}
+
+short MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (mp->bInUse && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == _xChannelIndex)
+            return i;
+    }
+    return -1;
+}
+
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove,
     struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut)

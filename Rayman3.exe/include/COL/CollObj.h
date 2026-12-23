@@ -1,7 +1,6 @@
 #ifndef __COL_COLLOBJ_H__
 #define __COL_COLLOBJ_H__
 
-#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
 struct COL_tdstIndexedSphere_;
@@ -19,7 +18,7 @@ struct COL_tdstCollideObject_ {
     struct COL_tdstOctree_* p_stOctree;
     struct COL_tdstParallelBox_* d_stListOfParallelBoxes;
     float xBoudingSphereRadius;
-    struct MTH4D_tdstVector_ xBoudingSphereCenter;
+    struct MTH3D_tdstVector_ xBoudingSphereCenter;
 };
 
 struct COL_tdstElementSpheres_ {

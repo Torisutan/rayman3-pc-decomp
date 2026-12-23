@@ -2,10 +2,8 @@
 #define __GEO_GEOOBJ_H__
 
 #include "HDL.h"
-#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
-struct GEO_tdstColor_;
 struct GEO_tdstDoubledIndex_;
 struct GEO_tdstEdge_;
 struct GLI_tdstCamera_;
@@ -16,7 +14,8 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;
     int d_dfVertexTransparency;
-    struct GEO_tdstColor_* d_stListOfPointsReceivedLightIntensity;
+    unsigned char ucUnknown0C;
+    unsigned char ucUnknown0D;
     short* d_xListOfElementsTypes;
     void** d_stListOfElements;
     struct GEO_tdstEdge_* d_stListOfEdges;
@@ -27,16 +26,16 @@ struct GEO_tdstGeometricObject_ {
     short xNbEdges;
     short xNbParallelBoxes;
     float xBoudingSphereRadius;
-    struct MTH4D_tdstVector_ xBoudingSphereCenter;
+    struct MTH3D_tdstVector_ xBoudingSphereCenter;
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
     short xNbEdgesDI;
-    short xNbOctreeEdges;
+    short xUnknown42;
+    unsigned long ulUnknown44;
     int bUsedForShadowDrawing;
     int bUsedForShadowCreating;
-    int pSDC_Data;
     unsigned int bIsStatic;
-    unsigned int glDisplayList;
-    unsigned char bVTForSinus;
+    unsigned long ulUnknown54;
+    unsigned long ulUnknown58;
 };
 
 struct GEO_tdstParallelBox_ {

@@ -6,8 +6,6 @@
 struct GEO_tdstGeometricObject_;
 struct HIE_tdstSuperObject_;
 
-typedef struct { float x, y, z, w; } MOR_tdstUnalignedVector4;
-
 struct MOR_stMorphObject_ {
     struct GEO_tdstGeometricObject_* hBaseObject;
     unsigned int ulNbVectors;
