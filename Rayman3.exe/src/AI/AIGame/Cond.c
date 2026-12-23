@@ -19,7 +19,6 @@
 #include "INO.h"
 #include "PLD.h"
 #include "AI/AIGame/Specif/AITools.h"
-#include "GMT/GmtMacro.h"
 
 static __inline unsigned char fn_bZDMMaterialMatch(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask)
 {

@@ -254,6 +254,11 @@ void HIE_fn_vPushMatrix(struct HIE_tdstSuperObject_ *hSprObj)
     }
 }
 
+void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+    HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
+}
+
 void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct MAT_tdstTransformation_ stLocalMatrix;

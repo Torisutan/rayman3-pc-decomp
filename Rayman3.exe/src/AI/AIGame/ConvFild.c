@@ -1,5 +1,5 @@
 #include "AI.h"
-#include "IPT.h"
+#include "SCT.h"
 
 struct tdstFieldTypeEntry_ {
     enum tdeVariableType_ eType;

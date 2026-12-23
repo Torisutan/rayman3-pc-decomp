@@ -27,5 +27,6 @@ void MC_fn_vSetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMain
 void MC_fn_vSetNewMainCharacter(struct tdstNodeMainCharacter_* hMainCharNode, struct HIE_tdstSuperObject_* hCharacter);
 void SND_fn_vResetLastMarker(void);
 int fn_bGetVectorFromPhonem(struct MTH3D_tdstVector_* p_stVector, char cPhonem, struct tdstFamilyList_* p_stFamily);
+unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter);
 
 #endif

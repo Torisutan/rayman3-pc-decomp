@@ -1,9 +1,38 @@
 #ifndef __MEC_DNMREPOR_H__
 #define __MEC_DNMREPOR_H__
 
-struct MTH3D_tdstVector_;
+#include "MEC/DNMMth.h"
+#include "MEC/DNMObsta.h"
 
-void MTH_fn_vVectorPlaneProjection(struct MTH3D_tdstVector_* _p_stResult, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stPlaneNorm, struct MTH3D_tdstVector_* _p_stProjDirection);
+struct DNM_stMecReport {
+    unsigned int m_ulCurrSurfaceState;
+    struct DNM_stMecObstacle m_stObstacle;
+    struct DNM_stMecObstacle m_stGround;
+    struct DNM_stMecObstacle m_stWall;
+    struct DNM_stMecObstacle m_stCharacter;
+    struct DNM_stMecObstacle m_stWater;
+    struct DNM_stMecObstacle m_stCeil;
+};
+
+struct DNM_stReport {
+    unsigned int m_ulPrevSurfaceState;
+    unsigned int m_ulCurrSurfaceState;
+    struct DNM_stObstacle m_stObstacle;
+    struct DNM_stObstacle m_stGround;
+    struct DNM_stObstacle m_stWall;
+    struct DNM_stObstacle m_stCharacter;
+    struct DNM_stObstacle m_stWater;
+    struct DNM_stObstacle m_stCeil;
+    struct MTH_stMove m_stAbsolutePrevSpeed;
+    struct MTH_stMove m_stAbsoluteCurrSpeed;
+    struct MTH_stMove m_stAbsolutePrevPosition;
+    struct MTH_stMove m_stAbsoluteCurrPosition;
+    char m_cBitField;
+};
+
+extern struct DNM_stMecReport g_stReport;
+
+struct DNM_stReport* DNM_p_stReportDefaultInit(struct DNM_stReport* _p_stReport);
 
 #define DNM_M_ReportStateTranslate(_p_stReport)		(DNM_M_ulReportSetPrevSurfaceState(_p_stReport,DNM_M_ulReportGetSurfaceState(_p_stReport)))
 #define DNM_M_p_stReportGetCharacter(_p_stReport) (&(_p_stReport)->m_stCharacter)

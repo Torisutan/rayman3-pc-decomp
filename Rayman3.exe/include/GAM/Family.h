@@ -64,5 +64,6 @@ struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFam
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 void fn_vEmptyFunction2(void);
 struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(struct tdstFamilyList_* h_Family);
+void fn_vLastDesinitFamilyStructure(void);
 
 #endif

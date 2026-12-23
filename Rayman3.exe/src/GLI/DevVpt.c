@@ -8,12 +8,13 @@
 #include "TMR.h"
 #include "RM3.h"
 
+extern int GLI_gs_lBackGroundColor;
+
 static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
 static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
 static float         GLD_g_fTimerRatio = 0;
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
 short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
-void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
 static unsigned long g_bGLDBlockSwaping = 0;
 static unsigned long g_bGLDSwapInProgress = 0;
@@ -23,11 +24,9 @@ typedef int     BOOL;
 
 #define M_GLD_ParentDeviceHandle( hViewport ) (GLD_tdhDevice)((hViewport) / C_NB_MAX_VPT_IN_DEV);
 #define C_NB_MAX_VPT_IN_DEV         16
-struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
 typedef unsigned long    DWORD;
 
 #define M_GLD_OldViewportHandle( hViewport ) (GLD_tdhViewport)( (hViewport) % C_NB_MAX_VPT_IN_DEV );
-struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 struct GLD_stViewport
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
@@ -35,7 +34,6 @@ struct GLD_stViewport
 };
 
 #define _szPersonalMsg_ "V5.9.0 - August 11th 1997"
-void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 void __cdecl GLD_vCloseErr(void);
 
 struct GLD_stDevice
@@ -47,6 +45,8 @@ struct GLD_stDevice
 };
 
 struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
+
+void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 
 long __cdecl GLD_fn_bInitGLD(void)
 {
@@ -86,6 +86,22 @@ BOOL GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
         return g_pstGLDDevices[hDev] != 0;
     }
     return FALSE;
+}
+
+struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP)
+{
+    struct GLD_stDevice* p_stDevice = g_pstGLDDevices[hDev];
+    return p_stDevice->pstViewports[hOldVP];
+}
+
+struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
+{
+    return g_pstGLDDevices[hDev];
+}
+
+BOOL GLD_bClearDevice(short hDev)
+{
+    return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
 }
 
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
@@ -160,5 +176,12 @@ BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
     pstView = (struct GLD_stViewport*)GLD_pGetViewport(hDev, hOldVP);
     pstView->stViewAttrib.p_vSpecificToXD = p_vSpecAttrib;
 
+    return 1;
+}
+
+int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
+{
+    (void)hDevice;
+    GLI_gs_lBackGroundColor = crRGB;
     return 1;
 }

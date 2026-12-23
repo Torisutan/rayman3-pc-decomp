@@ -5,7 +5,6 @@
 #include "FMN.h"
 #include "GAM.h"
 #include "HMU.h"
-#include "IPT.h"
 #include "MNC.h"
 #include "ago.h"
 #include "LDR/Specif/u_string.h"

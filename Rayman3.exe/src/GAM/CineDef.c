@@ -7,16 +7,18 @@
 #include "FIL.h"
 #include "GEO.h"
 #include "GMT.h"
-#include "IPT.h"
 #include "MEC.h"
 #include "MOR.h"
 #include "PO.h"
-#include "SCT.h"
 #include "LST.h"
+#include "GLI/Specif/VisuS_st.h"
+#include "SCT.h"
+#include "GLD.h"
+#include "GLI.h"
 #include "TMR.h"
-#include "SPO.h"
 #include "HMU.h"
 #include "PLD.h"
+#include "SPO.h"
 
 static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tdst3dData_* h3d, unsigned short usChannel)
 {

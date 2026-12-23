@@ -2,10 +2,6 @@
 #include "GEO.h"
 #include <stddef.h>
 
-#define COL_C_ulDynamicEdgWithStaticEdg 0x00000100
-#define COL_C_ulDynamicEdgWithStaticElt 0x00000600
-#define COL_C_ulDynamicEltWithStaticEdg 0x00001800
-#define COL_C_ulDynamicEltWithStaticPts 0x000000F0
 ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
 void POS_fn_vInvertMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource );
 void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;

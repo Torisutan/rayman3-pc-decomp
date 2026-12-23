@@ -1,9 +1,19 @@
 #ifndef __AI_AIBASE_SPECIF_ACTTABLE_H__
 #define __AI_AIBASE_SPECIF_ACTTABLE_H__
 
-struct tdstActionTableEntry_;
+#include "AI/AIBase/ActParam.h"
+
 struct tdstIntelligence_;
 struct tdstNodeInterpret_;
+
+struct tdstActionTableEntry_ {
+    struct tdstActionParam_ stActionParam;
+    struct tdstNodeInterpret_* p_stNode;
+    unsigned char bUsed;
+    unsigned char ucNumRule;
+    unsigned char bUseDefaultActionReturn;
+    unsigned char ucNewActionReturn;
+};
 
 struct tdstActionTable_ {
     struct tdstActionTableEntry_* p_stEntry;

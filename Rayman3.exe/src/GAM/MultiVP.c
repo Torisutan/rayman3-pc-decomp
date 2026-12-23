@@ -18,8 +18,12 @@
 #include "SPO.h"
 #include "PLD.h"
 
+#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
+#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
+
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
 
 long FUN_0044ea30(void)
 {
@@ -251,6 +255,91 @@ void fn_vReputGameViewportCamera(void)
     unsigned char uc_ViewPortIndex;
 
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], g_stEngineStructure.a_p_stGameViewportCamera[uc_ViewPortIndex]);
+}
+
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    struct GLI_tdstCamera_ *p_stCam;
+    struct GLD_tdstDeviceAttributes_ stDeviceAttr;
+
+    GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
+    if (_ulMode == 1)
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], &p_stCam);
+    else
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &p_stCam);
+    if (p_stCam)
+    {
+        if (_ulMode == 1)
+            GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], &stViewAttrib);
+        else
+            GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &stViewAttrib);
+        if (_ulWhat == 1)
+        {
+            stViewAttrib.dwWidthInPercent = _ulWidth;
+            stViewAttrib.dwHeightInPercent = _ulHeight;
+        }
+        else if (_ulWhat == 2)
+        {
+            stViewAttrib.dwClipTopInPerMille = _ulClipTop;
+            stViewAttrib.dwClipLeftInPerMille = _ulClipLeft;
+            stViewAttrib.dwClipBottomInPerMille = _ulClipBottom;
+            stViewAttrib.dwClipRightInPerMille = _ulClipRight;
+        }
+        else if (_ulWhat == 3)
+        {
+            stViewAttrib.iOffsetPosX = _lPosX;
+            stViewAttrib.iOffsetPosY = _lPosY;
+        }
+        else if (_ulWhat == 4)
+        {
+            stViewAttrib.iOffsetPosX = _lPosX * (long)stViewAttrib.dwWidth / 1000;
+            stViewAttrib.iOffsetPosY = _lPosY * (long)stViewAttrib.dwHeight / 1000;
+        }
+        else if (_ulWhat == 5)
+        {
+            GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDeviceAttr);
+            stViewAttrib.iOffsetPosX = _lPosX * (long)stDeviceAttr.dwWidth / 100;
+            stViewAttrib.iOffsetPosY = _lPosY * (long)stDeviceAttr.dwHeight / 100;
+        }
+        if (_ulMode == 1)
+        {
+            GLD_bSetViewportPosition(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], &stViewAttrib);
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], p_stCam);
+        }
+        else
+        {
+            GLD_bSetViewportPosition(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &stViewAttrib);
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], p_stCam);
+        }
+    }
+    GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
+}
+
+void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, float xRatio)
+{
+    struct GLI_tdstCamera_ *p_stCam;
+
+    GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
+    if (ulMode == 1)
+    {
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], &p_stCam);
+        if (p_stCam)
+        {
+            GLI_xSetCameraRatio(p_stCam, xRatio);
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucVPIndex], p_stCam);
+        }
+    }
+    else
+    {
+        GLI_xGetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &p_stCam);
+        if (p_stCam)
+        {
+            GLI_xSetCameraRatio(p_stCam, xRatio);
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], p_stCam);
+        }
+    }
+    GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
 void GAM_fn_vActualizeAllGameViewportSize(void)

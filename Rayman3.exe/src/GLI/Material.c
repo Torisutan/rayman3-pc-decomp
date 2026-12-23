@@ -34,6 +34,11 @@ void __cdecl GLI_xGetMaterialDiffuseCoef( ACP_tdxHandleOfMaterial hMaterial, str
 	*p_stColor = hMaterial->stDiffuse;
 }
 
+void __cdecl GLI_xGetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned long *xMType )
+{
+	*xMType = hMaterial->ulMaterialType;
+}
+
 void __cdecl GLI_vSetMaterialAsChromed ( ACP_tdxHandleOfMaterial hMaterial , long bChromed )
 {
     if (bChromed != 0) {
@@ -75,6 +80,11 @@ void __cdecl GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMater
     }
 }
 
+long __cdecl GLI_lGetMaterialNumberOfAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
+{
+	return hMaterial->uwNumberOfDisplayNode;
+}
+
 long __cdecl GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMaterial )
 {
     struct GLI_tdstAnimatedTextureNode_ *p_Node;
@@ -90,6 +100,34 @@ long __cdecl GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
         return lNumber;
     else
         return 0;
+}
+
+void __cdecl GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
+{
+	_hMaterial->uwFlags |= 1;
+}
+
+void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
+{
+	_hMaterial->uwFlags &= ~1;
+}
+
+void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
+{
+	if (bSwitch)
+		_hMaterial->uwFlags |= 2;
+	else
+		_hMaterial->uwFlags &= ~2;
+}
+
+unsigned long __cdecl FUN_00485e10(ACP_tdxHandleOfMaterial _hMaterial)
+{
+	return _hMaterial->uwFlags;
+}
+
+struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+{
+	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
 }
 
 long __cdecl GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, long _lTextureOp)

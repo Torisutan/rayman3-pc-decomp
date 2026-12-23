@@ -5,7 +5,6 @@
 
 extern unsigned short GAM_g_uwLoadingLevel;
 extern enum GAM_eLoadingMode g_a_cAllocModeStack[10];
-extern char g_cIsLevelOk;
 extern int g_iAllocModePos;
 extern int g_lCurrentFrameSave;
 
@@ -15,6 +14,7 @@ unsigned char GAM_fn_bIsEngineInLevelMode(void);
 unsigned char GAM_fn_bIsEngineInTransitionMode(void);
 unsigned char GAM_fn_bLoadBitmapForAGO(void);
 unsigned short GAM_fn_uwGetEngineLoading(void);
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName);
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName);
 void GAM_fn_vPopAllocMode(void);
@@ -25,7 +25,6 @@ void GAM_fn_vSetEngineInTransitionMode(void);
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag);
 void GAM_fn_vTreatExeParameters(void);
 int GLI_fnl_InitDll(void);
-void GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 unsigned char fn_bIsEngineInPause(void);
 unsigned char fn_bIsNextLevelNameValid(void);
 int fn_lGetSubMapNumber(void);
@@ -34,11 +33,17 @@ char* fn_p_szGetLevelName(void);
 char* fn_p_szGetNextLevelName(void);
 void fn_vFreeNextLevelName(void);
 void fn_vInitAndRegisterAllScriptSections(void);
-void fn_vLastDesinitAlwaysStructure(void);
 void fn_vResetEngineFromPaused(void);
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue);
 void fn_vSetEngineInPaused(void);
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
 void fn_vSetLevelName(char* _szName);
+void fn_vChangeEngineMode(unsigned char eNewMode);
+void GAM_fn_vActualizeAllGameViewportSize(void);
+void GAM_fn_vCreateGameDeviceAndViewPorts(void);
+void GAM_fn_vDestroyGameDeviceAndViewPorts(void);
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY);
+void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned int ulMode, float xRatio);
+void fn_vReputGameViewportCamera(void);
 
 #endif

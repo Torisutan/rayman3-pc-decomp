@@ -15,6 +15,8 @@
 #include "RM3.h"
 #include "SND.h"
 
+int INO_PC_g_lStoredValue = 0;
+
 
 #define INO_PC_C_cNbMaxEffect            3
 #define INO_PC_C_cNbMaxPrecreatedEffect  20
@@ -86,7 +88,6 @@ struct DIDEVCAPS     INO_PC_stDevCapsDX5;
     ((lMin) + ((float)rand() / (float)RAND_MAX) * ((lMax) - (lMin)))
 #define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
     max(-0xff, min(0xff, (long)(INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
-float __cdecl INO_PC_xGetMouseAxis(struct stDevice *pDevice);
 unsigned char INO_PC_aucScanToVK[0x100];
 unsigned char INO_PC_aucToAsciiKeyState[0x100];
 unsigned char INO_PC_ucAltDown;
@@ -105,7 +106,18 @@ void __cdecl INO_PC_fn_vReleaseDirectInput(void);
 short __cdecl INO_PC_wRefreshDeviceCaps(struct stDevice *pDevice);
 void __cdecl FUN_00584c60(INO_stForceFeedBack *_p_stFFB);
 short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice);
+float __cdecl INO_PC_xGetMouseAxis(struct stDevice *pDevice);
 short __cdecl INO_PC_wSetupKeyboardDI(struct stDevice *pDevice);
+
+void __cdecl INO_PC_vSetStoredValue(int lValue)
+{
+    INO_PC_g_lStoredValue = lValue;
+}
+
+int __cdecl INO_PC_lGetStoredValue(void)
+{
+    return INO_PC_g_lStoredValue;
+}
 
 void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
 {
@@ -1215,6 +1227,11 @@ void __cdecl INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice)
         pDevice->m_wRecordNumber = (short)(wState + 1);
     p_stDest[pDevice->m_wHistoricHead].ulTimeCount = pDevice->m_ulLastTimeCount;
     p_stDest[pDevice->m_wHistoricHead].ulButtons = pstMouse->ulButtons;
+}
+
+float __cdecl INO_PC_xGetMouseAxis(struct stDevice *pDevice)
+{
+    return ((struct INO_PC_tdstMouseState_ *)pDevice->m_p_stState)->fAxis;
 }
 
 unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(struct stDevice *pDevice, short wHistoryNum)

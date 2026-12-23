@@ -424,6 +424,11 @@ struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperO
     return a_stTypeTable[p_stTree->eType].p_fn_p_stEvalTypePtr(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
+unsigned char fn_ucIsThereAnotherCommand(struct tdstNodeInterpret_ *p_stTree, unsigned char ucDepth)
+{
+	return (M_DepthInterpret(p_stTree) == ucDepth);
+}
+
 ACP_tdxBool __cdecl fn_bIntelligenceEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
                                            struct tdstIntelligence_ *p_stIntelligence)
 {

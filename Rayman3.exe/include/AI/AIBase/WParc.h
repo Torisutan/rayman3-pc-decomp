@@ -30,5 +30,6 @@ int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP
 int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int* p_lWeight);
 void WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int lWeight, unsigned int ulCapability);
 void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_* hList);
+struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
 
 #endif

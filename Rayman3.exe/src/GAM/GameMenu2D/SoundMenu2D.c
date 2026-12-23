@@ -1,5 +1,6 @@
 #include "GAM.h"
 #include "AI.h"
+#include "SND.h"
 
 void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID)
 {

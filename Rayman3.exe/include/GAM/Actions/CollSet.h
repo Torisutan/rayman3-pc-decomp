@@ -1,7 +1,8 @@
 #ifndef __GAM_ACTIONS_COLLSET_H__
 #define __GAM_ACTIONS_COLLSET_H__
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
+#include "MTH/MTH3d.h"
 #include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
@@ -10,45 +11,6 @@ struct tdstCsaList_;
 struct tdstEngineObject_;
 struct tdstZdxList_;
 struct tdstZoneSetList_;
-
-struct CAM_tdstCameraConstants_ {
-    float xRayCameraSphereToGo1;
-    float xRayCameraSphereToGo2;
-    float xRayCameraSphereToSee1;
-    float xRayCameraSphereToSee2;
-    float xBaseAngleComputePosNormal;
-    float xBaseAngleComputePosFailure;
-    float xAverageForComputePos;
-    float xAverageForComputeLinearSpeed;
-    float xMinLinearSpeedCamera;
-    float xMinLinearSpeedTgtPerso;
-    float xMinAngularSpeedTgtPerso;
-    float xEpsilonDynTgtAngle;
-    float xEpsilonDynTgtFocalAngle;
-    float xEpsilonForEqualVectors;
-    float xOffsetMinDistPerso;
-    float xDistanceForNoCut;
-    short xNumRayCameraCanGo;
-    short xNumRayCameraCanSee;
-    short xTickTestVisibility;
-    short xTickFindBetterPos;
-    short xTickFindBetterPosIfNoMove;
-    short xTickFailureCantSee;
-    float xDynSpeed_LinearFactNorm;
-    float xDynSpeed_LinearMax;
-    float xDynSpeed_LinearMulPerso;
-    float xDynSpeed_AngularFactNorm;
-    float xDynSpeed_AngularMax;
-    float xDynSpeed_AngularMulPerso;
-    float xDynSpeed_TargetFactNorm;
-    float xDynSpeed_TargetMax;
-    float xDynSpeed_TargetMulPerso;
-    float xBaseCutAngle;
-    float xCutAngleFactorPos;
-    float xCutAngleFactorTgt;
-    short wFlags;
-    short wAlign;
-};
 
 struct stColliderInfo_ {
     int a_stColliderActors[2];
@@ -82,9 +44,6 @@ struct tdstCollSet_ {
     struct stColliderInfo_ stColliderInfo;
 };
 
-extern struct CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
-
-void CAM_fn_vLoadCameraConstants(void);
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex);
 struct tdstCsaList_* CS_fn_hGetActivationList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
 struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
@@ -127,6 +86,7 @@ void fn_vCollSetSetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex,
 void fn_vCorrectAllActivationLists(struct tdstEngineObject_* _p_stObject);
 void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, struct tdstZoneSetList_* _hCurrentZoneSet);
 float fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex);
+unsigned int fn_ulCollSetSizeOf(void);
 
 #define C_wCollsetNbCollisionReals	2
 

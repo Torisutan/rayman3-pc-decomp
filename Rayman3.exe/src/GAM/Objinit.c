@@ -19,6 +19,8 @@
 #include "SPO.h"
 #include "PLD.h"
 #include "SAI.h"
+#include "SND.h"
+#include "GLI.h"
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
@@ -374,6 +376,13 @@ void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCh
 
     SND_fn_vKillAllObjectTypeSound( g_lSoundObjectTypeAnim );
     fn_vChangeEngineMode(EM_ModePlayerDead);
+}
+
+void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_PlayerDead);
+    fn_vInitAlwaysModel(OTI_PlayerDead);
 }
 
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject)

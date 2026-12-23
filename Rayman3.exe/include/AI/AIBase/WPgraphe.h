@@ -1,11 +1,9 @@
 #ifndef __AI_AIBASE_WPGRAPHE_H__
 #define __AI_AIBASE_WPGRAPHE_H__
 
-#include "MTH/MTH3d.h"
-
-struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct WP_tdstListOfArc_;
+struct WP_tdstWayPoint_;
 
 struct LST2_tdstAnchorToWP_tdhGraphNodeDyn {
     struct WP_tdstGraphNode_* hFirstElementDyn;
@@ -27,18 +25,11 @@ struct WP_tdstGraph_ {
     struct LST2_tdstAnchorToWP_tdhGraphNodeDyn m_hListOfNode;
 };
 
-struct WP_tdstWayPoint_ {
-    struct MTH3D_tdstVector_ m_stVertex;
-    float m_xRadius;
-    struct HIE_tdstSuperObject_* m_hSuperObject;
-};
-
 struct tdstGraphChainedListNode_ {
     struct WP_tdstGraph_* GraphChainedListNodeInfo;
     struct tdstGraphChainedListNode_* p_NextGraphChainedListNode;
 };
 
-struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
 struct WP_tdstGraph_* WPG_fn_hBuildOrderedPathFromAtoB(struct WP_tdstGraph_* _hGraph, struct WP_tdstGraphNode_* _hStartingNode, struct WP_tdstGraphNode_* _hEndingNode, int bIsRandom);
 struct WP_tdstListOfArc_* WPG_fn_hGetArcList(struct WP_tdstGraphNode_* hSrcNode);
 struct WP_tdstGraph_* WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos);

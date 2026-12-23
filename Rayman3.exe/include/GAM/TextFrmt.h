@@ -6,9 +6,7 @@
 #include "SCT/Sector.h"
 
 struct HIE_tdstSuperObject_;
-struct tdstAnim3d_;
 struct tdstObjectsTablesList_;
-struct tdstState_;
 
 typedef union { struct MTH3D_tdstVector_ v; int i[3]; } tduTfmtV;
 
@@ -64,7 +62,6 @@ void TFMT_vUpdateScaleTable(char* szText);
 void TFMT_vUpdateSpacingTable(char* szText);
 short TFMT_wPositionModulesAccordingToText(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, float _xScreenWidth, struct stTfmtLineResults_* _d_stLineResults, short _wNbLines);
 unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned int* ulDelay);
-struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State);
 void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, float _xBaseCharX, float _xBaseCharZ, float _xCurCharWidth, float _xRandomPosRadius, float _xCurCharZoom);
 char* strtok(char* szString, const char* szDelim);
 

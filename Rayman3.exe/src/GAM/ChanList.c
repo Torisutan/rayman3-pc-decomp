@@ -8,6 +8,8 @@
 #include "PO.h"
 #include "MEC.h"
 
+#include "TMP.h"
+
 __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;
@@ -133,6 +135,16 @@ void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOC
         else
             _hSOChannel->ulFlags = ulSpoFlags | 0x83;
     }
+}
+
+struct tdstMorphChannelList_ *fn_p_stCreateMorphListElement(void)
+{
+    struct tdstMorphChannelList_ *p_stMorphList;
+
+    p_stMorphList = (struct tdstMorphChannelList_ *)TMP_M_p_Malloc(sizeof(struct tdstMorphChannelList_));
+    LST2_M_DynamicInitElement(p_stMorphList);
+
+    return p_stMorphList;
 }
 
 void fn_vInitMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** p_hMorphList)

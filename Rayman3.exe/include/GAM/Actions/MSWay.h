@@ -25,12 +25,12 @@ int MSWay_fn_lSetCurrentIndexInPath(struct tdstMSWay_* hWay, int _lIndex);
 unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex);
 void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay);
 void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, char _bIsCircular);
-unsigned int fn_ulMSSoundSizeOf(void);
 void fn_vMSWayAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vMSWayDesinit(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayFree(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayInit(struct tdstEngineObject_* p_stObject);
+unsigned int fn_ulMSWaySizeOf(void);
 
 #define MSWAY_M_hGetMSWayFromEngineObject(_EngineObject)\
  ((_EngineObject)->h_MSWay)

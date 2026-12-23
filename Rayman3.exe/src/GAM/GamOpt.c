@@ -1,4 +1,5 @@
 #include "GAM.h"
+#include "SND.h"
 
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
 

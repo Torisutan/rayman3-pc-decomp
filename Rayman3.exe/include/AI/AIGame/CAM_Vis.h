@@ -3,7 +3,6 @@
 
 #include <math.h>
 
-#include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/cineinfo.h"
 
 struct CAM_tdstUpdateCamera_;
@@ -28,7 +27,6 @@ struct tdstCineinfo_;
 #define MTH_CROSS_TO(_result, _a, _b, _c, _d) \
     _result = _a * _b - _c * _d;
 
-extern struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 extern char cCanTestStatic;
 extern struct tdstInternalStructurCineinfo_ gst_Ideal;
 extern struct {

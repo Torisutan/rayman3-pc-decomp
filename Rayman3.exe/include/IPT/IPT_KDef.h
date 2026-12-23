@@ -1,11 +1,6 @@
 #ifndef __IPT_IPT_KDEF_H__
 #define __IPT_IPT_KDEF_H__
 
-#include "AI/AIGame/EnumFild.h"
-
-struct HIE_tdstSuperObject_;
-struct tdstGetSetParam_;
-
 enum IPT_E_DeviceEvent_
 {
  IPT_E_FirstDeviceEvent    = (0x01),
@@ -125,8 +120,6 @@ struct IPT_tdstScriptValue_ {
     int zsKeyName;
     short swKeyValue;
 };
-
-unsigned char (*fn_p_fn_pGetFieldGetFunctionPtr(enum tdeFieldId_ eFieldId))(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*);
 
 enum IPT_E_KeyWord_
 {

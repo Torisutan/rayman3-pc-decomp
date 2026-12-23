@@ -1,9 +1,8 @@
 #ifndef __TXT_DISPLAYTEXT_H__
 #define __TXT_DISPLAYTEXT_H__
 
-#include "AI/AIGame/Procedur.h"
+#include "GEO/color.h"
 
-struct GEO_tdstColor_;
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstTexture_;
 struct MTH3D_tdstVector_;
@@ -63,14 +62,10 @@ extern unsigned char g_ucCurrentNumFont;
 extern unsigned char g_ucCurrentNumTextureFont;
 extern unsigned char g_ucPreviousChar;
 
-void GLI_xSetMaterialAmbientCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_vEnd2DSpritesWithUVs(void);
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, int hMaterial);
 void GLI_xSetMaterialTextureForTXT(int hMaterial, int p_stTexture);
-void JFFTXT_vAddText(int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
-void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter);
-void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter);
 int TEX_fn_lGetTextureCaps(int p_stTexture);

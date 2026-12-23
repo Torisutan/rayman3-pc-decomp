@@ -4,6 +4,7 @@
 #include "MTH/MTH3d.h"
 
 struct GLD_tdstViewportAttributes_;
+struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
 extern float GEO_g_xOoZFarTransparencyZone;
@@ -18,7 +19,8 @@ void GEO_vSetZFar(float _xZ);
 void GEO_vSetZFarTransparencyZone(float _xZ);
 float GEO_xGetZFarTransparencyLevel(void);
 float GEO_xGetZFarTransparencyZone(void);
-void GEO_xInitGEOError(void);
 void GEO_xReinitZFarTransparencyLevel(void);
+float GEO_xGetZFar(void);
+int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stSphereCenter, float xRadius, struct MAT_tdstTransformation_* p_stMatrix, int _lCullingResult);
 
 #endif

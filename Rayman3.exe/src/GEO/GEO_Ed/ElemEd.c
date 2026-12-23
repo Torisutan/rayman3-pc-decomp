@@ -1,12 +1,13 @@
 #include "AI.h"
+#include "MTH.h"
+#include "GEO.h"
 #include "acp_base.h"
 #include "HDL.h"
 #include "MAT.h"
-#include "MTH.h"
-#include "GAM.h"
-#include "GEO.h"
-#include "IPT.h"
+#include "GLD.h"
+#include "GLI.h"
 #include "ago.h"
+#include "GLI/Specif/mater_st.h"
 
 void GEO_vGetFaceOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3)
 {

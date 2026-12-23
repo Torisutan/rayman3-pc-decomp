@@ -1,6 +1,7 @@
 #ifndef __GAM_OBJINIT_H__
 #define __GAM_OBJINIT_H__
 
+#include "GAM/STRUCTUR/Objects.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
@@ -8,33 +9,11 @@ struct HIE_tdstSuperObject_;
 struct tdstEngineObject_;
 struct tdstFamilyList_;
 
-enum tdeObjectTreeInit_ {
-    OTI_WhenGameStart = 0,
-    OTI_MapLoaded = 1,
-    OTI_ReinitTheMap = 2,
-    OTI_LoadSavedGame = 3,
-    OTI_PlayerDead = 4,
-    OTI_WhenGoOutOfZone = 4,
-    OTI_Always = 4,
-    OTI_AlwaysCreated = 5,
-};
-
-struct tdstStructureHandleFunction_ {
-    void (*p_fn_vCopyCloneMSFunction)(struct tdstEngineObject_*, struct tdstEngineObject_*);
-    unsigned int (*p_fn_ulSizeOfFunction)(void);
-    void (*p_fn_vAllocFunction)(struct tdstEngineObject_*);
-    void (*p_fn_vFreeFunction)(struct tdstEngineObject_*);
-    void (*p_fn_vInitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
-    void (*p_fn_vDesinitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
-};
-
 extern int g_lSoundObjectTypeAnim;
 extern struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
 extern unsigned char g_ucGameModuleId;
 
-void SND_fn_vKillAllObjectTypeSound(int s32_TypeId);
-void __stdcall SND_fn_vKillAllObjectSound(void);
-extern void SND_fn_vKillObjectSound2(struct HIE_tdstSuperObject_* p_stSuperObject, int s32_TypeId);
+void fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject);
 unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);
 unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);
 void GAM_fn_vInitActorsToLoad(void);

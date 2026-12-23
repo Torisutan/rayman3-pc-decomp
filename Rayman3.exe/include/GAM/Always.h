@@ -1,11 +1,10 @@
 #ifndef __GAM_ALWAYS_H__
 #define __GAM_ALWAYS_H__
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
-struct tdstAlwaysActiveCharacter_;
 struct tdstEngineObject_;
 
 struct LST2_tdstAnchorToALW_tdxHandleToModelListDyn {
@@ -34,7 +33,6 @@ extern int g_bMinimalLoading;
 extern struct tdstAlways_ g_stAlways;
 
 extern void GLI_fnv_CleanAlwaysSO(struct HIE_tdstSuperObject_* h_SuperObject);
-struct HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(struct tdstAlwaysActiveCharacter_* hCharNode);
 struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix);
 struct HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber);
 unsigned char fn_ucIsAlwaysGeneratedByMe(struct HIE_tdstSuperObject_* _hAlways, struct HIE_tdstSuperObject_* _hGenerator);
@@ -48,5 +46,6 @@ void fn_vKillAllAlwaysInNonActiveSectors(void);
 void fn_vKillAllAlwaysModel(void);
 void fn_vKillAllAlwaysSDLs(void);
 void fn_vKillAlwaysByPersonalType(int otPersonalType);
+void fn_vLastDesinitAlwaysStructure(void);
 
 #endif

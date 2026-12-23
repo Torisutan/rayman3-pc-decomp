@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include "AI.h"
-#include "IPT.h"
 #include "SAI.h"
 #include "SCT.h"
+#include "SAI/Sai_str.h"
 
 void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
 {

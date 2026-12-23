@@ -1,6 +1,8 @@
 #ifndef __INO_INOMAIN_H__
 #define __INO_INOMAIN_H__
 
+struct stDevice;
+
 struct stAxisCaps {
     long m_lCenter;
     long m_lRange;
@@ -15,19 +17,6 @@ struct stDevCaps {
 
 struct stDevState {
     unsigned char m_ucStatus;
-};
-
-struct stDevice {
-    unsigned short m_uwType;
-    unsigned short m_uwSubType;
-    struct stDevCaps *m_p_stCaps;
-    struct stDevState *m_p_stState;
-    unsigned long m_ulLastTimeCount;
-    short m_wHistoricSize;
-    short m_wHistoricHead;
-    short m_wRecordNumber;
-    void *m_pvHistoric;
-    short (*m_pfnRead)(struct stDevice*);
 };
 
 extern int INO_gs_a_tdhDevice[2];

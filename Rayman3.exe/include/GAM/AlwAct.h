@@ -26,8 +26,8 @@ unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActiv
 struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
 struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive);
 void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, unsigned char bNewState);
-void fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vReInitAllDynamicAlwaysActiveState(void);
 void fn_vReInitAllMiscFlagForAlwaysActiveState(void);
+struct HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(struct tdstAlwaysActiveCharacter_* hCharNode);
 
 #endif

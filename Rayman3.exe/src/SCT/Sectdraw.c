@@ -1,19 +1,21 @@
 #include <stddef.h>
 #include <math.h>
-#include "MTH.h"
 #include "AI.h"
-#include "GAM.h"
 #include "MAT.h"
 #include "COL.h"
+#include "MTH.h"
+#include "GAM.h"
 #include "GEO.h"
 #include "GMT.h"
-#include "IPT.h"
-#include "SCT.h"
 #include "LST.h"
+#include "GLI/Specif/light_st.h"
+#include "SCT.h"
+#include "GLD.h"
+#include "GLI.h"
 #include "TMR.h"
-#include "SPO.h"
 #include "PLD.h"
 #include "SHW.h"
+#include "SPO.h"
 #include "ago.h"
 
 static int bNotCreateDefaultMaterial;

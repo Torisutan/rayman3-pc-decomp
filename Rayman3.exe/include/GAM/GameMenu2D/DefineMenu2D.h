@@ -108,9 +108,7 @@ extern int g_bAlbumInitialized;
 extern char g_szLevelForBonusMenu[9];
 extern unsigned int g_NumFirstCharForScroll;
 
-int SND_fn_bGetStereoSound(void);
 void GLI_fn_vSwitchTo60Hz(void);
-void GAM_fn_vAskToChangeLevel(char* szNewLevelName);
 void ActivateInGameMenu2D(void);
 void ActivateInGameMenu2DBonus(int WithExit);
 void ActivateInGameMenu2DPhoto(void);

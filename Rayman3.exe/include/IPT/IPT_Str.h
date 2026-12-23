@@ -1,7 +1,7 @@
 #ifndef __IPT_IPT_STR_H__
 #define __IPT_IPT_STR_H__
 
-#include "IPT/ipt_main.h"
+#include "IPT/IPT_Main.h"
 
 struct IPT_tdstCommandElement_ {
     int p_szCommandName;

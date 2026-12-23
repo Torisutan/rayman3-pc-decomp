@@ -1,14 +1,13 @@
 #ifndef __GAM_ACTIONS_MSLIGHT_H__
 #define __GAM_ACTIONS_MSLIGHT_H__
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 #include "HDL.h"
+#include "MTH/MTH3d.h"
 
-struct GEO_tdstColor_;
 struct GEO_tdstGeometricObject_;
 struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
-struct MAT_tdstTransformation_;
 struct SECT_tdstListOfDNMLights_;
 struct tdstEngineObject_;
 
@@ -34,16 +33,7 @@ struct tdstMSLight_ {
 
 extern unsigned char g_bShowLight;
 
-void GLI_xSetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
-void GLI_vCopyLight(struct GLI_tdstLight_* p_stDest, struct GLI_tdstLight_* p_stSrc);
-void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha);
-void GLI_vRemoveLightForInit(struct GLI_tdstLight_* p_stLight, unsigned short eUserFlags);
-void GLI_vSetLightAlphas(struct GLI_tdstLight_* p_stLight, float xLittleAlpha, float xBigAlpha);
-void GLI_vSetLightNearFar(struct GLI_tdstLight_* p_stLight, float xNear, float xFar);
-void GLI_vStoreLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUserFlags);
-void GLI_xCreateLight(struct GLI_tdstLight_** h_stLight, int lTypeOfLight);
-void GLI_xSetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
-void GLI_xSetLightMatrix(struct GLI_tdstLight_* p_stLight, struct MAT_tdstTransformation_* p_stMatrix);
+struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius);
 GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight);
@@ -54,7 +44,6 @@ struct GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, fl
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
 unsigned char fn_ucGetNumberOfRLIFromCharacter(struct HIE_tdstSuperObject_* hSprObj, unsigned char* p_ucIndex1, unsigned char* p_ucIndex2, float* p_xPercent);
 unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight);
-unsigned int fn_ulDynamSizeOf(void);
 unsigned int fn_ulLightSizeOf(void);
 void fn_vLightAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vLightCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);

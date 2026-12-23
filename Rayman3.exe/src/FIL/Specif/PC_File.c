@@ -17,6 +17,11 @@ void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNa
 
 void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 
+char *__cdecl fn_szGetEngineDLLPath(void)
+{
+    return FIL_PATH_BUFFER(1);
+}
+
 char *FUN_0055a930(void)
 {
     static char szDefaultSaveDir[260];

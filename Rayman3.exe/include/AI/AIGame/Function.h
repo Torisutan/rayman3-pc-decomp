@@ -1,20 +1,12 @@
 #ifndef __AI_AIGAME_FUNCTION_H__
 #define __AI_AIGAME_FUNCTION_H__
 
-#include "HDL.h"
-
-struct GEO_tdstColor_;
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
-int GLI_lGetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial);
-int GLI_lGetMaterialNumberOfAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);
 void GLI_vSinusEffetOn3DVertex(struct MTH3D_tdstVector_* p_stIn, struct MTH3D_tdstVector_* p_stOut);
-void GLI_xGetMaterialAmbientCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
-void GLI_xGetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
-void GLI_xGetMaterialDiffuseCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 int fn_iGetActiveMainActors(struct HIE_tdstSuperObject_** pp_SuperObjArray);
 int fn_lAddColor(int color1, int color2);
 struct tdstNodeInterpret_* fn_p_stColorFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

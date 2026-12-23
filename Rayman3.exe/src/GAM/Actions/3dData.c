@@ -13,14 +13,40 @@
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
+#define M_GameFreeInTempHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 1)
+
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
+void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
 static __inline
 struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->h_CurrentState);
+}
+
+void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
+{
+    struct tdstSubAnimInUse_ *hThisSubAnim, *hNextSubAnim;
+    long i;
+
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_3dData == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    fn_v3dDataFreeInitValueSAI(p_stObject->h_3dData);
+
+    PLA_fn_vDesInitAllChildOfCharacter(NULL, p_stObject);
+    fn_vFreeMorphList((void *)&(p_stObject->h_3dData->hMorphChannelList));
+
+    LST2_M_DynamicForEachMovingElementOf(&p_stObject->h_3dData->hForSubAnimInUseArray, hThisSubAnim, hNextSubAnim, i)
+    {
+        LST2_M_DynamicIsolate(hThisSubAnim);
+        M_GameFreeInTempHLM(hThisSubAnim);
+    }
 }
 
 void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -62,6 +88,17 @@ void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
 unsigned int fn_ul3dDataSizeOf(void)
 {
     return(sizeof(struct tdst3dData_));
+}
+
+void __cdecl fn_v3dDataInitValueSAI(struct tdst3dData_* h_3dData)
+{
+    SAI_fn_bInsertArrayInTable((void *)&h_3dData->stGLIObjectMatrix,
+                               sizeof(struct MAT_tdstTransformation_), M_3dData_SAIFlags);
+}
+
+void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData)
+{
+    SAI_fn_bRemoveValueFromTable((void *)&h_3dData->stGLIObjectMatrix, M_3dData_SAIFlags);
 }
 
 void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate)

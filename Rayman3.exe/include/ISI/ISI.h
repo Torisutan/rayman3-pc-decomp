@@ -1,12 +1,7 @@
 #ifndef __ISI_ISI_H__
 #define __ISI_ISI_H__
 
-struct ISI_tdstColor_ {
-    short xRed;
-    short xGreen;
-    short xBlue;
-    short xAlpha;
-};
+struct ISI_tdstColor_;
 
 struct ISI_tdstISI_ {
     short xNbISILOD;

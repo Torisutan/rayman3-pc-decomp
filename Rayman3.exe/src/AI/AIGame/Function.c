@@ -22,7 +22,6 @@
 #include "RND.h"
 #include "ago.h"
 #include "AI/AIGame/Specif/AITools.h"
-#include "GMT/GmtMacro.h"
 #include "LDR/Specif/u_script.h"
 
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
@@ -99,6 +98,13 @@ struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSup
 }
 
 struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    *(int *)p_stValue = 0;
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
     p_stValue->eType = 6;
@@ -850,13 +856,6 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperO
 }
 
 struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    *(int *)p_stValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
     p_stValue->eType = 6;

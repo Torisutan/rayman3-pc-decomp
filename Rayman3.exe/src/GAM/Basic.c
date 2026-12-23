@@ -24,6 +24,10 @@
 #include "Erm/PrivErm.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
+#include "GLI.h"
+#include "SND.h"
+
+typedef unsigned char tdeEngineMode;
 
 struct stLoadingLevelProperty {
     unsigned short uwMaskValue;
@@ -49,14 +53,29 @@ void fn_vInitAndRegisterAllScriptSections(void)
     TXT_fn_vLoadInit();
 }
 
+void fn_vSetFirstLevelName(char *_szName)
+{
+    strcpy(g_stEngineStructure.szFirstLevelName, _szName);
+}
+
 char* fn_p_szGetFirstLevelName(void)
 {
     return g_stEngineStructure.szFirstLevelName;
 }
 
+char* fn_p_szGetLevelName(void)
+{
+    return g_stEngineStructure.szLevelName;
+}
+
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
+}
+
+void fn_vSetNextLevelName(char *_szName)
+{
+    strcpy(g_stEngineStructure.szNextLevelName, _szName);
 }
 
 char* fn_p_szGetNextLevelName(void)
@@ -204,6 +223,11 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
 unsigned char fn_bIsEngineInPause(void)
 {
     return g_stEngineStructure.bEngineIsInPaused;
+}
+
+tdeEngineMode fn_eGetEngineMode(void)
+{
+    return g_stEngineStructure.eEngineMode;
 }
 
 void fn_vSetEngineInPaused(void)

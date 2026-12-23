@@ -14,6 +14,7 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "GAM/locale/fonfont.h"
 
 static __inline unsigned char fn_uc3dDataGetFrameRate(struct tdst3dData_* h_3dData)
 {

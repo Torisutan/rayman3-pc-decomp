@@ -217,14 +217,29 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera)
     LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList, p_stTempNodeCamera);
 }
 
+struct MTH3D_tdstVector_ *fn_p_CineinfoGetSightAxis(struct tdstCineinfo_* _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SightAxis));
+}
+
 void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)
 {
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SightAxis), p_stVector);
 }
 
+struct MTH3D_tdstVector_ *fn_p_CineinfoGetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis));
+}
+
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)
 {
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis), p_stVector);
+}
+
+struct MTH3D_tdstVector_ *fn_p_CineinfoGetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis));
 }
 
 void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)

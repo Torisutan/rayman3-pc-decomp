@@ -1,4 +1,5 @@
 #include "VID.h"
+#include "GAM.h"
 
 void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop)
 {

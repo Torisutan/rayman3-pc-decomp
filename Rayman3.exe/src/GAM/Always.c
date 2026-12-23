@@ -19,6 +19,7 @@
 #include "HMU.h"
 #include "PLD.h"
 #include "LDR/Specif/u_memory.h"
+#include "SND.h"
 
 static int g_swAlwaysNumber;
 

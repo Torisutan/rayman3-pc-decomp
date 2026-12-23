@@ -1,13 +1,11 @@
 #include <string.h>
 #include "AI.h"
+#include "MAT.h"
 #include "MTH.h"
 #include "acp_base.h"
 #include "COL.h"
-#include "MAT.h"
 #include "GEO.h"
 #include "GMT.h"
-#include "IPT.h"
-#include "GMT/GmtMacro.h"
 #include "LDR/Specif/u_string.h"
 
 struct COL_tdstCollisionCase_ {

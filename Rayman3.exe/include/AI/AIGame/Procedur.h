@@ -1,17 +1,12 @@
 #ifndef __AI_AIGAME_PROCEDUR_H__
 #define __AI_AIGAME_PROCEDUR_H__
 
-#include "GAM/Micros.h"
-#include "HDL.h"
 #include "MAT/matsprot.h"
-#include "MTH/MTH3d.h"
+#include "acp_base.h"
 
 struct AI_tdstAIModel_;
-struct AI_tdstMind_;
-struct COL_tdstBoundingSphere_;
 struct GLI_tdstMaterial_;
-struct GMT_tdstGameMaterial_;
-struct MAT_tdstTransformation_;
+struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct MTH4D_tdstMatrix_;
 struct tdst3dData_;
@@ -20,42 +15,6 @@ struct tdstFamilyList_;
 struct tdstIntelligence_;
 struct tdstList_;
 struct tdstNodeInterpret_;
-
-struct GEO_tdstColor_ {
-    float xR;
-    float xG;
-    float xB;
-    float xA;
-};
-
-struct HIE_tdstSuperObject_ {
-    unsigned int ulTypeOfLinkedObject;
-    union HIE_tduLinkedObject_ hLinkedObject;
-    struct HIE_tdstSuperObject_* hFirstElementDyn;
-    struct HIE_tdstSuperObject_* hLastElementDyn;
-    int lNumberOfElementsDyn;
-    struct HIE_tdstSuperObject_* hNextBrotherDyn;
-    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
-    struct HIE_tdstSuperObject_* hFatherDyn;
-    struct MAT_tdstTransformation_* hLocalMatrix;
-    struct MAT_tdstTransformation_* hGlobalMatrix;
-    int lLastComputeFrame;
-    int lDrawModeMask;
-    unsigned int ulFlags;
-    struct COL_tdstBoundingSphere_* hVisualBoundingVolume;
-    struct COL_tdstBoundingSphere_* hCollideBoundingVolume;
-    struct MTH3D_tdstVector_ stSemiLookAtVector;
-    float fTransparenceLevel;
-    unsigned int ulOutlineColor;
-    int lDisplayPrioriry;
-    int lIL_Status;
-    struct MTH3D_tdstVector_ stIL_AmbientColor;
-    struct MTH3D_tdstVector_ stIL_ParallelDirection;
-    struct MTH3D_tdstVector_ stIL_ParallelColor;
-    unsigned char ucSuperImposedOnWhichViewport;
-    unsigned char bIsSPO;
-    unsigned char xTransition;
-};
 
 struct _tdstCheapCharacter {
     struct MTH4D_tdstVector_ stPosition;
@@ -88,33 +47,9 @@ struct _tdstCheapCharacterList {
     char cTestMode;
 };
 
-struct tdstBrain_ {
-    struct AI_tdstMind_* p_stMind;
-    struct GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial;
-    unsigned char bWarnMechanicsFlag;
-    unsigned char bActiveDuringTransition;
-};
-
-struct tdstFogParams_ {
-    float xDepthStart;
-    float xDepthEnd;
-    float xInfinite;
-    float xBlendStart;
-    float xBlendEnd;
-    struct GEO_tdstColor_ stColor;
-};
-
 extern int iNumLoop;
 extern unsigned int g_ulOverRideRayTraceSpoMask;
 extern int GLI_g_PerformAutosaveAfterVideo;
-extern unsigned char GLI_g_bSaveFog;
-extern struct tdstFogParams_ GLI_g_stSaveFog;
-extern struct GEO_tdstColor_ GLI_stFogColor;
-extern float GLI_xFogBlendFar;
-extern float GLI_xFogBlendNear;
-extern float GLI_xFogFar;
-extern float GLI_xFogInfinite;
-extern float GLI_xFogNear;
 extern int GlobalLoopCpt[50];
 extern int GlobalLoopInit[50];
 extern int GlobalLoopTree[50];
@@ -125,21 +60,12 @@ extern int g_PauseStringNumber;
 extern struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
 extern int AGO_g_SuperObjectForAGOs;
 
-void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor);
 void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, struct MTH3D_tdstVector_* pPosition, struct MTH3D_tdstVector_* pDirection, struct GLI_tdstMaterial_* pMat1, float fParameter);
 void AGO3_vKill(int iHandle);
-char GLI_fn_SinusEffect_vGetFlag(void);
-void GLI_fn_SinusEffect_vSetAmplitude(struct MTH3D_tdstVector_* _p_stAmpVector);
-void GLI_fn_SinusEffect_vSetFlag(char _cFlag);
 void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z);
 void GLI_fn_vSwitchTo50Hz(void);
-void GLI_vSetMaterialAsChromed(ACP_tdxHandleOfMaterial hMaterial, int bChromed);
-void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue);
-void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue);
-void GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
-void GLI_xSetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int bSwitch, float fUSpeed, float fVSpeed);
 void PS2MC_fn_vStopPrompts(void);
 void PS2_fn_vSetControllerMessage(void);
 unsigned char SAV2_fn_bActualizeExistingSave(void);

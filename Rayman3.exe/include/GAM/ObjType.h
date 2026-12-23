@@ -1,8 +1,6 @@
 #ifndef __GAM_OBJTYPE_H__
 #define __GAM_OBJTYPE_H__
 
-struct HIE_tdstSuperObject_;
-
 struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn {
     struct tdstObjectTypeElement_* hFirstElementDyn;
     struct tdstObjectTypeElement_* hLastElementDyn;
@@ -31,6 +29,6 @@ char* fn_szFindModelTypeNameOfModelType(int otType);
 char* fn_szFindPersonalTypeNameOfPersonalType(int otType);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType);
-void fn_vExchangeTwoObjectsInCurrentObjectsTable(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned short w_ObjectA, unsigned short w_ObjectB);
+void fn_vFirstInitObjectTypeStructure(void);
 
 #endif

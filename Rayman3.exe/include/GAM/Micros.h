@@ -3,45 +3,15 @@
 
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 
-struct GEO_tdstGeometricObject_;
-struct GLI_tdstLight_;
 struct HIE_tdstSuperObject_;
-struct IPO_tdstInstanciatedPhysicalObject_;
-struct PO_tdstPhysicalObject_;
-struct SECT_tdstSector_;
+struct SECT_tdstListOfSOSectorsInSoundInteraction_;
 struct _RollOffParam;
 struct _stVector;
-struct tdstEngineObject_;
-
-struct HIE_tdstModifierObject_ {
-    struct GEO_tdstGeometricObject_* p_stGeometricObject;
-    int lMulIntensity;
-    int lAddIntensity;
-};
-
-union HIE_tduLinkedObject_ {
-    float xFloat;
-    struct HIE_tdstSuperObject_* p_stSuperObject;
-    struct GEO_tdstGeometricObject_* p_stGeometricObject;
-    struct PO_tdstPhysicalObject_* p_stPhysicalObject;
-    struct IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject;
-    struct SECT_tdstSector_* p_stSector;
-    struct tdstEngineObject_* p_stCharacter;
-    struct GLI_tdstLight_* p_stLight;
-    struct HIE_tdstModifierObject_* p_stModifierObject;
-    int p_Void;
-};
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
     struct SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementSLk;
     struct SECT_tdstListOfSOSectorsInSoundInteraction_* hLastElementSLk;
     int lNumberOfElementsSLk;
-};
-
-struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
-    int lVolume;
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
 };
 
 extern int g_lSoundObjectTypeMusic;
@@ -52,14 +22,10 @@ extern int g_lSoundVolumeLineSound;
 extern int g_lSoundVolumeLineVoices;
 extern int ga_pstBlockEventSlotMemory[10];
 
-void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
 int GAM_fn_bInitSoundTypes(void);
 void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index);
 struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index);
-unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter);
-int SND_fn_lAddObjectTypeSound2(struct _tdstAllRetObjectSound* pst_IActor, int s32_LineId);
 int __stdcall SND_fn_s32AddVolumeLineSound(void);
-void __stdcall SND_fn_vGetDefaultRollOff(struct _RollOffParam* pst_RollOff);
 int fn_bObjectPositionNull(int s32_Unused0, int s32_Unused1, struct _stVector* pst_Vector);
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
 int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);

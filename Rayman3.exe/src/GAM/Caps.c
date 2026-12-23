@@ -1,8 +1,7 @@
 #include <stddef.h>
 #include "AI.h"
-#include "GAM.h"
 #include "ERM.h"
-#include "IPT.h"
+#include "GAM.h"
 #include "MEC.h"
 #include "PO.h"
 #include "SCT.h"

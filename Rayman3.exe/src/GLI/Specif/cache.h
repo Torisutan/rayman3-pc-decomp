@@ -3,28 +3,30 @@
 
 struct GLI_tdstTexture_ {
     int bIsAvailable;
-    int lTextureQuality;
-    int p_vBitMap;
-    int p_vColorTable;
-    int p_stSpecParam;
-    int lTextureCaps;
-    unsigned short lHeight;
-    unsigned short lWidth;
-    unsigned short lRealHeight;
-    unsigned short lRealWidth;
-    float fAddU;
-    float fAddV;
+    unsigned char ucIsLoaded;
+    unsigned char ucUnknown5;
+    unsigned char ucUnknown6;
+    void* p_vBitMap;
+    void* p_vColorTable;
+    void* p_stSpecParam;
+    unsigned long ulTextureCaps;
+    unsigned short uwHeight;
+    unsigned short uwWidth;
+    unsigned short uwRealHeight;
+    unsigned short uwRealWidth;
+    float xAddU;
+    float xAddV;
     int lIncrementIsEnable;
-    unsigned int lChromakeyColorRGBA;
-    unsigned int ulBlendColorRGBA;
-    int lNumberOfLod;
-    unsigned int lCompressionCounter;
-    unsigned int lTypeOfCompression;
-    unsigned int lTypeOfMipMapping;
+    unsigned long ulChromakeyColorRGBA;
+    unsigned long ulBlendColorRGBA;
+    long lNumberOfLod;
+    unsigned long ulCompressionCounter;
+    unsigned long ulTypeOfCompression;
+    unsigned long ulTypeOfMipMapping;
     struct GLI_tdstTexture_* p_TextureOfSubstitution;
     unsigned char ucBilinearMode;
-    unsigned char ucCylingMode;
-    char a255_cFileName[128];
+    unsigned char ucCyclingMode;
+    char szFileName[128];
 };
 
 #endif

@@ -3,6 +3,6 @@
 
 extern unsigned char g_ucRNDModuleId;
 
-void RND_fn_vFirstInitRandom(void);
+void SAI_fn_vFirstInit(void);
 
 #endif

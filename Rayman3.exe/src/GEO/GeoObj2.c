@@ -1,10 +1,9 @@
 #include "AI.h"
+#include "GEO.h"
 #include "acp_base.h"
 #include "HDL.h"
-#include "MAT.h"
 #include "MTH.h"
-#include "COL.h"
-#include "GEO.h"
+#include "MAT.h"
 
 #define GEO_M_vFaceNormal(_n, _p0, _p1, _p2)                        \
     {                                                                \

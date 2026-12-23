@@ -1,12 +1,15 @@
 #include "AI.h"
-#include "HDL.h"
 #include "GEO.h"
+#include "HDL.h"
 #include "GLI.h"
-#include "ISI.h"
 #include "IPO.h"
+#include "ISI.h"
+#include "PO.h"
+#include "GLI/Specif/VisuS_st.h"
+#include "SCT.h"
 #include "SPO.h"
 #include "TMR.h"
-#include "ago.h"
+#include "SPO/HieDrw.h"
 
 void SPO_ReinitSuperimposedArray(void)
 {

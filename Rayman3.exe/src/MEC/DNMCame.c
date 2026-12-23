@@ -11,7 +11,6 @@
 #include "IPT.h"
 #include "MEC.h"
 #include "SCT.h"
-#include "GMT/GmtMacro.h"
 
 ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxReal _xEpsilon);
 

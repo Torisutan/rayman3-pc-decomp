@@ -1,5 +1,5 @@
 #include "AI.h"
-#include "IPT.h"
+#include "SCT.h"
 
 struct tdstMetaActionEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stMetaActionInitFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);

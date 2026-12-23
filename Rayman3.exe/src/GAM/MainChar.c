@@ -1,7 +1,6 @@
 #include "AI.h"
-#include "MTH.h"
 #include "GAM.h"
-#include "IPT.h"
+#include "MTH.h"
 #include "MEC.h"
 #include "SCT.h"
 

@@ -24,6 +24,8 @@
 #include "GAM/TTrouble/Specif/DspFix.h"
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_string.h"
+#include "ERM.h"
+#include "GLI.h"
 
 struct AI_tdstBatchOrder_ {
     struct {

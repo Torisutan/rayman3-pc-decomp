@@ -1,7 +1,7 @@
 #ifndef __IPO_IPO_RLI_H__
 #define __IPO_IPO_RLI_H__
 
-#include "ISI/ISI.h"
+#include "GLI/GLI_Defn.h"
 
 struct HIE_tdstSuperObject_;
 struct PO_tdstPhysicalObject_;
@@ -33,7 +33,6 @@ extern unsigned char IPO_g_ucRadiosityIndexToReach;
 extern unsigned int IPO_g_ulChangeDuration;
 extern unsigned int IPO_g_ulCurrentTime;
 extern unsigned int IPO_g_ulCurrentTransitionID;
-extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 
 char IPO_fn_bRLITransitionInProgress(void);
 struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);

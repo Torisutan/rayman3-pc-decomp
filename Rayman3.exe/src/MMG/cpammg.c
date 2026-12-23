@@ -3,10 +3,6 @@
 #include "GAM.h"
 #include "ERM.h"
 
-#define C_ucFalse (0)
-#define C_ucMmgDefaultGroup (0)
-#define C_ucTrue (0xFF)
-#define __CPAMMG_EXTERN extern
 struct tdstGeneralChannelsInfo_{
 	unsigned char ucNbchannelUsed;
 	unsigned char ucMAxNbChannel;
@@ -18,8 +14,6 @@ struct tdstChannelInfo_{
 	unsigned char ucGroupId;
 };
 #define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
-#define C_ucNbOfMaxModule           (255)
-#define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_csMmg)
 CRITICAL_SECTION g_csMmg;
 struct tdstCurrentModeInfo_{
         unsigned char ucModuleId;
@@ -206,4 +200,9 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
     g_stGeneralChannelInfo.ucNbchannelUsed = 1;
 
     Mmg_MCreateCriticalSection();
+}
+
+void Mmg_fn_vDisableAllocationError(void)
+{
+    Mmg_g_bAllocationError = 0;
 }

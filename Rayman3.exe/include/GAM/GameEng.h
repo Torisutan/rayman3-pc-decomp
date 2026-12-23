@@ -6,17 +6,17 @@
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 
-struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNextBrotherSLk;
-};
-
+extern unsigned char g_ucIsEdInGhostMode;
+extern struct HIE_tdstSuperObject_* SECT_hFatherSector;
 extern struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 extern struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 extern unsigned int g_a2_ulPos[2];
 extern unsigned int g_a2_ulSize[2];
 extern int g_bCinemascopeOn;
+extern int gp_stLight;
+extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 
+void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 int DEMO_fn_bUpdateDynamicHierarchy(void);
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);
 int GAM_fn_lGetNbPersoActive(void);
@@ -25,10 +25,6 @@ void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
 void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_* _hSO);
-void GLI_vRefreshAllCyclingTextures(float);
-extern void HIE_fn_vSuperObjectAddHead(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild);
-extern void HIE_fn_vSuperObjectAddTail(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild);
-void SND_fn_vSynchroSound(void);
 void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector);
 void fn_vDesinitInactivePerso(void);
 void fn_vDestructAllFatherSonLinks(void);

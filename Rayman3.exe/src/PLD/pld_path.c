@@ -4,7 +4,6 @@
 #include "DPT.h"
 #include "FMN.h"
 #include "GAM.h"
-#include "IPT.h"
 #include "PLD.h"
 #include "SVG.h"
 #include "LDR/Specif/u_string.h"

@@ -20,6 +20,9 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char 
 #else
 void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId, unsigned int ulChannelId, unsigned short uwErrNum, int lDebugInfo, unsigned char ucOpenInfoWindow, unsigned char ucStopForDebug, char* szPersonalMsg);
 #endif
+void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2);
+void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* param0, char* p_cTxt2, char* p_cTxt3);
+int Erm_fn_iMessageBox(char* _szText, char* _szTitle);
 
 enum e_uwErmErrNumber_
 {
@@ -37,6 +40,7 @@ enum e_uwErmErrNumber_
 #define C_ucErmNoOpenInfoWindow     (0)
 #define C_ucErmOpenInfoWindow       (0xFF)
 #define C_ucModuleNotInitialized    (0xff)
+#define C_ucNbOfMaxModule           (255)
 #define C_ucNeverStopForDebug       (0)
 #define C_ucSizeOfErrTxt            (512)
 #define C_uwErmNoErr                (0)

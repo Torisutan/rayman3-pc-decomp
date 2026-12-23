@@ -2,7 +2,7 @@
 #define __AI_AIBASE_DSGMEM_H__
 
 #include "AI/AIGame/EnumVar.h"
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 
 struct AI_tdstMind_;
 struct tdstGetSetParam_;
@@ -79,7 +79,6 @@ unsigned char fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucInd
 unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVar_128To127(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam);
-void fn_vTestUnusedComport(void);
 unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
 
 #define M_GetDsgMemBuffer(p_stMind)        (AI_M_p_stGetDsgMem(p_stMind)->p_cDsgMemBuffer)

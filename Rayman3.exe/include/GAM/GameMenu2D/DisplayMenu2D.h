@@ -4,84 +4,8 @@
 #include <stddef.h>
 #include <string.h>
 
-#include "AI/AIGame/Procedur.h"
-
-struct GLI_tdstTexture_;
-
-struct GLD_tdstViewportAttributes_ {
-    unsigned int dwInitialHeight;
-    unsigned int dwInitialWidth;
-    unsigned int dwHeight;
-    unsigned int dwWidth;
-    unsigned int dwTopInPix;
-    unsigned int dwBottomInPix;
-    unsigned int dwLeftInPix;
-    unsigned int dwRightInPix;
-    unsigned int dwTopInPixForClip;
-    unsigned int dwBottomInPixForClip;
-    unsigned int dwLeftInPixForClip;
-    unsigned int dwRightInPixForClip;
-    unsigned int dwWidthInPercent;
-    unsigned int dwHeightInPercent;
-    unsigned int dwClipTopInPix;
-    unsigned int dwClipBottomInPix;
-    unsigned int dwClipLeftInPix;
-    unsigned int dwClipRightInPix;
-    unsigned int dwClipTopInPerMille;
-    unsigned int dwClipBottomInPerMille;
-    unsigned int dwClipLeftInPerMille;
-    unsigned int dwClipRightInPerMille;
-    int iOffsetPosX;
-    int iOffsetPosY;
-    int p_cVirtualScreen;
-    int lPitch;
-    int* p_vSpecificToXD;
-    short hDevice;
-    short hViewport;
-};
-
-struct GLI_tdstAnimatedTextureNode_ {
-    struct GLI_tdstTexture_* p_stTexture;
-    float xDisplayTime;
-    struct GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode;
-};
-
-struct GLI_tdstMultiMaterial_ {
-    struct GLI_tdstTexture_* pst_Texture;
-    unsigned char c_Operator;
-    unsigned char c_ColorOperator;
-    unsigned char c_UVSource;
-    unsigned char c_Flags;
-    unsigned long ulTextureProperties;
-    float a2_fStaticTrans[2];
-    float a2_fSpeedTrans[2];
-    float a2_fSpeedRot[2];
-    float a2_fSpeedRot2[2];
-    float a2_fDynamicTrans[2];
-    float a2_fDynamicRot[2];
-    float fScaleU;
-    float fScaleV;
-    unsigned long ulSetMaterialFunction;
-};
-
-struct GLI_tdstMaterial_ {
-    unsigned long ulMaterialType;
-    struct GEO_tdstColor_ stAmbient;
-    struct GEO_tdstColor_ stDiffuse;
-    struct GEO_tdstColor_ stSpecular;
-    struct GEO_tdstColor_ stColor;
-    unsigned long dwActualRefreshNumber;
-    struct GLI_tdstAnimatedTextureNode_* p_stFistAnimatedTExtureNode;
-    struct GLI_tdstAnimatedTextureNode_* p_stActualAnimatedTExtureNode;
-    unsigned short uwNumberOfDisplayNode;
-    float xActualDisplayTimeSinceStartOfLastTexture;
-    unsigned short uwUnknown_58;
-    unsigned short uwFlags;
-    unsigned long ulCoefChangeCounter;
-    unsigned long ulMultiTextureType;
-    unsigned long ulNbTextureStages;
-    struct GLI_tdstMultiMaterial_ a_stMultiMaterial[4];
-};
+struct GLD_tdstViewportAttributes_;
+struct GLI_tdstMaterial_;
 
 struct _tdstBinarizedDataForMenu {
     int hText;
@@ -146,7 +70,6 @@ void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
 void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
-int GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, int _lIndex, int _lTextureOp);
 int GLI_bLoadSnapShotTexture(char* _pFileName, int* p_hMaterial);
 void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, float xAngle, struct GLI_tdstMaterial_* hMaterial);

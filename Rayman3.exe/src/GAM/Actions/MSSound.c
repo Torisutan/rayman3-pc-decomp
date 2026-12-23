@@ -18,6 +18,10 @@
 #include "SPO.h"
 #include "SAI.h"
 #include "TXT.h"
+#include "SND.h"
+
+void SND_CALL SND_fn_vGetDefaultRollOff(struct _RollOffParam* rolloff);
+struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void);
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 
@@ -33,6 +37,17 @@ void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 
     p_stObject->h_MSSound = fn_h_MSSoundRealAlloc();
     fn_vMSSoundInitValueSAI(p_stObject->h_MSSound);
+}
+
+struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void)
+{
+    struct tdstMSSound_* h_MSSound;
+
+    h_MSSound = (struct tdstMSSound_*)M_p_GameMallocInHLM(fn_ulMSSoundSizeOf());
+    SND_fn_vGetDefaultRollOff(&h_MSSound->stRollOff);
+    h_MSSound->hMechaCharacter = NULL;
+
+    return(h_MSSound);
 }
 
 void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject)

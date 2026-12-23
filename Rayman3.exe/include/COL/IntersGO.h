@@ -7,7 +7,6 @@ struct COL_tdstCollideObject_;
 struct GEO_tdstElementIndexedTriangles_;
 struct GEO_tdstGeometricObject_;
 struct GLI_tdstDataOfElement_;
-struct GLI_tdstMaterial_;
 struct GMT_tdstGameMaterial_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
@@ -47,15 +46,7 @@ struct COL_tdstTripledIndex_ {
     short a3_xIndex[3];
 };
 
-struct GEO_tdstIndexedAlignedBox_ {
-    short xMinPoint;
-    short xMaxPoint;
-    struct GLI_tdstMaterial_* hVisualMaterial;
-};
-
 extern unsigned int g_xMask;
-extern int* COL_g_d_lTaggedFacesTable;
-extern int COL_g_lFacesTagCounter;
 
 ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj(struct COL_tdstCollideObject_* p_stGeomObj1, struct MAT_tdstTransformation_* _p_stMatrix1, struct COL_tdstCollideObject_* p_stGeomObj2, struct MAT_tdstTransformation_* _p_stMatrix2, struct GMT_tdstGameMaterial_** _p_hMat1, struct GMT_tdstGameMaterial_** _p_hMat2);
 unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstCollideObject_* p_stGeomObj);

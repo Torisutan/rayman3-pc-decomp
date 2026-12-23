@@ -14,7 +14,6 @@ int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIn
 unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObject_* hSupObj);
 unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_* hSupObj);
 unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_* _h_SprObj);
-unsigned int fn_ulSectInfoSizeOf(void);
 unsigned int fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_* hSupObj);
 void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_* _p_stObject);
 void fn_vSetHitPointsToInitValue(struct tdstEngineObject_* _p_stObject);
@@ -30,6 +29,7 @@ void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTree
 void fn_vStdGameFree(struct tdstEngineObject_* p_stObject);
 void fn_vStdGameInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
+unsigned int fn_ulStdGameSizeOf(void);
 
 #define GAM_C_Always	0x10
 #define GAM_C_AlwaysActive	0x40

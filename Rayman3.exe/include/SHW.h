@@ -6,7 +6,6 @@
 
 #include "MTH/MTH3d.h"
 
-extern char g_cSinusEffectState;
 extern struct MTH3D_tdstVector_ stSinEffectAmp;
 
 #endif

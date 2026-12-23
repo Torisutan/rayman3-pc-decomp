@@ -14,6 +14,10 @@
 #include "ago.h"
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_string.h"
+#include "GLI.h"
+
+#define MAX_GAUGES 40
+#define MAX_ICONES 200
 
 #define Copy_a3f_Array(dest, src) \
 { \
@@ -263,6 +267,25 @@ void AGO_vDestroyAllParts(void)
         psrc++;
     }
     g_ulNumberOfAgos -= NumToSkip;
+}
+
+void __cdecl InitGauges(void)
+{
+    int i;
+    for (i = 0; i < MAX_GAUGES; i++)
+    {
+        g_TheGauges[i].Transparency = MTH_C_ZERO;
+        g_TheGauges[i].Position = MTH_C_ZERO;
+    }
+}
+
+void __cdecl InitIcones(void)
+{
+    int i;
+    for (i = 0 ; i < MAX_ICONES ; i++)
+    {
+        g_TheIcones[i].Transparency = MTH_C_ZERO;
+    }
 }
 
 void FUN_0049dde0(void)
@@ -1017,6 +1040,11 @@ void AGO_Define_OrthogonalVectorsV1Flat(struct MTH3D_tdstVector_* p_stDirection,
     p_stV1->xX = stV.xX;
     p_stV1->xY = stV.xY;
     p_stV1->xZ = stV.xZ;
+}
+
+void AGO_vTrianglesInit(void)
+{
+    g_NbAGO_Triangles = 0;
 }
 
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)

@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <io.h>
 #include "GAM.h"
 #include "MMG.h"
 
@@ -56,6 +58,11 @@ void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SA
 void FUN_00449970(struct SAV2_tdstElement_ *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
 {
     p_stElement->ucDataInformation = (unsigned char)((bStatic * 0x10) | (bSave * 0x30) | ucType);
+}
+
+unsigned char FUN_00449990(struct SAV2_tdstElement_ *p_stElement)
+{
+    return (unsigned char)(p_stElement->ucDataInformation & 0x20);
 }
 
 enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(enum tdeVariableType_ _eIAType)
@@ -183,6 +190,11 @@ void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
         SAV2_fn_vFreeAnElement(p_stElement);
 }
 
+void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
+{
+    SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
+}
+
 void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
 {
 
@@ -210,4 +222,13 @@ void FUN_0044b150(void)
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
     SAV2_g_hExistSaveOnDisk = NULL;
+}
+
+unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
+{
+    if (SAV2_g_hExistSaveOnDisk)
+    {
+        return FIL_fn_ulGetNumberOfFiles((struct FIL_tdstFileNameList_*)SAV2_g_hExistSaveOnDisk);
+    }
+    return 0;
 }

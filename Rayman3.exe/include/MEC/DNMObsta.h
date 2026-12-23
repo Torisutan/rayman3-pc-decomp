@@ -1,6 +1,39 @@
 #ifndef __MEC_DNMOBSTA_H__
 #define __MEC_DNMOBSTA_H__
 
+#include "MEC/MecMatCa.h"
+#include "MTH/MTH3d.h"
+
+struct GMT_tdstGameMaterial_;
+struct HIE_tdstSuperObject_;
+
+struct DNM_stMecObstacle {
+    float m_xRate;
+    struct MTH3D_tdstVector_ m_stNorm;
+    struct MTH3D_tdstVector_ m_stContact;
+    struct GMT_tdstGameMaterial_* hMyMaterial;
+    struct GMT_tdstGameMaterial_* hCollidedMaterial;
+    struct HIE_tdstSuperObject_* mp_stSupObj;
+    int m_eType;
+    short m_xMyEntity;
+    short m_xCollidedEntity;
+    struct MTH3D_tdstVector_ m_stTranslation;
+    struct MTH3D_tdstVector_ m_stZoneMove;
+    struct MTH3D_tdstVector_ m_stZonePosition;
+    float m_xZoneRadius;
+    struct DNM_stMecMatCharacteristics m_stProperties;
+    struct DNM_stMecMatCharacteristics m_stMyProperties;
+};
+
+struct DNM_stObstacle {
+    float m_xRate;
+    struct MTH3D_tdstVector_ m_stNorm;
+    struct MTH3D_tdstVector_ m_stContact;
+    struct GMT_tdstGameMaterial_* hMyMaterial;
+    struct GMT_tdstGameMaterial_* hCollidedMaterial;
+    struct HIE_tdstSuperObject_* mp_stSupObj;
+};
+
 #define DNM_M_ObstacleSetContact(_p_stObstacle,_p_stVector) MTH3D_M_vCopyVector(DNM_M_p_stObstacleGetContact(_p_stObstacle),_p_stVector)
 #define DNM_M_ObstacleSetNorm(_p_stObstacle,_p_stVector) MTH3D_M_vCopyVector(DNM_M_p_stObstacleGetNorm(_p_stObstacle),_p_stVector)
 #define DNM_M_eObstacleGetType(_p_stObstacle) ((_p_stObstacle)->m_eType)

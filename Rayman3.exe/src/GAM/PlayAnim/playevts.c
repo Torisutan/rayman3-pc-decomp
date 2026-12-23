@@ -15,6 +15,8 @@
 #include "HMU.h"
 
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
+
+unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
 struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
@@ -114,9 +116,24 @@ unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent)
     return _p_stEvent->p_stfEventInTBL->ucTypeOfEvent;
 }
 
+void *GAM_fn_p_xGetEventOfEvent(struct tdstEvent_ *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->p_xEvent;
+}
+
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucFirstCall;
+}
+
+unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucPeriod;
+}
+
+unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucPriority;
 }
 
 void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse)

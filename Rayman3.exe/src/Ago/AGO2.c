@@ -9,6 +9,7 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_string.h"
+#include "GLI.h"
 
 struct AGO2_WallExplosionPart_ {
     struct AGO_V4D_ Vertices[8];

@@ -1,6 +1,7 @@
 #ifndef __PLD_PLD_CALL_H__
 #define __PLD_PLD_CALL_H__
 
+#include "GAM/MainChar.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "MNC/load/loadarea.h"
 #include "SCT/Sector.h"
@@ -244,14 +245,6 @@ struct CINE_Manager_ {
     struct HIE_tdstSuperObject_* gp_stSPOHandleCamera;
 };
 
-struct FON_tdstGeneral_ {
-    unsigned int ulElapsedTime;
-    unsigned int hRandomHandle;
-    unsigned short uwNumberOfLanguages;
-    struct stLanguage_* d_sLanguageArray;
-    struct stLanguage_* p_stCommonLanguage;
-};
-
 struct VID_tdstNextVideoToPlay_ {
     unsigned char ucVideoNumber;
     unsigned char bCanBeInterrupt;
@@ -264,24 +257,10 @@ struct _tdstFixInfo {
     int a20_stObjects[20];
 };
 
-struct stLanguage_ {
-    int d_pTextsArray;
-    unsigned short uwMaxNumberOfTexts;
-    unsigned short uwNumberOfTexts;
-};
-
-struct tdstLanguageStructure_ {
-    char szLanguageCode[20];
-    char szLanguageText[20];
-};
-
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern int g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
-extern struct FON_tdstGeneral_ FON_g_stGeneral;
 extern int SECT_hNewFatherSector;
-extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
-extern int gp_stLight;
 extern int gp_stNewActualWorld;
 extern int gp_stNewDynamicWorld;
 extern int gp_stNewInactiveDynamicWorld;
@@ -339,7 +318,6 @@ extern int gs_lNumberOfTextureToCreate;
 int SND_fn_iGetNbMusicMarkerSlots(void);
 int __stdcall SND_fn_bLoadBank(char* pch_NameWithoutExt);
 int __stdcall SND_fn_bUnloadBank(char* pIdStr);
-void GLI_TEX_vKillMemoryChannel(unsigned char ucCurrentChannel);
 struct _SND_tdstBlockEvent* __stdcall SND_fn_pstGetBlockEventFromId(unsigned int u32_EvtId);
 void GLI_HysteresisLevelStart(char* szLevelName);
 extern void PS2_fn_vLeaveGLCriticalSection(void);
@@ -368,7 +346,6 @@ void PLD_vClearCop0Register24Plain(void);
 void PLD_vClearCop0Register24Sched(void);
 void PS2_fn_vEnterGLCriticalSection(void);
 int __stdcall SND_fn_bDesInitDataLoadSnd(void);
-int __stdcall SND_fn_bInitDataLoadSnd(char* szName);
 void __stdcall SND_fn_vFinishLoad(char* pIdStr);
 void SND_fn_vStartLoad(void);
 void SetAllocMode(int Mode);

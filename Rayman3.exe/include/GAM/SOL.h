@@ -36,7 +36,6 @@ struct tdstSuperObjectLinks_ {
     enum tdeSOL_ObjPersistence_* ePersistenceOfLinkedObj;
 };
 
-extern int HIE_gs_lCurrentFrame;
 extern unsigned int g_bNoInterpolationForThisSPOMove;
 extern int GAM_a_hSolTableOfMovedOnesInTrame[150];
 extern struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[150];

@@ -17,6 +17,7 @@
 #include "SPO.h"
 #include "PLD.h"
 #include "LST.h"
+#include "SND.h"
 
 typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
@@ -377,6 +378,14 @@ void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO)
     SECT_fn_cSetWantedActivity(hSectorSO, 1);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
         SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 1);
+}
+
+void FUN_00452a70(void)
+{
+    struct HIE_tdstSuperObject_ *p_stNode;
+
+    for (p_stNode = SECT_fn_hGetActiveSectorListHead(); p_stNode; p_stNode = SECT_fn_hResolveSectorNextActivity(p_stNode))
+        ;
 }
 
 void GAM_fn_vUpdateDynamicHierarchy_New(unsigned char _bIsAnInit)

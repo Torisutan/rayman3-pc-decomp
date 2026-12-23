@@ -12,6 +12,8 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
+ACP_tdxHandleOfObject GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+
 void GEO_xComputeNormalWeightedBySurf(
     struct MTH3D_tdstVector_ *p_stPResult,
     struct MTH3D_tdstVector_ *p_stPA,
@@ -24,6 +26,15 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_M_vSubVector(&stEdgeAC, p_stPC, p_stPA);
 
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
+}
+
+void GEO_vCreateGeometricObject(
+    ACP_tdxHandleOfObject *p_hObject,
+    ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    *p_hObject = GEO_hAllocGeometricObject(xNbPoints, xNbElements);
+    GEO_vInitGeometricObject((struct GEO_tdstGeometricObject_ *)*p_hObject, xNbPoints, xNbElements);
+    (*p_hObject)->xNbEdges = 0;
 }
 
 void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)

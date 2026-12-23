@@ -1,5 +1,6 @@
 
 #define __ERROR_STRINGS__
+#include <string.h>
 #include "ERM.h"
 #include "IPT.h"
 #include "IPT/ErrIPT.h"

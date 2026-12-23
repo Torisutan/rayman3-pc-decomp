@@ -1,0 +1,33 @@
+#ifndef __MEC_DNMMTH_H__
+#define __MEC_DNMMTH_H__
+
+#include "MTH/MTH3d.h"
+
+struct MTH3D_tdstVector_;
+
+struct MTH_stRotation {
+    float m_xAngle;
+    struct MTH3D_tdstVector_ m_stAxis;
+};
+
+struct MTH_stMove {
+    struct MTH3D_tdstVector_ m_stLinear;
+    struct MTH_stRotation m_stAngular;
+};
+
+struct MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(struct MTH_stRotation* _p_stResult, struct MTH3D_tdstVector_* _p_stSrcUnitVector, struct MTH3D_tdstVector_* _p_stImaUnitVector);
+struct MTH3D_tdstVector_* MTH_p_stRotationMulVector(struct MTH_stRotation* _p_stRotation, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stResult);
+void MTH_fn_vVectorPlaneProjection(struct MTH3D_tdstVector_* _p_stResult, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stPlaneNorm, struct MTH3D_tdstVector_* _p_stProjDirection);
+
+#define MTH_M_p_stRotationGetAxis(_p_stRotation) (&(_p_stRotation)->m_stAxis)
+#define MTH_M_xRotationGetAngle(_p_stRotation) ((_p_stRotation)->m_xAngle)
+
+__inline float MTH3D_xDotProductVector(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+{
+    float xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;
+    xBX = _p_stB->xX; xAX = _p_stA->xX; xBY = _p_stB->xY; xAY = _p_stA->xY; xBZ = _p_stB->xZ; xAZ = _p_stA->xZ;
+    xResult = xAX * xBX + xAY * xBY + xAZ * xBZ;
+    return xResult;
+}
+
+#endif

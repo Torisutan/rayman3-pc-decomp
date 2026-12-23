@@ -2,14 +2,15 @@
 #define __SCT_SECTOR_H__
 
 #include "AI/AIBase/AI_Struc.h"
-#include "AI/AIBase/ActTable.h"
 #include "AI/AIBase/DsgMem.h"
 #include "AI/AIBase/StrIntel.h"
+#include "AI/AIBase/WPWayPt.h"
 #include "AI/AIBase/WParc.h"
 #include "AI/AIBase/WPgraphe.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
 #include "COL/OctreeGO.h"
+#include "GAM/Actions/Brain.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/MSSound.h"
@@ -18,50 +19,51 @@
 #include "GAM/Actions/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/Actions/cineinfo.h"
-#include "GAM/GameEng.h"
-#include "GAM/ObjsTbls.h"
+#include "GAM/Family.h"
+#include "GAM/Micros.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/SOL.h"
-#include "GAM/STRUCTUR/Specif/Elem_3d.h"
-#include "GAM/State.h"
+#include "GAM/STRUCTUR/Anim_s.h"
+#include "GAM/STRUCTUR/ObjsTbls.h"
+#include "GAM/STRUCTUR/State.h"
+#include "GEO/Element.h"
 #include "GEO/GEO_Ed/GeoObjEd.h"
 #include "GEO/GeoObj.h"
-#include "GMT/GmtFunc.h"
+#include "GMT/GmtProto.h"
 #include "IPO/IPO_RLI.h"
 #include "IPT/IPT_Str.h"
 #include "LST/LstDef2.h"
-#include "MEC/DNMMTH.h"
-#include "MEC/MECBase.h"
+#include "MEC/DNMRepor.h"
+#include "MEC/MecBase.h"
+#include "MEC/dnmdynam.h"
 #include "MOR/specif/morph.h"
-#include "PO/Specif/PhObjs.h"
-#include "SCT/Sectdraw.h"
-#include "SCT/Sectmir.h"
+#include "PCS/PCS_Str.h"
+#include "PO/POStruc.h"
 #include "SPO/HieDef.h"
-#include "SPO/HieDraw.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "GLI/Specif/VisuS_st.h"
 #include "GLI/Specif/cache.h"
+#include "GLI/Specif/light_st.h"
+#include "GLI/Specif/mater_st.h"
 
+struct CINE_tdstChannelLink_;
+struct COL_tdstBoundingSphere_;
 struct COL_tdstCollideObject_;
 struct GEO_tdstGeometricObject_;
 struct GLI_tdstLight_;
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
-struct GMT_tdstGameMaterial_;
-struct HIE_tdstSuperObject_;
+struct IPO_tdstInstanciatedPhysicalObject_;
 struct MAT_tdstTransformation_;
-struct MOR_stMorphObject_;
-struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
-struct SCT_tdstListOfSoundEvent_;
-struct SECT_tdstListOfSOSectorsInActivityInteraction_;
-struct SECT_tdstListOfSOSectorsInGraphicInteraction_;
-struct SECT_tdstListOfStaticLights_;
+struct PO_tdstPhysicalObject_;
+struct tdstAnim3d_;
 struct tdstBrain_;
 struct tdstCineinfo_;
 struct tdstCollSet_;
 struct tdstComport_;
+struct tdstCouple_;
 struct tdstDynam_;
-struct tdstElement3d_;
 struct tdstFamilyList_;
 struct tdstMSLight_;
 struct tdstMSSound_;
@@ -75,14 +77,6 @@ typedef union {
     struct MTH3D_tdstVector_ v;
     unsigned int i[3];
 } SECT_tduVectorWords_;
-
-struct CINE_tdstChannelLink_ {
-    struct HIE_tdstSuperObject_* hSPOLinked;
-    int lIndexOfChannel;
-    struct CINE_tdstChannelLink_* hNextBrotherDyn;
-    struct CINE_tdstChannelLink_* hPrevBrotherDyn;
-    struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn* hFatherDyn;
-};
 
 struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
     struct CINE_tdstChannelLink_* hFirstElementDyn;
@@ -162,84 +156,52 @@ struct CINE_tdstCine_ {
     char szName[255];
 };
 
-struct DNM_stDynamicsAdvancedBlock {
-    float m_xInertiaX;
-    float m_xInertiaY;
-    float m_xInertiaZ;
-    float m_xStreamPrority;
-    float m_xStreamFactor;
-    float m_xSlideFactorX;
-    float m_xSlideFactorY;
-    float m_xSlideFactorZ;
-    float m_xPreviousSlide;
-    struct MTH3D_tdstVector_ m_stMaxSpeed;
-    struct MTH3D_tdstVector_ m_stStreamSpeed;
-    struct MTH3D_tdstVector_ m_stAddSpeed;
-    struct MTH3D_tdstVector_ m_stLimit;
-    struct MTH3D_tdstVector_ m_stCollisionTranslation;
-    struct MTH3D_tdstVector_ m_stInertiaTranslation;
-    struct MTH3D_tdstVector_ m_stGroundNormal;
-    struct MTH3D_tdstVector_ m_stWallNormal;
-    char m_cCollideCounter;
-};
-
-struct DNM_stDynamics {
-    struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-    struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
-    struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
-};
-
-struct DNM_stMecMatCharacteristics {
-    float m_xSlide;
-    float m_xRebound;
-};
-
-struct DNM_stMecObstacle {
-    float m_xRate;
-    struct MTH3D_tdstVector_ m_stNorm;
-    struct MTH3D_tdstVector_ m_stContact;
-    struct GMT_tdstGameMaterial_* hMyMaterial;
-    struct GMT_tdstGameMaterial_* hCollidedMaterial;
-    struct HIE_tdstSuperObject_* mp_stSupObj;
-    int m_eType;
-    short m_xMyEntity;
-    short m_xCollidedEntity;
-    struct MTH3D_tdstVector_ m_stTranslation;
-    struct MTH3D_tdstVector_ m_stZoneMove;
-    struct MTH3D_tdstVector_ m_stZonePosition;
-    float m_xZoneRadius;
-    struct DNM_stMecMatCharacteristics m_stProperties;
-    struct DNM_stMecMatCharacteristics m_stMyProperties;
-};
-
-struct DNM_stObstacle {
-    float m_xRate;
-    struct MTH3D_tdstVector_ m_stNorm;
-    struct MTH3D_tdstVector_ m_stContact;
-    struct GMT_tdstGameMaterial_* hMyMaterial;
-    struct GMT_tdstGameMaterial_* hCollidedMaterial;
-    struct HIE_tdstSuperObject_* mp_stSupObj;
-};
-
-struct DNM_stReport {
-    unsigned int m_ulPrevSurfaceState;
-    unsigned int m_ulCurrSurfaceState;
-    struct DNM_stObstacle m_stObstacle;
-    struct DNM_stObstacle m_stGround;
-    struct DNM_stObstacle m_stWall;
-    struct DNM_stObstacle m_stCharacter;
-    struct DNM_stObstacle m_stWater;
-    struct DNM_stObstacle m_stCeil;
-    struct MTH_stMove m_stAbsolutePrevSpeed;
-    struct MTH_stMove m_stAbsoluteCurrSpeed;
-    struct MTH_stMove m_stAbsolutePrevPosition;
-    struct MTH_stMove m_stAbsoluteCurrPosition;
-    char m_cBitField;
-};
-
-union GEO_tduVSObject_ {
+struct HIE_tdstModifierObject_ {
     struct GEO_tdstGeometricObject_* p_stGeometricObject;
-    struct MOR_stMorphObject_* p_stMorphObject;
+    int lMulIntensity;
+    int lAddIntensity;
+};
+
+union HIE_tduLinkedObject_ {
+    float xFloat;
+    struct HIE_tdstSuperObject_* p_stSuperObject;
+    struct GEO_tdstGeometricObject_* p_stGeometricObject;
+    struct PO_tdstPhysicalObject_* p_stPhysicalObject;
+    struct IPO_tdstInstanciatedPhysicalObject_* p_stInstanciatedPhysicalObject;
+    struct SECT_tdstSector_* p_stSector;
+    struct tdstEngineObject_* p_stCharacter;
+    struct GLI_tdstLight_* p_stLight;
+    struct HIE_tdstModifierObject_* p_stModifierObject;
+    int p_Void;
+};
+
+struct HIE_tdstSuperObject_ {
+    unsigned int ulTypeOfLinkedObject;
+    union HIE_tduLinkedObject_ hLinkedObject;
+    struct HIE_tdstSuperObject_* hFirstElementDyn;
+    struct HIE_tdstSuperObject_* hLastElementDyn;
+    int lNumberOfElementsDyn;
+    struct HIE_tdstSuperObject_* hNextBrotherDyn;
+    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
+    struct HIE_tdstSuperObject_* hFatherDyn;
+    struct MAT_tdstTransformation_* hLocalMatrix;
+    struct MAT_tdstTransformation_* hGlobalMatrix;
+    int lLastComputeFrame;
+    int lDrawModeMask;
+    unsigned int ulFlags;
+    struct COL_tdstBoundingSphere_* hVisualBoundingVolume;
+    struct COL_tdstBoundingSphere_* hCollideBoundingVolume;
+    struct MTH3D_tdstVector_ stSemiLookAtVector;
+    float fTransparenceLevel;
+    unsigned int ulOutlineColor;
+    int lDisplayPrioriry;
+    int lIL_Status;
+    struct MTH3D_tdstVector_ stIL_AmbientColor;
+    struct MTH3D_tdstVector_ stIL_ParallelDirection;
+    struct MTH3D_tdstVector_ stIL_ParallelColor;
+    unsigned char ucSuperImposedOnWhichViewport;
+    unsigned char bIsSPO;
+    unsigned char xTransition;
 };
 
 struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
@@ -320,6 +282,12 @@ struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
     int lNumberOfElementsDyn;
 };
 
+struct SCT_tdstListOfSoundEvent_ {
+    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    union _SND_tduRefEvt uSoundEvent;
+    struct SCT_tdstListOfSoundEvent_* hNextBrotherSLk;
+};
+
 struct SECT_tdstListOfDNMLights_ {
     struct GLI_tdstLight_* hDNMLights;
     struct SECT_tdstListOfDNMLights_* hNextBrotherDyn;
@@ -334,9 +302,32 @@ struct SECT_tdstListOfSOCharacters_ {
     struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn* hFatherDyn;
 };
 
+struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
+    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNextBrotherSLk;
+};
+
 struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
     struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hNextBrotherSLk;
+};
+
+struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
+    short wLevelOfDetail;
+    char cDisplayMode;
+    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
+};
+
+struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
+    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    int lVolume;
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
+};
+
+struct SECT_tdstListOfStaticLights_ {
+    struct GLI_tdstLight_* hStaticLights;
+    struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;
 };
 
 struct SECT_tdstSector_ {
@@ -365,37 +356,6 @@ struct SECT_tdstSector_ {
     unsigned char ucInList;
     int xTransition;
     union _SND_tduRefEvt hTransitionSoundEvent;
-};
-
-struct stMorphData {
-    unsigned short uwChannelNumber;
-    unsigned short uwFrameNumber;
-    unsigned char ucNbTarget;
-    unsigned char ucAlign[3];
-    short a_xIndexTargetMT[10];
-    unsigned char a_ucMorphingAmountMT[10];
-};
-
-struct tdstPLA_Deformation_ {
-    unsigned int ulNbOfDeformationLinks;
-    struct tdstPLA_DeformationLink_* d_stDeformationLinks;
-};
-
-struct tdstPLA_Hierarchy_ {
-    unsigned int ulNbOfCouples;
-    struct tdstCouple_* d_stCouples;
-};
-
-struct tdstFrame3d_ {
-    struct tdstElement3d_* p_stArrayOfElts3d;
-    struct MTH3D_tdstMatrix_* p_stAngularSpeedMatrix;
-    struct MTH3D_tdstVector_* p_stLinearSpeedVector;
-    struct tdstPLA_Hierarchy_ stHierarchy;
-    struct tdstPLA_Deformation_ stDeformation;
-    struct tdstAnim3d_* p_stAnim;
-    unsigned short uwFrameNumber;
-    unsigned char ucMatrixUpdated;
-    unsigned char ucCacheEntry;
 };
 
 struct tdst3dData_ {
@@ -478,29 +438,22 @@ struct tdstAChannel_ {
     unsigned char bActiveChannel;
 };
 
-struct tdstAnim3d_ {
-    unsigned short uwNumberOfFrames;
-    unsigned char ucFrameRate;
-    unsigned char ucMaxNumberOfElements;
-    struct tdstEvent_* d_stAnimEvent;
-    struct stMorphData* d_stMorphDataArray;
-    unsigned short uwNumOfA3dGENERAL;
-    unsigned char ucNumberOfEvents;
-    unsigned char ucFlagMergeAnim;
-};
-
 struct tdstCollideZdxList_ {
     struct tdstCollideZdxList_* hNextBrotherSLk;
     struct COL_tdstCollideObject_* hGeoObj;
 };
 
-struct tdstCouple_ {
-    unsigned short wChild;
-    unsigned short wFather;
-};
-
 struct tdstCsaList_ {
     struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt hZoneSetEncapsulationList;
+};
+
+struct tdstElement3d_ {
+    unsigned short wElement : 15;
+    unsigned short bf1ActiveStatus : 1;
+    unsigned char ucChannelNumber;
+    unsigned char eTypeOfElement;
+    unsigned char ucTransparency;
+    unsigned char ucAnimLevel;
 };
 
 struct tdstEngineObject_ {
@@ -517,43 +470,12 @@ struct tdstEngineObject_ {
     struct tdstMSSound_* h_MSSound;
 };
 
-struct tdstEventInTable_ {
-    int p_xEvent;
-    unsigned char ucTypeOfEvent;
-    unsigned char ucPriority;
-    unsigned char ucFirstCall;
-    unsigned char ucPeriod;
-    unsigned int u32SemaphoreId;
-};
-
-struct tdstEvent_ {
-    struct tdstEventInTable_* p_stfEventInTBL;
-    unsigned short usEventNumberInTBL;
-    unsigned short uwFrameNumber;
-    unsigned short uwChannelNumber;
-    unsigned short uwIsLocalized;
-};
-
 struct tdstMorphChannelList_ {
     struct tdstMorphChannelList_* hNextBrotherDyn;
     struct tdstMorphChannelList_* hPrevBrotherDyn;
     struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hFatherDyn;
     unsigned short uwChannelNumber;
     short MorphListIndex;
-};
-
-struct tdstPLA_DeformationLink_ {
-    unsigned short wChannel1;
-    unsigned short wBorder1;
-    unsigned short wChannel2;
-    unsigned short wBorder2;
-};
-
-struct tdstPhysicalCollSet_ {
-    struct COL_tdstCollideObject_* hZdm;
-    struct COL_tdstCollideObject_* hZdd;
-    struct COL_tdstCollideObject_* hZde;
-    struct COL_tdstCollideObject_* hZdr;
 };
 
 struct tdstStandardGame_ {
@@ -624,29 +546,16 @@ struct tdstZoneSetList_ {
 };
 
 void SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_* hMatrixOfCamera, struct MAT_tdstTransformation_* hMatrixOfSymCamera, struct MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, struct MTH3D_tdstVector_* pstGlobalNormalOfMirror, struct MTH3D_tdstVector_* pstGlobalPointOfMirror);
-void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, struct HIE_tdstSuperObject_** _p_hSectorSOWhereIWas);
-int SECT_fn_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector);
 int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject);
 int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject);
-ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector);
 int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity);
 struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
-struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void);
-struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSuperObject_* SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition);
 struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject);
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector_* _hSector);
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(struct SECT_tdstSector_* _hSector);
 void SECT_fn_vAddHeadCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfDNMLights_* hNode);
-void SECT_fn_vGetMaxPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint);
 void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot);
-void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode);
-void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject);
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights);
-char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector);
-float fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector);
 
 static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
 {

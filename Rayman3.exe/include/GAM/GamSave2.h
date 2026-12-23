@@ -74,29 +74,6 @@ struct SAV2_tdstList_ {
     struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn SAV2_ListAnchor;
 };
 
-struct tdstSaveGameSlot_ {
-    unsigned int ulDate;
-    char szNewSlotName[2];
-    char szOldSlotName[2];
-};
-
-struct tdstGameOptions_ {
-    char szDefaultFileName[256];
-    char szCurrentFileName[256];
-    struct tdstSaveGameSlot_ a_stSaveGameSlots[1];
-    unsigned int ulNbOfSlots;
-    unsigned int ulCurrentSlot;
-    unsigned int ulDetails;
-    unsigned int ulScreenSize;
-    unsigned int ulPal60;
-    unsigned int ulScreenSizeLoad;
-    int s32VolumeSound;
-    int s32VolumeVoice;
-    int s32VolumeMusic;
-    int s32VolumeAmbiance;
-    int s32VolumeMenu;
-};
-
 extern unsigned char SAV2_g_ulSizeByType[7];
 extern unsigned char g_ucSAV2ModuleId;
 extern float GLI_g_ScreenPos_DX;
@@ -109,7 +86,6 @@ extern struct SAV2_tdstList_ SAV2_g_stList;
 extern int g_RevisitIndEnvironementFromWhereWeCome;
 extern unsigned int g_UserWarnedAboutAutoSave;
 extern unsigned int g_aForKeyAlgo[4];
-extern struct tdstGameOptions_ g_stGameOptions;
 
 int strcasecmp(const char* s1, const char* s2);
 char* Strchr(char* p_cString, int cChar);

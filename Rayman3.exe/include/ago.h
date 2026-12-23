@@ -4,6 +4,7 @@
 #include "ago/AGO.h"
 #include "ago/AGO2.h"
 #include "ago/AGO2_Mem.h"
+#include "ago/AGO_pub.h"
 #include "ago/Tobies.h"
 
 extern int AGO_g_DisplayingAuraCharacter;

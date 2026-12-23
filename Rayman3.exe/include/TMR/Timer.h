@@ -23,7 +23,6 @@ extern short TimerLibOk;
 extern struct _tdstTimer a_stTimerTab[16];
 extern unsigned char g_ucTmrModuleId;
 
-void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent);
 short __stdcall TMR_fn_wCreateTimer(short wTimerType);
 short __stdcall TMR_fn_wReadTimer(short wTimerHandle, struct _stTimerCount* p_stTimerCount);
 short __stdcall TMR_fn_wResetTimer(short wTimerHandle);

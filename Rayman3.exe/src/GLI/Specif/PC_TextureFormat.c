@@ -1,48 +1,50 @@
 #include "GLI.h"
+#include <windows.h>
 #include <stddef.h>
 #include "MTH.h"
+#include "GLI/Specif/cache.h"
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
-struct GLI_tdstTexture_
+long __cdecl FUN_00485890(struct GLI_tdstTexture_ *p_stTexture)
 {
-    int            bIsAvailable;
-    unsigned char  ucIsLoaded;
-    unsigned char  ucUnknown5;
-    unsigned char  ucUnknown6;
+    return p_stTexture->uwRealHeight;
+}
 
-    void          *p_vBitMap;
-    void          *p_vColorTable;
+long __cdecl FUN_004858a0(struct GLI_tdstTexture_ *p_stTexture)
+{
+    return p_stTexture->uwRealWidth;
+}
 
-    void          *p_stSpecParam;
+void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX, BOOL bTilingY)
+{
+    p_stTexture->ucCyclingMode &= ~3;
+    if (bTilingX)
+    {
+        if (bTilingY)
+            p_stTexture->ucCyclingMode |= 3;
+        else
+            p_stTexture->ucCyclingMode |= 1;
+    }
+    else
+    {
+        if (bTilingY)
+            p_stTexture->ucCyclingMode |= 2;
+        else
+            p_stTexture->ucCyclingMode |= 0;
+    }
+}
 
-    unsigned long  ulTextureCaps;
+void __cdecl FUN_00485920(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
+{
+    p_stTexture->ucUnknown5 = ucValue;
+}
 
-    unsigned short uwHeight;
-    unsigned short uwWidth;
-
-    unsigned short uwRealHeight;
-    unsigned short uwRealWidth;
-
-    MTH_tdxReal    xAddU;
-    MTH_tdxReal    xAddV;
-    int            lIncrementIsEnable;
-
-    unsigned long  ulChromakeyColorRGBA;
-    unsigned long  ulBlendColorRGBA;
-
-    long           lNumberOfLod;
-    unsigned long  ulCompressionCounter;
-    unsigned long  ulTypeOfCompression;
-    unsigned long  ulTypeOfMipMapping;
-    struct GLI_tdstTexture_ *p_TextureOfSubstitution;
-
-    unsigned char  ucBilinearMode;
-    unsigned char  ucCyclingMode;
-
-    char           szFileName[128];
-};
+void __cdecl FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
+{
+    p_stTexture->ucUnknown6 = ucValue;
+}
 
 void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {

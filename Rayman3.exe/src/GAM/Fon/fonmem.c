@@ -1,8 +1,8 @@
 #include <stddef.h>
 #include "AI.h"
 #include "GAM.h"
-#include "PLD.h"
 #include "RND.h"
+#include "GAM/locale/fonfont.h"
 
 void FON_fn_vInitFonts(void)
 {

@@ -1,7 +1,7 @@
 #ifndef __AI_AIBASE_AI_PROTO_H__
 #define __AI_AIBASE_AI_PROTO_H__
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 #include "acp_base.h"
 
 struct AI_tdstMind_;
@@ -20,5 +20,6 @@ void fn_vReinitAIWithFlags(struct AI_tdstMind_* p_stMind, enum tdeObjectTreeInit
 void fn_vReinitDesignerVariablesWithFlags(struct AI_tdstMind_* p_stMind, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vSecondPassOfMindLoading(void);
 void fn_vSimulateMindAllocationFromAnotherMind(struct AI_tdstMind_* p_stMindSrc, struct AI_tdstMind_* p_stMindDst);
+void fn_vTestUnusedComport(void);
 
 #endif

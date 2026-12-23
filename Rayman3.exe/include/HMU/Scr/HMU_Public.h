@@ -23,7 +23,6 @@ struct HMU_tdstMemoryStructure_ {
     unsigned int u32NumberOfAllocation[9];
 };
 
-extern int g_a_p_stMmgModuleBlocksInfo[255];
 extern unsigned char g_ucHMUModuleId;
 extern struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;
 

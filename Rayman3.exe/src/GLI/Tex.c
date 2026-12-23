@@ -1,47 +1,15 @@
+#include <string.h>
 #include "GLI.h"
 #include "MTH.h"
+#include "GLI/Specif/cache.h"
+#include "HMU.h"
 
-struct GLI_tdstTexture_
-{
-    int            bIsAvailable;
-    unsigned char  ucIsLoaded;
-    unsigned char  ucUnknown5;
-    unsigned char  ucUnknown6;
+unsigned long         GLI_gsCurrentMemoryChannel;
+void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
+struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 
-    void          *p_vBitMap;
-    void          *p_vColorTable;
-
-    void          *p_stSpecParam;
-
-    unsigned long  ulTextureCaps;
-
-    unsigned short uwHeight;
-    unsigned short uwWidth;
-
-    unsigned short uwRealHeight;
-    unsigned short uwRealWidth;
-
-    MTH_tdxReal    xAddU;
-    MTH_tdxReal    xAddV;
-    int            lIncrementIsEnable;
-
-    unsigned long  ulChromakeyColorRGBA;
-    unsigned long  ulBlendColorRGBA;
-
-    long           lNumberOfLod;
-    unsigned long  ulCompressionCounter;
-    unsigned long  ulTypeOfCompression;
-    unsigned long  ulTypeOfMipMapping;
-    struct GLI_tdstTexture_ *p_TextureOfSubstitution;
-
-    unsigned char  ucBilinearMode;
-    unsigned char  ucCyclingMode;
-
-    char           szFileName[128];
-};
 void FUN_00471aa0(long lNumber, long lTextureMode, int bReload);
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
-long __cdecl GLI_lGetTextureMode(void);
 
 long g_lTextureMode = 6;
 
@@ -63,6 +31,16 @@ void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
         g_lTextureMode = 5;
     else
         g_lTextureMode = 6;
+}
+
+long __cdecl GLI_lGetTextureMode(void)
+{
+    return g_lTextureMode;
+}
+
+void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
+{
+    GLI_gsCurrentMemoryChannel = ucChannel;
 }
 
 long __cdecl GLI_lGetLog2n(long lSize)
@@ -92,6 +70,11 @@ long __cdecl GLI_lGetLog2n(long lSize)
     if (lSize > 0x4)
         return 2;
     return (lSize > 2);
+}
+
+void __cdecl GLI_fn_vCloseBigFileTextures(void)
+{
+    FIL_fn_vCloseConcatFile(&GLI_g_hConcatTexturesFile);
 }
 
 void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture)

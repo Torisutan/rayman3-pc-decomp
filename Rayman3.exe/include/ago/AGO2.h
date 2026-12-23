@@ -48,7 +48,6 @@ struct AGO2_Part_ {
     struct AGO_V4D_ Vector4;
 };
 
-extern float g_fTimeDifference;
 extern unsigned int AGO2_g_NbWalls;
 extern unsigned int AGO2_g_Walls[10];
 extern struct AGO_V4D_ AGO_g_BeeTargetPosition;
@@ -136,6 +135,5 @@ void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
 float PS2_dl_cosf(float val);
 float PS2_dl_sinf(float val);
 extern int printf(const char*, ...);
-void GLI_vSetGlobalAlpha(float Alpha);
 
 #endif

@@ -1,12 +1,16 @@
 #include <string.h>
 #include "AI.h"
-#include "GAM.h"
-#include "MAT.h"
 #include "MTH.h"
+#include "GAM.h"
 #include "GEO.h"
+#include "MAT.h"
+#include "GLD.h"
+#include "GLI.h"
 #include "IPO.h"
 #include "MEC.h"
 #include "PO.h"
+#include "GLI/Specif/VisuS_st.h"
+#include "GLI/Specif/light_st.h"
 #include "SCT.h"
 #include "SPO.h"
 

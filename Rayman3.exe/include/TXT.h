@@ -4,7 +4,7 @@
 #include "TXT/DisplayText.h"
 #include "TXT/StructForFonts.h"
 
-#include "AI/AIGame/Procedur.h"
+#include "GEO/color.h"
 
 extern struct GEO_tdstColor_ g_stCurrentColor;
 

@@ -9,6 +9,7 @@
 #include "SPO/HieMtStk.h"
 #include "SPO/HiePick.h"
 #include "SPO/HieSpObj.h"
+#include "SPO/Specif/HieFunc.h"
 #include "SPO/Specif/HiePcDrw.h"
 
 #include "MAT/matsprot.h"

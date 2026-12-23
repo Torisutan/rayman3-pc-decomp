@@ -46,7 +46,6 @@ extern float LUM_g_fSquaredDistance;
 extern int LUM_g_pMaterial;
 extern unsigned int SCT_g_DrawingMirrored;
 extern float g_AGO_AnimTimeLag;
-extern float g_AGO_AnimTimeScale;
 extern int g_AGO_MustReinitStaticVars;
 extern unsigned int g_AGO_NbEngineFramesSinceStart;
 extern int g_AGO_PloufMaterial;
@@ -61,8 +60,6 @@ extern unsigned char g_bOneShotAnim;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bUsingMapMondeAGOs;
 extern float g_fNextPlouf;
-extern float g_ffFrameTime;
-extern float g_ffLastFrameTime;
 extern int g_pHeatSFXMaterial;
 extern unsigned char g_ucCurrentViewport;
 extern unsigned int g_ulNumberOfAgos;
@@ -78,7 +75,6 @@ void AGO_Define_OrthogonalVectors(struct MTH3D_tdstVector_* p_stDirection, struc
 void AGO_Define_OrthogonalVectorsV1Flat(struct MTH3D_tdstVector_* p_stDirection, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2);
 void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_* p_stVpt);
 int AGO_ulGetElderOne(void);
-void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void AGO_vClearCop0Register24(void);
 void AGO_vClearUnwanted110AGOsForDemos(void);
@@ -86,14 +82,10 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_*
 struct AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, float* parm_a3_fDirection, float TimeLimit, float fScaleX, float fScaleY, void* pVisualMaterial);
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter);
 void AGO_vDestroyAllParts(void);
-void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt);
 void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_* p_stVpt);
 void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_* p_stVpt);
-void AGO_vInit(void);
-void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO_vProcessAllPartsREAL(struct GLD_tdstViewportAttributes_* _p_stViewport);
-void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO_vReDisplayAllParts(struct GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO_vReDisplayAllPartsREAL(struct GLD_tdstViewportAttributes_* _p_stViewport);
 void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2);
@@ -146,6 +138,5 @@ unsigned int LUM_TestPosition(float* pPosition);
 extern void PS2GL_SetDestinationFrame(unsigned int ulFrame);
 extern void ProcessOldMovieEffect(void);
 void GLI_vEndWorldSprites(void);
-float GLI_vGetGlobalAlpha(void);
 
 #endif

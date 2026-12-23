@@ -4,6 +4,7 @@
 #include "MAT.h"
 #include "MTH.h"
 #include "GEO.h"
+#include "GLI.h"
 #include "IPT.h"
 
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneNear;

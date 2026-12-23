@@ -1,5 +1,5 @@
 #include "AI.h"
-#include "IPT.h"
+#include "SCT.h"
 
 struct tdstProcedureEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stProcedureFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);

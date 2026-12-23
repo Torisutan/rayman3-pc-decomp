@@ -14,6 +14,11 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "Tmr/Specif/TimerPrv.h"
+
+short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
+
+extern unsigned long GLI_g_ulFrameLength;
 
 void fn_vReinitEngineClock(void)
 {
@@ -28,6 +33,14 @@ void fn_vFirstInitEngineClock(void)
     g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
     ulTimerFreq        = fn_ulTimerTickPerSecond(1);
     g_stEngineStructure.stEngineTimer.ulTickPerMS = ulTimerFreq / 1000;
+}
+
+void __cdecl fn_vInitFrameLenght(void)
+{
+    MTH_tdxReal xTicks;
+
+    xTicks = (MTH_tdxReal)GLI_g_ulFrameLength;
+    g_stEngineStructure.stEngineTimer.xFrameLength = xTicks / (MTH_tdxReal)fn_ulTimerTickPerSecond(1);
 }
 
 void fn_vStartEngineClock(void)
@@ -48,6 +61,11 @@ void fn_vStartEngineClock(void)
     g_stEngineStructure.stEngineTimer.a_ulCounter[0] = 1;
     for (i = 1; i < C_NumberOfCounter; i++)
         g_stEngineStructure.stEngineTimer.a_ulCounter[i] = 0;
+}
+
+void fn_vStopEngineClock(void)
+{
+    TMR_fn_wStopTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
 }
 
 void fn_vLoadEngineClock(void)

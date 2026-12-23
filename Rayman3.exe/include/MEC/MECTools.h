@@ -5,8 +5,7 @@
 #include <math.h>
 
 #include "COL/CollGOCo.h"
-#include "MEC/DNMDynam.h"
-#include "MEC/DNMObsta.h"
+#include "MEC/hIdCard.h"
 #include "SCT/Sector.h"
 
 struct DNM_stDynamics;
@@ -37,7 +36,6 @@ struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_*
 struct DNM_stMecObstacle* MEC_fn_pSelectGround(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct MTH3D_tdstVector_* p_stTangentMove, unsigned char* bFirstGround);
 void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);
 void MEC_fn_vAdjustSpeed(struct DNM_stDynamics* p_stDynamic, float xDT);
-ACP_tdxBool MEC_fn_vBasePlatformManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj);
 void MEC_fn_vComputeCollisionTranslation(int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct MTH3D_tdstVector_* p_stMove);
 void MEC_fn_vComputeInertiaTranslation(struct DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vComputeSpeed(struct DNM_stDynamics* p_stDynamic, float xDT);
@@ -60,12 +58,12 @@ void MEC_fn_vSetInitialFrameTranslation(struct DNM_stDynamics* p_stDynamic, stru
 void MEC_fn_vSlowMode(struct DNM_stDynamics* p_stDynamic, int lMode);
 void MEC_fn_vTranslateMatrixOff(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stMatrixTranslation);
 void MEC_fn_vTranslateMatrixOn(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stMatrixTranslation);
-void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix);
 float MEC_fn_xConvertScale(float xValue, unsigned char bAdjust);
 float MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
 float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
 unsigned char fn_bIsOneEdgeInCommon(int i1, int i2);
 unsigned char fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind);
+ACP_tdxBool MEC_fn_bWallNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 
 #define C_ulDNM_RAYMAN_CUSTOM_BIT	(0x80000000)
 

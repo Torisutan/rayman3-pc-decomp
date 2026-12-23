@@ -1,10 +1,9 @@
 #include <stddef.h>
 #include "AI.h"
-#include "GAM.h"
 #include "COL.h"
-#include "HMU.h"
-#include "IPT.h"
+#include "GAM.h"
 #include "SCT.h"
+#include "HMU.h"
 #include "PLD.h"
 
 void fn_vFreeTransitionAllocatedMemory(void)

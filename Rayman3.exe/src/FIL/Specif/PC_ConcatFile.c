@@ -1,9 +1,11 @@
+#include <string.h>
 #include <stdio.h>
 #include "FIL.h"
 
 #define s_fread       fread
 #include "ERM.h"
 #include "FMN.h"
+#include "HMU.h"
 
 struct FIL_tdstConcatFileElement_
 {

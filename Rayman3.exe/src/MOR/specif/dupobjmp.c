@@ -4,6 +4,7 @@
 #include "HMU.h"
 #include "MOR.h"
 #include "PO.h"
+#include "GLI/Specif/VisuS_st.h"
 
 void MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_* _pPhysicalObject)
 {

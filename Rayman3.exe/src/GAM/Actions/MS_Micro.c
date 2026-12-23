@@ -16,6 +16,7 @@
 #include "PLD.h"
 #include "SPO.h"
 #include "LDR/Specif/u_memory.h"
+#include "SND.h"
 
 struct tdstIndexMicros_ {
     struct tdstIndexMicros_* hNextBrotherDyn;

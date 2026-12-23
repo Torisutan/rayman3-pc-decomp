@@ -18,6 +18,8 @@
 #include "PLD.h"
 #include "AI/AIBase/AIMacros.h"
 #include "LDR/Specif/u_string.h"
+#include "SND.h"
+#include "SND/Inc/sndspace.h"
 
 struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

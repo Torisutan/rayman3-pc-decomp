@@ -1,8 +1,8 @@
 #include "MTH.h"
 #include "AI.h"
+#include "GEO.h"
 #include "acp_base.h"
 #include "HDL.h"
-#include "GEO.h"
 #include "MAT.h"
 
 struct GEO_tdstBoundingSphere_ {

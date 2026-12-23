@@ -5,7 +5,6 @@
 #include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
-#include "GmtMacro.h"
 #include "GmtVProt.h"
 
 unsigned char g_ucGmtModuleId = 255;

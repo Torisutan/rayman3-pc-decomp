@@ -222,6 +222,11 @@ void FUN_00469c30(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_
         FUN_00469bf0(_hPerso, _p_stTranslation);
 }
 
+void FUN_00469c50(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+{
+    MAT_fn_vSetRotationVectors(_hSpo->hLocalMatrix, _p_stI, _p_stJ, _p_stK);
+}
+
 void fn_v_SetRotationMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {

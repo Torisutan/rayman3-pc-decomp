@@ -6,7 +6,7 @@
 #include "HMU/Scr/HMU_Public.h"
 #include "HMU/Scr/HMU_Sync.h"
 
-#include "GAM.h"
+#include "Mmg/CpaMmg.h"
 
 extern struct tdstBlockInfo_ g_a_stHMUBlocksInfo[9];
 

@@ -8,6 +8,7 @@
 
 struct GEO_tdstGeometricObject_;
 struct HIE_tdstSuperObject_;
+struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
 struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
 struct PO_tdstPhysicalObject_;
@@ -15,8 +16,15 @@ struct stMorphData;
 struct tdst3dData_;
 struct tdstAnim3d_;
 struct tdstEngineObject_;
-struct tdstPLA_Deformation_;
 struct tdstState_;
+
+struct CINE_tdstChannelLink_ {
+    struct HIE_tdstSuperObject_* hSPOLinked;
+    int lIndexOfChannel;
+    struct CINE_tdstChannelLink_* hNextBrotherDyn;
+    struct CINE_tdstChannelLink_* hPrevBrotherDyn;
+    struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn* hFatherDyn;
+};
 
 struct GEO_tdstDeformationBorder_ {
     struct MTH3D_tdstVector_ stLinkNeutralPosition;
@@ -48,6 +56,18 @@ struct GEO_tdstElementDeformationSetInfo_ {
     unsigned char Align;
 };
 
+struct tdstPLA_DeformationLink_ {
+    unsigned short wChannel1;
+    unsigned short wBorder1;
+    unsigned short wChannel2;
+    unsigned short wBorder2;
+};
+
+struct tdstPLA_Deformation_ {
+    unsigned int ulNbOfDeformationLinks;
+    struct tdstPLA_DeformationLink_* d_stDeformationLinks;
+};
+
 extern struct tdst3dData_* gh_st3dData;
 extern struct stMorphData* gp_stMorphData;
 extern unsigned int GLI_g_ForceDestructAllSDLs;
@@ -58,7 +78,6 @@ extern int g_bAnimConstantSpeed;
 extern struct MTH3D_tdstVector_ stVectorStack[11000];
 
 void fn_vComputeDeformationPS2(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo);
-void ANI_fn_vFreeze(struct HIE_tdstSuperObject_* hSuperObjPerso);
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 void GLI_PS2GL_CleanSpecifForPO(struct PO_tdstPhysicalObject_* PO);
 void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, unsigned char bWithShadow);

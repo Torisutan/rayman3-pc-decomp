@@ -1,9 +1,8 @@
 #ifndef __GAM_ACTIONS_MSSOUND_H__
 #define __GAM_ACTIONS_MSSOUND_H__
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 
-struct GEO_tdstGeometricObject_;
 struct HIE_tdstSuperObject_;
 struct tdstEngineObject_;
 
@@ -19,7 +18,6 @@ struct tdstMSSound_ {
 };
 
 struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h_MSSound);
-struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius);
 void fn_vMSSoundAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject);
@@ -30,5 +28,6 @@ void fn_vMSSoundSetMechaCharacter(struct tdstMSSound_* h_MSSound, struct HIE_tds
 void fn_vMSSoundSetSaturationDistance(struct tdstMSSound_* h_MSSound, int _xSaturationDistance);
 int fn_xMSSoundGetBackGroundDistance(struct tdstMSSound_* h_MSSound);
 int fn_xMSSoundGetSaturationDistance(struct tdstMSSound_* h_MSSound);
+unsigned int fn_ulMSSoundSizeOf(void);
 
 #endif

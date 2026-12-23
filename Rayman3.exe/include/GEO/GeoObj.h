@@ -1,44 +1,42 @@
 #ifndef __GEO_GEOOBJ_H__
 #define __GEO_GEOOBJ_H__
 
-#include "GEO/GEO_Ed/ElemEd.h"
+#include "HDL.h"
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
-struct GEO_tdstGeometricObject_;
-struct GLI_tdstMaterial_;
+struct GEO_tdstColor_;
+struct GEO_tdstDoubledIndex_;
+struct GEO_tdstEdge_;
+struct GLI_tdstCamera_;
+struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
-struct ACP_tdst2DUVValues_ {
-    float xU;
-    float xV;
-};
-
-struct GEO_tdstElementFaceMapDescriptors_ {
-    short xNbFaces;
-    struct GEO_tdstFaceMapTriangle_* d_stListOfFacesQuadrupled;
-    struct MTH3D_tdstVector_* d_stListOfFacesNormals;
-    short xIndexOfParallelBox;
-};
-
-struct GEO_tdstElementTMeshes_ {
-    struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbMeshAtoms;
-    short xNbFaces;
-    short xNbUV;
-    int d_stListOfMeshAtoms;
-    struct MTH3D_tdstVector_* d_stListOfFacesNormals;
-    struct ACP_tdst2DUVValues_* d_stListOfElementUV;
-    short xIndexOfParallelBox;
-};
-
-struct GEO_tdstFaceMapDescriptor_ {
-    struct ACP_tdst2DUVValues_ stUVValues[3];
-    struct GLI_tdstMaterial_* hVisualMaterial;
-};
-
-struct GEO_tdstFaceMapTriangle_ {
-    struct GEO_tdstTripledIndex_ stFaceTripled;
-    struct GEO_tdstFaceMapDescriptor_* hFaceMapDescriptor;
+struct GEO_tdstGeometricObject_ {
+    struct MTH3D_tdstVector_* d_stListOfPoints;
+    struct MTH3D_tdstVector_* d_stListOfPointsNormals;
+    int d_dfVertexTransparency;
+    struct GEO_tdstColor_* d_stListOfPointsReceivedLightIntensity;
+    short* d_xListOfElementsTypes;
+    void** d_stListOfElements;
+    struct GEO_tdstEdge_* d_stListOfEdges;
+    struct GEO_tdstParallelBox_* d_stListOfParallelBoxes;
+    unsigned int ulType;
+    short xNbPoints;
+    short xNbElements;
+    short xNbEdges;
+    short xNbParallelBoxes;
+    float xBoudingSphereRadius;
+    struct MTH4D_tdstVector_ xBoudingSphereCenter;
+    struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
+    short xNbEdgesDI;
+    short xNbOctreeEdges;
+    int bUsedForShadowDrawing;
+    int bUsedForShadowCreating;
+    int pSDC_Data;
+    unsigned int bIsStatic;
+    unsigned int glDisplayList;
+    unsigned char bVTForSinus;
 };
 
 struct GEO_tdstParallelBox_ {
@@ -46,9 +44,10 @@ struct GEO_tdstParallelBox_ {
     struct MTH3D_tdstVector_ stMaxPoint;
 };
 
-void GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int* p_bSwitch, float* p_fUSpeed, float* p_fVSpeed);
+ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_* p_stObj);
+void GEO_vCreateTMPGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_* p_stObj, GLD_tdxHandleToViewportAttributes hVpt, struct GLI_tdstCamera_* _pstCameraFromPushBuffer, struct MAT_tdstTransformation_* p_stCurrentMatrix);
 struct GEO_tdstParallelBox_* GEO_hGetParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox);
-void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages);
 void GEO_vCreateGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
 void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xNumberOfParallelBoxes);
 void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject);
@@ -59,6 +58,7 @@ void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreat
 void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint);
 void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_* p_stObj);
 ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xIndexElement);
+void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox);
 void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 
 #define GEO_C_xNoParallelBox	((ACP_tdxIndex)-1)

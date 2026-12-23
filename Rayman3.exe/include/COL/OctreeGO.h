@@ -20,8 +20,14 @@ struct COL_tdstOctree_ {
     struct MTH3D_tdstVector_ stMaxBoundingBox;
 };
 
+extern int* COL_g_d_lTaggedFacesTable;
+extern int COL_g_lFacesTagCounter;
 extern short COL_g_xDepth;
 extern short COL_g_xSelectedDepth;
+extern int COL_g_lFacesInList;
+extern int COL_g_lMemory;
+extern short COL_g_xFinalNodeCounter;
+extern short COL_g_xNodeCounter;
 
 void COL_fn_vExploreOctreeWithBox(struct COL_tdstOctree_* p_stOctree, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, struct COL_tdstOctreeNode_** d_pstSelectedNode, short* p_xNumberOfSelectedNodes);
 void COL_fn_vExploreOctreeWithSegment(struct COL_tdstOctree_* p_stOctree, struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstOctreeNode_** d_pstSelectedNode, float* d_xSelectedT, short* p_xNumberOfSelectedNodes);

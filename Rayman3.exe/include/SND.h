@@ -2,5 +2,7 @@
 #define __SND_H__
 
 #include "SND/snddef.h"
+#include "SND/sndldbin.h"
+#include "SND/sound3D.h"
 
 #endif

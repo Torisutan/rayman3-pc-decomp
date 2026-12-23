@@ -12,7 +12,6 @@
 #include "SCT.h"
 #include "MEC.h"
 #include "SPO.h"
-#include "GMT/GmtMacro.h"
 
 #define MTH3D_M_vNormalizeVector(p_stVector) \
     { \

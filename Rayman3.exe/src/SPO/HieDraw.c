@@ -17,22 +17,11 @@
 #include "TMR.h"
 #include "TXT.h"
 #include "ago.h"
+#include "SPO/HieDrw.h"
 
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
    ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
-#define GLI_C_lIsNotDrawingInMirror					0x2000000
-#define GLI_C_lIsNotVisibleInRealWorld				0x800000
-#define GLI_C_lIsNotVisibleInSymetricWorld			0x1000000
-#define HIE_C_Flag_ulHidden						0x00000002
-static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(struct HIE_tdstSuperObject_ *_hSO)
-{
-    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulHidden);
-}
-static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
-{
-    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
-}
 void HIE_fn_vPopMatrix (void);
 void HIE_fn_vPopOnCameraMatrixStack();
 void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);

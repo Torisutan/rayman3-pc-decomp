@@ -18,7 +18,7 @@ struct FIL_tdstFileNameList_ {
     struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn hFileNameListAnchor;
 };
 
-int Erm_fn_iMessageBox(char* _szText, char* _szTitle);
 unsigned int FIL_fn_ulGetNumberOfFiles(struct FIL_tdstFileNameList_* hHandleToFileNameList);
+void FIL_fn_vFirstInit(void);
 
 #endif

@@ -8,6 +8,16 @@
 #include "MMG.h"
 #include "SAI.h"
 #include "LDR/Specif/u_memory.h"
+#include "SAI/Sai_str.h"
+#include "SAI/SAI_Priv.h"
+
+void SAI_fn_vFirstInit(void)
+{
+    if (g_ucSAIModuleId == 255)
+        g_ucSAIModuleId = Erm_fn_ucInitErrMsg();
+    SAI_g_stInternalStructure.p_stFirstEntry = NULL;
+    SAI_g_stInternalStructure.p_stLastEntry = NULL;
+}
 
 struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_vData, unsigned short eUserFlags)
 {
@@ -70,10 +80,15 @@ unsigned char SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_* p_stIn
     return 1;
 }
 
-void SAI_fn_vFirstInit(void)
+unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
 {
-    if (g_ucSAIModuleId == 255)
-        g_ucSAIModuleId = Erm_fn_ucInitErrMsg();
-    SAI_g_stInternalStructure.p_stFirstEntry = NULL;
-    SAI_g_stInternalStructure.p_stLastEntry = NULL;
+    unsigned char ucPos = 0;
+
+    for (ucPos = 0; ucPos < 8; ucPos++) {
+        if (_ucMask & 1)
+            return ucPos;
+        _ucMask >>= 1;
+    }
+
+    return 10;
 }

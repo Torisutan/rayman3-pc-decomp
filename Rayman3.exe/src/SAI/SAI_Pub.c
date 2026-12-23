@@ -3,6 +3,8 @@
 #include "ERM.h"
 #include "IPT.h"
 #include "SAI.h"
+#include "SAI/Sai_str.h"
+#include "SAI/SAI_Priv.h"
 
 unsigned char SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags)
 {

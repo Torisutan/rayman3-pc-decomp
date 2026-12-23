@@ -74,6 +74,7 @@ unsigned char fn_ucChangeComportIntell(struct tdstIntelligence_* p_stIntelligenc
 unsigned char fn_ucGetTreeNbParam(struct tdstNodeInterpret_* p_stTree);
 void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 
+#define M_DepthInterpret(p_Tree)           ((p_Tree)->ucDepth)
 #define M_GetComportNbRules(p_stComp)      ((p_stComp)->ucNbRules)
 #define M_GetComportRules(p_stComp)        ((p_stComp)->p_stRules)
 #define M_GetCurrentComport(p_stInt)       ((p_stInt)->p_stCurrentComport)

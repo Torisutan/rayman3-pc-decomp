@@ -1,9 +1,17 @@
 #ifndef __COL_BOX_H__
 #define __COL_BOX_H__
 
+#include "MTH/MTH3d.h"
 #include "acp_base.h"
 
 struct MTH3D_tdstVector_;
+
+struct COL_tdstDoubledIndex_ {
+    short a2_xIndex[2];
+};
+
+extern struct COL_tdstDoubledIndex_ COL_g_a12_stBoxEdges[12];
+extern struct MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[6];
 
 ACP_tdxBool COL_fn_bDetectCollisionBetweenTwoParallelBoxes(struct MTH3D_tdstVector_* _p_stFirstBoxMaxPoint, struct MTH3D_tdstVector_* _p_stFirstBoxMinPoint, struct MTH3D_tdstVector_* _p_stSecondBoxMaxPoint, struct MTH3D_tdstVector_* _p_stSecondBoxMinPoint);
 void COL_fn_vComputeBoundingBoxOfSphere(struct MTH3D_tdstVector_* p_stMinBounding, struct MTH3D_tdstVector_* p_stMaxBounding, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);

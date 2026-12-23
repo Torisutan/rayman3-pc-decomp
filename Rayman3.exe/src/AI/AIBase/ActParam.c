@@ -3,9 +3,9 @@
 #include "MTH.h"
 #include "FMN.h"
 #include "GAM.h"
-#include "IPT.h"
 #include "ActParam.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "SCT.h"
 
 float fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {

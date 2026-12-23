@@ -28,6 +28,14 @@ struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
     return &g_stEngineStructure.a_hViewportArray[lViewport];
 }
 
+struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
+{
+	struct tdstViewportManagement_*	hViewport;
+
+	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
+	return (hViewport->hCamera);
+}
+
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
 {
 	struct tdstViewportManagement_*	hViewport;

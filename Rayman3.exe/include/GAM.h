@@ -1,9 +1,8 @@
 #ifndef __GAM_H__
 #define __GAM_H__
 
-#include "GAM/Objinit.h"
-#include "GAM/GameMenu2D/SoundMenu2D.h"
-#include "GAM/Micros.h"
+#include "GAM/InitEnum.h"
+#include "GAM/Actions/Brain.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/MSSound.h"
@@ -14,21 +13,18 @@
 #include "GAM/TYPECAM.H"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/Family.h"
-#include "GAM/GameEng.h"
-#include "GAM/GameMenu2D/DisplayMenu2D.h"
-#include "GAM/ObjsTbls.h"
+#include "GAM/GameMenu2D/SoundMenu2D.h"
+#include "GAM/Micros.h"
 #include "GAM/PlayAnim/Interpol/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
+#include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/SOL.h"
-#include "GAM/STRUCTUR/Specif/Elem_3d.h"
-#include "GAM/State.h"
-#include "GAM/AlwAct.h"
-#include "GAM/MainChar.h"
-#include "GAM/ToolCam.h"
-#include "GAM/MultiVP.h"
+#include "GAM/STRUCTUR/Anim_s.h"
+#include "GAM/STRUCTUR/ObjsTbls.h"
+#include "GAM/STRUCTUR/State.h"
 #include "GAM/Actions/3dData.h"
-#include "GAM/Actions/Brain.h"
 #include "GAM/Actions/StdGame.h"
+#include "GAM/AlwAct.h"
 #include "GAM/Always.h"
 #include "GAM/transition.h"
 #include "GAM/Basic.h"
@@ -38,46 +34,55 @@
 #include "GAM/CineDef.h"
 #include "GAM/Clock.h"
 #include "GAM/Collisio.h"
-#include "GAM/Engine.h"
-#include "GAM/Fon/fonfont.h"
-#include "GAM/Fon/fonmem.h"
 #include "GAM/Fon/fontext.h"
 #include "GAM/GamFutil.h"
+#include "GAM/GamOpt.h"
 #include "GAM/GamSave2.h"
 #include "GAM/GameDisp.h"
+#include "GAM/GameEng.h"
 #include "GAM/GameMain.h"
 #include "GAM/GameMenu2D/DefineMenu2D.h"
+#include "GAM/GameMenu2D/DisplayMenu2D.h"
 #include "GAM/GameMenu2D/KeyMenu2D.h"
 #include "GAM/GameMenu2D/PS2Menu2D.h"
 #include "GAM/HitPts.h"
 #include "GAM/Initeng.h"
 #include "GAM/Input.h"
+#include "GAM/LSmem.h"
 #include "GAM/LipsSync.h"
 #include "GAM/Macros.h"
+#include "GAM/MainChar.h"
+#include "GAM/MultiVP.h"
 #include "GAM/ObjType.h"
+#include "GAM/STRUCTUR/Objects.h"
+#include "GAM/Objinit.h"
+#include "GAM/ObjsTbls.h"
+#include "GAM/PhysiCol.h"
 #include "GAM/PlayAnim/Anim.h"
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "GAM/PlayAnim/Interpol/a3x_int.h"
-#include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/PlayAnim/PlayEvts.h"
-#include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/STRUCTUR/Engmode.h"
 #include "GAM/STRUCTUR/ErrGame.h"
 #include "GAM/STRUCTUR/Input_s.h"
-#include "GAM/STRUCTUR/Objects.h"
-#include "GAM/STRUCTUR/State.h"
 #include "GAM/STRUCTUR/StdObjSt.h"
+#include "GAM/State.h"
 #include "GAM/TextFrmt.h"
+#include "GAM/ToolCam.h"
 #include "GAM/ToolMatr.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/ZeMem.h"
 #include "GAM/effect.h"
+#include "GAM/engine.h"
 #include "GAM/ia_dnm.h"
+#include "GAM/locale/FonPub.h"
+#include "GAM/locale/fontext.h"
 #include "GAM/specif/PC/DspFix.h"
 #include "GAM/specif/PC/SubMapPs.h"
 
 #include "MAT/matsprot.h"
+#include "Mmg/CpaMmg.h"
 
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
@@ -134,25 +139,11 @@ enum {
     eEndOfGamePage = 22,
 } ;
 
-enum _SIF_eInfoTypeId {
-    SIF_E_UNDEFINED_INFO = -1,
-    SIF_E_ENVIRONMENT_INFO = 0,
-    SIF_E_MATERIAL_INFO = 1,
-    SIF_E_SIZE_INFO = 2,
-};
-
 typedef struct {
     struct tdstNodeMainCharacter_* hFirstElementDyn;
     struct tdstNodeMainCharacter_* hLastElementDyn;
     int lNumberOfElementsDyn;
 } tdstMainCharacterList;
-
-struct tdstBlockInfo_ {
-    int p_cBeginBlock;
-    int p_cEndBlock;
-    int p_cFirstFree;
-    int p_cMaxMem;
-};
 
 struct tdstDeformation_ {
     unsigned short uwChannel1;
@@ -176,7 +167,6 @@ extern int bDisplayCenterInitIsDone;
 extern char gc_EraseBackground;
 extern unsigned char ucIsInitDone4Gendoors;
 extern unsigned int g_SCR_a9MemTable[9];
-extern int gp_lBeginMapSoundEventID;
 extern unsigned int g_NbSaveFile;
 extern int g_PAL60Page1;
 extern unsigned int g_SelectedTime;
@@ -203,9 +193,7 @@ extern struct {
     int size;
 } last_video_fd;
 extern unsigned char g_ucDisplayActivatedGendoors;
-extern unsigned char g_ucDisplayCenters;
 extern unsigned char s_bSnapEachFrame;
-extern struct tdstBlockInfo_ g_a_stLipsSynchBlocksInfo[1];
 extern struct tdstEvent_* gp_stEvents;
 extern int g_i_CurrentStorageBank;
 extern unsigned int ulFirstTmpA3dGeneral;
@@ -222,7 +210,6 @@ extern unsigned char g_ucEngineState;
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
 unsigned char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex);
-void GLI_vUpdateEffectData(unsigned int _ulDeltaT);
 void GAM_fn_vWriteStringInUbiIniFile(void);
 void MAT_vApplyOnVertexOnVU0(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
 void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct MAT_tdstTransformation_* p_Transformation);

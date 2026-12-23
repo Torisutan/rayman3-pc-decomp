@@ -8,7 +8,6 @@ struct FIL_tdstInternalGeneral_ {
 extern struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
 extern unsigned char g_ucFILModuleId;
 
-void FIL_fn_vFirstInit(void);
 char* FMN_SCE_AddBaseDirectory(char* buffer);
 char* FMN_SCE_ConvertPath2DVD(char* buffer);
 

@@ -1,5 +1,5 @@
 #include "AI.h"
-#include "IPT.h"
+#include "SCT.h"
 
 struct tdstConditionEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stConditionFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, int*);

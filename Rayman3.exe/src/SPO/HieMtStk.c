@@ -1,5 +1,6 @@
 #include "AI.h"
 #include "GAM.h"
+#include "GLI.h"
 #include "MAT.h"
 #include "HMU.h"
 #include "IPT.h"
@@ -12,6 +13,12 @@
 #define HIE_M_vUpdateCameraMatrixStack()	\
 {\
 	g_p_stCurrentInCamCoordsMatrix = &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack-1];	\
+}
+
+void HIE_fn_vCreateMatrixStack(void)
+{
+    HIE_g_a_hMatrixStack[0] = GEO_fn_hCreateMatrix();
+    HIE_g_lNbMatrixInStack  = 1;
 }
 
 void HIE_fn_vInitMatrixStack(void)

@@ -4,13 +4,53 @@
 #include <stddef.h>
 #include <string.h>
 
-#include "GAM/Objinit.h"
+#include "GAM/InitEnum.h"
 #include "GAM/TYPECAM.H"
+#include "MTH/MTH3d.h"
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct MTH_stMove;
 struct tdstEngineObject_;
+
+struct CAM_tdstCameraConstants_ {
+    float xRayCameraSphereToGo1;
+    float xRayCameraSphereToGo2;
+    float xRayCameraSphereToSee1;
+    float xRayCameraSphereToSee2;
+    float xBaseAngleComputePosNormal;
+    float xBaseAngleComputePosFailure;
+    float xAverageForComputePos;
+    float xAverageForComputeLinearSpeed;
+    float xMinLinearSpeedCamera;
+    float xMinLinearSpeedTgtPerso;
+    float xMinAngularSpeedTgtPerso;
+    float xEpsilonDynTgtAngle;
+    float xEpsilonDynTgtFocalAngle;
+    float xEpsilonForEqualVectors;
+    float xOffsetMinDistPerso;
+    float xDistanceForNoCut;
+    short xNumRayCameraCanGo;
+    short xNumRayCameraCanSee;
+    short xTickTestVisibility;
+    short xTickFindBetterPos;
+    short xTickFindBetterPosIfNoMove;
+    short xTickFailureCantSee;
+    float xDynSpeed_LinearFactNorm;
+    float xDynSpeed_LinearMax;
+    float xDynSpeed_LinearMulPerso;
+    float xDynSpeed_AngularFactNorm;
+    float xDynSpeed_AngularMax;
+    float xDynSpeed_AngularMulPerso;
+    float xDynSpeed_TargetFactNorm;
+    float xDynSpeed_TargetMax;
+    float xDynSpeed_TargetMulPerso;
+    float xBaseCutAngle;
+    float xCutAngleFactorPos;
+    float xCutAngleFactorTgt;
+    short wFlags;
+    short wAlign;
+};
 
 struct tdstAveragePosition_ {
     struct MTH3D_tdstVector_ a_CheckedSpeed[8];
@@ -98,7 +138,11 @@ struct tdstInternalStructurCineinfo_ {
     unsigned char bDebugCamera;
 };
 
+extern struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
+extern struct CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
+
 extern void* memcpy(void*, const void*, size_t);
+void CAM_fn_vLoadCameraConstants(void);
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
 unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo);
 unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo);
@@ -130,7 +174,6 @@ void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, unsigned char
 void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag);
 void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _ucValue);
 void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_* _hCineinfo);
-unsigned int fn_ulBrainSizeOf(void);
 void fn_vGetPersoSightAxisSystem(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_* _p_stSightAxis, struct MTH3D_tdstVector_* _p_stFirstComplementaryAxis, struct MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 

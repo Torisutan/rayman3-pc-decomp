@@ -2,18 +2,17 @@
 #include <string.h>
 #include "AI.h"
 #include "MTH.h"
-#include "GAM.h"
 #include "MAT.h"
 #include "COL.h"
+#include "GAM.h"
 #include "GEO.h"
 #include "GMT.h"
 #include "HMU.h"
-#include "IPT.h"
 #include "MEC.h"
 #include "MOR.h"
 #include "PO.h"
+#include "GLI/Specif/VisuS_st.h"
 #include "SCT.h"
-#include "SPO.h"
 #include "LDR/Specif/u_memory.h"
 
 __inline unsigned int fn_ulFrameFromFloat(float xFrame)

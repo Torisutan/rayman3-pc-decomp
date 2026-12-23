@@ -1,8 +1,47 @@
 #ifndef __GLI_CAMERA_H__
 #define __GLI_CAMERA_H__
 
-struct GLI_tdstCamera_;
+#include "GLI/vertex.h"
+#include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
 
+struct MAT_tdstTransformation_;
+
+struct GLI_tdstCamera_ {
+    int lCameraMode;
+    struct MAT_tdstTransformation_ stMatrix;
+    float xAlphaX;
+    float xAlphaY;
+    float xNear;
+    float xFar;
+    float xScreen;
+    struct GLI_tdst2DVertex_ stScale;
+    struct GLI_tdst2DVertex_ stTrans;
+    float xXProjectionRatio;
+    float xYProjectionRatio;
+    struct MTH3D_tdstVector_ stNormPlaneLeft;
+    float xDistPlaneLeft;
+    struct MTH3D_tdstVector_ stNormPlaneRight;
+    float xDistPlaneRight;
+    struct MTH3D_tdstVector_ stNormPlaneUp;
+    float xDistPlaneUp;
+    struct MTH3D_tdstVector_ stNormPlaneDown;
+    float xDistPlaneDown;
+    float xRatio;
+    unsigned char ucCameraTransparency;
+    float xTranspDist;
+    unsigned char bCameraIsMirrored;
+};
+
+void GLI_xAdjustCameraToViewport(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
 void GLI_xCreateCamera(struct GLI_tdstCamera_** p_stCam, int lSize);
+void GLI_xGetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);
+int GLI_xGetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_** p_stCamera);
+void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float fAspect, float fRatio);
+void GLI_xSetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);
+void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float fNear, float fFar);
+void GLI_xSetCameraRatio(struct GLI_tdstCamera_* p_stCamera, float fRatio);
+void GLI_xSetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
+void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float* p_xAlphaX, float* p_xRatio);
 
 #endif

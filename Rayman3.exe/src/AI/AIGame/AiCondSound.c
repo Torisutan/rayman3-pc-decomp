@@ -1,6 +1,7 @@
 #include "AI.h"
 #include "GAM.h"
-#include "IPT.h"
+#include "SCT.h"
+#include "SND.h"
 
 struct tdstNodeInterpret_* fn_p_stIsInStereoMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {

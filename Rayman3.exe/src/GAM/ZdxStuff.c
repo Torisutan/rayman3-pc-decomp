@@ -18,6 +18,9 @@
 #include "PCS.h"
 #include "PIC.h"
 #include "ERM.h"
+#include "HMU.h"
+
+unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
 
@@ -1014,4 +1017,9 @@ struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void)
     p_stZSE->p_stZoneSetList = NULL;
     p_stZSE->uwIndex = 0;
     return p_stZSE;
+}
+
+unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList)
+{
+   return( p_stZdxIndexList->uwZdxIndex );
 }

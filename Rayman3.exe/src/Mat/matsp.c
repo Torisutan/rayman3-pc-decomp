@@ -3,7 +3,6 @@
 #include "AI.h"
 #include "MAT.h"
 #include "GAM.h"
-#include "IPT.h"
 #include "MEC.h"
 
 #define MAT_COPY_ROTATION_AND_SCALE(_hDest, _hSource) do { \

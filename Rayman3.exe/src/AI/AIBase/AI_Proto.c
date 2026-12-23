@@ -329,6 +329,12 @@ void __cdecl fn_vReinitAI(struct AI_tdstMind_ *p_stMind)
     }
 }
 
+void __cdecl fn_vReinitAIComportWithFlags(struct AI_tdstMind_ *p_stMind, enum tdeObjectTreeInit_ eObjIniType)
+{
+    eObjIniType = eObjIniType;
+    fn_vReinitAIComport(p_stMind);
+}
+
 void __cdecl fn_vReinitAIWithFlags(struct AI_tdstMind_ *p_stMind, enum tdeObjectTreeInit_ eObjIniType)
 {
     if (p_stMind != NULL)

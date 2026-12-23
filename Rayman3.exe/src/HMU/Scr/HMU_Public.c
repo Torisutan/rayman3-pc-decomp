@@ -2,10 +2,8 @@
 #include <string.h>
 #include "AI.h"
 #include "ERM.h"
-#include "GAM.h"
 #include "HMU.h"
 #include "INO.h"
-#include "IPT.h"
 #include "MMG.h"
 #include "LDR/Specif/u_memory.h"
 

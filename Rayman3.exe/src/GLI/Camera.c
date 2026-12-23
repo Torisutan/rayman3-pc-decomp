@@ -34,6 +34,18 @@ void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float xNear, float x
         p_stCam->xFar = xFar;
 }
 
+void __cdecl GLI_xGetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix)
+{
+
+    *p_stMatrix = p_stCam -> stMatrix ;
+}
+
+void __cdecl GLI_xSetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_tdstTransformation_ *p_stMatrix)
+{
+
+    p_stCam -> stMatrix = *p_stMatrix ;
+}
+
 void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float xAlphaX, float xRatio)
 {
     p_stCam->xAlphaX = xAlphaX;

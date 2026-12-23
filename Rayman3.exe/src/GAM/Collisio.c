@@ -2,6 +2,7 @@
 
 #include "PCS.h"
 #include "SPO.h"
+#include "PO.h"
 #define COL_PC_C_wMobileObject         1
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {

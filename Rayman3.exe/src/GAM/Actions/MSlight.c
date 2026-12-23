@@ -14,7 +14,6 @@
 #include "SPO.h"
 #include "TXT.h"
 
-void __cdecl fn_vMSLightSetGiroAngle(struct tdstMSLight_* h_MSLight, MTH_tdxReal xAngle);
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
 
 #define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
@@ -47,6 +46,11 @@ static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight,
     return 0;
 }
 
+struct GLI_tdstLight_ **__cdecl fn_pp_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
+{
+    return(&(h_MSLight->p_stLight));
+}
+
 void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
 {
     GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
@@ -60,11 +64,51 @@ MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
     return xFar;
 }
 
+void __cdecl fn_vMSLightSetLight(struct tdstMSLight_* h_MSLight, struct GLI_tdstLight_ *p_stLight)
+{
+    h_MSLight->p_stLight = p_stLight;
+}
+
+void fn_vMSLightSetGiroAngle(struct tdstMSLight_* h_MSLight,MTH_tdxReal xAngle)
+{
+ h_MSLight->xGiroAngle=xAngle;
+}
+
+MTH_tdxReal fn_xMSLightGetGiroAngle(struct tdstMSLight_* h_MSLight)
+{
+ return(h_MSLight->xGiroAngle);
+}
+
+MTH_tdxReal fn_xMSLightGetPulseStep(struct tdstMSLight_* h_MSLight)
+{
+ return(h_MSLight->xStepPulse);
+}
+
+void fn_xMSLightSetPulseStep(struct tdstMSLight_* h_MSLight,MTH_tdxReal xStep)
+{
+ h_MSLight->xStepPulse=xStep;
+}
+
+MTH_tdxReal fn_xMSLightGetPulseMaxRange(struct tdstMSLight_* h_MSLight)
+{
+ return(h_MSLight->xMaxRangePulse);
+}
+
 void fn_vMSLightSetOffset(struct tdstMSLight_* h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ)
 {
 	MTH3D_M_vSetXofVector(&h_MSLight->stOffsetVect,xX);
 	MTH3D_M_vSetYofVector(&h_MSLight->stOffsetVect,xY);
 	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
+}
+
+MTH_tdxReal fn_xMSLightGetOffsetX(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xX;
+}
+
+MTH_tdxReal fn_xMSLightGetOffsetY(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xY;
 }
 
 unsigned int fn_ulLightSizeOf(void)
@@ -139,6 +183,11 @@ void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
 int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
 {
     return (int)_hMSLight->hLightInSector;
+}
+
+void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode)
+{
+   _hMSLight->hLightInSector = _hLightNode;
 }
 
 void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, long lTypeOfLight)

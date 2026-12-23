@@ -775,6 +775,16 @@ int PLA_fn_bTestIfActorIsInSmoothAnim(struct HIE_tdstSuperObject_* p_stSuperObje
     return pState->p_stAnim->ucFlagMergeAnim;
 }
 
+unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject)
+{
+    if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
+        {
+        unsigned char bMorph = M_GetMSHandle(p_stSuperObject,3dData)->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0;
+        return bMorph;
+    }
+    return 0;
+}
+
 void fn_vClearPlayanimTempGeometricObjects(void)
 {
     gulSwapAllocationIndex = 0;

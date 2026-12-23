@@ -36,6 +36,12 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
 
+void __cdecl VIG_fn_vRefreshActualVignette(void)
+{
+    if (VIG_g_stActualVignette.p_stSurface != NULL)
+        VIG_fn_vDisplayVignette(0);
+}
+
 void __cdecl VIG_fn_vDisplayBarToVignette(void)
 {
     if (VIG_g_stActualVignette.ucProgressBarEnabled && VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)

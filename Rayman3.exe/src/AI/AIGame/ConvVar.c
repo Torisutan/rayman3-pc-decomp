@@ -1,6 +1,6 @@
 #include "AI.h"
 #include "GAM.h"
-#include "IPT.h"
+#include "SCT.h"
 
 struct tdstSaveTypeEntry_ {
     unsigned short eFlags;

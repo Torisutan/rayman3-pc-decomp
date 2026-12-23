@@ -13,5 +13,6 @@ void fn_vSetHitPointsInit(struct tdstEngineObject_* _p_stObject, unsigned char _
 void fn_vSetHitPointsMax(struct tdstEngineObject_* _p_stObject, unsigned char _ucValue);
 void fn_vSetHitPointsMaxToMaxValue(struct tdstEngineObject_* _p_stObject);
 void fn_vSetHitPointsToMaxValue(struct tdstEngineObject_* _p_stObject);
+unsigned char fn_ucGetHitPoints(struct tdstEngineObject_* _p_stObject);
 
 #endif
