@@ -19,6 +19,12 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+static
+__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
+    { return(hCharacterList->hPointerOfCharacter); }
+
 #define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
 #define C_mode_FAILURE					4
 #define C_mode_MORE_CORRECT				8
@@ -33,6 +39,58 @@ __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_t
 }
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
+
+char CAM_fn_cSendSegmentInDynamicWorld
+(
+	struct MTH3D_tdstVector_			*_p_stSource,
+	struct MTH3D_tdstVector_			*_p_stDest,
+	struct HIE_tdstSuperObject_*  _hSector,
+	struct HIE_tdstSuperObject_*  _hCamera
+)
+{
+
+	long								j;
+	struct SECT_tdstListOfSOCharacters_* hCharacterList;
+	struct HIE_tdstSuperObject_*			hTreatCharacter;
+	unsigned char						ucCameraPriority;
+	struct MTH3D_tdstVector_					stTempVector;
+	struct tdstCollSet_*				hCollset;
+	struct tdstStandardGame_*			hStdGame;
+
+	ucCameraPriority = CS_fn_ucGetCharacterPriority(M_GetMSHandle(_hCamera, CollSet));
+	MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+	SECT_M_ForEachCharListInSector(_hSector, hCharacterList, j)
+	{
+		hTreatCharacter = SECT_GetCharacterInList(hCharacterList);
+		hCollset = M_GetMSHandle(hTreatCharacter, CollSet);
+		hStdGame = M_GetMSHandle(hTreatCharacter, StandardGame);
+
+		if ( (hCollset && (CS_fn_ucGetCharacterPriority(hCollset) == ucCameraPriority)) ||
+			 (hStdGame && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitCameraHit)) )
+
+		{
+
+			{
+
+				if(HIE_M_lGetNumberOfChildren(hTreatCharacter))
+				{
+					if
+					(
+						HIE_bDetectIntersectSegmentWithSuperObject
+						(
+							_p_stSource,
+
+							&stTempVector,
+							hTreatCharacter
+						)
+					)
+						return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
 
 char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
 {

@@ -21,6 +21,11 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char 
     Erm_fn_ClearLastError(ulMyChannelId)
 #define Erm_M_GetModuleInformation(szModuleFullName, ucModuleId) \
     *((char *)(szModuleFullName)) = '\0'
+#define Erm_M_InitErrMsg(ModuleAbreviation) \
+{ \
+    if (g_uc##ModuleAbreviation##ModuleId == C_ucModuleNotInitialized) \
+        g_uc##ModuleAbreviation##ModuleId = Erm_fn_ucInitErrMsg(); \
+}
 #define Erm_M_UpdateLastError(ModuleName, ulChannelId, uwErrNum, lDebugData, \
                               ucOpenInfoWindow, ucStopForDebug, szPersonalMsg) \
     Erm_fn_v_UpdateLastError((unsigned short)E_uw##ModuleName##StartOfWarning, \

@@ -18,6 +18,8 @@
 #include "PCS.h"
 #include "PIC.h"
 
+ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct MAT_tdstTransformation_ * _p_stMatrix,struct HIE_tdstSuperObject_ *_hCharacter);
+
 void fn_vGetAllObjectsInModuleZdd( struct HIE_tdstSuperObject_ *hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_ * * p_hSuperObjTable, long _lNumberMaxOfObjects, long * _p_lCurrentNumberOfObjects);
 
 typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
@@ -95,6 +97,20 @@ struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObj
         }
     }
     return NULL;
+}
+
+ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct MAT_tdstTransformation_ * _p_stMatrix,struct HIE_tdstSuperObject_ *_hCharacter)
+{
+   struct MAT_tdstTransformation_ stMatrix;
+   struct MTH3D_tdstVector_ stPosition;
+
+	if(!M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(_hCharacter)) )
+	   return FALSE;
+
+   POS_fn_vInvertMatrix(&stMatrix,_p_stMatrix);
+   POS_fn_vMulMatrixVertex(&stPosition,&stMatrix,POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter)));
+
+   return( INT_fn_bGetInclusionPointInGeometricObject(&stPosition,_hGeoObj) );
 }
 
 struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_* hSuperObj)
@@ -648,4 +664,86 @@ void fn_vGetAllObjectsInModuleZdd(
 
 	p_stMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hModule);
 	fn_vDetectAllObjectsInThisModule(hSuperObj,hGeoObj,p_stMatrix,p_hSuperObjTable,_lNumberMaxOfObjects,_p_lCurrentNumberOfObjects);
+}
+
+ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
+            struct HIE_tdstSuperObject_ *_hCharacterONE,
+            struct HIE_tdstSuperObject_ *_hCharacterTWO)
+{
+	ACP_tdxIndex xI;
+	struct tdstZdxIndexList_ *p_stZdxIndex;
+	struct tdstZoneSetList_ *p_stZoneSet;
+	struct COL_tdstCollideObject_ *hGeoObj1;
+	void *hPhysical;
+	void *hPhyCollSet;
+	struct tdstAChannel_* hChannel;
+	ACP_tdxIndex xIndex;
+	long lType;
+	struct HIE_tdstSuperObject_ *hModule;
+
+	tdeCollSetPrivilegedActivation ePrivilege;
+	unsigned short uwCurrentIndexInActivation;
+
+	hGeoObj1					= NULL;
+	hPhysical					= NULL;
+	hPhyCollSet					= NULL;
+	hChannel					= NULL;
+	xIndex						= 0;
+	hModule						= NULL;
+	lType						= 0;
+	xI							= 0;
+	p_stZoneSet					= fn_p_stGetCurrentZoneSetOfType2(C_ucTypeZdd,_hCharacterONE);
+	p_stZdxIndex				= (p_stZoneSet ? LST2_M_StaticGetFirstElement( &p_stZoneSet->hZdxIndexList ) : LST2_C_StaticInvalid);
+	uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+	while( xI < fn_lGetZdxListNumberOfElements(C_ucTypeZdd,_hCharacterONE) )
+	{
+		ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(C_ucTypeZdd,_hCharacterONE,xI);
+		if( (ePrivilege == edmPriviligedActivated) ||
+			((ePrivilege == edmPriviligedDefault) && (uwCurrentIndexInActivation == xI)) )
+		{
+			hGeoObj1 = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdd,xI,_hCharacterONE);
+			if( hGeoObj1 )
+			{
+				if( fn_bIsCharacterInZdd(hGeoObj1,HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterONE),_hCharacterTWO) )
+					return TRUE;
+			}
+		}
+
+		xI++;
+		if( (p_stZdxIndex != LST2_C_StaticInvalid) && (uwCurrentIndexInActivation < xI) )
+		{
+			p_stZdxIndex = LST2_M_StaticGetNextElement( p_stZdxIndex );
+			uwCurrentIndexInActivation	= (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+		}
+	}
+
+	hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(_hCharacterONE,3dData));
+	while (hChannel)
+	{
+		if ( hModule && hChannel->hZoomSupObject)
+		{
+			hModule = hChannel->hZoomSupObject;
+		}
+		else
+		{
+			hModule = hChannel->hSupObject;
+		}
+		lType = HIE_fn_ulGetSuperObjectType(hModule);
+		if( lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror ))
+		{
+			hPhysical = HIE_fn_hGetSuperObjectObject(hModule);
+			hPhyCollSet = PO_fn_hGetCollideSet(hPhysical);
+			if( hPhyCollSet )
+			{
+				hGeoObj1 = PCS_fn_hGetZddGeoObjOfPhysicalCollSet( hPhyCollSet );
+				if( hGeoObj1  )
+				{
+					if( fn_bIsCharacterInZdd(hGeoObj1,HIE_fn_hGetSuperObjectGlobalMatrix(hModule),_hCharacterTWO) )
+						return TRUE;
+				}
+			}
+		}
+	   hChannel = hChannel->p_stNextActiveChannel;
+	}
+	return FALSE;
 }

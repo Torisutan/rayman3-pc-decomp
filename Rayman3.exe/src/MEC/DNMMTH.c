@@ -29,3 +29,31 @@ void __cdecl MTH_fn_vVectorPlaneProjection (struct MTH3D_tdstVector_ *_p_stResul
 		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
 	}
 }
+
+struct MTH3D_tdstVector_ * __cdecl MTH_p_stRotationMulVector (struct MTH_stRotation *_p_stRotation, struct MTH3D_tdstVector_ *_p_stSource, struct MTH3D_tdstVector_ *_p_stResult)
+{
+	struct MTH3D_tdstVector_ stTmp0, stTmp1;
+	struct MTH3D_tdstVector_ *p_stAxis;
+	MTH_tdxReal xCos, xSin, xValue, xAngle;
+
+	xAngle = MTH_M_xRotationGetAngle(_p_stRotation);
+	xCos = MTH_M_xCos(xAngle);
+	xSin = MTH_M_xSin(xAngle);
+	p_stAxis = MTH_M_p_stRotationGetAxis(_p_stRotation);
+
+	MTH3D_M_vCrossProductVector(&stTmp0, p_stAxis, _p_stSource);
+	MTH3D_M_vMulScalarVector(&stTmp0, xSin, &stTmp0);
+
+	xValue = MTH_M_xMul(MTH3D_M_xDotProductVector(p_stAxis, _p_stSource), MTH_M_xSub(MTH_C_ONE, xCos));
+	MTH3D_M_vCopyVector(&stTmp1, p_stAxis);
+	MTH3D_M_vMulScalarVector(&stTmp1, xValue, &stTmp1);
+
+	if(_p_stSource != _p_stResult)
+		MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
+	MTH3D_M_vMulScalarVector(_p_stResult, xCos, _p_stResult);
+
+	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp1);
+	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
+
+	return _p_stResult;
+}

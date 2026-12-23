@@ -2,7 +2,7 @@
 #define __MEC_MECCOL_H__
 
 #include "acp_base.h"
-#include "MEC/MECTools.h"
+#include "SCT/Sector.h"
 
 struct DNM_stDynamics;
 struct DNM_stMecObstacle;

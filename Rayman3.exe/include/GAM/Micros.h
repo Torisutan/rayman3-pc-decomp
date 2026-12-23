@@ -39,9 +39,9 @@ struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
 };
 
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
     int lVolume;
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
 };
 
 extern int g_lSoundObjectTypeMusic;

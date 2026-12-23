@@ -4,7 +4,7 @@
 #include "COL.h"
 #include "HMU.h"
 #include "IPT.h"
-#include "MEC.h"
+#include "SCT.h"
 #include "PLD.h"
 
 void fn_vFreeTransitionAllocatedMemory(void)

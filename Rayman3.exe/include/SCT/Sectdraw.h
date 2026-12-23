@@ -51,8 +51,8 @@ struct GLI_tdstLight_ {
 };
 
 struct SECT_tdstListOfStaticLights_ {
-    struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;
     struct GLI_tdstLight_* hStaticLights;
+    struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;
 };
 
 extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;

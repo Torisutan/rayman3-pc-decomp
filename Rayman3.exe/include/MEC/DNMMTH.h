@@ -28,6 +28,9 @@ void DNM_fn_vDynamicsInitDefault(struct DNM_stDynamics* p_stDynamic);
 struct MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(struct MTH_stRotation* _p_stResult, struct MTH3D_tdstVector_* _p_stSrcUnitVector, struct MTH3D_tdstVector_* _p_stImaUnitVector);
 struct MTH3D_tdstVector_* MTH_p_stRotationMulVector(struct MTH_stRotation* _p_stRotation, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stResult);
 
+#define MTH_M_p_stRotationGetAxis(_p_stRotation) (&(_p_stRotation)->m_stAxis)
+#define MTH_M_xRotationGetAngle(_p_stRotation) ((_p_stRotation)->m_xAngle)
+
 __inline float MTH3D_xDotProductVector(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;

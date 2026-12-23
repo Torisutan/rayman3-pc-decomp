@@ -105,6 +105,8 @@ for																		\
 )
 #define LST2_M_DynamicForEachMovingElementOf(hAnchor, hElement, hNextElement, i)	LST2_M_DoubleLinkForEachMovingElementOf(Dyn, hAnchor, hElement, hNextElement, i)
 #define LST2_M_DynamicGetFirstElement(hAnchor)				LST2_M_DoubleLinkGetFirstElement(Dyn, hAnchor)
+#define LST2_M_DynamicGetNextElement(hElement)				LST2_M_DoubleLinkGetNextElement(Dyn, hElement)
+#define LST2_M_DynamicGetNumberOfElements(hAnchor)		LST2_M_DoubleLinkGetNumberOfElements(Dyn, hAnchor)
 #define LST2_M_SingleLinkElementDeclaration(n, TypeElement) \
 TypeElement hNextBrother##n;
 #define LST2_M_SingleLinkForEachElementOf(n, hAnchor, hElement, i)      \

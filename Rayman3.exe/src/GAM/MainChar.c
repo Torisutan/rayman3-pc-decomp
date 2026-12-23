@@ -3,6 +3,7 @@
 #include "GAM.h"
 #include "IPT.h"
 #include "MEC.h"
+#include "SCT.h"
 
 void MC_fn_vSetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMainCharNode, struct HIE_tdstSuperObject_* hCharacter)
 {

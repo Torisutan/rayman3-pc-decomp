@@ -87,5 +87,6 @@ void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 #define M_GetRules(p_stInt)                (M_GetComportRules(M_GetCurrentComport(p_stInt)))
 #define M_NodeToSkip(p_Tree)               ((p_Tree)->uwNodeToSkip)
 #define M_TypeUnionInterpret(p_Tree)       (&((p_Tree)->uDummy.uId))
+#define M_eKeyWordIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eKeyWordId)
 
 #endif

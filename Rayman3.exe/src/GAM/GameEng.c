@@ -189,6 +189,41 @@ unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
     return (unsigned char)((hSuperObj->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
 }
 
+void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
+{
+    char cCounter;
+    struct HIE_tdstSuperObject_* hNextCharacter;
+    int i;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* param0;
+    struct HIE_tdstSuperObject_* hCharacter;
+
+    i = 0;
+    for (hCharacter = ((struct HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++, hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
+    {
+        if (hCharacter->ulTypeOfLinkedObject == 2 && !CAM_fn_bSuperObjectIsACamera(hCharacter))
+        {
+            HIE_fn_vIsolate(hCharacter);
+            if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+            {
+                struct HIE_tdstSuperObject_* hWorld = (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
+                LST2_M_DynamicAddHead(hWorld, hCharacter);
+            }
+            else
+            {
+                struct HIE_tdstSuperObject_* hWorld = (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
+                LST2_M_DynamicAddTail(hWorld, hCharacter);
+            }
+        }
+    }
+    if (_hSOCurrentSector != NULL)
+    {
+        cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
+        _hSOCurrentSector->hLinkedObject.p_stSector->cCounter = cCounter;
+        for (i = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, param0 = _hSOCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, param0 = param0->hNextBrotherSLk)
+            param0->hPointerOfSectorSO->hLinkedObject.p_stSector->cCounter = cCounter;
+    }
+}
+
 void fn_vDesinitInactivePerso(void)
 {
     struct HIE_tdstSuperObject_* hCharacter;

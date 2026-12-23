@@ -19,6 +19,8 @@
 #include "SAI.h"
 #include "TXT.h"
 
+#define C_Sound_SAIInitFlags ((unsigned short)0x0032)
+
 void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {
@@ -52,6 +54,20 @@ struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h
 void fn_vMSSoundSetMechaCharacter(struct tdstMSSound_* h_MSSound, struct HIE_tdstSuperObject_* _hMechaCharacter)
 {
     *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
+}
+
+void __cdecl fn_vMSSoundInitValueSAI(struct tdstMSSound_* h_MSSound)
+{
+    SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
+    SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&h_MSSound->stRollOff.ucBackgroundVol, C_Sound_SAIInitFlags);
+}
+
+void __cdecl fn_vMSSoundFreeInitValueSAI(struct tdstMSSound_* h_MSSound)
+{
+    SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.ucBackgroundVol, C_Sound_SAIInitFlags);
 }
 
 struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)

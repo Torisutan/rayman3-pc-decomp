@@ -32,6 +32,14 @@ short __stdcall TMR_fn_wStartTimer(short wTimerHandle);
 short __stdcall TMR_fn_wWait(unsigned int ulTimeToWait);
 short __stdcall TMR_fn_wInitLibrary(void);
 
+#define C_uwTimerMaxCount       16
 #define C_wTimerError			      32767
+#define C_wTimerEvent           5
+#define C_wTimerFrequencyMedium	1
+#define C_wTimerPaused          4
+#define C_wTimerReady           1
+#define C_wTimerRunning         2
+#define C_wTimerStop            3
+#define C_wTimerUnused          0
 
 #endif

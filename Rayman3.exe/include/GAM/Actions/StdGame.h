@@ -59,11 +59,10 @@
 #include "PO/Specif/PhObjs.h"
 #include "SCT/Sectdraw.h"
 #include "SCT/Sectmir.h"
-#include "SCT/Sector.h"
 #include "SPO/HieDraw.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/cache.h"
-#include "MEC/MECTools.h"
+#include "SCT/Sector.h"
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
@@ -98,6 +97,7 @@ float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _
 
 #define GAM_C_Activable				0x02
 #define GAM_C_Active				0x04
+#define GAM_C_CustBitCameraHit					0x02000000
 #define GAM_C_DesactivateAtAll		0x01
 
 INLINE
@@ -131,6 +131,10 @@ unsigned char fn_ucStandardGameGetHitPointsMaxMax(struct tdstStandardGame_* h_St
 INLINE
 unsigned char fn_ucStandardGameGetPlatFormType(struct tdstStandardGame_* h_StdGame)
     { return h_StdGame->ucPlatFormType; }
+
+INLINE
+unsigned long fn_ulStandardGameGetCustomBits(struct tdstStandardGame_* _hStdGame)
+    { return _hStdGame->ulCustomBits; }
 
 INLINE
 void fn_vStandardGameSetHitPoints(struct tdstStandardGame_* h_StdGame,unsigned char ucHitPoints)

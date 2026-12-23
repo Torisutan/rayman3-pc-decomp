@@ -66,6 +66,7 @@
 #include "GAM/STRUCTUR/ErrGame.h"
 #include "GAM/STRUCTUR/Input_s.h"
 #include "GAM/STRUCTUR/Objects.h"
+#include "GAM/STRUCTUR/State.h"
 #include "GAM/STRUCTUR/StdObjSt.h"
 #include "GAM/TextFrmt.h"
 #include "GAM/ToolMatr.h"

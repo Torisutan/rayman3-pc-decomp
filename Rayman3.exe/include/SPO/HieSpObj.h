@@ -25,7 +25,6 @@
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/Micros.h"
 #include "acp_base.h"
-#include "HDL.h"
 #include "AI/AIGame/Procedur.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
@@ -58,16 +57,16 @@
 #include "MEC/DNMMTH.h"
 #include "MEC/MECBase.h"
 #include "MOR/specif/morph.h"
+#include "MTH/MTH_Real.h"
 #include "PO/Specif/PhObjs.h"
 #include "SCT/Sectdraw.h"
 #include "SCT/Sectmir.h"
-#include "SCT/Sector.h"
+#include "SPO/HieDef.h"
 #include "SPO/HieDraw.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/cache.h"
-#include "MEC/MECTools.h"
+#include "SCT/Sector.h"
 #include "SPO/HieConst.h"
-#include "SPO/HieDef.h"
 
 struct COL_tdstCollideObject_;
 struct GEO_tdstGeometricObject_;
@@ -139,12 +138,22 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(struct HIE_tdst
 	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
 }
 
+static __inline unsigned long HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ *_hSO )
+{
+	return _hSO->ulFlags;
+}
+
 static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	long lFrame;
 
 	lFrame = HIE_M_xGetSuperObjectMember(_hSprObj,lLastComputeFrame);
 	return (ACP_tdxBool) (lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);
+}
+
+static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj)
+{
+	return( HIE_M_xGetSuperObjectMember( _hSuperObj,fTransparenceLevel ) );
 }
 
 static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
@@ -157,9 +166,9 @@ static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(st
 	return HIE_M_hFirstChild(_hSprObj);
 }
 
-static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline long HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
 {
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hLinkedObject.p_Void);
+	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);
 }
 
 static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperObject_ *_hSprObj)

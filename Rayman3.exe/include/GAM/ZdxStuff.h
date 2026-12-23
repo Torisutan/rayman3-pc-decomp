@@ -59,11 +59,10 @@
 #include "PO/Specif/PhObjs.h"
 #include "SCT/Sectdraw.h"
 #include "SCT/Sectmir.h"
-#include "SCT/Sector.h"
 #include "SPO/HieDraw.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/cache.h"
-#include "MEC/MECTools.h"
+#include "SCT/Sector.h"
 
 struct COL_tdstCollideObject_;
 struct GMT_tdstGameMaterial_;

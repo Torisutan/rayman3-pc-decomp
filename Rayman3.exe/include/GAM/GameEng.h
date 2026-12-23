@@ -8,8 +8,8 @@ struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
 struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNextBrotherSLk;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNextBrotherSLk;
 };
 
 extern struct HIE_tdstSuperObject_* gp_stDynamicWorld;

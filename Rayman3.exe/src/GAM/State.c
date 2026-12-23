@@ -5,7 +5,7 @@
 #include "HMU.h"
 #include "IPT.h"
 #include "LST.h"
-#include "MEC.h"
+#include "SCT.h"
 #include "LDR/Specif/u_memory.h"
 
 void fn_vSetAnimInState(struct tdstState_* h_State, struct tdstAnim3d_* p_stAnim)

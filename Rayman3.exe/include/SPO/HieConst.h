@@ -2,6 +2,7 @@
 #define __SPO_HIECONST_H__
 
 #define HIE_C_Flag_ExcluLight					0x00020000
+#define HIE_C_Flag_ModuleTransparency			0x00010000
 #define HIE_C_Flag_ulNoTransformationMatrix		0x00000004
 #define HIE_C_Flag_ulNotPickable				0x00000001
 #define HIE_C_Flag_ulSuperimposed				0x00000020

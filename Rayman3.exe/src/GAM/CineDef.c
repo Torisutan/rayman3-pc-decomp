@@ -12,10 +12,10 @@
 #include "MOR.h"
 #include "PO.h"
 #include "SCT.h"
+#include "LST.h"
 #include "TMR.h"
 #include "SPO.h"
 #include "HMU.h"
-#include "LST.h"
 #include "PLD.h"
 
 static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tdst3dData_* h3d, unsigned short usChannel)

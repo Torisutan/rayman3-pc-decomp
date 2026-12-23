@@ -218,6 +218,43 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
 }
 
+void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hCurrentSector, struct HIE_tdstSuperObject_* hPreviousSector)
+{
+    int j;
+    int i;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInActiveSector;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInPreviousSector;
+    unsigned char bSectorWasAndIsActive;
+
+    for (i = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityListInActiveSector = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityListInActiveSector = hActivityListInActiveSector->hNextBrotherSLk)
+    {
+        bSectorWasAndIsActive = 0;
+        if (hActivityListInActiveSector->hPointerOfSectorSO == hPreviousSector)
+        {
+            bSectorWasAndIsActive = 1;
+        }
+        else
+        {
+            for (j = hPreviousSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityListInPreviousSector = hPreviousSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; j > 0; j--, hActivityListInPreviousSector = hActivityListInPreviousSector->hNextBrotherSLk)
+            {
+                if (hActivityListInPreviousSector->hPointerOfSectorSO == hActivityListInActiveSector->hPointerOfSectorSO)
+                    bSectorWasAndIsActive = 1;
+            }
+        }
+        if (bSectorWasAndIsActive == 0)
+            fn_vReInitActorsWhenSectorBecomesActive(hActivityListInActiveSector->hPointerOfSectorSO);
+    }
+
+    bSectorWasAndIsActive = 0;
+    for (j = hPreviousSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityListInPreviousSector = hPreviousSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; j > 0; j--, hActivityListInPreviousSector = hActivityListInPreviousSector->hNextBrotherSLk)
+    {
+        if (hActivityListInPreviousSector->hPointerOfSectorSO == hCurrentSector)
+            bSectorWasAndIsActive = 1;
+    }
+    if (bSectorWasAndIsActive == 0)
+        fn_vReInitActorsWhenSectorBecomesActive(hCurrentSector);
+}
+
 void __cdecl fn_vForceReinitAllObjects(void)
 {
     HIE_fn_vInitMatrixStack();

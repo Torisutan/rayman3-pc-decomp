@@ -12,9 +12,9 @@ struct SECT_tdstListOfSOCharacters_;
 struct tdstEngineObject_;
 
 struct SCT_tdstListOfSoundEvent_ {
-    struct SCT_tdstListOfSoundEvent_* hNextBrotherSLk;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
     union _SND_tduRefEvt uSoundEvent;
+    struct SCT_tdstListOfSoundEvent_* hNextBrotherSLk;
 };
 
 struct tdstSectInfo_ {

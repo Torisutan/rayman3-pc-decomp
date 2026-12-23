@@ -5,8 +5,8 @@
 #include "GAM/MainChar.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #include "MAT/matsprot.h"
-#include "MEC/MECTools.h"
 #include "MNC/load/loadarea.h"
+#include "SCT/Sector.h"
 
 struct GLI_tdstTexture_;
 struct HIE_tdstSuperObject_;

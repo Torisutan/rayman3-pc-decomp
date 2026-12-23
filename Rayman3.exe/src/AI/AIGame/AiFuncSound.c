@@ -8,12 +8,11 @@
 #include "GMT.h"
 #include "IPT.h"
 #include "MOR.h"
+#include "MTH.h"
 #include "PO.h"
 #include "SCT.h"
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
-#include "MEC.h"
-#include "MTH.h"
 #include "PLD.h"
 #include "AI/AIBase/AIMacros.h"
 

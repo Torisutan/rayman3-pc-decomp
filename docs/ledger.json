@@ -695,6 +695,12 @@
   "len": 35,
   "status": "EXACT"
  },
+ "00449160": {
+  "name": "fn_vInitObjectsWhenPlayerChangeSector",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 128,
+  "status": "EXACT"
+ },
  "004491e0": {
   "name": "fn_vForceReinitAllObjects",
   "src": "Rayman3.exe/src/GAM/Objinit.c",
@@ -963,6 +969,12 @@
   "name": "GAM_fn_bIsCharacterActive",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
   "len": 58,
+  "status": "EXACT"
+ },
+ "004524d0": {
+  "name": "fn_vClearDynamicHierarchy",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 372,
   "status": "EXACT"
  },
  "00452650": {
@@ -1241,6 +1253,12 @@
   "len": 42,
   "status": "EXACT"
  },
+ "00456540": {
+  "name": "PLA_fn_vUpdateTransparencyForModules",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 82,
+  "status": "EXACT"
+ },
  "00456d80": {
   "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -1263,6 +1281,12 @@
   "name": "PLA_fn_vInitNewState",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 213,
+  "status": "EXACT"
+ },
+ "00457540": {
+  "name": "PLA_fn_bTestNewState",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 90,
   "status": "EXACT"
  },
  "004575a0": {
@@ -1391,6 +1415,12 @@
   "len": 258,
   "status": "EXACT"
  },
+ "0045ba80": {
+  "name": "fn_bIsCharacterInZdd",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 92,
+  "status": "EXACT"
+ },
  "0045bae0": {
   "name": "fn_p_stGetCurrentZoneSetOfType2",
   "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
@@ -1443,6 +1473,12 @@
   "name": "fn_bIsCharacterTWODetectedByThisZddOfCharacterOne",
   "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
   "len": 57,
+  "status": "EXACT"
+ },
+ "0045c970": {
+  "name": "fn_bIsCharacterTWODetectedByCharacterOne",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 353,
   "status": "EXACT"
  },
  "0045cae0": {
@@ -1947,6 +1983,18 @@
   "name": "fn_vMSSoundSetMechaCharacter",
   "src": "Rayman3.exe/src/GAM/Actions/MSSound.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00460780": {
+  "name": "fn_vMSSoundInitValueSAI",
+  "src": "Rayman3.exe/src/GAM/Actions/MSSound.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "004607b0": {
+  "name": "fn_vMSSoundFreeInitValueSAI",
+  "src": "Rayman3.exe/src/GAM/Actions/MSSound.c",
+  "len": 40,
   "status": "EXACT"
  },
  "004607f0": {
@@ -3605,6 +3653,12 @@
   "len": 244,
   "status": "EXACT"
  },
+ "004a0b20": {
+  "name": "CreateType8AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 363,
+  "status": "EXACT"
+ },
  "004a0c90": {
   "name": "CreateType72AGO",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -5201,6 +5255,12 @@
   "len": 23,
   "status": "EXACT"
  },
+ "004dee30": {
+  "name": "fn_p_stEvalKeyWord",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 34,
+  "status": "EXACT"
+ },
  "004deeb0": {
   "name": "fn_p_stEvalFunction",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
@@ -5781,6 +5841,12 @@
   "name": "CAM_fn_vConstraintMove",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Base.c",
   "len": 107,
+  "status": "EXACT"
+ },
+ "004e4150": {
+  "name": "CAM_fn_cSendSegmentInDynamicWorld",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 188,
   "status": "EXACT"
  },
  "004e4a90": {
@@ -6443,6 +6509,12 @@
   "len": 85,
   "status": "EXACT"
  },
+ "004f6ca0": {
+  "name": "fn_bPerso1Point1IntersectPerso2Point2",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "len": 226,
+  "status": "EXACT"
+ },
  "004f6d90": {
   "name": "fn_p_stSectorCondition",
   "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
@@ -6753,6 +6825,24 @@
   "name": "GLI_PC_fn_vSetOverlayDevice",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
   "len": 34,
+  "status": "EXACT"
+ },
+ "004fb4b0": {
+  "name": "GEO_xMergeSpheres",
+  "src": "Rayman3.exe/src/GEO/GeoBdVol.c",
+  "len": 321,
+  "status": "EXACT"
+ },
+ "004fb600": {
+  "name": "GEO_xGrowSphereWithPoint",
+  "src": "Rayman3.exe/src/GEO/GeoBdVol.c",
+  "len": 251,
+  "status": "EXACT"
+ },
+ "004fb700": {
+  "name": "GEO_xComputeSpriteRadius",
+  "src": "Rayman3.exe/src/GEO/GeoBdVol.c",
+  "len": 51,
   "status": "EXACT"
  },
  "004fb8f0": {
@@ -7103,6 +7193,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "005007f0": {
+  "name": "SCT_fn_vFindAllMirrorsInVisibleSector",
+  "src": "Rayman3.exe/src/SCT/Sectmir.c",
+  "len": 198,
+  "status": "EXACT"
+ },
  "00500930": {
   "name": "fn_iZCompare",
   "src": "Rayman3.exe/src/SCT/Sectmir.c",
@@ -7155,6 +7251,12 @@
   "name": "MOR_fn_bIsChannelMorphed",
   "src": "Rayman3.exe/src/MOR/specif/morph.c",
   "len": 163,
+  "status": "EXACT"
+ },
+ "00503970": {
+  "name": "MOR_fn_bRemoveMorphedObjectFromHierarchy",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 82,
   "status": "EXACT"
  },
  "005039d0": {
@@ -7749,6 +7851,12 @@
   "name": "MTH_fn_vVectorPlaneProjection",
   "src": "Rayman3.exe/src/MEC/DNMMTH.c",
   "len": 256,
+  "status": "EXACT"
+ },
+ "0050e920": {
+  "name": "MTH_p_stRotationMulVector",
+  "src": "Rayman3.exe/src/MEC/DNMMTH.c",
+  "len": 378,
   "status": "EXACT"
  },
  "0050eae0": {
@@ -8669,6 +8777,48 @@
   "len": 83,
   "status": "EXACT"
  },
+ "0058f500": {
+  "name": "TMR_fn_wInitLibrary",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 108,
+  "status": "EXACT"
+ },
+ "0058f570": {
+  "name": "TMR_fn_wCreateTimer",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "0058f6a0": {
+  "name": "TMR_fn_wStartTimer",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 298,
+  "status": "EXACT"
+ },
+ "0058f7d0": {
+  "name": "TMR_fn_wStopTimer",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 333,
+  "status": "EXACT"
+ },
+ "0058f920": {
+  "name": "TMR_fn_wSetTimerValue",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 201,
+  "status": "EXACT"
+ },
+ "0058f9f0": {
+  "name": "TMR_fn_wReadTimer",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 408,
+  "status": "EXACT"
+ },
+ "0058fca0": {
+  "name": "TMR_fn_wGetTimerFrequency",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 164,
+  "status": "EXACT"
+ },
  "0058fe30": {
   "name": "fn_ucGetHitPoints",
   "src": "Rayman3.exe/src/GAM/ia_dnm.c",
@@ -8787,6 +8937,12 @@
   "name": "GEO_lCullingSphere",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
   "len": 69,
+  "status": "EXACT"
+ },
+ "00593a30": {
+  "name": "COL_fn_bGetSurfaceInGeometricObject",
+  "src": "Rayman3.exe/src/COL/CollGOUt.c",
+  "len": 55,
   "status": "EXACT"
  },
  "00594980": {

@@ -422,6 +422,34 @@ struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2)
+{
+    struct MTH3D_tdstVector_ stTempVector;
+    struct HIE_tdstSuperObject_* hSector1;
+    struct HIE_tdstSuperObject_* hSector2;
+    int i;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hList;
+
+    hSector1 = GAM_fn_hGetCurrentSector(hPerso1);
+    if (hSector1 == NULL)
+        return 0;
+    hSector2 = GAM_fn_hGetCurrentSector(hPerso2);
+    if (hSector2 == NULL)
+        return 0;
+    MTH3D_M_vSubVector(&stTempVector, p_stVertex2, p_stVertex1);
+    if (HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hSector1))
+        return 1;
+    if (hSector1 != hSector2 && HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hSector2))
+        return 1;
+    i = hSector1->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.lNumberOfElementsSLk;
+    hList = hSector1->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction.hFirstElementSLk;
+    for (; i > 0; i--, hList = hList->hNextBrotherSLk) {
+        if (hList->hPointerOfSectorSO != hSector2 && HIE_bDetectIntersectSegmentWithSuperObject(p_stVertex1, &stTempVector, hList->hPointerOfSectorSO))
+            return 1;
+    }
+    return 0;
+}
+
 struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     struct tdstGetSetParam_ stParam;

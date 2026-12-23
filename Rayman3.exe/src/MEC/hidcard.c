@@ -1,5 +1,6 @@
 #include <string.h>
 #include "MEC.h"
+#include "SCT.h"
 #include "LDR/Specif/u_memory.h"
 
 struct DNM_stReport* DNM_p_stReportDefaultInit(struct DNM_stReport* _p_stReport)

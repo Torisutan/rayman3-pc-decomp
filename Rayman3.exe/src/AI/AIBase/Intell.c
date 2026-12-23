@@ -7,6 +7,8 @@
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
+
 #define M_ActionTableNbEntries(p_stInt)       (M_TableNbEntries(M_ActionTable(p_stInt)))
 #define M_ActionTable(p_stInt)                ((p_stInt)->p_stActionTable)
 #define M_TableNbEntries(p_stTable)           ((p_stTable)->ucNbEntries)
@@ -354,6 +356,19 @@ struct tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, struct tdstNodeInt
     (void)p_stContext;
     p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalKeyWord(
+    struct HIE_tdstSuperObject_  *p_SuperObjPerso,
+    struct tdstNodeInterpret_ *p_stTree,
+    struct tdstGetSetParam_   *p_stValue)
+{
+
+    enum tdeKeyWordId_ eKeyWordId = M_eKeyWordIdInterpret(p_stTree++);
+    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunctionPtr =
+        fn_p_fn_pGetKeyWordFunctionPtr(eKeyWordId);
+
+    return p_fn_p_stKeyWordFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
 struct tdstNodeInterpret_* fn_p_stEvalFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

@@ -14,7 +14,6 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
-#include "MEC.h"
 
 struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

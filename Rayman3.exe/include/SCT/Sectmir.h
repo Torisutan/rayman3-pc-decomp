@@ -6,10 +6,10 @@ struct GLD_tdstViewportAttributes_;
 struct HIE_tdstSuperObject_;
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
     short wLevelOfDetail;
     char cDisplayMode;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
 };
 
 void SCT_fn_vDoPreClippingForPortal(struct HIE_tdstSuperObject_* _hSector);

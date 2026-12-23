@@ -22,6 +22,12 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
+#define HIE_fn_vSetSuperObjectObjectAndType(_hSprObj, _hObj, _lType) \
+{\
+  HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _hObj ? _lType : HIE_C_ulSuperObject);\
+	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);\
+}
+
 struct MOR_stMorphStruct_ {
     unsigned char bInUse;
     struct HIE_tdstSuperObject_* hActorSuperObject;
@@ -96,6 +102,29 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperOb
         return 0;
     }
     return 0;
+}
+
+unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
+    struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove,
+    struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut)
+{
+    struct HIE_tdstSuperObject_* hChildSuperObject;
+    ACP_tdxIndex i;
+
+    if (HIE_fn_hGetSuperObjectObject(hSuperObject) == p_stPhysicalObjectToRemove)
+    {
+        HIE_fn_vSetSuperObjectObjectAndType(hSuperObject, p_stPhysicalObjectToPut, HIE_C_ulPO);
+        return TRUE;
+    }
+
+    HIE_M_ForEachChildOf(hSuperObject, hChildSuperObject, i)
+    {
+        if (MOR_fn_bRemoveMorphedObjectFromHierarchy(hChildSuperObject,
+                p_stPhysicalObjectToRemove, p_stPhysicalObjectToPut))
+            return TRUE;
+    }
+
+    return FALSE;
 }
 
 struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(ACP_tdxIndex _xIndex)

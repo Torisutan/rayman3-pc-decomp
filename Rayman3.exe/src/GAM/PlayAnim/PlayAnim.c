@@ -21,6 +21,19 @@
 #include "PLD.h"
 #include "RND.h"
 #include "VID.h"
+#include "GLI.h"
+
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+static __inline
+struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_FirstStateOfAction);
+}
+static __inline
+struct tdstState_* fn_h3dDataGetWantedState(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_WantedState);
+}
 
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
 {
@@ -495,6 +508,36 @@ void __cdecl PLA_fn_vReleaseSuperObjectInHeap(struct HIE_tdstSuperObject_* _hSup
 	PLA_g_ulNbAllocInSupObjHeap--;
 }
 
+void __cdecl PLA_fn_vUpdateTransparencyForModules(struct HIE_tdstSuperObject_ *p_stSuperObject)
+{
+    struct tdst3dData_*  h_Current3dData;
+    struct tdstAChannel_         *p_stChannel;
+    struct HIE_tdstSuperObject_  *p_stTargetSO;
+    MTH_tdxReal           fTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
+    register ACP_tdxBool  bPersoTransparencyActive = (ACP_tdxBool)((HIE_fn_lGetSuperObjectDrawMask(p_stSuperObject) & GLI_C_lIsNotGrided) == GLI_C_lIsNotGrided);
+
+    h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    p_stChannel = fn_h3dDataGetFirstActiveChannel(h_Current3dData);
+    while (p_stChannel)
+    {
+
+        p_stTargetSO = p_stChannel->hSupObject;
+
+
+        if ((HIE_fn_SO_ulGetFlags(p_stTargetSO) & HIE_C_Flag_ModuleTransparency) != HIE_C_Flag_ModuleTransparency)
+        {
+            HIE_fn_vSetSuperObjectTransparenceLevel(p_stTargetSO, fTransparence);
+
+            if (bPersoTransparencyActive)
+            {
+
+                HIE_fn_vSetSuperObjectDrawMask(p_stTargetSO, HIE_fn_lGetSuperObjectDrawMask(p_stTargetSO) | GLI_C_lIsNotGrided);
+            }
+        }
+        p_stChannel = p_stChannel->p_stNextActiveChannel;
+    }
+}
+
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct HIE_tdstSuperObject_* hChild;
@@ -608,6 +651,29 @@ int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct td
         fn_vInitAllEvents(p_stSuperObject, 0);
     }
     return 1;
+}
+
+BOOL PLA_fn_bTestNewState(struct HIE_tdstSuperObject_ *p_stSuperObject,
+                                  struct tdstState_* h_WantedState)
+{
+    struct tdst3dData_*  h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    struct tdstTransition_* h_Transition;
+
+    if (h_WantedState == fn_h3dDataGetFirstStateOfAction(h_Current3dData))
+        return TRUE;
+
+    h_Transition = fn_hIfExistTransitionalWithTargetState(
+                       fn_h3dDataGetWantedState(h_Current3dData), h_WantedState);
+
+    if (h_Transition == NULL)
+    {
+        if (fn_hIfExistProhibitedState(fn_h3dDataGetWantedState(h_Current3dData), h_WantedState))
+            return FALSE;
+        if (fn_h3dDataGetWantedState(h_Current3dData)->ucTransitionStatusFlag == C_ucProhibitedState)
+            return FALSE;
+    }
+
+    return TRUE;
 }
 
 int PLA_fn_bTestCurrentAction(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_FirstStateOfAction)

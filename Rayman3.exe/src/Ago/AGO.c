@@ -15,6 +15,12 @@
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_string.h"
 
+#define AGO_RAYMAN_PLOUF_SKI (AGO_STILL | AGO_ORIENTEDXYPLAN | AGO_SCALING_SLOW |  AGO_SHADE_MEGAFAST)
+#define AGO_ORIENTEDXYPLAN		0x30000000
+#define AGO_SHADE_MEGAFAST  0x00005000
+#define AGO_STILL			0x00000000
+#define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
+
 #define AGO_APPEAR			0x00007000
 #define AGO_MOVINGSINXYUP	0x0000000B
 #define AGO_ZELDA			0x00080000
@@ -301,6 +307,44 @@ void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparen
         g_TheIcones[Num].DestinationViewport = 0xff;
     else
         g_TheIcones[Num].DestinationViewport = NumeroVp - 1;
+}
+
+void CreateType8AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	struct MTH3D_tdstVector_ Pos2;
+	MTH_tdxReal fNorm;
+	MTH_tdxReal vx,vy;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	Pos.xZ = Pos.xZ + MTH_M_xConstFloatToReal(0.2f);
+	AGO_PC_M_vCopyVector(&Pos2, &Pos);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	vx = -(Direction.xY);
+	vy = Direction.xX;
+
+	fNorm = MTH_M_xSqrt(MTH_M_xSqrAddSqr(vx, vy));
+
+	if (fNorm >= 0.01f)
+	{
+		fNorm = MTH_M_xConstFloatToReal(0.4f) / fNorm;
+		vx = vx * fNorm;
+		vy = vy * fNorm;
+
+		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
+
+ 		Pos.xX = Pos.xX + -(vx) + fNorm * Direction.xX;
+ 		Pos.xY = Pos.xY + -(vy) + fNorm * Direction.xY;
+
+		fNorm = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.9f), MTH_M_xConstFloatToReal(0.0f));
+		Pos2.xX = Pos2.xX + vx + fNorm * Direction.xX;
+		Pos2.xY = Pos2.xY + vy + fNorm * Direction.xY;
+
+		AGO_vCreatePart( AGO_RAYMAN_PLOUF_SKI ,  &Pos,   &Direction, MTH_M_xLongToReal(200), MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
+		AGO_vCreatePart( AGO_RAYMAN_PLOUF_SKI ,  &Pos2,  &Direction, MTH_M_xLongToReal(200), MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(0.8f), hVisualMaterial );
+	}
 }
 
 void CreateType72AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
