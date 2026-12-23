@@ -3,7 +3,6 @@
 
 #include "RM3/engmain.h"
 #include "RM3/gameitf.h"
-#include "RM3/overlib.h"
 
 #include "GLI/Vpt3D.h"
 

@@ -19,6 +19,10 @@
 #include "SPO.h"
 #include "PLD.h"
 
+CRITICAL_SECTION DAT_007d7a80;
+HANDLE DAT_007d7a9c;
+HANDLE FUN_00401280(void);
+
 void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 
 void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
@@ -66,6 +70,19 @@ unsigned char fn_bLevelHadTransitionMemory(void)
 unsigned char fn_bScriptTransitionDeallocationCondition(void)
 {
     return 1;
+}
+
+void FUN_00447860(void)
+{
+    SetThreadPriority(FUN_00401280(), THREAD_PRIORITY_NORMAL);
+    SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_ABOVE_NORMAL);
+    EnterCriticalSection(&DAT_007d7a80);
+}
+
+void FUN_00447890(void)
+{
+    LeaveCriticalSection(&DAT_007d7a80);
+    Sleep(0);
 }
 
 void fn_vPlugMicroOnSO(struct HIE_tdstSuperObject_* hSO)

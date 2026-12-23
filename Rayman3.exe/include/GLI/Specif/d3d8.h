@@ -7,11 +7,16 @@
 typedef enum _D3DFORMAT
 {
     D3DFMT_UNKNOWN  = 0,
+    D3DFMT_R8G8B8   = 20,
     D3DFMT_A8R8G8B8 = 21,
     D3DFMT_X8R8G8B8 = 22,
     D3DFMT_R5G6B5   = 23,
     D3DFMT_X1R5G5B5 = 24,
+    D3DFMT_A1R5G5B5 = 25,
+    D3DFMT_A4R4G4B4 = 26,
     D3DFMT_D16      = 80,
+    D3DFMT_DXT1     = 0x31545844,
+    D3DFMT_DXT3     = 0x33545844,
     D3DFMT_FORCE_DWORD = 0x7fffffff
 } D3DFORMAT;
 
@@ -22,6 +27,7 @@ typedef enum _D3DFORMAT
 #define D3DUSAGE_RENDERTARGET   0x00000001L
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
+#define D3DX_FILTER_POINT       2
 #define D3DX_FILTER_LINEAR      3
 
 typedef struct _D3DSURFACE_DESC
@@ -97,7 +103,9 @@ struct IDirect3DDevice8Vtbl
     D3D_SLOT(10); D3D_SLOT(11); D3D_SLOT(12); D3D_SLOT(13); D3D_SLOT(14);
     D3D_METHOD(HRESULT, Present)(IDirect3DDevice8 *, const RECT *, const RECT *, HWND, const RGNDATA *);
     D3D_SLOT(16);
-    D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19); D3D_SLOT(20); D3D_SLOT(21); D3D_SLOT(22); D3D_SLOT(23);
+    D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19);
+    D3D_METHOD(HRESULT, CreateTexture)(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
+    D3D_SLOT(21); D3D_SLOT(22); D3D_SLOT(23);
     D3D_SLOT(24); D3D_SLOT(25);
     D3D_METHOD(HRESULT, CreateDepthStencilSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, DWORD, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, CreateImageSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, IDirect3DSurface8 **);
@@ -170,6 +178,8 @@ struct IDirect3DIndexBuffer8 { struct IDirect3DIndexBuffer8Vtbl *lpVtbl; };
 #undef D3D_SLOT
 #undef D3D_METHOD
 
+HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, const void *, D3DFORMAT, UINT,
+                                         const PALETTEENTRY *, const RECT *, DWORD, D3DCOLOR);
 HRESULT WINAPI D3DXCreateTexture(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
 HRESULT WINAPI D3DXLoadSurfaceFromSurface(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, IDirect3DSurface8 *,
                                           const PALETTEENTRY *, const RECT *, DWORD, DWORD);

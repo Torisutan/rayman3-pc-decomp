@@ -70,6 +70,19 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
     }
 }
 
+long FUN_004998c0(unsigned char ucChannel)
+{
+    int  i;
+    long lSize = 0;
+
+    for (i = 0; i < 0x400; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
+            lSize += FUN_00471880(GLI_gs_aDEFTableOfTextureAlreadyRead[i], GLI_gs_aDEFTableOfTextureAlreadyRead[i]->bIsAvailable);
+    }
+    return lSize;
+}
+
 long GLI_lGetBigestSizeOfTexture(void)
 {
     int  i;

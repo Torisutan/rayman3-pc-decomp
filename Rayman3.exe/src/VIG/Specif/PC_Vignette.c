@@ -1,5 +1,24 @@
+#include <stdio.h>
 #include <stddef.h>
 #include "GAM.h"
+
+struct FIL_tdstConcatFile_
+{
+    FILE *p_stFile;
+
+    unsigned long ulNumberOfPath;
+    unsigned long ulNumberOfFile;
+    unsigned char bUseXorCode;
+    unsigned char bUseCheckSum;
+
+    unsigned char ucPathXorCode;
+    unsigned char ucPathCheckSum;
+    char **d_szPathList;
+
+    struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
+};
+extern struct FIL_tdstConcatFile_ DAT_00754eb0;
+void __cdecl FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_ *hConcatFile);
 
 void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
 struct GLI_PC_stProgressUi
@@ -28,6 +47,11 @@ struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
+
+void FUN_004fa610(void)
+{
+    FIL_fn_vCloseConcatFile(&DAT_00754eb0);
+}
 
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
 {

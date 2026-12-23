@@ -60,6 +60,8 @@ extern unsigned char g_pAGO2TypesDisplayed[50];
 extern unsigned int g_ulNumberOfAgos2;
 
 extern void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB, struct MTH3D_tdstVector_* p_stC, struct MTH3D_tdstVector_* p_stD, struct GLI_tdstMaterial_* hMaterial);
+extern float PS2_dl_cosf(float val);
+extern float PS2_dl_sinf(float val);
 unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 unsigned char AGO2_CreateBees(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 unsigned char AGO2_CreateCylinder(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
@@ -132,8 +134,6 @@ extern int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_* param0, stru
 void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_*, struct MTH3D_tdstVector_*, struct MTH3D_tdstVector_*, int, float);
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
 void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
-float PS2_dl_cosf(float val);
-float PS2_dl_sinf(float val);
 extern int printf(const char*, ...);
 
 #endif

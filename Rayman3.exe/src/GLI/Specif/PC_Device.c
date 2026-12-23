@@ -2,6 +2,8 @@
 #include "GLI.h"
 #include "GLI/Specif/d3d8.h"
 
+extern char DAT_007edb40[512];
+
 extern unsigned char DAT_007edd64;
 extern unsigned char GLI_g_bTrilinear;
 extern unsigned long GLI_g_ulAdapter;
@@ -87,4 +89,9 @@ void __cdecl FUN_00470b00(void)
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_POINT);
     else
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+}
+
+void FUN_00470b30(HRESULT hr)
+{
+    D3DXGetErrorStringA(hr, DAT_007edb40, 512);
 }

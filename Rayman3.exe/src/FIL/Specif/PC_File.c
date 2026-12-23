@@ -4,6 +4,13 @@
 #include "FIL.h"
 #include "HMU.h"
 #include "LST.h"
+#include "FIL/Specif/PC_Pict.h"
+
+struct FIL_tdstPixel_
+{
+    long lType;
+    union { unsigned long ulValue; float fValue; } a4_uComponent[4];
+};
 
 #define FIL_PATH_BUFFER(i) (FIL_g_aaszPathRegistry[i])
 #define FIL_PATH_BUFFER_SIZE  0x104
@@ -104,4 +111,135 @@ unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
     }
 
     return (unsigned long)lLength;
+}
+
+unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF)
+{
+    unsigned long ulSize;
+    unsigned long ulWidth = p_stGF->ulWidth;
+    unsigned long ulHeight = p_stGF->ulHeight;
+    unsigned long i;
+
+    ulSize = ulWidth * ulHeight;
+    if (ulWidth != 1)
+        ulWidth /= 2;
+    if (ulHeight != 1)
+        ulHeight /= 2;
+    for (i = 1; i < p_stGF->ucNumberOfLod; i++)
+    {
+        ulSize += ulWidth * ulHeight;
+        if (ulWidth != 1)
+            ulWidth /= 2;
+        if (ulHeight != 1)
+            ulHeight /= 2;
+    }
+    return ulSize;
+}
+
+void FUN_0055af10(struct FIL_tdstGF_ *p_stGF)
+{
+    if (p_stGF->p_ucBitMap != NULL)
+        HMU_fn_vFree(&p_stGF->p_ucBitMap, 1);
+    p_stGF->p_ucBitMap = NULL;
+    p_stGF->ucBytesPerPixel = 0;
+    p_stGF->ucNumberOfLod = 0;
+    p_stGF->ulFormat = 0;
+    p_stGF->ulHeight = 0;
+    p_stGF->ulWidth = 0;
+}
+
+void FUN_0055af40(struct FIL_tdstGF_ *p_stGF)
+{
+    unsigned long ulWidth = p_stGF->ulWidth;
+    unsigned long ulHeight = p_stGF->ulHeight;
+    unsigned char *p_ucLine;
+    unsigned char *p_ucBitMap;
+    unsigned long ulLod, ulNumberOfLod, y;
+
+    p_ucLine = (unsigned char *)HMU_fn_p_vMalloc(ulWidth * p_stGF->ucBytesPerPixel, 1);
+    p_ucBitMap = p_stGF->p_ucBitMap;
+    if (p_stGF->ucBytesPerPixel == 1)
+        p_ucBitMap += 0x400;
+    ulNumberOfLod = p_stGF->ucNumberOfLod ? p_stGF->ucNumberOfLod : 1;
+
+    for (ulLod = 0; ulLod < ulNumberOfLod; ulLod++)
+    {
+        for (y = 0; y < ulHeight / 2; y++)
+        {
+            memcpy(p_ucLine, p_ucBitMap + y * p_stGF->ucBytesPerPixel * ulWidth, ulWidth * p_stGF->ucBytesPerPixel);
+            memcpy(p_ucBitMap + y * p_stGF->ucBytesPerPixel * ulWidth, p_ucBitMap + (ulHeight - 1 - y) * p_stGF->ucBytesPerPixel * ulWidth, ulWidth * p_stGF->ucBytesPerPixel);
+            memcpy(p_ucBitMap + (ulHeight - 1 - y) * p_stGF->ucBytesPerPixel * ulWidth, p_ucLine, ulWidth * p_stGF->ucBytesPerPixel);
+        }
+        p_ucBitMap += ulWidth * ulHeight * p_stGF->ucBytesPerPixel;
+        if (ulWidth != 1)
+            ulWidth /= 2;
+        if (ulHeight != 1)
+            ulHeight /= 2;
+    }
+    HMU_fn_vFree(&p_ucLine, 1);
+}
+
+void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF)
+{
+    unsigned long i;
+    unsigned char ucTemp;
+
+    if (p_stGF->ucBytesPerPixel == 3)
+    {
+        for (i = 0; i < p_stGF->ulWidth * p_stGF->ulHeight; i++)
+        {
+            ucTemp = p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel];
+            p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel] = p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel + 2];
+            p_stGF->p_ucBitMap[i * p_stGF->ucBytesPerPixel + 2] = ucTemp;
+        }
+    }
+}
+
+void FUN_0055b0f0(struct FIL_tdstPixel_ *p_stColor, struct FIL_tdstPixel_ *p_stAdd)
+{
+    if (p_stColor->lType != p_stAdd->lType)
+        return;
+    switch (p_stColor->lType)
+    {
+    case 0:
+        p_stColor->a4_uComponent[2].ulValue += p_stAdd->a4_uComponent[2].ulValue;
+        p_stColor->a4_uComponent[1].ulValue += p_stAdd->a4_uComponent[1].ulValue;
+        p_stColor->a4_uComponent[0].ulValue += p_stAdd->a4_uComponent[0].ulValue;
+        p_stColor->a4_uComponent[3].ulValue += p_stAdd->a4_uComponent[3].ulValue;
+        break;
+    case 1:
+        p_stColor->a4_uComponent[0].fValue += p_stAdd->a4_uComponent[0].fValue;
+        p_stColor->a4_uComponent[1].fValue += p_stAdd->a4_uComponent[1].fValue;
+        p_stColor->a4_uComponent[2].fValue += p_stAdd->a4_uComponent[2].fValue;
+        p_stColor->a4_uComponent[3].fValue += p_stAdd->a4_uComponent[3].fValue;
+        break;
+    }
+}
+
+void FUN_0055b160(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
+{
+    switch (p_stColor->lType)
+    {
+    case 0:
+        p_stColor->a4_uComponent[2].ulValue /= fDivisor;
+        p_stColor->a4_uComponent[1].ulValue /= fDivisor;
+        p_stColor->a4_uComponent[0].ulValue /= fDivisor;
+        p_stColor->a4_uComponent[3].ulValue /= fDivisor;
+        break;
+    case 1:
+        p_stColor->a4_uComponent[0].fValue /= fDivisor;
+        p_stColor->a4_uComponent[1].fValue /= fDivisor;
+        p_stColor->a4_uComponent[2].fValue /= fDivisor;
+        p_stColor->a4_uComponent[3].fValue /= fDivisor;
+        break;
+    }
+}
+
+void FUN_0055b8c0(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+{
+    struct FIL_tdstGF_ stTemp;
+
+    FUN_0055b220(&stTemp, p_stSource, ulFormat);
+    FUN_0055b510(p_stDest, &stTemp, ulFormat);
+    FUN_0055af10(&stTemp);
 }

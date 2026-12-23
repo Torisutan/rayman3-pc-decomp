@@ -2,15 +2,22 @@
 #include "GEO.h"
 #include "RM3.h"
 
+typedef void *	HANDLE;
+HANDLE DAT_0077d4c8;
+
 #define g_hWnd (&g_hWnd_storage)
 typedef long	HINSTANCE;
 extern HINSTANCE GAM_PC_g_hInstance;
-typedef void *	HANDLE;
 HANDLE g_hWnd_storage = (HANDLE)-1;
 
 short fn_hGetGLDDevice(unsigned long _ulValue)
 {
     return g_h_AllCm_MainDisplayDevice;
+}
+
+HANDLE FUN_00401280(void)
+{
+    return DAT_0077d4c8;
 }
 
 void fn_vInitSoundStruct(unsigned long *p_aContext)

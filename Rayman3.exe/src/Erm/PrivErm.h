@@ -3,6 +3,6 @@
 
 #include <stdlib.h>
 
-void exit(void);
+void exit(int);
 
 #endif

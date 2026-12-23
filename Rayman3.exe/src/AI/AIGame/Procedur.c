@@ -27,13 +27,6 @@
 #include "ERM.h"
 #include "GLI.h"
 
-struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-
 struct AI_tdstBatchOrder_ {
     struct {
         struct HIE_tdstSuperObject_* hPersoToMove;
@@ -84,6 +77,13 @@ static unsigned short AI_gs_uwNbrBatchOrder;
 static struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 struct _stMenuPause myMenuPause;
+
+struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 
 __inline void fn_vResetCheapCharacterList(unsigned int ulInd)
 {

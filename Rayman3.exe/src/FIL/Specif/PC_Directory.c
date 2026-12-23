@@ -1,8 +1,10 @@
+#include <stdio.h>
 #include "FIL.h"
 #include "HMU.h"
 #include "LST.h"
 #include <io.h>
 #include "SVG.h"
+#include "FIL/Specif/PC_Pict.h"
 
 void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFileNameList,
                                                 char *szBase,
@@ -27,4 +29,52 @@ void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFi
         }
         LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
     }
+}
+
+void FUN_0055e1c0(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory)
+{
+    if (!bInMemory)
+    {
+        p_stFile->bInMemory = 0;
+        p_stFile->p_cData = (char *)fopen(p_szName, p_szMode);
+        p_stFile->p_cStart = NULL;
+    }
+    else
+    {
+        p_stFile->bInMemory = 1;
+        p_stFile->p_cData = p_szName;
+        p_stFile->p_cStart = p_szName;
+    }
+}
+
+void FUN_0055e200(struct FIL_tdstPictureFile_ *p_stFile)
+{
+    if (!p_stFile->bInMemory)
+        fclose((FILE *)p_stFile->p_cData);
+}
+
+unsigned long FUN_0055e220(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
+{
+    if (!p_stFile->bInMemory)
+        return fread(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);
+    memcpy(p_vBuffer, p_stFile->p_cData, ulSize * ulNumber);
+    p_stFile->p_cData += ulSize * ulNumber;
+    return ulSize * ulNumber;
+}
+
+unsigned long FUN_0055e270(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
+{
+    if (!p_stFile->bInMemory)
+        return fwrite(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);
+    memcpy(p_stFile->p_cData, p_vBuffer, ulSize * ulNumber);
+    p_stFile->p_cData += ulSize * ulNumber;
+    return ulSize * ulNumber;
+}
+
+void FUN_0055e2c0(struct FIL_tdstPictureFile_ *p_stFile, long lOffset)
+{
+    if (!p_stFile->bInMemory)
+        fseek((FILE *)p_stFile->p_cData, lOffset, SEEK_SET);
+    else
+        p_stFile->p_cData = p_stFile->p_cStart + lOffset;
 }

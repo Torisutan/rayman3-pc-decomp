@@ -11,6 +11,12 @@
   "len": 7,
   "status": "EXACT"
  },
+ "00401280": {
+  "name": "FUN_00401280",
+  "src": "Rayman3.exe/src/rm3/gameitf.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "004013d0": {
   "name": "fn_vInitSoundStruct",
   "src": "Rayman3.exe/src/rm3/gameitf.c",
@@ -675,6 +681,18 @@
   "name": "fn_bScriptTransitionDeallocationCondition",
   "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 3,
+  "status": "EXACT"
+ },
+ "00447860": {
+  "name": "FUN_00447860",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "00447890": {
+  "name": "FUN_00447890",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 20,
   "status": "EXACT"
  },
  "004478b0": {
@@ -4547,6 +4565,12 @@
   "len": 46,
   "status": "EXACT"
  },
+ "00470b30": {
+  "name": "FUN_00470b30",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 21,
+  "status": "EXACT"
+ },
  "00470f00": {
   "name": "GLI_fn_vDrawMirror",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DllInterface.c",
@@ -4577,6 +4601,12 @@
   "len": 161,
   "status": "EXACT"
  },
+ "00471110": {
+  "name": "GLI_fn_vOpenBigFileTextures",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 179,
+  "status": "EXACT"
+ },
  "004711d0": {
   "name": "GLI_fn_vCloseBigFileTextures",
   "src": "Rayman3.exe/src/GLI/Tex.c",
@@ -4593,6 +4623,18 @@
   "name": "FUN_00471210",
   "src": "Rayman3.exe/src/GLI/Tex.c",
   "len": 69,
+  "status": "EXACT"
+ },
+ "00471260": {
+  "name": "FUN_00471260",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 778,
+  "status": "EXACT"
+ },
+ "00471570": {
+  "name": "FUN_00471570",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 58,
   "status": "EXACT"
  },
  "004715b0": {
@@ -4647,6 +4689,42 @@
   "name": "FUN_00471720",
   "src": "Rayman3.exe/src/GLI/Tex.c",
   "len": 57,
+  "status": "EXACT"
+ },
+ "00471880": {
+  "name": "FUN_00471880",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 139,
+  "status": "EXACT"
+ },
+ "00471910": {
+  "name": "FUN_00471910",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 290,
+  "status": "EXACT"
+ },
+ "00471a40": {
+  "name": "FUN_00471a40",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 94,
+  "status": "EXACT"
+ },
+ "00471aa0": {
+  "name": "FUN_00471aa0",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 867,
+  "status": "EXACT"
+ },
+ "00471e10": {
+  "name": "FUN_00471e10",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 824,
+  "status": "EXACT"
+ },
+ "00472210": {
+  "name": "FUN_00472210",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 132,
   "status": "EXACT"
  },
  "004723f0": {
@@ -5303,6 +5381,12 @@
   "len": 42,
   "status": "EXACT"
  },
+ "00496b90": {
+  "name": "FUN_00496b90",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
+  "len": 82,
+  "status": "EXACT"
+ },
  "00499800": {
   "name": "GLI_xInitMatrixStack",
   "src": "Rayman3.exe/src/GLI/matstack.c",
@@ -5319,6 +5403,12 @@
   "name": "GLI_fn_vUnallocAllTextures",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 34,
+  "status": "EXACT"
+ },
+ "004998c0": {
+  "name": "FUN_004998c0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
+  "len": 66,
   "status": "EXACT"
  },
  "00499910": {
@@ -9581,6 +9671,12 @@
   "len": 25,
   "status": "EXACT"
  },
+ "004fa610": {
+  "name": "FUN_004fa610",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 12,
+  "status": "EXACT"
+ },
  "004fa620": {
   "name": "GLI_PC_fn_vSetOverlayDevice",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
@@ -12503,6 +12599,126 @@
   "len": 56,
   "status": "EXACT"
  },
+ "0055aec0": {
+  "name": "FUN_0055aec0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 71,
+  "status": "EXACT"
+ },
+ "0055af10": {
+  "name": "FUN_0055af10",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "0055af40": {
+  "name": "FUN_0055af40",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 338,
+  "status": "EXACT"
+ },
+ "0055b0a0": {
+  "name": "FUN_0055b0a0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 74,
+  "status": "EXACT"
+ },
+ "0055b0f0": {
+  "name": "FUN_0055b0f0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 109,
+  "status": "EXACT"
+ },
+ "0055b160": {
+  "name": "FUN_0055b160",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 188,
+  "status": "EXACT"
+ },
+ "0055b8c0": {
+  "name": "FUN_0055b8c0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "0055bd70": {
+  "name": "FUN_0055bd70",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0055bda0": {
+  "name": "FUN_0055bda0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 636,
+  "status": "EXACT"
+ },
+ "0055c020": {
+  "name": "FUN_0055c020",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "0055c040": {
+  "name": "FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "0055c070": {
+  "name": "FUN_0055c070",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 518,
+  "status": "EXACT"
+ },
+ "0055c280": {
+  "name": "FUN_0055c280",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0055c850": {
+  "name": "FUN_0055c850",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 271,
+  "status": "EXACT"
+ },
+ "0055c960": {
+  "name": "FUN_0055c960",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0055c990": {
+  "name": "FUN_0055c990",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 416,
+  "status": "EXACT"
+ },
+ "0055cb30": {
+  "name": "FUN_0055cb30",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "0055cb50": {
+  "name": "FUN_0055cb50",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "0055cb70": {
+  "name": "FUN_0055cb70",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 336,
+  "status": "EXACT"
+ },
+ "0055ccc0": {
+  "name": "FUN_0055ccc0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 772,
+  "status": "EXACT"
+ },
  "0055d410": {
   "name": "fn_vDestroyConcatFileHandle",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
@@ -12533,6 +12749,12 @@
   "len": 38,
   "status": "EXACT"
  },
+ "0055db30": {
+  "name": "FIL_fn_hOpenFileInConcatFile",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 617,
+  "status": "EXACT"
+ },
  "0055dda0": {
   "name": "FIL_vFillCacheFromFile",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
@@ -12545,10 +12767,46 @@
   "len": 137,
   "status": "EXACT"
  },
+ "0055def0": {
+  "name": "FIL_fn_lReadFileInConcatFile",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 244,
+  "status": "EXACT"
+ },
  "0055dff0": {
   "name": "FIL_PC_fn_vAddMatchToFileNameList",
   "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
   "len": 317,
+  "status": "EXACT"
+ },
+ "0055e1c0": {
+  "name": "FUN_0055e1c0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 60,
+  "status": "EXACT"
+ },
+ "0055e200": {
+  "name": "FUN_0055e200",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "0055e220": {
+  "name": "FUN_0055e220",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "0055e270": {
+  "name": "FUN_0055e270",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "0055e2c0": {
+  "name": "FUN_0055e2c0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 42,
   "status": "EXACT"
  },
  "00567100": {
