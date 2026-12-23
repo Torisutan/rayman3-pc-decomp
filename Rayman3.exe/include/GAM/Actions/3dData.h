@@ -110,10 +110,25 @@ void fn_v3dDataSetNextEvent(struct tdst3dData_* h_3dData,unsigned char ucNextEve
 	h_3dData->ucNextEvent = ucNextEvent;
 }
 
+static __inline void fn_v3dDataSetShadowScaleXInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleX)
+{
+    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX = _xScaleX;
+}
+
+static __inline void fn_v3dDataSetShadowScaleYInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleY)
+{
+    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY = _xScaleY;
+}
+
 static __inline
 void fn_v3dDataSetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData,unsigned short _wSize)
 {
 	h_3dData->wSizeOfArrayOfElts3d = _wSize;
+}
+
+static __inline float fn_x3dDataGetShadowScaleYFromSO(struct HIE_tdstSuperObject_* _hSO)
+{
+    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY;
 }
 
 #endif

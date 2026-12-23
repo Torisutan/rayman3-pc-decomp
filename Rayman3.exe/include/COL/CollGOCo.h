@@ -103,6 +103,8 @@ void COL_fn_vResetNbCollidedEdges(void);
 #define COL_C_ulDynamicEltWithStaticElt 0x01FFE000
 #define COL_C_ulDynamicEltWithStaticPts 0x000000F0
 #define COL_C_ulDynamicSphWithStaticElt 0x001E0000
+#define COL_C_xHighEdgeEntity   7
+#define COL_C_xLowEdgeEntity    8
 #define COL_C_xNoEntity         99
 
 #endif

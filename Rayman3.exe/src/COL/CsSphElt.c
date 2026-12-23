@@ -41,13 +41,6 @@ __inline float MTH_M_xSqrNorm(float _xX, float _xY, float _xZ)
     return _xResult;
 }
 
-__inline float MTH_M_xSqrt(float _xA)
-{
-    float _xResult;
-    _xResult = (float)sqrt((double)(_xA));
-    return _xResult;
-}
-
 __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
 {
     if (p_stGV->bUseEnlargeSphere)

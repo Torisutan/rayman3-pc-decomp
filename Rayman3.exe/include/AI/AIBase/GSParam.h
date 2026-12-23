@@ -122,6 +122,9 @@ union tduGetSetParamForNode_ {
 #define C_INVALID_GET 0
 #define C_INVALID_SET 0
 #define C_VALID_GET   1
+#define M_Full_GetSetParam_Float(p_stValue,xValue) \
+   M_GetSetParam_xValue(p_stValue)=(xValue); \
+   M_GetSetParam_Type(p_stValue)=E_vt_Float;
 #define M_Full_GetSetParam_p_stVertex(p_stValue,p_stVertex) \
 	MTH3D_M_vCopyVector(&M_GetSetParam_stVertexValue(p_stValue),p_stVertex);	\
     M_GetSetParam_Type(p_stValue)=E_vt_Vector;
@@ -133,17 +136,24 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_Param(n)    (&((n)->uDummy.uParam))
 #define M_GetSetParam_RedValue(n)           M_tduGetSetParam_RedValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_Type(n)     ((n)->eType)
+#define M_GetSetParam_WayPointValue(n)      M_tduGetSetParam_hWayPoint(M_GetSetParam_Param(n))
+#define M_GetSetParam_lModuleValue(n)       M_GetSetParam_lValue(n)
 #define M_GetSetParam_lValue(n)             M_tduGetSetParam_lValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_p_stSupObjValue(n)    M_GetSuperObject(M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n)))
 #define M_GetSetParam_stVectorValue(n)      M_tduGetSetParam_stVectorValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_stVertexValue(n)      M_GetSetParam_stVectorValue(n)
+#define M_GetSetParam_xValue(n)             M_tduGetSetParam_xValue(M_GetSetParam_Param(n))
 #define M_tduGetSetParam_AlphaValue(n)    RGBA_Alpha(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_BlueValue(n)			RGBA_Blue(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_Clear(n)              memset((void*)(n),0,sizeof(*(n)));
 #define M_tduGetSetParam_Color(n)         ((n)->ColorValue)
 #define M_tduGetSetParam_GreenValue(n)    RGBA_Green(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_RedValue(n)			RGBA_Red(M_tduGetSetParam_Color(n))
+#define M_tduGetSetParam_hWayPoint(n)			     ((n)->m_hWayPoint)
 #define M_tduGetSetParam_lValue(n)				     ((n)->lValue)
+#define M_tduGetSetParam_p_stEngObjValue(n)		 ((n)->p_stEngObjValue)
 #define M_tduGetSetParam_stVectorValue(n)		   ((n)->stVectorValue)
+#define M_tduGetSetParam_xValue(n)				     ((n)->xValue)
 #define RGBA_Alpha(n) (RGBA_Component(n).Alpha)
 #define RGBA_Blue(n)  (RGBA_Component(n).Blue)
 #define RGBA_Component(n) ((n).Component)

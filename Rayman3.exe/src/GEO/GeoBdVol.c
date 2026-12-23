@@ -1,6 +1,5 @@
 #include "GEO.h"
-
-#define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
+#include "MTH.h"
 
 void GEO_xMergeSpheres(
     struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius,

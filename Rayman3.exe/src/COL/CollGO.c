@@ -2,11 +2,89 @@
 #include "GEO.h"
 #include <stddef.h>
 
+#include "MTH.h"
+#include "POS.h"
+
+struct MTH3D_tdstVector_ *COL_fn_pGetCenterPointOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
+
 ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
-void POS_fn_vInvertMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource );
 void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
 void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
 MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
+
+ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
+    struct COL_tdstBoundingSphere_ *  _hDynamicGeometricObject,
+    struct MAT_tdstTransformation_      *_p_stDynamicGeometricObjectMatrix,
+    void                          *_hStaticGeometricObject,
+    struct MAT_tdstTransformation_      *_p_stStaticGeometricObjectMatrix,
+    ACP_tdxBool                    _bStaticGeomObjHasNoTransformationMatrix,
+    ACP_tdxBool                    _bDynamicGeomObjHasZoomInsteadOfScale,
+    ACP_tdxBool                    _bHasABoxBoundingVolume)
+{
+    struct MTH3D_tdstVector_  stDinGPoint;
+    struct MTH3D_tdstVector_  stSinGPoint;
+    struct MTH3D_tdstVector_ *p_stSMaxBoxPoint;
+    struct MTH3D_tdstVector_ *p_stSMinBoxPoint;
+    struct MTH3D_tdstVector_  stMaxDinGPoint;
+    struct MTH3D_tdstVector_  stMinDinGPoint;
+    struct MTH3D_tdstVector_  stMaxSinGPoint;
+    struct MTH3D_tdstVector_  stMinSinGPoint;
+
+    MTH_tdxReal xRadiusSum;
+    MTH_tdxReal xRadiusDinG;
+
+    (void)_bDynamicGeomObjHasZoomInsteadOfScale;
+
+    POS_fn_vMulMatrixVertex(&stDinGPoint, _p_stDynamicGeometricObjectMatrix,
+                            COL_fn_pGetCenterPointOfBoundingSphere(_hDynamicGeometricObject));
+
+    if (!_bHasABoxBoundingVolume)
+    {
+
+        if (_bStaticGeomObjHasNoTransformationMatrix)
+        {
+            MTH3D_M_vAddVector(&stSinGPoint,
+                &((struct COL_tdstBoundingSphere_ *)_hStaticGeometricObject)->stCenterPoint,
+                POS_fn_vGetTranslationVectorReadOnly(_p_stStaticGeometricObjectMatrix));
+        }
+        else
+        {
+            POS_fn_vMulMatrixVertex(&stSinGPoint, _p_stStaticGeometricObjectMatrix,
+                &((struct COL_tdstBoundingSphere_ *)_hStaticGeometricObject)->stCenterPoint);
+        }
+
+        xRadiusSum = MTH_M_xAdd(
+            _bStaticGeomObjHasNoTransformationMatrix
+                ? COL_fn_xGetRadiusOfBoundingSphere((struct COL_tdstBoundingSphere_ *)_hStaticGeometricObject)
+                : MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere((struct COL_tdstBoundingSphere_ *)_hStaticGeometricObject),
+                             POS_fn_xGetMaxScale(_p_stStaticGeometricObjectMatrix)),
+            MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere(_hDynamicGeometricObject),
+                       POS_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix)));
+
+        return MTH_M_bLessEqual(MTH3D_M_xVectorGapSqr(&stDinGPoint, &stSinGPoint),
+                                MTH_M_xSqr(xRadiusSum));
+    }
+    else
+    {
+
+        p_stSMaxBoxPoint = COL_fn_pGetMaxPointOfParallelBox((struct COL_tdstParallelBox_ *)_hStaticGeometricObject);
+        p_stSMinBoxPoint = COL_fn_pGetMinPointOfParallelBox((struct COL_tdstParallelBox_ *)_hStaticGeometricObject);
+
+        MTH3D_M_vAddVector(&stMaxSinGPoint,
+            POS_fn_vGetTranslationVectorReadOnly(_p_stStaticGeometricObjectMatrix), p_stSMaxBoxPoint);
+        MTH3D_M_vAddVector(&stMinSinGPoint,
+            POS_fn_vGetTranslationVectorReadOnly(_p_stStaticGeometricObjectMatrix), p_stSMinBoxPoint);
+
+        xRadiusDinG = MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere(_hDynamicGeometricObject),
+                                 POS_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix));
+        COL_fn_vComputeBoundingBoxOfSphere(&stMinDinGPoint, &stMaxDinGPoint, &stDinGPoint, xRadiusDinG);
+
+        return COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxSinGPoint, &stMinSinGPoint,
+                                                              &stMaxDinGPoint, &stMinDinGPoint);
+    }
+}
 
 void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(struct COL_tdstGVForCollision_ *p_stGV)
 {

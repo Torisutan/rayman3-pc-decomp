@@ -19,6 +19,16 @@
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
+#define DNM_C_OnSlideGround				0x08000000
+static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
+
+static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
+{
+    register struct GMT_tdstCollideMaterial_* hCollMat;
+    return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)==xTestMask );
+}
+
 static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
 
@@ -88,6 +98,176 @@ void __cdecl MEC_fn_vReportCollideActor (struct HIE_tdstSuperObject_ *hCollideSu
 	DNM_M_p_stObstacleSetObject (p_stObstacle,hCollideSupObj);
 	DNM_M_vObstacleSetCollidedMaterial (p_stObstacle,DNM_M_hObstacleGetMyMaterial(p_stCollideObstacle));
 	DNM_M_vObstacleSetMyMaterial (p_stObstacle,DNM_M_hObstacleGetCollidedMaterial(p_stCollideObstacle));
+}
+
+void __cdecl MEC_fn_vReportCollision (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj,
+                                      long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle)
+{
+	MTH_tdxReal xDotProduct;
+	MTH_tdxReal xPreviousRate, xCurrentRate;
+	struct MTH3D_tdstVector_ stVerticalVector;
+	struct MTH3D_tdstVector_* p_stNormalVector;
+	struct DNM_stMecObstacle* p_stTmpObstacle = NULL;
+	long lCounter;
+	ACP_tdxBool bStop = FALSE;
+	ACP_tdxBool bObstacle = FALSE;
+	ACP_tdxBool bCeil = FALSE;
+	ACP_tdxBool bWall = FALSE;
+	ACP_tdxBool bGround = FALSE;
+	ACP_tdxBool bActor = FALSE;
+	ACP_tdxBool bWater = FALSE;
+	ACP_tdxBool bObstacleEdge = FALSE;
+	ACP_tdxBool bCeilEdge = FALSE;
+	ACP_tdxBool bWallEdge = FALSE;
+	ACP_tdxBool bGroundEdge = FALSE;
+	ACP_tdxBool bActorEdge = FALSE;
+	ACP_tdxBool bWaterEdge = FALSE;
+	ACP_tdxBool bEdge;
+
+	MTH3D_M_vSetVectorElements (&stVerticalVector, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+	xPreviousRate = MTH_C_2;
+
+	for (lCounter = 0 ; lCounter < lNbObstacle && !bStop; lCounter++)
+	{
+		p_stTmpObstacle = a_stObstacle + lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			xCurrentRate = DNM_M_xObstacleGetRate (p_stTmpObstacle);
+
+			if ( lCounter <= lObstacle || MTH_M_bEqual(xPreviousRate,xCurrentRate) )
+			{
+				p_stNormalVector = DNM_M_p_stObstacleGetNorm (p_stTmpObstacle);
+				bEdge = MEC_fn_bIsEdge (p_stTmpObstacle);
+				xPreviousRate = xCurrentRate;
+
+				if (!bObstacle)
+				{
+					DNM_M_MecReportSetObstacle (&g_stReport, p_stTmpObstacle);
+					bObstacleEdge = bEdge;
+					bObstacle = TRUE;
+				}
+				else if (bObstacleEdge && !bEdge)
+				{
+					DNM_M_MecReportSetObstacle (&g_stReport, p_stTmpObstacle);
+					bObstacleEdge = FALSE;
+				}
+
+				if (
+					((DNM_M_eObstacleGetType(p_stTmpObstacle) & DNM_ObsType_Mobile) == DNM_ObsType_Mobile )
+				||	((DNM_M_eObstacleGetType(p_stTmpObstacle) & DNM_ObsType_MobileWall) == DNM_ObsType_MobileWall ))
+				{
+					if (!bActor)
+					{
+						DNM_M_MecReportSetCharacter (&g_stReport, p_stTmpObstacle);
+						bActorEdge = bEdge;
+						bActor = TRUE;
+					}
+					else if (bActorEdge && !bEdge)
+					{
+						DNM_M_MecReportSetCharacter (&g_stReport, p_stTmpObstacle);
+						bActorEdge = FALSE;
+					}
+				}
+
+				if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_WATER_TYPE_GAME_MATERIAL)
+					&& MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetMyMaterial(p_stTmpObstacle),C_xDNM_WATER_TYPE_GAME_MATERIAL))
+				{
+					if (!bWater)
+					{
+						DNM_M_MecReportSetWater (&g_stReport, p_stTmpObstacle);
+						bWaterEdge = bEdge;
+						bWater = TRUE;
+					}
+					else if (bWaterEdge && !bEdge)
+					{
+						DNM_M_MecReportSetWater (&g_stReport, p_stTmpObstacle);
+						bWaterEdge = FALSE;
+					}
+				}
+				else
+				{
+
+					xDotProduct = MTH3D_M_xDotProductVector ( p_stNormalVector, &stVerticalVector );
+
+					if (xDotProduct > MEC_fn_xGroundLimit(p_stDynamic) )
+					{
+
+						if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_SLIDE_TYPE_GAME_MATERIAL))
+							DNM_M_pstGetBaseBlock(p_stDynamic)->ulEndFlags |= DNM_C_OnSlideGround;
+
+						if (!bGround)
+						{
+							DNM_M_MecReportSetGround (&g_stReport, p_stTmpObstacle);
+							bGroundEdge = bEdge;
+							bGround = TRUE;
+						}
+						else if (bGroundEdge && !bEdge)
+						{
+							DNM_M_MecReportSetGround (&g_stReport, p_stTmpObstacle);
+							bGroundEdge = FALSE;
+						}
+					}
+					else if (xDotProduct>MEC_fn_xWallLimit(p_stDynamic))
+					{
+
+						if (!bWall)
+						{
+							DNM_M_MecReportSetWall (&g_stReport, p_stTmpObstacle);
+							bWallEdge = bEdge;
+							bWall = TRUE;
+						}
+						else if (bWallEdge && !bEdge)
+						{
+							DNM_M_MecReportSetWall (&g_stReport, p_stTmpObstacle);
+							bWallEdge = FALSE;
+						}
+					}
+					else
+					{
+
+						if (!bCeil)
+						{
+							DNM_M_MecReportSetCeil (&g_stReport, p_stTmpObstacle);
+							bCeilEdge = bEdge;
+							bCeil = TRUE;
+						}
+						else if (bCeilEdge && !bEdge)
+						{
+							DNM_M_MecReportSetCeil (&g_stReport, p_stTmpObstacle);
+							bCeilEdge = FALSE;
+						}
+					}
+				}
+			}
+
+			else bStop=TRUE;
+		}
+	}
+
+	if (bActor)
+	{
+		DNM_M_ulReportAddSurfaceState (&g_stReport,C_WOT_ulMobile);
+		MEC_fn_vReportCollideActor (hSupObj,DNM_M_p_stReportGetCharacter(&g_stReport));
+	}
+
+	if (bWater)
+		DNM_M_ulReportAddSurfaceState (&g_stReport,C_WOT_ulWater);
+
+	if (bGround)
+	{
+		DNM_M_ulReportAddSurfaceState (&g_stReport,C_WOT_ulGround);
+		if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic)) DNM_M_vDynamicsSetGroundNormal (p_stDynamic,DNM_M_p_stObstacleGetNorm(DNM_M_p_stReportGetGround(&g_stReport)));
+	}
+
+	if (bWall)
+	{
+		DNM_M_ulReportAddSurfaceState (&g_stReport,C_WOT_ulWall);
+		if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic)) DNM_M_vDynamicsSetWallNormal (p_stDynamic,DNM_M_p_stObstacleGetNorm(DNM_M_p_stReportGetWall(&g_stReport)));
+	}
+
+	if (bCeil)
+		DNM_M_ulReportAddSurfaceState (&g_stReport,C_WOT_ulCeiling);
 }
 
 void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic)

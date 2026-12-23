@@ -27,4 +27,8 @@ ACP_tdxIndex INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT
 unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace);
 ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius, unsigned char* bBack, float* p_xT, struct MTH3D_tdstVector_* p_stHit, struct MTH3D_tdstVector_* p_stNormal);
 
+#define INT_C_xNoSolution   0
+#define INT_C_xOneSolution  1
+#define INT_C_xTwoSolutions 2
+
 #endif

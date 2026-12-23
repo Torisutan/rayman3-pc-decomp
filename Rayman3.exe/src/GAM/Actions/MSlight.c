@@ -14,6 +14,8 @@
 #include "SPO.h"
 #include "TXT.h"
 
+void GEO_vSetGameMaterialOfIndexedCone( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, struct GMT_tdstGameMaterial_* hMaterial);
+
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
 
 #define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
@@ -109,6 +111,51 @@ MTH_tdxReal fn_xMSLightGetOffsetX(struct tdstMSLight_* h_MSLight)
 MTH_tdxReal fn_xMSLightGetOffsetY(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->stOffsetVect.xY;
+}
+
+struct GEO_tdstGeometricObject_ *__cdecl fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, MTH_tdxReal zS, MTH_tdxReal xRadius)
+{
+    struct GEO_tdstGeometricObject_ *p_stSphere;
+    struct MTH3D_tdstVector_         stCenter;
+    short                    hElement;
+    ACP_tdxHandleOfMaterial  hMaterial;
+    struct GEO_tdstColor_            stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 2, 1);
+    MTH3D_M_vSetVectorElements(&stCenter, xS, yS, zS);
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+    MTH3D_M_vSetVectorElements(&stCenter,xS-MTH_M_xConstFloatToReal(0.1f),yS,zS);
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 1);
+    GEO_vCreateElementCones(p_stSphere, &hElement, 1);
+    GEO_vSetPointsOfIndexedCone(p_stSphere, hElement, 0, 1, 0);
+    GEO_vSetRadiusOfIndexedCone(p_stSphere, hElement, 0, xRadius);
+    GLI_xCreateMaterial(&hMaterial);
+
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+
+    GLI_xSetMaterialType(hMaterial, 2042);
+    GEO_vSetGameMaterialOfIndexedCone(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
 }
 
 unsigned int fn_ulLightSizeOf(void)
@@ -289,6 +336,13 @@ void fn_vMSLightSetPulse(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, f
 unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
+}
+
+void fn_vMSLightGetDirection(struct tdstMSLight_* h_MSLight, float* p_xX, float* p_xY, float* p_xZ)
+{
+	*p_xX = MTH3D_M_xGetXofVector(&h_MSLight->stAngle);
+	*p_xY = MTH3D_M_xGetYofVector(&h_MSLight->stAngle);
+	*p_xZ = MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
 }
 
 float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)

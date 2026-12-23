@@ -18,6 +18,7 @@
 #include "MEC/MecBhv.h"
 #include "MEC/ParsData.h"
 #include "MEC/dnmcame.h"
+#include "MEC/mbase.h"
 
 #include "MTH/MTH3d.h"
 

@@ -22,6 +22,24 @@
 #include "ago.h"
 #include "LDR/Specif/u_string.h"
 
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         {																		   \
+			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
+			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
+         }
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+
 struct LNK_CutPoint_ {
     struct MTH3D_tdstVector_ Position;
     struct MTH3D_tdstVector_ Speed;
@@ -122,6 +140,7 @@ struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
 void fn_StateConstructor(struct LinkActorType_* p_link);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k);
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
 
@@ -470,6 +489,44 @@ void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdst
     fn_vComputeCollideResult(p_link->p_LinkSPO);
 }
 
+void fn_InsertCutPoint(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPosition, struct MTH3D_tdstVector_* p_vNormal, struct MTH3D_tdstVector_* p_vSpeed, int uc_index)
+{
+    unsigned char k;
+    struct MTH3D_tdstVector_ vGap;
+
+    if (p_link->ui_CutPointNb < 100)
+    {
+        if (uc_index == p_link->ui_CutPointNb)
+        {
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Position, p_vPosition);
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Normal, p_vNormal);
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Speed, p_vSpeed);
+            p_link->ui_CutPointNb++;
+        }
+        else
+        {
+            if (uc_index > 0)
+            {
+                MTH3D_M_vSubVector(&vGap, p_vPosition, &p_link->a_Cutpoint[uc_index - 1].Position);
+                if (!(MTH3D_M_xNormVector(&vGap) > 0.001))
+                    return;
+            }
+            MTH3D_M_vSubVector(&vGap, p_vPosition, &p_link->a_Cutpoint[uc_index].Position);
+            if (!(MTH3D_M_xNormVector(&vGap) > 0.001))
+                return;
+            for (k = p_link->ui_CutPointNb - 1; k >= uc_index; k--)
+                p_link->a_Cutpoint[k + 1] = p_link->a_Cutpoint[k];
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Position, p_vPosition);
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Normal, p_vNormal);
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[uc_index].Speed, p_vSpeed);
+            p_link->ui_CutPointNb++;
+        }
+    }
+    fn_NetSendEvent(p_link, LNE_CreateCP, uc_index, p_vPosition, 0);
+    fn_NetSendEvent(p_link, LNE_SetCPNormal, uc_index, p_vNormal, 0);
+    fn_NetSendEvent(p_link, LNE_SetCPSpeed, uc_index, p_vSpeed, 0);
+}
+
 void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd)
 {
     unsigned char* p_uiCutPointNb;
@@ -499,6 +556,122 @@ void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, uns
     }
 }
 
+int fn_CheckDeletedCutPoint(struct LinkActorType_* p_link, int k)
+{
+    struct MTH3D_tdstVector_* p_stPointA;
+    struct MTH3D_tdstVector_* p_stPointB;
+    struct MTH3D_tdstVector_* p_stPointC;
+    struct MTH3D_tdstVector_* p_stNormalB;
+    struct MTH3D_tdstVector_ p_tempVector;
+    float xNorm;
+    float xAngle;
+    int bRemoved;
+
+    p_stPointA = &p_link->a_Cutpoint[k].Position;
+    p_stPointB = &p_link->a_Cutpoint[k + 1].Position;
+    p_stPointC = &p_link->a_Cutpoint[k + 2].Position;
+    p_stNormalB = &p_link->a_Cutpoint[k + 1].Normal;
+    MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointB);
+    xNorm = MTH3D_M_xNormVector(&p_tempVector);
+    if (xNorm < 0.1)
+        bRemoved = 1;
+    else
+    {
+        xNorm = 1.0f / xNorm;
+        MTH3D_M_vMulScalarVector(&p_tempVector, xNorm, &p_tempVector);
+        xAngle = MTH3D_M_xDotProductVector(&p_tempVector, p_stNormalB);
+        MTH3D_M_vSubVector(&p_tempVector, p_stPointC, p_stPointB);
+        xNorm = MTH3D_M_xNormVector(&p_tempVector);
+        if (xNorm < 0.1)
+            bRemoved = 1;
+        else
+        {
+            xNorm = 1.0f / xNorm;
+            MTH3D_M_vMulScalarVector(&p_tempVector, xNorm, &p_tempVector);
+            if (MTH3D_M_xDotProductVector(&p_tempVector, p_stNormalB) + xAngle >= 0.0f)
+                bRemoved = 1;
+            else
+                bRemoved = 0;
+        }
+    }
+    if (!bRemoved)
+        return 0;
+    MTH3D_M_vAddVector(p_stPointA, p_stPointA, p_stPointB);
+    MTH3D_M_vMulScalarVector(p_stPointA, 0.5f, p_stPointA);
+    MTH3D_M_vAddVector(&p_link->a_Cutpoint[k].Normal, &p_link->a_Cutpoint[k].Normal, &p_link->a_Cutpoint[k + 1].Normal);
+    MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k].Normal, 0.5f, &p_link->a_Cutpoint[k].Normal);
+    fn_DeleteCutPoint(p_link, k + 1, k + 1);
+    return 1;
+}
+
+void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k)
+{
+    struct MTH3D_tdstVector_* p_stPointA;
+    struct MTH3D_tdstVector_* p_stPointB;
+    struct MTH3D_tdstVector_* p_stPointC;
+    struct MTH3D_tdstVector_* p_stSpeedB;
+    struct MTH3D_tdstVector_* p_stNormalB;
+    struct MTH3D_tdstVector_ p_tempVector;
+    struct MTH3D_tdstVector_ p_NewPointB;
+    struct MTH3D_tdstVector_ p_stPointD;
+    struct MTH3D_tdstVector_ p_stPointE;
+    struct MTH3D_tdstVector_ stHalfSpeed;
+    float sumAngle;
+    int bMovePoint;
+
+    p_stPointA = &p_link->a_Cutpoint[k].Position;
+    p_stPointB = &p_link->a_Cutpoint[k + 1].Position;
+    p_stPointC = &p_link->a_Cutpoint[k + 2].Position;
+    p_stSpeedB = &p_link->a_Cutpoint[k + 1].Speed;
+    p_stNormalB = &p_link->a_Cutpoint[k + 1].Normal;
+    if (!MTH3D_M_bIsNullVector(p_stSpeedB))
+    {
+        bMovePoint = 0;
+        MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointB);
+        MTH3D_M_vNormalizeVector(&p_tempVector, &p_tempVector);
+        sumAngle = MTH3D_M_xDotProductVector(&p_tempVector, p_stSpeedB);
+        MTH3D_M_vSubVector(&p_tempVector, p_stPointC, p_stPointB);
+        MTH3D_M_vNormalizeVector(&p_tempVector, &p_tempVector);
+        sumAngle += MTH3D_M_xDotProductVector(&p_tempVector, p_stSpeedB);
+        if (sumAngle > 0.125)
+        {
+            MTH3D_M_vMulScalarVector(&stHalfSpeed, 0.5f, p_stSpeedB);
+            MTH3D_M_vAddVector(&p_NewPointB, p_stPointB, &stHalfSpeed);
+            bMovePoint = 1;
+        }
+        else if (sumAngle < -0.125)
+        {
+            MTH3D_M_vMulScalarVector(&stHalfSpeed, 0.5f, p_stSpeedB);
+            MTH3D_M_vSubVector(&p_NewPointB, p_stPointB, &stHalfSpeed);
+            bMovePoint = 1;
+        }
+        if (bMovePoint)
+        {
+            MTH3D_M_vSubVector(&p_tempVector, &p_NewPointB, p_stPointB);
+            fn_CollisionRayCastLnKProc(p_link, p_stPointB, &p_tempVector, 0);
+            if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+                MTH3D_M_vCopyVector(p_stPointB, &p_NewPointB);
+        }
+    }
+    MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointC);
+    fn_CollisionRayCastLnKProc(p_link, p_stPointC, &p_tempVector, 0);
+    if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+    {
+        MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointB);
+        MTH3D_M_vAddVector(&p_tempVector, &p_tempVector, p_stPointC);
+        MTH3D_M_vSubVector(&p_tempVector, &p_tempVector, p_stPointB);
+        MTH3D_M_vMulScalarVector(&p_tempVector, 0.3333f, &p_tempVector);
+        MTH3D_M_vAddVector(&p_NewPointB, p_stPointB, &p_tempVector);
+        MTH3D_M_vCopyVector(&p_tempVector, p_stNormalB);
+        MTH3D_M_vAddVector(&p_stPointD, p_stPointB, &p_tempVector);
+        MTH3D_M_vSubVector(&p_stPointE, p_stPointB, &p_tempVector);
+        MTH3D_M_vSubVector(&p_tempVector, &p_stPointE, &p_stPointD);
+        fn_CollisionRayCastLnKProc(p_link, &p_stPointD, &p_tempVector, 0);
+        if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+            MTH3D_M_vCopyVector(p_stPointB, &p_NewPointB);
+    }
+}
+
 void fn_Mechanics(struct LinkActorType_ * p_link)
 {
     unsigned short k;
@@ -515,6 +688,39 @@ void fn_Mechanics(struct LinkActorType_ * p_link)
         {
             fn_NetSendEvent(p_link, (enum LinkNetEventType_)0x6b, 0, &vNullVector, 0.0f);
         }
+    }
+}
+
+unsigned char fn_Launch(struct LinkActorType_* p_link)
+{
+    float xNorm;
+    struct MTH3D_tdstVector_ stDiff;
+    float xScale;
+
+    xScale = (float)(p_link->ulCurrentTime - p_link->ulPrevFrameTime);
+    if (xScale > 0.0f)
+        xScale = xScale * p_link->xLaunchSpeed * 0.001f;
+    else
+        xScale = 1.0f;
+    MTH3D_M_vSubVector(&stDiff, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
+    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, 0);
+    if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+    {
+        if (!MTH3D_M_bIsNullVector(&stDiff))
+        {
+            MTH3D_M_vNormalizeVector(&stDiff, &stDiff);
+            MTH3D_M_vMulScalarVector(&stDiff, xScale, &stDiff);
+            MTH3D_M_vAddVector(&p_link->a_Cutpoint[2].Position, &p_link->a_Cutpoint[2].Position, &stDiff);
+            MTH3D_M_vSubVector(&stDiff, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
+            xNorm = MTH3D_M_xNormVector(&stDiff);
+            return (xNorm < xScale) ? 1 : 0;
+        }
+        return 1;
+    }
+    else
+    {
+        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 8.0f);
+        return 2;
     }
 }
 

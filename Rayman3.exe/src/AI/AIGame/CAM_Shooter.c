@@ -21,15 +21,19 @@
 #include "PLD.h"
 #include "ago.h"
 
+#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 #define MTH_SQRT_IN_PLACE(_value) \
     _value = (float)sqrt((double)(_value));
-
-__inline float CSH_MTH_xAbs(float _v)
-{
-    float _r;
-    _r = (float)fabs((double)(_v));
-    return _r;
-}
 
 struct CAM_Shooter_ {
     int aiExternDsgVarInt[5];
@@ -171,6 +175,16 @@ union CSH_tduFloatBits
     float f;
     unsigned int u;
 };
+
+void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue);
+void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, float xValue);
+
+__inline float CSH_MTH_xAbs(float _v)
+{
+    float _r;
+    _r = (float)fabs((double)(_v));
+    return _r;
+}
 
 __inline float CSH_MTH_xSign(float _xValue)
 {
@@ -976,4 +990,77 @@ void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProce
     }
 
     CAM_fn_vChangeARealParameter(hCineInfo, p_xInitialValue, p_xCurrentValue, p_xVisibilityValue, p_xWorkValue, lTypeOfChange, lChangingMode, xValue);
+}
+
+void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, float xDistanceToTarget)
+{
+    struct MTH3D_tdstVector_ vRayCast;
+    struct MTH3D_tdstVector_ vTemp;
+    struct MTH3D_tdstVector_ vHorizon;
+    float xFactor;
+    float xAngle;
+    float xTheoreticalDistance;
+    float xNewTheta;
+    static float xMultiplier = 1.0f;
+
+    xAngle = MTH_M_xAbs(fn_xAngleVectorVertical(&pcs->vNormalCollision, &vVectorZ));
+    if (xAngle < 0.7853982f || xAngle > 2.3561945f)
+    {
+        pcs->xDistMax = xDistanceToTarget;
+        pcs->xTheta_Imposed = pcs->xTheta_User;
+    }
+    else
+    {
+        xTheoreticalDistance = pcs->xDistMax_Default + 0.6f;
+        xFactor = (xTheoreticalDistance - xDistanceToTarget) / xTheoreticalDistance;
+        if (xFactor < 0.0f)
+            xFactor = 0.0f;
+        else
+            xFactor *= xMultiplier;
+        xNewTheta = (1.0f - pcs->xTheta_Default) * xFactor + pcs->xTheta_Default;
+        if (xNewTheta > 1.0f)
+            xNewTheta = 1.0f;
+        pcs->xTheta_Imposed = xNewTheta;
+        MTH3D_M_vCopyVector(&vRayCast, &pcs->vRayCastDirection);
+        vRayCast.xZ = 0.0f;
+        if (MTH3D_M_bIsNullVector(&vRayCast))
+            fn_GetPersoNegativeSighting(&vRayCast, pcs->pTargetActor);
+        MTH3D_M_vMulScalarVector(&vRayCast, xTheoreticalDistance / MTH3D_M_xNormVector(&vRayCast), &vRayCast);
+        MTH3D_M_vCopyVector(&vHorizon, &pcs->vRefAxis);
+        fn_RotateVectorByAngle(&vHorizon, -1.5707964f, &vVectorZ);
+        fn_RotateVectorByAngle(&vRayCast, xNewTheta, &vHorizon);
+        fn_CollisionRayCast(pcs->pCamera, &pcs->vRayCastOrigin, &vRayCast, 0);
+        if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+            pcs->xDistMax = pcs->xDistMax_Default;
+        else
+        {
+            MTH3D_M_vSubVectorASM(&vTemp, &g_stCollideResultPoint, &pcs->vRayCastOrigin);
+            pcs->xDistMax = MTH3D_M_xNormVector(&vTemp) - 0.6f;
+            if (pcs->xDistMax < pcs->xDistMax_Default)
+            {
+                pcs->bObstacleCollision = 1;
+                if (pcs->xDistMax < 1.0f)
+                    pcs->xDistMax = 1.0f;
+            }
+            else
+                pcs->xDistMax = pcs->xDistMax_Default;
+        }
+    }
+}
+
+void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* vRayCastDirection, struct MTH3D_tdstVector_* vCentralSegment, struct MTH3D_tdstVector_* p_vShift)
+{
+    struct MTH3D_tdstVector_ vTemp;
+    float xNorm;
+
+    MTH3D_M_vCopyVector(vRayCastDirection, vCentralSegment);
+    if ((xNorm = MTH3D_M_xNormVector(vRayCastDirection)) != 0.0f)
+    {
+        MTH3D_M_vMulScalarVector(vRayCastDirection, pcs->xDistMax_Default / xNorm + 0.6f, vRayCastDirection);
+    }
+    else
+    {
+        fn_GetPersoNegativeSighting(&vTemp, pcs->pCamera);
+        MTH3D_M_vMulScalarVector(vRayCastDirection, pcs->xDistMax_Default + 0.6f, &vTemp);
+    }
 }

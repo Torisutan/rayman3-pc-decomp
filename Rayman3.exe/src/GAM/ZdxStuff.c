@@ -19,6 +19,7 @@
 #include "PIC.h"
 #include "ERM.h"
 #include "HMU.h"
+#include "POS.h"
 
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 

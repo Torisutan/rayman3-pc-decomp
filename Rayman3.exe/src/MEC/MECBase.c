@@ -15,12 +15,43 @@
 #include "SPO.h"
 #include "POS.h"
 
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 #define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \
     {                                                                          \
         (_d)->xX = MEC_M_xCrossComponent((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
         (_d)->xY = MEC_M_xCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
         (_d)->xZ = MEC_M_xCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
     }
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
+void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
+void POS_fn_vRotatePositionAroundAxis(struct MAT_tdstTransformation_* _hPos, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
+void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
+void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
+static __inline
+void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH4D_tdstVector_ *p_stColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector( _hMatrix );
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector( (struct MTH3D_tdstVector_ *)p_stColumn, _p_stTrs );
+	p_stColumn->xW = 1.0f;
+}
 
 static __inline
 void POS_fn_vCopyMatrix (struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
@@ -46,6 +77,43 @@ __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, stru
 int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
 {
     return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
+}
+
+long MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic,
+struct HIE_tdstSuperObject_ *hSupObj,
+MTH_tdxReal xDT, MTH_tdxReal xCoef)
+{
+    long lNbFrame, lCall;
+    struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+    struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
+    struct MTH3D_tdstVector_ stVector;
+
+    hCurrentMatrix       = DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic);
+    hPreviousMatrix      = DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic);
+    p_stPreviousPosition = POS_fn_p_stGetTranslationVector(hPreviousMatrix);
+    p_stCurrentPosition  = POS_fn_p_stGetTranslationVector(hCurrentMatrix);
+
+    MTH3D_M_vSubVector(&stVector, p_stCurrentPosition, p_stPreviousPosition);
+
+    if ((fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT)
+        == C_ulDNM_RAYMAN_CUSTOM_BIT)
+    {
+        lCall = MTH_M_xRealToLong(MTH_M_xAdd(
+        MTH_M_xMul(MTH_M_xDiv(MTH3D_M_xNormVector(&stVector),
+        C_ulDNM_RAYMAN_ZDM_RADIUS),
+        xCoef),
+        MTH_C_ONE));
+    }
+    else
+    {
+
+        lNbFrame = MTH_M_xRealToLong(ceil(MTH_M_xDiv(xDT, M_xGetFrameLength(g_stEngineStructure.stEngineTimer))));
+        lCall = 1;
+        if (lNbFrame > 4 && MTH_M_bGreater(MTH3D_M_xNormVector(&stVector), MTH_C_Inv2))
+            lCall = 2;
+    }
+
+    return lCall;
 }
 
 void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hRotationMatrix)
@@ -172,6 +240,52 @@ void __cdecl MEC_fn_vImposeActorMatrix(struct HIE_tdstSuperObject_ *hSupObj)
         POS_fn_vCopyMatrix(hAbsolutePreviousMatrix, hGlobalMatrix);
         POS_fn_vCopyMatrix(hPrevPreviousMatrix, hGlobalMatrix);
     }
+}
+
+void MEC_vTurnAroundZAxis
+(
+	struct DNM_stDynamics *p_stDynamic,
+	MTH_tdxReal xAngle
+)
+{
+	struct MAT_tdstTransformation_* hCurrentMatrix;
+	struct MTH3D_tdstVector_ stVectorZ;
+	struct MTH3D_tdstVector_ stMove;
+
+	if (DNM_M_bDynamicsIsInit(p_stDynamic)) return;
+	if (MTH_M_bIsNull(xAngle)) return;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+
+	if (DNM_M_bDynamicsIsTilt(p_stDynamic))
+	{
+		struct MTH3D_tdstVector_ stI, stJ, stK;
+		MTH_tdxReal xCos, xSin;
+
+		struct MAT_tdstTransformation_* hMatrix;
+		struct MAT_tdstTransformation_ stMatrix;
+		hMatrix = &stMatrix;
+
+		xCos = MTH_M_xCos ( xAngle );
+		xSin = MTH_M_xSin ( xAngle );
+
+		POS_fn_vGetTranslationVector ( hCurrentMatrix, &stMove );
+
+		POS_fn_vSetIdentityMatrix ( hMatrix );
+		MTH3D_M_vSetVectorElements ( &stI, xCos, xSin, MTH_C_ZERO );
+		MTH3D_M_vSetVectorElements ( &stJ, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO );
+		MTH3D_M_vSetBaseKVector ( &stK );
+
+		POS_fn_vSetRotationMatrix ( hMatrix, &stI, &stJ, &stK );
+		POS_fn_vMulMatrixMatrix ( hCurrentMatrix, hMatrix, hCurrentMatrix );
+
+		POS_fn_vSetTranslationVector ( hCurrentMatrix, &stMove );
+		return;
+	}
+	POS_fn_vGetTranslationVector ( hCurrentMatrix, &stMove );
+	MTH3D_M_vSetVectorElements ( &stVectorZ, MTH_C_ZERO, MTH_C_ZERO, MTH_C_MinusONE );
+	POS_fn_vRotatePositionAroundAxis (hCurrentMatrix, &stVectorZ, xAngle);
+	POS_fn_vSetTranslationVector ( hCurrentMatrix, &stMove );
 }
 
 void __cdecl DNM_fn_vSetHangingLimit(struct DNM_stDynamics *p_stDynamic,

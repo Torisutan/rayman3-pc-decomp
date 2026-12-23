@@ -177,12 +177,37 @@ void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_* _hCineinfo);
 void fn_vGetPersoSightAxisSystem(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_* _p_stSightAxis, struct MTH3D_tdstVector_* _p_stFirstComplementaryAxis, struct MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 
+#define CAM_C_xAverageForComputePos							(CAM_g_stCameraConstants.xAverageForComputePos)
+#define CAM_C_xBaseAngleComputePosFailure					(CAM_g_stCameraConstants.xBaseAngleComputePosFailure)
+#define CAM_C_xBaseAngleComputePosNormal					(CAM_g_stCameraConstants.xBaseAngleComputePosNormal)
 #define CAM_C_xBaseCutAngle									(CAM_g_stCameraConstants.xBaseCutAngle)
 #define CAM_C_xCutAngleFactorPos							(CAM_g_stCameraConstants.xCutAngleFactorPos)
 #define CAM_C_xCutAngleFactorTgt							(CAM_g_stCameraConstants.xCutAngleFactorTgt)
+#define CAM_C_xDynSpeed_AngularFactNorm						(CAM_g_stCameraConstants.xDynSpeed_AngularFactNorm)
+#define CAM_C_xDynSpeed_AngularMax							(CAM_g_stCameraConstants.xDynSpeed_AngularMax)
+#define CAM_C_xDynSpeed_AngularMulPerso						(CAM_g_stCameraConstants.xDynSpeed_AngularMulPerso)
+#define CAM_C_xDynSpeed_LinearFactNorm						(CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm)
+#define CAM_C_xDynSpeed_LinearMax							(CAM_g_stCameraConstants.xDynSpeed_LinearMax)
+#define CAM_C_xDynSpeed_LinearMulPerso						(CAM_g_stCameraConstants.xDynSpeed_LinearMulPerso)
+#define CAM_C_xDynSpeed_TargetFactNorm						(CAM_g_stCameraConstants.xDynSpeed_TargetFactNorm)
+#define CAM_C_xDynSpeed_TargetMax							(CAM_g_stCameraConstants.xDynSpeed_TargetMax)
+#define CAM_C_xDynSpeed_TargetMulPerso						(CAM_g_stCameraConstants.xDynSpeed_TargetMulPerso)
+#define CAM_C_xEpsilonForEqualVectors						(CAM_g_stCameraConstants.xEpsilonForEqualVectors)
+#define CAM_C_xMinDistPerso									(_p_stStruct->hCineinfoWork->xBoundDistMin)
+#define CAM_C_xMinDistPersoToComputePos						(MTH_M_xAdd(CAM_C_xMinDistPerso, CAM_g_stCameraConstants.xOffsetMinDistPerso))
+#define CAM_C_xMinLinearSpeedTgtPerso 						(CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
+#define CAM_C_xNumRayCameraCanGo							(CAM_g_stCameraConstants.xNumRayCameraCanGo)
+#define CAM_C_xRayCameraSphereToGo1							(CAM_g_stCameraConstants.xRayCameraSphereToGo1)
+#define CAM_C_xRayCameraSphereToGo2							(CAM_g_stCameraConstants.xRayCameraSphereToGo2)
+#define CAM_C_xTickFindBetterPos							(CAM_g_stCameraConstants.xTickFindBetterPos)
+#define CAM_C_xTickFindBetterPosIfNoMove					(CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove)
+#define CAM_C_xTickTimeFindBetterPos						(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFindBetterPos),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
+#define CAM_C_xTickTimeFindBetterPosIfNoMove				(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define C_IAFlags_NoAverageMoveTgtPerso          0x0002
+#define C_IAFlags_NoDynSpeed                     0x0080
 #define C_IAFlags_NoDynamicTarget                0x0001
 #define C_IAFlags_NoShiftUntilPosReached         0x0040
+#define C_IAFlags_NoVisibility                   0x0008
 #define C_IAFlags_PositionIsAlreadyComputed      0x2000
 #define C_IAFlags_TargetIsAlreadyComputed        0x1000
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08
@@ -191,5 +216,15 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 #define C_VolIAFlags_CurrentAlreadyCopiedInWork  0x01
 #define C_VolIAFlags_InitJustCopiedInCurrent     0x02
 #define C_ucNbOfCheckedSpeeds 8
+#define M_GetCineinfo(_p_stSuperObject_, _Name_)\
+(\
+	(struct tdstInternalStructurCineinfo_*)\
+		(\
+			(\
+				M_GetMSHandle(_p_stSuperObject_,Cineinfo)\
+			)\
+			->h##_Name_\
+		)\
+)
 
 #endif

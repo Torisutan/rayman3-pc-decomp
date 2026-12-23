@@ -30,7 +30,6 @@ typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
                            ), \
                 MTH_M_xSqr((VectA)->xZ) )
 
-#define MTH_M_xSqrt( A ) ( (float) sqrt((double) (A)) )
 #define MTH_M_xDiv( A, B) ((A) / (B))
 
 #define MTH3D_M_bIsNullVector( VectA ) \
@@ -44,6 +43,14 @@ typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
          }
 
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
+
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
 
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {
@@ -642,6 +649,63 @@ void Cam_fn_vComputeMovingOnRail
 			MTH3D_M_vNormalizeVector(&stRailAxis,&stRailAxis);
 			MTH3D_M_vMulScalarVector(&stVector, xNorm, &stRailAxis);
 			MTH3D_M_vAddVector(_p_stWantedPosition, &_p_stStruct->stCurrentCameraPos, &stVector);
+		}
+	}
+}
+
+void CAM_fn_vInitCameraStructure(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	struct tdstDynam_*			hDynam;
+	struct MTH3D_tdstVector_			stTempVector;
+	struct DNM_stDynamics			*p_stDynamics;
+
+	memset(_p_stStruct, 0, sizeof(struct CAM_tdstUpdateCamera_));
+
+	hDynam = M_GetMSHandle(_hSuperObjPerso, Dynam);
+
+	_p_stStruct->p_stDynamics = fn_p_stDynamGetDynamics(hDynam);
+	_p_stStruct->p_stReport = DNM_M_p_stDynamicsGetReport(_p_stStruct->p_stDynamics);
+
+	_p_stStruct->hCineinfo = M_GetMSHandle(_hSuperObjPerso, Cineinfo);
+    _p_stStruct->hCineinfoWork = M_GetCineinfo(_hSuperObjPerso, Work);
+    _p_stStruct->hCineinfoCurrent = M_GetCineinfo(_hSuperObjPerso, Current);
+    _p_stStruct->hCineinfoInit = M_GetCineinfo(_hSuperObjPerso, Init);
+    _p_stStruct->hCineinfoVisibility = M_GetCineinfo(_hSuperObjPerso, Visibility);
+
+	_p_stStruct->hSuperObjCamera = _hSuperObjPerso;
+
+	POS_fn_vGetTranslationVector
+	(
+		HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjPerso),
+		&_p_stStruct->stCurrentCameraPos
+	);
+
+	if(_p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL)
+	{
+
+		_p_stStruct->cTgtPersoIsMovingAbsolute = CAM_fn_bPersoIsMoving
+			(
+				_p_stStruct,
+				&_p_stStruct->stTgtPersoMoveAbsolute
+			);
+
+		if(CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted) == NULL)
+		{
+			_p_stStruct->cTgtPersoIsMovingRelative = _p_stStruct->cTgtPersoIsMovingAbsolute;
+			MTH3D_M_vCopyVector(&_p_stStruct->stTgtPersoMoveRelative, &_p_stStruct->stTgtPersoMoveAbsolute);
+		}
+		else
+		{
+			hDynam = M_GetMSHandle(_p_stStruct->hCineinfoWork->hSuperObjectTargeted, Dynam);
+			p_stDynamics = fn_p_stDynamGetDynamics(hDynam);
+			POS_fn_vGetTranslationVector(DNM_M_p_stDynamicsGetPrevPreviousMatrix(p_stDynamics), &stTempVector);
+			POS_fn_vGetTranslationVector(DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamics), &_p_stStruct->stTgtPersoMoveRelative);
+			MTH3D_M_vSubVector(&_p_stStruct->stTgtPersoMoveRelative, &stTempVector, &_p_stStruct->stTgtPersoMoveRelative);
+			if(MTH_M_bGreater(MTH3D_M_xNormVector(&_p_stStruct->stTgtPersoMoveRelative), CAM_C_xMinLinearSpeedTgtPerso))
+				_p_stStruct->cTgtPersoIsMovingRelative = 1;
+			else
+				_p_stStruct->cTgtPersoIsMovingRelative = 0;
 		}
 	}
 }

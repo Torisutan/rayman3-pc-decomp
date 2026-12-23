@@ -14,6 +14,11 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+typedef struct tdstDynam_* MS_tdxHandleToDynam;
+
 struct SYSTEMTIME_ {
     unsigned short wYear;
     unsigned short wMonth;
@@ -23,6 +28,32 @@ struct SYSTEMTIME_ {
     unsigned short wSecond;
     unsigned short wMilliseconds;
 };
+
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         {																		   \
+			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
+			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
+         }
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
 
 unsigned char fn_ucSetFieldDefaultFunction(void)
 {
@@ -44,21 +75,6 @@ unsigned char fn_ucGetFieldPrevComportReflex(struct HIE_tdstSuperObject_* hSuper
 static __inline float fn_x3dDataGetShadowScaleXFromSO(struct HIE_tdstSuperObject_* _hSO)
 {
     return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX;
-}
-
-static __inline float fn_x3dDataGetShadowScaleYFromSO(struct HIE_tdstSuperObject_* _hSO)
-{
-    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY;
-}
-
-static __inline void fn_v3dDataSetShadowScaleXInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleX)
-{
-    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX = _xScaleX;
-}
-
-static __inline void fn_v3dDataSetShadowScaleYInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleY)
-{
-    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY = _xScaleY;
 }
 
 unsigned char fn_ucGetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
@@ -97,6 +113,23 @@ unsigned char fn_ucGetFieldPosition(struct HIE_tdstSuperObject_* hSuperObjPerso,
 unsigned char fn_ucSetFieldOrientation(void)
 {
     return 0;
+}
+
+unsigned char fn_ucGetFieldOrientation(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+
+	struct MTH3D_tdstVector_ stVertexDirection, stVertex;
+
+	MTH3D_M_vSetVectorElements(&stVertexDirection, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
+	POS_fn_vMulMatrixVertex(&stVertexDirection,HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso),&stVertexDirection);
+
+	POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso),&stVertex);
+
+	MTH3D_M_vSubVector(&stVertexDirection, &stVertexDirection, &stVertex);
+	MTH3D_M_vNormalizeVector(&stVertexDirection,&stVertexDirection);
+
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,&stVertexDirection);
+    return(C_VALID_GET);
 }
 
 unsigned char fn_ucGetFieldSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
@@ -146,6 +179,31 @@ unsigned char fn_ucGetFieldAbsoluteAxisY(struct HIE_tdstSuperObject_* hSuperObjP
     MTH3D_M_vCopyVector(p_stGetSetParam, p_stVecJ);
     p_stGetSetParam->eType = E_vt_Vector;
     return 1;
+}
+
+unsigned char fn_ucGetFieldNormSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+	struct tdstDynam_* h_Dynam;
+
+	h_Dynam = M_GetMSHandle(hSuperObjPerso,Dynam);
+
+	M_GetSetParam_Type(p_stGetSetParam) = E_vt_Float;
+
+	if (h_Dynam!=NULL)
+	{
+		struct DNM_stDynamics* pstDynamic;
+	  pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+		if ( pstDynamic )
+		{
+			struct MTH3D_tdstVector_ *p_stCurrSpeed = DNM_M_pDynamicsGetPreviousSpeed (pstDynamic);
+			M_GetSetParam_xValue(p_stGetSetParam) = MTH3D_M_xNormVector(p_stCurrSpeed);
+			return(C_VALID_GET);
+		}
+	}
+
+	M_GetSetParam_xValue(p_stGetSetParam) = MTH_C_ZERO;
+
+	return(C_VALID_GET);
 }
 
 unsigned char fn_ucGetFieldAbsoluteAxisZ(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)

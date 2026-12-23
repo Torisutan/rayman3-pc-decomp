@@ -11,6 +11,16 @@
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
 
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 struct AGO2_WallExplosionPart_ {
     struct AGO_V4D_ Vertices[8];
     struct AGO_V4D_ Colors[8];
@@ -686,6 +696,65 @@ void AGO2_DisplayLightning(struct AGO2_Part_* p)
                             (struct MTH3D_tdstVector_*)&pPart->Direction,
                             pPart->pMaterial1, pPart->xSize[0]);
     pPart->ulType |= 1;
+}
+
+void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(struct AGO2_Part_ *p)
+{
+    struct AGO2_RainParticle_ *pParticleArray;
+    unsigned int i;
+    float LocalG;
+    float TimeDiff;
+    struct AGO_V4D_ v1;
+    float xNorm;
+    float RandomValue;
+    float RandomValueX;
+    float RandomValueY;
+    float RandomValueZ;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    pParticleArray = (struct AGO2_RainParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArray)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
+    LocalG = TimeDiff * 9.81f;
+    for (i = 0; i < p->GroupNumber; pParticleArray++, i++)
+    {
+        if (pParticleArray->Flags & 1)
+            continue;
+        pParticleArray->Direction.xZ -= LocalG;
+        pParticleArray->Position.xX += MTH_M_xMul(pParticleArray->Direction.xX, TimeDiff);
+        pParticleArray->Position.xY += MTH_M_xMul(pParticleArray->Direction.xY, TimeDiff);
+        pParticleArray->Position.xZ += MTH_M_xMul(pParticleArray->Direction.xZ, TimeDiff);
+        v1.xX = pParticleArray->Position.xX - AGO_g_CameraCoordinatesForRain.xX;
+        v1.xY = pParticleArray->Position.xY - AGO_g_CameraCoordinatesForRain.xY;
+        v1.xZ = pParticleArray->Position.xZ - AGO_g_CameraCoordinatesForRain.xZ;
+        xNorm = MTH3D_M_xInvNormVector((struct MTH3D_tdstVector_ *)&v1);
+        v1.xX = xNorm * v1.xX;
+        v1.xY = xNorm * v1.xY;
+        v1.xZ = xNorm * v1.xZ;
+        if (pParticleArray->Position.xZ < p->xLimit || MTH3D_M_xDotProductVector((struct MTH3D_tdstVector_ *)&v1, (struct MTH3D_tdstVector_ *)&AGO_g_CameraDirectionForRain) < 0.85f)
+        {
+            RandomValue = AGO2_M_xRand(10.0f, 100.0f);
+            RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
+            pParticleArray->Position.xX = RandomValue * AGO_g_CameraDirectionForRain.xX + AGO_g_CameraCoordinatesForRain.xX + RandomValueX;
+            pParticleArray->Position.xY = RandomValue * AGO_g_CameraDirectionForRain.xY + AGO_g_CameraCoordinatesForRain.xY + RandomValueY;
+            pParticleArray->Position.xZ = RandomValue * AGO_g_CameraDirectionForRain.xZ + AGO_g_CameraCoordinatesForRain.xZ + RandomValueZ;
+            pParticleArray->xTransparency = 85.0f;
+            pParticleArray->Direction.xX = AGO2_M_xRand(0.5f, 30.5f);
+            pParticleArray->Direction.xY = AGO2_M_xRand(0.5f, 30.5f);
+            pParticleArray->Direction.xZ = AGO2_M_xRand(-60.0f, -30.0f);
+        }
+    }
 }
 
 void AGO2_DisplayRainParticleSpriteGroup(struct AGO2_Part_* p)

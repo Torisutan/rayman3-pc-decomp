@@ -10,6 +10,9 @@
 #include "MEC.h"
 #include "SCT.h"
 #include "SPO.h"
+#include "POS.h"
+
+void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 #define MEC_M_vPfmSubVector(_d, _a, _b) { MTH3D_M_vSubVector((_d), (_a), (_b)); }
 
@@ -75,4 +78,63 @@ void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_td
     ulFlags |= 0x40000000;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
+}
+
+void MEC_fn_vInertiaCoeff(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT,
+MTH_tdxReal xInertiaX, MTH_tdxReal xInertiaY, MTH_tdxReal xInertiaZ,
+struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix)
+{
+    struct MTH3D_tdstVector_ stTranslation, stPreviousTranslation, stMove, stNewPosition;
+    struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+    struct MTH3D_tdstVector_ *p_stCurrentPosition, *p_stPreviousPosition;
+    struct MTH3D_tdstVector_ *p_stSpeed;
+
+    MTH_tdxReal Ux, Uy, Uz;
+    MTH_tdxReal Vx, Vy, Vz;
+    MTH_tdxReal xEpsilon, xFps;
+
+    hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+    hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+
+    p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+    p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
+
+    MTH3D_M_vSubVector (&stTranslation, p_stCurrentPosition, p_stPreviousPosition);
+
+    MEC_fn_vInvertMatrix (p_stDynamic, hInvMatrix, hMatrix);
+
+    p_stSpeed = DNM_M_pDynamicsGetPreviousSpeed ( p_stDynamic );
+    MTH3D_M_vMulScalarVector (&stPreviousTranslation, xDT, p_stSpeed);
+
+    if (!DNM_M_bDynamicsIsMechanicChange(p_stDynamic))
+        MTH3D_M_vSubVector (&stPreviousTranslation, &stPreviousTranslation, DNM_M_pDynamicsGetInertiaTranslation(p_stDynamic));
+
+    POS_fn_vRotateVector ( &stTranslation, hInvMatrix, &stTranslation );
+    POS_fn_vRotateVector ( &stPreviousTranslation, hInvMatrix, &stPreviousTranslation );
+
+    MTH3D_M_vGetVectorElements ( &Ux, &Uy, &Uz, &stTranslation );
+    MTH3D_M_vGetVectorElements ( &Vx, &Vy, &Vz, &stPreviousTranslation );
+
+    Vx = MTH_M_xAdd ( MTH_M_xMul(xInertiaX, MTH_M_xSub(Vx, Ux)), Ux);
+    Vy = MTH_M_xAdd ( MTH_M_xMul(xInertiaY, MTH_M_xSub(Vy, Uy)), Uy);
+    Vz = MTH_M_xAdd ( MTH_M_xMul(xInertiaZ, MTH_M_xSub(Vz, Uz)), Uz);
+
+    MTH3D_M_vSetVectorElements ( &stMove, Vx, Vy, Vz );
+
+    xFps = MTH_M_xDiv ( MTH_C_ONE, xDT );
+    xEpsilon = MTH_M_xAdd ( MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(xFps, 60.0f), 0.000001f), 140.0f),
+    MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(200.0f, xFps), 0.0001f), 140.0f) );
+
+    POS_fn_vRotateVector ( &stMove, hMatrix, &stMove );
+
+    MEC_fn_vRoundVector (&stMove, xEpsilon);
+
+    MTH3D_M_vAddVector ( &stNewPosition, p_stPreviousPosition, &stMove );
+    {
+        struct MTH4D_tdstVector_ *p_stTrans = &hCurrentMatrix->stTransformMatrix.stCol_3;
+        if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+            hCurrentMatrix->eType = MAT_eTransform_Translation;
+        MTH3D_M_vCopyVector(p_stTrans, &stNewPosition);
+        p_stTrans->xW = 1.0f;
+    }
 }

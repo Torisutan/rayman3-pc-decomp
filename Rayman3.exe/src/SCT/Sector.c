@@ -12,6 +12,7 @@
 #include "LST.h"
 #include "MEC.h"
 #include "SCT.h"
+#include "POS.h"
 
 struct SCT_tdstCommonVertices_ {
     short xVertexIndex;
@@ -19,6 +20,26 @@ struct SCT_tdstCommonVertices_ {
 };
 
 #define MTH3D_M_vMiddleVector(_d, _a, _b) { MTH3D_M_vAddVector((_d), (_a), (_b)); (_d)->xX /= 2.0f; (_d)->xY /= 2.0f; (_d)->xZ /= 2.0f; }
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
+void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
+void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
+void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
+static __inline
+void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH4D_tdstVector_ *p_stColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector( _hMatrix );
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector( (struct MTH3D_tdstVector_ *)p_stColumn, _p_stTrs );
+	p_stColumn->xW = 1.0f;
+}
 
 __inline float MTH3D_M_xNormVector(struct MTH3D_tdstVector_* _p_stV)
 {
@@ -231,4 +252,48 @@ struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(struct SECT_tdstSector
 struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector_* _hSector)
 {
     return &_hSector->stMinMaxPoints[1];
+}
+
+void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_ *_p_stSourceMatrix,                                            struct MAT_tdstTransformation_ *_p_stMirrorMatrix,
+                                            struct MTH3D_tdstVector_         *_p_stReflectedPoint,
+                                            struct MTH3D_tdstVector_         *_p_stPlaneNormal,
+                                            struct MTH3D_tdstVector_         *_p_stPlanePoint)
+{
+    struct MAT_tdstTransformation_ stInvSource;
+    struct MAT_tdstTransformation_ stReflection;
+    struct MAT_tdstTransformation_ stTmp;
+    struct MTH3D_tdstVector_         stReflected;
+    MTH_tdxReal              t;
+    struct MTH3D_tdstVector_         stTrans;
+    struct MTH3D_tdstMatrix_         stSymmetry;
+    MTH_tdxReal              xXX, xYY, xZZ, xXY, xXZ, xYZ;
+
+    POS_fn_vSetIdentityMatrix(&stInvSource);
+    POS_fn_vInvertMatrix(&stInvSource, _p_stSourceMatrix);
+    POS_fn_vSetIdentityMatrix(&stReflection);
+
+    xXX = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xX)));
+    xYY = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xY, _p_stPlaneNormal->xY)));
+    xZZ = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xZ, _p_stPlaneNormal->xZ)));
+    xXY = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xY), -2.0f);
+    xXZ = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xZ), -2.0f);
+    xYZ = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xY, _p_stPlaneNormal->xZ), -2.0f);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_0, xXX, xXY, xXZ);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_1, xXY, xYY, xYZ);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_2, xXZ, xYZ, xZZ);
+    POS_fn_vSetRotationMatrix(&stReflection, &stSymmetry.stCol_0, &stSymmetry.stCol_1, &stSymmetry.stCol_2);
+
+    POS_fn_vGetTranslationVector(&stInvSource, &stTrans);
+    MTH3D_M_vSubVector(&stReflected, &stTrans, _p_stPlanePoint);
+    t = MTH_M_xMul(MTH3D_M_xDotProductVector(&stReflected, _p_stPlaneNormal), -2.0f);
+    MTH3D_M_vMulScalarVector(&stReflected, t, _p_stPlaneNormal);
+    MTH3D_M_vAddVector(&stReflected, &stReflected, &stTrans);
+
+    stTmp = stInvSource;
+    POS_fn_vMulMatrixMatrix(&stInvSource, &stReflection, &stTmp);
+    POS_fn_vSetTranslationVector(&stInvSource, &stReflected);
+    MTH3D_M_vCopyVector(_p_stReflectedPoint, &stReflected);
+
+    POS_fn_vSetIdentityMatrix(_p_stMirrorMatrix);
+    POS_fn_vInvertMatrix(_p_stMirrorMatrix, &stInvSource);
 }

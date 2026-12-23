@@ -3,6 +3,15 @@
 
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
 
+void fn_vValidateAllOption(void)
+{
+    fn_vChangeDetailsValue(g_stGameOptions.ulDetails);
+    GAM_fn_vSetVolumeSound(g_stGameOptions.s32VolumeSound);
+    GAM_fn_vSetVolumeMusic(g_stGameOptions.s32VolumeMusic);
+    GAM_fn_vSetVolumeAmbiance(g_stGameOptions.s32VolumeAmbiance);
+    GAM_fn_vSetVolumeMenu(g_stGameOptions.s32VolumeMenu);
+}
+
 void GAM_fn_vSetVolumeMusic(long s32_Value)
 {
     g_stGameOptions.s32VolumeMusic = M_ClampVolume(s32_Value);

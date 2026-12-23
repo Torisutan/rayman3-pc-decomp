@@ -24,6 +24,26 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 
+#define C_DISTANCE_X   1
+#define C_DISTANCE_XY  3
+#define C_DISTANCE_XZ  5
+#define C_DISTANCE_Y   2
+#define C_DISTANCE_YZ  6
+#define C_DISTANCE_Z   4
+#define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
+#define DISTANCE_TO_ORIGIN                    0x00
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
+
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
@@ -195,6 +215,96 @@ struct tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(struct HIE_tdstSuperObje
         MTH3D_M_vNullVector(&p_stValue->uDummy.uParam.stVectorValue); p_stValue->eType = E_vt_Vector;
     }
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stDistanceFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    unsigned char         ucFlags;
+    MTH_tdxReal           xReal = 0.0f;
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    switch (eFuncId)
+    {
+    case eFunc_GetPersoAbsolutePosition:
+        {
+            struct MTH3D_tdstVector_ stVector;
+
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVector);
+            M_Full_GetSetParam_p_stVertex(p_stValue,&stVector);
+            return (p_stTree);
+            break;
+        }
+
+    case eFunc_GetAngleAroundZToPerso:
+        {
+            struct MTH3D_tdstVector_     stVector1, stVector2;
+            MTH_tdxReal          xAngleEnd, xAngleStart, xDeltaAngle;
+            struct HIE_tdstSuperObject_ *hAimedPerso;
+
+            p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            hAimedPerso = M_GetSetParam_p_stSupObjValue(p_stValue);
+
+            MTH3D_M_vSetVectorElements(&stVector1, 0.0f, -1.0f, 0.0f);
+
+            POS_fn_vMulMatrixVector(&stVector1, HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVector1);
+            xAngleStart = fn_xComputeDirectionAngle(&stVector1);
+            xAngleStart = fn_xRealModuloAround(MTH_C_ZERO, MTH_C_2Pi, xAngleStart);
+
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVector1);
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hAimedPerso), &stVector2);
+            MTH3D_M_vSubVector(&stVector2, &stVector2, &stVector1);
+            xAngleEnd = fn_xComputeDirectionAngle(&stVector2);
+            xAngleEnd = fn_xRealModuloAround(MTH_C_ZERO, MTH_C_2Pi, xAngleEnd);
+
+            xDeltaAngle = MTH_M_xRadToDeg(fn_xComputeBestEcartDirectionAngle(xAngleStart, xAngleEnd));
+
+            M_Full_GetSetParam_Float(p_stValue, xDeltaAngle);
+            return (p_stTree);
+            break;
+        }
+
+    case eFunc_DistanceToWP:
+        {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            xReal = fn_xDistanceBetweenPersoAndWP(hNewSuperObjPerso, M_GetSetParam_WayPointValue(p_stValue));
+            M_Full_GetSetParam_Float(p_stValue, xReal);
+            return (p_stTree);
+            break;
+        }
+
+    default:
+        {
+            struct HIE_tdstSuperObject_ *p_SuperObjTarget;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            p_SuperObjTarget = M_GetSetParam_p_stSupObjValue(p_stValue);
+            switch (eFuncId)
+            {
+            case eFunc_DistanceXToPerso:        ucFlags = C_DISTANCE_X  | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceYToPerso:        ucFlags = C_DISTANCE_Y  | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceZToPerso:        ucFlags = C_DISTANCE_Z  | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceXYToPerso:       ucFlags = C_DISTANCE_XY | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceXZToPerso:       ucFlags = C_DISTANCE_XZ | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceYZToPerso:       ucFlags = C_DISTANCE_YZ | DISTANCE_TO_ORIGIN; break;
+            case eFunc_DistanceXToPersoCenter:  ucFlags = C_DISTANCE_X  | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            case eFunc_DistanceYToPersoCenter:  ucFlags = C_DISTANCE_Y  | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            case eFunc_DistanceZToPersoCenter:  ucFlags = C_DISTANCE_Z  | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            case eFunc_DistanceXYToPersoCenter: ucFlags = C_DISTANCE_XY | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            case eFunc_DistanceXZToPersoCenter: ucFlags = C_DISTANCE_XZ | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            case eFunc_DistanceYZToPersoCenter: ucFlags = C_DISTANCE_YZ | DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME; break;
+            default:   ucFlags = 0; break;
+            }
+            xReal = fn_xExtendedDistanceBetweenPerso(hNewSuperObjPerso, p_SuperObjTarget, ucFlags);
+            M_Full_GetSetParam_Float(p_stValue, xReal);
+            return (p_stTree);
+            break;
+        }
+    }
 }
 
 struct tdstNodeInterpret_* fn_p_stMathTernarReal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

@@ -19,6 +19,27 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
+
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         {																		   \
+			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
+			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
+         }
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define C_mode_MUSTGO					2
+#define CONSTANT_NODISTVIS		(CAM_g_stCameraConstants.wFlags & 0x0040)
+
 #define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
 #define C_mode_FAILURE					4
 #define C_mode_MORE_CORRECT				8
@@ -26,7 +47,9 @@
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
+void CAM_fn_vComputeCineinfoWorkForAPosition(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stPosition);
 void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition);
+char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted);
 
 typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
@@ -108,6 +131,109 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	return 0;
 }
 
+char CAM_fn_cSendMultiSegment
+(
+struct CAM_tdstUpdateCamera_	*_p_stStruct,
+struct MTH3D_tdstVector_		*_p_stSourcePos,
+struct MTH3D_tdstVector_		*_p_stTargetPos,
+MTH_tdxReal				_xRadiusCamera,
+MTH_tdxReal				_xRadiusTarget,
+long					_lNbRay,
+struct tdstCineinfo_*	_hCineinfo
+)
+{
+
+    struct MTH3D_tdstVector_		stDirection;
+    struct MTH3D_tdstVector_		stPositionSource, stPositionSource1;
+    struct MTH3D_tdstVector_		stPositionTarget, stPositionTarget1;
+    struct MTH_stRotation		stRotation;
+    struct MTH3D_tdstVector_		stAxisZ, stVector;
+    long					i;
+
+    if(_lNbRay == 1)
+    {
+        return CAM_fn_cSendSegment
+        (
+        _p_stStruct,
+        _p_stSourcePos,
+        _p_stTargetPos,
+        _hCineinfo
+        );
+    }
+
+    MTH3D_M_vSubVector(&stDirection, _p_stTargetPos, _p_stSourcePos);
+    MTH3D_M_vNormalizeVector(&stDirection, &stDirection);
+
+    MTH3D_M_vSetBaseKVector(&stAxisZ);
+    MTH3D_M_vCrossProductVectorWithoutBuffer(&stVector, &stDirection, &stAxisZ);
+    if(MTH3D_M_bIsNullVector(&stVector))
+    {
+        MTH3D_M_vSetBaseIVector(&stAxisZ);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stVector, &stDirection, &stAxisZ);
+    }
+    MTH3D_M_vNormalizeVector(&stVector, &stVector);
+    MTH3D_M_vMulScalarVector(&stVector, _xRadiusCamera, &stVector);
+
+    MTH_M_RotationSetAxis(&stRotation, &stDirection);
+
+    MTH_M_xRotationSetAngle(&stRotation, MTH_M_xDiv(MTH_C_2Pi, _lNbRay));
+
+    for(i = 0; i < _lNbRay; i++)
+    {
+
+        MTH3D_M_vMulScalarVector(&stPositionSource, _xRadiusCamera, &stVector);
+        MTH3D_M_vAddVector(&stPositionSource1, &stPositionSource, _p_stSourcePos);
+
+        MTH3D_M_vMulScalarVector(&stPositionTarget, _xRadiusTarget, &stVector);
+        MTH3D_M_vAddVector(&stPositionTarget1, &stPositionTarget, _p_stTargetPos);
+
+        if
+        (
+        CAM_fn_cSendSegment
+        (
+        _p_stStruct,
+        &stPositionSource1,
+        &stPositionTarget1,
+        _hCineinfo
+        )
+        )
+        return 1;
+
+        MTH_p_stRotationMulVector(&stRotation, &stVector, &stVector);
+    }
+    return 0;
+}
+
+char CAM_fn_cCameraCantGoFailure
+(
+struct CAM_tdstUpdateCamera_	*_p_stStruct,
+struct MTH3D_tdstVector_		*_p_stSourcePos,
+struct MTH3D_tdstVector_		*_p_stTargetPos
+)
+{
+
+    struct MTH3D_tdstVector_	stTempVector;
+    MTH_tdxReal			xNorm;
+
+    MTH3D_M_vSubVector(&stTempVector, _p_stTargetPos, _p_stSourcePos);
+    xNorm = MTH3D_M_xNormVector(&stTempVector);
+    xNorm = MTH_M_xAdd(xNorm, MTH_M_xConstFloatToReal(0.35f));
+    MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+    MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
+    MTH3D_M_vAddVector(&stTempVector, &stTempVector, _p_stSourcePos);
+
+    return CAM_fn_cSendMultiSegment
+    (
+    _p_stStruct,
+    _p_stSourcePos,
+    &stTempVector,
+    CAM_C_xRayCameraSphereToGo1,
+    CAM_C_xRayCameraSphereToGo2,
+    CAM_C_xNumRayCameraCanGo,
+    0
+    );
+}
+
 char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
 {
     if (cCanTestStatic)
@@ -115,6 +241,41 @@ char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH
         CAM_fn_vResetArrayOfTransparentSuperObject(_p_stStruct->hCineinfo);
     }
     return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
+}
+
+char CAM_fn_cIsWantedPosIncorrect
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stWantedPos,
+	char					_cMode
+)
+{
+
+	struct MTH3D_tdstVector_	stTempVector;
+	char				cCant;
+
+	MTH3D_M_vSubVector(&stTempVector, _p_stWantedPos, &_p_stStruct->stTargetedPersoRealPos);
+	if(MTH_M_bLess(MTH3D_M_xNormVector(&stTempVector), CAM_C_xMinDistPersoToComputePos))
+		return 1;
+
+	if(_cMode & C_mode_MUSTSEE)
+	{
+
+		cCant = ((_cMode & C_mode_FAILURE) ? CAM_fn_cCameraCantGoFailure : CAM_fn_cCameraCantSee) (_p_stStruct, &_p_stStruct->stTargetedPersoRealPos, _p_stWantedPos);
+
+		if(cCant)
+			return 1;
+	}
+
+	if(_cMode & C_mode_MUSTGO)
+	{
+		cCant = CAM_fn_cCameraCantGo(_p_stStruct, &_p_stStruct->stCurrentCameraPos, _p_stWantedPos);
+
+		if(cCant)
+			return 1;
+	}
+
+	return 0;
 }
 
 char CAM_fn_cFindCorrectPosWithDir
@@ -187,6 +348,64 @@ float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct 
     return x_Pound;
 }
 
+char CAM_fnc_IsDirectionCorrect
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_pst_Dir,
+	MTH_tdxReal				_x_Pound,
+	MTH_tdxReal				_x_PoundRef,
+	char					_c_Mode
+)
+{
+
+	struct MTH3D_tdstVector_	stTempVector;
+
+	MTH3D_M_vAddVector(&stTempVector, _pst_Dir, &_p_stStruct->stTargetedPersoRealPos);
+
+	if(_c_Mode & C_mode_MORE_CORRECT)
+	{
+
+		if(MTH_M_bGreaterEqual(_x_Pound, _x_PoundRef))
+			return 0;
+
+		_x_PoundRef = MTH_M_xSub(_x_PoundRef, _x_Pound);
+		if(MTH_M_bLess(_x_PoundRef, MTH_M_xConstFloatToReal(0.05f)))
+			return 0;
+
+		if(!CAM_fn_cCanResetConstraintMoveVisFailure(_p_stStruct, &stTempVector))
+			return 0;
+	}
+
+	if(MTH_M_bLess(MTH3D_M_xNormVector(_pst_Dir), CAM_C_xMinDistPersoToComputePos))
+		return 0;
+
+	if
+	(
+		(!(_c_Mode & C_mode_FAILURE))
+	&&	CAM_fn_bEqualVectorWithEpsilon
+		(
+			&stTempVector,
+			&_p_stStruct->stWantedCameraPos,
+			CAM_C_xEpsilonForEqualVectors
+		)
+	)
+		return 0;
+
+	if
+	(
+		((!(_c_Mode & C_mode_FAILURE)) || (_c_Mode & C_mode_MORE_CORRECT))
+	&&	CAM_fn_bEqualVectorWithEpsilon
+		(
+			&stTempVector,
+			&_p_stStruct->stCurrentCameraPos,
+			CAM_C_xEpsilonForEqualVectors
+		)
+	)
+		return 0;
+
+	return 1;
+}
+
 int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
 {
     float xPound1;
@@ -194,6 +413,109 @@ int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
     xPound1 = *((float*)_pv_Elem1 + 3);
     xPound2 = *((float*)_pv_Elem2 + 3);
     return (xPound2 > xPound1) ? -1 : ((xPound2 == xPound1) ? 0 : 1);
+}
+
+void CAM_fn_vFillVectorArray(struct CAM_tdstUpdateCamera_ *_p_stStruct, char _cMode)
+{
+
+	struct MTH3D_tdstVector_						stAxis, stTempVector, *p_stDir;
+	MTH_tdxReal								xAngle, xBaseAngle, xNormIdeal, xSaveTheta;
+	unsigned long							ulCounter, ulMax, ulAngle;
+	struct tdstInternalStructurCineinfo_	stTemp;
+	struct CAM_tdstUpdateCamera_					stStruct;
+	int										eState;
+
+	CAM_fn_vInitCameraStructure(_p_stStruct->hSuperObjCamera, &stStruct);
+	stStruct.hCineinfoWork = &stTemp;
+	memcpy(&stTemp, &gst_Ideal, sizeof(struct tdstInternalStructurCineinfo_));
+	CAM_fn_vComputeReferencePoint(&stStruct);
+
+	MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stRealWantedCameraPos, &_p_stStruct->stTargetedPersoPos);
+	xNormIdeal = MTH3D_M_xNormVector(&stTempVector);
+
+	if(!CAM_fn_bPersoOnFace(_p_stStruct->hCineinfoWork->hSuperObjectTargeted, &stAxis))
+	{
+		MTH3D_M_vSetVectorElements(&stAxis, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+	}
+
+	xBaseAngle = (_cMode & C_mode_FAILURE) ? CAM_C_xBaseAngleComputePosFailure : CAM_C_xBaseAngleComputePosNormal;
+
+	ulCounter = 0;
+	ulMax = MTH_M_xRealToLong(MTH_M_xDiv(MTH_C_2Pi, xBaseAngle));
+	xAngle = stTemp.xAngleAlpha;
+
+	eState = stStruct.hCineinfo->eState;
+	stStruct.hCineinfo->eState = CAM_e_State_GoToOptimal;
+
+	xSaveTheta = stTemp.xAngleTheta;
+	for ( ulAngle = 0; ulAngle < ulMax; ulAngle ++ )
+	{
+
+		stTemp.xAngleAlpha = xAngle;
+		stTemp.xAngleAlpha = CAM_fn_xSetAngleInInterval02Pi(stTemp.xAngleAlpha);
+		stTemp.xAngleTheta = xSaveTheta;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		if(!CONSTANT_NODISTVIS)
+		{
+			if(_cMode & C_mode_FAILURE)
+			{
+				p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+				MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+				MTH3D_M_vNormalizeVector(p_stDir, p_stDir);
+				MTH3D_M_vMulScalarVector(p_stDir, MTH_M_xMul(xNormIdeal, MTH_C_Inv2), p_stDir);
+				gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+				ulCounter++;
+				if(_cMode & C_mode_MORE_CORRECT)
+				{
+					p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+					MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+					MTH3D_M_vNormalizeVector(p_stDir, p_stDir);
+					MTH3D_M_vMulScalarVector(p_stDir, MTH_M_xMul(xNormIdeal, MTH_M_xConstFloatToReal(0.33f)), p_stDir);
+					gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+					ulCounter++;
+				}
+			}
+		}
+
+		stTemp.xAngleTheta = MTH_C_ZERO;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		stTemp.xAngleTheta = MTH_C_PiBy4;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		stTemp.xAngleTheta = -MTH_C_PiBy4;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		xAngle += xBaseAngle;
+	}
+	guw_NbVectorArrayCpt = ulCounter;
+
+	stStruct.hCineinfo->eState = eState;
 }
 
 void CAM_fn_vForceFailureVisibility(struct CAM_tdstUpdateCamera_ *_p_stStruct)
@@ -264,6 +586,35 @@ void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
     }
 }
 
+void CAM_fn_vComputeCineinfoWorkForAPosition(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stPosition)
+{
+
+	struct MTH3D_tdstVector_				stDir;
+	struct MTH3D_tdstVector_				stCamTargetVector;
+	MTH_tdxReal						xAlphaAngle, xThetaAngle;
+	MTH_tdxReal						xNorm;
+
+	CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+
+	MTH3D_M_vSubVector(&stCamTargetVector, _p_stPosition, &_p_stStruct->stTargetedPersoPos);
+	xNorm = MTH3D_M_xNormVector(&stCamTargetVector);
+
+	CAM_fn_vComputeAnglesBetweenTwoVectors
+	(
+		_p_stStruct->hCineinfoWork,
+		&stDir,
+		&stCamTargetVector,
+		&xAlphaAngle,
+		&xThetaAngle,
+		&_p_stStruct->stCptPos.stRefAxisZ
+	);
+
+	_p_stStruct->hCineinfoWork->xDistMin = xNorm;
+	_p_stStruct->hCineinfoWork->xDistMax = xNorm;
+	_p_stStruct->hCineinfoWork->xAngleAlpha = xAlphaAngle;
+	_p_stStruct->hCineinfoWork->xAngleTheta = xThetaAngle;
+}
+
 void CAM_fn_vComputeCineinfoCurrentForAPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition)
 {
     struct tdstInternalStructurCineinfo_* p_stMemo;
@@ -288,6 +639,43 @@ void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, s
     CAM_fn_vComputeMovePos(_p_stStruct);
     MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
     MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
+}
+
+char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted)
+{
+
+	struct MTH3D_tdstVector_	stTempVector, stTempVector1;
+	MTH_tdxReal			xNorm, xNorm1;
+
+	if(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal)
+		return 1;
+
+	if(MTH_M_bGreaterEqual(_p_stStruct->hCineinfo->xCounter4,CAM_C_xTickTimeFindBetterPosIfNoMove))
+		return 1;
+
+	if(!(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_ConstraintMoveVisFailure))
+		return 1;
+
+	MTH3D_M_vSubVector
+	(
+		&stTempVector,
+		_p_stWanted,
+		&_p_stStruct->hCineinfo->stLastFailedOrigin
+	);
+	xNorm = MTH3D_M_xNormVector(&stTempVector);
+
+	MTH3D_M_vSubVector
+	(
+		&stTempVector1,
+		&_p_stStruct->hCineinfo->stLastFailedWanted,
+		&_p_stStruct->hCineinfo->stLastFailedOrigin
+	);
+	xNorm1 = MTH3D_M_xNormVector(&stTempVector1);
+
+	if(MTH_M_bLessEqual(xNorm, MTH_M_xAdd(xNorm1, MTH_C_Inv2)))
+		return 0;
+
+	return 1;
 }
 
 void CAM_fn_vRestoreNormalState(struct CAM_tdstUpdateCamera_ *_p_stStruct)

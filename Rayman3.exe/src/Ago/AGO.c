@@ -16,6 +16,21 @@
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
 
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         {																		   \
+			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
+			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
+         }
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 #define MAX_GAUGES 40
 #define MAX_ICONES 200
 
@@ -32,7 +47,6 @@
 #define AGO_ORIENTEDXYPLAN		0x30000000
 #define AGO_SHADE_MEGAFAST  0x00005000
 #define AGO_STILL			0x00000000
-#define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
 
 #define AGO_APPEAR			0x00007000
 #define AGO_MOVINGSINXYUP	0x0000000B
@@ -934,6 +948,50 @@ void FUN_004a2790(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVecto
     a3_fSpeed[1] = p_stDirection->xY;
     a3_fSpeed[2] = 0.0f;
     AGO_vCreatePart(0x30200000, (struct MTH3D_tdstVector_ *)a3_fPos, (struct MTH3D_tdstVector_ *)a3_fSpeed, 1.0f, parameter, parameter, hVisualMaterial);
+}
+
+void CreateType17AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    unsigned int ulCpt;
+    float fPosAlea;
+    float fScale;
+    struct AGO_Part_ * p;
+    float Pos[3];
+    float Direction[3];
+    struct MTH3D_tdstVector_ Direction2;
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = 1.0f;
+        AGO_gExtraParameter1[2] = 0.5f;
+        AGO_gExtraParameter2[0] = 4.0f;
+        AGO_gExtraParameter2[1] = 255.0f;
+        AGO_gExtraParameter2[2] = 1.0f;
+        AGO_gExtraFloatParameter = 0.0f;
+    }
+    Direction[0] = 0.0f;
+    Direction[1] = 0.0f;
+    Direction[2] = 2.0f * AGO_gExtraFloatParameter;
+    Direction2 = *p_stDirection;
+    MTH3D_M_vNormalizeVector(&Direction2, &Direction2);
+    g_AGO_AnimTimeScale = AGO_gExtraParameter2[2];
+    ulCpt = (unsigned int)parameter;
+    for (; ulCpt != 0; ulCpt--)
+    {
+        fPosAlea = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
+        Pos[0] = p_stPosition->xX - fPosAlea * Direction2.xY;
+        Pos[1] = p_stPosition->xY + fPosAlea * Direction2.xX;
+        Pos[2] = p_stPosition->xZ;
+        fScale = AGO_gExtraParameter1[1] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+        p = AGO_vCreatePart(0xc703, (struct MTH3D_tdstVector_ *)Pos, (struct MTH3D_tdstVector_ *)Direction, 2.0f, fScale, fScale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = AGO_gExtraFloatParameter;
+            p->a2_fScaleSpeed[1] = AGO_gExtraFloatParameter;
+            p->fShadeSpeed = 255.0f / AGO_gExtraParameter2[0];
+            p->Transparency = AGO_gExtraParameter2[1];
+        }
+    }
 }
 
 void CreateType18AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)

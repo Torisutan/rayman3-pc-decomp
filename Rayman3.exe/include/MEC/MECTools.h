@@ -5,7 +5,13 @@
 #include <math.h>
 
 #include "COL/CollGOCo.h"
+#include "GAM/Objinit.h"
 #include "MEC/hIdCard.h"
+#include "MTH/MTH_Real.h"
+#include "MTH/MTH_dble.h"
+#include "MTH/MTH_fnop.h"
+#include "MTH/MTH_fopt.h"
+#include "POS/PosProto.h"
 #include "SCT/Sector.h"
 
 struct DNM_stDynamics;
@@ -83,6 +89,17 @@ static __inline ACP_tdxBool MEC_fn_bIsBaseMechanic (struct DNM_stDynamics *p_stD
 	return (ACP_tdxBool)((hIdCard != 0) && (DNM_fn_eIdentityCardGetType(hIdCard) == DNM_eBase));
 }
 
+static __inline ACP_tdxBool MEC_fn_bIsCollide (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)MTH_M_bLess(DNM_M_xObstacleGetRate(o), MTH_C_ZERO); }
+
+static __inline ACP_tdxBool MEC_fn_bIsNullVector (struct MTH3D_tdstVector_ *p_stVector)
+{
+    return (ACP_tdxBool)(
+           MTH_M_bEqualWithEpsilon(MTH3D_M_xGetXofVector(p_stVector), MTH_C_ZERO, (MTH_tdxReal)1.0e-3)
+        && MTH_M_bEqualWithEpsilon(MTH3D_M_xGetYofVector(p_stVector), MTH_C_ZERO, (MTH_tdxReal)1.0e-3)
+        && MTH_M_bEqualWithEpsilon(MTH3D_M_xGetZofVector(p_stVector), MTH_C_ZERO, (MTH_tdxReal)1.0e-3));
+}
+
 static __inline ACP_tdxBool MEC_fn_bIsObstacleValid (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)(DNM_M_xObstacleGetCollidedEntity(o) != COL_C_xNoEntity); }
 
@@ -91,8 +108,32 @@ static __inline unsigned char MEC_fn_bIsPlatform(struct DNM_stDynamics *p_stDyna
     return (unsigned char)(DNM_M_hDynamicsGetPlatformSO(p_stDynamic) != NULL);
 }
 
+static __inline
+void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
+{
+	register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
+	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
+}
+
 static __inline void MEC_fn_vInvalidateObstacle (struct DNM_stMecObstacle *o)
 { DNM_M_xObstacleSetCollidedEntity(o, COL_C_xNoEntity); }
+
+static __inline void MEC_fn_vInvertMatrix (struct DNM_stDynamics *p_stDynamic,
+                                           struct MAT_tdstTransformation_* hInvMatrix,
+                                           struct MAT_tdstTransformation_* hMatrix)
+{
+    if (DNM_M_bDynamicsIsComputeInvertMatrix(p_stDynamic))
+    {
+        POS_fn_vInvertMatrix ( hInvMatrix, hMatrix );
+        DNM_M_vDynamicsSetComputeInvertMatrix ( p_stDynamic, FALSE );
+    }
+}
+
+static __inline
+void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
+{
+	DNM_M_vDynamicsSetCollisionTranslation ( p_stDynamic, POS_fn_p_stGetTranslationVector ( hMatrix ) );
+}
 
 __inline float MTH_xAbs(float xValue)
 {
