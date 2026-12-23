@@ -331,31 +331,6 @@ void fn_vSnifThePlayerIsDead(void)
     fn_vChangeEngineMode(8);
 }
 
-static void FUN_00449530(struct stListOfFamiliesToLoad_* pList)
-{
-    pList->u32NbElements = 0;
-}
-
-static void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
-{
-    unsigned int i;
-    for (i = 0; i < pList->u32NbElements; i++) {
-        if (pList->a_ucId[i] == ucId)
-            return;
-    }
-    pList->a_ucId[pList->u32NbElements++] = ucId;
-}
-
-static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
-{
-    unsigned char bFound = 0;
-    unsigned int i = 0;
-    for (; !bFound && i < pList->u32NbElements; i++) {
-        bFound = pList->a_ucId[i] == ucId;
-    }
-    return bFound;
-}
-
 void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo)
 {
     struct HIE_tdstSuperObject_* hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
@@ -475,6 +450,31 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
         if (p_stSupObject->hLinkedObject.p_stCharacter->h_Dynam)
             fn_vDynamInit(p_stObject, eObjIniType);
     }
+}
+
+static void FUN_00449530(struct stListOfFamiliesToLoad_* pList)
+{
+    pList->u32NbElements = 0;
+}
+
+static void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned int i;
+    for (i = 0; i < pList->u32NbElements; i++) {
+        if (pList->a_ucId[i] == ucId)
+            return;
+    }
+    pList->a_ucId[pList->u32NbElements++] = ucId;
+}
+
+static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned char bFound = 0;
+    unsigned int i = 0;
+    for (; !bFound && i < pList->u32NbElements; i++) {
+        bFound = pList->a_ucId[i] == ucId;
+    }
+    return bFound;
 }
 
 void GAM_fn_vInitFamiliesToLoad(void)

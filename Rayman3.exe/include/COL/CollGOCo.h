@@ -11,6 +11,7 @@ struct COL_tdstElementIndexedTriangles_;
 struct COL_tdstElementSpheres_;
 struct COL_tdstIndexedAlignedBox_;
 struct COL_tdstIndexedSphere_;
+struct COL_tdstOctreeNode_;
 struct COL_tdstOctree_;
 struct GMT_tdstGameMaterial_;
 struct MTH3D_tdstVector_;
@@ -26,7 +27,7 @@ struct COL_tdstGVForCollision_ {
     struct MTH3D_tdstVector_ stDinST01Vector;
     struct GMT_tdstGameMaterial_* hDynamicMaterial;
     struct GMT_tdstGameMaterial_* hStaticMaterial;
-    int p_vParameter1;
+    void* p_vParameter1;
     short sParameter2;
     struct COL_tdstCollideObject_* p_stStaticColObj;
     struct COL_tdstElementIndexedTriangles_* p_stStaticElementIndexedTriangles;
@@ -56,7 +57,7 @@ struct COL_tdstGVForCollision_ {
     float xSwapRadius;
     unsigned char bUseEnlargeSphere;
     short xNumberOfSelectedNodes;
-    int aDEF_pstSelectedNode[100];
+    struct COL_tdstOctreeNode_* aDEF_pstSelectedNode[100];
     float aDEF_xSelectedT[100];
     struct COL_tdstElementAlignedBoxes_* p_stDynamicElementAlignedBoxes;
     short xDynamicIndexedAlignedBoxIndex;
@@ -102,9 +103,15 @@ void COL_fn_vResetNbCollidedEdges(void);
 #define COL_C_ulDynamicEltWithStaticEdg 0x00001800
 #define COL_C_ulDynamicEltWithStaticElt 0x01FFE000
 #define COL_C_ulDynamicEltWithStaticPts 0x000000F0
+#define COL_C_ulDynamicSphWithStaticEdg 0x00000800
 #define COL_C_ulDynamicSphWithStaticElt 0x001E0000
+#define COL_C_ulDynamicSphWithStaticITr 0x00020000
+#define COL_C_ulDynamicSphWithStaticSph 0x00080000
 #define COL_C_xHighEdgeEntity   7
 #define COL_C_xLowEdgeEntity    8
+#define COL_C_xMaxNumberOfCollisions    75
 #define COL_C_xNoEntity         99
+#define COL_C_xSphereEntity     3
+#define COL_C_xTriangleEntity   1
 
 #endif

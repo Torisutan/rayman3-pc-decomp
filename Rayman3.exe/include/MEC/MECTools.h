@@ -167,6 +167,9 @@ void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, s
 	DNM_M_vDynamicsSetCollisionTranslation ( p_stDynamic, POS_fn_p_stGetTranslationVector ( hMatrix ) );
 }
 
+static __inline MTH_tdxReal MEC_fn_xMaxSlope (struct DNM_stDynamics *p_stDynamic)
+{ return DNM_M_xDynamicsGetSlopeLimit(p_stDynamic); }
+
 __inline float MTH_xAbs(float xValue)
 {
     float xResult;

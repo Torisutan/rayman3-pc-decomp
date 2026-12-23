@@ -11,6 +11,7 @@
 #define MTH_C_InfinitPlus       (float)  3.402822E38
 #define MTH_C_Inv2              (float)  0.5
 #define MTH_C_InvSqrt3          (float)  5.773502691896259E-1
+#define MTH_C_Minus2            (float) -2.0
 #define MTH_C_PiBy4             (float)  7.853981633974482E-1
 #define MTH_M_bEqualWithEpsilon( A, B, EPS)                     \
                 (MTH_M_bLess( MTH_M_xAbs((A)-(B)), (EPS) ))

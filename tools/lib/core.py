@@ -456,7 +456,7 @@ def c_functions(path):
         if lines[i].startswith("{"):
             # walk back over the (possibly multi-line, possibly K&R) declarator
             j, head = i - 1, ""
-            while j >= 0 and j > i - 12 and lines[j].strip() and not lines[j].rstrip().endswith((";", "}")) \
+            while j >= 0 and j > i - 24 and lines[j].strip() and not lines[j].rstrip().endswith((";", "}")) \
                     and not lines[j].startswith("#") and not lines[j].strip().startswith(("/*", "*", "//")):
                 head = lines[j].strip() + " " + head
                 j -= 1

@@ -920,34 +920,6 @@ INT_fn_bDetectIntersectSegmentWithSphere(struct MTH3D_tdstVector_ *p_stVertexA,
     return TRUE;
 }
 
-MTH_tdxReal INT_fn_xDistancePointToLine ( struct MTH3D_tdstVector_ *p_stPoint,
-                                          struct MTH3D_tdstVector_ *p_stVertexA,
-                                          struct MTH3D_tdstVector_ *p_stVectAB,
-                                          MTH_tdxReal *p_xT,
-                                          struct MTH3D_tdstVector_ *p_stHit )
-{
-  struct MTH3D_tdstVector_ stVectAP;
-
-  if ( !(MTH3D_M_bIsNullVector ( p_stVectAB )) )
-  {
-    MTH3D_M_vSubVector ( &stVectAP, p_stPoint, p_stVertexA );
-
-    *p_xT = MTH_M_xDiv ( MTH3D_M_xDotProductVector ( p_stVectAB, &stVectAP ), MTH3D_M_xSqrVector ( p_stVectAB ) );
-
-    MTH3D_M_vMulAddVector ( p_stHit, *p_xT, p_stVectAB, p_stVertexA );
-
-  }
-  else
-  {
-    *p_xT = MTH_C_ZERO;
-
-    MTH3D_M_vCopyVector ( p_stHit, p_stVertexA );
-  }
-
-  return MTH3D_M_xVectorGap ( p_stHit, p_stPoint );
-
-}
-
 ACP_tdxBool INT_fn_bIntersectSegmentWithCylinder ( struct MTH3D_tdstVector_ *p_stVertex1,
                                                    struct MTH3D_tdstVector_ *p_stVect12,
                                                    struct MTH3D_tdstVector_ *p_stVertexA,
@@ -1117,4 +1089,32 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithCylinder ( struct MTH3D_tdstVector_ *p_s
 		return FALSE;
 	}
 	return FALSE;
+}
+
+MTH_tdxReal INT_fn_xDistancePointToLine ( struct MTH3D_tdstVector_ *p_stPoint,
+                                          struct MTH3D_tdstVector_ *p_stVertexA,
+                                          struct MTH3D_tdstVector_ *p_stVectAB,
+                                          MTH_tdxReal *p_xT,
+                                          struct MTH3D_tdstVector_ *p_stHit )
+{
+  struct MTH3D_tdstVector_ stVectAP;
+
+  if ( !(MTH3D_M_bIsNullVector ( p_stVectAB )) )
+  {
+    MTH3D_M_vSubVector ( &stVectAP, p_stPoint, p_stVertexA );
+
+    *p_xT = MTH_M_xDiv ( MTH3D_M_xDotProductVector ( p_stVectAB, &stVectAP ), MTH3D_M_xSqrVector ( p_stVectAB ) );
+
+    MTH3D_M_vMulAddVector ( p_stHit, *p_xT, p_stVectAB, p_stVertexA );
+
+  }
+  else
+  {
+    *p_xT = MTH_C_ZERO;
+
+    MTH3D_M_vCopyVector ( p_stHit, p_stVertexA );
+  }
+
+  return MTH3D_M_xVectorGap ( p_stHit, p_stPoint );
+
 }

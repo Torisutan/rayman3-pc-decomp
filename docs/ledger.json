@@ -11405,6 +11405,12 @@
   "len": 231,
   "status": "EXACT"
  },
+ "00512c40": {
+  "name": "MEC_fn_vGiObstacleManagement",
+  "src": "Rayman3.exe/src/MEC/MECBhv.c",
+  "len": 3543,
+  "status": "EXACT"
+ },
  "00517a80": {
   "name": "MEC_fn_vInertiaCoeff",
   "src": "Rayman3.exe/src/MEC/MECPfm.c",
@@ -12147,6 +12153,24 @@
   "name": "COL_fn_vGetCollidedEgde",
   "src": "Rayman3.exe/src/COL/CollGOCo.c",
   "len": 89,
+  "status": "EXACT"
+ },
+ "0055a210": {
+  "name": "FUN_0055A210",
+  "src": "Rayman3.exe/src/COL/CollGOCo.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "0055a240": {
+  "name": "FUN_0055A240",
+  "src": "Rayman3.exe/src/COL/CollGOCo.c",
+  "len": 176,
+  "status": "EXACT"
+ },
+ "0055a2f0": {
+  "name": "COL_fn_vAddInStaticCollisionTable",
+  "src": "Rayman3.exe/src/COL/CollGOCo.c",
+  "len": 892,
   "status": "EXACT"
  },
  "0055a670": {
@@ -13085,6 +13109,18 @@
   "len": 98,
   "status": "EXACT"
  },
+ "00593e00": {
+  "name": "COL_fn_vCollideStaticSphereWithStaticEdge",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 1438,
+  "status": "EXACT"
+ },
+ "005943a0": {
+  "name": "COL_fn_bCollideStaticSphereWithStaticIndexedTriangle",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 1496,
+  "status": "EXACT"
+ },
  "00594980": {
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles",
   "src": "Rayman3.exe/src/COL/CsSphElt.c",
@@ -13097,10 +13133,22 @@
   "len": 291,
   "status": "EXACT"
  },
+ "00595120": {
+  "name": "COL_fn_vCollideStaticElementSpheresWithStaticOctree",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 986,
+  "status": "EXACT"
+ },
  "00595500": {
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElements",
   "src": "Rayman3.exe/src/COL/CsSphElt.c",
   "len": 318,
+  "status": "EXACT"
+ },
+ "00595640": {
+  "name": "COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 582,
   "status": "EXACT"
  },
  "00595890": {
