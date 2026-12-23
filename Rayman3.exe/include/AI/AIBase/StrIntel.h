@@ -4,7 +4,6 @@
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIGame/EnumAct.h"
 #include "AI/AIGame/EnumCond.h"
-#include "AI/AIGame/EnumFild.h"
 #include "AI/AIGame/EnumFunc.h"
 #include "AI/AIGame/EnumKey.h"
 #include "AI/AIGame/EnumOper.h"

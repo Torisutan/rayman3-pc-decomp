@@ -323,7 +323,7 @@ def obj_functions(obj):
     out = {}
     coff = objfn._read_coff(obj)
     for s in coff[2]:
-        if s["sclass"] == 2 and s["secnum"] > 0 and s["typ"] == 0x20:
+        if s["sclass"] in (2, 3) and s["secnum"] > 0 and s["typ"] == 0x20:  # external or static
             try:
                 raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):

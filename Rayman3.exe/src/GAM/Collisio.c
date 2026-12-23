@@ -6,6 +6,9 @@
 
 #include "MTH.h"
 #include "SCT.h"
+
+#define COL_PC_C_wStaticObject         0
+
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_xSqrVector( VectA)                                              \
@@ -180,4 +183,82 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(struct HIE_tdstSuperObject_ 
 
     return;
 
+}
+
+void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuperObject_ *_p_stEngineObj,
+                                                            struct HIE_tdstSuperObject_ *_p_stSuperObj,
+                                                            ACP_tdxHandleOfObject _p_stDynamicGeoColl,
+                                                            struct MAT_tdstTransformation_ *_p_stStartMatrix,
+                                                            struct MAT_tdstTransformation_ *_p_stEndMatrix)
+{
+  unsigned long p;
+  struct HIE_tdstSuperObject_ *pChild;
+  void *p_stStaticGeoColl;
+  void *hPhysicalObject;
+  void *hPhyCollSet;
+  struct GEO_tdstBoundingSphere_* hBoundingVolumeCharacter = NULL;
+  struct GEO_tdstParallelBox_* hParallelBoxStatic = NULL;
+  struct GEO_tdstBoundingSphere_* hBoundingSphereStatic = NULL;
+  void *hBoundingVolumeStatic;
+  long lType;
+
+  if (HIE_fn_SO_bIsNotPickable(_p_stSuperObj))
+  {
+      return;
+  }
+
+  hBoundingVolumeCharacter = HIE_fn_hGetSuperObjectBoundingVolume(_p_stEngineObj);
+  if (HIE_fn_SO_bHasABoxBoundingVolume(_p_stSuperObj))
+  {
+      hParallelBoxStatic = (struct GEO_tdstParallelBox_*)HIE_fn_hGetSuperObjectBoundingVolume(_p_stSuperObj);
+      hBoundingVolumeStatic = (void *)hParallelBoxStatic;
+  }
+  else
+  {
+      hBoundingSphereStatic = (struct GEO_tdstBoundingSphere_*)HIE_fn_hGetSuperObjectBoundingVolume(_p_stSuperObj);
+      hBoundingVolumeStatic = (void *)hBoundingSphereStatic;
+  }
+
+  if (hBoundingVolumeCharacter && hBoundingVolumeStatic)
+  {
+      if (! COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(hBoundingVolumeCharacter, _p_stEndMatrix,
+                 hBoundingVolumeStatic, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
+                 (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
+                 (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj),
+                 (ACP_tdxBool) HIE_fn_SO_bHasABoxBoundingVolume(_p_stSuperObj)))
+      {
+          if (HIE_fn_SO_bCheckChildren(_p_stSuperObj))
+          {
+              HIE_M_ForEachChildOf(_p_stSuperObj, pChild, p)
+              {
+                  COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
+              }
+              return;
+          }
+          else
+              return;
+      }
+  }
+
+  lType = HIE_fn_ulGetSuperObjectType(_p_stSuperObj);
+
+  if (lType & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
+  {
+      hPhysicalObject = IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_p_stSuperObj));
+      hPhyCollSet = PO_fn_hGetCollideSet(hPhysicalObject);
+      if (hPhyCollSet)
+      {
+          p_stStaticGeoColl = PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hPhyCollSet);
+          COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(_p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix,
+              (ACP_tdxHandleOfObject)p_stStaticGeoColl, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
+              (void *) _p_stSuperObj, COL_PC_C_wStaticObject,
+              (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
+              (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj));
+      }
+  }
+
+  HIE_M_ForEachChildOf(_p_stSuperObj, pChild, p)
+  {
+      COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
+  }
 }

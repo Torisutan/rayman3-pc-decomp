@@ -869,6 +869,24 @@
   "len": 420,
   "status": "EXACT"
  },
+ "00449530": {
+  "name": "FUN_00449530",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "00449540": {
+  "name": "GAM_vAddIdToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "00449570": {
+  "name": "GAM_bIsIdToLoad",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 35,
+  "status": "EXACT"
+ },
  "004495a0": {
   "name": "GAM_fn_vInitFamiliesToLoad",
   "src": "Rayman3.exe/src/GAM/Objinit.c",
@@ -6696,8 +6714,8 @@
   "status": "EXACT"
  },
  "004cee80": {
-  "name": "HIE_fn_hForceGetSuperObjectPrevBrother",
-  "src": "Rayman3.exe/src/SPO/HieSpObj.c",
+  "name": "WPG_fn_hGetArcList",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 15,
   "status": "EXACT"
  },
@@ -11051,6 +11069,12 @@
   "len": 424,
   "status": "EXACT"
  },
+ "0050c570": {
+  "name": "CAM_fn_bVectorIsNull",
+  "src": "Rayman3.exe/src/MEC/DNMCame.c",
+  "len": 123,
+  "status": "EXACT"
+ },
  "0050c5f0": {
   "name": "MTH_bCompareVectors",
   "src": "Rayman3.exe/src/MEC/DNMCame.c",
@@ -11141,6 +11165,12 @@
   "len": 378,
   "status": "EXACT"
  },
+ "0050eaa0": {
+  "name": "MEC_fn_bWallNormal",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 63,
+  "status": "EXACT"
+ },
  "0050eae0": {
   "name": "MEC_fn_bGroundNormal",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
@@ -11183,6 +11213,12 @@
   "len": 324,
   "status": "EXACT"
  },
+ "0050ed40": {
+  "name": "MEC_fn_vDeleteWallEdge",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 413,
+  "status": "EXACT"
+ },
  "0050eee0": {
   "name": "MEC_fn_vDeleteUnderGroundWall",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
@@ -11199,6 +11235,12 @@
   "name": "MEC_fn_pSelectGround",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 531,
+  "status": "EXACT"
+ },
+ "0050fb80": {
+  "name": "MEC_fn_bDetectStep",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 580,
   "status": "EXACT"
  },
  "0050fdd0": {
@@ -11241,6 +11283,12 @@
   "name": "MEC_fn_vRoundReal",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "00510200": {
+  "name": "MEC_fn_vRoundVector",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 53,
   "status": "EXACT"
  },
  "00510240": {
@@ -11423,6 +11471,12 @@
   "len": 63,
   "status": "EXACT"
  },
+ "00518880": {
+  "name": "MEC_fn_vPositionLimit",
+  "src": "Rayman3.exe/src/MEC/MECOpt.c",
+  "len": 481,
+  "status": "EXACT"
+ },
  "00518a70": {
   "name": "MEC_fn_vSpeedLimit",
   "src": "Rayman3.exe/src/MEC/MECOpt.c",
@@ -11451,6 +11505,12 @@
   "name": "MEC_fn_vFillCollisionReport",
   "src": "Rayman3.exe/src/MEC/MECCol.c",
   "len": 255,
+  "status": "EXACT"
+ },
+ "00519f40": {
+  "name": "MEC_fn_vEdgeAnalysis",
+  "src": "Rayman3.exe/src/MEC/MECCol.c",
+  "len": 1919,
   "status": "EXACT"
  },
  "0051a6c0": {
@@ -11945,6 +12005,12 @@
   "len": 302,
   "status": "EXACT"
  },
+ "00557860": {
+  "name": "INT_fn_bIntersectBoxWithBox",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 196,
+  "status": "EXACT"
+ },
  "00557930": {
   "name": "INT_fn_bIntersectSphereWithBox",
   "src": "Rayman3.exe/src/COL/Inters.c",
@@ -11963,10 +12029,34 @@
   "len": 140,
   "status": "EXACT"
  },
+ "00557ad0": {
+  "name": "INT_fn_bInXYRange",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 89,
+  "status": "EXACT"
+ },
+ "00557b30": {
+  "name": "INT_fn_bInYZRange",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 97,
+  "status": "EXACT"
+ },
+ "00557ba0": {
+  "name": "INT_fn_bInXZRange",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 89,
+  "status": "EXACT"
+ },
  "00557c00": {
   "name": "INT_fn_bGetInclusionPointInBox",
   "src": "Rayman3.exe/src/COL/Inters.c",
   "len": 129,
+  "status": "EXACT"
+ },
+ "00557c90": {
+  "name": "INT_fn_bIntersectSegmentWithBox",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 721,
   "status": "EXACT"
  },
  "00557f70": {
@@ -11987,6 +12077,24 @@
   "len": 694,
   "status": "EXACT"
  },
+ "00558a10": {
+  "name": "INT_fn_bIntersectSegmentWithTriangle",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 338,
+  "status": "EXACT"
+ },
+ "00558b70": {
+  "name": "INT_fn_bIntersectSegmentWithTriangle2",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 375,
+  "status": "EXACT"
+ },
+ "00558cf0": {
+  "name": "INT_fn_bDetectIntersectSegmentWithTriangle",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 293,
+  "status": "EXACT"
+ },
  "00558e20": {
   "name": "INT_fn_bGetInclusionPointInSphere",
   "src": "Rayman3.exe/src/COL/Inters.c",
@@ -11999,10 +12107,28 @@
   "len": 478,
   "status": "EXACT"
  },
+ "00559050": {
+  "name": "INT_fn_bIntersectSegmentWithSphere",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 638,
+  "status": "EXACT"
+ },
  "005592d0": {
   "name": "INT_fn_bDetectIntersectSegmentWithSphere",
   "src": "Rayman3.exe/src/COL/Inters.c",
   "len": 839,
+  "status": "EXACT"
+ },
+ "00559620": {
+  "name": "INT_fn_bIntersectSegmentWithCylinder",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 1439,
+  "status": "EXACT"
+ },
+ "00559bc0": {
+  "name": "INT_fn_xDistancePointToLine",
+  "src": "Rayman3.exe/src/COL/Inters.c",
+  "len": 353,
   "status": "EXACT"
  },
  "0055a190": {
@@ -12033,6 +12159,12 @@
   "name": "COL_fn_vComputeBoundingBoxOfSphere",
   "src": "Rayman3.exe/src/COL/Box.c",
   "len": 69,
+  "status": "EXACT"
+ },
+ "0055a760": {
+  "name": "COL_fn_vComputeBoundingBoxOfSphereAndBox",
+  "src": "Rayman3.exe/src/COL/Box.c",
+  "len": 191,
   "status": "EXACT"
  },
  "0055a820": {
@@ -12893,6 +13025,12 @@
   "len": 713,
   "status": "EXACT"
  },
+ "00590730": {
+  "name": "COL_fn_vStaticCollisionWithPartOfTreeForSector",
+  "src": "Rayman3.exe/src/GAM/Collisio.c",
+  "len": 248,
+  "status": "EXACT"
+ },
  "00592280": {
   "name": "GEO_lCullingSphere",
   "src": "Rayman3.exe/src/GEO/GEO_Ed/ElemEd.c",
@@ -12927,6 +13065,12 @@
   "name": "COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2",
   "src": "Rayman3.exe/src/COL/CollGO.c",
   "len": 146,
+  "status": "EXACT"
+ },
+ "00593c30": {
+  "name": "COL_fn_vEnlargeSphereIfNecessary",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 234,
   "status": "EXACT"
  },
  "00593d20": {

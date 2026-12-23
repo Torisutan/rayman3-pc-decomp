@@ -1,6 +1,9 @@
 #ifndef __MTH_MTH3D_H__
 #define __MTH_MTH3D_H__
 
+#include "AI/AIGame/ConvFild.h"
+#include "MTH/MTH_Real.h"
+
 struct MTH3D_tdstVector_ {
     float xX;
     float xY;
@@ -194,5 +197,33 @@ __inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDes
              MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \
              MTH_M_xSub( (VectA)->xY, (VectB)->xY),                             \
              MTH_M_xSub( (VectA)->xZ, (VectB)->xZ) ) )
+
+__inline void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
+{
+	__asm
+	{
+		mov eax,VectA
+		mov ebx,VectB
+		mov ecx,VectDest
+
+		fld  dword ptr [eax]
+		fmul dword ptr [x]
+		fld  dword ptr [eax+4]
+		fmul dword ptr [x]
+		fxch st(1)
+		fld  dword ptr [eax+8]
+		fmul dword ptr [x]
+		fxch st(1)
+		fadd dword ptr [ebx]
+		fxch st(2)
+		fadd dword ptr [ebx+4]
+		fxch st(1)
+		fadd dword ptr [ebx+8]
+		fxch st(2)
+		fstp dword ptr [ecx]
+		fstp dword ptr [ecx+4]
+		fstp dword ptr [ecx+8]
+	}
+}
 
 #endif

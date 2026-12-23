@@ -25,6 +25,22 @@ void __cdecl COL_fn_vComputeBoundingBoxOfSphere(struct MTH3D_tdstVector_ *p_stMi
   MTH3D_M_vAddScalarVector ( p_stMaxBounding, xSphereRadius, p_stSphereCenter );
 }
 
+void __cdecl COL_fn_vComputeBoundingBoxOfSphereAndBox ( struct MTH3D_tdstVector_ *p_stMinBounding,
+                                                struct MTH3D_tdstVector_ *p_stMaxBounding,
+                                                struct MTH3D_tdstVector_ *p_stSphereCenter,
+                                                MTH_tdxReal xSphereRadius,
+                                                struct MTH3D_tdstVector_ *p_stMinPoint,
+                                                struct MTH3D_tdstVector_ *p_stMaxPoint )
+{
+  p_stMinBounding->xX = MTH_M_xMin ( MTH_M_xSub ( p_stSphereCenter->xX, xSphereRadius ), p_stMinPoint->xX );
+  p_stMinBounding->xY = MTH_M_xMin ( MTH_M_xSub ( p_stSphereCenter->xY, xSphereRadius ), p_stMinPoint->xY );
+  p_stMinBounding->xZ = MTH_M_xMin ( MTH_M_xSub ( p_stSphereCenter->xZ, xSphereRadius ), p_stMinPoint->xZ );
+
+  p_stMaxBounding->xX = MTH_M_xMax ( MTH_M_xAdd ( p_stSphereCenter->xX, xSphereRadius ), p_stMaxPoint->xX );
+  p_stMaxBounding->xY = MTH_M_xMax ( MTH_M_xAdd ( p_stSphereCenter->xY, xSphereRadius ), p_stMaxPoint->xY );
+  p_stMaxBounding->xZ = MTH_M_xMax ( MTH_M_xAdd ( p_stSphereCenter->xZ, xSphereRadius ), p_stMaxPoint->xZ );
+}
+
 ACP_tdxBool __cdecl COL_fn_bDetectCollisionBetweenTwoParallelBoxes(struct MTH3D_tdstVector_ * _p_stFirstBoxMaxPoint,
                                                                    struct MTH3D_tdstVector_ * _p_stFirstBoxMinPoint,
                                                                    struct MTH3D_tdstVector_ * _p_stSecondBoxMaxPoint,

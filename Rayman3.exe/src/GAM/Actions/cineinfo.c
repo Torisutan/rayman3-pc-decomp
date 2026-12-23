@@ -27,34 +27,6 @@ void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdst
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 
-INLINE void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
-{
-	__asm
-	{
-		mov eax,VectA
-		mov ebx,VectB
-		mov ecx,VectDest
-
-		fld  dword ptr [eax]
-		fmul dword ptr [x]
-		fld  dword ptr [eax+4]
-		fmul dword ptr [x]
-		fxch st(1)
-		fld  dword ptr [eax+8]
-		fmul dword ptr [x]
-		fxch st(1)
-		fadd dword ptr [ebx]
-		fxch st(2)
-		fadd dword ptr [ebx+4]
-		fxch st(1)
-		fadd dword ptr [ebx+8]
-		fxch st(2)
-		fstp dword ptr [ecx]
-		fstp dword ptr [ecx+4]
-		fstp dword ptr [ecx+8]
-	}
-}
-
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
     return(sizeof(struct tdstCineinfo_));

@@ -9,6 +9,11 @@
 #include "MEC.h"
 #include "GAM.h"
 
+#define min(a,b)            (((a) < (b)) ? (a) : (b))
+
+#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
+                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
+
 #define MTH3D_M_xSqrVector( VectA)                                              \
                 MTH_M_xAdd(                                                     \
                  MTH_M_xAdd(                                                    \
@@ -34,45 +39,6 @@ __inline float MTH_xDot3MinusMul(float _x1, float _x2, float _y1, float _y2, flo
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2 - _a * _b;
     return _r;
-}
-
-__inline unsigned char INT_fn_bInYZRange(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint)
-{
-    if (p_stPoint->xY < p_stMinPoint->xY)
-        return 0;
-    if (p_stPoint->xY > p_stMaxPoint->xY)
-        return 0;
-    if (p_stPoint->xZ < p_stMinPoint->xZ)
-        return 0;
-    if (p_stPoint->xZ > p_stMaxPoint->xZ)
-        return 0;
-    return 1;
-}
-
-__inline unsigned char INT_fn_bInXZRange(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint)
-{
-    if (p_stPoint->xX < p_stMinPoint->xX)
-        return 0;
-    if (p_stPoint->xX > p_stMaxPoint->xX)
-        return 0;
-    if (p_stPoint->xZ < p_stMinPoint->xZ)
-        return 0;
-    if (p_stPoint->xZ > p_stMaxPoint->xZ)
-        return 0;
-    return 1;
-}
-
-__inline unsigned char INT_fn_bInXYRange(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint)
-{
-    if (p_stPoint->xX < p_stMinPoint->xX)
-        return 0;
-    if (p_stPoint->xX > p_stMaxPoint->xX)
-        return 0;
-    if (p_stPoint->xY < p_stMinPoint->xY)
-        return 0;
-    if (p_stPoint->xY > p_stMaxPoint->xY)
-        return 0;
-    return 1;
 }
 
 ACP_tdxIndex
@@ -120,6 +86,26 @@ INT_fn_xTrinomeResolution(MTH_tdxReal xA, MTH_tdxReal xB, MTH_tdxReal xC,
     }
 
     return INT_C_xNoSolution;
+}
+
+ACP_tdxBool
+INT_fn_bIntersectBoxWithBox(struct MTH3D_tdstVector_ *p_stMinPoint1,
+                            struct MTH3D_tdstVector_ *p_stMaxPoint1,
+                            struct MTH3D_tdstVector_ *p_stMinPoint2,
+                            struct MTH3D_tdstVector_ *p_stMaxPoint2)
+{
+    return ( MTH_M_bLessEqual( MTH_M_xMax( MTH3D_M_xGetXofVector(p_stMinPoint1), MTH3D_M_xGetXofVector(p_stMinPoint2) ),
+                               MTH_M_xMin( MTH3D_M_xGetXofVector(p_stMaxPoint1), MTH3D_M_xGetXofVector(p_stMaxPoint2) )
+                             )
+           ) &&
+           ( MTH_M_bLessEqual( MTH_M_xMax( MTH3D_M_xGetYofVector(p_stMinPoint1), MTH3D_M_xGetYofVector(p_stMinPoint2) ),
+                               MTH_M_xMin( MTH3D_M_xGetYofVector(p_stMaxPoint1), MTH3D_M_xGetYofVector(p_stMaxPoint2) )
+                             )
+           ) &&
+           ( MTH_M_bLessEqual( MTH_M_xMax( MTH3D_M_xGetZofVector(p_stMinPoint1), MTH3D_M_xGetZofVector(p_stMinPoint2) ),
+                               MTH_M_xMin( MTH3D_M_xGetZofVector(p_stMaxPoint1), MTH3D_M_xGetZofVector(p_stMaxPoint2) )
+                             )
+           );
 }
 
 ACP_tdxBool
@@ -176,6 +162,54 @@ unsigned int INT_fn_ulGetPositionPointWithBox(struct MTH3D_tdstVector_* p_stPoin
     return ulOutCode;
 }
 
+static ACP_tdxBool INT_fn_bInXYRange ( struct MTH3D_tdstVector_ *p_stPoint,
+                                struct MTH3D_tdstVector_ *p_stMinPoint,
+                                struct MTH3D_tdstVector_ *p_stMaxPoint )
+{
+	if ( MTH_M_bLess ( MTH3D_M_xGetXofVector ( p_stPoint ), MTH3D_M_xGetXofVector ( p_stMinPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bGreater ( MTH3D_M_xGetXofVector ( p_stPoint ), MTH3D_M_xGetXofVector ( p_stMaxPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bLess ( MTH3D_M_xGetYofVector ( p_stPoint ), MTH3D_M_xGetYofVector ( p_stMinPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bGreater ( MTH3D_M_xGetYofVector ( p_stPoint ), MTH3D_M_xGetYofVector ( p_stMaxPoint ) ) )
+		return FALSE;
+
+	return TRUE;
+}
+
+static ACP_tdxBool INT_fn_bInYZRange ( struct MTH3D_tdstVector_ *p_stPoint,
+                                struct MTH3D_tdstVector_ *p_stMinPoint,
+                                struct MTH3D_tdstVector_ *p_stMaxPoint )
+{
+	if ( MTH_M_bLess ( MTH3D_M_xGetYofVector ( p_stPoint ), MTH3D_M_xGetYofVector ( p_stMinPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bGreater ( MTH3D_M_xGetYofVector ( p_stPoint ), MTH3D_M_xGetYofVector ( p_stMaxPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bLess ( MTH3D_M_xGetZofVector ( p_stPoint ), MTH3D_M_xGetZofVector ( p_stMinPoint ) ) )
+		return FALSE;
+	if ( MTH_M_bGreater ( MTH3D_M_xGetZofVector ( p_stPoint ), MTH3D_M_xGetZofVector ( p_stMaxPoint ) ) )
+		return FALSE;
+
+	return TRUE;
+}
+
+static ACP_tdxBool INT_fn_bInXZRange ( struct MTH3D_tdstVector_ *p_stPoint,
+                                struct MTH3D_tdstVector_ *p_stMinPoint,
+                                struct MTH3D_tdstVector_ *p_stMaxPoint )
+{
+  if ( MTH_M_bLess ( MTH3D_M_xGetXofVector ( p_stPoint ), MTH3D_M_xGetXofVector ( p_stMinPoint ) ) )
+    return FALSE;
+  if ( MTH_M_bGreater ( MTH3D_M_xGetXofVector ( p_stPoint ), MTH3D_M_xGetXofVector ( p_stMaxPoint ) ) )
+    return FALSE;
+  if ( MTH_M_bLess ( MTH3D_M_xGetZofVector ( p_stPoint ), MTH3D_M_xGetZofVector ( p_stMinPoint ) ) )
+    return FALSE;
+  if ( MTH_M_bGreater ( MTH3D_M_xGetZofVector ( p_stPoint ), MTH3D_M_xGetZofVector ( p_stMaxPoint ) ) )
+    return FALSE;
+
+  return TRUE;
+}
+
 ACP_tdxBool INT_fn_bGetInclusionPointInBox(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint)
 {
     if (MTH_M_bLess(MTH3D_M_xGetXofVector(p_stPoint), MTH3D_M_xGetXofVector(p_stMinPoint)))
@@ -191,6 +225,115 @@ ACP_tdxBool INT_fn_bGetInclusionPointInBox(struct MTH3D_tdstVector_* p_stPoint, 
     if (MTH_M_bGreater(MTH3D_M_xGetZofVector(p_stPoint), MTH3D_M_xGetZofVector(p_stMaxPoint)))
         return 0;
     return 1;
+}
+
+ACP_tdxBool INT_fn_bIntersectSegmentWithBox ( struct MTH3D_tdstVector_ *p_stVertex1,
+                                              struct MTH3D_tdstVector_ *p_stVertex2,
+                                              struct MTH3D_tdstVector_ *p_stVect12,
+                                              struct MTH3D_tdstVector_ *p_stMinPoint,
+                                              struct MTH3D_tdstVector_ *p_stMaxPoint,
+                                              MTH_tdxReal *p_xT,
+                                              struct MTH3D_tdstVector_ *p_stHit,
+                                              struct MTH3D_tdstVector_ *p_stNormal )
+{
+  unsigned long ulVertex1Test;
+  unsigned long ulVertex2Test;
+  unsigned long ulExploredPlan;
+
+  ulVertex1Test = INT_fn_ulGetPositionPointWithBox ( p_stVertex1, p_stMinPoint, p_stMaxPoint );
+  if ( ulVertex1Test == COL_C_ulNullMask )
+    return FALSE;
+  ulVertex2Test = INT_fn_ulGetPositionPointWithBox ( p_stVertex2, p_stMinPoint, p_stMaxPoint );
+  if ( ulVertex1Test & ulVertex2Test )
+    return FALSE;
+
+  ulExploredPlan = ulVertex1Test;
+
+  if ( ulExploredPlan & COL_C_ulXMinMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMinPoint->xX, p_stVertex1->xX ), p_stVect12->xX );
+    p_stHit->xX = p_stMinPoint->xX;
+    p_stHit->xY = MTH_M_xMulAdd ( p_stVect12->xY, *p_xT, p_stVertex1->xY );
+    p_stHit->xZ = MTH_M_xMulAdd ( p_stVect12->xZ, *p_xT, p_stVertex1->xZ );
+
+    if ( INT_fn_bInYZRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xXMin]) );
+      return TRUE;
+    }
+  }
+
+  if ( ulExploredPlan & COL_C_ulXMaxMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMaxPoint->xX, p_stVertex1->xX ), p_stVect12->xX );
+    p_stHit->xX = p_stMaxPoint->xX;
+    p_stHit->xY = MTH_M_xMulAdd ( p_stVect12->xY, *p_xT, p_stVertex1->xY );
+    p_stHit->xZ = MTH_M_xMulAdd ( p_stVect12->xZ, *p_xT, p_stVertex1->xZ );
+
+    if ( INT_fn_bInYZRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xXMax]) );
+      return TRUE;
+    }
+  }
+
+  if ( ulExploredPlan & COL_C_ulYMinMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMinPoint->xY, p_stVertex1->xY ), p_stVect12->xY );
+    p_stHit->xX = MTH_M_xMulAdd ( p_stVect12->xX, *p_xT, p_stVertex1->xX );
+    p_stHit->xY = p_stMinPoint->xY;
+    p_stHit->xZ = MTH_M_xMulAdd ( p_stVect12->xZ, *p_xT, p_stVertex1->xZ );
+
+    if ( INT_fn_bInXZRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xYMin]) );
+      return TRUE;
+    }
+  }
+
+  if ( ulExploredPlan & COL_C_ulYMaxMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMaxPoint->xY, p_stVertex1->xY ), p_stVect12->xY );
+    p_stHit->xX = MTH_M_xMulAdd ( p_stVect12->xX, *p_xT, p_stVertex1->xX );
+    p_stHit->xY = p_stMaxPoint->xY;
+    p_stHit->xZ = MTH_M_xMulAdd ( p_stVect12->xZ, *p_xT, p_stVertex1->xZ );
+
+    if ( INT_fn_bInXZRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xYMax]) );
+      return TRUE;
+    }
+  }
+
+  if ( ulExploredPlan & COL_C_ulZMinMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMinPoint->xZ, p_stVertex1->xZ ), p_stVect12->xZ );
+    p_stHit->xX = MTH_M_xMulAdd ( p_stVect12->xX, *p_xT, p_stVertex1->xX );
+    p_stHit->xY = MTH_M_xMulAdd ( p_stVect12->xY, *p_xT, p_stVertex1->xY );
+    p_stHit->xZ = p_stMinPoint->xZ;
+
+    if ( INT_fn_bInXYRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xZMin]) );
+      return TRUE;
+    }
+  }
+
+  if ( ulExploredPlan & COL_C_ulZMaxMask )
+  {
+    *p_xT = MTH_M_xDiv ( MTH_M_xSub ( p_stMaxPoint->xZ, p_stVertex1->xZ ), p_stVect12->xZ );
+    p_stHit->xX = MTH_M_xMulAdd ( p_stVect12->xX, *p_xT, p_stVertex1->xX );
+    p_stHit->xY = MTH_M_xMulAdd ( p_stVect12->xY, *p_xT, p_stVertex1->xY );
+    p_stHit->xZ = p_stMaxPoint->xZ;
+
+    if ( INT_fn_bInXYRange ( p_stHit, p_stMinPoint, p_stMaxPoint ) )
+    {
+      MTH3D_M_vCopyVector ( p_stNormal, &(COL_g_a6_stBoxSidesNormal[COL_C_xZMax]) );
+      return TRUE;
+    }
+  }
+
+  return FALSE;
 }
 
 ACP_tdxBool
@@ -428,6 +571,153 @@ INT_fn_bFastRejectIntersectSegmentWithTriangle(struct MTH3D_tdstVector_ *p_stVer
     return TRUE;
 }
 
+ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle ( struct MTH3D_tdstVector_ *p_stVertexA,
+                                                   struct MTH3D_tdstVector_ *p_stVectAB,
+                                                   struct MTH3D_tdstVector_ *p_stVertex1,
+                                                   struct MTH3D_tdstVector_ *p_stVertex2,
+                                                   struct MTH3D_tdstVector_ *p_stVertex3,
+                                                   struct MTH3D_tdstVector_ *p_stNormal,
+                                                   MTH_tdxReal xDPlan,
+                                                   MTH_tdxReal *p_xT,
+                                                   struct MTH3D_tdstVector_ *p_stHit )
+{
+	MTH_tdxReal xDotProdPara;
+	MTH_tdxReal xDivid;
+	MTH_tdxReal xT;
+
+	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
+		return FALSE;
+
+	xDotProdPara = MTH3D_M_xDotProductVector ( p_stNormal, p_stVectAB );
+
+	if ( MTH_M_bLessZero ( xDotProdPara ) )
+	{
+
+		xDivid = MTH_M_xAdd ( MTH3D_M_xDotProductVector ( p_stNormal, p_stVertexA ), xDPlan );
+
+		if ( ( MTH_M_bGreaterZero ( xDivid ) ) && ( MTH_M_bLess ( xDivid, MTH_M_xNeg ( xDotProdPara ) ) ) )
+		{
+
+			xT = MTH_M_xNeg ( MTH_M_xDiv ( xDivid, xDotProdPara ) );
+
+			MTH3D_M_vMulAddVector ( p_stHit, xT, p_stVectAB, p_stVertexA );
+
+			if ( INT_fn_bGetPointInTriangle ( p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal ) )
+			{
+				*p_xT = xT;
+				return TRUE;
+			}
+			else
+			{
+				return FALSE;
+			}
+		}
+		else
+		{
+
+			return FALSE;
+		}
+	}
+	else
+	{
+		return FALSE;
+	}
+}
+
+ACP_tdxBool INT_fn_bIntersectSegmentWithTriangle2 ( struct MTH3D_tdstVector_ *p_stVertexA,
+                                                   struct MTH3D_tdstVector_ *p_stVectAB,
+                                                   struct MTH3D_tdstVector_ *p_stVertex1,
+                                                   struct MTH3D_tdstVector_ *p_stVertex2,
+                                                   struct MTH3D_tdstVector_ *p_stVertex3,
+                                                   struct MTH3D_tdstVector_ *p_stNormal,
+                                                   MTH_tdxReal xDPlan,
+                                                   MTH_tdxReal xDotProduct,
+                                                   MTH_tdxReal *p_xT,
+                                                   struct MTH3D_tdstVector_ *p_stHit )
+{
+  MTH_tdxReal xDivid;
+  MTH_tdxReal xT;
+
+	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
+		return FALSE;
+
+  xDivid = MTH_M_xAdd ( MTH3D_M_xDotProductVector ( p_stNormal, p_stVertexA ), xDPlan );
+
+  if (MTH_M_bIsNullWithEpsilon ( xDivid, MTH_M_xConstFloatToReal(0.001f)) && MTH_M_bLess(xDotProduct, MTH_M_xConstFloatToReal(-0.001f)) )
+  {
+	  *p_xT = MTH_C_ZERO;
+	  *p_stHit = *p_stVertexA;
+	  return TRUE;
+  }
+
+  if ( ( MTH_M_bGreaterEqualZero ( xDivid ) ) && ( MTH_M_bLess ( xDivid, MTH_M_xNeg ( xDotProduct ) ) ) )
+
+  {
+
+    xT = MTH_M_xNeg ( MTH_M_xDiv ( xDivid, xDotProduct ) );
+
+    MTH3D_M_vMulAddVector ( p_stHit, xT, p_stVectAB, p_stVertexA );
+
+    if ( INT_fn_bGetPointInTriangle ( p_stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal ) )
+    {
+      *p_xT = xT;
+      return TRUE;
+    }
+    else
+    {
+      return FALSE;
+    }
+  }
+  else
+  {
+
+    return FALSE;
+  }
+}
+
+ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( struct MTH3D_tdstVector_ *p_stVertexA,
+                                                         struct MTH3D_tdstVector_ *p_stVectAB,
+                                                         struct MTH3D_tdstVector_ *p_stVertex1,
+                                                         struct MTH3D_tdstVector_ *p_stVertex2,
+                                                         struct MTH3D_tdstVector_ *p_stVertex3,
+                                                         struct MTH3D_tdstVector_ *p_stNormal,
+                                                         MTH_tdxReal xDPlan )
+{
+  MTH_tdxReal xDotProdPara;
+  MTH_tdxReal xDivid;
+  MTH_tdxReal xT;
+  struct MTH3D_tdstVector_ stHit;
+
+	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
+		return FALSE;
+
+  xDotProdPara = MTH3D_M_xDotProductVector ( p_stNormal, p_stVectAB );
+
+  if ( MTH_M_bLessZero ( xDotProdPara ) )
+  {
+    xDivid = MTH_M_xAdd ( MTH3D_M_xDotProductVector ( p_stNormal, p_stVertexA ), xDPlan );
+
+    xT = MTH_M_xNeg ( MTH_M_xDiv ( xDivid, xDotProdPara ) );
+
+    if ( MTH_M_bInUnitEqual ( xT ) )
+    {
+
+      MTH3D_M_vMulAddVector ( &stHit, xT, p_stVectAB, p_stVertexA );
+
+      return INT_fn_bGetPointInTriangle ( &stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal );
+    }
+    else
+    {
+
+      return FALSE;
+    }
+  }
+  else
+  {
+    return FALSE;
+  }
+}
+
 ACP_tdxBool INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     float xDx, xDy, xDz, xSqrNorm;
@@ -482,6 +772,75 @@ INT_fn_bFastRejectIntersectSegmentWithSphere(struct MTH3D_tdstVector_ *p_stVerte
     }
 
     return TRUE;
+}
+
+ACP_tdxBool INT_fn_bIntersectSegmentWithSphere ( struct MTH3D_tdstVector_ *p_stVertex1,
+                                                 struct MTH3D_tdstVector_ *p_stVect12,
+                                                 struct MTH3D_tdstVector_ *p_stSphereCenter,
+                                                 MTH_tdxReal xSphereRadius,
+                                                 MTH_tdxReal *p_xT,
+                                                 struct MTH3D_tdstVector_ *p_stHit,
+                                                 struct MTH3D_tdstVector_ *p_stNormal )
+{
+  struct MTH3D_tdstVector_ stVectS1;
+  MTH_tdxReal xA;
+  MTH_tdxReal xB;
+  MTH_tdxReal xC;
+  MTH_tdxReal xT1;
+  MTH_tdxReal xT2;
+  MTH_tdxReal xInvR;
+  MTH_tdxReal xT;
+
+	if ( !INT_fn_bFastRejectIntersectSegmentWithSphere(p_stVertex1, p_stVect12, p_stSphereCenter, xSphereRadius) )
+	{
+		return FALSE;
+	}
+
+  MTH3D_M_vSubVector ( &stVectS1, p_stVertex1, p_stSphereCenter );
+  xA = MTH3D_M_xSqrVector ( p_stVect12 );
+
+	xB = MTH3D_M_xDotProductVector ( p_stVect12, &stVectS1 );
+  xB = MTH_M_xAdd ( xB, xB );
+  xC = MTH_M_xSub ( MTH3D_M_xSqrVector ( &stVectS1 ), MTH_M_xSqr ( xSphereRadius ) );
+
+  switch ( INT_fn_xTrinomeResolution ( xA, xB, xC, &xT1, &xT2 ) )
+  {
+    case INT_C_xTwoSolutions :
+      xT = MTH_M_xMin ( xT1, xT2 );
+      if ( MTH_M_bInUnitEqual ( xT ) )
+      {
+        *p_xT = xT;
+        MTH3D_M_vMulAddVector ( p_stHit, xT, p_stVect12, p_stVertex1 );
+        MTH3D_M_vSubVector ( p_stNormal, p_stHit, p_stSphereCenter );
+
+        xInvR = MTH_M_xInv ( xSphereRadius );
+        MTH3D_M_vMulScalarVector( p_stNormal, xInvR, p_stNormal );
+
+        return TRUE;
+      }
+      else
+      {
+        return FALSE;
+      }
+    break;
+    case INT_C_xOneSolution :
+      if ( MTH_M_bInUnitEqual ( xT1 ) )
+      {
+        *p_xT = xT1;
+        MTH3D_M_vMulAddVector ( p_stHit, xT1, p_stVect12, p_stVertex1 );
+        MTH3D_M_vSubVector ( p_stNormal, p_stHit, p_stSphereCenter );
+
+        xInvR = MTH_M_xInv ( xSphereRadius );
+        MTH3D_M_vMulScalarVector( p_stNormal, xInvR, p_stNormal );
+
+        return TRUE;
+      }
+    break;
+    default :
+    break;
+  }
+
+  return FALSE;
 }
 
 ACP_tdxBool
@@ -559,4 +918,203 @@ INT_fn_bDetectIntersectSegmentWithSphere(struct MTH3D_tdstVector_ *p_stVertexA,
         return FALSE;
 
     return TRUE;
+}
+
+MTH_tdxReal INT_fn_xDistancePointToLine ( struct MTH3D_tdstVector_ *p_stPoint,
+                                          struct MTH3D_tdstVector_ *p_stVertexA,
+                                          struct MTH3D_tdstVector_ *p_stVectAB,
+                                          MTH_tdxReal *p_xT,
+                                          struct MTH3D_tdstVector_ *p_stHit )
+{
+  struct MTH3D_tdstVector_ stVectAP;
+
+  if ( !(MTH3D_M_bIsNullVector ( p_stVectAB )) )
+  {
+    MTH3D_M_vSubVector ( &stVectAP, p_stPoint, p_stVertexA );
+
+    *p_xT = MTH_M_xDiv ( MTH3D_M_xDotProductVector ( p_stVectAB, &stVectAP ), MTH3D_M_xSqrVector ( p_stVectAB ) );
+
+    MTH3D_M_vMulAddVector ( p_stHit, *p_xT, p_stVectAB, p_stVertexA );
+
+  }
+  else
+  {
+    *p_xT = MTH_C_ZERO;
+
+    MTH3D_M_vCopyVector ( p_stHit, p_stVertexA );
+  }
+
+  return MTH3D_M_xVectorGap ( p_stHit, p_stPoint );
+
+}
+
+ACP_tdxBool INT_fn_bIntersectSegmentWithCylinder ( struct MTH3D_tdstVector_ *p_stVertex1,
+                                                   struct MTH3D_tdstVector_ *p_stVect12,
+                                                   struct MTH3D_tdstVector_ *p_stVertexA,
+                                                   struct MTH3D_tdstVector_ *p_stVectAB,
+                                                   MTH_tdxReal xCylinderRadius,
+                                                   MTH_tdxReal *p_xTSegment,
+                                                   struct MTH3D_tdstVector_ *p_stHitSegment,
+                                                   struct MTH3D_tdstVector_ *p_stHitLine )
+{
+	struct MTH3D_tdstVector_ stVectA1;
+	struct MTH3D_tdstVector_ stVectP;
+	struct MTH3D_tdstVector_ stVectQ;
+
+	MTH_tdxReal xTLine;
+	MTH_tdxReal xK;
+	MTH_tdxReal xL;
+	MTH_tdxReal xM;
+
+	MTH_tdxReal xA;
+	MTH_tdxReal xB;
+	MTH_tdxReal xC;
+	MTH_tdxReal xT1;
+	MTH_tdxReal xT2;
+
+	MTH_tdxReal xTmp;
+
+	MTH_tdxReal xMin;
+	MTH_tdxReal xMax;
+	ACP_tdxBool bGreaterZero1, bGreaterZero2;
+
+	MTH3D_M_vAddVector(&stVectP, p_stVertex1, p_stVect12);
+	MTH3D_M_vAddVector(&stVectA1, p_stVertexA, p_stVectAB);
+
+	bGreaterZero1 = MTH_M_bGreaterZero ( p_stVect12->xX );
+	bGreaterZero2 = MTH_M_bGreaterZero ( p_stVectAB->xX );
+
+	xMin = bGreaterZero1 ? p_stVertex1->xX : stVectP.xX;
+
+	xMax = bGreaterZero2 ? stVectA1.xX : p_stVertexA->xX;
+
+	if ( MTH_M_bLess ( MTH_M_xAdd ( xMax, xCylinderRadius ), xMin ) )
+	{
+		return FALSE;
+	}
+
+	xMax = bGreaterZero1 ? stVectP.xX : p_stVertex1->xX;
+
+	xMin = bGreaterZero2 ? p_stVertexA->xX : stVectA1.xX;
+
+	if ( MTH_M_bLess ( xMax, MTH_M_xSub ( xMin, xCylinderRadius ) ) )
+	{
+		return FALSE;
+	}
+
+	bGreaterZero1 = MTH_M_bGreaterZero ( p_stVect12->xY );
+	bGreaterZero2 = MTH_M_bGreaterZero ( p_stVectAB->xY );
+
+	xMin = bGreaterZero1 ? p_stVertex1->xY : stVectP.xY;
+
+	xMax = bGreaterZero2 ? stVectA1.xY : p_stVertexA->xY;
+
+	if ( MTH_M_bLess ( MTH_M_xAdd ( xMax, xCylinderRadius ), xMin ) )
+	{
+		return FALSE;
+	}
+
+	xMax = bGreaterZero1 ? stVectP.xY : p_stVertex1->xY;
+
+	xMin = bGreaterZero2 ? p_stVertexA->xY : stVectA1.xY;
+
+	if ( MTH_M_bLess ( xMax, MTH_M_xSub ( xMin, xCylinderRadius ) ) )
+	{
+		return FALSE;
+	}
+
+	bGreaterZero1 = MTH_M_bGreaterZero ( p_stVect12->xZ );
+	bGreaterZero2 = MTH_M_bGreaterZero ( p_stVectAB->xZ );
+
+	xMin = bGreaterZero1 ? p_stVertex1->xZ : stVectP.xZ;
+
+	xMax = bGreaterZero2 ? stVectA1.xZ : p_stVertexA->xZ;
+
+	if ( MTH_M_bLess ( MTH_M_xAdd ( xMax, xCylinderRadius ), xMin ) )
+	{
+		return FALSE;
+	}
+
+	xMax = bGreaterZero1 ? stVectP.xZ : p_stVertex1->xZ;
+
+	xMin = bGreaterZero2 ? p_stVertexA->xZ : stVectA1.xZ;
+
+	if ( MTH_M_bLess ( xMax, MTH_M_xSub ( xMin, xCylinderRadius ) ) )
+	{
+		return FALSE;
+	}
+
+	MTH3D_M_vSubVector ( &stVectA1, p_stVertex1, p_stVertexA );
+
+	xM = MTH3D_M_xSqrVector ( p_stVectAB );
+	if ( MTH_M_bEqualZero ( xM ) )
+		return FALSE;
+
+	xM = MTH_M_xInv ( xM );
+
+	xK = MTH3D_M_xDotProductVector ( p_stVectAB, p_stVect12 );
+	xL = MTH3D_M_xDotProductVector ( p_stVectAB, &stVectA1 );
+
+	xTmp = MTH_M_xMul ( xK, xM );
+
+	MTH3D_M_vMulScalarVector ( &stVectP, xTmp, p_stVectAB );
+
+	if ( !(MTH3D_M_bEqualVector ( &stVectP, p_stVect12 )) )
+	{
+		MTH3D_M_vSubVector ( &stVectP, &stVectP, p_stVect12 );
+
+		xTmp = MTH_M_xMul ( xL, xM );
+
+		MTH3D_M_vMulScalarVector ( &stVectQ, xTmp, p_stVectAB );
+		MTH3D_M_vSubVector ( &stVectQ, &stVectQ, &stVectA1 );
+
+		xA = MTH3D_M_xSqrVector ( &stVectP );
+		xB = MTH3D_M_xDotProductVector ( &stVectP, &stVectQ );
+		xB = MTH_M_xAdd ( xB, xB );
+		xC = MTH_M_xSub ( MTH3D_M_xSqrVector ( &stVectQ ), MTH_M_xSqr ( xCylinderRadius ) );
+
+		switch ( INT_fn_xTrinomeResolution ( xA, xB, xC, &xT1, &xT2 ) )
+		{
+		case INT_C_xTwoSolutions :
+			*p_xTSegment = MTH_M_xMin ( xT1, xT2 );
+			if ( !(MTH_M_bInUnitEqual ( *p_xTSegment )) )
+			{
+				return FALSE;
+			}
+			break;
+		case INT_C_xNoSolution :
+			return FALSE;
+		case INT_C_xOneSolution :
+			if ( MTH_M_bInUnitEqual ( xT1 ) )
+			{
+				*p_xTSegment = xT1;
+			}
+			else
+				return FALSE;
+			break;
+		default :
+			break;
+		}
+
+		MTH3D_M_vMulAddVector ( p_stHitSegment, *p_xTSegment, p_stVect12, p_stVertex1 );
+
+		xTLine = MTH_M_xAdd ( MTH_M_xMul ( xK, *p_xTSegment ), xL );
+		xTLine = MTH_M_xMul(xTLine, xM);
+
+		if ( MTH_M_bInUnitEqual ( xTLine ) )
+		{
+			MTH3D_M_vMulAddVector ( p_stHitLine, xTLine, p_stVectAB, p_stVertexA );
+
+			return TRUE;
+		}
+		else
+		{
+			return FALSE;
+		}
+	}
+	else
+	{
+		return FALSE;
+	}
+	return FALSE;
 }

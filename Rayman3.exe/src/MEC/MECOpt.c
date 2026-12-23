@@ -407,6 +407,70 @@ void __cdecl MEC_fn_vAdditionnalTranslation ( struct DNM_stDynamics *p_stDynamic
 	MTH3D_M_vAddVector ( p_stTranslation, p_stTranslation, p_stAdditionnalTranslation);
 }
 
+void MEC_fn_vPositionLimit ( struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_* p_stSafePreviousPosition )
+{
+	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
+
+	if (!DNM_M_bDynamicsIsLimit(p_stDynamic)) return;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+	p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
+	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+
+	if (DNM_M_bDynamicsIsLimitX(p_stDynamic))
+	{
+		MTH_tdxReal	xXMin, xXMax, xX;
+		xXMin = MTH_M_xMin ( MTH3D_M_xGetXofVector (p_stPreviousPosition), MTH3D_M_xGetXofVector (p_stCurrentPosition) );
+		xXMax = MTH_M_xMax ( MTH3D_M_xGetXofVector (p_stPreviousPosition), MTH3D_M_xGetXofVector (p_stCurrentPosition) );
+		xX = MTH3D_M_xGetXofVector ( DNM_M_pDynamicsGetLimit(p_stDynamic) );
+
+		if ( MTH_M_bLessEqual(xXMin,xX)  && MTH_M_bLess(xX,xXMax) )
+		{
+			MTH_tdxReal xSafe = MTH3D_M_xGetXofVector(p_stSafePreviousPosition);
+
+			if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+				hCurrentMatrix->eType = MAT_eTransform_Translation;
+			hCurrentMatrix->stTransformMatrix.stCol_3.xX = xSafe;
+		}
+	}
+
+	if (DNM_M_bDynamicsIsLimitY(p_stDynamic))
+	{
+		MTH_tdxReal	xYMin, xYMax, xY;
+		xYMin = MTH_M_xMin ( MTH3D_M_xGetYofVector (p_stPreviousPosition), MTH3D_M_xGetYofVector (p_stCurrentPosition) );
+		xYMax = MTH_M_xMax ( MTH3D_M_xGetYofVector (p_stPreviousPosition), MTH3D_M_xGetYofVector (p_stCurrentPosition) );
+		xY = MTH3D_M_xGetYofVector ( DNM_M_pDynamicsGetLimit(p_stDynamic) );
+
+		if ( MTH_M_bLessEqual (xYMin,xY)  && MTH_M_bLess (xY,xYMax) )
+		{
+			MTH_tdxReal xSafe = MTH3D_M_xGetYofVector(p_stSafePreviousPosition);
+
+			if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+				hCurrentMatrix->eType = MAT_eTransform_Translation;
+			hCurrentMatrix->stTransformMatrix.stCol_3.xY = xSafe;
+		}
+	}
+
+	if (DNM_M_bDynamicsIsLimitZ(p_stDynamic))
+	{
+		MTH_tdxReal	xZMin, xZMax, xZ;
+		xZMin = MTH_M_xMin ( MTH3D_M_xGetZofVector (p_stPreviousPosition), MTH3D_M_xGetZofVector (p_stCurrentPosition) );
+		xZMax = MTH_M_xMax ( MTH3D_M_xGetZofVector (p_stPreviousPosition), MTH3D_M_xGetZofVector (p_stCurrentPosition) );
+		xZ = MTH3D_M_xGetZofVector ( DNM_M_pDynamicsGetLimit(p_stDynamic) );
+
+		if ( MTH_M_bLessEqual(xZMin,xZ)  && MTH_M_bLess(xZ,xZMax) )
+		{
+			MTH_tdxReal xSafe = MTH3D_M_xGetZofVector(p_stSafePreviousPosition);
+
+			if (hCurrentMatrix->eType == MAT_eTransform_Identity)
+				hCurrentMatrix->eType = MAT_eTransform_Translation;
+			hCurrentMatrix->stTransformMatrix.stCol_3.xZ = xSafe;
+		}
+	}
+}
+
 void __cdecl MEC_fn_vSpeedLimit
 (
 	struct DNM_stDynamics *p_stDynamic,

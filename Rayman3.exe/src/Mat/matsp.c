@@ -1,6 +1,6 @@
 #include <stddef.h>
-#include "MTH.h"
 #include "AI.h"
+#include "MTH.h"
 #include "MAT.h"
 #include "GAM.h"
 

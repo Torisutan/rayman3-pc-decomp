@@ -30,5 +30,6 @@ ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_* p_stVer
 #define INT_C_xNoSolution   0
 #define INT_C_xOneSolution  1
 #define INT_C_xTwoSolutions 2
+#define MTH_M_xMulAdd( A, T, B ) ( MTH_M_xAdd(MTH_M_xMul((A),(T)),(B)) )
 
 #endif

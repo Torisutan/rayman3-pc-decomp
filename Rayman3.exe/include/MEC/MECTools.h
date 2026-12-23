@@ -9,7 +9,6 @@
 #include "HDL/GmtHandl.h"
 #include "MEC/MECDef.h"
 #include "MEC/hIdCard.h"
-#include "MTH/MTH_Real.h"
 #include "MTH/MTH_dble.h"
 #include "MTH/MTH_fnop.h"
 #include "MTH/MTH_fopt.h"
@@ -21,6 +20,15 @@ struct DNM_stMecObstacle;
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
+
+enum {
+    DNM_ObsType_Nothing = 0,
+    DNM_ObsType_Scenery = 1,
+    DNM_ObsType_Mobile = 2,
+    DNM_ObsType_DoubleEdge = 4,
+    DNM_ObsType_MobileWall = 9,
+    DNM_Dummy_For_Align = 2147483647,
+} ;
 
 enum {
     DNM_eMIC_Error = -1,
@@ -93,6 +101,15 @@ static __inline ACP_tdxBool MEC_fn_bIsBaseMechanic (struct DNM_stDynamics *p_stD
 
 static __inline ACP_tdxBool MEC_fn_bIsCollide (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)MTH_M_bLess(DNM_M_xObstacleGetRate(o), MTH_C_ZERO); }
+
+static __inline ACP_tdxBool MEC_fn_bIsDoubleEdge (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)((DNM_M_eObstacleGetType(o) & DNM_ObsType_DoubleEdge) == DNM_ObsType_DoubleEdge); }
+
+static __inline ACP_tdxBool MEC_fn_bIsHighEdge (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)(DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity); }
+
+static __inline ACP_tdxBool MEC_fn_bIsLowEdge (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)(DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity); }
 
 static __inline ACP_tdxBool MEC_fn_bIsNullVector (struct MTH3D_tdstVector_ *p_stVector)
 {

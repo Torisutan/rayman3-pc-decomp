@@ -19,6 +19,8 @@
                 ( MTH_M_bGreater((x),(a)) && MTH_M_bLess((x),(b)) )
 #define MTH_M_bInRangeEqual( x, a, b)   \
                 ( MTH_M_bGreaterEqual((x),(a)) && MTH_M_bLessEqual((x),(b)) )
+#define MTH_M_bInUnitEqual( x ) \
+                ( MTH_M_bGreaterEqual((x),MTH_C_ZERO) && MTH_M_bLessEqual((x),MTH_C_ONE))
 #define MTH_M_bIsNull MTH_M_bEqualZero
 #define MTH_M_bIsNullWithEpsilon(A, EPS)                        \
                 (MTH_M_bLess( MTH_M_xAbs(A), (EPS) ))

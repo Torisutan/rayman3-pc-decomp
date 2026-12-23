@@ -1,7 +1,6 @@
 #ifndef __GAM_SOL_H__
 #define __GAM_SOL_H__
 
-#include "AI/AIGame/ConvFild.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 

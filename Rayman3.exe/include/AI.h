@@ -6,13 +6,14 @@
 #include "AI/AIBase/ActConst.h"
 #include "AI/AIBase/Action.h"
 #include "AI/AIBase/VarType.h"
+#include "AI/AIGame/EnumFild.h"
+#include "AI/AIGame/ConvFild.h"
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIGame/EnumVar.h"
 #include "AI/AIBase/Array.h"
 #include "AI/AIBase/CFast.h"
 #include "AI/AIBase/DsgMem.h"
 #include "AI/AIBase/EnumType.h"
-#include "AI/AIGame/EnumFild.h"
 #include "AI/AIBase/Getset.h"
 #include "AI/AIBase/Intell.h"
 #include "AI/AIBase/List.h"
@@ -43,7 +44,6 @@
 #include "AI/AIGame/Cond.h"
 #include "AI/AIGame/ConvAct.h"
 #include "AI/AIGame/ConvCond.h"
-#include "AI/AIGame/ConvFild.h"
 #include "AI/AIGame/ConvFunc.h"
 #include "AI/AIGame/ConvKey.h"
 #include "AI/AIGame/ConvOper.h"
@@ -60,15 +60,6 @@
 struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
-
-enum {
-    DNM_ObsType_Nothing = 0,
-    DNM_ObsType_Scenery = 1,
-    DNM_ObsType_Mobile = 2,
-    DNM_ObsType_DoubleEdge = 4,
-    DNM_ObsType_MobileWall = 9,
-    DNM_Dummy_For_Align = 2147483647,
-} ;
 
 typedef struct { int x, y, z; } IV3;
 

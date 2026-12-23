@@ -2,7 +2,6 @@
 #define __SPO_HIESPOBJ_H__
 
 #include "MAT/matspscl.h"
-#include "MTH/MTH_Real.h"
 #include "SCT/Sector.h"
 #include "SPO/HieConst.h"
 
@@ -46,6 +45,11 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
 
 #define HIE_fn_vInvalidateSuperObject(hSuperObject) {(*hSuperObject)=HIE_C_InvalidSuperObject;}
 
+static __inline ACP_tdxBool HIE_fn_SO_bCheckChildren (struct HIE_tdstSuperObject_ *_hSO)
+{
+	return (ACP_tdxBool)((_hSO->ulFlags & HIE_C_Flag_ulCheckChildren) >> 8);
+}
+
 static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(struct HIE_tdstSuperObject_ *_hSO)
 {
 	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
@@ -54,6 +58,11 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(struct HIE_tdst
 static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(struct HIE_tdstSuperObject_ *_hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulHidden);
+}
+
+static __inline ACP_tdxBool HIE_fn_SO_bIsNotPickable(struct HIE_tdstSuperObject_ *_hSO)
+{
+    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulNotPickable);
 }
 
 static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
@@ -82,6 +91,11 @@ static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(struct HIE_t
 static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
 {
 	return _hElement-_hTab;
+}
+
+static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+		return (HIE_M_xGetSuperObjectMember(_hSprObj, hCollideBoundingVolume));
 }
 
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(struct HIE_tdstSuperObject_ *_hSprObj)

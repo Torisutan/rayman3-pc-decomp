@@ -32,6 +32,7 @@
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
+ACP_tdxBool MEC_fn_bWallNormal (struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
 struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj);
@@ -176,6 +177,11 @@ ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( struct DNM_stDynamics *p_st
 	return FALSE;
 }
 
+ACP_tdxBool MEC_fn_bWallNormal (struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_* p_stNormal)
+{
+	return (ACP_tdxBool)( (p_stNormal->xZ > MEC_fn_xWallLimit(p_stDynamic)) && (p_stNormal->xZ < MEC_fn_xGroundLimit(p_stDynamic)) );
+}
+
 ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal)
 {
 
@@ -265,6 +271,53 @@ void __cdecl MEC_fn_vComputeCollisionTranslation ( long lObstacle, struct DNM_st
 					DNM_M_xObstacleGetTranslation (p_stTmpObstacle)->xY = MTH_M_xMul(p_stMove->xY, MTH_M_xSub(MTH_C_ONE,DNM_M_xObstacleGetRate(p_stTmpObstacle)));
 					DNM_M_xObstacleGetTranslation (p_stTmpObstacle)->xZ = MTH_M_xMul(p_stMove->xZ, MTH_M_xSub(MTH_C_ONE,DNM_M_xObstacleGetRate(p_stTmpObstacle)));
 				}
+		}
+	}
+}
+
+void MEC_fn_vDeleteWallEdge (long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic)
+{
+	long lCounter;
+	long lCounter1;
+	struct DNM_stMecObstacle *p_stTmpObstacle;
+	struct DNM_stMecObstacle *p_stTmpObstacle1;
+	struct MTH3D_tdstVector_ stVector;
+	ACP_tdxBool bRemoveEdge = TRUE;
+
+	for (lCounter=0; lCounter<lObstacle; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle + lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			if (MEC_fn_bWallObstacle(p_stDynamic,p_stTmpObstacle))
+			{
+				if ( MEC_fn_bIsLowEdge(p_stTmpObstacle) )
+				{
+					if (!MEC_fn_bIsDoubleEdge(p_stTmpObstacle))
+					{
+						for (lCounter1=0; lCounter1<lObstacle; lCounter1++)
+						{
+							if (lCounter1!=lCounter)
+							{
+								p_stTmpObstacle1 = p_stObstacle + lCounter1;
+								if (MEC_fn_bIsObstacleValid(p_stTmpObstacle1))
+								{
+									if (MEC_fn_bIsEdge(p_stTmpObstacle1) && MEC_fn_bWallObstacle(p_stDynamic,p_stTmpObstacle1))
+									{
+										MTH3D_M_vSubVector (&stVector,DNM_M_p_stObstacleGetContact(p_stTmpObstacle),DNM_M_p_stObstacleGetContact(p_stTmpObstacle1));
+										if (MEC_fn_bIsNullVector(&stVector))
+											bRemoveEdge = FALSE;
+									}
+								}
+							}
+						}
+
+						if (bRemoveEdge)
+							MEC_fn_vInvalidateObstacle (p_stTmpObstacle);
+					}
+				}
+			}
 		}
 	}
 }
@@ -501,6 +554,55 @@ struct DNM_stMecObstacle * __cdecl MEC_fn_pSelectGround (
 	return p_stGroundObstacle;
 }
 
+ACP_tdxBool MEC_fn_bDetectStep ( struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection )
+{
+	long lCounter;
+	ACP_tdxBool bStep = FALSE;
+	ACP_tdxBool bStepCandidate = FALSE;
+	ACP_tdxBool bFindGround = FALSE;
+	MTH_tdxReal xDotProd;
+	struct MTH3D_tdstVector_ stVector;
+	struct DNM_stMecObstacle *p_stTmpObstacle;
+
+	if (!MEC_fn_bIsEdge(p_stGroundObstacle))
+		return FALSE;
+
+	for (lCounter=0; lCounter<lObstacle; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle+lCounter;
+
+		if (MEC_fn_bIsObstacleValid (p_stTmpObstacle))
+		{
+			if (p_stTmpObstacle==p_stGroundObstacle)
+				bFindGround = TRUE;
+
+			else if (MEC_fn_bWallObstacle(p_stDynamic,p_stTmpObstacle))
+			{
+				MTH3D_M_vSubVector ( &stVector, DNM_M_p_stObstacleGetContact(p_stGroundObstacle), DNM_M_p_stObstacleGetContact(p_stTmpObstacle) );
+				if (MTH3D_M_bIsNullVector(&stVector))
+				{
+					xDotProd = MTH3D_M_xDotProductVector (DNM_M_p_stObstacleGetNorm(p_stTmpObstacle),p_stMoveDirection);
+					if (MTH_M_bLessZero(xDotProd))
+						bStepCandidate=TRUE;
+				}
+			}
+			else if (MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle))
+			{
+				MTH3D_M_vSubVector ( &stVector, DNM_M_p_stObstacleGetContact(p_stGroundObstacle), DNM_M_p_stObstacleGetContact(p_stTmpObstacle) );
+				if (MTH_M_bLess(MTH3D_M_xGetZofVector(&stVector),MTH_M_xConstFloatToReal(0.3f)) && !MTH3D_M_bIsNullVector(&stVector))
+				{
+					if (bStepCandidate && bFindGround)
+					{
+						bStep = TRUE;
+						bStepCandidate = FALSE;
+					}
+				}
+			}
+		}
+	}
+	return bStep;
+}
+
 void __cdecl MEC_fn_vComputeSpeed (struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
 	struct MTH3D_tdstVector_ stSpeed;
@@ -619,6 +721,13 @@ float MEC_fn_vRoundReal(float xReal, float xEpsilon)
     lValue = (long)xValue;
     xReal = (float)lValue;
     return xReal * xEpsilon;
+}
+
+void MEC_fn_vRoundVector (struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEpsilon)
+{
+	MTH3D_M_vSetXofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetXofVector(p_stVector), xEpsilon ) );
+	MTH3D_M_vSetYofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetYofVector(p_stVector), xEpsilon ) );
+	MTH3D_M_vSetZofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetZofVector(p_stVector), xEpsilon ) );
 }
 
 MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )

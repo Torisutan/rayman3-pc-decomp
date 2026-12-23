@@ -29,8 +29,6 @@
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 
-ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxReal _xEpsilon);
-
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
@@ -443,6 +441,19 @@ long CAM_lHaveITakeSThgIntoTheMug(
 		return 1;
 	}
 	return 0;
+}
+
+ACP_tdxBool CAM_fn_bVectorIsNull(struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxReal _xEpsilon)
+{
+	register MTH_tdxReal xX,xY,xZ,xVal;
+
+	xX = MTH_M_xAbs(MTH3D_M_xGetXofVector(_p_stVector));
+	xY = MTH_M_xAbs(MTH3D_M_xGetYofVector(_p_stVector));
+	xZ = MTH_M_xAbs(MTH3D_M_xGetZofVector(_p_stVector));
+
+	xVal = MTH_M_xAdd(xX,MTH_M_xAdd(xY,xZ));
+
+	return (MTH_M_bIsNullWithEpsilon(xVal,_xEpsilon));
 }
 
 char __cdecl MTH_bCompareVectors (struct MTH3D_tdstVector_ *_p_stFirst, struct MTH3D_tdstVector_ *_p_stSecond, MTH_tdxReal _xEpsilon)

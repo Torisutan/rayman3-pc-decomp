@@ -8,6 +8,14 @@
 #include "GMT.h"
 #include "POS.h"
 
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 static float COL_g_xEdgeCoeffForNewComputations;
 
 #define COL_VU_MUL_MATRIX(_vec, _mat) PS2_ASM_UNPORTED()
@@ -55,6 +63,37 @@ __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
         MTH3D_M_vCopyVector(&p_stGV->stSwapDinST0Point, &stCenter);
         p_stGV->bUseEnlargeSphere = 0;
     }
+}
+
+void COL_fn_vEnlargeSphereIfNecessary (struct COL_tdstGVForCollision_ * p_stGV)
+{
+
+    MTH_tdxReal xSqrDistance;
+    MTH_tdxReal xDistance;
+    MTH_tdxReal xNewRadius;
+    struct MTH3D_tdstVector_ stDeplacement;
+
+	p_stGV->xSwapRadius = p_stGV->xDynamicRadius;
+	MTH3D_M_vCopyVector (&p_stGV->stSwapDinST0Point, &p_stGV->stDinST0Point);
+
+    xSqrDistance = MTH3D_M_xSqrVector (&p_stGV->stDinST01Vector);
+
+	if (MTH_M_bLess(xSqrDistance, MTH_M_xConstFloatToReal(0.001f)))
+	{
+		p_stGV->bUseEnlargeSphere = FALSE;
+		return;
+    }
+
+    xDistance  = MTH_M_xSqrt (xSqrDistance);
+
+	xNewRadius = MTH_M_xDiv ( MTH_M_xAdd(xDistance, MTH_M_xMul(p_stGV->xDynamicRadius, MTH_C_2)), MTH_C_2 );
+
+	MTH3D_M_vMulScalarVector (&stDeplacement , MTH_M_xConstFloatToReal(0.5f) , &p_stGV->stDinST01Vector);
+	MTH3D_M_vAddVector (&p_stGV->stDinST0Point , &p_stGV->stDinST0Point , &stDeplacement);
+
+    p_stGV->xDynamicRadius = xNewRadius;
+
+	p_stGV->bUseEnlargeSphere=TRUE;
 }
 
 void __cdecl COL_fn_vUseInitialSphere(struct COL_tdstGVForCollision_ *p_stGV)
