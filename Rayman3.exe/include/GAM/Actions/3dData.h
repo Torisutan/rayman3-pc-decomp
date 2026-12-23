@@ -1,9 +1,11 @@
 #ifndef __GAM_ACTIONS_3DDATA_H__
 #define __GAM_ACTIONS_3DDATA_H__
 
+#include "HMU/Scr/HMU_Public.h"
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
 #include "SCT/Sector.h"
+#include "TMP/Tmp_Ext.h"
 
 struct CINE_tdstCine_;
 struct HIE_tdstSuperObject_;
@@ -96,6 +98,12 @@ static __inline
 void fn_v3dDataAddNextEvent(struct tdst3dData_* h_3dData,char _cNextEvent)
 {
 	h_3dData->ucNextEvent = (unsigned char)((long)(h_3dData->ucNextEvent)+(long)_cNextEvent);
+}
+
+static __inline
+void fn_v3dDataAllocateEventActivation(struct tdst3dData_* h_3dData,unsigned long ulNumber)
+{
+	h_3dData->d_ucEventActivation = ( unsigned char * )TMP_M_p_Malloc(sizeof( unsigned char ) * ulNumber );
 }
 
 static __inline

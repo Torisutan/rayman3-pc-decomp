@@ -306,6 +306,5 @@ void TFMT_vUpdateScaleTable(char* szText)
 
 struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)
 {
-
-    return *(struct tdstAnim3d_**)h_State;
+    return h_State->p_stAnim;
 }

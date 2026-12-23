@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 22.6324,
-"totalCode": "1263284",
-"matchedCode": "273292",
-"matchedCodePercent": 21.6335,
-"totalFunctions": 6021,
-"matchedFunctions": 2216,
-"matchedFunctionsPercent": 36.8045,
+"fuzzyMatchPercent": 22.8981,
+"totalCode": "1263688",
+"matchedCode": "276741",
+"matchedCodePercent": 21.8995,
+"totalFunctions": 6023,
+"matchedFunctions": 2235,
+"matchedFunctionsPercent": 37.1078,
 "completeCode": "0",
 "totalUnits": 198,
 "completeUnits": 198
@@ -3499,13 +3499,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Procedur.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "10322",
-"matchedCode": "10322",
+"totalCode": "11136",
+"matchedCode": "11136",
 "matchedCodePercent": 100.0,
-"totalFunctions": 70,
-"matchedFunctions": 70,
+"totalFunctions": 77,
+"matchedFunctions": 77,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "10322"
+"completeCode": "11136"
 },
 "functions": [
 {
@@ -3533,10 +3533,52 @@
 "address": "4959328"
 },
 {
+"name": "fn_p_stHitPointsProcedure",
+"size": "224",
+"fuzzyMatchPercent": 100.0,
+"address": "4959488"
+},
+{
 "name": "fn_p_stSetHitPoints",
 "size": "82",
 "fuzzyMatchPercent": 100.0,
 "address": "4959712"
+},
+{
+"name": "fn_p_stAddHitPoints",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4959808"
+},
+{
+"name": "fn_p_stSubHitPoints",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4959904"
+},
+{
+"name": "fn_p_stHitPointsMaxProcedure",
+"size": "180",
+"fuzzyMatchPercent": 100.0,
+"address": "4960000"
+},
+{
+"name": "fn_p_stSetHitPointsMax",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4960192"
+},
+{
+"name": "fn_p_stAddHitPointsMax",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4960288"
+},
+{
+"name": "fn_p_stSubHitPointsMax",
+"size": "82",
+"fuzzyMatchPercent": 100.0,
+"address": "4960384"
 },
 {
 "name": "fn_p_stListZDDZDEProcedure",
@@ -5305,13 +5347,13 @@
 "name": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1179",
-"matchedCode": "1179",
+"totalCode": "1508",
+"matchedCode": "1508",
 "matchedCodePercent": 100.0,
-"totalFunctions": 5,
-"matchedFunctions": 5,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1179"
+"completeCode": "1508"
 },
 "functions": [
 {
@@ -5343,6 +5385,18 @@
 "size": "38",
 "fuzzyMatchPercent": 100.0,
 "address": "5626624"
+},
+{
+"name": "FIL_vFillCacheFromFile",
+"size": "192",
+"fuzzyMatchPercent": 100.0,
+"address": "5627296"
+},
+{
+"name": "FIL_fn_vCloseFileInConcatFile",
+"size": "137",
+"fuzzyMatchPercent": 100.0,
+"address": "5627488"
 }
 ]
 },
@@ -8107,13 +8161,13 @@
 "name": "Rayman3.exe/src/GAM/GameEng.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1890",
-"matchedCode": "1890",
+"totalCode": "2534",
+"matchedCode": "2534",
 "matchedCodePercent": 100.0,
-"totalFunctions": 14,
-"matchedFunctions": 14,
+"totalFunctions": 17,
+"matchedFunctions": 17,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1890"
+"completeCode": "2534"
 },
 "functions": [
 {
@@ -8171,6 +8225,12 @@
 "address": "4531792"
 },
 {
+"name": "GAM_vActivateActor",
+"size": "340",
+"fuzzyMatchPercent": 100.0,
+"address": "4531952"
+},
+{
 "name": "FUN_004529f0",
 "size": "54",
 "fuzzyMatchPercent": 100.0,
@@ -8199,6 +8259,18 @@
 "size": "368",
 "fuzzyMatchPercent": 100.0,
 "address": "4532912"
+},
+{
+"name": "GAM_fn_vAddActorsFromNewlyActiveSectors",
+"size": "73",
+"fuzzyMatchPercent": 100.0,
+"address": "4533280"
+},
+{
+"name": "GAM_fn_vAddAlwaysActiveActors",
+"size": "231",
+"fuzzyMatchPercent": 100.0,
+"address": "4533360"
 }
 ]
 },
@@ -9514,15 +9586,21 @@
 "name": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1142",
-"matchedCode": "1142",
+"totalCode": "1497",
+"matchedCode": "1497",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1142"
+"completeCode": "1497"
 },
 "functions": [
+{
+"name": "fn_vInitAllEvents",
+"size": "355",
+"fuzzyMatchPercent": 100.0,
+"address": "4643616"
+},
 {
 "name": "fn_vPlayEventsSinceLastOneNoLoop",
 "size": "392",
@@ -11749,13 +11827,13 @@
 "name": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "248",
-"matchedCode": "248",
+"totalCode": "322",
+"matchedCode": "322",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "248"
+"completeCode": "322"
 },
 "functions": [
 {
@@ -11805,6 +11883,12 @@
 "size": "66",
 "fuzzyMatchPercent": 100.0,
 "address": "4823312"
+},
+{
+"name": "FUN_00499960",
+"size": "74",
+"fuzzyMatchPercent": 100.0,
+"address": "4823392"
 }
 ]
 },
@@ -14773,13 +14857,13 @@
 "name": "Rayman3.exe/src/MMG/cpammg.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "431",
-"matchedCode": "431",
+"totalCode": "1248",
+"matchedCode": "1248",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 11,
+"matchedFunctions": 11,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "431"
+"completeCode": "1248"
 },
 "functions": [
 {
@@ -14795,16 +14879,34 @@
 "address": "4450368"
 },
 {
+"name": "Mmg_fn_vInitSpecificBlock",
+"size": "424",
+"fuzzyMatchPercent": 100.0,
+"address": "4450432"
+},
+{
 "name": "Mmg_fn_vDeleteBlock",
 "size": "37",
 "fuzzyMatchPercent": 100.0,
 "address": "4450864"
 },
 {
+"name": "fn_p_vDynAlloc",
+"size": "182",
+"fuzzyMatchPercent": 100.0,
+"address": "4450912"
+},
+{
 "name": "fn_vDynFree",
 "size": "37",
 "fuzzyMatchPercent": 100.0,
 "address": "4451104"
+},
+{
+"name": "fn_p_vDynRealloc",
+"size": "211",
+"fuzzyMatchPercent": 100.0,
+"address": "4451152"
 },
 {
 "name": "Mmg_fn_p_vGiveTheBeginingAddress",
@@ -16075,13 +16177,13 @@
 "name": "Rayman3.exe/src/Tmr/Timer.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2042",
-"matchedCode": "2042",
+"totalCode": "2302",
+"matchedCode": "2302",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2042"
+"completeCode": "2302"
 },
 "functions": [
 {
@@ -16139,6 +16241,12 @@
 "address": "5831152"
 },
 {
+"name": "TMR_fn_wResetTimer",
+"size": "260",
+"fuzzyMatchPercent": 100.0,
+"address": "5831568"
+},
+{
 "name": "TMR_fn_wGetTimerFrequency",
 "size": "164",
 "fuzzyMatchPercent": 100.0,
@@ -16183,13 +16291,13 @@
 "name": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "202",
-"matchedCode": "202",
+"totalCode": "358",
+"matchedCode": "358",
 "matchedCodePercent": 100.0,
-"totalFunctions": 5,
-"matchedFunctions": 5,
+"totalFunctions": 6,
+"matchedFunctions": 6,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "202"
+"completeCode": "358"
 },
 "functions": [
 {
@@ -16215,6 +16323,12 @@
 "size": "83",
 "fuzzyMatchPercent": 100.0,
 "address": "5220224"
+},
+{
+"name": "VIG_fn_vAddToProgressBar",
+"size": "156",
+"fuzzyMatchPercent": 100.0,
+"address": "5221904"
 },
 {
 "name": "VIG_fn_vFreeVignette",
@@ -16281,11 +16395,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.2747,
-"totalCode": "989992",
+"fuzzyMatchPercent": 1.2786,
+"totalCode": "986947",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 3805,
+"totalFunctions": 3788,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -23948,24 +24062,6 @@
 "address": "4449824"
 },
 {
-"name": "FUN_0043e880",
-"size": "424",
-"fuzzyMatchPercent": 0.0,
-"address": "4450432"
-},
-{
-"name": "FUN_0043ea60",
-"size": "182",
-"fuzzyMatchPercent": 0.0,
-"address": "4450912"
-},
-{
-"name": "FUN_0043eb50",
-"size": "211",
-"fuzzyMatchPercent": 0.0,
-"address": "4451152"
-},
-{
 "name": "FUN_0043ec30",
 "size": "626",
 "fuzzyMatchPercent": 0.0,
@@ -24962,28 +25058,10 @@
 "address": "4529104"
 },
 {
-"name": "FUN_004526f0",
-"size": "340",
-"fuzzyMatchPercent": 0.0,
-"address": "4531952"
-},
-{
 "name": "FUN_00452850",
 "size": "402",
 "fuzzyMatchPercent": 0.0,
 "address": "4532304"
-},
-{
-"name": "FUN_00452c20",
-"size": "73",
-"fuzzyMatchPercent": 0.0,
-"address": "4533280"
-},
-{
-"name": "FUN_00452c70",
-"size": "231",
-"fuzzyMatchPercent": 0.0,
-"address": "4533360"
 },
 {
 "name": "FUN_00452ef0",
@@ -26022,12 +26100,6 @@
 "size": "447",
 "fuzzyMatchPercent": 0.0,
 "address": "4643152"
-},
-{
-"name": "FUN_0046db20",
-"size": "355",
-"fuzzyMatchPercent": 0.0,
-"address": "4643616"
 },
 {
 "name": "FUN_0046dc90",
@@ -28172,12 +28244,6 @@
 "address": "4823232"
 },
 {
-"name": "FUN_00499960",
-"size": "74",
-"fuzzyMatchPercent": 0.0,
-"address": "4823392"
-},
-{
 "name": "FUN_004999b0",
 "size": "42",
 "fuzzyMatchPercent": 0.0,
@@ -29210,36 +29276,6 @@
 "address": "4956944"
 },
 {
-"name": "FUN_004bae40",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4959808"
-},
-{
-"name": "FUN_004baea0",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4959904"
-},
-{
-"name": "FUN_004bafc0",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4960192"
-},
-{
-"name": "FUN_004bb020",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4960288"
-},
-{
-"name": "FUN_004bb080",
-"size": "82",
-"fuzzyMatchPercent": 0.0,
-"address": "4960384"
-},
-{
 "name": "FUN_004bd340",
 "size": "2698",
 "fuzzyMatchPercent": 0.0,
@@ -29640,12 +29676,6 @@
 "size": "605",
 "fuzzyMatchPercent": 0.0,
 "address": "5221296"
-},
-{
-"name": "FUN_004fae10",
-"size": "156",
-"fuzzyMatchPercent": 0.0,
-"address": "5221904"
 },
 {
 "name": "FUN_004faeb0",
@@ -35468,18 +35498,6 @@
 "address": "5626672"
 },
 {
-"name": "FUN_0055dda0",
-"size": "192",
-"fuzzyMatchPercent": 0.0,
-"address": "5627296"
-},
-{
-"name": "FUN_0055de60",
-"size": "137",
-"fuzzyMatchPercent": 0.0,
-"address": "5627488"
-},
-{
 "name": "FUN_0055def0",
 "size": "244",
 "fuzzyMatchPercent": 0.0,
@@ -38292,12 +38310,6 @@
 "size": "184",
 "fuzzyMatchPercent": 0.0,
 "address": "5829472"
-},
-{
-"name": "FUN_0058fb90",
-"size": "260",
-"fuzzyMatchPercent": 0.0,
-"address": "5831568"
 },
 {
 "name": "FUN_0058fda0",

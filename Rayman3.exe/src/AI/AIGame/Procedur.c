@@ -27,6 +27,13 @@
 #include "ERM.h"
 #include "GLI.h"
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+
 struct AI_tdstBatchOrder_ {
     struct {
         struct HIE_tdstSuperObject_* hPersoToMove;
@@ -263,6 +270,36 @@ struct tdstNodeInterpret_* fn_p_stLogWindowProcedure(struct HIE_tdstSuperObject_
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
 }
 
+struct tdstNodeInterpret_ *fn_p_stHitPointsProcedure(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+	struct tdstEngineObject_ *hPerso;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	switch (eProcedureId)
+	{
+	case eProc_SetHitPoints:
+		return fn_p_stSetHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam));
+	case eProc_SetHitPointsInit:
+		hPerso = M_GetSetParam_p_stEngineObjValue(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		fn_vSetHitPointsInit(hPerso, M_GetSetParam_ucValue(&stParam));
+		return p_stTree;
+	case eProc_SetHitPointsToInitValue:
+		fn_vSetHitPointsToInitValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+	case eProc_SetHitPointsToMaxValue:
+		fn_vSetHitPointsToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+	case eProc_AddHitPoints:
+		return fn_p_stAddHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam));
+	case eProc_SubHitPoints:
+		return fn_p_stSubHitPoints(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam));
+	}
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
 {
     struct tdstGetSetParam_ stParam;
@@ -272,6 +309,117 @@ struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_Su
     ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
     fn_vSetHitPoints(p_stObject, ucValue);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPoints(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+	struct tdstGetSetParam_ stParam;
+	unsigned char ucValue;
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+	fn_vAddHitPoints(p_stObject,ucValue);
+
+	return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+	struct tdstGetSetParam_ stParam;
+	unsigned char ucValue;
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+	(void) fn_ucSubHitPoints(p_stObject,ucValue);
+
+	return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stHitPointsMaxProcedure(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(&stParam, E_vt_Perso);
+#endif
+
+	switch(eProcedureId)
+	{
+	case eProc_SetHitPointsMax :
+		return(fn_p_stSetHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eProc_SetHitPointsMaxToInitValue :
+		fn_vSetHitPointsMaxToInitValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+		break;
+
+	case eProc_SetHitPointsMaxToMaxValue :
+		fn_vSetHitPointsMaxToMaxValue(M_GetSetParam_p_stEngineObjValue(&stParam));
+		return p_stTree;
+		break;
+#endif
+
+	case eProc_AddHitPointsMax :
+		return(fn_p_stAddHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eProc_SubHitPointsMax :
+		return(fn_p_stSubHitPointsMax(p_SuperObjPerso, p_stTree, M_GetSetParam_p_stEngineObjValue(&stParam)));
+		break;
+#endif
+
+	default:
+		break;
+	}
+
+	return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+	struct tdstGetSetParam_ stParam;
+	unsigned char ucValue;
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+	fn_vSetHitPointsMax(p_stObject,ucValue);
+	return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+	struct tdstGetSetParam_ stParam;
+	unsigned char ucValue;
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+
+	fn_vAddHitPointsMax(p_stObject,ucValue);
+
+	return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+	struct tdstGetSetParam_ stParam;
+	unsigned char ucValue;
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+
+	(void) fn_ucSubHitPointsMax(p_stObject,ucValue);
+
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stListZDDZDEProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

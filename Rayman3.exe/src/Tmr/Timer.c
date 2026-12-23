@@ -308,6 +308,41 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, struct _stTimerCount *p_s
     return (0);
 }
 
+short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
+{
+    if ( TimerLibOk == 0 )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( wTimerHandle >= C_uwTimerMaxCount )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerType > C_wTimerFrequencyMedium )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidForEventTimer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+
+    a_stTimerTab[wTimerHandle].m_wTimerState = C_wTimerReady;
+
+    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart = 0;
+
+    return (0);
+}
+
 short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
 {
     if ( TimerLibOk == 0 )

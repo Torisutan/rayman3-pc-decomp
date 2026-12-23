@@ -56,6 +56,30 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     FUN_00485110(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
+void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
+{
+    unsigned long ulSpan;
+
+    ulSpan = VIG_g_stActualVignette.ulBarXEnd - VIG_g_stActualVignette.ulBarXStart - 3;
+    if (VIG_g_stActualVignette.ucProgressBarEnabled)
+    {
+        VIG_g_stActualVignette.ulProgressBarAccum += lIncrement;
+        VIG_g_stActualVignette.ulProgressBarCurPos = ulSpan * VIG_g_stActualVignette.ulProgressBarAccum / VIG_g_stActualVignette.ulProgressBarDivisor;
+        if (VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
+        {
+            if (VIG_g_stActualVignette.ulProgressBarCurPos - VIG_g_stActualVignette.ulProgressBarLastPos > ulSpan / 10 / 5)
+                FUN_00402560();
+            FUN_00401180();
+            if (FUN_004012e0())
+            {
+                VIG_fn_vRefreshBarToVignette(VIG_g_stActualVignette.ulProgressBarLastPos, VIG_g_stActualVignette.ulProgressBarCurPos);
+                VIG_fn_vDisplayBarToVignette();
+                VIG_g_stActualVignette.ulProgressBarLastPos = VIG_g_stActualVignette.ulProgressBarCurPos;
+            }
+        }
+    }
+}
+
 void __cdecl VIG_fn_vFreeVignette(void)
 {
     VIG_g_stActualVignette.ucProgressBarEnabled = 0;

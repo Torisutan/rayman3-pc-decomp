@@ -20,36 +20,18 @@
 #include "SND.h"
 
 typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-
 typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
-
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
+
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
+void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
+void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 
 __inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
-}
-
-__inline void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char bIsAnInit)
-{
-    struct tdstEngineObject_* p_stCharacter;
-
-    p_stCharacter = hActor->hLinkedObject.p_stCharacter;
-    if (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 2) ? 1 : 0)) == 1
-        && p_stCharacter->h_StandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
-        && !((!bIsAnInit || (((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)) && p_stCharacter->h_StandardGame->eInitFlagWhenDeadOrTaken >= 2))
-             && ((unsigned char)((p_stCharacter->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
-        && hActor->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)
-    {
-        if (hActor->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
-            HIE_fn_vSuperObjectAddHead((struct HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
-        else
-            HIE_fn_vSuperObjectAddTail((struct HIE_tdstSuperObject_*)gp_stDynamicWorld, hActor);
-        p_stCharacter->h_StandardGame->ucMiscFlags |= 4;
-    }
 }
 
 __inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, char cActivity)
@@ -360,6 +342,34 @@ void fn_vDesinitInactivePerso(void)
     }
 }
 
+void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char _bIsAnInit)
+{
+    struct tdstEngineObject_* p_stCharacter;
+    struct tdstStandardGame_* p_stStandardGame;
+
+    p_stCharacter = hActor->hLinkedObject.p_stCharacter;
+    p_stStandardGame = p_stCharacter->h_StandardGame;
+    if (fn_bf1StandardGameGetIsActivable(p_stStandardGame) == TRUE
+        && p_stStandardGame->ucImportance <= g_stEngineStructure.ucCurrentImportance
+        && !((!_bIsAnInit || (fn_bf1StandardGameGetIsDesactivateAtAll(p_stStandardGame) && p_stStandardGame->eInitFlagWhenDeadOrTaken >= 2)) && fn_bf1StandardGameGetIsDesactivateAtAll(p_stStandardGame))
+        && hActor->hFatherDyn == gp_stInactiveDynamicWorld)
+    {
+        if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hActor, StandardGame)))
+        {
+            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_M_vIsolate(hActor);
+            HIE_M_vAddHead(hWorld, hActor);
+        }
+        else
+        {
+            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_M_vIsolate(hActor);
+            HIE_M_vAddTail(hWorld, hActor);
+        }
+        p_stCharacter->h_StandardGame->ucMiscFlags |= 4;
+    }
+}
+
 void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)
 {
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
@@ -423,5 +433,60 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
                 hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~4;
             }
         }
+    }
+}
+
+void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
+{
+    struct SECT_tdstListOfSOCharacters_* hCharacterList;
+    struct HIE_tdstSuperObject_* hSectorSO;
+
+    for (hSectorSO = SECT_fn_hGetActiveSectorListHead(); hSectorSO != NULL; hSectorSO = SECT_fn_hGetActiveSectorListNext(hSectorSO))
+    {
+        if (SECT_fn_bIsSectorNewlyActive(hSectorSO))
+        {
+            for (hCharacterList = hSectorSO->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacterList != NULL; hCharacterList = hCharacterList->hNextBrotherDyn)
+                GAM_vActivateActor(hCharacterList->hPointerOfCharacter, 1);
+        }
+    }
+}
+
+void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
+{
+    struct HIE_tdstSuperObject_* hFixSPO;
+    char cCounter;
+    unsigned char bNewSector;
+    short xIndex;
+    short xFixIndex;
+    struct tdstAlwaysActiveCharacter_* hCharAlwaysActiveNode;
+    struct HIE_tdstSuperObject_** p_hGenerator;
+    struct HIE_tdstSuperObject_** p_hLastGenerator;
+    struct HIE_tdstSuperObject_* hCharacter;
+
+    cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
+    for (hCharAlwaysActiveNode = fn_hGetFirstAlwaysActiveCharNode(); hCharAlwaysActiveNode != NULL; hCharAlwaysActiveNode = fn_hGetNextAlwaysActiveCharNode(hCharAlwaysActiveNode, 1))
+    {
+        hCharacter = fn_hGetCharacterInAlwaysActiveCharacterNode(hCharAlwaysActiveNode);
+        GAM_vActivateActor(hCharacter, _bIsAnInit);
+    }
+    hCharacter = g_stAlways.d_stAlwaysSuperObject;
+    p_hGenerator = g_stAlways.d_hAlwaysGenerator;
+    p_hLastGenerator = p_hGenerator + g_stAlways.ulMaxNumberOfAlways;
+    for (; p_hGenerator < p_hLastGenerator; p_hGenerator++, hCharacter++)
+    {
+        if (M_GetMSHandle(hCharacter, StandardGame) != NULL)
+        {
+            bNewSector = _bIsAnInit
+                || (M_GetMSHandle(hCharacter, SectInfo) != NULL
+                    && fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter, SectInfo)) != NULL
+                    && fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter, SectInfo))->hLinkedObject.p_stSector->cCounter != cCounter);
+            GAM_vActivateActor(hCharacter, bNewSector);
+        }
+    }
+    xFixIndex = g_xFixIndex;
+    for (xIndex = 0; xIndex < xFixIndex; xIndex++)
+    {
+        hFixSPO = HIE_fn_hGetElementFormFixViewport(xIndex);
+        GAM_vActivateActor(hFixSPO, _bIsAnInit);
     }
 }

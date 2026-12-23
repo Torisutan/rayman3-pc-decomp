@@ -6,7 +6,6 @@
 
 unsigned long gs_lActualRefreshNumberForScolledTextures;
 
-void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
 void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 

@@ -16,13 +16,6 @@
 #include "SPO.h"
 #include "PLD.h"
 
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
-INLINE
-tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
-    { return(h_StdGame->otObjectFamilyType); }
-void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_stSuperObj);
-
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \
@@ -57,6 +50,12 @@ if (h_Dynam != NULL) \
     } \
 } \
 }
+
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+INLINE
+tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
+    { return(h_StdGame->otObjectFamilyType); }
 
 static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
 {

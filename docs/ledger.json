@@ -161,16 +161,34 @@
   "len": 51,
   "status": "EXACT"
  },
+ "0043e880": {
+  "name": "Mmg_fn_vInitSpecificBlock",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 424,
+  "status": "EXACT"
+ },
  "0043ea30": {
   "name": "Mmg_fn_vDeleteBlock",
   "src": "Rayman3.exe/src/MMG/cpammg.c",
   "len": 37,
   "status": "EXACT"
  },
+ "0043ea60": {
+  "name": "fn_p_vDynAlloc",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 182,
+  "status": "EXACT"
+ },
  "0043eb20": {
   "name": "fn_vDynFree",
   "src": "Rayman3.exe/src/MMG/cpammg.c",
   "len": 37,
+  "status": "EXACT"
+ },
+ "0043eb50": {
+  "name": "fn_p_vDynRealloc",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 211,
   "status": "EXACT"
  },
  "0043f720": {
@@ -1397,6 +1415,12 @@
   "len": 159,
   "status": "EXACT"
  },
+ "004526f0": {
+  "name": "GAM_vActivateActor",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 340,
+  "status": "EXACT"
+ },
  "004529f0": {
   "name": "FUN_004529f0",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
@@ -1425,6 +1449,18 @@
   "name": "GAM_fn_vRemoveActorsFromNewlyInactiveSectors",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
   "len": 368,
+  "status": "EXACT"
+ },
+ "00452c20": {
+  "name": "GAM_fn_vAddActorsFromNewlyActiveSectors",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "00452c70": {
+  "name": "GAM_fn_vAddAlwaysActiveActors",
+  "src": "Rayman3.exe/src/GAM/GameEng.c",
+  "len": 231,
   "status": "EXACT"
  },
  "00452d60": {
@@ -4295,6 +4331,12 @@
   "len": 22,
   "status": "EXACT"
  },
+ "0046db20": {
+  "name": "fn_vInitAllEvents",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 355,
+  "status": "EXACT"
+ },
  "0046def0": {
   "name": "fn_vPlayEventsSinceLastOneNoLoop",
   "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
@@ -5283,6 +5325,12 @@
   "name": "GLI_lGetBigestSizeOfTexture",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 66,
+  "status": "EXACT"
+ },
+ "00499960": {
+  "name": "FUN_00499960",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
+  "len": 74,
   "status": "EXACT"
  },
  "0049ad70": {
@@ -6311,8 +6359,50 @@
   "len": 151,
   "status": "EXACT"
  },
+ "004bad00": {
+  "name": "fn_p_stHitPointsProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 224,
+  "status": "EXACT"
+ },
  "004bade0": {
   "name": "fn_p_stSetHitPoints",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004bae40": {
+  "name": "fn_p_stAddHitPoints",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004baea0": {
+  "name": "fn_p_stSubHitPoints",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004baf00": {
+  "name": "fn_p_stHitPointsMaxProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 180,
+  "status": "EXACT"
+ },
+ "004bafc0": {
+  "name": "fn_p_stSetHitPointsMax",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004bb020": {
+  "name": "fn_p_stAddHitPointsMax",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "004bb080": {
+  "name": "fn_p_stSubHitPointsMax",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 82,
   "status": "EXACT"
@@ -9515,6 +9605,12 @@
   "len": 83,
   "status": "EXACT"
  },
+ "004fae10": {
+  "name": "VIG_fn_vAddToProgressBar",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 156,
+  "status": "EXACT"
+ },
  "004fb300": {
   "name": "VIG_fn_vFreeVignette",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
@@ -12437,6 +12533,18 @@
   "len": 38,
   "status": "EXACT"
  },
+ "0055dda0": {
+  "name": "FIL_vFillCacheFromFile",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 192,
+  "status": "EXACT"
+ },
+ "0055de60": {
+  "name": "FIL_fn_vCloseFileInConcatFile",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 137,
+  "status": "EXACT"
+ },
  "0055dff0": {
   "name": "FIL_PC_fn_vAddMatchToFileNameList",
   "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
@@ -13053,6 +13161,12 @@
   "name": "TMR_fn_wReadTimer",
   "src": "Rayman3.exe/src/Tmr/Timer.c",
   "len": 408,
+  "status": "EXACT"
+ },
+ "0058fb90": {
+  "name": "TMR_fn_wResetTimer",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 260,
   "status": "EXACT"
  },
  "0058fca0": {

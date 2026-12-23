@@ -86,3 +86,20 @@ long GLI_lGetBigestSizeOfTexture(void)
     }
     return lBiggest;
 }
+
+long FUN_00499960(unsigned char ucChannel)
+{
+    int  i;
+    long lSize, lBiggest = 0;
+
+    for (i = 0; i < 0x400; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
+        {
+            lSize = GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealWidth * GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealHeight * 8;
+            if (lBiggest < lSize)
+                lBiggest = lSize;
+        }
+    }
+    return lBiggest;
+}

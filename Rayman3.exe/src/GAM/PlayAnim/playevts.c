@@ -13,11 +13,74 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "HMU.h"
+#include "PLD.h"
+#include "TMP.h"
 
-unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
-
-unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+
+unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
+unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
+
+void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned short uwFirstFrame)
+{
+    struct tdst3dData_ *h_3dData;
+    struct tdstState_ *h_State;
+    struct tdstAnim3d_ *p_stAnim;
+    struct tdstEvent_ *p_stEvent;
+    unsigned char i;
+    unsigned char bBTLevel = 0;
+    unsigned char ucMemoryType = 0;
+
+    if (PLD_fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    {
+        ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+        HMU_fn_vSetMemoriesInFixMode();
+        bBTLevel = 1;
+    }
+
+    h_3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    h_State  = fn_h3dDataGetCurrentState(h_3dData);
+    if (h_State == NULL) return;
+    p_stAnim = fn_p_stGetAnimInState(h_State);
+
+    p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFirstFrame, fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+    if (p_stEvent != NULL)
+    {
+
+        fn_v3dDataAllocateEventActivation(h_3dData, p_stAnim->ucNumberOfEvents);
+
+        if (uwFirstFrame)
+        {
+
+            for (i = 0; (i < p_stAnim->ucNumberOfEvents) && (p_stEvent[i].uwFrameNumber < uwFirstFrame); i++);
+
+            fn_v3dDataSetNextEvent(h_3dData, i);
+        }
+
+        else
+        {
+            if (fn_scGetSpeedInState(h_State) > 0)
+                fn_v3dDataSetNextEvent(h_3dData, 0);
+            else
+                fn_v3dDataSetNextEvent(h_3dData, (unsigned char)(p_stAnim->ucNumberOfEvents - 1));
+        }
+
+        for (i = 0; i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+            fn_v3dDataSetEventActivationByIndex(h_3dData, i, GAM_fn_ucGetFirstCallOfEvent(p_stEvent));
+    }
+    if (bBTLevel)
+    {
+        if (ucMemoryType == HMU_fn_ucGetLevelNormalMemoryBlock())
+            HMU_fn_vSetMemoriesInLevelMode();
+        else if (fn_lGetTransitionBloc() != 1)
+            HMU_fn_vSetMemoriesInTransition1Mode();
+        else
+            HMU_fn_vSetMemoriesInTransition2Mode();
+    }
+}
+
+unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 void fn_vPlayEventsSinceLastOneNoLoop( struct HIE_tdstSuperObject_ *p_stSuperObject )
 {
 	struct tdst3dData_* h_3dData;

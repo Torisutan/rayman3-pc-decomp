@@ -7,6 +7,27 @@
 #include "FMN.h"
 #include "HMU.h"
 
+struct FIL_tdstFileInConcatFile_
+{
+    unsigned char bUseConcatFile;
+    unsigned char bUnknown_01;
+    unsigned char bUnknown_02;
+    FILE *p_stFile;
+
+    unsigned long ulFileLength;
+    unsigned long ulUnknown_0C;
+    unsigned long ulUnknown_10;
+    unsigned long ulFileActualSeek;
+    unsigned long ulFileEndSeek;
+    unsigned long ulFileXorCode;
+    unsigned long ulFileCheckSum;
+
+    unsigned long ulCacheSeek;
+    unsigned long ulCacheSize;
+    unsigned long ulCacheCheckSum;
+    unsigned char *p_ucCache;
+};
+
 struct FIL_tdstConcatFileElement_
 {
     char *p_szFileName;
@@ -204,4 +225,62 @@ void __cdecl FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile)
         fn_vDestroyConcatFileHandle(*hConcatFile);
         *hConcatFile = NULL;
     }
+}
+
+unsigned long __cdecl FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+{
+    unsigned long ulBytesRead;
+    unsigned long ulIdx;
+    unsigned long ulOffset = 0;
+
+    if ((hHandleToFile->ulFileActualSeek - hHandleToFile->ulUnknown_0C) & 3)
+    {
+        ulOffset = (hHandleToFile->ulFileActualSeek - hHandleToFile->ulUnknown_0C) & 3;
+        hHandleToFile->ulFileActualSeek -= ulOffset;
+    }
+
+    fseek(hHandleToFile->p_stFile, hHandleToFile->ulFileActualSeek, SEEK_SET);
+
+    if (hHandleToFile->ulCacheSize + hHandleToFile->ulFileActualSeek > hHandleToFile->ulFileEndSeek)
+        ulBytesRead = fread(hHandleToFile->p_ucCache, 1, hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek, hHandleToFile->p_stFile);
+    else
+        ulBytesRead = fread(hHandleToFile->p_ucCache, 1, hHandleToFile->ulCacheSize, hHandleToFile->p_stFile);
+    hHandleToFile->ulFileActualSeek += ulBytesRead;
+    hHandleToFile->ulCacheSeek = ulOffset;
+    hHandleToFile->ulCacheSize = ulBytesRead;
+    hHandleToFile->bUnknown_02 = 0;
+
+    if (hHandleToFile->ulFileXorCode || hHandleToFile->ulFileCheckSum)
+    {
+        for (ulIdx = 0; ulIdx < (ulBytesRead >> 2); ulIdx++)
+        {
+            if (hHandleToFile->ulFileXorCode)
+                ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
+            if (hHandleToFile->ulFileCheckSum)
+                hHandleToFile->ulCacheCheckSum += ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx];
+        }
+    }
+    return ulBytesRead;
+}
+
+void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile)
+{
+
+    if ((*hHandleToFile)->bUnknown_01 &&
+        ((*hHandleToFile)->ulFileEndSeek == (*hHandleToFile)->ulFileActualSeek) &&
+        ((*hHandleToFile)->ulFileCheckSum != 0) &&
+        ((*hHandleToFile)->ulCacheCheckSum != (*hHandleToFile)->ulFileCheckSum)) {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 5,
+                                (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+    }
+
+    if ((*hHandleToFile)->bUseConcatFile == 0) {
+        fclose((*hHandleToFile)->p_stFile);
+    }
+
+    if ((*hHandleToFile)->p_ucCache != NULL)
+        HMU_fn_vFree(&(*hHandleToFile)->p_ucCache, 1);
+    HMU_fn_vFree(hHandleToFile, 1);
+    *hHandleToFile = NULL;
 }

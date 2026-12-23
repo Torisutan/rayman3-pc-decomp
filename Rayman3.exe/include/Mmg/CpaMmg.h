@@ -37,19 +37,37 @@ void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 
+#define C_BlockWithFreeFlag 0
+#define C_BlockWithoutFreeFlag 1
+#define C_FillTheBlockWithCleanKeyFlag 2
 #define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
 #define C_ucFalse (0)
 #define C_ucMmgDefaultChannel (0)
 #define C_ucMmgDefaultGroup (0)
 #define C_ucTrue (0xFF)
 #define C_ulDefaultMaxNbDynamicMalloc (100000)
+#define C_uwAllocSize (4)
+#define C_uwShiftAllocSize (2)
 #define E_ucDynamic (0xFF)
 #define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_csMmg)
 #define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_MmgCriticalSection)
 #define Mmg_MLeaveCriticalSection() LeaveCriticalSection (&g_MmgCriticalSection)
+#define Mmg_M_BigBoundSize(ulSize, ucAlignment) \
+ \
+        \
+				 \
+                if ( (ulSize) & (unsigned long)(ucAlignment-1)) {\
+				 \
+                  \
+                  \
+                (ulSize) = ((ulSize) & (~((unsigned long)(ucAlignment-1)))) + ucAlignment;\
+                }
+#define Mmg_M_InitMmg(ModuleName) Mmg_M_InitMmgV5_1_0(ModuleName, C_ulDefaultMaxNbDynamicMalloc)
+#define Mmg_M_InitMmgV5_1_0(ModuleName, ulMaxNbDynamicMalloc) Mmg_fn_v_InitMmg(g_uc##ModuleName##ModuleId, E_uc##ModuleName##MaxBlocksNb, ulMaxNbDynamicMalloc)
 #define Mmg_M_SetModeAlloc4Ch(ModuleAbreviation, ucNewMode, C_ucMmgDefaultChannel) Mmg_fn_v_SetModeAlloc(g_uc##ModuleAbreviation##ModuleId, ucNewMode, C_ucMmgDefaultChannel)
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 #define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
+#define Mmg_M_UpdateLastErrorWithModuleIdAnducModeReference(ucModuleId, ucMode, uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 #define Mmg_fn_p_vAlloc4Ch(ulSize, ucChannel) fn_p_vGenAlloc((ulSize), (ucChannel))
 #define Mmg_fn_vFree4Ch(p_vMmgBlock, ucChannel) fn_vGenFree (p_vMmgBlock, ucChannel)
 #define __CPAMMG_EXTERN extern

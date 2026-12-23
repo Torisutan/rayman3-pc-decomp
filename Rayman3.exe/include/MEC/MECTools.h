@@ -4,10 +4,13 @@
 #include <stddef.h>
 #include <math.h>
 
+#include "AI/AIGame/CAM_Base.h"
 #include "COL/CollGOCo.h"
+#include "COL/IntersGO.h"
 #include "GAM/Objinit.h"
 #include "HDL/GmtHandl.h"
 #include "MEC/MECDef.h"
+#include "MEC/MecBhv.h"
 #include "MEC/hIdCard.h"
 #include "MTH/MTH_dble.h"
 #include "MTH/MTH_fnop.h"
