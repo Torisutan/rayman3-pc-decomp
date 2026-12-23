@@ -31,6 +31,13 @@
 
 ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxReal _xEpsilon);
 
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
@@ -80,6 +87,35 @@ MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 		xAngle = MTH_M_xNeg(xAngle);
 
 	return (xAngle);
+}
+
+void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (struct MTH3D_tdstVector_ *_p_stShiftingResult, struct MTH3D_tdstVector_ *_p_stLastShifting, MTH_tdxReal _xCutAngleFactor)
+{
+	struct MTH3D_tdstVector_ stTempVector, stTempVector1;
+	struct MTH_stRotation stRotation;
+	MTH_tdxReal xNormShiftingResult, xNormLastShiftingResult;
+
+	if(_xCutAngleFactor == MTH_C_ONE)
+		return;
+
+	xNormShiftingResult = MTH3D_M_xNormVector(_p_stShiftingResult);
+	xNormLastShiftingResult = MTH3D_M_xNormVector(_p_stLastShifting);
+
+	if ((MTH_M_bGreater(xNormShiftingResult, MTH_M_xConstFloatToReal(0.1f))) &&
+	    (MTH_M_bGreater(xNormLastShiftingResult, MTH_M_xConstFloatToReal(0.1f))) &&
+	    (MTH_M_bGreater(_xCutAngleFactor, MTH_C_ZERO)))
+	{
+		MTH3D_M_vDivScalarVector(&stTempVector, _p_stShiftingResult, xNormShiftingResult);
+		MTH3D_M_vDivScalarVector(&stTempVector1, _p_stLastShifting, xNormLastShiftingResult);
+
+		MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector1, &stTempVector);
+
+		stRotation.m_xAngle = MTH_M_xDiv(stRotation.m_xAngle, _xCutAngleFactor);
+		MTH_p_stRotationMulVector(&stRotation, &stTempVector1, &stTempVector);
+		MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+
+		MTH3D_M_vMulScalarVector(_p_stShiftingResult, xNormShiftingResult, &stTempVector);
+	}
 }
 
 void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
@@ -334,6 +370,79 @@ struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 	}
 
 	return _p_stDynamics;
+}
+
+long CAM_lHaveITakeSThgIntoTheMug(
+	struct DNM_stMecObstacle			*_p_stResultObstacle,
+	struct HIE_tdstSuperObject_ *_p_stSupObj,
+	struct MAT_tdstTransformation_	*_p_stStartPosition,
+	struct MAT_tdstTransformation_	*_p_stEndPosition)
+{
+	long lCounter;
+	long lCollision;
+	struct DNM_stMecObstacle *p_stObstacle;
+	struct DNM_stMecObstacle *p_stReturnObstacle = NULL;
+	struct GMT_tdstGameMaterial_* hGameMat;
+	struct GMT_tdstCollideMaterial_* hCollMat;
+	GMT_tdxMask xCollMask;
+	ACP_tdxBool bWater;
+	char bLessDetected = 0;
+	struct MTH3D_tdstVector_ stStartVec, stTempVec;
+
+	POS_fn_vGetTranslationVector(_p_stStartPosition, &stStartVec);
+	POS_fn_vGetTranslationVector(_p_stEndPosition, &stTempVec);
+
+	lCollision = COL_lHaveITakeSThgIntoTheMug ( g_a_stObstacle, _p_stSupObj, _p_stStartPosition, _p_stEndPosition );
+
+	for (lCounter=0; lCounter<lCollision; lCounter++)
+	{
+		bWater = FALSE;
+
+		p_stObstacle = g_a_stObstacle+lCounter;
+
+		hGameMat = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
+		if (GMT_fn_b_ulIsValid(hGameMat))
+		{
+			hCollMat = GMT_fn_hGetCollideMaterial(hGameMat);
+			if (hCollMat != (struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial)
+			{
+				xCollMask = GMT_fn_hGetCollideMaterialIdentifier(hCollMat);
+				bWater = ((xCollMask & 0xC000) != 0);
+			}
+		}
+
+		if (!bWater)
+		{
+			MTH3D_M_vSubVector(&stTempVec, DNM_M_p_stObstacleGetContact(p_stObstacle), &stStartVec);
+			if(MTH_M_bLessEqual(MTH3D_M_xDotProductVector(&stTempVec, DNM_M_p_stObstacleGetNorm(p_stObstacle)), MTH_C_ZERO))
+			{
+				if(MTH_M_bGreaterEqual(DNM_M_xObstacleGetRate(p_stObstacle),MTH_C_ZERO))
+				{
+					if
+					(
+
+						MTH_M_bLessEqual(MTH3D_M_xDotProductVector(DNM_M_pObstacleGetZoneMove(p_stObstacle), DNM_M_p_stObstacleGetNorm(p_stObstacle)), MTH_M_xConstFloatToReal(-0.005f)
+					))
+					{
+						*_p_stResultObstacle = *p_stObstacle;
+						return 1;
+					}
+				}
+				else
+				{
+					bLessDetected = 1;
+					p_stReturnObstacle = p_stObstacle;
+				}
+			}
+		}
+	}
+
+	if(bLessDetected)
+	{
+		*_p_stResultObstacle = *p_stReturnObstacle;
+		return 1;
+	}
+	return 0;
 }
 
 char __cdecl MTH_bCompareVectors (struct MTH3D_tdstVector_ *_p_stFirst, struct MTH3D_tdstVector_ *_p_stSecond, MTH_tdxReal _xEpsilon)

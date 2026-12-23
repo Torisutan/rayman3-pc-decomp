@@ -36,7 +36,6 @@
                 MTH_M_xSqr((VectA)->xZ) )
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 #define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & 0x0008)
 #define C_mode_MUSTGO					2

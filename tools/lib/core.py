@@ -88,6 +88,19 @@ _cs.detail = True
 _X86_OP_REG, _X86_OP_IMM, _X86_OP_MEM = 1, 2, 3
 
 
+# members Rayman 3 renamed (its own records, from the PS2 build's debug info)
+_R3_MEMBERS = [(r"(?<!uDummy)(->|\.)\s*(uParam|uId)\b", r"\1uDummy.\2"), (r"(->\s*)uwForcedFrame\b", r"\1xForcedFrame"),
+               (r"(->\s*)uwCurrentFrame\b", r"\1xCurrentFrame"), (r"(->\s*)sLastFrame\b", r"\1xLastFrame"),
+               (r"(->\s*)hMorphList\b", r"\1hMorphChannelList")]
+
+
+def r3_members(text, volume="Collide"):
+    """A sibling's C with the member names Rayman 3 has; `volume`: which of its two volumes hBoundingVolume is."""
+    for rx, to in _R3_MEMBERS + [(r"((?:->|,)\s*)hBoundingVolume\b", r"\1h%sBoundingVolume" % volume)]:
+        text = re.sub(rx, to, text)
+    return text
+
+
 def normalise(pe, va, code):
     """Compiler-tolerant view of one function.
 

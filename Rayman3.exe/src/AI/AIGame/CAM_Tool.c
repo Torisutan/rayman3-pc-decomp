@@ -32,8 +32,6 @@ typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 #define MTH_M_xDiv( A, B) ((A) / (B))
 
-#define MTH3D_M_bIsNullVector( VectA ) \
-                ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 #define MTH3D_M_xInvNormVector( VectA ) \
                 ( MTH_C_ONE / MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) ) )
 #define MTH3D_M_vNormalizeVector(VectDest, VectA) \

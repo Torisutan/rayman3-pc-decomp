@@ -27,7 +27,6 @@ void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdst
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 
-#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 INLINE void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
 {
 	__asm

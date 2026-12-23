@@ -6,6 +6,8 @@
 
 #include "COL/CollGOCo.h"
 #include "GAM/Objinit.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/MECDef.h"
 #include "MEC/hIdCard.h"
 #include "MTH/MTH_Real.h"
 #include "MTH/MTH_dble.h"
@@ -106,6 +108,19 @@ static __inline ACP_tdxBool MEC_fn_bIsObstacleValid (struct DNM_stMecObstacle *o
 static __inline unsigned char MEC_fn_bIsPlatform(struct DNM_stDynamics *p_stDynamic)
 {
     return (unsigned char)(DNM_M_hDynamicsGetPlatformSO(p_stDynamic) != NULL);
+}
+
+static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
+{
+    register struct GMT_tdstCollideMaterial_* hCollMat;
+    return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)==xTestMask );
+}
+
+static __inline ACP_tdxBool MEC_fn_bIsWater (struct DNM_stMecObstacle *o)
+{
+    return (ACP_tdxBool)(
+           MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL)
+        && MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL));
 }
 
 static __inline

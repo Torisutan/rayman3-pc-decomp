@@ -21,7 +21,6 @@
 #include "PLD.h"
 #include "ago.h"
 
-#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_xSqrVector( VectA)                                              \

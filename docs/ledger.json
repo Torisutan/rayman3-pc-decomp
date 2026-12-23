@@ -1595,6 +1595,36 @@
   "len": 188,
   "status": "EXACT"
  },
+ "00453d90": {
+  "name": "fn_bGetMicroPosition",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 105,
+  "status": "EXACT"
+ },
+ "00453e00": {
+  "name": "fn_rGetMicroCoordinateX",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00453e40": {
+  "name": "fn_rGetMicroCoordinateY",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00453e80": {
+  "name": "fn_rGetMicroCoordinateZ",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "00453ec0": {
+  "name": "fn_bGetMicroVelocity",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 190,
+  "status": "EXACT"
+ },
  "00453f80": {
   "name": "fn_rGetMicroVelocityX",
   "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
@@ -6617,6 +6647,12 @@
   "len": 410,
   "status": "EXACT"
  },
+ "004ce8c0": {
+  "name": "FUN_004ce8c0",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "004ce8e0": {
   "name": "WPG_fn_lGetArcCapabilities",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -6633,6 +6669,12 @@
   "name": "WPG_fn_lGetArcWeight",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 36,
+  "status": "EXACT"
+ },
+ "004ce970": {
+  "name": "WPG_fn_lBuildOrderedPath",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 1019,
   "status": "EXACT"
  },
  "004ced70": {
@@ -7017,6 +7059,12 @@
   "name": "fn_p_stMCFunc",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "004ddc40": {
+  "name": "fn_p_stMonitoringSetVariable",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 165,
   "status": "EXACT"
  },
  "004ddcf0": {
@@ -7907,6 +7955,12 @@
   "len": 58,
   "status": "EXACT"
  },
+ "004e1880": {
+  "name": "fn_p_stListSelect",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 145,
+  "status": "EXACT"
+ },
  "004e1920": {
   "name": "fn_p_stListSort",
   "src": "Rayman3.exe/src/AI/AIBase/List.c",
@@ -8243,6 +8297,12 @@
   "len": 110,
   "status": "EXACT"
  },
+ "004e6210": {
+  "name": "LNK_fn_p_Init",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 578,
+  "status": "EXACT"
+ },
  "004e6460": {
   "name": "LNK_fn_p_SetAgo",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
@@ -8259,6 +8319,12 @@
   "name": "LNK_fn_p_GetNoCutPoints",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
   "len": 81,
+  "status": "EXACT"
+ },
+ "004e6920": {
+  "name": "LNK_fn_p_GetCutPoint",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 257,
   "status": "EXACT"
  },
  "004e6a30": {
@@ -8283,6 +8349,12 @@
   "name": "LNK_fn_SetUnlaunch",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
   "len": 67,
+  "status": "EXACT"
+ },
+ "004e6c10": {
+  "name": "LNK_fn_p_FollowLinkDirection",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 602,
   "status": "EXACT"
  },
  "004e6f50": {
@@ -10949,6 +11021,12 @@
   "len": 618,
   "status": "EXACT"
  },
+ "0050b880": {
+  "name": "DNM_fn_vDynamicsTakeCareOfLastMove",
+  "src": "Rayman3.exe/src/MEC/DNMCame.c",
+  "len": 400,
+  "status": "EXACT"
+ },
  "0050ba10": {
   "name": "DNM_fn_vDynamicsCameraPositionParsing",
   "src": "Rayman3.exe/src/MEC/DNMCame.c",
@@ -10965,6 +11043,12 @@
   "name": "DNM_p_stDynamicsCameraParsing",
   "src": "Rayman3.exe/src/MEC/DNMCame.c",
   "len": 1792,
+  "status": "EXACT"
+ },
+ "0050c3c0": {
+  "name": "CAM_lHaveITakeSThgIntoTheMug",
+  "src": "Rayman3.exe/src/MEC/DNMCame.c",
+  "len": 424,
   "status": "EXACT"
  },
  "0050c5f0": {
@@ -11105,6 +11189,12 @@
   "len": 357,
   "status": "EXACT"
  },
+ "0050f4e0": {
+  "name": "MEC_fn_EdgeAnalysisForCliff",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 1151,
+  "status": "EXACT"
+ },
  "0050f960": {
   "name": "MEC_fn_pSelectGround",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
@@ -11141,6 +11231,12 @@
   "len": 34,
   "status": "EXACT"
  },
+ "00510020": {
+  "name": "MEC_fn_vAdjustSpeed",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 442,
+  "status": "EXACT"
+ },
  "005101e0": {
   "name": "MEC_fn_vRoundReal",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
@@ -11169,6 +11265,12 @@
   "name": "MEC_fn_vDeleteClimbBackFace",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 233,
+  "status": "EXACT"
+ },
+ "005106b0": {
+  "name": "MEC_fn_vDeleteBaseBackFace",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 788,
   "status": "EXACT"
  },
  "005109d0": {
@@ -11241,6 +11343,12 @@
   "name": "MEC_fn_vRepeatMove",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 138,
+  "status": "EXACT"
+ },
+ "00512550": {
+  "name": "MEC_fn_vWallObstacleManagement",
+  "src": "Rayman3.exe/src/MEC/MECBhv.c",
+  "len": 1005,
   "status": "EXACT"
  },
  "00512b50": {

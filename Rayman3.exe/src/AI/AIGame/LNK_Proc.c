@@ -31,7 +31,6 @@
             MTH_M_xSqr((VectA)->xY)                                             \
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
-#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -140,6 +139,7 @@ struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
 void fn_StateConstructor(struct LinkActorType_* p_link);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);
 void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k);
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
@@ -318,6 +318,81 @@ struct tdstNodeInterpret_* LNK_fn_p_InitAll(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* LNK_fn_p_Init(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned short cp;
+    struct HIE_tdstSuperObject_* pRemoteSPOLink;
+    struct tdstGetSetParam_ stValue;
+    unsigned char k;
+    struct LinkActorType_* p_link;
+    struct LinkActorType_* p_RemoteLink;
+
+    p_link = fn_p_NewLink(p_SuperObjPerso);
+    if (p_link)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_link->p_RefFisher = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        p_link->p_RefFish = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        pRemoteSPOLink = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+        if (pRemoteSPOLink && pRemoteSPOLink != p_SuperObjPerso)
+        {
+            p_link->bIsGhost = 1;
+            p_RemoteLink = fn_p_SPO2Link(pRemoteSPOLink);
+            if (p_RemoteLink)
+            {
+                p_link->iLinkID = p_RemoteLink->iLinkID;
+                p_RemoteLink->p_GhostLinkSPO = p_SuperObjPerso;
+            }
+        }
+        else
+        {
+            p_link->bIsGhost = 0;
+        }
+        for (k = 0; k < 3; k++)
+        {
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+            hVisualMaterial[k] = stValue.uDummy.uParam.hVisualMaterial;
+        }
+        p_link->xRay = 0.7f;
+        p_link->ui_CutPointNb = cp = 2;
+        MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+        p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+        MTH3D_M_vCopyVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+        p_link->a_Cutpoint[cp - 1].Position.xZ += 0.05f;
+        p_link->bStraightLink = 0;
+        p_link->xEnergy = 30.0f;
+        p_link->xLaunchSpeed = 100.0f;
+        p_link->xGaugeSpeedFactor = 1.0f;
+        p_link->ui_Material = 1;
+        p_link->ulSendDataPeriod = 166;
+        p_link->ulSendStatusPeriod = 2000;
+        p_link->ulLastSendDataTime = 0;
+        p_link->ulAvailableBand = 0;
+        p_link->ulPrevFrameTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        p_link->ulInitTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        FUN_004e7090(p_link, LS_Launch, 0);
+        for (k = 0; k < 50; k++)
+            MTH3D_M_vNullVector(&p_link->a_Cutpoint[k].prevPosition);
+        MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].prevPosition, &p_link->a_Cutpoint[0].Position);
+        MTH3D_M_vCopyVector(&p_link->a_Cutpoint[cp - 1].prevPosition, &p_link->a_Cutpoint[cp - 1].Position);
+        p_link->ui_BCPTimeWrite = 0;
+        p_link->ui_BCPTimeRead = p_link->bIsGhost ? 1 : 0;
+        p_link->uiLag = 0;
+        p_link->bIsMessageSent = 1;
+        p_stValue->uDummy.uParam.lValue = 1;
+        p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
+    else
+    {
+        p_stValue->uDummy.uParam.lValue = 0;
+        p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -363,6 +438,40 @@ struct tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(struct HIE_tdstSuperObject_* 
     uwNb = p_link ? p_link->ui_CutPointNb : 0;
     p_stValue->uDummy.uParam.ulValue = uwNb;
     p_stValue->eType = (enum tdeVariableType_)6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_p_GetCutPoint(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stValue;
+    unsigned short i;
+    struct LinkActorType_* p_link;
+
+    eFuncId = p_stTree[-1].uDummy.uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    i = stValue.uDummy.uParam.uwValue;
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link)
+    {
+        if (i < p_link->ui_CutPointNb && i >= 0)
+        {
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &p_link->a_Cutpoint[i].Position);
+            p_stValue->eType = E_vt_Vector;
+        }
+        else
+        {
+            MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vNullVector);
+        }
+        p_stValue->eType = E_vt_Vector;
+    }
+    else
+    {
+        MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vNullVector);
+    }
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 
@@ -427,6 +536,64 @@ struct tdstNodeInterpret_* LNK_fn_SetUnlaunch(struct HIE_tdstSuperObject_* p_Sup
     if (p_link) {
         FUN_004e7090(p_link, LS_Unlaunch, 1);
     }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    unsigned char cp;
+    struct MTH3D_tdstVector_ vDirection;
+    float xNorm;
+    float xSpeed;
+    struct tdstGetSetParam_ stValue;
+    struct LinkActorType_* p_link;
+
+    eFuncId = p_stTree[-1].uDummy.uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    MTH3D_M_vSetVectorElements(&vDirection, 0.0f, 0.0f, 0.0f);
+    p_link = fn_p_SPO2Link(p_SuperObjPerso);
+    if (p_link)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        xSpeed = (stValue.eType == E_vt_Float) ? stValue.uDummy.uParam.xValue : (float)stValue.uDummy.uParam.lValue;
+        if (xSpeed <= 0.0f)
+            xSpeed = p_link->xLaunchSpeed;
+        cp = p_link->ui_CutPointNb;
+        if (cp > 1)
+        {
+            MTH3D_M_vSubVector(&vDirection, &p_link->a_Cutpoint[cp - 2].Position, &p_link->a_Cutpoint[cp - 1].Position);
+            xNorm = MTH3D_M_xNormVector(&vDirection);
+            xSpeed = p_link->ulLastFrameDuration > 0 ? xSpeed * p_link->ulLastFrameDuration * 0.001f : 1.0f;
+            if (xNorm > 0.0f)
+            {
+                if (cp == 2)
+                {
+                    struct MTH3D_tdstVector_ vGap;
+
+                    MTH3D_M_vSubVector(&vGap, &p_link->a_Cutpoint[0].Position, &p_link->a_Cutpoint[1].Position);
+                    xNorm = MTH3D_M_xNormVector(&vGap);
+                    if (xNorm < 5.0f)
+                        xNorm = xNorm * (3.5 - xNorm * 0.5f);
+                }
+                xNorm = xSpeed / xNorm;
+                MTH3D_M_vMulScalarVector(&vDirection, xNorm, &vDirection);
+            }
+            else
+            {
+                if (cp > 2)
+                    fn_DeleteCutPoint(p_link, (unsigned char)(cp - 2), (unsigned char)(cp - 2));
+                MTH3D_M_vSetVectorElements(&vDirection, 0.0f, 0.0f, 0.0f);
+            }
+        }
+        else
+        {
+            FUN_004e7090(p_link, LS_Unlaunch, 1);
+        }
+    }
+    MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vDirection);
+    p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }
 

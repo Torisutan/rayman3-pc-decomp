@@ -1,6 +1,8 @@
 #ifndef __MEC_MECBHV_H__
 #define __MEC_MECBHV_H__
 
+#include "acp_base.h"
+
 struct DNM_stDynamics;
 struct DNM_stMecObstacle;
 struct HIE_tdstSuperObject_;
@@ -63,7 +65,7 @@ void MEC_fn_vGiObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE
 void MEC_fn_vGroundGuess(struct DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vGroundObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
 void MEC_fn_vOrient(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
-void MEC_fn_vWallObstacleManagement(struct MTH3D_tdstVector_* pstResultMove, struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* pstMove, struct MTH3D_tdstVector_* pstGroundNormal, struct MTH3D_tdstVector_* pstWallNormal, unsigned char bAngleLimit, float xDT);
+void MEC_fn_vWallObstacleManagement(struct MTH3D_tdstVector_* pstResultMove, struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* pstMove, struct MTH3D_tdstVector_* pstGroundNormal, struct MTH3D_tdstVector_* pstWallNormal, float xDT, ACP_tdxBool bAngleLimit);
 
 __inline float MEC_M_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
 {

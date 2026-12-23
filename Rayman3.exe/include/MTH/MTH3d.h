@@ -163,6 +163,7 @@ __inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDes
 				(MTH_M_bEqual((VectA)->xY, (VectB)->xY)) &&                     \
 				(MTH_M_bEqual((VectA)->xZ, (VectB)->xZ))                        \
         )
+#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 #define MTH3D_M_vAddScalarVector( VectDest, a, VectA)   \
   {                                                     \
     (VectDest)->xX = MTH_M_xAdd((VectA)->xX, (a));      \

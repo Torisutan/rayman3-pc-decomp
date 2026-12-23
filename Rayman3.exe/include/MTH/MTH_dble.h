@@ -28,6 +28,10 @@
 #define MTH_M_xDiv MTH_M_xDivOpt
 #define MTH_M_xInv(A) (  MTH_C_ONE / (A) )
 #define MTH_M_xInvSqrt( A ) (  MTH_C_ONE / MTH_M_xSqrt( A ) )
+#define MTH_M_xMax( A, B)                       \
+                (( (A)>(B) ) ? (A) : (B))
+#define MTH_M_xMin( A, B)                       \
+                (( (A)<(B) ) ? (A) : (B))
 #define MTH_M_xMulSubMul(a, b, c, d)    \
         ((a)*(b) - (c)*(d))
 #define MTH_M_xRadToDeg( X )            \
@@ -40,19 +44,5 @@
 #define MTH_M_xSqrAddSqrAddSqr(a, b, c)                         \
                 (MTH_M_xSqr(a) + MTH_M_xSqr(b) + MTH_M_xSqr(c))
 #define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
-
-__inline float MTH_M_xMax(float _xA, float _xB)
-{
-    float _xResult;
-    _xResult = (_xA > _xB) ? _xA : _xB;
-    return _xResult;
-}
-
-__inline float MTH_M_xMin(float _xA, float _xB)
-{
-    float _xResult;
-    _xResult = (_xA < _xB) ? _xA : _xB;
-    return _xResult;
-}
 
 #endif

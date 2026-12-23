@@ -24,6 +24,11 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 
+void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
+
+struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
+void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
+
 #define C_DISTANCE_X   1
 #define C_DISTANCE_XY  3
 #define C_DISTANCE_XZ  5
@@ -36,16 +41,13 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct 
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
+
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
 	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
 	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
 }
-void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
-
-struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
-void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
 __inline void MTH3D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_* VectDest, struct MTH4D_tdstMatrix_* MatA, struct MTH3D_tdstVector_* VectA)
 {
@@ -968,6 +970,33 @@ struct tdstNodeInterpret_* fn_p_stMCFunc(struct HIE_tdstSuperObject_* p_SuperObj
         break;
     }
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMonitoringSetVariable(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
+    long lChannel;
+    char* szVarName;
+    struct tdstGetSetParam_ stValue;
+    struct AI_tdstMind_* p_stMind;
+    unsigned char ucVarId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    szVarName = fn_szGetStringFromTextOrStringParam(&stValue);
+    if (p_stTree->eType == E_ti_Operator)
+    {
+        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+    }
+    else
+    {
+        p_stResultOwnerPerso = p_SuperObjPerso;
+    }
+    p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+    ucVarId = p_stTree->uDummy.uParam.ucValue;
+    lChannel = fn_wBbDeclareVariable2Monitor((void*)(p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem), 4, szVarName, 1);
+    p_stValue->uDummy.uParam.lValue = lChannel;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree + 1;
 }
 
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

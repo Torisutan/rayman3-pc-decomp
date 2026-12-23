@@ -311,6 +311,31 @@ struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, uns
         return p_List->p_hTabElt[ucPosition];
 }
 
+struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, char b_cInverse, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct HIE_tdstSuperObject_* *p_p_stPerso;
+    struct tdstList_ stWorkList;
+    char b_cCondResult;
+    struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
+    struct tdstGetSetParam_ stParam;
+
+    p_p_stPerso = p_List->p_hTabElt;
+    stWorkList.ucNbElt = 0;
+    while (p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt){
+
+        p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
+        b_cCondResult = (char) stParam.uDummy.uParam.lValue;
+
+        if (b_cCondResult ^ b_cInverse)
+            fn_vPutInList (&stWorkList, *p_p_stPerso);
+
+        p_p_stPerso++;
+    }
+
+    memcpy (p_List, &stWorkList, sizeof (struct tdstList_) + stWorkList.ucNbElt * sizeof(struct HIE_tdstSuperObject_*));
+    return (p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned char ucWantedNbElt, char b_cIncrease, struct tdstNodeInterpret_* p_stTree)
 {
     struct HIE_tdstSuperObject_** p_p_stPerso;
