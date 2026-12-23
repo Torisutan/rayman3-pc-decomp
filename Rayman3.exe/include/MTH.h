@@ -3,8 +3,12 @@
 
 #include "MTH/MTH2d.h"
 #include "MTH/MTH3d.h"
+#include "MTH/MTH3dopt.h"
 #include "MTH/MTH_Real.h"
 #include "MTH/MTH_dble.h"
+#include "MTH/MTH_flt.h"
+#include "MTH/MTH_fnop.h"
+#include "MTH/MTH_fopt.h"
 
 #define R3_MTH_H
 

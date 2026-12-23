@@ -1,0 +1,10 @@
+#ifndef __AI_AIBASE_ACTCONST_H__
+#define __AI_AIBASE_ACTCONST_H__
+
+#define C_ACTION_CHANGE_COMPORT    8
+#define C_ACTION_ENGINE_CONTINUE   0
+#define C_ACTION_ENGINE_STOP	   1
+#define C_ACTION_ENGINE_STOP_RULE  2
+#define C_TREE_FINISHED            16
+
+#endif

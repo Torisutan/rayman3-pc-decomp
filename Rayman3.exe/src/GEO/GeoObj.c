@@ -12,6 +12,20 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
+void GEO_xComputeNormalWeightedBySurf(
+    struct MTH3D_tdstVector_ *p_stPResult,
+    struct MTH3D_tdstVector_ *p_stPA,
+    struct MTH3D_tdstVector_ *p_stPB,
+    struct MTH3D_tdstVector_ *p_stPC)
+{
+    struct MTH3D_tdstVector_ stEdgeAB, stEdgeAC;
+
+    MTH3D_M_vSubVector(&stEdgeAB, p_stPB, p_stPA);
+    MTH3D_M_vSubVector(&stEdgeAC, p_stPC, p_stPA);
+
+    MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
+}
+
 void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stPoint, ACP_tdxIndex xIndexOfPoint)
 {
     hObject->d_stListOfPoints[xIndexOfPoint] = *p_stPoint;
@@ -58,6 +72,16 @@ void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIn
             }
         }
     }
+}
+
+void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
+{
+    ACP_tdxIndex xIndex;
+    if (hObject->xNbParallelBoxes == 0) return;
+    if (hObject->d_stListOfParallelBoxes == NULL)
+        GEO_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes);
+    for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
+        GEO_vComputeObjectParallelBox(hObject, xIndex);
 }
 
 struct GEO_tdstParallelBox_* GEO_hGetParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox)

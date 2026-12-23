@@ -84,6 +84,18 @@ int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tds
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
 
+long __cdecl WPG_fn_lAddWayPoint(struct WP_tdstGraph_* _hGraph, struct WP_tdstWayPoint_* _hWayPoint, long _lTypeOfWP)
+{
+    struct WP_tdstGraphNode_* hNewNode;
+
+    if (_hGraph && _hWayPoint) {
+        hNewNode = WPG_fn_hCreateNode(_hWayPoint, _lTypeOfWP);
+        LST2_M_DynamicAddTail(&_hGraph->m_hListOfNode, hNewNode);
+        return (0);
+    }
+    return (-1);
+}
+
 int WPG_fn_lAddArcToWayPoint(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, int lWeight, unsigned int ulCapability)
 {
     struct WP_tdstGraphNode_* hDstNode;

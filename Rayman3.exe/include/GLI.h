@@ -1,6 +1,7 @@
 #ifndef __GLI_H__
 #define __GLI_H__
 
+#include "GLI/GLI_Defn.h"
 #include "GLI/camera.h"
 #include "GLI/material.h"
 #include "GLI/object.h"

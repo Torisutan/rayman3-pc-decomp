@@ -58,8 +58,9 @@ def list_functions(path):
     return out
 
 
-def extract(path, symbol):
-    data, sections, symbols = _read_coff(path)
+def extract(path, symbol, coff=None):
+    """(bytes, relocations, section) of `symbol`; `coff`: _read_coff(path), when the caller has it already."""
+    data, sections, symbols = coff or _read_coff(path)
     cand = [symbol, "_" + symbol]
     sym = next((s for s in symbols if s["name"] in cand and s["secnum"] > 0), None)
     if sym is None:

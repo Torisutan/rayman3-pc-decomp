@@ -8,38 +8,44 @@ public headers per module with an umbrella header, private headers beside the so
 
 ## Status
 
-**`Rayman3.exe`**: 5904 functions in `.text` (1,238,444 bytes, statically linked C runtime included). **1242 are byte-exact** (8.24% of the code); 169 more compile to the right length but differ.
+**`Rayman3.exe`**: 5904 functions in `.text` (1,238,413 bytes, statically linked C runtime included). **1468 are byte-exact** (10.35% of the code); 142 more compile to the right length but differ.
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
-| AI | 429 | 44,726 |
-| GAM | 428 | 27,278 |
-| Ago | 48 | 6,818 |
-| GEO | 32 | 3,768 |
-| COL | 30 | 3,651 |
-| Ipt | 69 | 3,003 |
+| AI | 474 | 49,440 |
+| GAM | 491 | 34,339 |
+| Ago | 55 | 8,669 |
+| COL | 38 | 6,322 |
+| MEC | 46 | 4,780 |
+| GEO | 37 | 4,211 |
+| Ipt | 70 | 3,041 |
 | HMU | 34 | 2,256 |
-| MEC | 27 | 1,993 |
+| SPO | 32 | 2,130 |
+| GLI | 28 | 1,809 |
+| SCT | 28 | 1,628 |
 | TXT | 18 | 1,573 |
-| SCT | 26 | 1,388 |
-| SPO | 21 | 1,312 |
+| Ino | 12 | 1,276 |
+| FIL | 6 | 1,131 |
 | IPO | 7 | 861 |
 | SAI | 14 | 725 |
+| ISI | 8 | 631 |
+| Erm | 5 | 559 |
 | PLD | 13 | 477 |
 | MOR | 4 | 343 |
+| GMT | 14 | 324 |
 | RND | 4 | 321 |
-| GMT | 13 | 293 |
 | Mat | 3 | 278 |
-| Erm | 2 | 253 |
+| MMG | 6 | 253 |
 | MNC | 5 | 244 |
-| ISI | 6 | 237 |
-| SHW | 3 | 73 |
+| Tmr | 3 | 163 |
+| MTH | 2 | 135 |
+| SHW | 4 | 111 |
 | fmn | 2 | 47 |
-| Tmr | 1 | 43 |
 | DPT | 2 | 40 |
-| rm3 | 1 | 7 |
+| rm3 | 2 | 36 |
+| VIG | 1 | 34 |
 
-_Generated on 2026-12-18._
+_Generated on 2026-12-23._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

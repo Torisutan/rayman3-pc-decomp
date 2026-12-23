@@ -22,6 +22,11 @@
 #include "RND.h"
 #include "VID.h"
 
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+{
+	return _hTab+_lIndex;
+}
+
 struct stSwapInfo_ {
     struct GEO_tdstGeometricObject_ stGeoObjTemp;
     struct GEO_tdstGeometricObject_ stGeoObjTempSHW;
@@ -421,6 +426,13 @@ void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
+void __cdecl PLA_fn_vCreateSupObjHeap(void)
+{
+
+    PLA_g_d_stSupObjHeap = HIE_fn_p_stCreateSuperObjectTab(__PLA_NB_MAX_SUPOBJ__ + 1);
+    g_Randomhandle = 0;
+}
+
 struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
 {
     struct HIE_tdstSuperObject_* p_stSO_Child;
@@ -453,6 +465,34 @@ struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
     p_stSO_Child->ulTypeOfLinkedObject = 1; p_stSO_Child->hLinkedObject.p_stSuperObject = NULL;
 
     return p_stSO_Child;
+}
+
+void __cdecl PLA_fn_vReleaseSuperObjectInHeap(struct HIE_tdstSuperObject_* _hSupObj)
+{
+	long lPos;
+
+#ifdef _DEBUG
+
+
+	if (_hSupObj != HIE_fn_hGetElementFromSuperObjectTab(PLA_g_d_stSupObjHeap,__PLA_LIM_SUPOBJ_ALLOC__))
+	{
+		lPos = HIE_fn_hGetIndexFromSuperObjectTabAndElement(PLA_g_d_stSupObjHeap, _hSupObj);
+		assert(lPos >= 0 && lPos < __PLA_LIM_SUPOBJ_ALLOC__ && PLA_g_a_wStateOfSupObjHeap[lPos] != 0) ;
+		PLA_g_a_wStateOfSupObjHeap[lPos] = 0;
+	}
+
+#else
+
+	if (_hSupObj != HIE_fn_hGetElementFromSuperObjectTab(PLA_g_d_stSupObjHeap,__PLA_NB_MAX_SUPOBJ__))
+	{
+		lPos = HIE_fn_hGetIndexFromSuperObjectTabAndElement(PLA_g_d_stSupObjHeap, _hSupObj);
+
+		PLA_g_a_wStateOfSupObjHeap[lPos] = 0;
+	}
+
+#endif
+
+	PLA_g_ulNbAllocInSupObjHeap--;
 }
 
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj)

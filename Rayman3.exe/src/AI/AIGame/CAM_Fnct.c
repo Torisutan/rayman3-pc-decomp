@@ -7,6 +7,40 @@
 #include "SCT.h"
 #include "AI/AIBase/AIMacros.h"
 
+MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
+(
+    struct tdstCineinfo_       *_hCineInfo,
+    MTH_tdxReal                *_p_xInitialValue,
+    MTH_tdxReal                *_p_xCurrentValue,
+    MTH_tdxReal                *_p_xWorkValue,
+    MTH_tdxReal                *_p_xVisValue,
+    long                        _lCurrentValue
+)
+{
+    MTH_tdxReal         xValue = MTH_C_ZERO;
+
+    if (_lCurrentValue == 1)
+    {
+        if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
+            xValue = *_p_xWorkValue;
+        else
+            xValue = *_p_xCurrentValue;
+    }
+    else if (_lCurrentValue == -1)
+    {
+        xValue = *_p_xInitialValue;
+    }
+    else
+    {
+        if (_hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
+            xValue = *_p_xVisValue;
+        else
+            xValue = *_p_xCurrentValue;
+    }
+
+    return xValue;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int lCurrentValue;

@@ -21,6 +21,18 @@
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
+void HIE_fn_vSetSuperObjectObjectAndType(struct HIE_tdstSuperObject_ *_hSprObj,
+                                         void *_hObj,
+                                         unsigned long _ulType)
+{
+
+    if (_hObj == NULL)
+        _ulType = HIE_C_ulSuperObject;
+
+    HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _ulType);
+    HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);
+}
+
 struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(ACP_tdxIndex xIndex)
 {
     if (xIndex < g_xFixIndex) {
@@ -36,6 +48,37 @@ void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO)
         if (g_xFixIndex < 0x20) {
             gd_hFixSPO[g_xFixIndex] = (int)_hSO;
             g_xFixIndex++;
+        }
+    }
+}
+
+void HIE_fn_SO_vClearSuperimposedFlag(struct HIE_tdstSuperObject_ *_hSO)
+{
+    short xIndex;
+
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) != HIE_C_Flag_ulSuperimposed)
+    {
+        return;
+    }
+
+    _hSO->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
+
+    if (g_xFixIndex == 0)
+    {
+        return;
+    }
+
+    for (xIndex = 0; xIndex < HIE_C_MaxNumberOfSPOInTheFix; xIndex++)
+    {
+        if (gd_hFixSPO[xIndex] == _hSO)
+        {
+            g_xFixIndex--;
+            if (g_xFixIndex != 0)
+            {
+                gd_hFixSPO[xIndex] = gd_hFixSPO[g_xFixIndex];
+            }
+            gd_hFixSPO[g_xFixIndex] = NULL;
+            break;
         }
     }
 }
@@ -91,6 +134,19 @@ void HIE_fn_SO_SwitchSuperImposedTab(int lParam)
     }
 }
 
+void HIE_fn_vSetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj,
+                                      unsigned char _bExcluLight)
+{
+    if (_bExcluLight != 0)
+    {
+        _hSprObj->ulFlags |= HIE_C_Flag_ExcluLight;
+    }
+    else
+    {
+        _hSprObj->ulFlags &= ~HIE_C_Flag_ExcluLight;
+    }
+}
+
 void HIE_fn_vIsolate(struct HIE_tdstSuperObject_* _hSprObj)
 {
     LST2_M_DynamicIsolate(_hSprObj);
@@ -136,11 +192,55 @@ void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue)
         HIE_gs_lCurrentFrame = lValue + 1;
 }
 
+void HIE_fn_vPushMatrix(struct HIE_tdstSuperObject_ *hSprObj)
+{
+    if (HIE_fn_bIsGlobalMatrixValid(hSprObj))
+    {
+        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
+    }
+    else
+    {
+        POS_fn_vMulMatrixMatrix(
+            (struct MAT_tdstTransformation_ *)hSprObj->hGlobalMatrix,
+            (struct MAT_tdstTransformation_ *)HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1],
+            (struct MAT_tdstTransformation_ *)hSprObj->hLocalMatrix);
+        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
+        HIE_fn_vValidateGlobalMatrix(hSprObj);
+    }
+}
+
 void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct MAT_tdstTransformation_ stLocalMatrix;
     MAT_fn_vInvert(&stLocalMatrix, _hSprObj->hFatherDyn->hGlobalMatrix);
     MAT_fn_vCompose(_hSprObj->hLocalMatrix, &stLocalMatrix, _hSprObj->hGlobalMatrix);
+}
+
+void HIE_fn_vChangeFather(struct HIE_tdstSuperObject_ *_hSprObj,
+                          struct HIE_tdstSuperObject_ *_hNewFather,
+                          unsigned char _bAtHead)
+{
+
+    HIE_M_vIsolate(_hSprObj);
+    if (_bAtHead)
+    {
+        HIE_M_vAddHead(_hNewFather, _hSprObj);
+    }
+    else
+    {
+        HIE_M_vAddTail(_hNewFather, _hSprObj);
+    }
+    HIE_fn_vComputeNewRelativeScaleMatrix(_hSprObj);
+}
+
+void HIE_fn_vRefreshHierarchy(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+    struct HIE_tdstSuperObject_ *hChild;
+
+    HIE_fn_vPushMatrix(_hSprObj);
+    for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        HIE_fn_vRefreshHierarchy(hChild);
+    HIE_fn_bPopMatrix();
 }
 
 void HIE_fn_vInvalidateHierarchy(struct HIE_tdstSuperObject_* _hSprObj)

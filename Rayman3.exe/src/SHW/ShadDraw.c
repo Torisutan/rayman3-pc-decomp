@@ -23,6 +23,23 @@ void SHW_fn_vInitShadowCounter(void)
     g_xIndexOfShadow = 0;
 }
 
+MTH_tdxReal SHW_fn_vComputeZofShadowPoint (struct MTH3D_tdstVector_	*_p_stPickedPoint,
+										   struct MTH3D_tdstVector_	*_p_stGlobalNormalOfPickedFace,
+										   MTH_tdxReal		_xInvGlobalNormalxZ,
+										   MTH_tdxReal		_xOffsetX,
+										   MTH_tdxReal		_xOffsetY)
+{
+	return (MTH_M_xSub (_p_stPickedPoint->xZ,
+		MTH_M_xMul(_xInvGlobalNormalxZ,
+			   MTH_M_xAdd(
+				  MTH_M_xMul(_p_stGlobalNormalOfPickedFace->xX, MTH_M_xSub(_xOffsetX, _p_stPickedPoint->xX)),
+				  MTH_M_xMul(_p_stGlobalNormalOfPickedFace->xY, MTH_M_xSub(_xOffsetY, _p_stPickedPoint->xY))
+											 )
+								  )
+						)
+		   );
+}
+
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
 {
     int i;

@@ -156,6 +156,20 @@ struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
     return NULL;
 }
 
+void fn_vRemoveAllMicros()
+{
+   MIC_tdxHandleToMicro hMicro,hNextElement;
+   long lI;
+
+   LST2_M_DynamicForEachMovingElementOf( &g_stIndexMicrosList.hMicrosList,hMicro,hNextElement,lI )
+   {
+      SND_fn_vDestroyMicroSound( hMicro->lIndex );
+      LST2_M_DynamicIsolate( hMicro );
+
+   }
+   LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
+}
+
 int fn_rGetMicroVelocityX(int s32_ObjectId)
 {
     struct _stVector st_Vector;

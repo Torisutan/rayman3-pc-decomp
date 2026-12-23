@@ -4,4 +4,8 @@
 typedef unsigned char ACP_tdxBool;
 typedef signed short ACP_tdxIndex;
 
+#define FALSE   0
+#define INLINE		static __inline
+#define TRUE    1
+
 #endif

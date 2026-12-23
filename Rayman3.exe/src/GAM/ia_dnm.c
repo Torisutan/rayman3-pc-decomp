@@ -16,6 +16,8 @@
 #include "SPO.h"
 #include "PLD.h"
 
+typedef struct tdstDynam_* MS_tdxHandleToDynam;
+
 static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
 {
     int bFlag = 0;
@@ -109,6 +111,38 @@ void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObj
                 MEC_vImposeRelativeRotation(p_stDynamics, p_MthRotationMatrix);
             }
         }
+    }
+}
+
+void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_stSuperObj)
+{
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics *p_stDynamics;
+    void *h_IdentityCard;
+
+    if ((h_Dynam = M_GetMSHandle(p_stSuperObj, Dynam)) == NULL)
+        return;
+    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return;
+
+    h_IdentityCard = fn_h_GetCurrentDNMIdCard(p_stSuperObj);
+
+    if (DNM_M_pDynamicsGetCurrentIdCard(p_stDynamics) != h_IdentityCard)
+        DNM_fn_vChangeIdCard(p_stDynamics, h_IdentityCard);
+
+    if (h_IdentityCard != NULL)
+    {
+        g_a_pfnDynamicFunction[DNM_fn_eIdentityCardGetType(h_IdentityCard)]
+        (
+            p_stDynamics,
+            p_stSuperObj,
+            fn_p_stDynamGetParsingDatas(M_GetMSHandle(p_stSuperObj, Dynam)),
+            h_IdentityCard,
+            M_xGetUsefulDeltaTimeInSeconds(g_stEngineStructure.stEngineTimer)
+        );
+
+        if (DNM_M_bDynamicsIsCollisionReport(p_stDynamics)) DNM_M_ReportStateTranslate(DNM_M_p_stDynamicsGetReport(p_stDynamics));
+        fn_vDynamSetUsedMechanics(h_Dynam, DNM_fn_eIdentityCardGetType(h_IdentityCard));
     }
 }
 

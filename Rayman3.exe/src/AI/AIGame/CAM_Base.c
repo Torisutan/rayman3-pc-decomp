@@ -93,6 +93,36 @@ __inline void CAM_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVect
     MTH3D_M_vSubVector(_d, _a, _b);
 }
 
+void CAM_fn_vComputeReferencePoint(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	if(_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted)
+		_p_stStruct->hCineinfoWork->uwIAFlags |= C_IAFlags_NoAverageMoveTgtPerso;
+
+	CAM_fn_vComputeTargetedPersoPos(_p_stStruct, _p_stStruct->hCineinfoWork->hSuperObjectTargeted,
+			&_p_stStruct->stTargetedPersoPos, &_p_stStruct->stTargetedPersoRealPos);
+
+	if(_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted)
+	{
+		CAM_fn_vComputeTargetedPersoPos(
+			_p_stStruct,
+			_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted,
+			&_p_stStruct->stSecondTargetedPersoPos,
+			&_p_stStruct->stSecondTargetedPersoRealPos);
+
+		MTH3D_M_vLinearInterpolVector(
+			&_p_stStruct->stTargetedPersoPos,
+			&_p_stStruct->stTargetedPersoPos,
+			&_p_stStruct->stSecondTargetedPersoPos,
+			MTH_M_xFloatToReal(_p_stStruct->hCineinfo->xApexRatio));
+		MTH3D_M_vLinearInterpolVector(
+			&_p_stStruct->stTargetedPersoRealPos,
+			&_p_stStruct->stTargetedPersoRealPos,
+			&_p_stStruct->stSecondTargetedPersoRealPos,
+			MTH_M_xFloatToReal(_p_stStruct->hCineinfo->xApexRatio));
+	}
+}
+
 void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     unsigned char ucChannel;
@@ -136,6 +166,42 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
     MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
 }
 
+void CAM_fn_vComputeRealWantedPos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+    struct CAM_tdstUpdateCamera_    stTempStruct;
+
+    stTempStruct = *_p_stStruct;
+
+    if(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
+    {
+        gst_Ideal = *_p_stStruct->hCineinfoVisibility;
+
+        gst_Ideal.xDistMin = _p_stStruct->hCineinfoWork->xDistMin;
+        gst_Ideal.xDistMax = _p_stStruct->hCineinfoWork->xDistMax;
+    }
+    else
+        gst_Ideal = *_p_stStruct->hCineinfoWork;
+
+    gst_Ideal.uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+    stTempStruct.hCineinfoWork = &gst_Ideal;
+    CAM_fn_vComputeMovePosWithDynTheta(&stTempStruct);
+    MTH3D_M_vCopyVector(&_p_stStruct->stRealWantedCameraPos, &stTempStruct.stWantedCameraPos);
+}
+
+void CAM_fn_vTakeCareOfCameraAltitude(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_ *_p_stNewCameraPosition)
+{
+	struct tdstInternalStructurCineinfo_ *pWork = _hCineinfo->hWork;
+	MTH_tdxReal		xZCamera;
+
+	xZCamera = _p_stNewCameraPosition->xZ;
+
+	if (MTH_M_bGreater(xZCamera, _hCineinfo->hWork->xZMax))
+		_p_stNewCameraPosition->xZ = _hCineinfo->hWork->xZMax;
+
+	if (MTH_M_bLess(xZCamera, _hCineinfo->hWork->xZMin))
+		_p_stNewCameraPosition->xZ = _hCineinfo->hWork->xZMin;
+}
+
 void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     CAM_fn_vComputeMovePos(_p_stStruct);
@@ -145,6 +211,19 @@ void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruc
         CAM_fn_cDynChangeTheta(_p_stStruct, &_p_stStruct->stWantedCameraPos)) {
         CAM_fn_vComputeMovePos(_p_stStruct);
     }
+}
+
+MTH_tdxReal CAM_fn_xOppositeAngle(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	MTH_tdxReal		xNewAngle;
+
+	xNewAngle = MTH_M_xMul(CAM_C_xBaseCutAngle, MTH_C_2);
+	if(MTH_M_bGreater(_p_stStruct->xAngleDeltaAlphaCut, MTH_C_ZERO))
+		xNewAngle = MTH_M_xNeg(xNewAngle);
+	xNewAngle = MTH_M_xAdd(_p_stStruct->xAngleAlphaCut, xNewAngle);
+	xNewAngle = CAM_fn_xSetAngleInInterval02Pi(xNewAngle);
+	return xNewAngle;
 }
 
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)

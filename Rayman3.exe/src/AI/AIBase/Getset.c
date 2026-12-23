@@ -3,6 +3,9 @@
 #include "MTH.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+typedef unsigned char (*tdp_fn_cGetFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_ *);
+typedef void (*tdp_fn_vGetTypeFunctionPtr)(struct tdstGetSetParam_ *);
+
 void fn_vSetFieldTypeFloat(struct tdstGetSetParam_* p_stGetSetParam)
 {
     if (p_stGetSetParam->eType != E_vt_Float) {
@@ -100,4 +103,23 @@ unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned cha
     default:
         return 0;
     }
+}
+
+unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+    enum tdeFieldTypeId_ eFieldType=fn_eGetEngineFieldType(eFieldId);
+	tdp_fn_cGetFunctionPtr p_fn_cGetFieldFunction=fn_p_fn_pGetFieldGetFunctionPtr(eFieldId);
+    tdp_fn_vGetTypeFunctionPtr p_fn_vGetFieldTypeFunction=fn_p_fn_pGetFieldTypeGetFunctionPtr(eFieldType);
+    char                  ret                        = C_INVALID_SET;
+
+    M_GetSetParam_Clear(p_stGetSetParam);
+
+    ret = p_fn_cGetFieldFunction(hSuperObjPerso,p_stGetSetParam);
+
+    if (ret == C_VALID_GET)
+    {
+
+        p_fn_vGetFieldTypeFunction(p_stGetSetParam);
+    }
+    return(ret);
 }

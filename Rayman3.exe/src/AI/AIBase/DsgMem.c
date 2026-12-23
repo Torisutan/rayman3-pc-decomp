@@ -7,6 +7,10 @@
 #include "ago.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
+
+typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
+
 #define DSG_VAR_INFO_FIELD(mind, id, field, type) \
     (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))
 
@@ -229,6 +233,13 @@ unsigned char fn_ucGetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struc
     return ret;
 }
 
+unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
+                                     struct AI_tdstMind_ *p_stMind, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+    return (fn_ucGetDsgVarValue((void *)M_GetDsgVarAddr(p_stMind, ucId), ucIndex,
+                                M_GetDsgVarType(p_stMind, ucId), p_stGetSetParam));
+}
+
 unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)pMyVarAddr = p_stGetSetParam->eType == E_vt_Float ? p_stGetSetParam->uDummy.uParam.xValue : (float)p_stGetSetParam->uDummy.uParam.lValue;
@@ -409,4 +420,14 @@ unsigned char fn_ucSetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struc
 
 void fn_vTestUnusedComport(void)
 {
+}
+
+unsigned char __cdecl fn_ucSetDsgVar(unsigned char ucId, unsigned char ucIndex,
+                                     struct AI_tdstMind_ *p_stPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+	enum tdeDsgVarTypeId_ eDsgVarTypeId=M_GetDsgVarType(p_stPerso,ucId);
+	tdp_fn_ucSetDsgVarFunctionPtr p_fn_ucSetDsgVar=fn_p_fn_pGetDsgVarSetFunctionPtr(eDsgVarTypeId);
+    void *pMyVarAddr=(void*) M_GetDsgVarAddr(p_stPerso,ucId);
+
+	return(p_fn_ucSetDsgVar(pMyVarAddr,ucIndex,p_stGetSetParam));
 }

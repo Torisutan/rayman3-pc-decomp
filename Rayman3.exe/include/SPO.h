@@ -1,7 +1,11 @@
 #ifndef __SPO_H__
 #define __SPO_H__
 
+#include "SPO/HieConst.h"
+#include "SPO/HieDef.h"
 #include "SPO/HieDraw.h"
+#include "SPO/HieExt.h"
+#include "SPO/HieMacro.h"
 #include "SPO/HieMtStk.h"
 #include "SPO/HiePick.h"
 #include "SPO/HieSpObj.h"

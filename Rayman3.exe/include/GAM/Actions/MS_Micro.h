@@ -58,4 +58,6 @@ void fn_vMicroInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_
 void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive);
 void fn_vRemoveAllMicros(void);
 
+typedef struct tdstIndexMicros_ *MIC_tdxHandleToMicro;
+
 #endif

@@ -119,4 +119,32 @@ union tduGetSetParamForNode_ {
     struct CINE_tdstCine_* p_stCine;
 };
 
+#define C_INVALID_GET 0
+#define C_INVALID_SET 0
+#define C_VALID_GET   1
+#define M_GetSetParam_ActionReturnValue(n)  M_GetSetParam_lValue(n)
+#define M_GetSetParam_AlphaValue(n)         M_tduGetSetParam_AlphaValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_BlueValue(n)          M_tduGetSetParam_BlueValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_Clear(n)    M_tduGetSetParam_Clear(M_GetSetParam_Param(n));M_GetSetParam_Type(n)=E_vt_None;
+#define M_GetSetParam_GreenValue(n)         M_tduGetSetParam_GreenValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_Param(n)    (&((n)->uDummy.uParam))
+#define M_GetSetParam_RedValue(n)           M_tduGetSetParam_RedValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_Type(n)     ((n)->eType)
+#define M_GetSetParam_lValue(n)             M_tduGetSetParam_lValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_stVectorValue(n)      M_tduGetSetParam_stVectorValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_stVertexValue(n)      M_GetSetParam_stVectorValue(n)
+#define M_tduGetSetParam_AlphaValue(n)    RGBA_Alpha(M_tduGetSetParam_Color(n))
+#define M_tduGetSetParam_BlueValue(n)			RGBA_Blue(M_tduGetSetParam_Color(n))
+#define M_tduGetSetParam_Clear(n)              memset((void*)(n),0,sizeof(*(n)));
+#define M_tduGetSetParam_Color(n)         ((n)->ColorValue)
+#define M_tduGetSetParam_GreenValue(n)    RGBA_Green(M_tduGetSetParam_Color(n))
+#define M_tduGetSetParam_RedValue(n)			RGBA_Red(M_tduGetSetParam_Color(n))
+#define M_tduGetSetParam_lValue(n)				     ((n)->lValue)
+#define M_tduGetSetParam_stVectorValue(n)		   ((n)->stVectorValue)
+#define RGBA_Alpha(n) (RGBA_Component(n).Alpha)
+#define RGBA_Blue(n)  (RGBA_Component(n).Blue)
+#define RGBA_Component(n) ((n).Component)
+#define RGBA_Green(n) (RGBA_Component(n).Green)
+#define RGBA_Red(n)   (RGBA_Component(n).Red)
+
 #endif

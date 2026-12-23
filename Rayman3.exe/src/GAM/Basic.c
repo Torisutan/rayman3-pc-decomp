@@ -34,6 +34,16 @@ static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+long __cdecl fn_lAToI(char *szString)
+{
+
+    if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
+    {
+        M_GameFatalError(E_uwGameAToIBadEntry);
+    }
+    return atoi(szString);
+}
+
 void fn_vInitAndRegisterAllScriptSections(void)
 {
     TXT_fn_vLoadInit();

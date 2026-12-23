@@ -26,6 +26,31 @@
         }                                                                      \
     }
 
+void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
+{
+  if (p_stObject==NULL)
+    M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+  if (MSWAY_M_hGetMSWayFromEngineObject(p_stObject)!=MSWAY_M_hInvalidMsWayHandle)
+    M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+  MSWAY_M_hGetMSWayFromEngineObject(p_stObject) = fn_h_MSWayRealAlloc();
+}
+
+void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
+{
+  struct tdstMSWay_* hMSWay;
+
+  if (p_stObject==NULL)
+    M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+  hMSWay = MSWAY_M_hGetMSWayFromEngineObject(p_stObject);
+  if (hMSWay==MSWAY_M_hInvalidMsWayHandle)
+    M_GameFatalError(E_uwGameMiniStructNull);
+
+  MSWay_fn_vDesinitPath(hMSWay);
+}
+
 void fn_vMSWayInit(struct tdstEngineObject_* p_stObject)
 {
     struct tdstMSWay_* hMSWay;
@@ -43,6 +68,14 @@ void fn_vMSWayInit(struct tdstEngineObject_* p_stObject)
     MSWay_fn_vDesinitPath(hMSWay);
 
     GAM_fn_vPopAllocMode();
+}
+
+void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+{
+    MSWay_fn_vDesinitPath(_p_stObjectDest->h_MSWay);
+
+    memcpy(_p_stObjectDest->h_MSWay, _p_stObjectSrc->h_MSWay, fn_ulMSWaySizeOf());
+    MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
 
 void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay)

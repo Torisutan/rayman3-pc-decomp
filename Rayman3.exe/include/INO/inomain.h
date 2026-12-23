@@ -18,4 +18,10 @@ short INO_fn_wIsConnectedFast(struct stDevice* _hDev);
 int INO_fn_wIsJoyConnected(int JoyNb);
 short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode);
 
+#define INO_C_ucAccessError         (1 << 2)
+#define INO_C_ucAcquired            (1 << 1)
+#define INO_C_ucActivated           (1 << 4)
+#define INO_C_wNbMaxAxis            8
+#define INO_C_wNbMaxDevice          20
+
 #endif

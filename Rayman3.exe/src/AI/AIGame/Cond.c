@@ -43,6 +43,30 @@ static __inline unsigned char fn_bIsTypeOfGMTCollide(struct HIE_tdstSuperObject_
     return fn_bZDMMaterialMatch(p_stDynamReport->m_stGround.hCollidedMaterial, xTestMask);
 }
 
+ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat,
+                                               GMT_tdxMask xTestMask)
+{
+    struct GMT_tdstCollideMaterial_* hCollMat;
+    GMT_tdxMask                    xCollMask;
+
+    if (!GMT_fn_b_ulIsValid(hGameMat))
+        return FALSE;
+    hCollMat = GMT_fn_hGetCollideMaterial(hGameMat);
+    if (hCollMat == (struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial)
+        return FALSE;
+    xCollMask = GMT_fn_hGetCollideMaterialIdentifier(hCollMat);
+    return ((xCollMask & xTestMask) == xTestMask);
+}
+
+ACP_tdxBool __cdecl fn_bIsTypeOfGMT(struct HIE_tdstSuperObject_ *p_SuperObjPerso, GMT_tdxMask xTestMask)
+{
+	struct DNM_stReport *p_stDynamReport;
+
+	if ((p_stDynamReport = fn_pstGetDNMReport(p_SuperObjPerso)) == NULL)
+		return FALSE;
+	return fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
+}
+
 struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     int l1;

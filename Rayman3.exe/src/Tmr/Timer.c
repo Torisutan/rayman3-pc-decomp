@@ -15,3 +15,35 @@ void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsign
         g_xPercent = xPercent;
     }
 }
+
+void __cdecl fn_vAddTimerValues(struct _stTimerCount* stOp1, struct _stTimerCount* stOp2)
+{
+    unsigned long ulTmpValue;
+
+    ulTmpValue = stOp1->m_ulLowPart + stOp2->m_ulLowPart;
+    if ( ulTmpValue < stOp1->m_ulLowPart )
+        stOp1->m_ulHighPart++;
+    stOp1->m_ulLowPart = ulTmpValue;
+
+    stOp1->m_ulHighPart += stOp2->m_ulHighPart;
+}
+
+void fn_vSubTimerValues(struct _stTimerCount* stOp1, struct _stTimerCount* stOp2)
+{
+    if ( stOp1->m_ulHighPart == stOp2->m_ulHighPart )
+    {
+        stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        stOp1->m_ulHighPart = 0;
+    }
+    else
+    {
+        if ( stOp1->m_ulLowPart >= stOp2->m_ulLowPart )
+            stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        else
+        {
+            stOp1->m_ulLowPart += 0xffffffff - stOp2->m_ulLowPart + 1;
+            stOp1->m_ulHighPart--;
+        }
+        stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
+    }
+}

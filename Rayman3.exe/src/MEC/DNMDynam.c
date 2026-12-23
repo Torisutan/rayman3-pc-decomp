@@ -10,6 +10,23 @@
 #include "IPT.h"
 #include "MEC.h"
 
+#include "MEC.h"
+struct DNM_stAdvancedDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
+};
+struct DNM_stBaseDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+};
+struct DNM_stComplexDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
+	struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
+};
+
 struct DNM_stMecBaseIdCard {
     int m_eIdentity;
     unsigned int ulFlags;
@@ -36,6 +53,49 @@ struct DNM_stMecBaseIdCard {
 
 #define MTH3D_M_vDotProduct(_result, _ax, _ay, _az, _bx, _by, _bz) \
     _result = _ax * _bx + _ay * _by + _az * _bz;
+
+void __cdecl DNM_fn_vDynamicsInitDefault(struct DNM_stDynamics *_p_stDynamic)
+{
+    struct DNM_stReport *p_stReport = NULL;
+    unsigned long   ulEndFlags = 0;
+
+    memset(&g_stReport, 0, sizeof(struct DNM_stMecReport));
+
+    _p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = 0;
+    _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= (DNM_C_CollisionReport|DNM_C_Always|0xF);
+    ulEndFlags = _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags;
+
+    if (DNM_M_bDynamicsIsCollisionReport(_p_stDynamic))
+    {
+        p_stReport = DNM_M_p_stDynamicsGetReport(_p_stDynamic);
+        DNM_p_stReportDefaultInit(p_stReport);
+    }
+
+    if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic)) memset ( _p_stDynamic, 0, sizeof(struct DNM_stComplexDynamics) );
+    else if (DNM_M_bDynamicsIsAdvancedSize(_p_stDynamic)) memset ( _p_stDynamic, 0, sizeof(struct DNM_stAdvancedDynamics) );
+    else memset ( _p_stDynamic, 0, sizeof(struct DNM_stBaseDynamics) );
+
+    _p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags = ulEndFlags;
+    if (p_stReport)
+        DNM_M_p_stDynamicsGetReport(_p_stDynamic) = p_stReport;
+
+    DNM_M_vDynamicsSetInit(_p_stDynamic, TRUE);
+
+    DNM_M_vDynamicsSetNbFrame(_p_stDynamic, 1);
+
+    if (DNM_M_bDynamicsIsAdvancedSize(_p_stDynamic))
+    {
+        DNM_M_vDynamicsSetStreamFactor(_p_stDynamic, MTH_C_ONE);
+    }
+
+    if (DNM_M_bDynamicsIsComplexSize(_p_stDynamic))
+    {
+
+        DNM_M_vDynamicsSetPlatformSO(_p_stDynamic, (void *)0);
+    }
+
+    memset(&g_stReport, 0, sizeof(struct DNM_stMecReport));
+}
 
 void DNM_fn_vInitBaseMechanic(struct DNM_stDynamics* p_stDynamic)
 {

@@ -157,4 +157,27 @@ __inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDes
 #define MTH3D_M_vSetYofVector( VectDest, Vy)    { (VectDest)->xY = (Vy); }
 #define MTH3D_M_vSetZofVector( VectDest, Vz)    { (VectDest)->xZ = (Vz); }
 
+#define MTH3D_M_bEqualVector( VectA, VectB)                                     \
+                (                                                               \
+                (MTH_M_bEqual((VectA)->xX, (VectB)->xX)) &&                     \
+				(MTH_M_bEqual((VectA)->xY, (VectB)->xY)) &&                     \
+				(MTH_M_bEqual((VectA)->xZ, (VectB)->xZ))                        \
+        )
+#define MTH3D_M_vAddScalarVector( VectDest, a, VectA)   \
+  {                                                     \
+    (VectDest)->xX = MTH_M_xAdd((VectA)->xX, (a));      \
+    (VectDest)->xY = MTH_M_xAdd((VectA)->xY, (a));      \
+    (VectDest)->xZ = MTH_M_xAdd((VectA)->xZ, (a));      \
+  }
+#define MTH3D_M_vDivScalarVector( VectDest, VectA ,a)		MTH3D_M_vDivScalarVectorASM( VectDest, VectA, a)
+#define MTH3D_M_vMulAddVector( VectDest, x,VectA, VectB )		MTH3D_M_vMulAddVectorASM( VectDest, x,VectA, VectB)
+#define MTH3D_M_vNegVector( VectDest, VectA)		MTH3D_M_vNegVectorASM( VectDest, VectA)
+#define MTH3D_M_vSetBaseKVector( VectDest )     { (VectDest)->xY = (VectDest)->xX = MTH_C_ZERO; (VectDest)->xZ = MTH_C_ONE; }
+#define MTH3D_M_vSubScalarVector( VectDest, a, VectA)   \
+  {                                                     \
+    (VectDest)->xX = MTH_M_xSub((VectA)->xX, (a));      \
+    (VectDest)->xY = MTH_M_xSub((VectA)->xY, (a));      \
+    (VectDest)->xZ = MTH_M_xSub((VectA)->xZ, (a));      \
+  }
+
 #endif

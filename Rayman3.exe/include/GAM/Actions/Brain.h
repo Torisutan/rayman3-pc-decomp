@@ -11,4 +11,6 @@ void fn_vBrainDesinit(struct tdstEngineObject_* p_stObject);
 void fn_vBrainFree(void);
 void fn_vBrainInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 
+#define AI_M_stGetMindOfSuperObj(hSupObj) ((struct AI_tdstMind_ *)fn_p_stBrainGetMind(M_GetMSHandle((hSupObj), Brain)))
+
 #endif

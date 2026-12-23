@@ -7,6 +7,12 @@
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+#define M_ActionTableNbEntries(p_stInt)       (M_TableNbEntries(M_ActionTable(p_stInt)))
+#define M_ActionTable(p_stInt)                ((p_stInt)->p_stActionTable)
+#define M_TableNbEntries(p_stTable)           ((p_stTable)->ucNbEntries)
+
+void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence);
+
 struct tdstTypeEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
 };
@@ -400,6 +406,80 @@ struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperO
     return a_stTypeTable[p_stTree->eType].p_fn_p_stEvalTypePtr(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
+ACP_tdxBool __cdecl fn_bIntelligenceEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
+                                           struct tdstIntelligence_ *p_stIntelligence)
+{
+    ACP_tdxBool   ReturnValue = FALSE;
+    unsigned char ucReturn;
+
+    do
+    {
+
+        bSomethingDone = FALSE;
+        ucReturn = fn_ucIntelligenceRulesEngine(p_SuperObjPerso, p_stIntelligence);
+        if (!M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT))
+        {
+
+            if (M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP) || bSomethingDone)
+                fn_vComputeScheduleInterrupt(p_stIntelligence);
+            else
+
+                ucReturn = fn_ucIntelligenceScheduleEngine(p_SuperObjPerso, p_stIntelligence);
+        }
+        ReturnValue |= bSomethingDone;
+    }
+    while (M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT)
+           && !M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP));
+
+    return ReturnValue;
+}
+
+unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
+                                                    struct tdstIntelligence_ *p_stIntelligence)
+{
+    char                  cNRule;
+    unsigned char         ucIndTabAction;
+    struct tdstGetSetParam_    stValue;
+    unsigned char         ucReturn;
+    struct tdstNodeInterpret_ *p_stTree;
+    char                  cNIntelligenceRule;
+    unsigned char         ucTableNbEntries;
+
+    g_p_stIntelligence = p_stIntelligence;
+    ucIsInSchedule = FALSE;
+
+BeginComport:
+    cNIntelligenceRule = (char)(M_GetNbRules(p_stIntelligence) - 1);
+    ucTableNbEntries   = M_ActionTableNbEntries(p_stIntelligence);
+
+    for (cNRule = 0; cNRule <= cNIntelligenceRule; cNRule++)
+    {
+        g_ucNRule = (unsigned char)(cNRule + 1);
+
+        ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, g_ucNRule);
+        if (ucIndTabAction < ucTableNbEntries)
+            p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
+        else
+            p_stTree = M_GetNodeInterpretN(M_GetRuleN(p_stIntelligence, cNRule), 0);
+
+        p_stTree = fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, &stValue);
+        ucReturn = (unsigned char)M_GetSetParam_ActionReturnValue(&stValue);
+
+        if (M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP))
+            return C_ACTION_ENGINE_STOP;
+
+        if (M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT))
+        {
+            bSomethingDone = FALSE;
+            goto BeginComport;
+        }
+        if (!M_TestActionReturn(ucReturn, C_TREE_FINISHED))
+            return C_ACTION_ENGINE_CONTINUE;
+
+    }
+    return C_ACTION_ENGINE_CONTINUE;
+}
+
 unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence)
 {
     unsigned char ucReturn;
@@ -438,6 +518,20 @@ unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_Sup
     }
 
     return ucReturn;
+}
+
+void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence)
+{
+    unsigned char ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, 0);
+
+    if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
+    {
+
+        M_GetCurrentSchedule(p_stIntelligence) =
+            fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
+
+        fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
+    }
 }
 
 struct tdstNodeInterpret_* fn_p_stEvalCineRef(void* p_stContext, struct tdstNodeInterpret_* p_stTree)

@@ -5,6 +5,15 @@
 #include "IPT.h"
 #include "SPO.h"
 
+#define HIE_M_vUpdateStack()\
+{\
+	g_p_stCurrentMatrix=HIE_g_hCurrentMatrix=HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack-1];\
+}
+#define HIE_M_vUpdateCameraMatrixStack()	\
+{\
+	g_p_stCurrentInCamCoordsMatrix = &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack-1];	\
+}
+
 void HIE_fn_vInitMatrixStack(void)
 {
     HIE_g_lNbMatrixInStack = 0;
@@ -25,6 +34,28 @@ ACP_tdxBool HIE_fn_bLoadIdentity(void)
     return 1;
 }
 
+ACP_tdxBool HIE_fn_bPopMatrix(void)
+{
+	if( HIE_g_lNbMatrixInStack == 0 )
+		return 0;
+
+	HIE_g_lNbMatrixInStack--;
+	HIE_M_vUpdateStack();
+	return 1;
+}
+
+ACP_tdxBool HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix )
+{
+	if( HIE_g_lNbMatrixInStack == HIE_C_lMaxMatrixInStack )
+		return 0;
+
+	HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack] = _hMatrix;
+
+	HIE_g_lNbMatrixInStack++;
+	HIE_M_vUpdateStack();
+	return 1;
+}
+
 ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVpt)
 {
     HIE_g_lNbMatrixInCameraStack = 0;
@@ -32,4 +63,28 @@ ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVp
     HIE_g_lNbMatrixInCameraStack++;
     g_p_stCurrentInCamCoordsMatrix = (int)((unsigned char *)&HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack - 1]);
     return 1;
+}
+
+ACP_tdxBool HIE_fn_bPushOnCameraMatrixStack( GEO_tdxHandleToMatrix _hMatrix )
+{
+	if( !HIE_g_lNbMatrixInCameraStack || HIE_g_lNbMatrixInCameraStack == HIE_C_lMaxMatrixInStack )
+		return 0;
+
+	POS_fn_vMulMatrixMatrix( &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack] , &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack-1]
+																					    ,  (struct MAT_tdstTransformation_ *)_hMatrix );
+	HIE_g_lNbMatrixInCameraStack++;
+	HIE_M_vUpdateCameraMatrixStack();
+
+	return 1;
+}
+
+ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void)
+{
+	if( HIE_g_lNbMatrixInCameraStack == 0 )
+		return 0;
+
+	HIE_g_lNbMatrixInCameraStack--;
+	HIE_M_vUpdateCameraMatrixStack();
+
+	return 1;
 }

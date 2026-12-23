@@ -85,3 +85,15 @@ void GEO_xInitGEOError(void)
         g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
     GLI_vSignalCurrentMemoryChannel(255);
 }
+
+long GEO_lCullingSphereNoMMM(
+    struct GLD_tdstViewportAttributes_ *p_stVpt,
+    struct MTH3D_tdstVector_        *p_stShereCenter,
+    MTH_tdxReal              xRadius,
+    struct MAT_tdstTransformation_ *p_stMatrix,
+    long                     _lCullingresult)
+{
+    return GEO_lMainCullingSphere(
+        p_stVpt, p_stShereCenter, xRadius,
+        HIE_hRetrieveCurrentMatrix(), p_stMatrix, _lCullingresult);
+}

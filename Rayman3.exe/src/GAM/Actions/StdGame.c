@@ -26,6 +26,18 @@ __inline void fn_vStandardGameSetActive(struct tdstStandardGame_* h_StdGame, uns
         h_StdGame->ucMiscFlags &= ~2;
 }
 
+void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_StandardGame!=NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_StandardGame = fn_h_StdGameRealAlloc();
+    fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
+}
+
 void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
@@ -44,6 +56,22 @@ void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTree
     case OTI_LoadSavedGame:
         p_stObject->h_StandardGame->ucMiscFlags &= ~2;
         break;
+    }
+}
+
+void __cdecl fn_vStdGameSavedValueSAI(struct tdstStandardGame_* h_StdGame)
+{
+
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+        SAI_fn_bInsertBoolInTable(&h_StdGame->ucMiscFlags, 1, (SAI_tdeFlags)0x200);
+    }
+}
+
+void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame)
+{
+
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+        SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
     }
 }
 

@@ -87,8 +87,41 @@ __inline float MEC_M_xSqrt(float _xA)
     return _xResult;
 }
 
+void __cdecl MEC_fn_vAddStream (
+	struct DNM_stDynamics *p_stDynamic,
+	MTH_tdxReal xDT,
+	ACP_tdxBool bSlide
+)
+{
+	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	struct MTH3D_tdstVector_ *p_stCurrentPosition;
+	struct MTH3D_tdstVector_ stTranslation;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+
+	MEC_fn_vComputeStream ( &stTranslation, p_stDynamic, xDT, bSlide);
+
+	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	MTH3D_M_vAddVector ( p_stCurrentPosition, p_stCurrentPosition, &stTranslation );
+	(void)hPreviousMatrix;
+}
+
 void MEC_fn_vImposeRotation(struct DNM_stDynamics* p_stDynamic)
 {
     MAT_fn_vSetRotationMatrix(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix,
                               &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
+}
+
+void __cdecl MEC_fn_vAdditionnalTranslation ( struct DNM_stDynamics *p_stDynamic )
+{
+	struct MAT_tdstTransformation_* hCurrentMatrix;
+	struct MTH3D_tdstVector_ *p_stTranslation;
+	struct MTH3D_tdstVector_* p_stAdditionnalTranslation;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	p_stAdditionnalTranslation = DNM_M_pDynamicsGetAddTranslation (p_stDynamic);
+
+	p_stTranslation = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	MTH3D_M_vAddVector ( p_stTranslation, p_stTranslation, p_stAdditionnalTranslation);
 }

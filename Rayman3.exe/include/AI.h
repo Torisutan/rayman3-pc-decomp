@@ -3,6 +3,7 @@
 
 #include "AI/AIBase/AI_Proto.h"
 #include "AI/AIBase/AI_Struc.h"
+#include "AI/AIBase/ActConst.h"
 #include "AI/AIBase/VarType.h"
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIBase/ActTable.h"

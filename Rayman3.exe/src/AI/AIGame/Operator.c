@@ -18,6 +18,119 @@
 #include "AI/AIBase/AIMacros.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+typedef struct tdstBrain_* MS_tdxHandleToBrain;
+static __inline
+struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_* h_Brain)
+{
+	return(h_Brain->p_stMind);
+}
+#define ACTIVE_EDITOR
+typedef enum e_uwAIErrNumber_{
+	E_uwAIFatalErr = 0,
+#ifdef __FATAL_ERR_AI__
+		E_uwAIFatalNotAFatalError,
+		E_uwAIFatalTooMuchCond,
+		E_uwAIFatalTooMuchAction,
+		E_uwAIFatalTooMuchParamCond,
+		E_uwAIFatalTooMuchParamAction,
+		E_uwAIFatalNoEltInStackCond,
+		E_uwAIFatalTooMuchEltInStackCond,
+		E_uwAIFatalWrongParamCond,
+		E_uwAIFatalWrongParamAction,
+		E_uwAIFatalNotValidField,
+		E_uwAIFatalInvalidAction,
+		E_uwAIFatalFailedAllocationMem,
+		E_uwAIFatalWrongTypeVar,
+		E_uwAIFatalPersoListFull,
+		E_uwAIFatalPbPersoListInsert,
+		E_uwAIFatalPbDeleteInPersoList,
+		E_uwAIFatalUnknownFieldName,
+		E_uwAIFatalUnknownFunc,
+		E_uwAIFatalUnknownProcedure,
+		E_uwAIFatalUnknownCond,
+		E_uwAIFatalNotValidPriority,
+		E_uwAIFatalUnknownKeyWord,
+		E_uwAIFatalTooMuchNode,
+		E_uwAIActionTableTooSmall,
+		E_uwAIBadLeftInAffectation,
+		E_uwAIFatalBadComportNumber,
+		E_uwAIFatalBadNodeNumber,
+		E_uwAIFatalBadRuleNumber,
+		E_uwAIFatalNodeNotInRule,
+		E_uwAIFatalRuleNotInComport,
+		E_uwAIFatalComportNotInIntelligence,
+		E_uwAIFatalCantFindPerso,
+		E_uwAIFatalUnknownNode,
+		E_uwAIFatalInvalidAccessToField,
+		E_uwAIFatalInvalidAccessToDsgVar,
+		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
+		E_uwAIFatalNotAGoodAction,
+		E_uwAIFatalWrongTypeParamAction,
+		E_uwAIFatalNotValidFunction,
+		E_uwAIFatalNotValidProcedure,
+		E_uwAIFatalNotValidDsgVarId,
+		E_uwAIFatalNotValidOperator,
+		E_uwAIFatalNotValidCondition,
+		E_uwAIFatalUnknownOperator,
+		E_uwAIFatalInvalidParameter,
+		E_uwAIFatalInvalidWPValue,
+		E_uwAIFatalArrayAlreadyFull,
+		E_uwAIFatalArrayEmpty,
+		E_uwAIFatalAssertionFailure,
+		E_uwAIFatalTypeLinkInvalid,
+		E_uwAIFatalDynTypeLinkInvalid,
+		E_uwAIFatalWayPositionInvalid,
+		E_uwAIFatalWayFirstLinkMustBeLine,
+		E_uwAIFatalNullVectorNotAllowed,
+		E_uwAIFatalBadEntryAIModel,
+		E_uwAIWrongOperatorInLeftAffect,
+		E_uwAIDivisionByZero,
+		E_uwAIFatalUnknown_42,
+		E_uwAIFatalNoDynamics,
+		E_uwAIFatalUnknownButton,
+		E_uwAIFatalReferenceNotLoaded,
+		E_uwAIFatalScriptError,
+		E_uwAIFatalNotMSCamera,
+		E_uwAIFatalInvalidUseOfUltraOperator,
+		E_uwAIFatalInvalidModelCast,
+		E_uwAIFatalInvalidDsgvarSaveType,
+#endif
+		E_uwAIStartOfWarning,
+#ifdef __WARNING_ERR_AI__
+		E_uwAIWarningCanNotFree,
+		E_uwAIWarningTruncateAffectation,
+		E_uwAIWarningBadType,
+		E_uwAIWarningChangeToCurrentComport,
+        E_uwAIWarningCycleComport,
+		E_uwAIWarningArrayCyclingComportTooSmall,
+		E_uwAIWarningExecuteActionInt,
+		E_uwAIWarningComportOfAnotherPerso,
+	    E_uwAIDebugDynamicAllocation,
+		E_uwAIWarningScriptError,
+		E_uwAIWarningEngineGoto,
+		E_uwAIWarningChannelNotControlled,
+#if defined(ACTIVE_EDITOR)
+		E_uwAIWarningUnknownCond,
+		E_uwAIWarningUnknownFieldName,
+		E_uwAIWarningUnknownOperator,
+		E_uwAIWarningUnknownFunc,
+	    E_uwAIWarningUnknownProcedure,
+		E_uwAIWarningUnknownKeyWord,
+		E_uwAIWarningInvalidAction,
+		E_uwAIWarningUnknownNode,
+		E_uwAIWarningReferenceNotLoaded,
+		E_uwAIWarningWrongParamAction,
+		E_uwAIWarningInvalidUseOfUltraOperator,
+		E_uwAIWarningWrongTypeVar,
+#endif
+#endif
+		E_uwAIErrNumber
+} e_uwAIErrNumber;
+#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
+#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
+void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+
 __inline float MTH_xAbsInPlace(float xValue)
 {
     xValue = (float)fabs((double)(xValue));
@@ -30,6 +143,37 @@ struct tdstNodeInterpret_* fn_p_stOperatorGetPerso(struct HIE_tdstSuperObject_* 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_ *)&stValue);
     *hSuperObjPersoFound = fn_h_StandardGameGetSuperObject(stValue.p_stEngObjValue->h_StandardGame);
     return p_stTree;
+}
+
+void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
+                                   struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+{
+   if (fn_ucGetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_GET)
+   {
+   }
+}
+
+void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
+                                   struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+{
+   if (fn_ucSetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_SET)
+   {
+
+   }
+}
+
+void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
+{
+	if (eTypeInterpret==E_ti_DsgVarRef)
+	{
+
+        fn_vOperatorGetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+	}
+	else if (eTypeInterpret==E_ti_Field)
+	{
+
+		fn_vOperatorGetField(eFieldId,hSuperObjPerso,p_stValue);
+	}
 }
 
 void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal)
@@ -48,6 +192,15 @@ void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH
     default:
         break;
     }
+}
+
+void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct tdstGetSetParam_ *p_stParam,
+                                              MTH_tdxReal xReal)
+{
+	struct MTH3D_tdstVector_ *p_stVector=&M_GetSetParam_stVertexValue(p_stParam);
+	MTH3D_M_vNullVector(p_stVector);
+	fn_vSetVectorComponentForAffectOperator(ucXYZflag,p_stVector,xReal);
+	M_GetSetParam_Type(p_stParam)=E_vt_Vector;
 }
 
 void fn_vSetUltraOperatorPerso(struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_* hNewCurrentSuperObjPerso)

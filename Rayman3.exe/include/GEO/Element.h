@@ -46,4 +46,8 @@ void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObjec
 void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial);
 float GEO_xGetZFar(void);
 
+#define GEO_C_xElementCones								9
+#define GEO_C_xElementNULL								0
+#define GEO_C_xElementSpheres             7
+
 #endif

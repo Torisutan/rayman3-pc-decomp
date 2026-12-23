@@ -20,6 +20,21 @@
 #include "PLD.h"
 #include "SAI.h"
 
+enum tdeObjectinitInit_
+{
+	OI_WhenPlayerGoOutOfActionZone = 0,
+	OI_Always,
+	OI_WhenPlayerIsDead,
+	OI_WhenMapJustLoaded,
+	OI_WhenSavedGameJustLoaded,
+	OI_NeverBackWhenTaken,
+	OI_NumberOfObjectInit,
+	OI_WhenGeneratorIsDesactivated
+};
+void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
+
+void fn_vInitAllObjectsWorld(int eObjIniType);
+
 struct stListOfFamiliesToLoad_ {
     unsigned char a_ucId[16];
     unsigned int u32NbElements;
@@ -133,6 +148,59 @@ void fn_vInitAllObjectsWhenNewGameStart(void)
 {
 }
 
+void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
+{
+    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+
+    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) && M_ObjectIsActivable(p_stObject))
+    {
+        fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
+        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 0);
+        M_UnactivateObject(p_stObject);
+    }
+}
+
+void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
+{
+    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
+
+    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame))
+    {
+
+        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken)
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
+        else
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always)
+            fn_vInitOneObject(p_stObject,OTI_Always);
+        else
+            M_UnactivateObject(p_stObject);
+    }
+
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
+}
+
+void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
+{
+    struct tdstStandardGame_* hStdGame = p_stEngObj->h_StandardGame;
+
+    if (hStdGame->otObjectFamilyType != C_InvalidObjectType)
+    {
+        if (hStdGame->otObjectPersonalType >= C_AlwaysObjectType)
+            fn_vKillAlwaysByPersonalType(hStdGame->otObjectPersonalType);
+        else
+            fn_vKillEngineObjectNotAlways(p_stEngObj);
+    }
+    else
+    {
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x38, -1, 0xff, 0xff, NULL);
+    }
+}
+
 void fn_vInitAllObjectsWhenMapJustLoaded(void)
 {
     HIE_fn_vInitMatrixStack();
@@ -142,6 +210,20 @@ void fn_vInitAllObjectsWhenMapJustLoaded(void)
         fn_vInitAllObjectTree(OTI_MapLoaded, (struct HIE_tdstSuperObject_*)gp_stNewDynamicWorld);
     }
     fn_vInitAlwaysModel(OTI_MapLoaded);
+}
+
+void fn_vInitAllObjectsWorld(int eObjIniType)
+{
+    fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
+    fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
+}
+
+void __cdecl fn_vForceReinitAllObjects(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_ReinitTheMap);
+    fn_vInitAlwaysModel(OTI_ReinitTheMap);
+    CAM_fn_vReInitCameras();
 }
 
 void fn_vSnifThePlayerIsDead(void)

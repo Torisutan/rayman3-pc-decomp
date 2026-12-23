@@ -11,6 +11,8 @@
 #include "IPT.h"
 #include "ago.h"
 
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
+
 struct GEO_tdstInteriorPoints_ {
     struct MTH3D_tdstVector_ st_4Points[4];
 };
@@ -29,6 +31,25 @@ struct GEO_tdstElementIndexedQuads_ {
 struct GEO_tdstQuadIndex_ {
     short a4_xIndex[4];
 };
+
+void GEO_vCreateElementSpheres(
+    ACP_tdxHandleOfObject   hObject,
+    ACP_tdxHandleOfElement *p_hElement,
+    ACP_tdxIndex            xNbSpheres)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementSpheres;
+    *p_hElement = xElementToBuild;
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbSpheres);
+}
 
 void GEO_vSetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, ACP_tdxIndex xIndexOfPoint)
 {
@@ -53,6 +74,26 @@ void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObj
     pc = (char*)(*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres;
     pc = pc + 4;
     ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfSphere * 3] = hVisualMaterial;
+}
+
+void GEO_vCreateElementCones(
+    ACP_tdxHandleOfObject   hObject,
+    ACP_tdxHandleOfElement *p_hElement,
+    ACP_tdxIndex            xNbCones)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementCones;
+    *p_hElement = xElementToBuild;
+
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbCones);
 }
 
 void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxIndex xTopPoint, ACP_tdxIndex xBasePoint)

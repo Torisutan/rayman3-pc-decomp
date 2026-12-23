@@ -19,6 +19,15 @@
 #include "PLD.h"
 #include "VID.h"
 
+void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
+{
+	struct tdstViewportManagement_*	hViewport;
+
+	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
+	hViewport->hCamera = _hCamera;
+	hViewport->bValid = TRUE;
+}
+
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
 {
     struct tdstCineinfo_* h_Cineinfo;

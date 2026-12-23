@@ -94,4 +94,48 @@ for														\
 }
 #define LST2_M_DynamicAddHead(hAnchor, hElement)			LST2_M_DoubleLinkAddHead(Dyn, hAnchor, hElement)
 
+#define LST2_C_SingleLinkInvalid 0
+#define LST2_C_StaticInvalid                                            LST2_C_DoubleLinkInvalid
+#define LST2_M_DoubleLinkForEachMovingElementOf(n, hAnchor, hElement, hNextElement, i)	\
+for																		\
+(																		\
+	(i)=0,(hElement)=LST2_M_DoubleLinkGetFirstElement(n, (hAnchor)),(hNextElement)=(hElement)?LST2_M_DoubleLinkGetNextElement(n,(hElement)):LST2_C_DoubleLinkInvalid;	\
+	(hElement)!=LST2_C_DoubleLinkInvalid;													\
+	(i)++,(hElement)=(hNextElement),(hNextElement)=(hElement)?LST2_M_DoubleLinkGetNextElement(n, (hElement)):LST2_C_DoubleLinkInvalid			\
+)
+#define LST2_M_DynamicForEachMovingElementOf(hAnchor, hElement, hNextElement, i)	LST2_M_DoubleLinkForEachMovingElementOf(Dyn, hAnchor, hElement, hNextElement, i)
+#define LST2_M_DynamicGetFirstElement(hAnchor)				LST2_M_DoubleLinkGetFirstElement(Dyn, hAnchor)
+#define LST2_M_SingleLinkElementDeclaration(n, TypeElement) \
+TypeElement hNextBrother##n;
+#define LST2_M_SingleLinkForEachElementOf(n, hAnchor, hElement, i)      \
+for                                                                     \
+(                                                                       \
+    (i)=0,(hElement)=LST2_M_SingleLinkGetFirstElement(n, (hAnchor));    \
+    (hElement)!=LST2_C_SingleLinkInvalid;                               \
+    (i)++,hElement=LST2_M_SingleLinkGetNextElement(n, (hElement))       \
+)
+#define LST2_M_SingleLinkGetElementNumber(n, hAnchor, hElement, k, i)       \
+{														\
+	for													\
+	(													\
+        (i)=0,(hElement)=LST2_M_SingleLinkGetFirstElement(n, (hAnchor));    \
+		(i)<(k);											\
+        (i)++,(hElement)=LST2_M_SingleLinkGetNextElement(n, (hElement))     \
+	);														\
+}
+#define LST2_M_SingleLinkGetFirstElement(n, hAnchor)                \
+LST2_M_SingleLinkGetMember(n, hAnchor, hFirstElement)
+#define LST2_M_SingleLinkGetMember(n, handle, member)           \
+((handle)->member##n)
+#define LST2_M_SingleLinkGetNextElement(n, hElement)    \
+LST2_M_SingleLinkGetMember(n, (hElement), hNextBrother)
+#define LST2_M_SingleLinkGetNumberOfElements(n, hAnchor)        \
+LST2_M_SingleLinkGetMember(n, hAnchor, lNumberOfElements)
+#define LST2_M_StaticElementDeclaration(TypeElement)                    LST2_M_SingleLinkElementDeclaration(SLk, TypeElement)
+#define LST2_M_StaticForEachElementOf(_hAnchor, _hElement, _i)          LST2_M_SingleLinkForEachElementOf(SLk, _hAnchor, _hElement, _i)
+#define LST2_M_StaticGetElementNumber(_hAnchor, _hElement, _k, _i)      LST2_M_SingleLinkGetElementNumber(SLk, _hAnchor, _hElement, _k, _i)
+#define LST2_M_StaticGetFirstElement(hAnchor)                           LST2_M_SingleLinkGetFirstElement(SLk, hAnchor)
+#define LST2_M_StaticGetNextElement(_hElement)                          LST2_M_SingleLinkGetNextElement(SLk, _hElement)
+#define LST2_M_StaticGetNumberOfElements(hAnchor)                       LST2_M_SingleLinkGetNumberOfElements(SLk, hAnchor)
+
 #endif

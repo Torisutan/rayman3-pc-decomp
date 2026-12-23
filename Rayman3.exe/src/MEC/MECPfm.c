@@ -59,6 +59,13 @@ void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdst
     }
 }
 
+void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj)
+{
+	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
+	HIE_fn_vInvalidateSuperObject (&DNM_M_hDynamicsGetPlatformSO (p_stDynamic));
+	fn_vReputCharacterSuperObjectAtTheWorld (hSupObj);
+}
+
 void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
 {
     unsigned int ulFlags;

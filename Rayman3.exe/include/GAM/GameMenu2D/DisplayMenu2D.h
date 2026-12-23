@@ -47,50 +47,41 @@ struct GLI_tdstAnimatedTextureNode_ {
     struct GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode;
 };
 
+struct GLI_tdstMultiMaterial_ {
+    struct GLI_tdstTexture_* pst_Texture;
+    unsigned char c_Operator;
+    unsigned char c_ColorOperator;
+    unsigned char c_UVSource;
+    unsigned char c_Flags;
+    unsigned long ulTextureProperties;
+    float a2_fStaticTrans[2];
+    float a2_fSpeedTrans[2];
+    float a2_fSpeedRot[2];
+    float a2_fSpeedRot2[2];
+    float a2_fDynamicTrans[2];
+    float a2_fDynamicRot[2];
+    float fScaleU;
+    float fScaleV;
+    unsigned long ulSetMaterialFunction;
+};
+
 struct GLI_tdstMaterial_ {
-    unsigned int xMaterialType;
+    unsigned long ulMaterialType;
     struct GEO_tdstColor_ stAmbient;
     struct GEO_tdstColor_ stDiffuse;
     struct GEO_tdstColor_ stSpecular;
     struct GEO_tdstColor_ stColor;
-    unsigned int lMaterialAdditionnalType;
-    int lSpecularExponent;
-    struct GLI_tdstTexture_* p_stTexture;
-    float fAddU;
-    float fAddV;
-    float fConstantAddU;
-    float fConstantAddV;
-    int lIncrementIsEnable;
-    unsigned int lActualRefreshNumber;
+    unsigned long dwActualRefreshNumber;
     struct GLI_tdstAnimatedTextureNode_* p_stFistAnimatedTExtureNode;
     struct GLI_tdstAnimatedTextureNode_* p_stActualAnimatedTExtureNode;
-    int lNumberOfDisplayNode;
+    unsigned short uwNumberOfDisplayNode;
     float xActualDisplayTimeSinceStartOfLastTexture;
-    unsigned char xIsLocked;
-    unsigned int uiFlags;
-    unsigned int ulMultiTextureType;
-    unsigned int ulNbTextureStages;
-    struct {
-        struct GLI_tdstTexture_* pst_Texture;
-        char c_Operator;
-        char c_ColorOperator;
-        char c_UVSource;
-        char c_Flags;
-        unsigned int ulTextureProperties;
-        struct {
-            float stMat[2][2];
-            float stTrans[2];
-        } st_UVStaticPos;
-        struct {
-            float stMat[2][2];
-            float stTrans[2];
-        } st_UVDynamicPos;
-        float fDynamicAngle;
-        float fStaticAngle;
-        unsigned int ulSetMaterialFunction;
-        float fScaleU;
-        float fScaleV;
-    } a_stMultiMaterial[4];
+    unsigned short uwUnknown_58;
+    unsigned short uwFlags;
+    unsigned long ulCoefChangeCounter;
+    unsigned long ulMultiTextureType;
+    unsigned long ulNbTextureStages;
+    struct GLI_tdstMultiMaterial_ a_stMultiMaterial[4];
 };
 
 struct _tdstBinarizedDataForMenu {

@@ -34,3 +34,18 @@ struct MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
     MAT_fn_vSetIdentity(hReturn);
     return hReturn;
 }
+
+short HIE_bIntersectSegmentWithSuperObject(
+    struct MTH3D_tdstVector_    *p_stVertexA,
+    struct MTH3D_tdstVector_    *p_stVectAB,
+    struct HIE_tdstSuperObject_ *hSprObj,
+    struct HIE_tdstPickInfo_    *p_stPickInfo)
+{
+    short xNbPickInfo = 0, xReturnValue;
+
+    HIE_fn_bLoadIdentity();
+    xReturnValue = fn_xIntersectSegmentWithRepositioningSuperObject(
+        p_stVertexA, p_stVectAB, hSprObj, p_stPickInfo, &xNbPickInfo);
+    HIE_fn_bPopMatrix();
+    return xReturnValue;
+}

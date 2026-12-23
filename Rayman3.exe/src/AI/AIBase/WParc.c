@@ -19,6 +19,35 @@
 #include "MEC.h"
 #include "AIMacros.h"
 
+void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode,
+                              long lWeight, unsigned long ulCapability)
+{
+    struct WP_tdstArc_* hNewArc;
+    char bOK = 0;
+    int i;
+    struct WP_tdstArc_* hElement;
+
+    if (hListOfArc) {
+        LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, i)
+        {
+            if (hElement->m_hNode == hNode) {
+                hElement->m_ulCapabilityInit = ulCapability;
+                hElement->m_ulCapability = ulCapability;
+                hElement->m_lWeightInit = lWeight;
+                hElement->m_lWeight = lWeight;
+                bOK = 1;
+                break;
+            }
+        }
+        if (bOK == 0) {
+            hNewArc = WPARC_CreateArc(hNode, lWeight, ulCapability);
+            if (hNewArc) {
+                LST2_M_DynamicAddTail(&hListOfArc->m_hArc, hNewArc);
+            }
+        }
+    }
+}
+
 int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int ulCapability, int lValue)
 {
     struct WP_tdstArc_* param0;

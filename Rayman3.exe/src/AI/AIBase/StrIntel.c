@@ -4,6 +4,12 @@
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+void __cdecl fn_vReinitComport(struct tdstIntelligence_ *p_stIntelligence)
+{
+    (void) fn_ucChangeComportIntell(p_stIntelligence, (struct tdstComport_ *)M_GetNoComportInit(p_stIntelligence));
+    M_GetPrevComport(p_stIntelligence) = M_GetCurrentComport(p_stIntelligence);
+}
+
 unsigned char fn_ucChangeComportIntell(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport)
 {
     p_stIntelligence->p_stPrevComport = p_stIntelligence->p_stCurrentComport;

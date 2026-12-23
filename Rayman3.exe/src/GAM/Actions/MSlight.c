@@ -40,9 +40,43 @@ static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight,
     return 0;
 }
 
+void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
+{
+    GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
+}
+
+MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
+{
+    MTH_tdxReal xFar,xNear;
+
+    GLI_vGetLightNearFar(fn_p_stMSLightGetLight(h), &xNear, &xFar);
+    return xFar;
+}
+
+void fn_vMSLightSetOffset(struct tdstMSLight_* h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ)
+{
+	MTH3D_M_vSetXofVector(&h_MSLight->stOffsetVect,xX);
+	MTH3D_M_vSetYofVector(&h_MSLight->stOffsetVect,xY);
+	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
+}
+
 unsigned int fn_ulLightSizeOf(void)
 {
     return(sizeof(struct tdstMSLight_));
+}
+
+void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (p_stObject->h_MSLight != NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+    }
+    p_stObject->h_MSLight = fn_h_LightRealAlloc();
+    fn_vLightInitValueSAI(p_stObject->h_MSLight);
 }
 
 void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)

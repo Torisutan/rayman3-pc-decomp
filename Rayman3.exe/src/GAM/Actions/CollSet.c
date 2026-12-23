@@ -10,6 +10,8 @@
 #include "SAI.h"
 #include "VID.h"
 
+#define CS_M_SAIInitFlags            0x13u
+
 __inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
 {
     switch (_ucZoneType)
@@ -426,4 +428,24 @@ void CAM_fn_vLoadCameraConstants(void)
     CAM_g_stCameraConstants.xCutAngleFactorTgt = 1.0f;
     CAM_g_stCameraConstants.wFlags = 0;
     memcpy(&CAM_g_stCopyCameraConstants, pSrc, sizeof(struct CAM_tdstCameraConstants_));
+}
+
+void __cdecl fn_vCollSetInitValueSAI(void *hCollSet)
+{
+
+    SAI_fn_bInsertCharInTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollisionFlag,		CS_M_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollComputeFrequency,CS_M_SAIInitFlags);
+}
+
+void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
+{
+
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_CollSet!=NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
+    fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }

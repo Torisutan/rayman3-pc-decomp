@@ -1,6 +1,7 @@
 #ifndef __IPT_H__
 #define __IPT_H__
 
+#include "IPT/IPT_Def.h"
 #include "IPT/IPT_KDef.h"
 #include "IPT/IPT_Pad.h"
 #include "IPT/ipt_main.h"

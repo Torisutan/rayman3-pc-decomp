@@ -3,38 +3,20 @@
 
 #include <string.h>
 
-#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
-#include "GAM/Actions/3dData.h"
 
-struct CINE_tdstCineActor_;
 struct GEO_tdstGeometricObject_;
-struct GLI_tdstMaterial_;
-struct GLI_tdstTexture_;
 struct HIE_tdstSuperObject_;
-struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn;
-struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn;
-struct MOR_stMorphObject_;
 struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
 struct PO_tdstPhysicalObject_;
 struct stMorphData;
-struct tdstAChannel_;
+struct tdst3dData_;
 struct tdstAnim3d_;
-struct tdstElement3d_;
 struct tdstEngineObject_;
-struct tdstFamilyList_;
-struct tdstObjectsTablesList_;
+struct tdstPLA_Deformation_;
 struct tdstState_;
-
-struct CINE_tdstChannelLink_ {
-    struct HIE_tdstSuperObject_* hSPOLinked;
-    int lIndexOfChannel;
-    struct CINE_tdstChannelLink_* hNextBrotherDyn;
-    struct CINE_tdstChannelLink_* hPrevBrotherDyn;
-    struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn* hFatherDyn;
-};
 
 struct GEO_tdstDeformationBorder_ {
     struct MTH3D_tdstVector_ stLinkNeutralPosition;
@@ -64,113 +46,6 @@ struct GEO_tdstElementDeformationSetInfo_ {
     short xNumberOfDeformationVertex;
     unsigned char ucNumberOfLinks;
     unsigned char Align;
-};
-
-union GEO_tduVSObject_ {
-    struct GEO_tdstGeometricObject_* p_stGeometricObject;
-    struct MOR_stMorphObject_* p_stMorphObject;
-};
-
-struct tdstPLA_Deformation_ {
-    unsigned int ulNbOfDeformationLinks;
-    struct tdstPLA_DeformationLink_* d_stDeformationLinks;
-};
-
-struct tdstPLA_Hierarchy_ {
-    unsigned int ulNbOfCouples;
-    struct tdstCouple_* d_stCouples;
-};
-
-struct tdstFrame3d_ {
-    struct tdstElement3d_* p_stArrayOfElts3d;
-    struct MTH3D_tdstMatrix_* p_stAngularSpeedMatrix;
-    struct MTH3D_tdstVector_* p_stLinearSpeedVector;
-    struct tdstPLA_Hierarchy_ stHierarchy;
-    struct tdstPLA_Deformation_ stDeformation;
-    struct tdstAnim3d_* p_stAnim;
-    unsigned short uwFrameNumber;
-    unsigned char ucMatrixUpdated;
-    unsigned char ucCacheEntry;
-};
-
-struct tdst3dData_ {
-    struct tdstState_* h_InitialState;
-    struct tdstState_* h_CurrentState;
-    struct tdstState_* h_FirstStateOfAction;
-    struct tdstObjectsTablesList_* h_InitialObjectsTable;
-    struct tdstObjectsTablesList_* h_CurrentObjectsTable;
-    struct tdstFamilyList_* h_Family;
-    struct MAT_tdstTransformation_ stGLIObjectMatrix;
-    struct MAT_tdstTransformation_* p_stGLIObjectAbsoluteMatrix;
-    float xCurrentFrame;
-    unsigned char ucRepeatAnimation;
-    unsigned char ucNextEvent;
-    unsigned char* d_ucEventActivation;
-    struct tdstCouple_* p_stCurrentHieCouples;
-    unsigned short wCurrentHieNbCouples;
-    unsigned short wSizeOfArrayOfElts3d;
-    struct tdstState_* h_StateInLastFrame;
-    struct tdstState_* h_WantedState;
-    float xForcedFrame;
-    unsigned char ucFlagEndState;
-    unsigned char ucFlagEndOfAnim;
-    struct tdstAChannel_* hArrayOfChannels;
-    unsigned int ulNumberOfChannels;
-    struct tdstAChannel_* hFirstActiveChannel;
-    struct tdstFrame3d_ stFrame3d;
-    struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphChannelList;
-    unsigned int ulStartTime;
-    unsigned int ulTimeDelay;
-    unsigned int ulTimePreviousFrame;
-    float xLastFrame;
-    unsigned char bStateJustModified;
-    unsigned char bSkipCurrentFrame;
-    struct GLI_tdstMaterial_* p_stShadowVisualMaterial;
-    struct GLI_tdstTexture_* p_stShadowTexture;
-    float xShadowScaleX;
-    float xShadowScaleY;
-    short xShadowQuality;
-    unsigned short uwNbEngineFrameSinceLastMechEvent;
-    unsigned char ucFrameRate;
-    unsigned char ucFlagModifState;
-    int lDrawMaskInit;
-    int lDrawMask;
-    int lLastComputeFrame;
-    struct MAT_tdstTransformation_ stLastEventGlobalPosition;
-    unsigned char bAnimMatrixChanged;
-    unsigned char ucUserEventFlags;
-    unsigned char ucBrainComputationFrequency;
-    char cBrainCounter;
-    unsigned short uwBrainMainCounter;
-    unsigned char ucTransparency;
-    unsigned char bDiscreetSpeed;
-    struct MTH3D_tdstVector_ stLightDirForDynamicShadow;
-    unsigned char ucIsShadowClosed;
-    unsigned char ucShadowRecLevel;
-    unsigned char ucLightComputationFrequency;
-    char cLightCounter;
-    struct MTH3D_tdstVector_ stSHWDeformationVector;
-    float xSHWHeight;
-    float xDistNoInterpol;
-    float xDistNoMorphing;
-    float xDistNoDEnv;
-    struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn hForSubAnimInUseArray;
-    struct CINE_tdstCineActor_* h_CurrentCineActor;
-    int hSkinMaterial[4];
-    unsigned int NbSkinMaterials;
-    short xSkinIndex[4];
-};
-
-struct tdstCouple_ {
-    unsigned short wChild;
-    unsigned short wFather;
-};
-
-struct tdstPLA_DeformationLink_ {
-    unsigned short wChannel1;
-    unsigned short wBorder1;
-    unsigned short wChannel2;
-    unsigned short wBorder2;
 };
 
 extern struct tdst3dData_* gh_st3dData;
@@ -225,5 +100,8 @@ void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO);
 void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation);
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);
 int memcmp(const void* s1, const void* s2, unsigned int n);
+
+#define __PLA_LIM_SUPOBJ_ALLOC__	512L
+#define __PLA_NB_MAX_SUPOBJ__		1024L
 
 #endif

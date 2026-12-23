@@ -11,6 +11,39 @@
 #include "MEC.h"
 #include "LDR/Specif/u_memory.h"
 
+#define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
+INLINE void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
+{
+	__asm
+	{
+		mov eax,VectA
+		mov ebx,VectB
+		mov ecx,VectDest
+
+		fld  dword ptr [eax]
+		fmul dword ptr [x]
+		fld  dword ptr [eax+4]
+		fmul dword ptr [x]
+		fxch st(1)
+		fld  dword ptr [eax+8]
+		fmul dword ptr [x]
+		fxch st(1)
+		fadd dword ptr [ebx]
+		fxch st(2)
+		fadd dword ptr [ebx+4]
+		fxch st(1)
+		fadd dword ptr [ebx+8]
+		fxch st(2)
+		fstp dword ptr [ecx]
+		fstp dword ptr [ecx+4]
+		fstp dword ptr [ecx+8]
+	}
+}
+
+void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
 
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
@@ -45,6 +78,28 @@ void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
     }
     if (!_p_stObject->h_Cineinfo->hWork) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+}
+
+void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
+{
+    struct HIE_tdstSuperObject_ *hSuperObj;
+    struct MTH3D_tdstVector_ Axis;
+
+    hSuperObj = hCineinfo->hWork->hSuperObjectTargeted;
+    if (hSuperObj != NULL)
+    {
+
+        memset( hCineinfo->AveragePosition.a_CheckedSpeed , 0 , C_ucNbOfCheckedSpeeds * sizeof(struct MTH3D_tdstVector_) );
+        memset( hCineinfo->AveragePosition.a_CheckedPos   , 0 , C_ucNbOfCheckedSpeeds * sizeof(struct MTH3D_tdstVector_) );
+        memset( hCineinfo->AveragePosition.a_CheckedTime  , 0 , C_ucNbOfCheckedSpeeds * sizeof(MTH_tdxReal) );
+
+        MTH3D_M_vSetVectorElements( &Axis, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
+        fn_vCineinfoSetSightAxis(hCineinfo,&Axis);
+        MTH3D_M_vSetVectorElements( &Axis, MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO);
+        fn_vCineinfoSetFirstComplementaryAxis(hCineinfo,&Axis);
+        MTH3D_M_vSetVectorElements( &Axis, MTH_C_ZERO,MTH_C_ZERO,MTH_C_MinusONE);
+        fn_vCineinfoSetSecondComplementaryAxis(hCineinfo,&Axis);
     }
 }
 
@@ -160,6 +215,21 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera)
     LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList, p_stTempNodeCamera);
 }
 
+void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)
+{
+	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SightAxis), p_stVector);
+}
+
+void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)
+{
+	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis), p_stVector);
+}
+
+void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector)
+{
+	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis), p_stVector);
+}
+
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
 {
     unsigned int ulIndex;
@@ -200,6 +270,66 @@ void CAM_fn_vRemindTime(struct tdstCineinfo_* _hCineinfo, float _dt)
 {
     memcpy(&_hCineinfo->AveragePosition.a_CheckedTime[0], &_hCineinfo->AveragePosition.a_CheckedTime[1], 7 * sizeof(float));
     _hCineinfo->AveragePosition.a_CheckedTime[7] = _dt;
+}
+
+void CAM_fn_vAverageSpeed(struct tdstCineinfo_* _hCineinfo,MTH_tdxReal xTimeWindow,struct MTH3D_tdstVector_ *p_result)
+{
+	MTH_tdxReal				xCurrentTime,tmpTime;
+	unsigned long			ulIndex;
+	struct MTH3D_tdstVector_		*p_stTmp;
+
+	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
+
+	xCurrentTime = 0;
+	MTH3D_M_vNullVector(p_result);
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+	{
+		tmpTime = _hCineinfo ->AveragePosition.a_CheckedTime[ulIndex];
+
+		p_stTmp = &(_hCineinfo ->AveragePosition.a_CheckedSpeed[ulIndex]);
+
+		if(tmpTime && !MTH3D_M_bIsNullVector(p_stTmp))
+		{
+			xCurrentTime += tmpTime;
+			MTH3D_M_vMulAddVector( p_result, tmpTime , p_stTmp , p_result );
+
+			if(xCurrentTime >= xTimeWindow)
+				break;
+		}
+	}
+	if ( xCurrentTime )
+		MTH3D_M_vDivScalarVector( p_result , p_result , xCurrentTime);
+}
+
+void CAM_fn_vAveragePosition(struct tdstCineinfo_* _hCineinfo,MTH_tdxReal xTimeWindow,struct MTH3D_tdstVector_ *p_result)
+{
+	MTH_tdxReal				xCurrentTime,tmpTime;
+	unsigned long			ulIndex;
+	struct MTH3D_tdstVector_		*p_stTmp;
+
+	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
+
+	xCurrentTime = 0;
+    MTH3D_M_vNullVector(p_result);
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+	{
+		tmpTime = _hCineinfo ->AveragePosition.a_CheckedTime[ulIndex];
+			p_stTmp = &(_hCineinfo ->AveragePosition.a_CheckedPos[ulIndex]);
+
+			if(tmpTime && !MTH3D_M_bIsNullVector(p_stTmp))
+			{
+				xCurrentTime += tmpTime;
+
+				MTH3D_M_vMulAddVector( p_result, tmpTime , p_stTmp , p_result );
+
+				if(xCurrentTime >= xTimeWindow)
+					break;
+			}
+	}
+	if(xCurrentTime)
+        MTH3D_M_vDivScalarVector( p_result, p_result, xCurrentTime);
 }
 
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject)

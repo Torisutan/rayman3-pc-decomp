@@ -24,12 +24,14 @@ extern struct _tdstTimer a_stTimerTab[16];
 extern unsigned char g_ucTmrModuleId;
 
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent);
-short TMR_fn_wCreateTimer(short wTimerType);
-short TMR_fn_wReadTimer(short wTimerHandle, struct _stTimerCount* p_stTimerCount);
-short TMR_fn_wResetTimer(short wTimerHandle);
-short TMR_fn_wSetTimerValue(short wTimerHandle, struct _stTimerCount* p_stValue);
-short TMR_fn_wStartTimer(short wTimerHandle);
-short TMR_fn_wWait(unsigned int ulTimeToWait);
-short TMR_fn_wInitLibrary(void);
+short __stdcall TMR_fn_wCreateTimer(short wTimerType);
+short __stdcall TMR_fn_wReadTimer(short wTimerHandle, struct _stTimerCount* p_stTimerCount);
+short __stdcall TMR_fn_wResetTimer(short wTimerHandle);
+short __stdcall TMR_fn_wSetTimerValue(short wTimerHandle, struct _stTimerCount* p_stValue);
+short __stdcall TMR_fn_wStartTimer(short wTimerHandle);
+short __stdcall TMR_fn_wWait(unsigned int ulTimeToWait);
+short __stdcall TMR_fn_wInitLibrary(void);
+
+#define C_wTimerError			      32767
 
 #endif

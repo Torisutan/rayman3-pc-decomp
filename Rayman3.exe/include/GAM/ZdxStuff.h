@@ -30,7 +30,6 @@
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
 #include "COL/OctreeGO.h"
-#include "GAM/Actions/3dData.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/MSSound.h"
@@ -38,19 +37,14 @@
 #include "GAM/Actions/MS_Micro.h"
 #include "GAM/Actions/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
-#include "GAM/Actions/StdGame.h"
 #include "GAM/TYPECAM.H"
 #include "GAM/Actions/cineinfo.h"
-#include "GAM/ChanList.h"
-#include "GAM/CineDef.h"
 #include "GAM/Family.h"
 #include "GAM/GameEng.h"
 #include "GAM/GameMenu2D/DisplayMenu2D.h"
 #include "GAM/ObjsTbls.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/SOL.h"
-#include "GAM/STRUCTUR/Anim_s.h"
 #include "GAM/STRUCTUR/Specif/Elem_3d.h"
 #include "GAM/State.h"
 #include "GEO/GEO_Ed/GeoObjEd.h"
@@ -105,6 +99,9 @@ void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSup
 void fn_vGetAllObjectsInZdd(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _p_hSuperObjTable, unsigned short* _p_uwNumber);
 void fn_vThisTypeVsThisType(struct HIE_tdstSuperObject_* _hCharacter, unsigned short _wCharacterMask, unsigned short _wOthersMask, struct HIE_tdstSuperObject_** _p_hObjectTable, unsigned short* _p_uwNumber);
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_* _hCharacter);
+
+#define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
+	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)
 
 __inline struct HIE_tdstSuperObject_* fn_hGetChannelModule(struct tdstAChannel_* _hChannel)
 {

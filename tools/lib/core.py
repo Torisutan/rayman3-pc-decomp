@@ -1,9 +1,14 @@
 """Shared core: paths, PE reading, x86 normalisation, VC6 compile + reloc-masked compare."""
+import functools
+import hashlib
 import os
+import pickle
 import re
 import struct
 import subprocess
 import sys
+import threading
+import time
 import zlib
 
 import capstone
@@ -150,8 +155,145 @@ def shingles(tokens, n=3):
 
 
 # ---------------------------------------------------------------- VC6 compile + compare
+CACHE = os.path.join(ROOT, "build", "cache", "obj")  # compile_c results by input hash; R3_NO_CACHE=1 bypasses it
+CACHE_DAYS = 14  # entries unused this long are dropped (prune_cache)
+_INCLUDE = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*(?:"([^"\n]+)"|<([^>\n]+)>|([^\s"<][^\n]*))', re.M)
+_scans = {}  # path -> (mtime_ns, size, sha1, include names), names None when one is a macro
+
+
+def _scan(path):
+    st = os.stat(path)
+    hit = _scans.get(path)
+    if hit and hit[:2] == (st.st_mtime_ns, st.st_size):
+        return hit
+    data = open(path, "rb").read()
+    found = _INCLUDE.findall(data)
+    names = None if any(m for _q, _a, m in found) else sorted({(q or a).decode("latin1") for q, a, _m in found})
+    _scans[path] = hit = (st.st_mtime_ns, st.st_size, hashlib.sha1(data).hexdigest(), names)
+    return hit
+
+
+_dirs = {}  # path -> (mtime_ns, lower-case names); a directory's mtime moves when a name in it comes or goes
+
+
+def _listing(path, listed):
+    """The lower-case names in a directory (none if there is no such directory). `listed`: those this compile
+    has checked already."""
+    names = listed.get(path)
+    if names is None:
+        try:
+            m = os.stat(path).st_mtime_ns
+            if _dirs.get(path, (None,))[0] != m:
+                _dirs[path] = (m, frozenset(x.lower() for x in os.listdir(path)))
+            names = _dirs[path][1]
+        except OSError:
+            names = frozenset()
+        listed[path] = names
+    return names
+
+
+@functools.lru_cache(maxsize=None)
+def _parts(name):
+    """An include name as (leading "..", lower-case path parts)."""
+    parts = os.path.normpath(name).lower().split(os.sep)
+    return parts.count(".."), tuple(p for p in parts if p != "..")
+
+
+def _present(base, names, listed):
+    """The files under `base` that the include names (_parts) name."""
+    first = {}
+    for up, parts in names:
+        d = os.path.normpath(os.path.join(base, *[".."] * up)) if up else base
+        first.setdefault(d, {}).setdefault(parts[0], []).append(parts)
+    out = []
+    for d, by in first.items():
+        for head in by.keys() & _listing(d, listed):
+            path = d + os.sep + head
+            out += [path for parts in by[head] if len(parts) == 1 and os.path.isfile(path)]
+            rest = [(0, parts[1:]) for parts in by[head] if len(parts) > 1]
+            if rest:
+                out += _present(path, rest, listed)
+    return out
+
+
+def _compile_key(src, flags, dirs):
+    """Hash of all a compile reads: flags, source, and every file an #include (taken or not) could name in the
+    include path or in the directory of a file already reached. A header added in front of another changes it
+    too. None when an #include names a macro: such a file is always compiled."""
+    h = hashlib.sha1(repr((os.path.abspath(src), flags, dirs, _toolchain())).encode())
+    dirs = [os.path.normcase(d) for d in dirs]
+    seen, todo, near, names, listed = set(), [os.path.normcase(os.path.abspath(src))], [], set(), {}
+    while todo:
+        path = todo.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        incs = _scan(path)[3]
+        if incs is None:
+            return None
+        d = os.path.dirname(path)
+        fresh = {_parts(n) for n in incs} - names
+        if d not in near:
+            near.append(d)
+            todo += _present(d, names, listed)
+        names |= fresh
+        if fresh:
+            for base in near + dirs:
+                todo += _present(base, fresh, listed)
+    for path in sorted(seen):
+        h.update(("%s %s\n" % (path, _scan(path)[2])).encode())
+    return h.hexdigest()
+
+
+@functools.lru_cache(maxsize=1)
+def _toolchain():
+    return [(f, os.path.getsize(p), os.stat(p).st_mtime_ns) for f in ("CL.EXE", "C1.DLL", "c2.dll")
+            for p in [os.path.join(VC6_BIN[0], f)]]
+
+
+def prune_cache():
+    """Drop cache entries no compile has used for CACHE_DAYS."""
+    old = time.time() - CACHE_DAYS * 86400
+    for dp, _dn, fn in os.walk(CACHE):
+        for f in fn:
+            p = os.path.join(dp, f)
+            if os.path.getmtime(p) < old:
+                os.remove(p)
+
+
 def compile_c(src, outdir, extra=(), include=()):
-    """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error."""
+    """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error.
+    The result comes from build/cache when nothing the compile reads has changed."""
+    dirs = [os.path.abspath(d) for d in list(include) + [os.path.join(VC6, "VC98", "Include")]]
+    key = None if os.environ.get("R3_NO_CACHE") else _compile_key(src, CC_FLAGS + list(extra), dirs)
+    if key is None:
+        return _run_cl(src, outdir, extra, include)
+    obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
+    entry = os.path.join(CACHE, key[:2], key)
+    if os.path.exists(entry):
+        with open(entry, "rb") as f:
+            ok, log, code = pickle.load(f)
+        os.utime(entry)
+        if ok:
+            os.makedirs(outdir, exist_ok=True)
+            with open(obj, "wb") as f:
+                f.write(code)
+        return (obj if ok else None), log
+    got, log = _run_cl(src, outdir, extra, include)
+    # a failure is kept only when it is the source's own (the compiler said so), not a crash or a busy file
+    if got or re.search(r"\berror C(?!1033|1083|1090|1060|1001)\d{4}", log):
+        os.makedirs(os.path.dirname(entry), exist_ok=True)
+        tmp = "%s.%d.%d" % (entry, os.getpid(), threading.get_ident())
+        with open(tmp, "wb") as f:
+            pickle.dump((bool(got), log, open(got, "rb").read() if got else b""), f)
+        try:
+            os.replace(tmp, entry)
+        except PermissionError:  # another process is reading the same entry: it holds the same result
+            os.remove(tmp)
+    return got, log
+
+
+def _run_cl(src, outdir, extra, include):
     os.makedirs(outdir, exist_ok=True)
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
@@ -166,11 +308,11 @@ def compile_c(src, outdir, extra=(), include=()):
 def obj_functions(obj):
     """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function."""
     out = {}
-    data, sections, symbols = objfn._read_coff(obj)
-    for s in symbols:
+    coff = objfn._read_coff(obj)
+    for s in coff[2]:
         if s["sclass"] == 2 and s["secnum"] > 0 and s["typ"] == 0x20:
             try:
-                raw, relocs, _sec = objfn.extract(obj, s["name"])
+                raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):
                 continue
             name = s["name"].lstrip("_@").split("@", 1)[0]

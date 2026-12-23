@@ -1,64 +1,73 @@
 #ifndef __GAM_ACTIONS_3DDATA_H__
 #define __GAM_ACTIONS_3DDATA_H__
 
+#include "AI/AIBase/AI_Struc.h"
+#include "MTH/MTH3d.h"
+#include "AI/AIBase/GSParam.h"
+#include "AI/AIBase/ActParam.h"
+#include "AI/AIBase/ActTable.h"
+#include "AI/AIGame/EnumVar.h"
+#include "MAT/matsp.h"
+#include "MAT/matsprot.h"
 #include "GAM/Objinit.h"
+#include "AI/AIBase/DsgMem.h"
+#include "AI/AIGame/EnumAct.h"
+#include "AI/AIGame/EnumCond.h"
+#include "AI/AIGame/EnumFild.h"
+#include "AI/AIGame/EnumFunc.h"
+#include "AI/AIGame/EnumKey.h"
+#include "AI/AIGame/EnumOper.h"
+#include "AI/AIGame/EnumProc.h"
+#include "AI/AIBase/StrIntel.h"
+#include "AI/AIBase/WParc.h"
+#include "AI/AIBase/WPgraphe.h"
+#include "GAM/GameMenu2D/SoundMenu2D.h"
+#include "GAM/Micros.h"
 #include "acp_base.h"
+#include "AI/AIGame/Procedur.h"
+#include "COL/CollGO.h"
+#include "COL/CollObj.h"
+#include "COL/OctreeGO.h"
+#include "GAM/Actions/CollSet.h"
+#include "GAM/Actions/Dynam.h"
+#include "GAM/Actions/MSSound.h"
+#include "GAM/Actions/MSWay.h"
+#include "GAM/Actions/MS_Micro.h"
+#include "GAM/Actions/MSlight.h"
+#include "GAM/Actions/SectInfo.h"
+#include "GAM/TYPECAM.H"
+#include "GAM/Actions/cineinfo.h"
+#include "GAM/Family.h"
+#include "GAM/GameEng.h"
+#include "GAM/GameMenu2D/DisplayMenu2D.h"
+#include "GAM/ObjsTbls.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
+#include "GAM/SOL.h"
+#include "GAM/STRUCTUR/Specif/Elem_3d.h"
+#include "GAM/State.h"
+#include "GEO/GEO_Ed/GeoObjEd.h"
+#include "GEO/GeoObj.h"
+#include "GMT/GmtFunc.h"
+#include "IPO/IPO_RLI.h"
+#include "IPT/IPT_Str.h"
+#include "MEC/DNMCame.h"
+#include "MEC/DNMMTH.h"
+#include "MEC/MECBase.h"
+#include "MOR/specif/morph.h"
+#include "PO/Specif/PhObjs.h"
+#include "SCT/Sectdraw.h"
+#include "SCT/Sectmir.h"
+#include "SCT/Sector.h"
+#include "SPO/HieDraw.h"
+#include "AI/AIBase/Specif/ActTable.h"
+#include "GLI/Specif/cache.h"
+#include "MEC/MECTools.h"
 
 struct CINE_tdstCine_;
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct tdst3dData_;
-struct tdstAnim3d_;
-struct tdstBrain_;
-struct tdstCineinfo_;
-struct tdstCollSet_;
-struct tdstDynam_;
-struct tdstMSLight_;
-struct tdstMSSound_;
-struct tdstMSWay_;
-struct tdstMicro_;
-struct tdstSectInfo_;
-struct tdstStandardGame_;
-
-struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    struct tdstSubAnimInUse_* hFirstElementDyn;
-    struct tdstSubAnimInUse_* hLastElementDyn;
-    int lNumberOfElementsDyn;
-};
-
-struct tdstEngineObject_ {
-    struct tdst3dData_* h_3dData;
-    struct tdstStandardGame_* h_StandardGame;
-    struct tdstDynam_* h_Dynam;
-    struct tdstBrain_* h_Brain;
-    struct tdstCineinfo_* h_Cineinfo;
-    struct tdstCollSet_* h_CollSet;
-    struct tdstMSWay_* h_MSWay;
-    struct tdstMSLight_* h_MSLight;
-    struct tdstSectInfo_* h_SectInfo;
-    struct tdstMicro_* h_Micro;
-    struct tdstMSSound_* h_MSSound;
-};
-
-struct tdstSubAnimInUse_ {
-    struct tdstSubAnimInUse_* hNextBrotherDyn;
-    struct tdstSubAnimInUse_* hPrevBrotherDyn;
-    struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn* hFatherDyn;
-    struct tdstSubAnim_* p_stTheSubAnim;
-    unsigned char* d_ucEventActivation;
-    unsigned int ulStartFrame;
-    unsigned int ulCustombit;
-    unsigned int ulLoop;
-    float xFrameNumber;
-    unsigned char ucNextEvent;
-    unsigned char bStop;
-    unsigned char bMerge;
-};
-
-struct tdstSubAnim_ {
-    struct tdstSubAnim_* hNextBrotherSLk;
-    struct tdstAnim3d_* p_stSubAnim;
-};
+struct tdstEngineObject_;
 
 extern float g_fGlobalAccelerationFactorForAnims;
 
@@ -90,5 +99,11 @@ void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter);
 void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
 void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
+
+static __inline
+struct tdstAChannel_* fn_h3dDataGetFirstActiveChannel(struct tdst3dData_* h_3dData)
+{
+	return h_3dData->hFirstActiveChannel;
+}
 
 #endif

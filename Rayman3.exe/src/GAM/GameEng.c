@@ -17,6 +17,11 @@
 #include "SPO.h"
 #include "PLD.h"
 
+#include "LST.h"
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
+
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+
 __inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
@@ -130,6 +135,53 @@ void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupO
     HIE_fn_vChangeFather(h_SupObject,
                          (struct HIE_tdstSuperObject_*)gp_stDynamicWorld,
                          *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
+}
+
+void fn_vRecurseDestructChildLink(struct HIE_tdstSuperObject_ *_hSuperObjRoot)
+{
+    struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hPlatformChild, *hPlatformNextChild;
+
+    for (hChild = _hSuperObjRoot->hFirstElementDyn,
+         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
+         hChild != (struct HIE_tdstSuperObject_ *)0;
+         hChild = hNextChild,
+         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
+    {
+        if (hChild->ulTypeOfLinkedObject == 2  )
+        {
+            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild, StandardGame)) == 0)
+                break;
+
+            for (hPlatformChild = hChild->hFirstElementDyn,
+                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild);
+                 hPlatformChild != (struct HIE_tdstSuperObject_ *)0;
+                 hPlatformChild = hPlatformNextChild,
+                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild))
+            {
+                if (hPlatformChild->ulTypeOfLinkedObject == 2  )
+                    HIE_fn_vChangeFather(hPlatformChild, _hSuperObjRoot, 0  );
+            }
+        }
+    }
+}
+
+void fn_vDestructAllFatherSonLinks(void)
+{
+	struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hMainCharacter;
+	long xI;
+
+	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
+	{
+		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
+		{
+			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
+		}
+	}
+
+	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
+
+	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)

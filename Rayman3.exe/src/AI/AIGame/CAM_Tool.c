@@ -9,6 +9,15 @@
 #include "MEC.h"
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_memory.h"
+#include "SPO.h"
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+typedef struct tdstDynam_* MS_tdxHandleToDynam;
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {
@@ -30,7 +39,6 @@ __inline float MTH_M_xSqrOpt( MTH_tdxReal xA )
 {
     return (xA*xA);
 }
-#define MTH_M_xSqr(a) (MTH_M_xSqrOpt(a))
 
 __inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
 {
@@ -420,6 +428,140 @@ float CAM_fn_xSetAngleInInterval02Pi(float _xAngle)
         return (_xAngle - 6.2831855f);
     else
         return (_xAngle);
+}
+
+void CAM_fn_vGetPersoSightAxis(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stAxis,  struct MTH3D_tdstVector_ *_p_stAxisZ)
+{
+	struct MTH3D_tdstVector_			stFirstComplementaryAxis;
+	struct MTH3D_tdstVector_			stSecondComplementaryAxis;
+	struct MAT_tdstTransformation_	*p_stPersoGlobalMatrix;
+	struct MTH3D_tdstVector_			stTmpVector1, stTmpVector2;
+	unsigned char						ucChannel;
+	struct HIE_tdstSuperObject_			*hPerso;
+	struct tdst3dData_*		h3dData;
+	struct tdstAChannel_*	hChannelList;
+
+	hPerso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
+
+	fn_vGetPersoSightAxisSystem
+	(
+		_p_stStruct->hCineinfo,
+		_p_stAxis,
+		&stFirstComplementaryAxis,
+		&stSecondComplementaryAxis
+	);
+
+	if ((ucChannel = _p_stStruct->hCineinfoWork->cChannel) != C_ucUnknownChannel)
+	{
+		h3dData = M_GetMSHandle(hPerso, 3dData);
+		hChannelList = h3dData->hArrayOfChannels;
+		hPerso = hChannelList ? hChannelList[(unsigned int)(short)ucChannel].hSupObject : NULL;
+	}
+	p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hPerso);
+
+	POS_fn_vGetRotationMatrix(p_stPersoGlobalMatrix, &stTmpVector1, _p_stAxis, &stTmpVector2);
+	if (_p_stAxisZ)
+		MTH3D_M_vCopyVector(_p_stAxisZ, &stTmpVector2);
+	MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
+}
+
+void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	struct stMACDPID				*p_stMACDPID;
+	struct DNM_stDynamics		*p_stDynamics;
+	struct tdstDynam_*		h_Dynam;
+
+	if((h_Dynam = M_GetMSHandle(_p_stStruct->hSuperObjCamera, Dynam)) == NULL )
+	  return;
+	if((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+	  return;
+	p_stMACDPID = DNM_M_p_stDynamicsGetExternalDatas(p_stDynamics);
+
+	M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = CAM_C_xCutAngleFactorPos;
+	M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = CAM_C_xCutAngleFactorTgt;
+
+	M_xMACDPIDSetTheta(p_stMACDPID, _p_stStruct->hCineinfoWork->xAngleTheta);
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetTarget(p_stMACDPID), &_p_stStruct->stCptPos.stTarget);
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetMovePos(p_stMACDPID), &_p_stStruct->stCptPos.stMovePos);
+
+	M_xMACDPIDGetLinearSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xLinearSpeed;
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed, MTH_C_ZERO))
+		_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetLinearIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xLinearIncreaseSpeed;
+	M_xMACDPIDGetLinearDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xLinearDecreaseSpeed;
+
+	M_xMACDPIDGetAngularSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xAngularSpeed;
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xAngularIncreaseSpeed, MTH_C_ZERO))
+
+		_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetAngularIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xAngularIncreaseSpeed;
+	M_xMACDPIDGetAngularDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xAngularDecreaseSpeed;
+
+	M_xMACDPIDGetTargetSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xTargetSpeed;
+
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xAngularIncreaseSpeed, MTH_C_ZERO))
+		_p_stStruct->hCineinfoWork->xTargetIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetTargetIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xTargetIncreaseSpeed;
+	M_xMACDPIDGetTargetDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xTargetDecreaseSpeed;
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), &_p_stStruct->stTargetedPersoPos);
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetRefAxisZ(p_stMACDPID), &_p_stStruct->stCptPos.stRefAxisZ);
+
+	if(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoLinearParsing;
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularParsing;
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetParsing;
+	}
+
+	if(_p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+	{
+		MTH3D_M_vNullVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID));
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularParsing;
+		MTH3D_M_vNullVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID));
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_FixedOrientation)
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetParsing;
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoLinearParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoLinearInertia;
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoAngularParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularInertia;
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoTargetParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetInertia;
+		M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	M_uwMACDPIDGetFlags(p_stMACDPID) = _p_stStruct->hCineinfoWork->uwDNMFlags;
+
+	if((_p_stStruct->hCineinfoWork->hSuperObjectTargeted) && (_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoObstacle))
+	{
+
+		fn_vSectInfoSetCurrentSector(M_GetMSHandle(_p_stStruct->hSuperObjCamera,SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_p_stStruct->hCineinfoWork->hSuperObjectTargeted,SectInfo)));
+
+	}
+
+	if(!(_p_stStruct->cTgtPersoIsMovingAbsolute))
+	{
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = MTH_C_ONE;
+	}
 }
 
 void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera)

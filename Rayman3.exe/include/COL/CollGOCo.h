@@ -22,4 +22,6 @@ void COL_fn_vAddInStaticCollisionTable(float _xT, struct MTH3D_tdstVector_* _p_s
 void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH3D_tdstVector_* _pV2, int* i);
 void COL_fn_vResetNbCollidedEdges(void);
 
+#define COL_C_xNoEntity         99
+
 #endif

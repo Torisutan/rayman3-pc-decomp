@@ -54,4 +54,13 @@ struct DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(struct DNM_stDynamics* _p
 struct DNM_stDynamics* DNM_p_stDynamicsCameraParsing(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct DNM_stParsingDatas* _p_stExternData, float _xDT);
 struct DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(struct DNM_stMecObstacle* _p_stObstacle, struct DNM_stDynamics* _p_stDynamics, struct DNM_stParsingDatas* _p_stExternData, struct HIE_tdstSuperObject_* _hSupObj, struct MTH3D_tdstVector_* _p_stWantedPosition, struct MTH3D_tdstVector_* _p_stNewPosition, float _xDT);
 
+#define DNM_CAM_C_FixedOrientation				0x0080
+#define DNM_CAM_C_NoAngularInertia				0x0008
+#define DNM_CAM_C_NoAngularParsing				0x0004
+#define DNM_CAM_C_NoLinearInertia				0x0002
+#define DNM_CAM_C_NoLinearParsing				0x0001
+#define DNM_CAM_C_NoObstacle					0x0040
+#define DNM_CAM_C_NoTargetInertia				0x0020
+#define DNM_CAM_C_NoTargetParsing				0x0010
+
 #endif

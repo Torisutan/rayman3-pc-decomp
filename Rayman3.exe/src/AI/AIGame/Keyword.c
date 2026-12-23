@@ -154,6 +154,20 @@ struct tdstNodeInterpret_* fn_p_stThenKeyWord(struct HIE_tdstSuperObject_* p_Sup
     return fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeInterpret_ *p_stTree, struct tdstNodeInterpret_ *p_stTreeInit)
+{
+	if(M_NodeToSkip(p_stTreeInit))
+	{
+		return (p_stTreeInit+M_NodeToSkip(p_stTreeInit));
+	}
+	else
+	{
+		p_stTree = fn_p_stSwapNextParameter(p_stTree + 1);
+		M_NodeToSkip(p_stTreeInit)=(unsigned short) (p_stTree-p_stTreeInit);
+	}
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeInit)
 {
     struct tdstNodeInterpret_* p_stTree;

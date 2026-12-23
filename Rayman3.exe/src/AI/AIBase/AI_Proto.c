@@ -21,6 +21,12 @@
 #include "SAI.h"
 #include "LDR/Specif/u_memory.h"
 
+void __cdecl fn_vInsertDsgvarOneDsgVarInSAI(char *p_MyVarAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags);
+
+#define AI_M_GetDsgVarModel(p_stMind)           ((p_stMind)->p_stAIModel->p_stDsgVar)
+
+void __cdecl fn_vReinitAIComport(struct AI_tdstMind_ *p_stMind);
+
 __inline struct tdstIntelligence_* fn_p_stSimulateAllocIntelligence(char** p_ptr, struct tdstScriptAI_** p_p_stScriptAI)
 {
     struct tdstIntelligence_* p_stIntelligence;
@@ -203,6 +209,195 @@ void fn_vReinitDesignerVariablesWithFlags(struct AI_tdstMind_* p_stMind, enum td
             }
         }
     }
+}
+
+void __cdecl ReinitDesignerVariables(struct AI_tdstMind_ *p_stMind)
+{
+    if (p_stMind != NULL)
+    {
+
+        if (p_stMind->p_stDsgMem != NULL)
+        {
+            char         *ptrSrc = NULL;
+            char         *ptrDst = p_stMind->p_stDsgMem->p_cDsgMemBuffer;
+            unsigned char ucVarId;
+
+            if (p_stMind->p_stDsgMem->p_cDsgMemBufferInit == NULL)
+            {
+
+                ptrSrc = AI_M_GetDsgVarModel(p_stMind)->p_cDsgMemDefaultInit;
+            }
+            else
+            {
+
+                ptrSrc = p_stMind->p_stDsgMem->p_cDsgMemBufferInit;
+            }
+
+            for (ucVarId = 0; ucVarId < AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar; ucVarId++)
+            {
+                unsigned long eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
+                enum tdeObjectTreeInit_ eFlags  = M_GetDsgVarInitType(p_stMind, ucVarId);
+
+                if (eFlags != OTI_WhenGameStart)
+                {
+
+                    unsigned long ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
+                    unsigned long ulMyVarSize;
+
+                    if (fn_GetDsgVarType(eDsgVarType) == E_vt_Array)
+                    {
+                        struct tdstArray_ *p_stArray = (struct tdstArray_ *)M_GetDsgVarAddrDefault(p_stMind, ucVarId);
+                        ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, p_stArray->ucMaxSize);
+                    }
+                    else
+                        ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, 0);
+                    memcpy(ptrDst + ulMyVarOffset, ptrSrc + ulMyVarOffset, ulMyVarSize);
+                }
+            }
+        }
+    }
+}
+
+void __cdecl AI_fn_vInsertDsgVarInSAI(struct AI_tdstMind_ *p_stMind)
+{
+  if (p_stMind!=NULL)
+  {
+
+    if ( (AI_M_p_stGetDsgMem(p_stMind) != NULL) && (AI_M_p_stGetDsgVar(p_stMind)!=NULL) )
+    {
+	  unsigned char ucVarId;
+
+      for (ucVarId=0;ucVarId<M_GetNbDsgVar(p_stMind);ucVarId++)
+	  {
+        SAI_tdeFlags eFlags=(SAI_tdeFlags)M_GetDsgVarSaveType(p_stMind,ucVarId);
+
+		if (eFlags!=(SAI_tdeFlags) 0)
+		{
+
+          char *p_MyVarAddr=(char*) M_GetDsgVarAddr(p_stMind,ucVarId);
+		  unsigned long eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
+
+		  if (fn_GetDsgVarType(eDsgVarType)==E_vt_Array)
+		  {
+			unsigned char ucIndex=0;
+			struct tdstArray_ *p_stArray=(struct tdstArray_*) p_MyVarAddr;
+			unsigned long eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
+
+			for (ucIndex=0;ucIndex<M_ARRAY_SIZE(p_stArray);ucIndex++)
+			{
+				p_MyVarAddr=(char*) M_ARRAY_ELEMENT(p_stArray,ucIndex);
+				fn_vInsertDsgvarOneDsgVarInSAI(p_MyVarAddr,eDsgVarTypeId,eFlags);
+			}
+		  }
+		  else
+		  {
+			fn_vInsertDsgvarOneDsgVarInSAI(p_MyVarAddr,eDsgVarType,eFlags);
+		  }
+		}
+	  }
+	}
+  }
+}
+
+void __cdecl fn_vReinitAIComport(struct AI_tdstMind_ *p_stMind)
+{
+
+    fn_vSetUltraOperatorPerso(NULL, NULL);
+
+    if (p_stMind != NULL)
+    {
+        struct tdstIntelligence_ *p_stReflexOrIntelligence;
+
+        if ((p_stReflexOrIntelligence = AI_M_p_stGetIntelligence(p_stMind)) != NULL)
+        {
+            fn_vReinitComport(p_stReflexOrIntelligence);
+        }
+
+        if ((p_stReflexOrIntelligence = AI_M_p_stGetReflex(p_stMind)) != NULL)
+        {
+            fn_vReinitComport(p_stReflexOrIntelligence);
+        }
+    }
+}
+
+void __cdecl fn_vReinitAI(struct AI_tdstMind_ *p_stMind)
+{
+    if (p_stMind != NULL)
+    {
+        fn_vReinitAIComport(p_stMind);
+        ReinitDesignerVariables(p_stMind);
+    }
+}
+
+void __cdecl fn_vReinitAIWithFlags(struct AI_tdstMind_ *p_stMind, enum tdeObjectTreeInit_ eObjIniType)
+{
+    if (p_stMind != NULL)
+    {
+
+        fn_vReinitAIComportWithFlags(p_stMind, eObjIniType);
+
+        fn_vReinitDesignerVariablesWithFlags(p_stMind, eObjIniType);
+    }
+}
+
+char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
+                                                 unsigned long ulSize)
+{
+    char *p_cDsgMemBuffer = NULL;
+    p_cDsgMemBuffer = (char *)(*p_ptr);
+    (*p_ptr) += ulSize * sizeof(char);
+
+    memset(p_cDsgMemBuffer, 0, ulSize);
+    return p_cDsgMemBuffer;
+}
+
+struct tdstActionTableEntry_ *__cdecl fn_p_stSimulateAllocActionTableEntry(
+    char **p_ptr,
+    unsigned char ucActionTableNbEntry)
+{
+    struct tdstActionTableEntry_ *p_stActionTableEntry = NULL;
+    p_stActionTableEntry = (struct tdstActionTableEntry_ *)(*p_ptr);
+    memset(*p_ptr, 0,
+           ucActionTableNbEntry * sizeof(struct tdstActionTableEntry_));
+    (*p_ptr) += (ucActionTableNbEntry * sizeof(struct tdstActionTableEntry_));
+    return p_stActionTableEntry;
+}
+
+struct tdstActionTable_ *__cdecl fn_p_stSimulateAllocActionTable(
+    char **p_ptr,
+    unsigned char ucActionTableNbEntry)
+{
+    struct tdstActionTable_      *p_stActionTable = NULL;
+    struct tdstActionTableEntry_ *p_stEntry       = NULL;
+    unsigned char            ucNEntry;
+
+    if (ucActionTableNbEntry != 0)
+    {
+        p_stActionTable = (struct tdstActionTable_ *)(*p_ptr);
+        memset(*p_ptr, 0, sizeof(struct tdstActionTable_));
+        (*p_ptr) += sizeof(struct tdstActionTable_);
+    }
+    else
+    {
+        return NULL;
+    }
+
+    p_stActionTable->ucNbEntries = ucActionTableNbEntry;
+    p_stActionTable->p_stEntry =
+        fn_p_stSimulateAllocActionTableEntry(p_ptr, ucActionTableNbEntry);
+
+    p_stActionTable->ucNbEntriesUsed = 0;
+    p_stActionTable->ucCurrentEntry  = 0;
+
+    for (ucNEntry = 0, p_stEntry = p_stActionTable->p_stEntry;
+         ucNEntry < ucActionTableNbEntry;
+         ucNEntry++, p_stEntry++)
+    {
+        p_stEntry->bUseDefaultActionReturn = g_ucUseDefaultActionReturn;
+        p_stEntry->ucNewActionReturn       = g_ucNewActionReturn;
+    }
+
+    return p_stActionTable;
 }
 
 unsigned char fn_ucIsRuleInActionTable(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule)

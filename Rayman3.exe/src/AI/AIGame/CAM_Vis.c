@@ -19,6 +19,11 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+#define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
+#define C_mode_FAILURE					4
+#define C_mode_MORE_CORRECT				8
+#define C_mode_MUSTSEE					1
+
 __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xX, xY, xZ, xResult;
@@ -38,6 +43,29 @@ char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH
     return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
 }
 
+char CAM_fn_cFindCorrectPosWithDir
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stDir,
+	struct MTH3D_tdstVector_		*_p_stCompute,
+	char					_cMode
+)
+{
+
+	struct MTH3D_tdstVector_	stTestedPos;
+
+	MTH3D_M_vAddVector(&stTestedPos, _p_stDir, &_p_stStruct->stTargetedPersoPos);
+
+	if(CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &stTestedPos, _cMode))
+		return 0;
+
+	else
+	{
+		MTH3D_M_vCopyVector(_p_stCompute, &stTestedPos);
+		return 1;
+	}
+}
+
 int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
 {
     float xPound1;
@@ -45,6 +73,25 @@ int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
     xPound1 = *((float*)_pv_Elem1 + 3);
     xPound2 = *((float*)_pv_Elem2 + 3);
     return (xPound2 > xPound1) ? -1 : ((xPound2 == xPound1) ? 0 : 1);
+}
+
+void CAM_fn_vForceFailureVisibility(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	struct MTH3D_tdstVector_	stComputeVector, stTempVector;
+	char				cMode;
+
+	cMode = C_mode_MUSTSEE|C_mode_FAILURE;
+	if(CONSTANT_FORCEBESTPOS)
+		cMode |= C_mode_MORE_CORRECT;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
+		return;
+
+	MTH3D_M_vSubVector(&stTempVector, &stComputeVector, &_p_stStruct->stCurrentCameraPos);
+	_p_stStruct->hCineinfo->eState = CAM_e_State_FailureVisibility;
+
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &stComputeVector);
 }
 
 void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
@@ -120,4 +167,18 @@ void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, s
     CAM_fn_vComputeMovePos(_p_stStruct);
     MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
     MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
+}
+
+void CAM_fn_vRestoreNormalState(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
+
+	CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
+	CAM_fn_vSetCineinfoWorkFromVisibility(_p_stStruct->hCineinfo);
+
+	_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_NoShift;
+	_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
+
+	CAM_fn_vComputeMovePosWithDynTheta(_p_stStruct);
 }

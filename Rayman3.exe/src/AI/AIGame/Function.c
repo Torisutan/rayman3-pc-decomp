@@ -73,6 +73,21 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
+{
+    if (_p_stObstacle != (void *)0)
+    {
+        struct GMT_tdstGameMaterial_* hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(_p_stObstacle);
+        if (GMT_fn_b_ulIsValid(hGameMaterial))
+        {
+            struct GMT_tdstCollideMaterial_* hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
+            if (hMaterialCollide != 0 && hMaterialCollide != (struct GMT_tdstCollideMaterial_*)-1)
+                return GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
+        }
+    }
+    return 0;
+}
+
 struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     unsigned int ulIndEnv;
@@ -469,6 +484,16 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    long lValue;
+
+    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
+    M_GetSetParam_RedValue(p_stValue)=lValue;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -478,6 +503,36 @@ struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSup
 
     if (*lValue > 100) *lValue = 100;
     else if (*lValue < 0) *lValue = 0;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalGreen(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    long lValue;
+
+    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
+    M_GetSetParam_GreenValue(p_stValue)=lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    long lValue;
+
+    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
+    M_GetSetParam_BlueValue(p_stValue)=lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalAlpha(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    long lValue;
+
+    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
+    M_GetSetParam_AlphaValue(p_stValue)=lValue;
     return p_stTree;
 }
 

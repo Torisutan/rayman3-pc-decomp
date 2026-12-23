@@ -62,6 +62,13 @@ void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharact
     hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
 }
 
+void SECT_fn_vGetCenterOfBorder (struct SECT_tdstSector_* _hSector,
+								 struct MTH3D_tdstVector_			 *_p_stCenter)
+{
+    MTH3D_M_vAddVector(_p_stCenter, &_hSector->stMinMaxPoints[0], &_hSector->stMinMaxPoints[1]);
+    MTH3D_M_vDivScalarVector(_p_stCenter, _p_stCenter, MTH_C_2);
+}
+
 struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
 {
     struct SECT_tdstListOfDNMLights_* hDNMLightsElement;
@@ -79,6 +86,25 @@ void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_*
 void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode)
 {
     LST2_M_DynamicIsolate(hNode);
+}
+
+BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SECT_tdstSector_* _hSector)
+{
+    struct MTH3D_tdstVector_ stMin, stMax;
+
+    SECT_fn_vGetMinPointInBorder(_hSector, &stMin);
+    SECT_fn_vGetMaxPointInBorder(_hSector, &stMax);
+
+    if ((_p_stPosition->xX < stMin.xX) || (_p_stPosition->xX > stMax.xX))
+        return FALSE;
+
+    if ((_p_stPosition->xY < stMin.xY) || (_p_stPosition->xY > stMax.xY))
+        return FALSE;
+
+    if ((_p_stPosition->xZ < stMin.xZ) || (_p_stPosition->xZ > stMax.xZ))
+        return FALSE;
+
+    return TRUE;
 }
 
 void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode)

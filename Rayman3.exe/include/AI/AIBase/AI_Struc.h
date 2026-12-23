@@ -23,4 +23,10 @@ struct AI_tdstMind_ {
     unsigned char bDoingIntel;
 };
 
+#define AI_M_p_stGetAIModel(p_stMind)					((p_stMind)->p_stAIModel)
+#define AI_M_p_stGetDsgMem(p_stMind)                    ((p_stMind)->p_stDsgMem)
+#define AI_M_p_stGetDsgVar(p_stMind)                    (AI_M_p_stGetAIModel(p_stMind)->p_stDsgVar)
+#define AI_M_p_stGetIntelligence(p_stMind)              ((p_stMind)->p_stIntelligence)
+#define AI_M_p_stGetReflex(p_stMind)                    ((p_stMind)->p_stReflex)
+
 #endif

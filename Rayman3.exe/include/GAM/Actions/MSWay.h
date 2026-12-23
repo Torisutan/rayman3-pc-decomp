@@ -32,4 +32,8 @@ void fn_vMSWayDesinit(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayFree(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayInit(struct tdstEngineObject_* p_stObject);
 
+#define MSWAY_M_hGetMSWayFromEngineObject(_EngineObject)\
+ ((_EngineObject)->h_MSWay)
+#define MSWAY_M_hInvalidMsWayHandle ((struct tdstMSWay_*)NULL)
+
 #endif

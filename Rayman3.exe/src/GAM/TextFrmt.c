@@ -14,6 +14,10 @@
 #include "RND.h"
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_script.h"
+#include "SPO.h"
+
+#define TFMT_C_xZero                  (0.0f)
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 struct tdstDefaultValuesForCharacter_ {
     float m_xCharWidth;
@@ -60,6 +64,28 @@ __inline void TFMT_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, tdu
 }
 
 __inline struct tdstFamilyList_* fn_h3dDataGetFamily(struct tdst3dData_* h_3dData) { return h_3dData->h_Family; }
+
+void __cdecl TFMT_vInitFormatterStatus(struct stTfmtStatus_ *_p_stStatus,
+                                       struct HIE_tdstSuperObject_ *_hSuperObjPerso,
+                                       MTH_tdxReal _xScreenWidth)
+{
+    OffsetObjectTable = 0;
+
+	if ( gs_hRandomHandleForTFMT == -1 )
+		gs_hRandomHandleForTFMT = RND_fn_hReserveANewHandleIndex();
+
+    _p_stStatus->xScreenWidth = _xScreenWidth;
+    _p_stStatus->xBaseCharX = _p_stStatus->xBaseCharZ = TFMT_C_xZero;
+    _p_stStatus->xBaseToAddX = TFMT_C_xZero;
+	_p_stStatus->xCharWidth = g_stDefaultValuesForCharacter.m_xCharWidth;
+	_p_stStatus->xLineHeight = g_stDefaultValuesForCharacter.m_xLineHeight;
+	_p_stStatus->xCharZoom = g_stDefaultValuesForCharacter.m_xCharZoom;
+    _p_stStatus->xCurCharZoom = TFMT_C_xZero;
+    _p_stStatus->cJustificationMode = 'l';
+    _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(
+        fn_h3dDataGetFamily(M_GetMSHandle(_hSuperObjPerso,3dData)), 0);
+    _p_stStatus->xRandomPosRadius = TFMT_C_xZero;
+}
 
 void TFMT_vInitTextAfficheStructure(void)
 {
@@ -118,6 +144,14 @@ void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_Super
     }
 }
 
+void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
+{
+    long i;
+
+    for (i = 0; i < TFMT_MAX_WIDTHTABLEELMENT; i++)
+        TFMT_ga_fLetterSpacing[i] = _xValue;
+}
+
 void TFMT_vUpdateSpacingTable(char* szText)
 {
     char* szCur;
@@ -161,4 +195,20 @@ struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)
 {
 
     return *(struct tdstAnim3d_**)h_State;
+}
+
+void __cdecl TFMT_vSetDefaultValuesCharacter(
+    MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
+{
+	g_stDefaultValuesForCharacter.m_xCharWidth  = MTH_C_ZERO ;
+	if ( MTH_M_bGreaterEqual(_xLineHeight, MTH_C_ZERO) )
+	{
+		g_stDefaultValuesForCharacter.m_xLineHeight = _xLineHeight;
+
+	}
+	if ( MTH_M_bGreaterEqual(_xCharZoom, MTH_C_ZERO) )
+	{
+		g_stDefaultValuesForCharacter.m_xCharZoom   = _xCharZoom;
+	}
+    TFMT_vInitScapingTable(_xCharWidth);
 }

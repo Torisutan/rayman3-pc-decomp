@@ -15,6 +15,36 @@
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_string.h"
 
+#define AGO_APPEAR			0x00007000
+#define AGO_MOVINGSINXYUP	0x0000000B
+#define AGO_ZELDA			0x00080000
+#define LIMIT_AGO_TO_EVERY(timelimit) \
+{ \
+	static MTH_tdxReal NextBubble;					 \
+	g_ffFrameTime = AGO_fGetTimeInSeconds();			 \
+	if ((g_AGO_MustReinitStaticVars) || (NextBubble == MTH_C_ZERO)) NextBubble = g_ffFrameTime;	 \
+	if (NextBubble > g_ffFrameTime) return;			 \
+	NextBubble = g_ffFrameTime + timelimit;				 \
+}
+MTH_tdxReal AGO_fGetTimeInSeconds(void);
+
+#define AGO_ENDASPLOUF		0x00020000
+#define AGO_FALLING			0x00000001
+#define AGO_PC_M_vCopyVector(VectDest, VectA) \
+{ \
+	MTH_tdxReal *pfDest = (MTH_tdxReal *)(VectDest); \
+	MTH_tdxReal *pfSrc = (MTH_tdxReal *)(VectA); \
+	*pfDest++ = *pfSrc++; \
+	*pfDest++ = *pfSrc++; \
+	*pfDest++ = *pfSrc++; \
+}
+#define AGO_SHADE_SLOW		0x00001000
+#define AGO_MOVING_AND_SLOWING 0x00000009
+#define AGO_SHADE_FAST		0x00003000
+#define AGO_MOVING			0x00000003
+#define AGO_SCALING_SLOW		0x00000100
+#define AGO_SHADE_MID 		0x00002000
+
 struct AGO_Part_ {
     unsigned int ulType;
     unsigned int AnimTime;
@@ -318,6 +348,29 @@ void CreateType52AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     AGO_vCreatePart(0x90003, Pos, Direction, 1.0f, scale, scale, hVisualMaterial);
 }
 
+void CreateType60AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	int i;
+	MTH_tdxReal scale;
+
+	if (g_DoSmallPlouf)
+		return;
+
+	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
+	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
+
+	for (i = 0 ; i < 10 ; i++)
+	{
+		Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.0f), MTH_M_xConstFloatToReal(3.0f));
+		Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-3.0f), MTH_M_xConstFloatToReal(3.0f));
+		Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.0f), MTH_M_xConstFloatToReal(6.0f));
+		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.03f), MTH_M_xConstFloatToReal(0.05f));
+		AGO_vCreatePart( AGO_FALLING | AGO_SHADE_SLOW | AGO_ENDASPLOUF,  &Pos,  &Direction,  Pos.xZ, scale, scale, hVisualMaterial);
+	}
+}
+
 void CreateType62AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
     float* p1;
@@ -342,6 +395,57 @@ void CreateType62AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
 
         AGO_vCreatePart(0x10003, Pos, Direction, time, scale, scale, hVisualMaterial);
     }
+}
+
+void CreateType15AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection,
+                     void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	MTH_tdxReal scale;
+	int i,j;
+	MTH_tdxReal offset,offset2;
+
+	for (i = 8 ; i ; i--)
+	{
+		g_AGO_AnimTimeScale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_C_3);
+		offset = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.5f), MTH_M_xConstFloatToReal(0.8f));
+		offset2 = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.5f), MTH_M_xConstFloatToReal(2.2f)) * parameter;
+		scale = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.8f), MTH_M_xConstFloatToReal(1.5f));
+
+		for (j = 0 ; j < 3 ; j++)
+		{
+			(&Direction.xX)[j] = (&p_stDirection->xX)[j] * offset2;
+			(&Pos.xX)[j] = (&p_stPosition->xX)[j] + offset * (&p_stDirection->xX)[j];
+		}
+
+		AGO_vCreatePart( AGO_MOVING_AND_SLOWING | AGO_SHADE_FAST,  &Pos,  &Direction,  offset2 , scale, scale, hVisualMaterial );
+	}
+}
+
+void CreateType158AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection,
+                      void *hVisualMaterial, MTH_tdxReal parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	MTH_tdxReal scale;
+	int i, j;
+	MTH_tdxReal offset2;
+
+	for (i = 8 ; i ; i--)
+	{
+		g_AGO_AnimTimeScale=FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(0.2f), MTH_M_xConstFloatToReal(3.0f));
+		offset2 = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(4.0f), MTH_M_xConstFloatToReal(6.5f));
+		scale = parameter;
+
+		for (j = 0 ; j < 3 ; j++)
+		{
+			(&Direction.xX)[j] = (&p_stDirection->xX)[j] * offset2 + (&p_stDirection->xX)[j] * FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-1.5f), MTH_M_xConstFloatToReal(1.5f));
+			(&Pos.xX)[j] = (&p_stPosition->xX)[j] + FLOAT_RANGED_RANDOM(MTH_C_ZERO, MTH_M_xConstFloatToReal(0.3f)) * (&p_stDirection->xX)[j];
+		}
+
+		AGO_vCreatePart( AGO_MOVING   | AGO_SHADE_MID | AGO_SCALING_SLOW,  &Pos,  &Direction,  offset2 , scale, scale, hVisualMaterial );
+	}
 }
 
 void CreateType21AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
@@ -388,6 +492,44 @@ void CreateType65AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
     AGO_vCreatePart(12, Pos, Direction, 3.0f * parameter, scale, scale, hVisualMaterial);
 }
 
+void CreateType28AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection,
+                       void *hVisualMaterial, float parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	MTH_tdxReal scale;
+
+	LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
+
+	Pos.xX = p_stPosition->xX + MTH_C_8 * p_stDirection->xX + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
+	Pos.xY = p_stPosition->xY + MTH_C_8 * p_stDirection->xY + FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
+	Pos.xZ = p_stPosition->xZ + MTH_C_8 * p_stDirection->xZ + FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4);
+	scale = FLOAT_RANGED_RANDOM(parameter * MTH_M_xConstFloatToReal(0.20f), parameter * MTH_M_xConstFloatToReal(0.25f));
+	Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.5f), MTH_M_xConstFloatToReal(4.5f));
+	AGO_vCreatePart( AGO_ZELDA |  AGO_MOVINGSINXYUP |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2, scale, scale, hVisualMaterial );
+}
+
+void CreateType67AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection,
+                       void *hVisualMaterial, float parameter)
+{
+	struct MTH3D_tdstVector_ Pos;
+	struct MTH3D_tdstVector_ Direction;
+	MTH_tdxReal scale;
+
+	LIMIT_AGO_TO_EVERY(MTH_M_xConstFloatToReal(0.05f));
+
+	Pos.xX = p_stPosition->xX + MTH_C_8 * p_stDirection->xX + MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
+	Pos.xY = p_stPosition->xY + MTH_C_8 * p_stDirection->xY + MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_4, MTH_C_4);
+	Pos.xZ = p_stPosition->xZ + MTH_C_8 * p_stDirection->xZ + MTH_C_2 * FLOAT_RANGED_RANDOM(-MTH_C_5, -MTH_C_4);
+	scale = FLOAT_RANGED_RANDOM(MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.10f)), MTH_M_xMul(parameter, MTH_M_xConstFloatToReal(0.15f)));
+	Direction.xX = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xY = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(-0.2f), MTH_M_xConstFloatToReal(0.2f));
+	Direction.xZ = FLOAT_RANGED_RANDOM(MTH_M_xConstFloatToReal(2.5f), MTH_M_xConstFloatToReal(4.5f));
+	AGO_vCreatePart( AGO_ENDASPLOUF | AGO_ZELDA |  AGO_MOVINGSINXYUP |  AGO_APPEAR,  &Pos,  &Direction,  MTH_C_Inv2, scale, scale, hVisualMaterial );
+}
+
 void CreateType104AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial)
 {
     float* p1;
@@ -406,6 +548,31 @@ void CreateType104AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstV
         Direction[2] = 0.0f;
         AGO_vCreatePart(0x10001, Pos, Direction, FLOAT_RANGED_RANDOM(1.0f, 3.0f), 0.0f, 0.0f, hVisualMaterial);
     }
+}
+
+int __cdecl AGO_CompareVector(struct MTH3D_tdstVector_ *v1, struct MTH3D_tdstVector_ *v2)
+{
+	int i;
+
+	for (i = 0 ; i < 3 ; i++)
+		if ((&v1->xX)[i] != (&v2->xX)[i])
+			return 0;
+	return 1;
+}
+
+void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
+{
+	MTH_tdxReal other[3];
+	Position[0] = Position[0] + Direction[0] * MTH_M_xConstFloatToReal(0.13f);
+	Position[1] = Position[1] + Direction[1] * MTH_M_xConstFloatToReal(0.13f);
+	Position[2] = Position[2] + Direction[2] * MTH_M_xConstFloatToReal(0.1f) + MTH_M_xConstFloatToReal(0.2f);
+
+	other[0] = Direction[1];
+	other[1] = -Direction[0];
+	other[2] = MTH_C_ZERO;
+
+	Position[0] = Position[0] + other[0] * MTH_M_xConstFloatToReal(0.3f);
+	Position[1] = Position[1] + other[1] * MTH_M_xConstFloatToReal(0.3f);
 }
 
 void CreateType13AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)

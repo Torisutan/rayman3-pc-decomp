@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Re-measure every function in docs/ledger.json against your Rayman3.exe.  python tools/check.py"""
 import collections
+import concurrent.futures
 import json
 import os
 import sys
@@ -15,8 +16,14 @@ def main():
     for k, v in led.items():
         by_src[v["src"]][v["name"]] = (int(k, 16), v["status"])
     pe, tally, bad = core.PE(core.EXE), collections.Counter(), 0
-    for src, fns in sorted(by_src.items()):
-        res, log = core.measure_tu(os.path.join(core.ROOT, src), {n: a for n, (a, _v) in fns.items()}, pe, defs=["/W1"])
+
+    def measure(item):
+        src, fns = item
+        return core.measure_tu(os.path.join(core.ROOT, src), {n: a for n, (a, _v) in fns.items()}, pe, defs=["/W1"])
+    todo = sorted(by_src.items())
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        measured = list(ex.map(measure, todo))
+    for (_src, fns), (res, log) in zip(todo, measured):
         for name, (verdict, diffs, _len) in res.items():
             tally[verdict] += 1
             want = fns[name][1]

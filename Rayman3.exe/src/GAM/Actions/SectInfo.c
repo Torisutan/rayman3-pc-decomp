@@ -16,6 +16,24 @@
 #include "SPO.h"
 #include "PLD.h"
 
+struct GAM_PC_tdstMapLinkPos_
+{
+    long                                 lSubMapNumber;
+    struct MAT_tdstTransformation_    *p_stPosition;
+    struct GAM_PC_tdstMapLinkPos_       *p_stNext;
+};
+
+void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
+{
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_SectInfo!=NULL)
+		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
+}
+
 void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject)
 {
     p_stObject->h_SectInfo = NULL;
@@ -123,11 +141,6 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
-static __inline void* HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_* _hSprObj)
-{
-    return _hSprObj->hLinkedObject.p_stCharacter;
-}
-
 void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter)
 {
     SECT_fn_vIsolateCharListNode(((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo->hNodeInSector);
@@ -172,4 +185,18 @@ void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, str
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(struct tdstMicro_);
+}
+
+struct MAT_tdstTransformation_ *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
+{
+    long lSubMapNumber;
+    struct GAM_PC_tdstMapLinkPos_ *p_stLink;
+
+    lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);
+    for (p_stLink = gs_hFirstSubMapPosition; p_stLink != NULL; p_stLink = p_stLink->p_stNext)
+    {
+        if (p_stLink->lSubMapNumber == lSubMapNumber)
+            return p_stLink->p_stPosition;
+    }
+    return NULL;
 }

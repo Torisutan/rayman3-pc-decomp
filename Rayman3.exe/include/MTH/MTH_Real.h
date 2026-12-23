@@ -3,13 +3,6 @@
 
 __inline int MTH_M_xRealToLong(float _xValue);
 
-__inline int MTH_M_xRealToLong(float _xValue)
-{
-    int _lResult;
-    _lResult = (long)(_xValue);
-    return _lResult;
-}
-
 typedef float MTH_tdxReal;
 
 #define MTH_C_Pi                (float)  3.141592653589793
@@ -75,5 +68,20 @@ __inline MTH_tdxReal MTH_M_xACosOpt( MTH_tdxReal xA )
     return (float) acos((double) (xA));
 }
 #define MTH_M_xACos(a) (MTH_M_xACosOpt(a))
+
+#define MTH_M_xConstFloatToReal(_x) ((MTH_tdxReal)(_x))
+#define MTH_M_xDoubleToFloat( X )           (float) (X)
+#define MTH_M_xDoubleToReal             MTH_M_xDoubleToFloat
+#define MTH_M_xFloatToFloat( X )            (X)
+#define MTH_M_xFloatToReal              MTH_M_xFloatToFloat
+#define MTH_M_xLongToFloat( X )             (float) (X)
+#define MTH_M_xLongToReal               MTH_M_xLongToFloat
+
+__inline int MTH_M_xRealToLong(float _xValue)
+{
+    int _lResult;
+    _lResult = (long)(_xValue);
+    return _lResult;
+}
 
 #endif

@@ -11,6 +11,15 @@
 #include "RND.h"
 #include "SAI.h"
 #include "LDR/Specif/u_memory.h"
+#include "SPO.h"
+
+static __inline
+struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_CurrentState);
+}
+
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -64,6 +73,20 @@ void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameR
     h_3dData->ucFrameRate = ucFrameRate2;
 }
 
+void __cdecl fn_v3dDataFactorFrameRate(struct tdst3dData_* _h3dData, unsigned long _ulFactor100)
+{
+    unsigned long ulNbFrames;
+    unsigned char ucFrameRate =
+        (unsigned char)(fn_scGetSpeedInState(fn_h3dDataGetCurrentState(_h3dData)) * _ulFactor100 / 100L);
+
+    if (ucFrameRate > 1)
+    {
+        ulNbFrames = (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - _h3dData->ulStartTime) * _h3dData->ucFrameRate;
+        _h3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - ulNbFrames / ucFrameRate;
+        _h3dData->ucFrameRate = ucFrameRate;
+    }
+}
+
 void fn_v3dDataSetGlobalAccelerationFactor(float fFactor)
 {
     if (fFactor < 1.0f / 10.0f)
@@ -108,6 +131,20 @@ void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsign
     h_3dData->ucLightComputationFrequency = _ucFrequency;
     if (h_3dData->cLightCounter >= h_3dData->ucLightComputationFrequency)
         h_3dData->cLightCounter = 0;
+}
+
+void fn_v3dDataUpdateLightCounter(struct HIE_tdstSuperObject_* hSprObj)
+{
+    struct tdst3dData_* h_3dData;
+
+    if (hSprObj != NULL) {
+        h_3dData = M_GetMSHandle(hSprObj, 3dData);
+        if (h_3dData != NULL) {
+            if (++h_3dData->cLightCounter == h_3dData->ucLightComputationFrequency) {
+                h_3dData->cLightCounter = 0;
+            }
+        }
+    }
 }
 
 int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition)

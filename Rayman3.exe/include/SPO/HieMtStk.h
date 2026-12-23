@@ -18,4 +18,7 @@ ACP_tdxBool HIE_fn_bLoadIdentity(void);
 void HIE_fn_vCreateMatrixStack(void);
 void HIE_fn_vInitMatrixStack(void);
 
+#define HIE_C_lMaxMatrixInStack	50
+#define OK 1
+
 #endif

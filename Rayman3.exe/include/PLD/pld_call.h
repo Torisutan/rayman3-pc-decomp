@@ -1,11 +1,11 @@
 #ifndef __PLD_PLD_CALL_H__
 #define __PLD_PLD_CALL_H__
 
-#include "MAT/matsprot.h"
-#include "GAM/CineDef.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "GAM/MainChar.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
+#include "MAT/matsprot.h"
+#include "MEC/MECTools.h"
 #include "MNC/load/loadarea.h"
 
 struct GLI_tdstTexture_;

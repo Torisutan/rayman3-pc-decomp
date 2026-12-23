@@ -1,6 +1,8 @@
 #ifndef __HDL_H__
 #define __HDL_H__
 
+#include "HDL/GmtHandl.h"
+
 #include "acp_base.h"
 
 struct GEO_tdstFaceMapDescriptor_;
@@ -22,5 +24,7 @@ typedef void* DNM_tdxHandleToMecIdentityCard;
 typedef struct GLD_tdstViewportAttributes_* GLD_tdxHandleToViewportAttributes;
 typedef struct GLI_tdstLight_* GLI_tdxHandleToLight;
 typedef void* HIE_tdxHandleToVoid;
+
+#define GEO_tdxHandleToMatrix struct MAT_tdstTransformation_*
 
 #endif

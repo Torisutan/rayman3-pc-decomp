@@ -82,4 +82,16 @@ unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0
 void fn_vTestUnusedComport(void);
 unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
 
+#define M_GetDsgMemBuffer(p_stMind)        (AI_M_p_stGetDsgMem(p_stMind)->p_cDsgMemBuffer)
+#define M_GetDsgMemDefaultInit(p_stMind)       (AI_M_GetDsgVarModel(p_stMind)->p_cDsgMemDefaultInit)
+#define M_GetDsgVar(p_stMind)              (*(AI_M_p_stGetDsgMem(p_stMind)->p_p_stDsgVar))
+#define M_GetDsgVarAddr(p_stMind,ucId)     (M_GetDsgMemBuffer(p_stMind)+M_GetDsgVarOffset(p_stMind,ucId))
+#define M_GetDsgVarAddrDefault(p_stMind,ucId)  (M_GetDsgMemDefaultInit(p_stMind)+M_GetDsgVarOffset(p_stMind,ucId))
+#define M_GetDsgVarInfo(p_stMind,ucId)     (&(M_GetDsgVar(p_stMind)->p_stDsgVarInfo[ucId]))
+#define M_GetDsgVarInitType(p_stMind,ucId) (M_GetDsgVarInfo(p_stMind,ucId)->eInitType)
+#define M_GetDsgVarOffset(p_stMind,ucId)   (M_GetDsgVarInfo(p_stMind,ucId)->ulOffsetInDsgMem)
+#define M_GetDsgVarSaveType(p_stMind,ucId) (M_GetDsgVarInfo(p_stMind,ucId)->eSaveType)
+#define M_GetDsgVarType(p_stMind,ucId)     (M_GetDsgVarInfo(p_stMind,ucId)->eDsgVarTypeId)
+#define M_GetNbDsgVar(p_stMind)                (AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar)
+
 #endif

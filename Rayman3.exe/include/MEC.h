@@ -4,14 +4,18 @@
 #include "MEC/DNMCame.h"
 #include "MEC/DNMDynam.h"
 #include "MEC/DNMMTH.h"
+#include "MEC/DNMObsta.h"
 #include "MEC/DNMRepor.h"
+#include "MEC/DNMSurSt.h"
 #include "MEC/MECBase.h"
 #include "MEC/MECBhv.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECCol.h"
+#include "MEC/MECDef.h"
 #include "MEC/MECOpt.h"
 #include "MEC/MECPfm.h"
 #include "MEC/hidcard.h"
+#include "MEC/macdpid.h"
 
 #include "MTH/MTH3d.h"
 

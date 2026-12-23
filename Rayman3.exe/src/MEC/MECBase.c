@@ -13,6 +13,20 @@
 #include "SCT.h"
 #include "PLD.h"
 #include "SPO.h"
+#include "POS.h"
+
+static __inline
+void POS_fn_vCopyMatrix (struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
+{
+	M_CheckPointer(_hDst);
+	M_CheckPointer(_hSrc);
+	memcpy (_hDst , _hSrc , sizeof (struct MAT_tdstTransformation_));
+}
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
 
 #define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \
     {                                                                          \
@@ -111,4 +125,50 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
 int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
 {
     return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
+}
+
+void __cdecl MEC_fn_vImposeActorMatrix(struct HIE_tdstSuperObject_ *hSupObj)
+{
+    struct MAT_tdstTransformation_ *hCurrentMatrix, *hPreviousMatrix;
+    struct MAT_tdstTransformation_ *hAbsolutePreviousMatrix, *hPrevPreviousMatrix;
+    struct MAT_tdstTransformation_* hGlobalMatrix;
+    struct DNM_stDynamics *p_stDynamic;
+
+    p_stDynamic = fn_p_stDynamGetDynamicsSO(hSupObj);
+    if (!p_stDynamic) return;
+
+    hCurrentMatrix  = DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic);
+    hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic);
+    hGlobalMatrix   = HIE_fn_hGetSuperObjectGlobalMatrix(hSupObj);
+
+    POS_fn_vCopyMatrix(hCurrentMatrix, hGlobalMatrix);
+    POS_fn_vCopyMatrix(hPreviousMatrix, hGlobalMatrix);
+    MTH3D_M_vNullVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic));
+    DNM_M_vDynamicsSetActorMove(p_stDynamic, 1  );
+
+    if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
+    {
+        hAbsolutePreviousMatrix = DNM_M_p_stDynamicsGetAbsolutePreviousMatrix(p_stDynamic);
+        hPrevPreviousMatrix     = DNM_M_p_stDynamicsGetPrevPreviousMatrix(p_stDynamic);
+
+        POS_fn_vCopyMatrix(hAbsolutePreviousMatrix, hGlobalMatrix);
+        POS_fn_vCopyMatrix(hPrevPreviousMatrix, hGlobalMatrix);
+    }
+}
+
+void __cdecl DNM_fn_vSetHangingLimit(struct DNM_stDynamics *p_stDynamic,
+                                     MTH_tdxReal xValue)
+{
+    if (MEC_fn_bIsPlatform(p_stDynamic))
+    {
+        struct HIE_tdstSuperObject_ *hPlatformSO = DNM_M_hDynamicsGetPlatformSO(p_stDynamic);
+        struct MAT_tdstTransformation_* hGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(hPlatformSO);
+        MTH_tdxReal xPlatformZ = MTH3D_M_xGetZofVector(
+            POS_fn_p_stGetTranslationVector(hGlobal));
+        DNM_M_vDynamicsSetHangingLimit(p_stDynamic, MTH_M_xSub(xValue, xPlatformZ));
+    }
+    else
+    {
+        DNM_M_vDynamicsSetHangingLimit(p_stDynamic, xValue);
+    }
 }

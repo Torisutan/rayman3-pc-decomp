@@ -10,6 +10,17 @@
 
 static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* p_stObject) { return p_stObject->h_Brain->p_stMind; }
 
+void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_Brain != NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_Brain = fn_h_BrainRealAlloc();
+}
+
 void fn_vBrainDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

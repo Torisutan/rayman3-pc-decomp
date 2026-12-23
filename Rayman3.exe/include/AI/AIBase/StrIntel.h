@@ -74,4 +74,18 @@ unsigned char fn_ucChangeComportIntell(struct tdstIntelligence_* p_stIntelligenc
 unsigned char fn_ucGetTreeNbParam(struct tdstNodeInterpret_* p_stTree);
 void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 
+#define M_GetComportNbRules(p_stComp)      ((p_stComp)->ucNbRules)
+#define M_GetComportRules(p_stComp)        ((p_stComp)->p_stRules)
+#define M_GetCurrentComport(p_stInt)       ((p_stInt)->p_stCurrentComport)
+#define M_GetCurrentSchedule(p_stInt)      ((p_stInt)->p_stCurrentSchedule)
+#define M_GetNbRules(p_stInt)              (M_GetComportNbRules(M_GetCurrentComport(p_stInt)))
+#define M_GetNoComportInit(p_stInt)        ((p_stInt)->ulNoComportInit)
+#define M_GetNodeInterpret(p_Tree)          ((p_Tree)->p_stNodeInterpret)
+#define M_GetNodeInterpretN(p_Tree, NNode)  (&(M_GetNodeInterpret(p_Tree)[NNode]))
+#define M_GetPrevComport(p_stInt)		   ((p_stInt)->p_stPrevComport)
+#define M_GetRuleN(p_stInt, NRule)         (&(M_GetRules(p_stInt)[(NRule)]))
+#define M_GetRules(p_stInt)                (M_GetComportRules(M_GetCurrentComport(p_stInt)))
+#define M_NodeToSkip(p_Tree)               ((p_Tree)->uwNodeToSkip)
+#define M_TypeUnionInterpret(p_Tree)       (&((p_Tree)->uDummy.uId))
+
 #endif
