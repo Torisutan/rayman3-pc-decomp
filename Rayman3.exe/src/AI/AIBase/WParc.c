@@ -19,9 +19,34 @@
 #include "MEC.h"
 #include "AIMacros.h"
 
+struct WP_tdstArc_ *WPARC_CreateArc(struct WP_tdstGraphNode_ *hNode, long lWeight, unsigned long ulCapability);
+void WPARC_fn_vDestroyArc(struct WP_tdstArc_ *hArc);
+
 void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
 {
     Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
+}
+
+void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_ *hList)
+{
+    struct WP_tdstArc_ *hElement, *hNextElement;
+    int i;
+
+    if (fn_bScriptTransitionDeallocationCondition())
+    {
+        WPG_fn_vSetAllocMode();
+        if (hList)
+        {
+            LST2_M_DynamicForEachMovingElementOf(&hList->m_hArc, hElement, hNextElement, i)
+            {
+                LST2_M_DynamicIsolate(hElement);
+                WPARC_fn_vDestroyArc(hElement);
+            }
+            HMU_fn_vFree(&hList, 1);
+            hList = NULL;
+        }
+        WPG_fn_vClearAllocMode();
+    }
 }
 
 void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode,
@@ -139,4 +164,35 @@ int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstG
         }
     }
     return -1;
+}
+
+struct WP_tdstArc_ *WPARC_CreateArc(struct WP_tdstGraphNode_ *hNode, long lWeight, unsigned long ulCapability)
+{
+    struct WP_tdstArc_ *hNewArc;
+
+    WPG_fn_vSetAllocMode();
+    hNewArc = (struct WP_tdstArc_ *)HMU_fn_p_vMalloc(sizeof(struct WP_tdstArc_), 1);
+
+    if (hNewArc != NULL)
+    {
+        LST2_M_DynamicInitElement(hNewArc);
+        hNewArc->m_hNode = hNode;
+        hNewArc->m_ulCapabilityInit = ulCapability;
+        hNewArc->m_ulCapability = ulCapability;
+        hNewArc->m_lWeightInit = lWeight;
+        hNewArc->m_lWeight = lWeight;
+    }
+    WPG_fn_vClearAllocMode();
+    return (hNewArc);
+}
+
+void WPARC_fn_vDestroyArc(struct WP_tdstArc_ *hArc)
+{
+    WPG_fn_vSetAllocMode();
+    if (hArc != NULL)
+    {
+        HMU_fn_vFree(&hArc, 1);
+        hArc = NULL;
+    }
+    WPG_fn_vClearAllocMode();
 }

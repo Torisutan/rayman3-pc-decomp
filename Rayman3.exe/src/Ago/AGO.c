@@ -455,6 +455,38 @@ void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long 
         g_stTheBitmaps[Num].ucDestinationViewport = NumeroVp - 1;
 }
 
+void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_ *p_stVpt)
+{
+    int i;
+
+    FUN_00470ae0();
+    for (i = MAX_ICONES - 1; i >= 0; i--)
+    {
+        if (i == AGO_g_iIndexOfClippedSprite)
+            GAM_fn_vClipFixObject(p_stVpt);
+
+        if ((g_TheIcones[i].Transparency > 0) && (g_TheIcones[i].DestinationViewport == g_ucCurrentViewport))
+        {
+            GLI_vSetGlobalAlpha((float)g_TheIcones[i].Transparency);
+            GLI_g_AnimatedTextureToUse = GLI_xRefreshAnimatedTextureIfNeeded(g_TheIcones[i].Material);
+            GLI_vDraw2DSpriteWithPercentAndUVs(p_stVpt,
+                                               g_TheIcones[i].Coords[0], g_TheIcones[i].Coords[1],
+                                               g_TheIcones[i].Coords[2], g_TheIcones[i].Coords[3],
+                                               g_TheIcones[i].UVs[0][0], g_TheIcones[i].UVs[1][0],
+                                               g_TheIcones[i].UVs[0][1], g_TheIcones[i].UVs[1][1],
+                                               g_TheIcones[i].Material);
+        }
+
+        if (i == AGO_g_iIndexOfClippedSprite)
+            GAM_fn_vResetClipFixObject(p_stVpt);
+    }
+    FUN_00470b00();
+    GLI_g_AnimatedTextureToUse = 0;
+    GLI_vDisplayLifeBars();
+    GLI_vDisplayBigBossLifeBars();
+    AGO3_DisplayDigitalScore(p_stVpt);
+}
+
 void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
 {
     int i;
@@ -1295,4 +1327,9 @@ void FUN_004a7c30(struct GLD_tdstViewportAttributes_ *_p_stViewport)
         }
         GLI_vEndWorldSprites();
     }
+}
+
+void FUN_004a7ca0(void)
+{
+    AGO_g_NbFootSteps = 0;
 }

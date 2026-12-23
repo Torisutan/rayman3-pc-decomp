@@ -49,6 +49,10 @@ void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
 
+static
+__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
+    { return(hCharacterList->hPointerOfCharacter); }
+
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
@@ -275,6 +279,42 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
 {
     fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
+}
+
+void __cdecl fn_vReInitActorsWhenSectorBecomesActive(struct HIE_tdstSuperObject_ *_hSector)
+{
+	struct SECT_tdstListOfSOCharacters_ *hCharacterList, *hNextCharacterList;
+	struct HIE_tdstSuperObject_ *hTreatCharacter;
+	struct tdstEngineObject_ *p_stTreatObject;
+	long j;
+
+	for
+	(
+		j=LST2_M_DynamicGetNumberOfElements( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters),(hCharacterList)=SECT_fn_hGetFirstCharListInSector(_hSector),
+		(hNextCharacterList)=(hCharacterList)?SECT_fn_hGetNextCharListInSector(hCharacterList):NULL;
+		hCharacterList&&j;
+		j--,hCharacterList=hNextCharacterList,hNextCharacterList?hNextCharacterList=SECT_fn_hGetNextCharListInSector(hNextCharacterList):NULL
+	)
+	{
+		hTreatCharacter = SECT_GetCharacterInList(hCharacterList);
+		p_stTreatObject = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hTreatCharacter);
+		if(
+			(fn_bf1StandardGameGetIsDesactivateAtAll(p_stTreatObject->h_StandardGame)
+			 && ((fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stTreatObject->h_StandardGame) == OI_WhenPlayerGoOutOfActionZone)
+				 ||
+				 (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stTreatObject->h_StandardGame) == OI_Always)
+				)
+			)
+			||
+			(!fn_bf1StandardGameGetIsDesactivateAtAll(p_stTreatObject->h_StandardGame)
+			 && (fn_eStandardGameGetInitFlagWhenOutOfZone(p_stTreatObject->h_StandardGame) == OI_WhenPlayerGoOutOfActionZone)
+			)
+		   )
+		{
+			if( !fn_ucIsAnAlwaysObject(p_stTreatObject) && (g_DEMO_KeybTest != 2) )
+				fn_vInitOneObject(p_stTreatObject,OTI_WhenGoOutOfZone);
+		}
+	}
 }
 
 void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hCurrentSector, struct HIE_tdstSuperObject_* hPreviousSector)

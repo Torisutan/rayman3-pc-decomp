@@ -1,6 +1,8 @@
 #include "VID.h"
 #include "GAM.h"
 
+extern int DAT_005d2680;
+
 void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop)
 {
     unsigned int i;
@@ -12,5 +14,16 @@ void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt,
     {
         if (strcasecmp((char*)VID_g_stGeneralVideos.p_stVideos[i].p_szVideoName, p_szVideoName) == 0)
             VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber = (unsigned char)i;
+    }
+}
+
+void VID_fn_vPlayVideoIfAskedAfterLevel(void)
+{
+    if (VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel != 0)
+    {
+        DAT_005d2680 = 1;
+        VIDSPE_fn_vPlayVideoNow(0, 1, -1);
+        DAT_005d2680 = 0;
+        VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 0;
     }
 }

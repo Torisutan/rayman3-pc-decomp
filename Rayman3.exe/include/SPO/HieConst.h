@@ -11,6 +11,7 @@
 #define HIE_C_Flag_ulTypeOfBoundingVolume		0x00000010
 #define HIE_C_Flag_ulZoomInsteadOfScale			0x00000008
 #define HIE_C_MaxNumberOfSPOInTheFix  32
+#define HIE_C_ulEDT_Geometric			0x00000400
 #define HIE_C_ulIPO						0x00000020
 #define HIE_C_ulIPO_Mirror				0x00000040
 #define HIE_C_ulMirror					0x00000200

@@ -4,6 +4,17 @@
 #include "GLI/Specif/cache.h"
 #include "HMU.h"
 
+extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
+extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+void FUN_00499a60(unsigned char ucChannel);
+void FUN_00472210(unsigned char ucChannel);
+long GLI_gs_lConvertBufferMipMappingSizeInBytes;
+void *GLI_gs_p_ConvertBufferMipMapping;
+long GLI_lGetBigestSizeOfTexture(void);
+long FUN_00499960(unsigned char ucChannel);
+extern unsigned char DAT_007d7c58;
+void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int bReload, unsigned char *p_ucState);
+
 unsigned long         GLI_gsCurrentMemoryChannel;
 void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
@@ -12,6 +23,9 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload);
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
 
 long g_lTextureMode = 6;
+
+void GLI_vUnloadTexture(unsigned char ucChannel);
+void FUN_00471720(unsigned char ucChannel, int bReload);
 
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
@@ -110,10 +124,63 @@ void __cdecl GLI_vRealyComputeLod(struct GLI_tdstTexture_ *p_stTexture)
     }
 }
 
+void TEX_fn_vComputeLODForAllTextures(unsigned char ucChannel)
+{
+    long lIdx;
+
+    for (lIdx = 0; lIdx < 1024; lIdx++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel &&
+            GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0)
+            GLI_vRealyComputeLod(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+    }
+}
+
+void GLI_vComputeTextures(unsigned char ucChannel)
+{
+    GLI_vUnloadTexture(ucChannel);
+    FUN_00499a60(ucChannel);
+    TEX_fn_vComputeLODForAllTextures(ucChannel);
+    FUN_00471720(ucChannel, 0);
+}
+
+void GLI_vUnloadTexture(unsigned char ucChannel)
+{
+    FUN_00472210(ucChannel);
+}
+
+void GLI_vAllocLoadingBloc(void)
+{
+    GLI_gs_lConvertBufferMipMappingSizeInBytes = GLI_lGetBigestSizeOfTexture();
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
+        GLI_gs_p_ConvertBufferMipMapping = HMU_fn_p_vMalloc(GLI_gs_lConvertBufferMipMappingSizeInBytes, 1);
+}
+
+void FUN_004716a0(unsigned char ucChannel)
+{
+    GLI_gs_lConvertBufferMipMappingSizeInBytes = FUN_00499960(ucChannel);
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
+        GLI_gs_p_ConvertBufferMipMapping = HMU_fn_p_vMalloc(GLI_gs_lConvertBufferMipMappingSizeInBytes, 1);
+}
+
+void GLI_vUnAllocLoadingBloc(void)
+{
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
+        HMU_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping, 1);
+}
+
 void __cdecl GLI_vDownLoadTexture(int bReload)
 {
     GLI_vAllocLoadingBloc();
     GLI_g_ulNumberOfLoadedTexture = 0;
     FUN_00471aa0(0, GLI_lGetTextureMode(), bReload);
+    GLI_vUnAllocLoadingBloc();
+}
+
+void FUN_00471720(unsigned char ucChannel, int bReload)
+{
+    FUN_004716a0(ucChannel);
+    GLI_g_ulNumberOfLoadedTexture = 0;
+    FUN_00471e10(ucChannel, 0, GLI_lGetTextureMode(), bReload, &DAT_007d7c58);
     GLI_vUnAllocLoadingBloc();
 }

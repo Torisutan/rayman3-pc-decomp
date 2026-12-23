@@ -1,6 +1,38 @@
 #include "GLI.h"
 #include "GAM.h"
 
+#include "GEO.h"
+#include "ago.h"
+
+unsigned long gs_lActualRefreshNumberForScolledTextures;
+
+void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
+void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
+void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
+
+void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
+{
+    GEO_M_CPAMalloc( *hMaterial, struct GLI_tdstMaterial_ *, sizeof(struct GLI_tdstMaterial_), E_uwGEONotEnoughtMemory );
+
+    (*hMaterial)->stAmbient.xR = MTH_C_ZERO;
+    (*hMaterial)->stAmbient.xG = 0.1f;
+    (*hMaterial)->stAmbient.xB = 0.1f;
+    (*hMaterial)->stDiffuse.xR = 0.8f;
+    (*hMaterial)->stDiffuse.xG = 0.8f;
+    (*hMaterial)->stDiffuse.xB = 0.8f;
+    (*hMaterial)->ulMaterialType = 0xFFFFFFFF;
+    (*hMaterial)->ulCoefChangeCounter = 0;
+    (*hMaterial)->ulMultiTextureType = 0;
+    (*hMaterial)->p_stFistAnimatedTExtureNode = NULL;
+    (*hMaterial)->p_stActualAnimatedTExtureNode = NULL;
+    (*hMaterial)->uwNumberOfDisplayNode = 0;
+    (*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = gs_fCoefOfMultiplicationForAnimatedTexture;
+    (*hMaterial)->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
+    GLI_vUnLockAnimatedTexture(*hMaterial);
+    FUN_00485df0(*hMaterial, 1);
+    GLI_Material_fn_vInitMultiTexturePart(*hMaterial);
+}
+
 void __cdecl GLI_xSetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor )
 {
 	hMaterial->stAmbient = *p_stColor;
@@ -46,6 +78,48 @@ void __cdecl GLI_vSetMaterialAsChromed ( ACP_tdxHandleOfMaterial hMaterial , lon
     } else {
         hMaterial->ulMaterialType |= GLI_C_lIsNotChromed;
     }
+}
+
+void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct GLI_tdstTexture_ *p_stTexture )
+{
+	hMaterial->a_stMultiMaterial[0].pst_Texture = p_stTexture;
+	hMaterial->a_stMultiMaterial[0].c_UVSource = 0;
+	hMaterial->a_stMultiMaterial[0].c_ColorOperator = 2;
+	hMaterial->ulNbTextureStages = 1;
+	if (p_stTexture)
+	{
+		if (hMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x40)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 8;
+			return;
+		}
+		if (hMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x20)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 1;
+			return;
+		}
+		if (hMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x80)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 0;
+			return;
+		}
+		if (hMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x100)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 5;
+			return;
+		}
+		if (p_stTexture->ulTextureCaps & 8)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 3;
+			return;
+		}
+		if (p_stTexture->ulTextureCaps & 0x200)
+		{
+			hMaterial->a_stMultiMaterial[0].c_Operator = 3;
+			return;
+		}
+	}
+	hMaterial->a_stMultiMaterial[0].c_Operator = 2;
 }
 
 void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
@@ -123,6 +197,27 @@ void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
 unsigned long __cdecl FUN_00485e10(ACP_tdxHandleOfMaterial _hMaterial)
 {
 	return _hMaterial->uwFlags;
+}
+
+void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
+{
+	struct GLI_tdstMultiMaterial_ *pst_MTM;
+	struct GLI_tdstMultiMaterial_ *pst_LastMTM;
+	unsigned long ulIndex;
+
+	memset(_hVisualMat->a_stMultiMaterial, 0, sizeof(_hVisualMat->a_stMultiMaterial));
+	pst_MTM = _hVisualMat->a_stMultiMaterial;
+	pst_LastMTM = pst_MTM + 4;
+	for (ulIndex = 0; pst_MTM < pst_LastMTM; pst_MTM++, ulIndex++)
+	{
+		pst_MTM->c_Operator = 0xff;
+		pst_MTM->fScaleV = 1.0f;
+		pst_MTM->fScaleU = 1.0f;
+		pst_MTM->a2_fDynamicRot[0] = 1.0f;
+		pst_MTM->a2_fSpeedRot2[0] = 1.0f;
+		pst_MTM->a2_fSpeedRot[0] = 1.0f;
+		pst_MTM->ulSetMaterialFunction = ulIndex;
+	}
 }
 
 struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)

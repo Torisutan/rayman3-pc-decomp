@@ -19,7 +19,7 @@ void fn_vDesInitLevelLoop(void);
 void fn_vFirstInitEngine(void);
 void fn_vInitLevelLoop(void);
 unsigned char EngineIsFrozen(void);
-int GLD_bSetBackgroundColorForDevice(int hDevice, unsigned int crRGB);
+int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB);
 void InitListOfCheapCharacterList(void);
 void fn_vDesInitDeadLoop(void);
 void fn_vInitDeadLoop(void);

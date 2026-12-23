@@ -263,6 +263,17 @@ struct tdstNodeInterpret_* fn_p_stLogWindowProcedure(struct HIE_tdstSuperObject_
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
 }
 
+struct tdstNodeInterpret_ *fn_p_stSetHitPoints(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject)
+{
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucValue = (unsigned char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+    fn_vSetHitPoints(p_stObject, ucValue);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stListZDDZDEProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;

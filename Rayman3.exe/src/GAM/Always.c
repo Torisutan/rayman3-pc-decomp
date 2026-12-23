@@ -21,6 +21,13 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+{
+	return _hTab+_lIndex;
+}
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+void FUN_00453490(int otPersonalType);
+
 static int g_swAlwaysNumber;
 
 void fn_vKillAllAlwaysModel(void)
@@ -128,6 +135,50 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & 0x20))
     {
         HIE_fn_SO_vClearSuperimposedFlag(p_stAlwaysSuperObject);
+    }
+}
+
+void FUN_00453490(int otPersonalType)
+{
+    struct HIE_tdstSuperObject_* p_stAlwaysSuperObject;
+    struct tdstEngineObject_* p_stEngineObject;
+
+    p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[otPersonalType - 0x10000];
+    p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
+    p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
+    PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysSuperObject, p_stAlwaysSuperObject->hLinkedObject.p_stCharacter);
+    fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
+    PLA_fn_vCleanMorphTargets(p_stEngineObject);
+    memset(p_stEngineObject, 0, sizeof(struct tdstEngineObject_));
+}
+
+void fn_vKillAllAlways(void)
+{
+    unsigned long i;
+    struct tdstEngineObject_ *p_stEngineObject;
+    struct HIE_tdstSuperObject_ *hSO;
+
+    for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
+    {
+        hSO = HIE_fn_hGetElementFromSuperObjectTab(g_stAlways.d_stAlwaysSuperObject, i);
+        if (HIE_fn_SO_bIsSuperimposed(hSO))
+        {
+            HIE_fn_SO_vClearSuperimposedFlag(hSO);
+
+            fn_vSectInfoSetCurrentSector(
+                M_GetMSHandle(hSO,SectInfo),
+                fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()),SectInfo)));
+            fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSO,SectInfo)), hSO);
+        }
+
+        p_stEngineObject = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hSO);
+
+        if (p_stEngineObject->h_StandardGame != NULL)
+        {
+            if (g_stAlways.d_hAlwaysGenerator[i] != NULL || hSO->hNextBrotherDyn != NULL)
+                fn_vKillAlwaysByPersonalType(M_ObjectGetPersonalType(p_stEngineObject));
+            FUN_00453490(M_ObjectGetPersonalType(p_stEngineObject));
+        }
     }
 }
 

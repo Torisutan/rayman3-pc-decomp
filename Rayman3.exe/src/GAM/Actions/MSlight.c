@@ -22,6 +22,8 @@ void GEO_vSetGameMaterialOfIndexedCone( ACP_tdxHandleOfObject hObject, ACP_tdxHa
 
 struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
 void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
+int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
+void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
@@ -225,6 +227,22 @@ void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
     if (!p_stObject->h_MSLight) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
+}
+
+void __cdecl fn_vLightCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+{
+    struct GLI_tdstLight_ *p_stLight;
+    struct SECT_tdstListOfDNMLights_ *hLightInSector;
+
+    p_stLight      = fn_p_stMSLightGetLight(_p_stObjectDest->h_MSLight);
+    hLightInSector = fn_hMSLightGetLightNodeInSector(_p_stObjectDest->h_MSLight);
+
+    memcpy(_p_stObjectDest->h_MSLight, _p_stObjectSrc->h_MSLight, fn_ulLightSizeOf());
+
+    fn_vMSLightSetLight(_p_stObjectDest->h_MSLight, p_stLight);
+    GLI_vCopyLight(fn_p_stMSLightGetLight(_p_stObjectDest->h_MSLight),
+                   fn_p_stMSLightGetLight(_p_stObjectSrc->h_MSLight));
+    fn_vMSLightSetLightNodeInSector(_p_stObjectDest->h_MSLight, hLightInSector);
 }
 
 int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)

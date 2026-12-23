@@ -302,3 +302,32 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_s
         GLI_vFogOn();
     return 1;
 }
+
+struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject(struct HIE_tdstSuperObject_ *h_SuperObject)
+{
+    unsigned long   ulSOType;
+    void           *h_PO;
+    MTH_tdxReal     p_xThreshold;
+    struct GEO_tdstGeometricObject_ *p_stObject;
+
+    p_stObject = NULL;
+
+    ulSOType = h_SuperObject->ulTypeOfLinkedObject;
+
+    if (ulSOType == HIE_C_ulEDT_Geometric)
+    {
+        p_stObject = h_SuperObject->hLinkedObject.p_Void;
+    }
+    else if (ulSOType & (HIE_C_ulPO | HIE_C_ulPO_Mirror))
+    {
+        h_PO = h_SuperObject->hLinkedObject.p_Void;
+        GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(h_PO), 0, &p_xThreshold, &p_stObject);
+    }
+    else if (ulSOType & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
+    {
+        h_PO = h_SuperObject->hLinkedObject.p_Void;
+        h_PO = IPO_fn_hGetPhysicalObject(h_PO);
+        GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(h_PO), 0, &p_xThreshold, &p_stObject);
+    }
+    return p_stObject;
+}

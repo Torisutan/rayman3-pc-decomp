@@ -1,6 +1,12 @@
 #ifndef __MMG_ERRMMG_H__
 #define __MMG_ERRMMG_H__
 
+#define D_CheckSystemForBlockWithoutFree
+#define __FATAL_ERR_MMG__
+#define __FATAL_DEBUG_ERR_MMG__
+#define __WARNING1_ERR_MMG__
+#define __WARNING2_ERR_MMG__
+#define __WARNING3_ERR_MMG__
 typedef enum e_uwMmgErrNumber_{
 	E_uwMmgFatalErr,
 #ifdef __FATAL_ERR_MMG__

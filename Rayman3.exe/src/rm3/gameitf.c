@@ -8,7 +8,7 @@ extern HINSTANCE GAM_PC_g_hInstance;
 typedef void *	HANDLE;
 HANDLE g_hWnd_storage = (HANDLE)-1;
 
-short fn_hGetGLDDevice(void)
+short fn_hGetGLDDevice(unsigned long _ulValue)
 {
     return g_h_AllCm_MainDisplayDevice;
 }

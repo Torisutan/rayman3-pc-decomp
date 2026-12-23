@@ -16,6 +16,13 @@
 #include "SPO.h"
 #include "PLD.h"
 
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+INLINE
+tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
+    { return(h_StdGame->otObjectFamilyType); }
+void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_stSuperObj);
+
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \
@@ -179,6 +186,47 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_s
 
         if (DNM_M_bDynamicsIsCollisionReport(p_stDynamics)) DNM_M_ReportStateTranslate(DNM_M_p_stDynamicsGetReport(p_stDynamics));
         fn_vDynamSetUsedMechanics(h_Dynam, DNM_fn_eIdentityCardGetType(h_IdentityCard));
+    }
+}
+
+void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj)
+{
+    unsigned long ulCurrentBits;
+    struct tdstStandardGame_* hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
+
+    if (!g_InGameMenu2DActivated && fn_otStandardGameGetFamilyType(hStdGame) != C_InvalidObjectType)
+    {
+        ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
+        if ((ulCurrentBits & 0x20000) && PLA_fn_bTestIfEndOfAction(p_stSuperObj))
+        {
+            fn_vKillEngineObjectOrAlwaysByPointer(HIE_fn_hGetSuperObjectObject(p_stSuperObj));
+            return;
+        }
+
+        if ((ulCurrentBits & (GAM_C_CustBitUnseenFrozen | GAM_C_CustBitOutOfVisibility))
+            != (GAM_C_CustBitUnseenFrozen | GAM_C_CustBitOutOfVisibility))
+        {
+
+            if (!((ulCurrentBits & GAM_C_CustBitNoAI)
+                || ((ulCurrentBits & GAM_C_CustBitNoAIWhenTooFar)
+                    && fn_bStandardGameIsTooFar(hStdGame))))
+            {
+                fn_vMakeCharacterThink(p_stSuperObj);
+
+                if ((hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame)) != NULL)
+                    ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
+            }
+
+            if (hStdGame
+                && !((ulCurrentBits & GAM_C_CustBitNoMechanic)
+                    || ((ulCurrentBits & GAM_C_CustBitNoMecaWhenTooFar)
+                        && fn_bStandardGameIsTooFar(hStdGame)))
+                && !fn_bIsTransitionInProgress())
+            {
+                if (M_GetMSHandle(p_stSuperObj, Cineinfo) == NULL || !CAM_fn_bGetLightComputation(M_GetMSHandle(p_stSuperObj, Cineinfo)))
+                    fn_vMakeCharacterMechanicallyReact(p_stSuperObj);
+            }
+        }
     }
 }
 
