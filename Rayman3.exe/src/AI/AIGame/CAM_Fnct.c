@@ -6,6 +6,9 @@
 #include "MEC.h"
 #include "SCT.h"
 #include "AI/AIBase/AIMacros.h"
+#include "SPO.h"
+
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
 (
@@ -141,6 +144,54 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetCameraOfViewport(struct HIE_tdstSuperOb
         fn_vOnAIErm_M_UpdateLastError(0x27, 0);
         return p_stTree;
     }
+}
+
+struct tdstNodeInterpret_ *CAM_fn_p_stComputeTargetWithTgtPerso
+(
+	struct HIE_tdstSuperObject_*	p_SuperObjPerso,
+	struct tdstNodeInterpret_			*p_stTree,
+	struct tdstGetSetParam_				*p_stValue
+)
+{
+
+	struct HIE_tdstSuperObject_*	hCamera;
+	struct tdstCineinfo_*		hCineInfo;
+	struct CAM_tdstUpdateCamera_		stStruct;
+	enum tdeFuncId_				eFuncId = M_eFuncIdInterpret(p_stTree-1);
+	unsigned short				uwMemoFlags;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hCamera);
+
+	hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
+
+	CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
+	CAM_fn_vInitCameraStructure(hCamera, &stStruct);
+
+	if(stStruct.hCineinfoCurrent->hSuperObjectTargeted == NULL)
+	{
+		M_Full_GetSetParam_p_stVertex
+		(
+			p_stValue,
+			NULL
+		);
+		return (p_stTree);
+	}
+
+	uwMemoFlags = stStruct.hCineinfoWork->uwIAFlags;
+	stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoDynamicTarget;
+	stStruct.hCineinfoWork->uwIAFlags &= ~C_IAFlags_TargetIsAlreadyComputed;
+
+	CAM_fn_vComputeReferencePoint(&stStruct);
+	CAM_fn_vComputeTarget(&stStruct);
+
+	stStruct.hCineinfoWork->uwIAFlags = uwMemoFlags;
+
+	M_Full_GetSetParam_p_stVertex
+	(
+		p_stValue,
+		&stStruct.stCptPos.stTarget
+	);
+	return(p_stTree);
 }
 
 struct tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

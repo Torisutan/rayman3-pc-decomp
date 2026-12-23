@@ -54,6 +54,8 @@ extern unsigned short ui_BCPindexWrite;
 extern struct MTH3D_tdstVector_ vNullVector;
 
 void fn_vComputeCollideResult(struct HIE_tdstSuperObject_* hSender);
+void FUN_00401100(struct LinkActorType_* p_link);
+void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bSend);
 struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetSendDataRate(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);

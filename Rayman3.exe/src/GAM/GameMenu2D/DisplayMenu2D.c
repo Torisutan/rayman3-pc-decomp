@@ -351,6 +351,26 @@ void fn_vChangeAreYouSureValue(void)
     g_AreYouSureValue = 1 - g_AreYouSureValue;
 }
 
+void fn_vIncreaseGrad(void)
+{
+    if (g_aNbGradOn[g_CurrentSelection] < 10) {
+        g_aNbGradOn[g_CurrentSelection]++;
+    }
+    if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eAudioOptionTypePage) {
+        fn_vUpdateVolumeLineGameMenu2D(g_CurrentSelection, g_aNbGradOn[g_CurrentSelection], 10);
+    }
+}
+
+void fn_vDecreaseGrad(void)
+{
+    if (g_aNbGradOn[g_CurrentSelection] > 0) {
+        g_aNbGradOn[g_CurrentSelection]--;
+        if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eAudioOptionTypePage) {
+            fn_vUpdateVolumeLineGameMenu2D(g_CurrentSelection, g_aNbGradOn[g_CurrentSelection], 10);
+        }
+    }
+}
+
 void fn_vChangeCurrentSelectedChar(void)
 {
     char* szTmp;

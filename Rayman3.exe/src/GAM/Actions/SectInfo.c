@@ -16,6 +16,9 @@
 #include "SPO.h"
 #include "PLD.h"
 
+typedef struct tdstMSLight_* MS_tdxHandleToMSLight;
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+
 struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;
@@ -24,6 +27,7 @@ struct GAM_PC_tdstMapLinkPos_
 };
 
 struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
+void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,struct MTH3D_tdstVector_ * hPosition);
 void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
@@ -126,6 +130,33 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTre
             fn_vRemoveObjectInSectorList(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame));
         break;
     }
+}
+
+void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,struct MTH3D_tdstVector_ * hPosition)
+{
+	struct HIE_tdstSuperObject_* testSO;
+	struct tdstSectInfo_* hSectInfo;
+	struct tdstMSLight_* hLight;
+
+	hSectInfo = M_GetMSHandle(hCharacter,SectInfo);
+
+	testSO = (struct HIE_tdstSuperObject_*)SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector,hPosition);
+
+
+	hSectInfo->hCurrentSector = testSO ? testSO : HIE_fn_hGetChildNumber(SECT_hFatherSector,HIE_fn_lGetNumberOfChildren(SECT_hFatherSector)-1);
+
+	SECT_fn_vSetCharacterPointerInCharacterList(hSectInfo->hNodeInSector, hCharacter);
+
+	if( (hLight = M_GetMSHandle(hCharacter,MSLight)) != 0 )
+	{
+		SECT_fn_vSetHandleOfLightsInDNMLightsList(
+			fn_hMSLightGetLightNodeInSector(hLight),
+			fn_p_stMSLightGetLight(hLight)
+			);
+	}
+
+
+	fn_vInsertObjectInSectorList(hSectInfo->hCurrentSector,hCharacter);
 }
 
 void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter)

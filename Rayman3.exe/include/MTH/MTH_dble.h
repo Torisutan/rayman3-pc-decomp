@@ -6,17 +6,27 @@
 #define MTH_C_3                 (float)  3.0
 #define MTH_C_4                 (float)  4.0
 #define MTH_C_5                 (float)  5.0
+#define MTH_C_EpsilonPlus       (float)  1.0E-4
+#define MTH_C_InfinitPlus       (float)  3.402822E38
 #define MTH_C_Inv2              (float)  0.5
+#define MTH_C_InvSqrt3          (float)  5.773502691896259E-1
 #define MTH_M_bGreaterZero(x) (MTH_M_bGreaterZeroAsm(x))
+#define MTH_M_bIsNull MTH_M_bEqualZero
+#define MTH_M_bIsNullWithEpsilon(A, EPS)                        \
+                (MTH_M_bLess( MTH_M_xAbs(A), (EPS) ))
 #define MTH_M_bLessZero(x) (MTH_M_bLessZeroAsm(x))
 #define MTH_M_xCos( X )                                \
                 (float) cos((double) (X) )
 #define MTH_M_xDiv MTH_M_xDivOpt
+#define MTH_M_xMulSubMul(a, b, c, d)    \
+        ((a)*(b) - (c)*(d))
 #define MTH_M_xSin( X )                                \
                 (float) sin((double) (X) )
 #define MTH_M_xSqr(a) (MTH_M_xSqrOpt(a))
 #define MTH_M_xSqrAddSqr(a, b)                  \
                 ((a)*(a) + (b)*(b))
+#define MTH_M_xSqrAddSqrAddSqr(a, b, c)                         \
+                (MTH_M_xSqr(a) + MTH_M_xSqr(b) + MTH_M_xSqr(c))
 
 __inline float MTH_M_xMax(float _xA, float _xB)
 {

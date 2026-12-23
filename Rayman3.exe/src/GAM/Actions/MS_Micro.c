@@ -62,6 +62,8 @@ __inline int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector
 
 __inline int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
 
+struct tdstMicro_* fn_h_MicroRealAlloc();
+unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
 struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex);
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj);
 void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj);
@@ -126,6 +128,36 @@ void fn_vMicroFree(struct tdstEngineObject_* p_stObject)
     }
 }
 
+void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
+{
+	struct MTH3D_tdstVector_ stI, stJ, stK;
+
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_Micro!=NULL)
+		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+	p_stObject->h_Micro = fn_h_MicroRealAlloc();
+
+
+
+	MTH3D_M_vSetVectorElements(&stJ, MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO);
+	MTH3D_M_vSetBaseKVector(&stK);
+	if (p_stObject -> h_Cineinfo != NULL)
+	{
+
+		MTH3D_M_vSetVectorElements(&stI, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
+	}
+	else
+	{
+
+		MTH3D_M_vSetVectorElements(&stI, MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO);
+	}
+	POS_fn_vSetRotationMatrix(p_stObject->h_Micro->hMicroMatrix, &stI, &stJ, &stK);
+
+}
+
 struct tdstMicro_* fn_h_MicroRealAlloc()
 {
    struct tdstMicro_* h_MS_Micro;
@@ -133,6 +165,30 @@ struct tdstMicro_* fn_h_MicroRealAlloc()
    h_MS_Micro = (struct tdstMicro_*)M_p_GameMallocInHLM(fn_ulMicroSizeOf());
    h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
    return(h_MS_Micro);
+}
+
+void fn_vMicroInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (!p_stObject) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
+    }
+    if (!p_stObject->h_Micro) {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_MapLoaded:
+    case OTI_ReinitTheMap:
+        if (fn_bMicroGetActivationFlag(p_stObject->h_Micro))
+            fn_vAddMicro(p_stObject);
+        break;
+    case OTI_WhenGameStart:
+    case OTI_LoadSavedGame:
+    case OTI_PlayerDead:
+    case OTI_AlwaysCreated:
+        break;
+    }
 }
 
 void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject)
@@ -148,6 +204,11 @@ void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject)
 void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
 {
     memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, fn_ulMicroSizeOf());
+}
+
+unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro)
+{
+    return h_MS_Micro->bIsActive;
 }
 
 void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive)

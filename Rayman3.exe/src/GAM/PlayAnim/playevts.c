@@ -18,30 +18,6 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-static __inline
-struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_CurrentObjectsTable);
-}
-
-static __inline
-struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_CurrentState);
-}
-
-static __inline
-unsigned char fn_uc3dDataGetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex)
-{
-	return(h_3dData->d_ucEventActivation[ulIndex]);
-}
-
-static __inline
-unsigned short fn_uw3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
-{
-	return((unsigned short)h_3dData->xCurrentFrame);
-}
-
 void fn_vPlayEventsSinceLastOneNoLoop( struct HIE_tdstSuperObject_ *p_stSuperObject )
 {
 	struct tdst3dData_* h_3dData;
@@ -134,6 +110,47 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent)
 unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucPriority;
+}
+
+void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
+{
+    struct tdstEvent_* p_stEvent;
+    unsigned char i;
+    unsigned char bBTLevel;
+    unsigned char ucMemoryType;
+    unsigned char lNbEvents;
+
+    bBTLevel = 0;
+    ucMemoryType = 0;
+    if (fn_bIsInFix(_hCharacter->ulTypeOfLinkedObject != 2 ? NULL : _hCharacter->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    {
+        ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+        HMU_fn_vSetMemoriesInFixMode();
+        bBTLevel = 1;
+    }
+    p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+    if (p_stEvent)
+    {
+        lNbEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        hNewSubAnimInUse->d_ucEventActivation = (unsigned char*)HMU_fn_p_vMalloc(lNbEvents, 1);
+        hNewSubAnimInUse->ucNextEvent = 0;
+        for (i = 0; i < lNbEvents; i++, p_stEvent++)
+            hNewSubAnimInUse->d_ucEventActivation[i] = GAM_fn_ucGetFirstCallOfEvent(p_stEvent);
+    }
+    else
+    {
+        hNewSubAnimInUse->d_ucEventActivation = NULL;
+        hNewSubAnimInUse->ucNextEvent = 0;
+    }
+    if (bBTLevel)
+    {
+        if (ucMemoryType == HMU_fn_ucGetLevelNormalMemoryBlock())
+            HMU_fn_vSetMemoriesInLevelMode();
+        else if (fn_lGetTransitionBloc() != 1)
+            HMU_fn_vSetMemoriesInTransition1Mode();
+        else
+            HMU_fn_vSetMemoriesInTransition2Mode();
+    }
 }
 
 void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse)

@@ -224,6 +224,86 @@ INT_fn_bDetectIntersectSegmentWithBox(struct MTH3D_tdstVector_ *p_stVertex1,
     return FALSE;
 }
 
+ACP_tdxBool INT_fn_bGetPointInTriangle ( struct MTH3D_tdstVector_ *p_stPoint,
+                                         struct MTH3D_tdstVector_ *p_stVertex0,
+                                         struct MTH3D_tdstVector_ *p_stVertex1,
+                                         struct MTH3D_tdstVector_ *p_stVertex2,
+                                         struct MTH3D_tdstVector_ *p_stNormal )
+{
+	struct MTH3D_tdstVector_ stVectP0;
+	struct MTH3D_tdstVector_ stVectP1;
+	struct MTH3D_tdstVector_ stVectP2;
+	MTH_tdxReal xDet;
+
+	MTH3D_M_vSubVector ( &stVectP0, p_stVertex0, p_stPoint );
+	MTH3D_M_vSubVector ( &stVectP1, p_stVertex1, p_stPoint );
+	MTH3D_M_vSubVector ( &stVectP2, p_stVertex2, p_stPoint );
+
+	if ( MTH_M_xAbs ( p_stNormal->xZ ) >= MTH_C_InvSqrt3 )
+	{
+		xDet = MTH3D_M_xDetXYVector ( &stVectP0, &stVectP1 );
+		if ( FUT_M_bSameSign ( xDet, p_stNormal->xZ ) )
+		{
+			xDet = MTH3D_M_xDetXYVector ( &stVectP1, &stVectP2 );
+			if ( FUT_M_bSameSign ( xDet, p_stNormal->xZ ) )
+			{
+				xDet = MTH3D_M_xDetXYVector ( &stVectP2, &stVectP0 );
+				return FUT_M_bSameSign ( xDet, p_stNormal->xZ );
+			}
+			else
+			{
+				return FALSE;
+			}
+		}
+		else
+		{
+			return FALSE;
+		}
+	}
+	else if ( MTH_M_xAbs ( p_stNormal->xX ) >= MTH_C_InvSqrt3 )
+	{
+		xDet = MTH3D_M_xDetYZVector ( &stVectP0, &stVectP1 );
+		if ( FUT_M_bSameSign ( xDet, p_stNormal->xX ) )
+		{
+			xDet = MTH3D_M_xDetYZVector ( &stVectP1, &stVectP2 );
+			if ( FUT_M_bSameSign ( xDet, p_stNormal->xX ) )
+			{
+				xDet = MTH3D_M_xDetYZVector ( &stVectP2, &stVectP0 );
+				return FUT_M_bSameSign ( xDet, p_stNormal->xX );
+			}
+			else
+			{
+				return FALSE;
+			}
+		}
+		else
+		{
+			return FALSE;
+		}
+	}
+	else
+	{
+		xDet = MTH3D_M_xDetZXVector ( &stVectP0, &stVectP1 );
+		if ( FUT_M_bSameSign ( xDet, p_stNormal->xY ) )
+		{
+			xDet = MTH3D_M_xDetZXVector ( &stVectP1, &stVectP2 );
+			if ( FUT_M_bSameSign ( xDet, p_stNormal->xY ) )
+			{
+				xDet = MTH3D_M_xDetZXVector ( &stVectP2, &stVectP0 );
+				return FUT_M_bSameSign ( xDet, p_stNormal->xY );
+			}
+			else
+			{
+				return FALSE;
+			}
+		}
+		else
+		{
+			return FALSE;
+		}
+	}
+}
+
 ACP_tdxBool
 INT_fn_bFastRejectIntersectSegmentWithTriangle(struct MTH3D_tdstVector_ *p_stVertexA,
                                                struct MTH3D_tdstVector_ *p_stVectAB,

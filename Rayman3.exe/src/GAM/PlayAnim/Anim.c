@@ -21,11 +21,6 @@ static __inline unsigned char fn_uc3dDataGetFrameRate(struct tdst3dData_* h_3dDa
     return h_3dData->ucFrameRate;
 }
 
-static __inline struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
-{
-    return h_3dData->h_CurrentState;
-}
-
 void ANI_fn_vUnFreeze(struct HIE_tdstSuperObject_* hSuperObjPerso)
 {
     struct tdst3dData_* h_Current3dData = hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;

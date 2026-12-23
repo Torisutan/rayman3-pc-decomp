@@ -92,6 +92,7 @@ struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement);
 void PLA_fn_vCreateAndInitHeaps(void);
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
+unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject);
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
@@ -620,6 +621,20 @@ void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _h
             hChild->hPrevBrotherDyn = NULL;
         }
         PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
+    }
+}
+
+void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    unsigned int lResult;
+    struct HIE_tdstSuperObject_* hChild;
+    if ((lResult = fn_ulStandardGameGetCustomBitsSO(_hSprObj) & 2) || FUN_00457c40(_hSprObj)) {
+        hChild = _hSprObj->hFirstElementDyn;
+        while (hChild != NULL) {
+            hChild->hFatherDyn = _hSprObj;
+            PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
+            hChild = hChild->hNextBrotherDyn;
+        }
     }
 }
 

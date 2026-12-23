@@ -122,6 +122,9 @@ union tduGetSetParamForNode_ {
 #define C_INVALID_GET 0
 #define C_INVALID_SET 0
 #define C_VALID_GET   1
+#define M_Full_GetSetParam_p_stVertex(p_stValue,p_stVertex) \
+	MTH3D_M_vCopyVector(&M_GetSetParam_stVertexValue(p_stValue),p_stVertex);	\
+    M_GetSetParam_Type(p_stValue)=E_vt_Vector;
 #define M_GetSetParam_ActionReturnValue(n)  M_GetSetParam_lValue(n)
 #define M_GetSetParam_AlphaValue(n)         M_tduGetSetParam_AlphaValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_BlueValue(n)          M_tduGetSetParam_BlueValue(M_GetSetParam_Param(n))

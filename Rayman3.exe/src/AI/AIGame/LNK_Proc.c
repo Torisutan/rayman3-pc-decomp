@@ -293,6 +293,26 @@ struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperO
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* LNK_fn_p_Kill(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct LinkActorType_* p_link;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        FUN_004e7090(p_link, LS_Sleep, 1);
+        p_stValue->uDummy.uParam.lValue = 1;
+        p_stValue->eType = (enum tdeVariableType_)6;
+        return p_stTree;
+    } else {
+        p_stValue->uDummy.uParam.lValue = 0;
+        p_stValue->eType = (enum tdeVariableType_)6;
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -354,6 +374,20 @@ struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         p_link->bStraightLink = stValue.uDummy.uParam.lValue;
         p_link->xEnergy = p_link->bStraightLink ? 0 : 30;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_SetUnlaunch(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct LinkActorType_* p_link;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link) {
+        FUN_004e7090(p_link, LS_Unlaunch, 1);
     }
     return p_stTree;
 }

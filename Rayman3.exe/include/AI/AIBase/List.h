@@ -45,4 +45,7 @@ void fn_vPutInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Pers
 
 #define M_Min(a,b) (((a)>(b)) ? (b) : (a))
 
+#define M_ClearList(p_List) (p_List)->ucNbElt = 0;
+#define M_ucGetMaxSizeOfList(p_List) ((p_List)->ucMaxSize)
+
 #endif

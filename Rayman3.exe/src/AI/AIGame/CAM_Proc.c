@@ -20,13 +20,6 @@
 
 #define CAM_PROC_FP_HELPERS
 
-__inline float CAM_xAbs(float _xValue)
-{
-    float _xResult;
-    _xResult = (float)fabs((double)(_xValue));
-    return _xResult;
-}
-
 #define CAM_M_vCopyWords(_d, _s) \
     { \
         int _iZ, _iY, _iX; \
@@ -37,6 +30,13 @@ __inline float CAM_xAbs(float _xValue)
         ((int*)(_d))[0] = _iX; \
         ((int*)(_d))[1] = _iY; \
     }
+
+__inline float CAM_xAbs(float _xValue)
+{
+    float _xResult;
+    _xResult = (float)fabs((double)(_xValue));
+    return _xResult;
+}
 
 void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xInitialValue, float* _p_xCurrentValue, float* _p_xVisibilityValue, float* _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, float _xValue)
 {
@@ -107,6 +107,58 @@ void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange
             _hCineInfo->hWork->bIsActive = _bActive;
         }
     }
+}
+
+void CAM_fn_vChangeAVectorParameter
+(
+	struct tdstCineinfo_*		_hCineInfo,
+	struct MTH3D_tdstVector_			*_p_stInitialValue,
+	struct MTH3D_tdstVector_			*_p_stCurrentValue,
+	struct MTH3D_tdstVector_			*_p_stVisibilityValue,
+	struct MTH3D_tdstVector_			*_p_stWorkValue,
+	long						_lTypeOfChange,
+	long						_lChangingMode,
+	struct MTH3D_tdstVector_			*_p_stValue
+)
+{
+
+	struct MTH3D_tdstVector_	stActualValue;
+
+	MTH3D_M_vNullVector(&stActualValue);
+
+	if (_lTypeOfChange == 1)
+	{
+		CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
+		_p_stCurrentValue = _p_stWorkValue;
+	}
+
+	switch(_lChangingMode)
+	{
+	case -1:
+		MTH3D_M_vCopyVector(&stActualValue, _p_stInitialValue);
+		break;
+	case 0:
+		if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
+		{
+			MTH3D_M_vAddVector(&stActualValue, _p_stWorkValue, _p_stValue);
+		}
+		else
+		{
+			MTH3D_M_vAddVector(&stActualValue, _p_stCurrentValue, _p_stValue);
+		}
+		break;
+	case 1:
+		MTH3D_M_vCopyVector(&stActualValue, _p_stValue);
+		break;
+	}
+
+	MTH3D_M_vCopyVector(_p_stCurrentValue, &stActualValue);
+
+	if (_lTypeOfChange != 1)
+	{
+		MTH3D_M_vCopyVector(_p_stVisibilityValue, &stActualValue);
+		MTH3D_M_vCopyVector(_p_stWorkValue, &stActualValue);
+	}
 }
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

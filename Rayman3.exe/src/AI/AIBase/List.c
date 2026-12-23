@@ -218,6 +218,44 @@ void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_
     HMU_fn_vFree((void**)&p_hSupObjElt, 1);
 }
 
+void fn_vAffectZddInList(struct tdstList_ *p_List, struct HIE_tdstSuperObject_* p_stPerso,
+						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
+{
+    unsigned short uwI, uwNbDetectedPerso;
+    M_ClearList(p_List);
+
+    uwNbDetectedPerso = M_ucGetMaxSizeOfList(p_List);
+    fn_vGetAllObjectsInZdd(p_stPerso, ucModulOrCharact, (unsigned char)xZoneId, g_a_hPersoInZone, &uwNbDetectedPerso);
+
+    for (uwI=0; uwI < uwNbDetectedPerso; uwI++)
+        fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
+}
+
+void fn_vAffectZdeInList(struct tdstList_ *p_List, struct HIE_tdstSuperObject_* p_stPerso,
+						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, GMT_tdxMask xMask)
+{
+    unsigned short uwI, uwNbDetectedPerso;
+    M_ClearList(p_List);
+
+    uwNbDetectedPerso = M_ucGetMaxSizeOfList(p_List);
+    fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, (unsigned char)xZoneId, g_a_hPersoInZone, &uwNbDetectedPerso, (unsigned short) xMask);
+
+    for (uwI=0; uwI < uwNbDetectedPerso; uwI++)
+        fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
+}
+
+void fn_vAffectTypeZdeWithTypeZdeInList(struct tdstList_ *p_List, struct HIE_tdstSuperObject_* p_stPerso, GMT_tdxMask xPersoMask, GMT_tdxMask xOthersMask)
+{
+    unsigned short uwI, uwNbDetectedPerso;
+    M_ClearList(p_List);
+
+    uwNbDetectedPerso = M_ucGetMaxSizeOfList(p_List);
+    fn_vThisTypeVsThisType(p_stPerso,xPersoMask,xOthersMask,g_a_hPersoInZone,&uwNbDetectedPerso);
+
+    for (uwI=0; uwI < uwNbDetectedPerso; uwI++)
+        fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
+}
+
 unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {
     unsigned short uwNbDetectedPerso;

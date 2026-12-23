@@ -11,12 +11,6 @@
 #include "SPO.h"
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-static __inline
-struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_CurrentObjectsTable);
-}
-
 unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
 {
     return g_stEngineStructure.ucNumberOfPlayersInMultiMode;

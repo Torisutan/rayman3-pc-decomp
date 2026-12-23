@@ -89,6 +89,12 @@ static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(st
 	return HIE_M_hFirstChild(_hSprObj);
 }
 
+static
+__inline long HIE_fn_lGetNumberOfChildren(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_lGetNumberOfChildren(_hSprObj);
+}
+
 static __inline long HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);

@@ -179,5 +179,13 @@ __inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDes
     (VectDest)->xY = MTH_M_xSub((VectA)->xY, (a));      \
     (VectDest)->xZ = MTH_M_xSub((VectA)->xZ, (a));      \
   }
+#define MTH3D_M_xDetXYVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX)
+#define MTH3D_M_xDetYZVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY)
+#define MTH3D_M_xDetZXVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ)
+#define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
+                        (MTH_M_xSqrAddSqrAddSqr(                                \
+             MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \
+             MTH_M_xSub( (VectA)->xY, (VectB)->xY),                             \
+             MTH_M_xSub( (VectA)->xZ, (VectB)->xZ) ) )
 
 #endif

@@ -366,6 +366,70 @@ ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
       return FALSE;
 }
 
+void fn_vThisTypeVsThisType(
+   struct HIE_tdstSuperObject_* _hCharacter,
+   GMT_tdxMask _wCharacterMask,
+   GMT_tdxMask _wOthersMask,
+   struct HIE_tdstSuperObject_* * _p_hObjectTable,
+   unsigned short * _p_uwNumber)
+{
+   struct SECT_tdstListOfSOCharacters_* hCharacterList;
+   struct HIE_tdstSuperObject_* hSOTmp;
+   struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
+   unsigned long ulI,ulJ;
+   unsigned short uwCurrentNumber = 0;
+   unsigned short uwMaxNumber = *_p_uwNumber;
+
+   SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCharacterList,ulI)
+   {
+      hSOTmp = SECT_GetCharacterInList(hCharacterList);
+		if( _hCharacter!=hSOTmp )
+		{
+			if( M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hSOTmp)) )
+			{
+            if( uwCurrentNumber<uwMaxNumber )
+            {
+               if( fn_bThisTypeFromOneVsThisTypeFromTwo(_hCharacter,
+                  _wCharacterMask,hSOTmp,_wOthersMask) )
+               {
+                  _p_hObjectTable[uwCurrentNumber++] = hSOTmp;
+               }
+            }
+            else
+            {
+               *_p_uwNumber = uwMaxNumber;
+               return;
+            }
+         }
+      }
+   }
+
+   SECT_M_ForEachCollisionNodeInCollisionInteractionList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCollisionList,ulI)
+   {
+      SECT_M_ForEachCharListInSector(SECT_GetSectorInCollisionList(hCollisionList),hCharacterList,ulJ)
+      {
+         if( uwCurrentNumber<uwMaxNumber )
+         {
+            hSOTmp = SECT_GetCharacterInList(hCharacterList);
+            if( M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hSOTmp)) )
+            {
+               if( fn_bThisTypeFromOneVsThisTypeFromTwo(_hCharacter,
+                  _wCharacterMask,hSOTmp,_wOthersMask) )
+               {
+                  _p_hObjectTable[uwCurrentNumber++] = hSOTmp;
+               }
+            }
+         }
+         else
+         {
+            *_p_uwNumber = uwMaxNumber;
+            return;
+         }
+      }
+   }
+   *_p_uwNumber = uwCurrentNumber;
+}
+
 ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
             struct HIE_tdstSuperObject_ *_hCharacterONE,
             unsigned char _ucModuleOrCharacter,
@@ -545,11 +609,6 @@ static __inline
 struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
 {
 	return (h_3dData->hArrayOfChannels);
-}
-static __inline
-struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_CurrentObjectsTable);
 }
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex( unsigned char ucZoneType, unsigned short uwIndex, struct HIE_tdstSuperObject_* hSuperObj);
 

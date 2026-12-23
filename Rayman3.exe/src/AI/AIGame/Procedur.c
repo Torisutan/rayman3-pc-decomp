@@ -1319,6 +1319,21 @@ struct tdstNodeInterpret_* fn_p_stBreakKeyword(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stTakePictureProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_TakePicture:
+        GLI_vAskToTakePicture();
+        return p_stTree;
+    case eProc_ReleasePicture:
+        FUN_00470ad0();
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stInGameMenuProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;

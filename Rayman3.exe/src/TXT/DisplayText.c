@@ -50,10 +50,13 @@ struct _JFFTXT_ g_JFFTXT[200];
             _p->bOther = 0;                                  \
             g_GLI_bForceAAAColor = 0;                        \
             TXT_g_GettingExtents = 0;                        \
-            TXT_vDrawString((_stVpt), _p);                   \
             GLI_vEnd2DSpritesWithUVs();                      \
         }                                                    \
     }
+
+#define RAND_MAX 0x7fffffff
+
+void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 
 static __inline unsigned int TXT_strlen(const char* s)
 {
@@ -79,25 +82,6 @@ __inline int TXT_atoi(char* s)
     while (*s) n = n * 10 + (*s++ - '0');
     return n;
 }
-
-__inline float TXT_fn_fGetCharPixelWidth(unsigned char ucFont, unsigned char cChar, float fSizeW)
-{
-    struct _tdstDefCharacter* p_stDefC = &g_ListOfFonts[ucFont].TabOfCharacter[cChar];
-
-    if (!p_stDefC->ucDef)
-        return 16.0f;
-    return fSizeW * (TXT_g_CurrentWidthRatio * ((float)p_stDefC->uwW * (0.0015625f * (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth)));
-}
-
-__inline float TXT_fn_fGetCharPixelHeight(unsigned char ucFont, unsigned char cChar, float fSizeH)
-{
-    if (!g_ListOfFonts[ucFont].TabOfCharacter[cChar].ucDef)
-        return 66.0f;
-    return fSizeH * (TXT_g_CurrentHeightRatio * ((float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwH * (0.0020833f * (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight))
-                   + TXT_g_CurrentHeightRatio * (0.0020833f * ((float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * (float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].wYBaseLine)));
-}
-
-#define RAND_MAX 0x7fffffff
 
 __inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, struct _tdstDefCharacter* p_stDefC)
 {
@@ -370,31 +354,284 @@ void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)
     ComputePixelWidthAndHeightOfString((unsigned char*)_szText, W, H);
 }
 
-void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z)
+float TXT_fn_fGetCharPixelWidth(unsigned char cChar, unsigned char ucFont, float fSizeW)
 {
-    struct _JFFTXT_* p;
-    struct _JFFTXT_ DummyString;
-    p = &DummyString;
-    if (String) {
-        p->pString = (int)String;
-        p->ucTransparency = 255;
-        p->a3_Pos[0] = x;
-        p->a3_Pos[1] = y;
-        p->a3_Pos[2] = z;
-        p->ulColor = TXT_g_ulDefaultColor;
-        p->bOther = 0;
-        g_GLI_bForceAAAColor = 0;
-        TXT_g_GettingExtents = 0;
-        TXT_vDrawString(stVpt, p);
-    }
+    float fCharWidth;
+    float fScreenWidth;
+
+    if (!g_ListOfFonts[ucFont].TabOfCharacter[cChar].ucDef)
+        return 16.0f;
+
+    fCharWidth = (float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwW;
+    fScreenWidth = (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth * 0.0015625f;
+    return fCharWidth * fScreenWidth * TXT_g_CurrentWidthRatio * fSizeW;
 }
 
-void fn_vInitFont(void)
+float TXT_fn_fGetCharPixelHeight(unsigned char cChar, unsigned char ucFont, float fSizeH)
 {
-    g_NbFont = 0;
-    g_ucNbFontBitmap = 0;
-    TXT_ChangeDefaultColor(1.0f, 1.0f, 1.0f);
-    TXT_vInit();
+    if (!g_ListOfFonts[ucFont].TabOfCharacter[cChar].ucDef)
+        return 66.0f;
+
+    return ((float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwH * ((float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * 0.0020833f) * TXT_g_CurrentHeightRatio
+            + 0.0020833f * ((float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].wYBaseLine * (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwHeight * TXT_g_CurrentHeightRatio)) * fSizeH;
+}
+
+void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H)
+{
+    float fWidthMax = 0.0f, fPixelSize = 0.0f;
+    float fHeightMax = 0.0f, fHeightMax2 = 0.0f;
+    float fCurrentSizeFontW = g_fCurrentSizeFontW;
+    float fCurrentSizeFontH = g_fCurrentSizeFontH;
+    unsigned char ucCurrentNumFont = g_ucCurrentNumFont;
+    unsigned char* szTmp;
+    unsigned char* szTmp2;
+    unsigned char szNum[5];
+    unsigned short i;
+    unsigned short L;
+
+    L = TXT_strlen((char*)szText);
+    for (i = 0; i < L; i++)
+    {
+        switch (szText[i])
+        {
+        case '\\':
+            i++;
+            switch (szText[i])
+            {
+            case 'l':
+                if (fPixelSize > fWidthMax)
+                    fWidthMax = fPixelSize;
+                fPixelSize = 0.0f;
+                fHeightMax = fHeightMax + (fHeightMax2 + 4.0f);
+                break;
+            case 'f':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                ucCurrentNumFont = TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'z':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                fCurrentSizeFontW = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                fCurrentSizeFontH = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'w':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                fCurrentSizeFontW = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'h':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                fCurrentSizeFontH = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 's':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'b':
+                break;
+            case 'c':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
+                i += (unsigned short)(szTmp2 - szTmp + 1);
+                szTmp = szTmp2 + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
+                i += (unsigned short)(szTmp2 - szTmp + 1);
+                szTmp = szTmp2 + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                i += (unsigned short)(szTmp2 - szTmp + 1);
+                break;
+            case 'j':
+                i++;
+                break;
+            default:
+                fPixelSize += TXT_fn_fGetCharPixelWidth(szText[i - 1], ucCurrentNumFont, fCurrentSizeFontW);
+                fPixelSize += TXT_fn_fGetCharPixelWidth(szText[i], ucCurrentNumFont, fCurrentSizeFontW);
+                break;
+            }
+            break;
+        default:
+            fPixelSize += TXT_fn_fGetCharPixelWidth(szText[i], ucCurrentNumFont, fCurrentSizeFontW);
+            {
+                float fCharHeight = TXT_fn_fGetCharPixelHeight(szText[i], ucCurrentNumFont, fCurrentSizeFontH);
+                if (fCharHeight > fHeightMax2)
+                    fHeightMax2 = fCharHeight;
+            }
+            break;
+        }
+    }
+
+    if (fPixelSize > fWidthMax)
+        fWidthMax = fPixelSize;
+    fHeightMax += fHeightMax2;
+    *W = fWidthMax;
+    *H = fHeightMax;
+}
+
+void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT_* p)
+{
+    float H;
+    float Lp;
+    unsigned short L;
+    unsigned char* pDest;
+    unsigned char* szDisplayString;
+    unsigned char g_ucFormatCenter;
+    float fRatioVpt;
+    float fX;
+    float fY;
+    unsigned char* szString;
+
+    TXT_Time += 0.016f;
+
+    g_p_stVpt = (int)p_stVpt;
+    g_ucCurrentNumFont = 0;
+    g_fCurrentSizeFontW = 1.0f;
+    g_fCurrentSizeFontH = 1.0f;
+    g_fInterLetterRatio = 1.0f;
+
+    TXT_g_CurrentWidthRatio = 1.0f;
+    TXT_g_CurrentHeightRatio = 1.0f;
+    fRatioVpt = (float)p_stVpt->dwHeight / (float)p_stVpt->dwWidth;
+    if (fRatioVpt > 0.75f)
+    {
+        TXT_g_CurrentHeightRatio = 0.75f / fRatioVpt;
+    }
+    else if (fRatioVpt < 0.75f)
+    {
+        TXT_g_CurrentWidthRatio = fRatioVpt / 0.75f;
+    }
+
+    g_stColor.xR = MTH_M_xMul((float)((p->ulColor >> 16) & 0xFF), 0.003921569f);
+    g_stColor.xG = MTH_M_xMul((float)((p->ulColor >> 8) & 0xFF), 0.003921569f);
+    g_stColor.xB = MTH_M_xMul((float)(p->ulColor & 0xFF), 0.003921569f);
+    g_stColor.xA = 1.0f;
+
+    GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
+    GLI_vSetGlobalAlpha((float)p->ucTransparency);
+
+    szString = (unsigned char*)p->pString;
+    if (szString)
+    {
+        fY = p->a3_Pos[1] * (float)p_stVpt->dwHeight / 1000.0f;
+
+        if (TXT_g_GettingExtents)
+        {
+            if (fY < TXT_g_StringExtents[1]) TXT_g_StringExtents[1] = fY;
+            if (fY > TXT_g_StringExtents[3]) TXT_g_StringExtents[3] = fY;
+        }
+
+        g_ucCurrentNumTextureFont = 50;
+
+        g_ucFormatCenter = 1;
+
+        do
+        {
+            g_fLetterHeightMax = 0.0f;
+            pDest = (unsigned char*)strstr((char*)szString, "\\l");
+            if (pDest)
+            {
+                L = pDest - szString;
+                pDest += 2;
+            }
+            else
+            {
+                L = TXT_strlen((char*)szString);
+            }
+            {
+                char* szSrc = (char*)szString;
+                char* szDst = (char*)g_szTmpStringToDisplay;
+                unsigned int n = L;
+                while (n--) *szDst++ = *szSrc++;
+            }
+            szDisplayString = g_szTmpStringToDisplay;
+            g_szTmpStringToDisplay[L] = 0;
+            szString = pDest;
+
+            fX = p->a3_Pos[0] * (float)p_stVpt->dwWidth / 1000.0f;
+
+            if (g_szTmpStringToDisplay[0] == '\\')
+            {
+                switch (g_szTmpStringToDisplay[1])
+                {
+                case 'j':
+                    switch (g_szTmpStringToDisplay[2])
+                    {
+                    case 'c':
+                        g_ucFormatCenter = 3;
+                        break;
+                    case 'l':
+                        g_ucFormatCenter = 1;
+                        break;
+                    case 'r':
+                        g_ucFormatCenter = 2;
+                        break;
+                    }
+                    szDisplayString += 3;
+                    break;
+                }
+            }
+
+            switch (g_ucFormatCenter)
+            {
+            case 3:
+                ComputePixelWidthAndHeightOfString(szDisplayString, &Lp, &H);
+                fX -= Lp * 0.5f;
+                break;
+            case 1:
+                break;
+            case 2:
+                ComputePixelWidthAndHeightOfString(szDisplayString, &Lp, &H);
+                fX -= Lp;
+                break;
+            }
+            TXT_vDrawAStringOnLine(fX, fY, szDisplayString, p);
+
+            fY += (4.0f + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH > 4.0f + g_fLetterHeightMax) ? 4.0f + g_fCurrentSizeFontH * (float)g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter['a'].uwH : 4.0f + g_fLetterHeightMax;
+        } while (pDest);
+    }
+
+    TXT_g_CurrentWidthRatio = 1.0f;
+    TXT_g_CurrentHeightRatio = 1.0f;
 }
 
 void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText)
@@ -469,4 +706,31 @@ void TXT_vReinitStates(void)
     g_fCurrentSizeFontH = 1.0f;
     g_fInterLetterRatio = 1.0f;
     g_ucCurrentNumFont = 0;
+}
+
+void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z)
+{
+    struct _JFFTXT_* p;
+    struct _JFFTXT_ DummyString;
+    p = &DummyString;
+    if (String) {
+        p->pString = (int)String;
+        p->ucTransparency = 255;
+        p->a3_Pos[0] = x;
+        p->a3_Pos[1] = y;
+        p->a3_Pos[2] = z;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->bOther = 0;
+        g_GLI_bForceAAAColor = 0;
+        TXT_g_GettingExtents = 0;
+        TXT_vDrawString(stVpt, p);
+    }
+}
+
+void fn_vInitFont(void)
+{
+    g_NbFont = 0;
+    g_ucNbFontBitmap = 0;
+    TXT_ChangeDefaultColor(1.0f, 1.0f, 1.0f);
+    TXT_vInit();
 }

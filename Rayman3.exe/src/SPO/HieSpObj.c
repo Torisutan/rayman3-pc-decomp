@@ -24,11 +24,10 @@
 
 void HIE_fn_vInvalidateOneGlobalMatrix(struct HIE_tdstSuperObject_* _hSprObj);
 
-struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj)
+unsigned char HIE_fn_bIsSuperObjectValid(struct HIE_tdstSuperObject_* hSuperObject)
 {
-    if ((unsigned char)(_hSprObj != NULL)) return _hSprObj->hPrevBrotherDyn;
-
-    return _hSprObj; }
+    return hSuperObject != NULL;
+}
 
 void HIE_fn_vSetSuperObjectObjectAndType(struct HIE_tdstSuperObject_ *_hSprObj,
                                          void *_hObj,
@@ -194,6 +193,22 @@ struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
         hNewSuperObject->ucSuperImposedOnWhichViewport = 0;
     }
     return hNewSuperObjectTab;
+}
+
+struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    if (HIE_fn_bIsSuperObjectValid(_hSprObj))
+        return _hSprObj->hNextBrotherDyn;
+
+    return _hSprObj;
+}
+
+struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    if (HIE_fn_bIsSuperObjectValid(_hSprObj))
+        return _hSprObj->hPrevBrotherDyn;
+
+    return _hSprObj;
 }
 
 void HIE_fn_vUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO)

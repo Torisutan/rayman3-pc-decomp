@@ -192,6 +192,36 @@ void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
    }
 }
 
+struct tdstNodeInterpret_ *fn_p_stDotOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	struct HIE_tdstSuperObject_* hSuperObjPerso;
+	enum tdeTypeInterpret_ eTypeInterpret;
+	unsigned char ucIndex=0;
+
+    p_stTree=fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree,&hSuperObjPerso);
+
+	eTypeInterpret = M_GetTypeInterpret(p_stTree);
+
+    if (eTypeInterpret==E_ti_DsgVarRef)
+    {
+       unsigned char ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+			 p_stTree ++;
+       fn_vOperatorGetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+    }
+	else if (eTypeInterpret==E_ti_Field)
+    {
+       enum tdeFieldId_ eFieldId = M_eFieldIdInterpret(p_stTree);
+			 p_stTree ++;
+       fn_vOperatorGetField(eFieldId,hSuperObjPerso,p_stValue);
+	}
+	else if ( (eTypeInterpret==E_ti_Operator) && (M_eOperatorIdInterpret(p_stTree)==eOperator_ModelCast) )
+	{
+
+		p_stTree=fn_p_stEvalTree(p_SuperObjPerso,p_stTree,p_stValue);
+	}
+    return(p_stTree);
+}
+
 void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
                                    struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
 {

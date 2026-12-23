@@ -105,6 +105,50 @@ void __cdecl TFMT_vInitFormatterStatus(struct stTfmtStatus_ *_p_stStatus,
     _p_stStatus->xRandomPosRadius = TFMT_C_xZero;
 }
 
+unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, struct HIE_tdstSuperObject_* hSuperObjPerso, char* pszText, float* p_xActualWidth)
+{
+    struct stTfmtStatus_ stTfmtStatusSave;
+    unsigned char ucCurrentChar;
+    short wCharIndex;
+    unsigned char bLineBreak;
+    {
+        float xCurrentWidth;
+        float xScreenWidth;
+        float xNewWidth;
+
+        wCharIndex = 0;
+
+        xScreenWidth = p_stStatus->xScreenWidth; xCurrentWidth = 0.0f;
+
+        stTfmtStatusSave = *p_stStatus;
+
+        if (MTH_M_bLessZero(xScreenWidth))
+            xScreenWidth = 1000.0f;
+
+        do
+        {
+            pszText = TFMT_pszReadNextChar(p_stStatus, hSuperObjPerso, pszText, &ucCurrentChar, &bLineBreak);
+            if (!bLineBreak)
+            {
+                xNewWidth = xCurrentWidth + p_stStatus->xCharWidth;
+                if (xNewWidth < xScreenWidth)
+                {
+                    xCurrentWidth = xNewWidth;
+                    wCharIndex++;
+                }
+                else
+                {
+                    bLineBreak = 1;
+                }
+            }
+        } while (!bLineBreak);
+
+        *p_stStatus = stTfmtStatusSave;
+        *p_xActualWidth = xCurrentWidth;
+    }
+    return (unsigned short)wCharIndex;
+}
+
 void TFMT_vInitTextAfficheStructure(void)
 {
     int iCpt;

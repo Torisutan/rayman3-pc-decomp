@@ -181,8 +181,10 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 #define CAM_C_xCutAngleFactorPos							(CAM_g_stCameraConstants.xCutAngleFactorPos)
 #define CAM_C_xCutAngleFactorTgt							(CAM_g_stCameraConstants.xCutAngleFactorTgt)
 #define C_IAFlags_NoAverageMoveTgtPerso          0x0002
+#define C_IAFlags_NoDynamicTarget                0x0001
 #define C_IAFlags_NoShiftUntilPosReached         0x0040
 #define C_IAFlags_PositionIsAlreadyComputed      0x2000
+#define C_IAFlags_TargetIsAlreadyComputed        0x1000
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08
 #define C_PerIAFlags_NoShift                     0x04
 #define C_PerIAFlags_VisibilityCopied            0x02

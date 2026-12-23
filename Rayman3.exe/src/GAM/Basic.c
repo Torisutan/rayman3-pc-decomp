@@ -68,6 +68,36 @@ char* fn_p_szGetFirstLevelName(void)
     return g_stEngineStructure.szFirstLevelName;
 }
 
+void fn_vSetLevelName(char* _szName)
+{
+    char* p_cDelimiter;
+
+    strcpy(g_stEngineStructure.szLevelName, _szName);
+    p_cDelimiter = strchr(g_stEngineStructure.szLevelName, '$');
+    if (p_cDelimiter == 0)
+    {
+        g_stEngineStructure.lSubMapNumber = 0;
+    }
+    else
+    {
+        long lSubMap, lEntry;
+
+        *p_cDelimiter++ = 0;
+        if (g_stEngineStructure.lSubMapNumber == 0)
+            lSubMap = 0;
+        else
+            lSubMap = fn_lAToI(p_cDelimiter);
+
+        p_cDelimiter = strchr(p_cDelimiter, '$');
+        if (p_cDelimiter == 0)
+            lEntry = 0;
+        else
+            lEntry = fn_lAToI(++p_cDelimiter);
+        g_stEngineStructure.lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);
+    }
+    strcpy(SAV2_g_LevelNameToSave, g_stEngineStructure.szLevelName);
+}
+
 char* fn_p_szGetLevelName(void)
 {
     return g_stEngineStructure.szLevelName;

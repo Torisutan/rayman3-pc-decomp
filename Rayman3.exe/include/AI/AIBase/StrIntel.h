@@ -86,8 +86,13 @@ void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 #define M_GetPrevComport(p_stInt)		   ((p_stInt)->p_stPrevComport)
 #define M_GetRuleN(p_stInt, NRule)         (&(M_GetRules(p_stInt)[(NRule)]))
 #define M_GetRules(p_stInt)                (M_GetComportRules(M_GetCurrentComport(p_stInt)))
+#define M_GetTypeInterpret(p_Tree)         (enum tdeTypeInterpret_) ((p_Tree)->eType)
 #define M_NodeToSkip(p_Tree)               ((p_Tree)->uwNodeToSkip)
 #define M_TypeUnionInterpret(p_Tree)       (&((p_Tree)->uDummy.uId))
+#define M_eFieldIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eFieldId)
+#define M_eFuncIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eFuncId)
 #define M_eKeyWordIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eKeyWordId)
+#define M_eOperatorIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eOperatorId)
+#define M_ucVarIdInterpret(p_Tree)				(M_GetSetParam_lValue(p_Tree))
 
 #endif

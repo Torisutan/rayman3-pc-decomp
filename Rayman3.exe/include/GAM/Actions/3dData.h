@@ -45,6 +45,18 @@ void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ul
 #define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
 
 static __inline
+struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_CurrentObjectsTable);
+}
+
+static __inline
+struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_CurrentState);
+}
+
+static __inline
 struct tdstAChannel_* fn_h3dDataGetFirstActiveChannel(struct tdst3dData_* h_3dData)
 {
 	return h_3dData->hFirstActiveChannel;
@@ -57,9 +69,21 @@ struct MAT_tdstTransformation_ *fn_p_st3dDataGetMatrixInit(struct tdst3dData_* h
 }
 
 static __inline
+unsigned char fn_uc3dDataGetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex)
+{
+	return(h_3dData->d_ucEventActivation[ulIndex]);
+}
+
+static __inline
 unsigned char fn_uc3dDataGetNextEvent(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->ucNextEvent);
+}
+
+static __inline
+unsigned short fn_uw3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
+{
+	return((unsigned short)h_3dData->xCurrentFrame);
 }
 
 static __inline
@@ -78,6 +102,18 @@ static __inline
 void fn_v3dDataSetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,unsigned char ucValue)
 {
 	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
+}
+
+static __inline
+void fn_v3dDataSetNextEvent(struct tdst3dData_* h_3dData,unsigned char ucNextEvent)
+{
+	h_3dData->ucNextEvent = ucNextEvent;
+}
+
+static __inline
+void fn_v3dDataSetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData,unsigned short _wSize)
+{
+	h_3dData->wSizeOfArrayOfElts3d = _wSize;
 }
 
 #endif

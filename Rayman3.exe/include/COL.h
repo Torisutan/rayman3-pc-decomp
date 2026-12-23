@@ -8,6 +8,7 @@
 #include "COL/CollObj.h"
 #include "COL/CsEltEdg.h"
 #include "COL/CsSphElt.h"
+#include "COL/Futil.h"
 #include "COL/Inters.h"
 #include "COL/IntersEd.h"
 #include "COL/IntersGO.h"

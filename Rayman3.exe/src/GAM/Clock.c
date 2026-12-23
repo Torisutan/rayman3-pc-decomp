@@ -68,6 +68,32 @@ void fn_vStopEngineClock(void)
     TMR_fn_wStopTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
 }
 
+void fn_vSaveEngineClock(void)
+{
+    struct _stTimerCount stCurrentTimerCount;
+    unsigned int ulDeltaTime;
+
+    TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stCurrentTimerCount);
+
+    if (stCurrentTimerCount.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart)
+    {
+        ulDeltaTime = (unsigned int)stCurrentTimerCount.m_ulLowPart - (unsigned int)g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+    }
+    else if (stCurrentTimerCount.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart)
+    {
+        ulDeltaTime = stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+    }
+    else
+    {
+        ulDeltaTime = stCurrentTimerCount.m_ulLowPart + (0xFFFFFFFF - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+    }
+
+    g_stEngineStructure.stEngineTimer.stPauseTime = stCurrentTimerCount;
+
+    g_stEngineStructure.stEngineTimer.ulPauseTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + ulDeltaTime / g_stEngineStructure.stEngineTimer.ulTickPerMS;
+    g_stRealTimerCountPaused = g_stRealTimerCount;
+}
+
 void fn_vLoadEngineClock(void)
 {
     g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart  = g_stEngineStructure.stEngineTimer.stPauseTime.m_ulLowPart;

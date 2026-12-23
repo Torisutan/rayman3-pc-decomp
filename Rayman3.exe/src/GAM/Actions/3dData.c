@@ -24,9 +24,9 @@ void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsign
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
 static __inline
-struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
+unsigned short fn_w3dDataGetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
-	return(h_3dData->h_CurrentState);
+	return(h_3dData->wSizeOfArrayOfElts3d);
 }
 
 struct tdst3dData_* fn_h_3dDataRealAlloc(void)
@@ -159,6 +159,26 @@ void __cdecl fn_v3dDataInitValueSAI(struct tdst3dData_* h_3dData)
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_3dData->stGLIObjectMatrix, M_3dData_SAIFlags);
+}
+
+void fn_v3dDataCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
+{
+	void *			pv_tmp1 = _p_stObjectDest->h_3dData->hArrayOfChannels;
+	void *			pv_tmp2 = _p_stObjectDest->h_3dData->stFrame3d.p_stArrayOfElts3d;
+	void *			pv_tmp3 = _p_stObjectDest->h_3dData->hFirstActiveChannel;
+	void *			pv_tmp4 = _p_stObjectDest->h_3dData->hMorphChannelList;
+	unsigned short	wSize	= fn_w3dDataGetSizeOfArrayOfElts3d(_p_stObjectDest->h_3dData);
+
+
+
+	memcpy(_p_stObjectDest->h_3dData,_p_stObjectSrc->h_3dData,fn_ul3dDataSizeOf());
+
+
+	_p_stObjectDest->h_3dData->hArrayOfChannels = pv_tmp1;
+	_p_stObjectDest->h_3dData->stFrame3d.p_stArrayOfElts3d = pv_tmp2;
+	_p_stObjectDest->h_3dData->hFirstActiveChannel = pv_tmp3;
+	_p_stObjectDest->h_3dData->hMorphChannelList = pv_tmp4;
+	fn_v3dDataSetSizeOfArrayOfElts3d(_p_stObjectDest->h_3dData,wSize);
 }
 
 void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate)

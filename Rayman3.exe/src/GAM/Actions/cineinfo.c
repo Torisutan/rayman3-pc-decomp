@@ -247,6 +247,19 @@ void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,str
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis), p_stVector);
 }
 
+void fn_vGetPersoSightAxisSystem
+(
+	struct tdstCineinfo_*		_hCineinfo,
+	struct MTH3D_tdstVector_			*_p_stSightAxis,
+	struct MTH3D_tdstVector_			*_p_stFirstComplementaryAxis,
+	struct MTH3D_tdstVector_			*_p_stSecondComplementaryAxis
+)
+{
+	MTH3D_M_vCopyVector(_p_stSightAxis , fn_p_CineinfoGetSightAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stFirstComplementaryAxis , fn_p_CineinfoGetFirstComplementaryAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stSecondComplementaryAxis , fn_p_CineinfoGetSecondComplementaryAxis(_hCineinfo));
+}
+
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
 {
     unsigned int ulIndex;

@@ -11,6 +11,11 @@
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
+#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
+                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
@@ -456,6 +461,158 @@ void CAM_fn_vGetPersoSightAxis(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct
 	if (_p_stAxisZ)
 		MTH3D_M_vCopyVector(_p_stAxisZ, &stTmpVector2);
 	MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
+}
+
+MTH_tdxReal	Cam_fn_xComputeProjectionRail
+(
+	struct MTH3D_tdstVector_	*_p_stTargetedPersoPos,
+	struct MTH3D_tdstVector_	*_p_stWpPosition,
+	struct MTH3D_tdstVector_	*_p_stDestWpPosition
+)
+{
+
+	struct MTH3D_tdstVector_			stAxe;
+	struct MTH3D_tdstVector_			stTargetWp;
+	struct MTH3D_tdstVector_			stProjectedVector;
+	struct MTH3D_tdstVector_			stProjectedPoint;
+	MTH_tdxReal					xFactor;
+	MTH_tdxReal					xDotProduct;
+	MTH_tdxReal					xSqrNorm;
+	MTH_tdxReal					xDist1, xDist2;
+
+	MTH3D_M_vSubVector(&stTargetWp, _p_stTargetedPersoPos, _p_stWpPosition);
+	MTH3D_M_vSubVector(&stAxe, _p_stDestWpPosition, _p_stWpPosition);
+
+	xSqrNorm = MTH3D_M_xSqrVector(&stAxe);
+	if (MTH_M_bIsNull(xSqrNorm))
+	{
+		return (MTH_C_InfinitPlus);
+	}
+	xDotProduct = MTH3D_M_xDotProductVector(&stAxe,  &stTargetWp);
+	xFactor = MTH_M_xDiv(xDotProduct, xSqrNorm);
+
+	if(MTH_M_bLessZero(xFactor))
+	{
+		xDist1 = MTH3D_M_xVectorGap(_p_stWpPosition, _p_stTargetedPersoPos);
+		xDist2 = MTH3D_M_xVectorGap(_p_stDestWpPosition, _p_stTargetedPersoPos);
+
+		if (MTH_M_bGreater(xDist1,xDist2))
+			return (xDist2);
+		else
+			return (xDist1);
+	}
+
+	MTH3D_M_vMulScalarVector(&stProjectedVector, xFactor, &stAxe);
+
+	MTH3D_M_vAddVector(&stProjectedPoint, &stProjectedVector, _p_stWpPosition);
+
+	return (MTH3D_M_xVectorGap(&stProjectedPoint, _p_stTargetedPersoPos));
+}
+
+void Cam_fn_vComputeMovingOnRail
+(
+	struct CAM_tdstUpdateCamera_    *_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stWantedPosition,
+	struct MTH3D_tdstVector_		*_p_stWpPosition,
+	struct MTH3D_tdstVector_		*_p_stPreviousWpPosition,
+	MTH_tdxReal				_xDistWanted
+)
+{
+
+	struct MTH3D_tdstVector_			stRailAxis;
+	struct MTH3D_tdstVector_			stTargetCamera;
+	struct MTH3D_tdstVector_			stVector;
+	struct MTH3D_tdstVector_			stVector1;
+	struct MTH3D_tdstVector_			stProjectedVector;
+	struct MTH3D_tdstVector_			stCameraNextWp;
+	struct MTH3D_tdstVector_			stProjectedPoint;
+	struct MTH3D_tdstVector_			stWpDestination;
+	MTH_tdxReal					xFactor;
+	MTH_tdxReal					xDotProduct;
+	MTH_tdxReal					xNorm;
+	MTH_tdxReal					xActualNorm;
+	MTH_tdxReal					xSqrNorm;
+	MTH_tdxReal					xDistWanted;
+	char						cCameraIsOnWp = 0;
+
+	CAM_fn_vComputeReferencePoint(_p_stStruct);
+	MTH3D_M_vSubVector(&stCameraNextWp, _p_stWpPosition, &_p_stStruct->stCurrentCameraPos);
+	MTH3D_M_vCopyVector(&stWpDestination, _p_stWpPosition);
+	MTH3D_M_vSubVector(&stTargetCamera, &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stCurrentCameraPos);
+
+	xSqrNorm = MTH3D_M_xSqrVector(&stCameraNextWp);
+	if (MTH_M_bIsNull(xSqrNorm))
+	{
+		MTH3D_M_vSubVector(&stCameraNextWp, &_p_stStruct->stCurrentCameraPos, _p_stPreviousWpPosition);
+		MTH3D_M_vCopyVector(&stWpDestination, _p_stPreviousWpPosition);
+		xSqrNorm = MTH3D_M_xSqrVector(&stCameraNextWp);
+		if (MTH_M_bIsNull(xSqrNorm))
+		{
+			MTH3D_M_vCopyVector(_p_stWantedPosition, &_p_stStruct->stCurrentCameraPos);
+			return;
+		}
+		cCameraIsOnWp = 1;
+	}
+	xDotProduct = MTH3D_M_xDotProductVector(&stCameraNextWp,  &stTargetCamera);
+	xFactor = MTH_M_xDiv(xDotProduct, xSqrNorm);
+
+	if (!MTH_M_bIsNullWithEpsilon(xFactor, MTH_C_EpsilonPlus))
+	{
+
+		if (cCameraIsOnWp)
+			{MTH3D_M_vSubVector(&stCameraNextWp, &_p_stStruct->stCurrentCameraPos, &stWpDestination);}
+		else
+			{MTH3D_M_vSubVector(&stCameraNextWp, &stWpDestination, &_p_stStruct->stCurrentCameraPos);}
+
+		MTH3D_M_vMulScalarVector(&stProjectedVector, xFactor, &stCameraNextWp);
+		MTH3D_M_vSubVector(&stVector1, &stTargetCamera, &stProjectedVector);
+		MTH3D_M_vAddVector(&stProjectedPoint, &_p_stStruct->stCurrentCameraPos, &stProjectedVector);
+		xNorm = MTH3D_M_xSqrVector(&stVector1);
+		xDistWanted = MTH_M_xSqr(_xDistWanted);
+		xActualNorm = MTH3D_M_xVectorGap(&stProjectedPoint, &_p_stStruct->stCurrentCameraPos);
+
+		if (!MTH_M_bGreater(xNorm, xDistWanted))
+		{
+			xNorm = MTH_M_xSqrt(MTH_M_xSub(xDistWanted, xNorm));
+			if (MTH_M_bGreater(xNorm, xActualNorm))
+			{
+				xNorm = MTH_M_xSub(xNorm, xActualNorm);
+				if (MTH_M_bGreaterZero(xFactor))
+					{MTH3D_M_vCopyVector(&stWpDestination, _p_stPreviousWpPosition);}
+				else
+				{if (cCameraIsOnWp) {return;}}
+			}
+			else
+			{
+				xNorm = MTH_M_xSub(xActualNorm, xNorm);
+				if (MTH_M_bLessZero(xFactor))
+					{MTH3D_M_vCopyVector(&stWpDestination, _p_stPreviousWpPosition);}
+				else
+				{if (cCameraIsOnWp) {return;}}
+			}
+		}
+		else
+		{
+
+			if (MTH_M_bLessZero(xFactor))
+			{MTH3D_M_vCopyVector(&stWpDestination, _p_stPreviousWpPosition);}
+			else
+			{if (cCameraIsOnWp) return;}
+			xNorm = xActualNorm;
+		}
+
+		MTH3D_M_vSubVector(&stRailAxis, &stWpDestination, &_p_stStruct->stCurrentCameraPos);
+		if (MTH_M_bGreater(xNorm,MTH3D_M_xNormVector(&stRailAxis)))
+		{
+			MTH3D_M_vCopyVector(_p_stWantedPosition, &stWpDestination);
+		}
+		else
+		{
+			MTH3D_M_vNormalizeVector(&stRailAxis,&stRailAxis);
+			MTH3D_M_vMulScalarVector(&stVector, xNorm, &stRailAxis);
+			MTH3D_M_vAddVector(_p_stWantedPosition, &_p_stStruct->stCurrentCameraPos, &stVector);
+		}
+	}
 }
 
 void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_ *_p_stStruct)

@@ -77,6 +77,8 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2);
 void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText);
 void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber);
 void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H);
+float TXT_fn_fGetCharPixelHeight(unsigned char cChar, unsigned char ucFont, float fSizeH);
+float TXT_fn_fGetCharPixelWidth(unsigned char cChar, unsigned char ucFont, float fSizeW);
 void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght);
 void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z);
 void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor);
