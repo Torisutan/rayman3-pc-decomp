@@ -4,5 +4,6 @@
 #define IPT_C_ActivateDevice         2
 #define IPT_C_FALSE 0
 #define IPT_C_TRUE  1
+#define IPT_C_ValideDevice           1
 
 #endif

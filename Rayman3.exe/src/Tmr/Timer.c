@@ -50,6 +50,31 @@ void fn_vSubTimerValues(struct _stTimerCount* stOp1, struct _stTimerCount* stOp2
     }
 }
 
+short __stdcall TMR_fn_wInitLibrary( void )
+{
+
+    if (TimerLibOk != 0) return (0);
+
+    memset((unsigned char*)a_stTimerTab,0,sizeof(struct _tdstTimer)*C_uwTimerMaxCount);
+    wTimerCount = 0;
+
+
+    a3_ulTimerFrequency[C_wTimerFrequencyMedium] = fn_ulTimerTickPerSecond(C_wTimerFrequencyMedium);
+
+
+    a3_ulEventFrequency[C_wTimerFrequencyMedium] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyMedium);
+
+    if (!TMR_g_wErmOK)
+    {
+        Erm_M_InitErrMsg(Tmr);
+        TMR_g_wErmOK = 1;
+    }
+
+    TimerLibOk++;
+
+    return (0);
+}
+
 short __stdcall TMR_fn_wCreateTimer( short wTimerType )
 {
     short   i;
@@ -221,6 +246,9 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, struct _stTimerCount *p_s
     short           wTimerState;
     struct _stTimerCount    stValue;
 
+
+
+
     if ( TimerLibOk == 0 )
     {
         Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
@@ -247,12 +275,14 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, struct _stTimerCount *p_s
     switch ( wTimerState )
     {
 
+
     case C_wTimerRunning:
         fn_vTimerGetCounter(a_stTimerTab[wTimerHandle].m_wTimerType,p_stTimerCount);
         stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
         stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
         fn_vSubTimerValues(p_stTimerCount,&stValue);
         break;
+
 
     case C_wTimerStop:
         p_stTimerCount->m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart;
@@ -262,12 +292,14 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, struct _stTimerCount *p_s
         fn_vSubTimerValues(p_stTimerCount,&stValue);
         break;
 
+
     case C_wTimerReady:
     case C_wTimerPaused:
         p_stTimerCount->m_ulHighPart = 0;
         p_stTimerCount->m_ulLowPart = 0;
         break;
     }
+
 
     stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart;
     stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart;
@@ -293,29 +325,6 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
         *p_ulFrequency = a3_ulTimerFrequency[a_stTimerTab[wTimerHandle].m_wTimerType];
     else
         *p_ulFrequency = a3_ulEventFrequency[a_stTimerTab[wTimerHandle].m_wTimerType - C_wTimerEvent];
-
-    return (0);
-}
-
-short __stdcall TMR_fn_wInitLibrary( void )
-{
-
-    if (TimerLibOk != 0) return (0);
-
-    memset((unsigned char*)a_stTimerTab,0,sizeof(struct _tdstTimer)*C_uwTimerMaxCount);
-    wTimerCount = 0;
-
-    a3_ulTimerFrequency[C_wTimerFrequencyMedium] = fn_ulTimerTickPerSecond(C_wTimerFrequencyMedium);
-
-    a3_ulEventFrequency[C_wTimerFrequencyMedium] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyMedium);
-
-    if (!TMR_g_wErmOK)
-    {
-        Erm_M_InitErrMsg(Tmr);
-        TMR_g_wErmOK = 1;
-    }
-
-    TimerLibOk++;
 
     return (0);
 }

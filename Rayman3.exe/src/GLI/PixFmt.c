@@ -4,6 +4,7 @@
 #include "ENG.h"
 #include <stddef.h>
 #include "GLD.h"
+
 struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
 extern struct tdstGliCaps_ GLI_g_stCaps;
 

@@ -12,6 +12,12 @@
 #include "ago.h"
 #include "SPO.h"
 
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
+
+ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
+ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
+struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj);
+
 void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj);
 static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
 {
@@ -21,10 +27,9 @@ static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMateri
 
 static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
+
 static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 __inline unsigned char MEC_fn_bHasIdentityCardOfType1(struct DNM_stDynamics* p_stDynamic)
 {
@@ -64,6 +69,29 @@ __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
         } while (h->ulTypeOfLinkedObject != 2);
     }
     return h;
+}
+
+void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
+{
+    void* hIdCard;
+    struct MAT_tdstTransformation_* hCurrentMatrix;
+    struct HIE_tdstSuperObject_* hChild;
+    struct DNM_stDynamics* p_stChildDynamic;
+
+    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+    for (hChild = hSupObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (hChild->ulTypeOfLinkedObject == 2)
+        {
+            p_stChildDynamic = fn_p_stDynamGetDynamicsSO(hChild);
+            if (p_stChildDynamic != NULL)
+            {
+                hIdCard = (void*)p_stChildDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard;
+                if ((hIdCard != NULL) && (DNM_fn_eIdentityCardGetType(hIdCard) == 1))
+                    MEC_fn_vDynamicComputeAbsoluteMatrix(p_stChildDynamic, hChild, hPreviousReferenceMatrix, hInvPreviousReferenceMatrix, hCurrentMatrix);
+            }
+        }
+    }
 }
 
 ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj )
@@ -359,29 +387,6 @@ struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_*
 void MEC_fn_vSetInitialFrameTranslation(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector)
 {
     MAT_fn_vTranslate(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, p_stVector);
-}
-
-void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
-{
-    void* hIdCard;
-    struct MAT_tdstTransformation_* hCurrentMatrix;
-    struct HIE_tdstSuperObject_* hChild;
-    struct DNM_stDynamics* p_stChildDynamic;
-
-    hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    for (hChild = hSupObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
-    {
-        if (hChild->ulTypeOfLinkedObject == 2)
-        {
-            p_stChildDynamic = fn_p_stDynamGetDynamicsSO(hChild);
-            if (p_stChildDynamic != NULL)
-            {
-                hIdCard = (void*)p_stChildDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard;
-                if ((hIdCard != NULL) && (DNM_fn_eIdentityCardGetType(hIdCard) == 1))
-                    MEC_fn_vDynamicComputeAbsoluteMatrix(p_stChildDynamic, hChild, hPreviousReferenceMatrix, hInvPreviousReferenceMatrix, hCurrentMatrix);
-            }
-        }
-    }
 }
 
 void __cdecl MEC_fn_vComputeStream ( struct MTH3D_tdstVector_ *p_stStream, struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT, ACP_tdxBool bSlide)

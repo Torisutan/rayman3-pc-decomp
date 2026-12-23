@@ -1,6 +1,7 @@
 #include "AI.h"
 #include "MTH.h"
 #include "HMU.h"
+#include "INO.h"
 #include "IPT.h"
 #include "ISI.h"
 
@@ -8,19 +9,6 @@ struct ISI_tdstISILOD_ {
     short xNbVertexRLI;
     struct ISI_tdstColor_* d_stVertexRLI;
     int d_fLightMapU;
-};
-
-struct anon_0 {
-    unsigned char m_ucStatus;
-};
-
-struct stDevice {
-    unsigned short m_uwType;
-    short m_wPort;
-    int m_p_stCaps;
-    struct anon_0* m_p_stState;
-    struct anon_0* m_p_stLastState;
-    short (*m_pfnRead)(struct stDevice*);
 };
 
 void ISI_fn_vFreeISI(void* _hISI)

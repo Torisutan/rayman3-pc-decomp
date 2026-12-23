@@ -18,12 +18,6 @@
 #include "AI/AIBase/AIMacros.h"
 #include "AI/AIGame/Specif/AITools.h"
 
-typedef struct tdstBrain_* MS_tdxHandleToBrain;
-static __inline
-struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_* h_Brain)
-{
-	return(h_Brain->p_stMind);
-}
 #define ACTIVE_EDITOR
 typedef enum e_uwAIErrNumber_{
 	E_uwAIFatalErr = 0,
@@ -128,8 +122,14 @@ typedef enum e_uwAIErrNumber_{
 } e_uwAIErrNumber;
 #define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
 #define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
-void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+
+typedef struct tdstBrain_* MS_tdxHandleToBrain;
+static __inline
+struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_* h_Brain)
+{
+	return(h_Brain->p_stMind);
+}
 
 __inline float MTH_xAbsInPlace(float xValue)
 {

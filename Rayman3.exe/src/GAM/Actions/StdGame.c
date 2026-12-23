@@ -19,6 +19,8 @@
 #include "SAI.h"
 
 void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame);
+void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
+void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
 
 __inline void fn_vStandardGameSetActive(struct tdstStandardGame_* h_StdGame, unsigned char bActive)
 {
@@ -26,6 +28,11 @@ __inline void fn_vStandardGameSetActive(struct tdstStandardGame_* h_StdGame, uns
         h_StdGame->ucMiscFlags |= 2;
     else
         h_StdGame->ucMiscFlags &= ~2;
+}
+
+unsigned int fn_ulSectInfoSizeOf(void)
+{
+    return(sizeof(struct tdstSectInfo_));
 }
 
 void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
@@ -38,6 +45,20 @@ void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
 
     p_stObject->h_StandardGame = fn_h_StdGameRealAlloc();
     fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
+}
+
+void fn_vStdGameFree(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (!p_stObject->h_StandardGame) {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+
+    fn_vStdGameFreeInitValueSAI(p_stObject->h_StandardGame);
+    if (p_stObject == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter)
+        fn_vStdGamePlayerFreeInitValueSAI(p_stObject->h_StandardGame);
 }
 
 void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -61,6 +82,15 @@ void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTree
     }
 }
 
+void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame)
+{
+    h_StdGame->ucSaveHitPoints    = h_StdGame->ucHitPoints;
+    h_StdGame->ucSaveHitPointsMax = h_StdGame->ucHitPointsMax;
+    h_StdGame->ucSaveMiscFlags    = (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_SavedMiscFlags);
+    h_StdGame->ulSaveCustomBits   = h_StdGame->ulCustomBits;
+    h_StdGame->ulSaveAICustomBits = h_StdGame->ulAICustomBits;
+}
+
 void __cdecl fn_vStdGameSavedValueSAI(struct tdstStandardGame_* h_StdGame)
 {
 
@@ -69,12 +99,26 @@ void __cdecl fn_vStdGameSavedValueSAI(struct tdstStandardGame_* h_StdGame)
     }
 }
 
+void __cdecl fn_vStdGamePlayerSavedValueSAI(struct tdstStandardGame_* h_StdGame)
+{
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
+}
+
 void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame)
 {
 
     if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
         SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
     }
+}
+
+void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame)
+{
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
 }
 
 void fn_vSetHitPointsToInitValue(struct tdstEngineObject_* _p_stObject)
@@ -195,48 +239,4 @@ void fn_vStandardGameSetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _
 unsigned char fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_* _h_SprObj)
 {
     return (unsigned char)(_h_SprObj->hLinkedObject.p_stCharacter->h_StandardGame != 0);
-}
-
-unsigned int fn_ulSectInfoSizeOf(void)
-{
-    return(sizeof(struct tdstSectInfo_));
-}
-
-void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
-
-void fn_vStdGameFree(struct tdstEngineObject_* p_stObject)
-{
-    if (!p_stObject) {
-        M_GameFatalError(E_uwGameMiniStructObjectNull);
-    }
-    if (!p_stObject->h_StandardGame) {
-        M_GameFatalError(E_uwGameMiniStructNull);
-    }
-
-    fn_vStdGameFreeInitValueSAI(p_stObject->h_StandardGame);
-    if (p_stObject == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter)
-        fn_vStdGamePlayerFreeInitValueSAI(p_stObject->h_StandardGame);
-}
-
-void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame)
-{
-    h_StdGame->ucSaveHitPoints    = h_StdGame->ucHitPoints;
-    h_StdGame->ucSaveHitPointsMax = h_StdGame->ucHitPointsMax;
-    h_StdGame->ucSaveMiscFlags    = (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_SavedMiscFlags);
-    h_StdGame->ulSaveCustomBits   = h_StdGame->ulCustomBits;
-    h_StdGame->ulSaveAICustomBits = h_StdGame->ulAICustomBits;
-}
-
-void __cdecl fn_vStdGamePlayerSavedValueSAI(struct tdstStandardGame_* h_StdGame)
-{
-    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
-    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
-    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
-}
-
-void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame)
-{
-    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
-    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
-    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
 }

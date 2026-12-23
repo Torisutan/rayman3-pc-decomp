@@ -21,8 +21,6 @@
 
 typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 
-struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport);
-
 struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
 {
     if (lViewport > 4 || lViewport < 0)
@@ -37,6 +35,31 @@ void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCame
 	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
 	hViewport->hCamera = _hCamera;
 	hViewport->bValid = TRUE;
+}
+
+void CAM_fn_vReInitCameras(void)
+{
+    long i;
+    struct tdstNodeCamera_* p_stNodeCamera;
+    struct tdstNodeCamera_* p_stNextNodeCamera;
+    struct tdstViewportManagement_ *p_stViewport;
+    struct tdstInternalStructurCineinfo_ *hIntCineinfo;
+
+    for (i = 0; i <= 4; i++)
+    {
+        p_stViewport = CAM_fn_p_stGetViewPortManagement(i);
+        p_stViewport->hTempCamera = NULL;
+        p_stViewport->bValid = 0;
+    }
+    LST2_M_DynamicForEachMovingElementOf(&g_stEngineStructure.hCameraList, p_stNodeCamera, p_stNextNodeCamera, i)
+    {
+        if (p_stNodeCamera)
+        {
+            hIntCineinfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hInit;
+            if (hIntCineinfo->bIsActive && hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
+                CAM_fn_vAssignCameraToAViewport(hIntCineinfo->eTypeOfViewport, p_stNodeCamera->p_stSuperObjectCamera);
+        }
+    }
 }
 
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)

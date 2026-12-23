@@ -13,13 +13,16 @@ typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_t
 #define M_ActionTable(p_stInt)                ((p_stInt)->p_stActionTable)
 #define M_TableNbEntries(p_stTable)           ((p_stTable)->ucNbEntries)
 
-void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence);
-
 struct tdstTypeEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
 };
 
 struct tdstTypeEntry_ a_stTypeTable[44];
+
+struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstIntelligence_ *p_stIntelligence);
+unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
+void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence);
 
 static __inline void fn_vSetScheduleFromActionTable(struct tdstIntelligence_* p_stIntelligence)
 {

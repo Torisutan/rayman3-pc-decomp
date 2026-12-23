@@ -1,7 +1,7 @@
 #include "GLI.h"
+#include "SHW.h"
 
 long  a3_lSinEffectFreq[3];
-#include "SHW.h"
 
 extern int a3_lSinEffectFreqRLI[3];
 

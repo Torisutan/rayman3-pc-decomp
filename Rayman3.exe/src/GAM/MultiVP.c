@@ -18,6 +18,9 @@
 #include "SPO.h"
 #include "PLD.h"
 
+void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
+void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
+
 long FUN_0044ea30(void)
 {
     unsigned char ucIndex;

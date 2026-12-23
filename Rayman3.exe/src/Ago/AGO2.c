@@ -100,6 +100,12 @@ struct AGO2_Types_ {
 
 struct AGO2_Types_ g_pAGO2Types[50];
 
+#define AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = AGO2_xMulSubMul((p_stA)->xY, (p_stB)->xZ, (p_stA)->xZ, (p_stB)->xY); (p_stDst)->xY = AGO2_xMulSubMul((p_stA)->xZ, (p_stB)->xX, (p_stA)->xX, (p_stB)->xZ); (p_stDst)->xZ = AGO2_xMulSubMul((p_stA)->xX, (p_stB)->xY, (p_stA)->xY, (p_stB)->xX); }
+
+#define AGO2_M_xRand(xMin, xMax) (FLOAT_RANGED_RANDOM((xMin), (xMax)))
+
+unsigned int AGO2_MEM_Alloc(unsigned int Size);
+
 static __inline float AGO2_xSqrNorm(float xX, float xY, float xZ)
 {
     float xSqr;
@@ -145,10 +151,6 @@ static __inline float AGO2_xMulSubMul(float xA, float xB, float xC, float xD)
     xResult = xA * xB - xC * xD;
     return xResult;
 }
-
-#define AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB) { (p_stDst)->xX = AGO2_xMulSubMul((p_stA)->xY, (p_stB)->xZ, (p_stA)->xZ, (p_stB)->xY); (p_stDst)->xY = AGO2_xMulSubMul((p_stA)->xZ, (p_stB)->xX, (p_stA)->xX, (p_stB)->xZ); (p_stDst)->xZ = AGO2_xMulSubMul((p_stA)->xX, (p_stB)->xY, (p_stA)->xY, (p_stB)->xX); }
-
-#define AGO2_M_xRand(xMin, xMax) (FLOAT_RANGED_RANDOM((xMin), (xMax)))
 
 static __inline void AGO2_vCylinderPoint(struct MTH3D_tdstVector_* pDst, struct MTH3D_tdstVector_* pBase, float c, struct MTH3D_tdstVector_* pV1, float s, struct MTH3D_tdstVector_* pV2)
 {
@@ -568,6 +570,50 @@ void AGO2_FadeFlow(struct AGO2_Part_* p)
     }
 }
 
+void AGO2_FadeFire(struct AGO2_Part_* p)
+{
+    struct AGO2_FlowParticle_* param0;
+    unsigned int i;
+    unsigned int OneIsAlive;
+    float TimeDiffTrsp;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    param0 = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!param0)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    OneIsAlive = 0;
+    TimeDiffTrsp = g_fTimeDifference * p->xTransparencySpeed;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(param0->Flags & 1))
+        {
+            param0->xTransparency -= TimeDiffTrsp;
+            if (param0->xTransparency < 0.0f)
+            {
+                param0->xTransparency = 0.0f;
+                param0->Flags |= 1;
+            }
+            else
+            {
+                OneIsAlive = 1;
+            }
+        }
+        param0++;
+    }
+    if (!OneIsAlive)
+    {
+        p->ulType |= 1;
+    }
+}
+
 unsigned char AGO2_CreateLightning(unsigned int _unused, struct AGO2_Part_* p)
 {
     p->xTransparencySpeed = 0.0f;
@@ -636,50 +682,6 @@ void AGO2_DisplayBees(struct AGO2_Part_* p)
             return;
         }
         GLI_vDisplaySerialBees((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (struct AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
-    }
-}
-
-void AGO2_FadeFire(struct AGO2_Part_* p)
-{
-    struct AGO2_FlowParticle_* param0;
-    unsigned int i;
-    unsigned int OneIsAlive;
-    float TimeDiffTrsp;
-
-    if (!p->hGroup)
-    {
-        p->GroupNumber = 0;
-        p->ulType |= 1;
-        return;
-    }
-    param0 = (struct AGO2_FlowParticle_*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
-    if (!param0)
-    {
-        printf("AGO2MEM DECONNE UN MAX !!!\n");
-        return;
-    }
-    OneIsAlive = 0;
-    TimeDiffTrsp = g_fTimeDifference * p->xTransparencySpeed;
-    for (i = 0; i < p->GroupNumber; i++)
-    {
-        if (!(param0->Flags & 1))
-        {
-            param0->xTransparency -= TimeDiffTrsp;
-            if (param0->xTransparency < 0.0f)
-            {
-                param0->xTransparency = 0.0f;
-                param0->Flags |= 1;
-            }
-            else
-            {
-                OneIsAlive = 1;
-            }
-        }
-        param0++;
-    }
-    if (!OneIsAlive)
-    {
-        p->ulType |= 1;
     }
 }
 

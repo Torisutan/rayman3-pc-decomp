@@ -1,6 +1,7 @@
 #include "COL.h"
 
 #include "MTH.h"
+
 typedef struct MTH3D_tdstVector_ COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
 
 void __cdecl COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,

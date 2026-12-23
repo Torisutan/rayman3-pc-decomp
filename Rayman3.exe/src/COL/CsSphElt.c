@@ -12,20 +12,6 @@ static float COL_g_xEdgeCoeffForNewComputations;
 
 #define COL_VU_MUL_MATRIX(_vec, _mat) PS2_ASM_UNPORTED()
 
-__inline float MTH_M_xSqrNorm(float _xX, float _xY, float _xZ)
-{
-    float _xResult;
-    _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
-    return _xResult;
-}
-
-__inline float MTH_M_xSqrt(float _xA)
-{
-    float _xResult;
-    _xResult = (float)sqrt((double)(_xA));
-    return _xResult;
-}
-
 #define COL_M_vUseEnlargeSphere(_p_stGV)                         \
     if (!(_p_stGV)->bUseEnlargeSphere)                           \
     {                                                            \
@@ -45,6 +31,22 @@ __inline float MTH_M_xSqrt(float _xA)
         *(int*)&(_p_stGV)->stSwapDinST0Point.xZ = _stCenter[2]; \
         (_p_stGV)->bUseEnlargeSphere = 1;                        \
     }
+
+void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( struct COL_tdstGVForCollision_ *p_stGV );
+
+__inline float MTH_M_xSqrNorm(float _xX, float _xY, float _xZ)
+{
+    float _xResult;
+    _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
+    return _xResult;
+}
+
+__inline float MTH_M_xSqrt(float _xA)
+{
+    float _xResult;
+    _xResult = (float)sqrt((double)(_xA));
+    return _xResult;
+}
 
 __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
 {

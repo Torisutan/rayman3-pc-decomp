@@ -11,6 +11,12 @@
 #include "IPT.h"
 #include "MEC.h"
 
+#define MTH3D_AddVector(a, b, c) { \
+    (a)->xX = (b)->xX + (c)->xX; \
+    (a)->xY = (b)->xY + (c)->xY; \
+    (a)->xZ = (b)->xZ + (c)->xZ; \
+}
+
 __inline unsigned char MEC_fn_bMaterialIsSolid(struct GMT_tdstGameMaterial_* hMaterial)
 {
     struct GMT_tdstCollideMaterial_* hCollideMaterial = hMaterial->hCollideMaterial;
@@ -53,12 +59,6 @@ static __inline float MEC_M_xLimitSpeed(float _xMove, float _xMax)
     uSign.i |= 0x3F800000;
     xSign = uSign.f;
     return _xMax * xSign;
-}
-
-#define MTH3D_AddVector(a, b, c) { \
-    (a)->xX = (b)->xX + (c)->xX; \
-    (a)->xY = (b)->xY + (c)->xY; \
-    (a)->xZ = (b)->xZ + (c)->xZ; \
 }
 
 static __inline float MEC_M_xDotProduct(float _xAX, float _xAY, float _xAZ, float _xBX, float _xBY, float _xBZ)

@@ -43,6 +43,21 @@ __inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, stru
     return 1;
 }
 
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights)
+{
+    hDNMLightsElement->hDNMLights = hDNMLights;
+}
+
+void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode)
+{
+    LST2_M_DynamicIsolate(hNode);
+}
+
+void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject)
+{
+    hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
+}
+
 void SECT_fn_vGetMaxPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint)
 {
     MTH3D_M_vCopyVector(_p_stMaxPoint, &_hSector->stMinMaxPoints[1]);
@@ -55,11 +70,6 @@ struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)
     hCharacterElement = (struct SECT_tdstListOfSOCharacters_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfSOCharacters_), 0);
     LST2_M_DynamicInitElement(hCharacterElement);
     return hCharacterElement;
-}
-
-void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject)
-{
-    hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
 }
 
 void SECT_fn_vGetCenterOfBorder (struct SECT_tdstSector_* _hSector,
@@ -76,16 +86,6 @@ struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
     hDNMLightsElement = (struct SECT_tdstListOfDNMLights_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfDNMLights_), 0);
     LST2_M_DynamicInitElement(hDNMLightsElement);
     return hDNMLightsElement;
-}
-
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights)
-{
-    hDNMLightsElement->hDNMLights = hDNMLights;
-}
-
-void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode)
-{
-    LST2_M_DynamicIsolate(hNode);
 }
 
 BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SECT_tdstSector_* _hSector)
@@ -107,6 +107,11 @@ BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SEC
     return TRUE;
 }
 
+void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode)
+{
+    LST2_M_DynamicIsolate(hNode);
+}
+
 void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode)
 {
     LST2_M_DynamicAddTail(&hSector->hLinkedObject.p_stSector->stListOfCharacters, hNode);
@@ -115,11 +120,6 @@ void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct S
 void SECT_fn_vAddHeadCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode)
 {
     LST2_M_DynamicAddHead(&hSector->hLinkedObject.p_stSector->stListOfCharacters, hNode);
-}
-
-void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode)
-{
-    LST2_M_DynamicIsolate(hNode);
 }
 
 void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfDNMLights_* hNode)

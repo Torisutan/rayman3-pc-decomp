@@ -34,11 +34,15 @@ void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 
 #define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
+#define C_ucMmgDefaultChannel (0)
 #define C_ulDefaultMaxNbDynamicMalloc (100000)
 #define E_ucDynamic (0xFF)
 #define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_MmgCriticalSection)
 #define Mmg_MLeaveCriticalSection() LeaveCriticalSection (&g_MmgCriticalSection)
+#define Mmg_M_SetModeAlloc4Ch(ModuleAbreviation, ucNewMode, C_ucMmgDefaultChannel) Mmg_fn_v_SetModeAlloc(g_uc##ModuleAbreviation##ModuleId, ucNewMode, C_ucMmgDefaultChannel)
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
+#define Mmg_fn_p_vAlloc4Ch(ulSize, ucChannel) fn_p_vGenAlloc((ulSize), (ucChannel))
+#define Mmg_fn_vFree4Ch(p_vMmgBlock, ucChannel) fn_vGenFree (p_vMmgBlock, ucChannel)
 #define unitAlloc unsigned long
 
 #endif

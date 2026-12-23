@@ -2,6 +2,7 @@
 
 #include "ago.h"
 #include "GAM.h"
+
 void FUN_0047cc80(MTH_tdxReal xAlpha);
 MTH_tdxReal FUN_0047cd00(void);
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;

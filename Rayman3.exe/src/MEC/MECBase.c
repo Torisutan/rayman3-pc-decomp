@@ -15,6 +15,13 @@
 #include "SPO.h"
 #include "POS.h"
 
+#define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \
+    {                                                                          \
+        (_d)->xX = MEC_M_xCrossComponent((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
+        (_d)->xY = MEC_M_xCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
+        (_d)->xZ = MEC_M_xCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
+    }
+
 static __inline
 void POS_fn_vCopyMatrix (struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
 {
@@ -28,19 +35,17 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct 
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
-#define MEC_M_vCrossWithoutBuffer(_d, _a, _b)                                 \
-    {                                                                          \
-        (_d)->xX = MEC_M_xCrossComponent((_a)->xY, (_b)->xZ, (_a)->xZ, (_b)->xY); \
-        (_d)->xY = MEC_M_xCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
-        (_d)->xZ = MEC_M_xCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
-    }
-
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;
     MTH3D_M_vCopyVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stVector);
     _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
+{
+    return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
 }
 
 void MEC_vImposeRotationVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stX, struct MTH3D_tdstVector_* p_stY, struct MTH3D_tdstVector_* p_stZ)
@@ -120,11 +125,6 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY = 0.0f;
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xZ = 0.0f;
     }
-}
-
-int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
-{
-    return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
 }
 
 void __cdecl MEC_fn_vImposeActorMatrix(struct HIE_tdstSuperObject_ *hSupObj)

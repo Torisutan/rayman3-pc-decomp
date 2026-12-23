@@ -18,20 +18,6 @@
 
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
-static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
-{
-    int bFlag = 0;
-    if (p_stStdGame->ucMiscFlags & 0x80) bFlag = 1;
-    return bFlag;
-}
-
-static __inline int fn_bHasEndFlag4000(struct DNM_stDynamics* p_stDyn)
-{
-    int bFlag = 0;
-    if (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) bFlag = 1;
-    return bFlag;
-}
-
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \
 { \
 struct DNM_stParsingDatas* p_stParsingDatas; \
@@ -63,6 +49,20 @@ if (h_Dynam != NULL) \
         GAM_vClearCop0Register24Sync(); \
     } \
 } \
+}
+
+static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
+{
+    int bFlag = 0;
+    if (p_stStdGame->ucMiscFlags & 0x80) bFlag = 1;
+    return bFlag;
+}
+
+static __inline int fn_bHasEndFlag4000(struct DNM_stDynamics* p_stDyn)
+{
+    int bFlag = 0;
+    if (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) bFlag = 1;
+    return bFlag;
 }
 
 static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_* p_stObject)

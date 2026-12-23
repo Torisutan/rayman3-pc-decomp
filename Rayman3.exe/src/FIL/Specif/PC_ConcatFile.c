@@ -5,8 +5,6 @@
 #include "ERM.h"
 #include "FMN.h"
 
-void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile);
-
 struct FIL_tdstConcatFileElement_
 {
     char *p_szFileName;
@@ -51,6 +49,22 @@ void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile
     }
 
     HMU_fn_vFree((void **)&hConcatFile, 1);
+}
+
+void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
+                                                  struct FIL_tdstConcatFile_* hConcatFile,
+                                                  unsigned long ulIndex)
+{
+    struct FIL_tdstConcatFile_ *pConcatFile = (struct FIL_tdstConcatFile_ *)hConcatFile;
+    struct FIL_tdstConcatFileElement_ *pEntry = &pConcatFile->d_stConcatFileElement[ulIndex];
+
+    if (pEntry->lPathNumber == -1L) {
+        strcpy(szCompleteFilename, pEntry->p_szFileName);
+    } else {
+        sprintf(szCompleteFilename, "%s\\%s",
+                pConcatFile->d_szPathList[pEntry->lPathNumber],
+                pEntry->p_szFileName);
+    }
 }
 
 FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
@@ -104,22 +118,6 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
         }
     }
     return pFile;
-}
-
-void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
-                                                  struct FIL_tdstConcatFile_* hConcatFile,
-                                                  unsigned long ulIndex)
-{
-    struct FIL_tdstConcatFile_ *pConcatFile = (struct FIL_tdstConcatFile_ *)hConcatFile;
-    struct FIL_tdstConcatFileElement_ *pEntry = &pConcatFile->d_stConcatFileElement[ulIndex];
-
-    if (pEntry->lPathNumber == -1L) {
-        strcpy(szCompleteFilename, pEntry->p_szFileName);
-    } else {
-        sprintf(szCompleteFilename, "%s\\%s",
-                pConcatFile->d_szPathList[pEntry->lPathNumber],
-                pEntry->p_szFileName);
-    }
 }
 
 struct FIL_tdstConcatFile_* __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)

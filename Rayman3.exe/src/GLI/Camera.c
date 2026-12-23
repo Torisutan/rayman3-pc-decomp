@@ -3,6 +3,28 @@
 #include "GEO.h"
 #include "GLD.h"
 
+void GLI_xAdjustCameraToViewport2 ( struct GLD_tdstDeviceAttributes_ *p_stDev, struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstCamera_ *p_stCam ) ;
+static struct GLI_tdstCamera_ *p_stCamAntiBug;
+
+void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
+{
+	struct GLD_tdstDeviceAttributes_        stDevAttrib;
+	struct GLD_tdstViewportAttributes_ stViewAttrib;
+
+	if ( !GLD_bGetDeviceAttributes( hDevice, &stDevAttrib ) )
+		return;
+
+	if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+		return;
+
+	if( p_stCam == NULL )
+		p_stCam = p_stCamAntiBug;
+	else
+		p_stCamAntiBug = p_stCam;
+
+	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
+}
+
 void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float xNear, float xFar)
 {
     p_stCam->xNear = 0.25f;

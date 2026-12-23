@@ -1,5 +1,41 @@
+
+#define __ERROR_STRINGS__
+#include "ERM.h"
 #include "IPT.h"
+#include "IPT/ErrIPT.h"
 #include <stddef.h>
+
+signed short IPT_fn_swGetKeyValue(char *_szKeyName, struct IPT_tdstScriptValue_* _hScriptValue)
+{
+    long i;
+    signed short swReturn = -1;
+
+    for (i = 0; _hScriptValue[i].swKeyValue != -1 && strcmp(_szKeyName, _hScriptValue[i].zsKeyName); i++);
+    if (_hScriptValue[i].swKeyValue == -1)
+    {
+#line 712 ".\\P5\\IPT_Scpt.c"
+        M_IPTFatalError(E_uwIPT_UnknownKeyValue);
+    }
+    else
+        swReturn = _hScriptValue[i].swKeyValue;
+    return swReturn;
+}
+
+char *IPT_fn_szGetKeyName(signed short _swKeyValue, struct IPT_tdstScriptValue_* _hScriptValue)
+{
+    char *szName = NULL;
+    long  i;
+
+    for (i = 0; _hScriptValue[i].swKeyValue != -1 && _hScriptValue[i].swKeyValue != _swKeyValue; i++);
+    if (_hScriptValue[i].swKeyValue == -1)
+    {
+#line 731 ".\\P5\\IPT_Scpt.c"
+        M_IPTFatalError(E_uwIPT_UnknownKeyValue);
+    }
+    else
+        szName = _hScriptValue[i].zsKeyName;
+    return szName;
+}
 
 char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, struct IPT_tdstScriptValue_* _hScriptValue)
 {

@@ -11,19 +11,7 @@
 #include "SCT.h"
 #include "SPO.h"
 
-__inline void MEC_vPfmSubVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
-{
-    MTH3D_M_vSubVector(_p_stDst, _p_stA, _p_stB);
-}
-
 #define MEC_M_vPfmSubVector(_d, _a, _b) { MTH3D_M_vSubVector((_d), (_a), (_b)); }
-
-__inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _xD)
-{
-    float _xResult;
-    _xResult = _xA * _xB - _xC * _xD;
-    return _xResult;
-}
 
 #define MEC_M_vPfmCross(_d, _a, _b)                                             \
     {                                                                          \
@@ -31,10 +19,6 @@ __inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _
         (_d)->xY = MEC_M_xPfmCrossComponent((_a)->xZ, (_b)->xX, (_a)->xX, (_b)->xZ); \
         (_d)->xZ = MEC_M_xPfmCrossComponent((_a)->xX, (_b)->xY, (_a)->xY, (_b)->xX); \
     }
-
-__inline float MEC_xPfmSqrt(float _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
-
-__inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
 #define MEC_M_vPfmNormalize(_v)                                                \
     {                                                                          \
@@ -48,6 +32,22 @@ __inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; _r = _x * 
             (_v)->xZ = xNorm * (_v)->xZ;                                       \
         }                                                                      \
     }
+
+__inline void MEC_vPfmSubVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+{
+    MTH3D_M_vSubVector(_p_stDst, _p_stA, _p_stB);
+}
+
+__inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    _xResult = _xA * _xB - _xC * _xD;
+    return _xResult;
+}
+
+__inline float MEC_xPfmSqrt(float _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
+
+__inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
 void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
 {

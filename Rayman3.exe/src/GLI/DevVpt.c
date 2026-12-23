@@ -1,24 +1,31 @@
 #include "GLI.h"
-
-typedef int     BOOL;
-#define C_NB_MAX_DEVICES            16
 #include "acp_base.h"
 #include "GLD.h"
-
 #include <stddef.h>
-
-#define M_GLD_ParentDeviceHandle( hViewport ) (GLD_tdhDevice)((hViewport) / C_NB_MAX_VPT_IN_DEV);
-#define C_NB_MAX_VPT_IN_DEV         16
-struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
-typedef unsigned long    DWORD;
 #include "GAM.h"
-
 #include "ERM.h"
 #include "MMG.h"
 #include "TMR.h"
 #include "RM3.h"
 
-#include "GAM.h"
+static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
+static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
+static float         GLD_g_fTimerRatio = 0;
+static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
+short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
+void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
+
+static unsigned long g_bGLDBlockSwaping = 0;
+static unsigned long g_bGLDSwapInProgress = 0;
+
+typedef int     BOOL;
+#define C_NB_MAX_DEVICES            16
+
+#define M_GLD_ParentDeviceHandle( hViewport ) (GLD_tdhDevice)((hViewport) / C_NB_MAX_VPT_IN_DEV);
+#define C_NB_MAX_VPT_IN_DEV         16
+struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
+typedef unsigned long    DWORD;
+
 #define M_GLD_OldViewportHandle( hViewport ) (GLD_tdhViewport)( (hViewport) % C_NB_MAX_VPT_IN_DEV );
 struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
 struct GLD_stViewport
@@ -46,7 +53,9 @@ long __cdecl GLD_fn_bInitGLD(void)
     int           iSlot;
     struct GLD_stDevice* *ppDeviceTable;
 
+
     Erm_fn_vSetCallBackForExit(GLD_vCloseErr);
+
 
     if (g_ucGLDModuleId == C_ucModuleNotInitialized) {
         g_ucGLDModuleId = Erm_fn_ucInitErrMsg();
@@ -55,10 +64,12 @@ long __cdecl GLD_fn_bInitGLD(void)
     Mmg_fn_v_InitMmg(g_ucGLDModuleId, 4, C_ulDefaultMaxNbDynamicMalloc);
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, 0);
 
+
     ppDeviceTable = g_pstGLDDevices;
     for (iSlot = 0; iSlot < C_NB_MAX_DEVICES; iSlot++) {
         ppDeviceTable[iSlot] = NULL;
     }
+
 
     if ((short)TMR_fn_wInitLibrary() == C_wTimerError) {
         Erm_M_UpdateLastError(GLD, C_ucErmDefaultChannel, E_uwGLD_CD_InitTimerLibFailed, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, _szPersonalMsg_);
@@ -91,6 +102,21 @@ long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
     return 0;
 }
 
+BOOL GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, struct GLD_tdstDeviceAttributes_* pstDevAttrib)
+{
+    struct GLD_stDevice* p_stDev;
+
+    g_bGLDBlockSwaping = 1;
+    while (g_bGLDSwapInProgress);
+    p_stDev = GLD_pGetDevice(hDev);
+    if (p_stDev == NULL) {
+        return 0;
+    }
+    memcpy(pstDevAttrib, &p_stDev->stDevAttrib, sizeof(struct GLD_tdstDeviceAttributes_));
+    g_bGLDBlockSwaping = 0;
+    return 1;
+}
+
 BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
     GLD_tdhDevice   hDev;
@@ -102,6 +128,23 @@ BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     return TRUE;
 }
 
+void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
+{
+    if (GLD_gs_wTimerForSmoothSyncro == 0xBEEFu) {
+        unsigned long ulFrequency;
+
+        GLD_gs_wTimerForSmoothSyncro = TMR_fn_wCreateTimer(1);
+        TMR_fn_wGetTimerFrequency(GLD_gs_wTimerForSmoothSyncro, &ulFrequency);
+
+        GLD_g_fTimerRatio = 1000.0f / (float)ulFrequency;
+    }
+
+    GLD_PC_s_ulSmoothWaitFrames = 0;
+    GLD_PC_s_bSmoothWaitArmed = 0;
+    TMR_fn_wResetTimer((short)GLD_gs_wTimerForSmoothSyncro);
+    TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);
+}
+
 BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
                                                     GLD_tdhViewport hVP,
                                                     void          *p_vSpecAttrib)
@@ -111,6 +154,7 @@ BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
     struct GLD_stViewport* pstView;
 
     hDev = M_GLD_ParentDeviceHandle(hVP);
+
 
     hOldVP = M_GLD_OldViewportHandle(hVP);
     pstView = (struct GLD_stViewport*)GLD_pGetViewport(hDev, hOldVP);

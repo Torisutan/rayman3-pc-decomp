@@ -26,6 +26,13 @@
         }                                                                      \
     }
 
+void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay);
+
+unsigned int fn_ulMSSoundSizeOf(void)
+{
+    return(sizeof(struct tdstMSSound_));
+}
+
 void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
 {
   if (p_stObject==NULL)
@@ -362,9 +369,4 @@ int MSWay_fn_lChangeWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIn
         }
     }
     return -1;
-}
-
-unsigned int fn_ulMSSoundSizeOf(void)
-{
-    return(sizeof(struct tdstMSSound_));
 }

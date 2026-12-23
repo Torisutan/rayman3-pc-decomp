@@ -17,6 +17,11 @@ struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dDat
 	return(h_3dData->h_CurrentObjectsTable);
 }
 
+unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
+{
+    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
+}
+
 void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(struct HIE_tdstSuperObject_* p_stSuperObject,
                                                          unsigned short w_ObjectA, unsigned short w_ObjectB)
 {
@@ -64,9 +69,4 @@ struct tdstObjectsTableElement_* fn_d_hGetInitObjectsTable(struct tdstObjectsTab
 ACP_tdxBool fn_bObjectTableHasZde(struct tdstObjectsTablesList_* _hObjectTableList)
 {
     return (unsigned char)((_hObjectTableList->wZDxUsed & 2) != 0);
-}
-
-unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
-{
-    return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
 }

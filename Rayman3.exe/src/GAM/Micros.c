@@ -35,6 +35,20 @@ struct _tdstAllRetObjectSound {
     int (*pfnInfo)(int, int, char*, int);
 };
 
+void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
+int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff);
+int fn_s32ObjectTypeAnimationX(int s32_ObjectId);
+int fn_s32ObjectTypeAnimationY(int s32_ObjectId);
+int fn_s32ObjectTypeAnimationZ(int s32_ObjectId);
+int fn_s32ObjectTypeAnimationVX(int s32_ObjectId);
+int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
+int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
+int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
+int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
+int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
+int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
+int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
+
 __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
 {
     struct HIE_tdstSuperObject_* h_Object;
@@ -60,16 +74,6 @@ unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
     return 0;
 }
 
-void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
-{
-    if (pr_Pitch != NULL)
-        *pr_Pitch = 0x10000;
-    if (pr_Pan != NULL)
-        *pr_Pan = 0x400000;
-    if (pr_Vol != NULL)
-        *pr_Vol = 0x400000;
-}
-
 int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
 {
     return 0;
@@ -78,35 +82,6 @@ int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;
-}
-
-unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter)
-{
-    struct tdstNodeMainCharacter_* hMainCharNode;
-
-    for (hMainCharNode = LST2_M_DynamicGetFirstElement(&g_stEngineStructure.hMainCharacterList); hMainCharNode != NULL; hMainCharNode = LST2_M_DynamicGetNextElement(hMainCharNode))
-    {
-        if (MC_fn_hGetCharacterInMainCharacterNode(hMainCharNode) == hCharacter)
-            return TRUE;
-    }
-    return FALSE;
-}
-
-int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
-{
-    return 1;
-}
-
-int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff)
-{
-    int b_Answer = 0;
-    if (pst_RollOff != NULL)
-    {
-        pst_RollOff->rDistBackGround = 0;
-        pst_RollOff->rDistSatur = 0;
-        b_Answer = 1;
-    }
-    return b_Answer;
 }
 
 struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
@@ -127,6 +102,123 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
         }
     }
     return h_Answer;
+}
+
+int GAM_fn_bInitSoundTypes(void)
+{
+    struct _tdstAllRetObjectSound st_IObjectTypeAnimation = {
+        fn_s32ObjectTypeAnimationX,
+        fn_s32ObjectTypeAnimationY,
+        fn_s32ObjectTypeAnimationZ,
+        fn_s32ObjectTypeAnimationVX,
+        fn_s32ObjectTypeAnimationVY,
+        fn_s32ObjectTypeAnimationVZ,
+        fn_u8RetObjectReverbNull,
+        fn_s32ObjectTypeAnimationExtraCoef,
+        fn_s32ObjectTypeAnimationSwitch,
+        fn_bObjectTypeAnimationLink,
+        fn_bObjectTypeAnimationPosition,
+        fn_bObjectTypeAnimationVelocity,
+        fn_bObjectTypeAnimationLinkBis,
+        fn_bObjectTypeAnimationRollOff,
+        fn_bObjectTypeAnimationInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeVoice = {
+        fn_s32ObjectTypeAnimationX,
+        fn_s32ObjectTypeAnimationY,
+        fn_s32ObjectTypeAnimationZ,
+        fn_s32ObjectTypeAnimationVX,
+        fn_s32ObjectTypeAnimationVY,
+        fn_s32ObjectTypeAnimationVZ,
+        fn_u8RetObjectReverbNull,
+        fn_s32ObjectTypeAnimationExtraCoef,
+        fn_s32ObjectTypeAnimationSwitch,
+        fn_bObjectTypeAnimationLink,
+        fn_bObjectTypeAnimationPosition,
+        fn_bObjectTypeAnimationVelocity,
+        fn_bObjectTypeAnimationLinkBis,
+        fn_bObjectTypeAnimationRollOff,
+        fn_bObjectTypeVoiceInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeMusic = {
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_u8RetObjectReverbNull,
+        fn_vRetObjectExtraCoefNull,
+        fn_s32RetObjectSwitchNull,
+        fn_bRetObjectLinkNull,
+        fn_bObjectPositionNull,
+        fn_bObjectPositionNull,
+        fn_bRetObjectLinkBisNull,
+        fn_bRetObjectRollOffNull,
+        fn_bObjectTypeMusicInfo
+    };
+    struct _tdstAllRetObjectSound st_IObjectTypeAmbiance = {
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_s32RetObjectCoordinateNull,
+        fn_u8RetObjectReverbNull,
+        fn_vRetObjectExtraCoefNull,
+        fn_s32RetObjectSwitchNull,
+        fn_bRetObjectLinkNull,
+        fn_bObjectPositionNull,
+        fn_bObjectPositionNull,
+        fn_bRetObjectLinkBisNull,
+        fn_bRetObjectRollOffNull,
+        fn_bObjectTypeAmbianceInfo
+    };
+
+    g_lSoundVolumeLineSound = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAnimation, g_lSoundVolumeLineSound);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, 0x7F);
+
+    g_lSoundVolumeLineVoices = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeVoice = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeVoice, g_lSoundVolumeLineVoices);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, 0x7F);
+
+    g_lSoundVolumeLineMusic = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMusic);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, 0x7F);
+
+    g_lSoundVolumeLineMenu = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMenu);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, 0x7F);
+
+    g_lSoundVolumeLineAmbiance = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAmbiance = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAmbiance, g_lSoundVolumeLineAmbiance);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, 0x7F);
+
+    memset(ga_pstBlockEventSlotMemory, 0, sizeof(ga_pstBlockEventSlotMemory));
+    return 1;
+}
+
+void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+{
+    if (pr_Pitch != NULL)
+        *pr_Pitch = 0x10000;
+    if (pr_Pan != NULL)
+        *pr_Pan = 0x400000;
+    if (pr_Vol != NULL)
+        *pr_Vol = 0x400000;
+}
+
+int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff)
+{
+    int b_Answer = 0;
+    if (pst_RollOff != NULL)
+    {
+        pst_RollOff->rDistBackGround = 0;
+        pst_RollOff->rDistSatur = 0;
+        b_Answer = 1;
+    }
+    return b_Answer;
 }
 
 int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
@@ -237,101 +329,6 @@ int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffe
     return 1;
 }
 
-int GAM_fn_bInitSoundTypes(void)
-{
-    struct _tdstAllRetObjectSound st_IObjectTypeAnimation = {
-        fn_s32ObjectTypeAnimationX,
-        fn_s32ObjectTypeAnimationY,
-        fn_s32ObjectTypeAnimationZ,
-        fn_s32ObjectTypeAnimationVX,
-        fn_s32ObjectTypeAnimationVY,
-        fn_s32ObjectTypeAnimationVZ,
-        fn_u8RetObjectReverbNull,
-        fn_s32ObjectTypeAnimationExtraCoef,
-        fn_s32ObjectTypeAnimationSwitch,
-        fn_bObjectTypeAnimationLink,
-        fn_bObjectTypeAnimationPosition,
-        fn_bObjectTypeAnimationVelocity,
-        fn_bObjectTypeAnimationLinkBis,
-        fn_bObjectTypeAnimationRollOff,
-        fn_bObjectTypeAnimationInfo
-    };
-    struct _tdstAllRetObjectSound st_IObjectTypeVoice = {
-        fn_s32ObjectTypeAnimationX,
-        fn_s32ObjectTypeAnimationY,
-        fn_s32ObjectTypeAnimationZ,
-        fn_s32ObjectTypeAnimationVX,
-        fn_s32ObjectTypeAnimationVY,
-        fn_s32ObjectTypeAnimationVZ,
-        fn_u8RetObjectReverbNull,
-        fn_s32ObjectTypeAnimationExtraCoef,
-        fn_s32ObjectTypeAnimationSwitch,
-        fn_bObjectTypeAnimationLink,
-        fn_bObjectTypeAnimationPosition,
-        fn_bObjectTypeAnimationVelocity,
-        fn_bObjectTypeAnimationLinkBis,
-        fn_bObjectTypeAnimationRollOff,
-        fn_bObjectTypeVoiceInfo
-    };
-    struct _tdstAllRetObjectSound st_IObjectTypeMusic = {
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_u8RetObjectReverbNull,
-        fn_vRetObjectExtraCoefNull,
-        fn_s32RetObjectSwitchNull,
-        fn_bRetObjectLinkNull,
-        fn_bObjectPositionNull,
-        fn_bObjectPositionNull,
-        fn_bRetObjectLinkBisNull,
-        fn_bRetObjectRollOffNull,
-        fn_bObjectTypeMusicInfo
-    };
-    struct _tdstAllRetObjectSound st_IObjectTypeAmbiance = {
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_s32RetObjectCoordinateNull,
-        fn_u8RetObjectReverbNull,
-        fn_vRetObjectExtraCoefNull,
-        fn_s32RetObjectSwitchNull,
-        fn_bRetObjectLinkNull,
-        fn_bObjectPositionNull,
-        fn_bObjectPositionNull,
-        fn_bRetObjectLinkBisNull,
-        fn_bRetObjectRollOffNull,
-        fn_bObjectTypeAmbianceInfo
-    };
-
-    g_lSoundVolumeLineSound = SND_fn_s32AddVolumeLineSound();
-    g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAnimation, g_lSoundVolumeLineSound);
-    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, 0x7F);
-
-    g_lSoundVolumeLineVoices = SND_fn_s32AddVolumeLineSound();
-    g_lSoundObjectTypeVoice = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeVoice, g_lSoundVolumeLineVoices);
-    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, 0x7F);
-
-    g_lSoundVolumeLineMusic = SND_fn_s32AddVolumeLineSound();
-    g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMusic);
-    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, 0x7F);
-
-    g_lSoundVolumeLineMenu = SND_fn_s32AddVolumeLineSound();
-    g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMenu);
-    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, 0x7F);
-
-    g_lSoundVolumeLineAmbiance = SND_fn_s32AddVolumeLineSound();
-    g_lSoundObjectTypeAmbiance = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAmbiance, g_lSoundVolumeLineAmbiance);
-    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, 0x7F);
-
-    memset(ga_pstBlockEventSlotMemory, 0, sizeof(ga_pstBlockEventSlotMemory));
-    return 1;
-}
-
 void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
 {
     ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;
@@ -340,4 +337,21 @@ void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent
 struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
     return (struct _SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
+}
+
+unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter)
+{
+    struct tdstNodeMainCharacter_* hMainCharNode;
+
+    for (hMainCharNode = LST2_M_DynamicGetFirstElement(&g_stEngineStructure.hMainCharacterList); hMainCharNode != NULL; hMainCharNode = LST2_M_DynamicGetNextElement(hMainCharNode))
+    {
+        if (MC_fn_hGetCharacterInMainCharacterNode(hMainCharNode) == hCharacter)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
+{
+    return 1;
 }

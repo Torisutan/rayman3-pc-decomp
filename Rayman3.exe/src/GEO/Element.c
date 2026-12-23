@@ -11,10 +11,6 @@
 #include "IPT.h"
 #include "ago.h"
 
-struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
-
-struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
-
 struct GEO_tdstInteriorPoints_ {
     struct MTH3D_tdstVector_ st_4Points[4];
 };
@@ -33,6 +29,13 @@ struct GEO_tdstElementIndexedQuads_ {
 struct GEO_tdstQuadIndex_ {
     short a4_xIndex[4];
 };
+
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
+
+float GEO_xGetZFar(void)
+{
+    return GEO_g_xZFar;
+}
 
 void GEO_vCreateElementSpheres(
     ACP_tdxHandleOfObject   hObject,
@@ -138,11 +141,6 @@ void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObjec
     pc = (char*)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones;
     pc = pc + 8;
     ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfCone * 3] = hVisualMaterial;
-}
-
-float GEO_xGetZFar(void)
-{
-    return GEO_g_xZFar;
 }
 
 struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes)

@@ -20,6 +20,9 @@
 #include "SVG.h"
 #include "ago.h"
 
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+
+
 static __inline unsigned char fn_bStandardGameIsAlwaysActive(struct tdstStandardGame_* h_StdGame)
 {
     return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AlwaysActive ? 1 : 0);
@@ -28,6 +31,23 @@ static __inline unsigned char fn_bStandardGameIsAlwaysActive(struct tdstStandard
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(struct HIE_tdstSuperObject_* hCharacter)
 {
     return fn_bStandardGameIsAlwaysActive(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame);
+}
+
+ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(struct HIE_tdstSuperObject_* hCharacter)
+{
+    struct tdstAlwaysActiveCharacter_ *hCharNode;
+    ACP_tdxBool bReturn;
+
+    bReturn = FALSE;
+    if (fn_bStandardGameIsAlwaysActive(M_GetMSHandle(hCharacter,StandardGame)))
+    {
+        for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
+        {
+            if (hCharNode->hAlwActSuperObject == hCharacter && hCharNode->bDynamicAlwaysActive == 1)
+                bReturn = TRUE;
+        }
+    }
+    return bReturn;
 }
 
 struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void)

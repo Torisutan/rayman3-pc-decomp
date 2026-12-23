@@ -26,23 +26,6 @@
 
 CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-static __inline
-struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_FirstStateOfAction);
-}
-static __inline
-struct tdstState_* fn_h3dDataGetWantedState(struct tdst3dData_* h_3dData)
-{
-	return(h_3dData->h_WantedState);
-}
-
-static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
-{
-	return _hTab+_lIndex;
-}
-
 struct stSwapInfo_ {
     struct GEO_tdstGeometricObject_ stGeoObjTemp;
     struct GEO_tdstGeometricObject_ stGeoObjTempSHW;
@@ -82,6 +65,51 @@ static unsigned short PLA_g_a_wStateOfSupObjHeap[1024];
 static struct HIE_tdstSuperObject_* PLA_g_d_stSupObjHeap;
 
 #define PLA_M_vIsolateSupObj(_hSO) LST2_M_DynamicIsolate((_hSO));
+
+#define MTH3D_M_vSetIdentityMatrix(_M) \
+    { (_M)->stCol_0.xX = 1.0f; (_M)->stCol_0.xY = 0.0f; (_M)->stCol_0.xZ = 0.0f; \
+      (_M)->stCol_1.xX = 0.0f; (_M)->stCol_1.xY = 1.0f; (_M)->stCol_1.xZ = 0.0f; \
+      (_M)->stCol_2.xX = 0.0f; (_M)->stCol_2.xY = 0.0f; (_M)->stCol_2.xZ = 1.0f; }
+
+#define MTH3D_M_vMulMatrixVectorWithoutBuffer(_VDst, _M, _VSrc) \
+    { (_VDst)->xX = MTH3D_M_xDotRow((_M)->stCol_0.xX, (_VSrc)->xX, (_M)->stCol_1.xX, (_VSrc)->xY, (_M)->stCol_2.xX, (_VSrc)->xZ); \
+      (_VDst)->xY = MTH3D_M_xDotRow((_M)->stCol_0.xY, (_VSrc)->xX, (_M)->stCol_1.xY, (_VSrc)->xY, (_M)->stCol_2.xY, (_VSrc)->xZ); \
+      (_VDst)->xZ = MTH3D_M_xDotRow((_M)->stCol_0.xZ, (_VSrc)->xX, (_M)->stCol_1.xZ, (_VSrc)->xY, (_M)->stCol_2.xZ, (_VSrc)->xZ); }
+
+#define MTH3D_M_vCopyMatrix(_MDst, _MSrc) \
+    { MTH3D_M_vCopyVector(&(_MDst)->stCol_0, &(_MSrc)->stCol_0); \
+      MTH3D_M_vCopyVector(&(_MDst)->stCol_1, &(_MSrc)->stCol_1); \
+      MTH3D_M_vCopyVector(&(_MDst)->stCol_2, &(_MSrc)->stCol_2); }
+
+#define MTH3D_M_vMulMatrixMatrix(_MDst, _MA, _MB) \
+    { MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_0, _MA, &(_MB)->stCol_0); \
+      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_1, _MA, &(_MB)->stCol_1); \
+      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_2, _MA, &(_MB)->stCol_2); \
+      MTH3D_M_vCopyMatrix(_MDst, &Mtemp); }
+
+struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
+
+int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement);
+void PLA_fn_vCreateAndInitHeaps(void);
+void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
+
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+static __inline
+struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_FirstStateOfAction);
+}
+
+static __inline
+struct tdstState_* fn_h3dDataGetWantedState(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_WantedState);
+}
+
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+{
+	return _hTab+_lIndex;
+}
 
 static __inline void PLA_fn_vReleaseSupObjInHeap(struct HIE_tdstSuperObject_* p_stSO)
 {
@@ -268,27 +296,6 @@ __inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, f
     return _xResult;
 }
 
-#define MTH3D_M_vSetIdentityMatrix(_M) \
-    { (_M)->stCol_0.xX = 1.0f; (_M)->stCol_0.xY = 0.0f; (_M)->stCol_0.xZ = 0.0f; \
-      (_M)->stCol_1.xX = 0.0f; (_M)->stCol_1.xY = 1.0f; (_M)->stCol_1.xZ = 0.0f; \
-      (_M)->stCol_2.xX = 0.0f; (_M)->stCol_2.xY = 0.0f; (_M)->stCol_2.xZ = 1.0f; }
-
-#define MTH3D_M_vMulMatrixVectorWithoutBuffer(_VDst, _M, _VSrc) \
-    { (_VDst)->xX = MTH3D_M_xDotRow((_M)->stCol_0.xX, (_VSrc)->xX, (_M)->stCol_1.xX, (_VSrc)->xY, (_M)->stCol_2.xX, (_VSrc)->xZ); \
-      (_VDst)->xY = MTH3D_M_xDotRow((_M)->stCol_0.xY, (_VSrc)->xX, (_M)->stCol_1.xY, (_VSrc)->xY, (_M)->stCol_2.xY, (_VSrc)->xZ); \
-      (_VDst)->xZ = MTH3D_M_xDotRow((_M)->stCol_0.xZ, (_VSrc)->xX, (_M)->stCol_1.xZ, (_VSrc)->xY, (_M)->stCol_2.xZ, (_VSrc)->xZ); }
-
-#define MTH3D_M_vCopyMatrix(_MDst, _MSrc) \
-    { MTH3D_M_vCopyVector(&(_MDst)->stCol_0, &(_MSrc)->stCol_0); \
-      MTH3D_M_vCopyVector(&(_MDst)->stCol_1, &(_MSrc)->stCol_1); \
-      MTH3D_M_vCopyVector(&(_MDst)->stCol_2, &(_MSrc)->stCol_2); }
-
-#define MTH3D_M_vMulMatrixMatrix(_MDst, _MA, _MB) \
-    { MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_0, _MA, &(_MB)->stCol_0); \
-      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_1, _MA, &(_MB)->stCol_1); \
-      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_2, _MA, &(_MB)->stCol_2); \
-      MTH3D_M_vCopyMatrix(_MDst, &Mtemp); }
-
 __inline unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     unsigned char i;
@@ -356,8 +363,6 @@ __inline void PLA_fn_vAllocTempVertices(struct GEO_tdstGeometricObject_* p_stGeo
         gulVectorAllocationIndex += ulSize;
     }
 }
-
-struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
 
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement)
 {

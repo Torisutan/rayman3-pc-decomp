@@ -16,10 +16,12 @@
 
 void __cdecl fn_vMSLightSetGiroAngle(struct tdstMSLight_* h_MSLight, MTH_tdxReal xAngle);
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
-struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
-void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
 
 #define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
+
+struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
+void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
+struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {

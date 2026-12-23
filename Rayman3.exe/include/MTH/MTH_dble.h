@@ -1,6 +1,7 @@
 #ifndef __MTH_MTH_DBLE_H__
 #define __MTH_MTH_DBLE_H__
 
+#define MTH_C_180ByPi           (float)  5.729577951308233E1
 #define MTH_C_2                 (float)  2.0
 #define MTH_C_3                 (float)  3.0
 #define MTH_C_4                 (float)  4.0

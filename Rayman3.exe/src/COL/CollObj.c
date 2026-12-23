@@ -9,13 +9,19 @@
 #include "GEO.h"
 
 struct COL_tdstCollideObject_ *FUN_005551d0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
-void FUN_00555230(struct COL_tdstCollideObject_ *hObject);
 void GEO_xGrowSphereWithPoint( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stInCenter, MTH_tdxReal xInRadius, struct MTH3D_tdstVector_ *p_stPoint);
 void GEO_xMergeSpheres( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stCenterA, MTH_tdxReal xRadiusA, struct MTH3D_tdstVector_ *p_stCenterB, MTH_tdxReal xRadiusB);
 
 static int gs_pstGeoObject;
 
 static int gs_aGeoITElements[25];
+
+short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, short xIndexElement);
+
+struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
+{
+    return (struct MTH3D_tdstVector_*)_p_stParallelBox;
+}
 
 void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, struct MTH3D_tdstVector_* p_stPoint)
 {
@@ -211,11 +217,6 @@ short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, 
         return ((struct COL_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
     }
     return -1;
-}
-
-struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
-{
-    return (struct MTH3D_tdstVector_*)_p_stParallelBox;
 }
 
 void COL_vGetNormalOfGeometricObjectElement(

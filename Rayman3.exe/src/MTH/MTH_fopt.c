@@ -2,14 +2,10 @@
 
 unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
 unsigned long MTH_g_a2048_fInvSquareRootTable[2048];
-void MTH_PC_vBuildSquareRootTable(void);
-void MTH_PC_vBuildInvSquareRootTable(void);
 
 unsigned long MTH_g_a1024_fInverse[1024];
 unsigned char MTH_g_bTablesInitialised = 0;
 double MTH_gs_dDecal;
-
-void MTH_PC_vBuildInverseTable(void);
 
 void MTH_PC_vBuildSquareRootTable(void)
 {

@@ -19,6 +19,11 @@
 #include "MEC.h"
 #include "AIMacros.h"
 
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
+{
+    Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
+}
+
 void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode,
                               long lWeight, unsigned long ulCapability)
 {
@@ -134,9 +139,4 @@ int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstG
         }
     }
     return -1;
-}
-
-void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
-{
-    Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
 }

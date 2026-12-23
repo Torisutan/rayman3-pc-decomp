@@ -1,24 +1,8 @@
 #include <stddef.h>
 #include "AI.h"
+#include "INO.h"
 #include "IPT.h"
 #include "MTH.h"
-
-struct stDevice {
-    unsigned short m_uwType;
-    short m_wPort;
-    int m_p_stCaps;
-    struct anon_0* m_p_stState;
-    unsigned long m_ulLastTimeCount;
-    short m_wHistoricSize;
-    short m_wHistoricHead;
-    short m_wRecordNumber;
-    void* m_pvHistoric;
-    short (*m_pfnRead)(struct stDevice*);
-};
-
-struct anon_0 {
-    unsigned char m_ucStatus;
-};
 
 unsigned char IPT_fn_bIsValidJoystick(unsigned char ucPadNumber)
 {

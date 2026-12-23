@@ -94,6 +94,25 @@ long __cdecl GLI_lGetLog2n(long lSize)
     return (lSize > 2);
 }
 
+void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture)
+{
+    *h_stTexture = (struct GLI_tdstTexture_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstTexture_), 0);
+    memset(*h_stTexture, 0, sizeof(struct GLI_tdstTexture_));
+    FUN_00485920(*h_stTexture, 20);
+}
+
+struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth)
+{
+    struct GLI_tdstTexture_ *p_stTexture;
+
+    p_stTexture = (struct GLI_tdstTexture_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstTexture_), 1);
+    memset(p_stTexture, 0, sizeof(struct GLI_tdstTexture_));
+    p_stTexture->uwHeight = p_stTexture->uwRealHeight = uwHeight;
+    p_stTexture->uwWidth = p_stTexture->uwRealWidth = uwWidth;
+    FUN_00485920(p_stTexture, 20);
+    return p_stTexture;
+}
+
 void __cdecl GLI_vRealyComputeLod(struct GLI_tdstTexture_ *p_stTexture)
 {
     if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))

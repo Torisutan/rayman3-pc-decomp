@@ -113,11 +113,15 @@ ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct 
    struct MAT_tdstTransformation_ stMatrix;
    struct MTH3D_tdstVector_ stPosition;
 
+
 	if(!M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(_hCharacter)) )
 	   return FALSE;
 
+
+
    POS_fn_vInvertMatrix(&stMatrix,_p_stMatrix);
    POS_fn_vMulMatrixVertex(&stPosition,&stMatrix,POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter)));
+
 
    return( INT_fn_bGetInclusionPointInGeometricObject(&stPosition,_hGeoObj) );
 }
@@ -246,6 +250,8 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
     int bThisActorIsAProjectile    = fn_ulStandardGameGetCustomBits(M_GetMSHandle(_hSuperObj,StandardGame)) & GAM_C_CustBitProjectile;
     int bNoCollisionWithProjectile = fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(M_GetMSHandle(_hSuperObj,CollSet));
 
+
+
     SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hSuperObj,SectInfo)),hCharacterList,ulI)
     {
         if( *_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
@@ -260,6 +266,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
                         struct tdstCollSet_* hCollSet;
                         if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
                             continue;
+
 
                         if (bNoCollisionWithProjectile && (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hCharInList,StandardGame)) & GAM_C_CustBitProjectile))
                             continue;
@@ -296,6 +303,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
                             struct tdstCollSet_* hCollSet;
                             if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
                                 continue;
+
 
                             if (bNoCollisionWithProjectile && (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hCharInList,StandardGame)) & GAM_C_CustBitProjectile))
                                 continue;
@@ -382,6 +390,8 @@ void fn_vDetectAllObjectsInThisModule(
 	struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
 	long i,j;
 	struct HIE_tdstSuperObject_ *hCharInList;
+
+
 
 	SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCharacterList,i)
 	{
@@ -653,8 +663,11 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
     tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
 
+
     if (!M_ObjectIsActive((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter)))
         return FALSE;
+
+
 
     hStaticGeoObj = NULL;
     hPhysical = NULL;
@@ -726,6 +739,8 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
         }
     }
 
+
+
     {
         struct tdstObjectsTablesList_* hObjectTable;
         if ((hObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hCharacter, 3dData))) == NULL ||
@@ -734,6 +749,8 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
             return FALSE;
         }
     }
+
+
 
     hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(_hCharacter, 3dData));
     while (hChannel)
@@ -789,6 +806,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
 
+
     hGeoObj1 = NULL;
     hPhysical = NULL;
     hPhyCollSet = NULL;
@@ -840,6 +858,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
             }
         }
     }
+
 
     hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(_hCharacterONE, 3dData));
     while (hChannel)
@@ -919,6 +938,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 
 	tdeCollSetPrivilegedActivation ePrivilege;
 	unsigned short uwCurrentIndexInActivation;
+
 
 	hGeoObj1					= NULL;
 	hPhysical					= NULL;

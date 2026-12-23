@@ -19,8 +19,6 @@
 #include "MEC.h"
 #include "TMP.h"
 
-struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void);
-
 struct DNM_stAdvancedDynamics
 {
 	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
@@ -36,6 +34,15 @@ struct DNM_stComplexDynamics
 	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
 	struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
 };
+
+struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void);
+void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize, ACP_tdxBool bCollision, ACP_tdxBool bAlways);
+struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam);
+
+unsigned int fn_ulCollSetSizeOf(void)
+{
+    return(sizeof(struct tdstCollSet_));
+}
 
 void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -64,6 +71,7 @@ void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eS
                                ACP_tdxBool bCollision, ACP_tdxBool bAlways)
 {
     struct DNM_stDynamics *p_stDynamic = NULL;
+
 
     if (bAlways)
     {
@@ -228,6 +236,7 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
 
 	bAlways = (ACP_tdxBool) fn_ucIsAnAlwaysObject (_p_stObjectDest);
 
+
     if (DNM_M_bDynamicsIsComplexSize(p_stSrcDynamic))
         eSize = eDynamicSizeComplex;
     else if (DNM_M_bDynamicsIsAdvancedSize(p_stSrcDynamic))
@@ -249,6 +258,7 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
             break;
         }
 
+
         if (DNM_M_bDynamicsIsCollisionReport(p_stSrcDynamic) !=
             DNM_M_bDynamicsIsCollisionReport(p_stDestDynamic))
             bAlloc = 1;
@@ -261,10 +271,13 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
             (unsigned char)DNM_M_bDynamicsIsCollisionReport(p_stSrcDynamic),
             bAlways);
 
+
     DNM_fn_vDynamicsCopyClone(hDest->p_stDynamics, hSrc->p_stDynamics);
     memcpy(hDest->p_stParsingDatas, hSrc->p_stParsingDatas,
            sizeof(struct DNM_stParsingDatas));
     hDest->eUsedMechanics = hSrc->eUsedMechanics;
+
+
 
     DNM_M_vDynamicsSetAlways(hDest->p_stDynamics, bAlways);
 }
@@ -284,9 +297,4 @@ struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hS
             p_stDynamics = fn_p_stDynamGetDynamics(hSupObj->hLinkedObject.p_stCharacter->h_Dynam);
     }
     return p_stDynamics;
-}
-
-unsigned int fn_ulCollSetSizeOf(void)
-{
-    return(sizeof(struct tdstCollSet_));
 }

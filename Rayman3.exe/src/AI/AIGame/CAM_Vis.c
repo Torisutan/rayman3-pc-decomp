@@ -19,16 +19,20 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+#define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
+#define C_mode_FAILURE					4
+#define C_mode_MORE_CORRECT				8
+#define C_mode_MUSTSEE					1
+
+#define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
+
+void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition);
+
 typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
-
-#define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
-#define C_mode_FAILURE					4
-#define C_mode_MORE_CORRECT				8
-#define C_mode_MUSTSEE					1
 
 __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
@@ -37,8 +41,6 @@ __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_t
     xResult = xX * xX + xY * xY + xZ * xZ;
     return MTH_xSqrt(xResult);
 }
-
-#define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
 char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector, struct HIE_tdstSuperObject_* _hTestSector)
 {

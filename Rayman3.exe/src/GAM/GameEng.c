@@ -25,6 +25,8 @@ typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 
+void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
+
 __inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
@@ -132,59 +134,20 @@ __inline float GAM_xAbs(float x)
     return r;
 }
 
-void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject)
+void fn_vToggleCinemascope(int bValue)
 {
-    struct HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
-    HIE_fn_vChangeFather(h_SupObject,
-                         (struct HIE_tdstSuperObject_*)gp_stDynamicWorld,
-                         *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
-}
-
-void fn_vRecurseDestructChildLink(struct HIE_tdstSuperObject_ *_hSuperObjRoot)
-{
-    struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hPlatformChild, *hPlatformNextChild;
-
-    for (hChild = _hSuperObjRoot->hFirstElementDyn,
-         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
-         hChild != (struct HIE_tdstSuperObject_ *)0;
-         hChild = hNextChild,
-         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
+    if (bValue && (g_bCinemascopeOn != 1))
     {
-        if (hChild->ulTypeOfLinkedObject == 2  )
-        {
-            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild, StandardGame)) == 0)
-                break;
 
-            for (hPlatformChild = hChild->hFirstElementDyn,
-                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild);
-                 hPlatformChild != (struct HIE_tdstSuperObject_ *)0;
-                 hPlatformChild = hPlatformNextChild,
-                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild))
-            {
-                if (hPlatformChild->ulTypeOfLinkedObject == 2  )
-                    HIE_fn_vChangeFather(hPlatformChild, _hSuperObjRoot, 0  );
-            }
-        }
+        g_bCinemascopeOn = bValue;
+        g_a2_ulSize[0] = 100;
+        g_a2_ulSize[1] = 100;
+        g_a2_ulPos[0] = 0;
+        g_a2_ulPos[1] = 0;
     }
-}
 
-void fn_vDestructAllFatherSonLinks(void)
-{
-	struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hMainCharacter;
-	long xI;
-
-	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
-	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
-	{
-		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
-		{
-			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
-		}
-	}
-
-	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
-
-	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
+    else if (!bValue && (g_bCinemascopeOn == 1))
+        g_bCinemascopeOn = -1;
 }
 
 void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj)
@@ -273,6 +236,61 @@ void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBoo
     HIE_fn_bPopMatrix();
 }
 
+void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject)
+{
+    struct HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
+    HIE_fn_vChangeFather(h_SupObject,
+                         (struct HIE_tdstSuperObject_*)gp_stDynamicWorld,
+                         *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
+}
+
+void fn_vRecurseDestructChildLink(struct HIE_tdstSuperObject_ *_hSuperObjRoot)
+{
+    struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hPlatformChild, *hPlatformNextChild;
+
+    for (hChild = _hSuperObjRoot->hFirstElementDyn,
+         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
+         hChild != (struct HIE_tdstSuperObject_ *)0;
+         hChild = hNextChild,
+         hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild))
+    {
+        if (hChild->ulTypeOfLinkedObject == 2  )
+        {
+            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild, StandardGame)) == 0)
+                break;
+
+            for (hPlatformChild = hChild->hFirstElementDyn,
+                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild);
+                 hPlatformChild != (struct HIE_tdstSuperObject_ *)0;
+                 hPlatformChild = hPlatformNextChild,
+                 hPlatformNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hPlatformChild))
+            {
+                if (hPlatformChild->ulTypeOfLinkedObject == 2  )
+                    HIE_fn_vChangeFather(hPlatformChild, _hSuperObjRoot, 0  );
+            }
+        }
+    }
+}
+
+void fn_vDestructAllFatherSonLinks(void)
+{
+	struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hMainCharacter;
+	long xI;
+
+	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
+	{
+		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
+		{
+			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
+		}
+	}
+
+	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
+
+	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
+}
+
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
 {
     return (unsigned char)((hSuperObj->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
@@ -339,22 +357,6 @@ void fn_vDesinitInactivePerso(void)
             SND_fn_vKillObjectSound2(hCharacter, g_lSoundObjectTypeAnim);
         }
     }
-}
-
-void fn_vToggleCinemascope(int bValue)
-{
-    if (bValue && (g_bCinemascopeOn != 1))
-    {
-
-        g_bCinemascopeOn = bValue;
-        g_a2_ulSize[0] = 100;
-        g_a2_ulSize[1] = 100;
-        g_a2_ulPos[0] = 0;
-        g_a2_ulPos[1] = 0;
-    }
-
-    else if (!bValue && (g_bCinemascopeOn == 1))
-        g_bCinemascopeOn = -1;
 }
 
 void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)

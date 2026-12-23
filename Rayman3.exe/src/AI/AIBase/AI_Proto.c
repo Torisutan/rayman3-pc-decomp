@@ -25,7 +25,7 @@ void __cdecl fn_vInsertDsgvarOneDsgVarInSAI(char *p_MyVarAddr, enum tdeDsgVarTyp
 
 #define AI_M_GetDsgVarModel(p_stMind)           ((p_stMind)->p_stAIModel->p_stDsgVar)
 
-void __cdecl fn_vReinitAIComport(struct AI_tdstMind_ *p_stMind);
+struct tdstActionTable_ *__cdecl fn_p_stSimulateAllocActionTable( char **p_ptr, unsigned char ucActionTableNbEntry);
 
 __inline struct tdstIntelligence_* fn_p_stSimulateAllocIntelligence(char** p_ptr, struct tdstScriptAI_** p_p_stScriptAI)
 {

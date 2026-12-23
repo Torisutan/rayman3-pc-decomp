@@ -18,6 +18,25 @@
 #include "TXT.h"
 #include "ago.h"
 
+#define HIE_M_MustBeDisplayed(_lDrawMask)  \
+  (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
+   ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
+#define GLI_C_lIsNotDrawingInMirror					0x2000000
+#define GLI_C_lIsNotVisibleInRealWorld				0x800000
+#define GLI_C_lIsNotVisibleInSymetricWorld			0x1000000
+#define HIE_C_Flag_ulHidden						0x00000002
+static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(struct HIE_tdstSuperObject_ *_hSO)
+{
+    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulHidden);
+}
+static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
+{
+    return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
+}
+void HIE_fn_vPopMatrix (void);
+void HIE_fn_vPopOnCameraMatrixStack();
+void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
+
 #define HIE_VU_COPY_MATRIX(m_src, m_dst) PS2_ASM_UNPORTED()
 
 #define HIE_VU_MULTIPLY_MATRIX(m_a, m_b, m_c, m_d) PS2_ASM_UNPORTED()
@@ -113,6 +132,46 @@ void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
 
     HMU_fn_vSetActualNormalMemoryBlock(ucOldHMUNormalBloc);
     HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
+}
+
+void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
+                                             struct HIE_tdstSuperObject_ *hSprObj,
+                                             long DrawMask)
+{
+    struct HIE_tdstSuperObject_ *hChild;
+    GLI_tdxHandleToLight hLight;
+
+    if (HIE_fn_SO_bIsSuperimposed(hSprObj))
+        return;
+
+    HIE_fn_vPushMatrix(hSprObj);
+    HIE_fn_vPushOnCameraMatrixStack(hSprObj);
+
+    if ((unsigned char)(hSprObj->ulFlags >> 16) & 0x02)
+        GLI_xSetViewportLightsOnOff(0);
+    hLight = HIE_fn_hGetSuperObjectLight(hSprObj);
+    if (hLight)
+        GLI_vAddLightToViewport(hVpt, hLight);
+
+    DrawMask &= HIE_fn_lGetSuperObjectDrawMask(hSprObj);
+    if (HIE_M_MustBeDisplayed(DrawMask) && !HIE_fn_SO_bIsHidden(hSprObj))
+        fn_vSendOneModuleToViewPort(hVpt, hSprObj, DrawMask);
+
+    for (hChild = hSprObj->hFirstElementDyn;
+         hChild != NULL;
+         hChild = hChild->hNextBrotherDyn)
+    {
+        if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+            HIE_fn_vSendCharacterModulesToViewPort(hVpt, hChild, DrawMask);
+    }
+
+    if (hLight)
+        GLI_vPopLightsInViewport(hVpt, 1);
+    if ((unsigned char)(hSprObj->ulFlags >> 16) & 0x02)
+        GLI_xSetViewportLightsOnOff(1);
+
+    HIE_fn_vPopMatrix();
+    HIE_fn_vPopOnCameraMatrixStack();
 }
 
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)

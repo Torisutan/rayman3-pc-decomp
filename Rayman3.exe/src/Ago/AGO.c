@@ -145,6 +145,23 @@ struct AGO_Icone_ g_TheIcones[200];
 
 struct AGO_Part_ g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
 
+#define AGO_MTH_INVSQRT_TO(_x)                  \
+    {                                           \
+        float _xRoot;                           \
+        float _xOne = 1.0f;                     \
+        _xRoot = (float)sqrt((double)(_x)); _x = _xOne / _xRoot;         \
+    }
+
+#define AGO_M_vMovePart(_p)                                     \
+    {                                                           \
+        float _xDt = g_fTimeDifference;                         \
+        (_p)->a3_fPosition[0] += (_p)->a3_fDirection[0] * _xDt; \
+        (_p)->a3_fPosition[1] += (_p)->a3_fDirection[1] * _xDt; \
+        (_p)->a3_fPosition[2] += (_p)->a3_fDirection[2] * _xDt; \
+    }
+
+void AGO_Define_OrthogonalVectors(struct MTH3D_tdstVector_ *p_stDirection, struct MTH3D_tdstVector_ *p_stV1, struct MTH3D_tdstVector_ *p_stV2);
+
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
     if (p_stDst == p_stA || p_stDst == p_stB)
@@ -172,27 +189,12 @@ static __inline float AGO_MTH_xSqrt(float xValue)
     return xResult;
 }
 
-#define AGO_MTH_INVSQRT_TO(_x)                  \
-    {                                           \
-        float _xRoot;                           \
-        float _xOne = 1.0f;                     \
-        _xRoot = (float)sqrt((double)(_x)); _x = _xOne / _xRoot;         \
-    }
-
 static __inline float AGO_MTH_xAbs(float xValue)
 {
     float xResult;
     xResult = (float)fabs((double)(xValue));
     return xResult;
 }
-
-#define AGO_M_vMovePart(_p)                                     \
-    {                                                           \
-        float _xDt = g_fTimeDifference;                         \
-        (_p)->a3_fPosition[0] += (_p)->a3_fDirection[0] * _xDt; \
-        (_p)->a3_fPosition[1] += (_p)->a3_fDirection[1] * _xDt; \
-        (_p)->a3_fPosition[2] += (_p)->a3_fDirection[2] * _xDt; \
-    }
 
 __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
 {

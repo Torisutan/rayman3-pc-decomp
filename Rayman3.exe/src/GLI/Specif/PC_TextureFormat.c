@@ -1,9 +1,9 @@
 #include "GLI.h"
+#include <stddef.h>
+#include "MTH.h"
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-#include <stddef.h>
-#include "MTH.h"
 
 struct GLI_tdstTexture_
 {

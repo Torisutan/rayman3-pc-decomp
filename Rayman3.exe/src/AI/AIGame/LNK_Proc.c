@@ -89,6 +89,42 @@ struct LNK_NetEvent_ a_NetBuffer[1000];
 
 struct LinkActorType_ linkStructure[8];
 
+#define LNK_M_vSubVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX - _pb->xX; _pd->xY = _pa->xY - _pb->xY; _pd->xZ = _pa->xZ - _pb->xZ; }
+
+#define LNK_M_VECTOR_NORM_TO(_result, _vector) ((_result) = LNK_xNorm3f((_vector).xX, (_vector).xY, (_vector).xZ))
+
+#define LNK_vCopyVector(_d, _s) (((int*)(_d))[0] = ((int*)(_s))[0], ((int*)(_d))[1] = ((int*)(_s))[1], ((int*)(_d))[2] = ((int*)(_s))[2])
+
+#define LNK_M_xDotProductVector(_a, _b) LNK_xDotProduct3((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
+
+#define LNK_M_vNormalizeVector(_p) \
+    { \
+        float _xN; \
+        LNK_M_VECTOR_NORM_TO(_xN, *(_p)); \
+        if (_xN != 0.0f) \
+        { \
+            _xN = 1.0f / _xN; \
+            (_p)->xX = _xN * (_p)->xX; (_p)->xY = _xN * (_p)->xY; (_p)->xZ = _xN * (_p)->xZ; \
+        } \
+    }
+
+#define LNK_M_vMiddleVector(_d, _a, _b) \
+    { \
+        (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; \
+        (_d)->xX = 0.5f * (_d)->xX; (_d)->xY = 0.5f * (_d)->xY; (_d)->xZ = 0.5f * (_d)->xZ; \
+    }
+
+#define LNK_M_vAddVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX + _pb->xX; _pd->xY = _pa->xY + _pb->xY; _pd->xZ = _pa->xZ + _pb->xZ; }
+
+struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
+
+struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
+
+void fn_StateConstructor(struct LinkActorType_* p_link);
+void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV);
+struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
+
 __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
 {
     struct MTH3D_tdstVector_ stDiff;
@@ -159,8 +195,6 @@ __inline float LNK_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tds
     return xResult;
 }
 
-#define LNK_M_vSubVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX - _pb->xX; _pd->xY = _pa->xY - _pb->xY; _pd->xZ = _pa->xZ - _pb->xZ; }
-
 __inline float LNK_xNorm3f(float _xX, float _xY, float _xZ)
 {
     float _xSq;
@@ -169,37 +203,12 @@ __inline float LNK_xNorm3f(float _xX, float _xY, float _xZ)
     return _xR;
 }
 
-#define LNK_M_VECTOR_NORM_TO(_result, _vector) ((_result) = LNK_xNorm3f((_vector).xX, (_vector).xY, (_vector).xZ))
-
-#define LNK_vCopyVector(_d, _s) (((int*)(_d))[0] = ((int*)(_s))[0], ((int*)(_d))[1] = ((int*)(_s))[1], ((int*)(_d))[2] = ((int*)(_s))[2])
-
 __inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;
     return _r;
 }
-
-#define LNK_M_xDotProductVector(_a, _b) LNK_xDotProduct3((_a)->xX, (_b)->xX, (_a)->xY, (_b)->xY, (_a)->xZ, (_b)->xZ)
-
-#define LNK_M_vNormalizeVector(_p) \
-    { \
-        float _xN; \
-        LNK_M_VECTOR_NORM_TO(_xN, *(_p)); \
-        if (_xN != 0.0f) \
-        { \
-            _xN = 1.0f / _xN; \
-            (_p)->xX = _xN * (_p)->xX; (_p)->xY = _xN * (_p)->xY; (_p)->xZ = _xN * (_p)->xZ; \
-        } \
-    }
-
-#define LNK_M_vMiddleVector(_d, _a, _b) \
-    { \
-        (_d)->xX = (_a)->xX + (_b)->xX; (_d)->xY = (_a)->xY + (_b)->xY; (_d)->xZ = (_a)->xZ + (_b)->xZ; \
-        (_d)->xX = 0.5f * (_d)->xX; (_d)->xY = 0.5f * (_d)->xY; (_d)->xZ = 0.5f * (_d)->xZ; \
-    }
-
-#define LNK_M_vAddVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX + _pb->xX; _pd->xY = _pa->xY + _pb->xY; _pd->xZ = _pa->xZ + _pb->xZ; }
 
 static __inline void LNK_vMoveCutPointAdd(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
 {
@@ -270,10 +279,6 @@ __inline void LNK_vDisplaySegment(struct LinkActorType_* p_link, unsigned char a
     if (p_link->bIsGhost || !p_link->p_GhostLinkSPO) AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
     else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
-
-struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
-
-struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
 struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

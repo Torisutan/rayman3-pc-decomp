@@ -10,9 +10,11 @@
 #include "SAI.h"
 #include "VID.h"
 
-void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet);
-
 #define CS_M_SAIInitFlags            0x13u
+
+struct tdstCollSet_* fn_h_CollSetRealAlloc(void);
+void __cdecl fn_vCollSetInitValueSAI(void *hCollSet);
+void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet);
 
 __inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
 {
@@ -47,6 +49,61 @@ __inline struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _u
         return _hCollSet->hZdrActivationList;
     }
     return NULL;
+}
+
+void CAM_fn_vLoadCameraConstants(void)
+{
+
+    struct CAM_tdstCameraConstants_ *pSrc = (struct CAM_tdstCameraConstants_*)((char*)&CAM_g_stCameraConstants + 0);
+    CAM_g_stCameraConstants.xRayCameraSphereToGo1 = 0.35f;
+    CAM_g_stCameraConstants.xRayCameraSphereToGo2 = 0.35f;
+    CAM_g_stCameraConstants.xRayCameraSphereToSee1 = 0.1f;
+    CAM_g_stCameraConstants.xRayCameraSphereToSee2 = 0.1f;
+    CAM_g_stCameraConstants.xBaseAngleComputePosNormal = 0.7853982f;
+    CAM_g_stCameraConstants.xBaseAngleComputePosFailure = 0.7853982f;
+    CAM_g_stCameraConstants.xBaseCutAngle = 0.3926991f;
+    CAM_g_stCameraConstants.xAverageForComputePos = 0.4f;
+    CAM_g_stCameraConstants.xAverageForComputeLinearSpeed = 0.4f;
+    CAM_g_stCameraConstants.xMinLinearSpeedCamera = 0.005f;
+    CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso = 0.01f;
+    CAM_g_stCameraConstants.xMinAngularSpeedTgtPerso = 0.01f;
+    CAM_g_stCameraConstants.xEpsilonDynTgtAngle = 0.7853982f;
+    CAM_g_stCameraConstants.xEpsilonDynTgtFocalAngle = 0.19634954f;
+    CAM_g_stCameraConstants.xEpsilonForEqualVectors = 0.5f;
+    CAM_g_stCameraConstants.xOffsetMinDistPerso = 0.05f;
+    CAM_g_stCameraConstants.xDistanceForNoCut = 5.0f;
+    CAM_g_stCameraConstants.xNumRayCameraCanGo = 3;
+    CAM_g_stCameraConstants.xNumRayCameraCanSee = 1;
+    CAM_g_stCameraConstants.xTickTestVisibility = 4;
+    CAM_g_stCameraConstants.xTickFindBetterPos = 20;
+    CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove = 60;
+    CAM_g_stCameraConstants.xTickFailureCantSee = 60;
+    CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_LinearMax = 10.0f;
+    CAM_g_stCameraConstants.xDynSpeed_LinearMulPerso = 1.5f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularFactNorm = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularMax = 3.0f;
+    CAM_g_stCameraConstants.xDynSpeed_AngularMulPerso = 0.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetFactNorm = 4.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetMax = 10.0f;
+    CAM_g_stCameraConstants.xDynSpeed_TargetMulPerso = 1.0f;
+    CAM_g_stCameraConstants.xCutAngleFactorPos = 1.0f;
+    CAM_g_stCameraConstants.xCutAngleFactorTgt = 1.0f;
+    CAM_g_stCameraConstants.wFlags = 0;
+    memcpy(&CAM_g_stCopyCameraConstants, pSrc, sizeof(struct CAM_tdstCameraConstants_));
+}
+
+void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
+{
+
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_CollSet!=NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
+    fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }
 
 struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
@@ -402,66 +459,11 @@ unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, stru
     return 3;
 }
 
-void CAM_fn_vLoadCameraConstants(void)
-{
-
-    struct CAM_tdstCameraConstants_ *pSrc = (struct CAM_tdstCameraConstants_*)((char*)&CAM_g_stCameraConstants + 0);
-    CAM_g_stCameraConstants.xRayCameraSphereToGo1 = 0.35f;
-    CAM_g_stCameraConstants.xRayCameraSphereToGo2 = 0.35f;
-    CAM_g_stCameraConstants.xRayCameraSphereToSee1 = 0.1f;
-    CAM_g_stCameraConstants.xRayCameraSphereToSee2 = 0.1f;
-    CAM_g_stCameraConstants.xBaseAngleComputePosNormal = 0.7853982f;
-    CAM_g_stCameraConstants.xBaseAngleComputePosFailure = 0.7853982f;
-    CAM_g_stCameraConstants.xBaseCutAngle = 0.3926991f;
-    CAM_g_stCameraConstants.xAverageForComputePos = 0.4f;
-    CAM_g_stCameraConstants.xAverageForComputeLinearSpeed = 0.4f;
-    CAM_g_stCameraConstants.xMinLinearSpeedCamera = 0.005f;
-    CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso = 0.01f;
-    CAM_g_stCameraConstants.xMinAngularSpeedTgtPerso = 0.01f;
-    CAM_g_stCameraConstants.xEpsilonDynTgtAngle = 0.7853982f;
-    CAM_g_stCameraConstants.xEpsilonDynTgtFocalAngle = 0.19634954f;
-    CAM_g_stCameraConstants.xEpsilonForEqualVectors = 0.5f;
-    CAM_g_stCameraConstants.xOffsetMinDistPerso = 0.05f;
-    CAM_g_stCameraConstants.xDistanceForNoCut = 5.0f;
-    CAM_g_stCameraConstants.xNumRayCameraCanGo = 3;
-    CAM_g_stCameraConstants.xNumRayCameraCanSee = 1;
-    CAM_g_stCameraConstants.xTickTestVisibility = 4;
-    CAM_g_stCameraConstants.xTickFindBetterPos = 20;
-    CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove = 60;
-    CAM_g_stCameraConstants.xTickFailureCantSee = 60;
-    CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm = 3.0f;
-    CAM_g_stCameraConstants.xDynSpeed_LinearMax = 10.0f;
-    CAM_g_stCameraConstants.xDynSpeed_LinearMulPerso = 1.5f;
-    CAM_g_stCameraConstants.xDynSpeed_AngularFactNorm = 3.0f;
-    CAM_g_stCameraConstants.xDynSpeed_AngularMax = 3.0f;
-    CAM_g_stCameraConstants.xDynSpeed_AngularMulPerso = 0.0f;
-    CAM_g_stCameraConstants.xDynSpeed_TargetFactNorm = 4.0f;
-    CAM_g_stCameraConstants.xDynSpeed_TargetMax = 10.0f;
-    CAM_g_stCameraConstants.xDynSpeed_TargetMulPerso = 1.0f;
-    CAM_g_stCameraConstants.xCutAngleFactorPos = 1.0f;
-    CAM_g_stCameraConstants.xCutAngleFactorTgt = 1.0f;
-    CAM_g_stCameraConstants.wFlags = 0;
-    memcpy(&CAM_g_stCopyCameraConstants, pSrc, sizeof(struct CAM_tdstCameraConstants_));
-}
-
 void __cdecl fn_vCollSetInitValueSAI(void *hCollSet)
 {
 
     SAI_fn_bInsertCharInTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollisionFlag,		CS_M_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollComputeFrequency,CS_M_SAIInitFlags);
-}
-
-void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
-{
-
-    if (p_stObject==NULL)
-        M_GameFatalError(E_uwGameMiniStructObjectNull);
-
-    if (p_stObject->h_CollSet!=NULL)
-        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
-
-    p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
-    fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }
 
 void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet)

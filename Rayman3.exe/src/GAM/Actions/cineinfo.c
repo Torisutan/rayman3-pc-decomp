@@ -12,6 +12,21 @@
 #include "MEC.h"
 #include "LDR/Specif/u_memory.h"
 
+#define MAXF(a, b) ((a) > (b) ? (a) : (b))
+
+#define MINF(a, b) ((a) < (b) ? (a) : (b))
+
+#define CAM_M_vCopyHistoryVector(dst, src) do { \
+    *(unsigned int*)&(dst).xX = *(unsigned int*)&(src).xX; \
+    *(unsigned int*)&(dst).xY = *(unsigned int*)&(src).xY; \
+    *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
+} while (0)
+
+void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera);
+void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+
 #define MTH3D_M_bIsNullVector( VectA )          ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
 INLINE void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
 {
@@ -40,20 +55,6 @@ INLINE void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxR
 		fstp dword ptr [ecx+8]
 	}
 }
-
-void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
-void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
-void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
-
-#define MAXF(a, b) ((a) > (b) ? (a) : (b))
-
-#define MINF(a, b) ((a) < (b) ? (a) : (b))
-
-#define CAM_M_vCopyHistoryVector(dst, src) do { \
-    *(unsigned int*)&(dst).xX = *(unsigned int*)&(src).xX; \
-    *(unsigned int*)&(dst).xY = *(unsigned int*)&(src).xY; \
-    *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
-} while (0)
 
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {

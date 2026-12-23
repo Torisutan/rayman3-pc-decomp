@@ -51,6 +51,11 @@ short COL_lGetIndexedSphereNbSpheres(struct COL_tdstCollideObject_* _hObject, sh
     return (*(struct COL_tdstElementSpheres_***)&_hObject->d_stListOfElements)[hElement]->xNbSpheres;
 }
 
+short COL_lGetAlignedBoxNbBoxes(struct COL_tdstCollideObject_* hObject, short hElement)
+{
+    return *(short *)((char *)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement] + 4);
+}
+
 void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere, float xRadius)
 {
     (*(struct COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
@@ -89,9 +94,4 @@ struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(struct COL
     pc = (char*)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes;
     pc = pc + 4;
     return ((struct GMT_tdstGameMaterial_**)pc)[iIndex = (int)xNumberOfAlignedBox * 2];
-}
-
-short COL_lGetAlignedBoxNbBoxes(struct COL_tdstCollideObject_* hObject, short hElement)
-{
-    return *(short *)((char *)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement] + 4);
 }

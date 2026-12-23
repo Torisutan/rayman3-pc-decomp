@@ -5,6 +5,7 @@
 #include "MTH/MTH3d.h"
 
 struct IPT_tdstEntryElement_;
+struct stDevice;
 
 struct IPT_tdstPadReadingOutput_ {
     struct MTH3D_tdstVector_ stGlobalVector;
@@ -42,8 +43,6 @@ struct IPT_tdstDevice_ {
     int hKeyButtons[16];
     struct IPT_tdstPadReadingOutput_ stPadReadingOutput;
 };
-
-#define IPT_E_NumberOfDeviceEvent 19
 
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
 extern unsigned char IPT_g_bInputEnabled;

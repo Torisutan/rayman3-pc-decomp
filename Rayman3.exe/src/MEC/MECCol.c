@@ -15,10 +15,12 @@
 #include "MMG.h"
 #include "SPO.h"
 
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
+
+#define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
+
 static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
-#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 __inline unsigned char MEC_fn_bIsEdgeEntity(short xEntity)
 {
@@ -58,8 +60,6 @@ __inline void MEC_vColNormalizeVector(struct MTH3D_tdstVector_* _p_stDst, struct
         *_p_stDst = *_p_stSrc;
     }
 }
-
-#define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
 void __cdecl MEC_fn_vReportCollideActor (struct HIE_tdstSuperObject_ *hCollideSupObj, struct DNM_stMecObstacle *p_stCollideObstacle)
 {

@@ -6,8 +6,6 @@
 #include "IPT.h"
 #include "ago.h"
 
-void FUN_004b8960(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize);
-
 static unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
 
 static unsigned int g_AGO2_MEM_CurrentHandle;
@@ -19,6 +17,17 @@ static struct AGO2_MEM_HandleDescriptors_ g_AGO2_MEM_HandleDescriptors[5000];
 static char g_AGO2_Main_Memory[1048576];
 
 static struct AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];
+
+void AGO_GetMainCharacterPosition(struct MTH3D_tdstVector_* pPos)
+{
+    struct MTH4D_tdstMatrix_* pMat;
+    struct HIE_tdstSuperObject_* hMainCharacterObjet;
+    hMainCharacterObjet = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+    pMat = &hMainCharacterObjet->hGlobalMatrix->stTransformMatrix;
+    pPos->xX = pMat->stCol_3.xX;
+    pPos->xY = pMat->stCol_3.xY;
+    pPos->xZ = pMat->stCol_3.xZ;
+}
 
 void FUN_004b8960(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize)
 {
@@ -169,15 +178,4 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
         g_AGO2_MEM_HandleDescriptors[j-1].Pointer = g_AGO2_MEM_HandleDescriptors[j].Pointer;
     }
     g_AGO2_MEM_NbOfAllocatedBlocs--;
-}
-
-void AGO_GetMainCharacterPosition(struct MTH3D_tdstVector_* pPos)
-{
-    struct MTH4D_tdstMatrix_* pMat;
-    struct HIE_tdstSuperObject_* hMainCharacterObjet;
-    hMainCharacterObjet = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
-    pMat = &hMainCharacterObjet->hGlobalMatrix->stTransformMatrix;
-    pPos->xX = pMat->stCol_3.xX;
-    pPos->xY = pMat->stCol_3.xY;
-    pPos->xZ = pMat->stCol_3.xZ;
 }

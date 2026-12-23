@@ -10,6 +10,9 @@
 #include "SPO.h"
 
 void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_TranslateMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct MTH3D_tdstVector_* _p_stVector);
+
+void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stTranslation);
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 static __inline
 void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
@@ -19,14 +22,6 @@ void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatr
 	MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
 	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
-
-void FUN_00469ab0(struct WP_tdstWayPoint_* _hWP, struct MTH3D_tdstVector_* _p_stPosition);
-void FUN_00469b90(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
-void FUN_00469bf0(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
-void FUN_00469c30(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
-void FUN_00469cd0(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK);
-void FUN_00469d20(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK);
-void FUN_0046a310(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
 
 __inline void MAT_M_vCopyMatrix(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
 {
@@ -309,60 +304,6 @@ void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct 
         _hWP->m_stVertex = stV1;
 }
 
-void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
-{
-    struct DNM_stDynamics* p_stDynamics;
-    struct MTH3D_tdstVector_ stCoordinatesBefore;
-    struct MTH3D_tdstVector_ stCoordinatesAfter;
-    struct MAT_tdstTransformation_* pGlobal;
-
-    p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle(_hPerso, Dynam));
-    pGlobal = _hPerso->hGlobalMatrix;
-    MTH3D_M_vCopyVector(&stCoordinatesBefore, (struct MTH3D_tdstVector_ *)&pGlobal->stTransformMatrix.stCol_3);
-    MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
-    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
-    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
-    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
-    fn_v_TranslateMechanicsImmediateTeleportation(p_stDynamics, _p_stTranslation);
-}
-
-void FUN_0046a2c0(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
-{
-    struct DNM_stDynamics* p_stDynamics;
-    struct MAT_tdstTransformation_* pGlobal;
-
-    p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle(_hPerso, Dynam));
-    pGlobal = _hPerso->hGlobalMatrix;
-    MAT_fn_vCompose(pGlobal, _p_Transformation, pGlobal);
-    MAT_fn_vNormalize(pGlobal);
-    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
-    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
-    fn_v_RotateMechanicsLinkedToOneSPO(p_stDynamics, _p_Transformation);
-}
-
-void FUN_0046a310(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
-{
-    struct MTH3D_tdstVector_ stCoordinatesBefore;
-    struct MTH3D_tdstVector_ stCoordinatesAfter;
-    struct MAT_tdstTransformation_* pGlobal;
-
-    pGlobal = _hPerso->hGlobalMatrix;
-    MTH3D_M_vCopyVector(&stCoordinatesBefore, (struct MTH3D_tdstVector_ *)&pGlobal->stTransformMatrix.stCol_3);
-    MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
-    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
-    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
-    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
-}
-
-void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation)
-{
-    struct MAT_tdstTransformation_* pGlobal = _hLinkedSpo->hGlobalMatrix;
-    MAT_fn_vCompose(pGlobal, p_Transformation, pGlobal);
-    MAT_fn_vNormalize(pGlobal);
-    _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
-    HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
-}
-
 void fn_v_TranslateMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct MTH3D_tdstVector_* _p_stVector)
 {
     struct MAT_tdstTransformation_* hCurrentMatrix;
@@ -422,6 +363,60 @@ void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, str
             MAT_fn_vNormalize(hPrevPreviousMatrix);
         }
     }
+}
+
+void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+{
+    struct DNM_stDynamics* p_stDynamics;
+    struct MTH3D_tdstVector_ stCoordinatesBefore;
+    struct MTH3D_tdstVector_ stCoordinatesAfter;
+    struct MAT_tdstTransformation_* pGlobal;
+
+    p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle(_hPerso, Dynam));
+    pGlobal = _hPerso->hGlobalMatrix;
+    MTH3D_M_vCopyVector(&stCoordinatesBefore, (struct MTH3D_tdstVector_ *)&pGlobal->stTransformMatrix.stCol_3);
+    MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
+    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
+    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
+    fn_v_TranslateMechanicsImmediateTeleportation(p_stDynamics, _p_stTranslation);
+}
+
+void FUN_0046a2c0(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
+{
+    struct DNM_stDynamics* p_stDynamics;
+    struct MAT_tdstTransformation_* pGlobal;
+
+    p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle(_hPerso, Dynam));
+    pGlobal = _hPerso->hGlobalMatrix;
+    MAT_fn_vCompose(pGlobal, _p_Transformation, pGlobal);
+    MAT_fn_vNormalize(pGlobal);
+    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
+    fn_v_RotateMechanicsLinkedToOneSPO(p_stDynamics, _p_Transformation);
+}
+
+void FUN_0046a310(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+{
+    struct MTH3D_tdstVector_ stCoordinatesBefore;
+    struct MTH3D_tdstVector_ stCoordinatesAfter;
+    struct MAT_tdstTransformation_* pGlobal;
+
+    pGlobal = _hPerso->hGlobalMatrix;
+    MTH3D_M_vCopyVector(&stCoordinatesBefore, (struct MTH3D_tdstVector_ *)&pGlobal->stTransformMatrix.stCol_3);
+    MTH3D_M_vAddVector(&stCoordinatesAfter, &stCoordinatesBefore, _p_stTranslation);
+    POS_fn_vSetTranslationVectorInlined(pGlobal, &stCoordinatesAfter);
+    _hPerso->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hPerso);
+}
+
+void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation)
+{
+    struct MAT_tdstTransformation_* pGlobal = _hLinkedSpo->hGlobalMatrix;
+    MAT_fn_vCompose(pGlobal, p_Transformation, pGlobal);
+    MAT_fn_vNormalize(pGlobal);
+    _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
 }
 
 void fn_v_TranslateOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)

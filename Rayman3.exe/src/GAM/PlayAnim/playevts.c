@@ -21,16 +21,19 @@ struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dDat
 {
 	return(h_3dData->h_CurrentObjectsTable);
 }
+
 static __inline
 struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->h_CurrentState);
 }
+
 static __inline
 unsigned char fn_uc3dDataGetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex)
 {
 	return(h_3dData->d_ucEventActivation[ulIndex]);
 }
+
 static __inline
 unsigned short fn_uw3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
 {

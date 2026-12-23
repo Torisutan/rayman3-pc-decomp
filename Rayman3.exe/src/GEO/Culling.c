@@ -27,6 +27,13 @@ __inline unsigned char MAT_M_bTransformHasScale(struct MAT_tdstTransformation_* 
         || _hTransform->eType == MAT_eTransform_ComplexRotationScale;
 }
 
+void GEO_xInitGEOError(void)
+{
+    if (g_ucGEOModuleId == 255)
+        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
+    GLI_vSignalCurrentMemoryChannel(255);
+}
+
 void GEO_vSetZFar(float _xZ)
 {
     GEO_g_xZFar = _xZ;
@@ -77,13 +84,6 @@ void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes
     MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneDown, &stMatrixInverse, &hCamera->stNormPlaneDown);
 
     GEO_g_xZFar = _xZFar;
-}
-
-void GEO_xInitGEOError(void)
-{
-    if (g_ucGEOModuleId == 255)
-        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
-    GLI_vSignalCurrentMemoryChannel(255);
 }
 
 long GEO_lCullingSphereNoMMM(

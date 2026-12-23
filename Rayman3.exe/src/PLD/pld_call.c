@@ -25,6 +25,7 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/cache.h"
 #include "HMU.h"
+#include "INO.h"
 #include "MNC.h"
 #include "MMG.h"
 #include "PLD.h"
@@ -118,23 +119,6 @@ struct _SND_tdstBlockEvent {
     } uParams;
     int bStopable : 1;
     int bDynamic : 1;
-};
-
-struct anon_14 {
-    unsigned char m_ucStatus;
-};
-
-struct stDevice {
-    unsigned short m_uwType;
-    short m_wPort;
-    int m_p_stCaps;
-    struct anon_14* m_p_stState;
-    unsigned long m_ulLastTimeCount;
-    short m_wHistoricSize;
-    short m_wHistoricHead;
-    short m_wRecordNumber;
-    void* m_pvHistoric;
-    short (*m_pfnRead)(struct stDevice*);
 };
 
 struct _stSPOLinks {

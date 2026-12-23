@@ -1,9 +1,7 @@
 #include "GAM.h"
 #include "MMG.h"
 
-void FUN_00449970(struct SAV2_tdstElement_ *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-void* SAV2_fn_p_vMalloc(unsigned int ulSize);
-struct SAV2_tdstElement_ *FUN_00449a30(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
+void SAV2_fn_vDeletePipelineElement(char* p_szElementName);
 
 void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {
@@ -78,6 +76,15 @@ enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(enum tdeVariableType_ 
         eDataType = SAV2_eString;
 
     return eDataType;
+}
+
+unsigned char FUN_00449a10(enum SAV2_tdeDataType_ eType, enum tdeVariableType_ _eIAType)
+{
+    unsigned char bOk = 0;
+
+    if (eType == SAV2_fn_eGiveElementTypeFromAIType(_eIAType))
+        bOk = 1;
+    return bOk;
 }
 
 struct SAV2_tdstElement_ *FUN_00449a30(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType)

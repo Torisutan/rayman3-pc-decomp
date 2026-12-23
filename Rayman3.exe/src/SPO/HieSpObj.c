@@ -22,6 +22,14 @@
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
+void HIE_fn_vInvalidateOneGlobalMatrix(struct HIE_tdstSuperObject_* _hSprObj);
+
+struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj)
+{
+    if ((unsigned char)(_hSprObj != NULL)) return _hSprObj->hPrevBrotherDyn;
+
+    return _hSprObj; }
+
 void HIE_fn_vSetSuperObjectObjectAndType(struct HIE_tdstSuperObject_ *_hSprObj,
                                          void *_hObj,
                                          unsigned long _ulType)
@@ -152,12 +160,6 @@ void HIE_fn_vIsolate(struct HIE_tdstSuperObject_* _hSprObj)
 {
     LST2_M_DynamicIsolate(_hSprObj);
 }
-
-struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj)
-{
-    if ((unsigned char)(_hSprObj != NULL)) return _hSprObj->hPrevBrotherDyn;
-
-    return _hSprObj; }
 
 struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
 {

@@ -13,13 +13,15 @@
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+
+int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
+
 static __inline
 struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->h_CurrentState);
 }
-
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -195,63 +197,6 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
     h_3dData->wSizeOfArrayOfElts3d = 0;
 }
 
-int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
-{
-    struct tdst3dData_* h3dData;
-    struct tdstSubAnim_* hSubAnimInFamily;
-    struct tdstSubAnimInUse_* param0;
-    int i;
-
-    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
-    for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
-    for (param0 = h3dData->hForSubAnimInUseArray.hFirstElementDyn; param0; param0 = param0->hNextBrotherDyn)
-    {
-        if (param0->p_stTheSubAnim == hSubAnimInFamily)
-            return 1;
-    }
-    return 0;
-}
-
-void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
-{
-    struct tdstSubAnimInUse_* hNextSubAnimInUse;
-    struct tdstSubAnimInUse_* hSubAnimInUse;
-
-    for (hSubAnimInUse = _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.hFirstElementDyn,
-         hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
-         hSubAnimInUse;
-         hSubAnimInUse = hNextSubAnimInUse, hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
-    {
-        LST2_M_DynamicIsolate(hSubAnimInUse);
-        fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
-        HMU_fn_vFree((void**)&hSubAnimInUse, 1);
-    }
-}
-
-void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
-{
-    struct tdstSubAnimInUse_* hSubAnimInUse;
-    struct tdstSubAnim_* param0;
-    struct tdst3dData_* h3dData;
-    int i;
-
-    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
-    for (i = 0, param0 = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, param0 = param0->hNextBrotherSLk);
-    for (hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
-    {
-        if (hSubAnimInUse->p_stTheSubAnim == param0)
-        {
-            hSubAnimInUse->ulLoop = 1;
-            break;
-        }
-    }
-}
-
-int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter)
-{
-    return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
-}
-
 void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame)
 {
     struct tdst3dData_* h3dData;
@@ -386,6 +331,63 @@ int fn_bTestCustomBitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNu
         hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
     }
     return 0;
+}
+
+int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdst3dData_* h3dData;
+    struct tdstSubAnim_* hSubAnimInFamily;
+    struct tdstSubAnimInUse_* param0;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
+    for (param0 = h3dData->hForSubAnimInUseArray.hFirstElementDyn; param0; param0 = param0->hNextBrotherDyn)
+    {
+        if (param0->p_stTheSubAnim == hSubAnimInFamily)
+            return 1;
+    }
+    return 0;
+}
+
+void fn_vRemoveAllSubAnimations(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+
+    for (hSubAnimInUse = _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.hFirstElementDyn,
+         hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL;
+         hSubAnimInUse;
+         hSubAnimInUse = hNextSubAnimInUse, hNextSubAnimInUse = hSubAnimInUse ? hSubAnimInUse->hNextBrotherDyn : NULL)
+    {
+        LST2_M_DynamicIsolate(hSubAnimInUse);
+        fn_vDesInitAllSubEvents(_hCharacter, hSubAnimInUse);
+        HMU_fn_vFree((void**)&hSubAnimInUse, 1);
+    }
+}
+
+void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)
+{
+    struct tdstSubAnimInUse_* hSubAnimInUse;
+    struct tdstSubAnim_* param0;
+    struct tdst3dData_* h3dData;
+    int i;
+
+    h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
+    for (i = 0, param0 = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, param0 = param0->hNextBrotherSLk);
+    for (hSubAnimInUse = h3dData->hForSubAnimInUseArray.hFirstElementDyn; hSubAnimInUse; hSubAnimInUse = hSubAnimInUse->hNextBrotherDyn)
+    {
+        if (hSubAnimInUse->p_stTheSubAnim == param0)
+        {
+            hSubAnimInUse->ulLoop = 1;
+            break;
+        }
+    }
+}
+
+int fn_bSubAnimRunning(struct HIE_tdstSuperObject_* _hCharacter)
+{
+    return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
 }
 
 int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim)

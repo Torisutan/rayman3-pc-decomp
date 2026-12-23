@@ -8,8 +8,6 @@
 #include "MEC.h"
 #include "PLD.h"
 
-struct tdstBrain_* __cdecl fn_h_BrainRealAlloc(void);
-
 static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* p_stObject) { return p_stObject->h_Brain->p_stMind; }
 
 struct tdstBrain_* __cdecl fn_h_BrainRealAlloc(void)

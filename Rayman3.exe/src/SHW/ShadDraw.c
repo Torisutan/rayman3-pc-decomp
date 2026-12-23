@@ -18,6 +18,11 @@ void SHW_fn_vGlobalInitShadowCounter(void)
     g_xIndexOfShadow = 0;
 }
 
+void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
+{
+    MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
+}
+
 void SHW_fn_vInitShadowCounter(void)
 {
     g_xIndexOfShadow = 0;
@@ -51,9 +56,4 @@ unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_*
         i++;
     }
     return 0;
-}
-
-void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
-{
-    MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
 }

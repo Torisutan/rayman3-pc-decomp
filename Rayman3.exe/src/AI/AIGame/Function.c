@@ -25,6 +25,9 @@
 #include "GMT/GmtMacro.h"
 #include "LDR/Specif/u_script.h"
 
+struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
+void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
+
 __inline void MTH3D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_* VectDest, struct MTH4D_tdstMatrix_* MatA, struct MTH3D_tdstVector_* VectA)
 {
     VectDest->xX = MatA->stCol_0.xX * VectA->xX + MatA->stCol_1.xX * VectA->xY + MatA->stCol_2.xX * VectA->xZ;
@@ -86,6 +89,20 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
         }
     }
     return 0;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    *(int *)p_stValue = 0;
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    *(int *)p_stValue = 0;
+    p_stValue->eType = 6;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -840,20 +857,6 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstS
 }
 
 struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    *(int *)p_stValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    *(int *)p_stValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     *(int *)p_stValue = 0;
     p_stValue->eType = 6;

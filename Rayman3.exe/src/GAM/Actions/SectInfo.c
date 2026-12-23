@@ -16,14 +16,22 @@
 #include "SPO.h"
 #include "PLD.h"
 
-struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
-
 struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;
     struct MAT_tdstTransformation_    *p_stPosition;
     struct GAM_PC_tdstMapLinkPos_       *p_stNext;
 };
+
+struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
+void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
+void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
+void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
+
+unsigned int fn_ulMicroSizeOf(void)
+{
+    return sizeof(struct tdstMicro_);
+}
 
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -191,6 +199,7 @@ void fn_vSectInfoLaunchEventsFromS1ToS2(struct HIE_tdstSuperObject_* _hSector1,s
 			SCT_fn_hGetSectorInSoundEventList(hSoundEventList) == NULL)
 		{
 
+
 			stEvent.pstPtr = SCT_fn_uGetSoundEventInSoundEventList(hSoundEventList);
 			SND_fn_s32SendRequestSound(-1,-1,g_lSoundObjectTypeMusic,stEvent,0,NULL);
 		}
@@ -209,11 +218,6 @@ void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, str
         fn_vSectInfoInitForSingleCharacter(hCharacter, p_stPosition);
         MTH3D_M_vCopyVector(&hCharacter->hLinkedObject.p_stCharacter->h_SectInfo->stPreviousPosition, p_stPosition);
     }
-}
-
-unsigned int fn_ulMicroSizeOf(void)
-{
-    return sizeof(struct tdstMicro_);
 }
 
 struct MAT_tdstTransformation_ *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)

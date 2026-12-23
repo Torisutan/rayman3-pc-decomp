@@ -3,7 +3,7 @@
 
 #include "IPT/IPT_KDef.h"
 
-extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[1];
+extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[8];
 
 short IPT_fn_swConvertAZERTYtoQWERTY(short swAZERTY);
 

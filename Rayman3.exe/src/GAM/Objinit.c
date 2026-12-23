@@ -20,10 +20,6 @@
 #include "PLD.h"
 #include "SAI.h"
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 enum tdeObjectinitInit_
@@ -37,9 +33,6 @@ enum tdeObjectinitInit_
 	OI_NumberOfObjectInit,
 	OI_WhenGeneratorIsDesactivated
 };
-void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
-
-void fn_vInitAllObjectsWorld(int eObjIniType);
 
 struct stListOfFamiliesToLoad_ {
     unsigned char a_ucId[16];
@@ -49,6 +42,15 @@ struct stListOfFamiliesToLoad_ {
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
+
+void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
+void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
+void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
 
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {

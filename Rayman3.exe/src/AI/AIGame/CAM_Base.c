@@ -66,6 +66,16 @@
     ((int*)(_d))[1] = ((int*)(_s))[1]; \
     ((int*)(_d))[2] = ((int*)(_s))[2]
 
+#define CAM_M_vOppositeCutAngle(_xAngle, _p_stStruct) \
+    do { \
+        _xAngle = 2.0f * CAM_g_stCameraConstants.xBaseCutAngle; \
+        if ((_p_stStruct)->xAngleDeltaAlphaCut > 0.0f) \
+            _xAngle = -_xAngle; \
+        _xAngle = CAM_fn_xSetAngleInInterval02Pi((_p_stStruct)->xAngleAlphaCut + _xAngle); \
+    } while (0)
+
+void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct);
+
 __inline float CAM_xSqr3(float _x, float _y, float _z)
 {
     float _s;
@@ -79,14 +89,6 @@ __inline float CAM_xDot3(float _xAX, float _xBX, float _xAY, float _xBY, float _
     _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
     return _xResult;
 }
-
-#define CAM_M_vOppositeCutAngle(_xAngle, _p_stStruct) \
-    do { \
-        _xAngle = 2.0f * CAM_g_stCameraConstants.xBaseCutAngle; \
-        if ((_p_stStruct)->xAngleDeltaAlphaCut > 0.0f) \
-            _xAngle = -_xAngle; \
-        _xAngle = CAM_fn_xSetAngleInInterval02Pi((_p_stStruct)->xAngleAlphaCut + _xAngle); \
-    } while (0)
 
 __inline void CAM_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b)
 {

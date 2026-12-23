@@ -11,13 +11,37 @@
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+typedef struct tdstDynam_* MS_tdxHandleToDynam;
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+
+#define MTH3D_M_xSqrVector( VectA) \
+                MTH_M_xAdd( \
+                 MTH_M_xAdd( \
+                        MTH_M_xSqr((VectA)->xX), \
+                        MTH_M_xSqr((VectA)->xY) \
+                           ), \
+                MTH_M_xSqr((VectA)->xZ) )
+
+#define MTH_M_xSqrt( A ) ( (float) sqrt((double) (A)) )
+#define MTH_M_xDiv( A, B) ((A) / (B))
+
+#define MTH3D_M_bIsNullVector( VectA ) \
+                ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
+#define MTH3D_M_xInvNormVector( VectA ) \
+                ( MTH_C_ONE / MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) ) )
+#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
+         { \
+            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA); \
+            MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA ); \
+         }
+
+float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
+
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {
@@ -49,27 +73,6 @@ __inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
 
     return MTH_M_xInterpretLongAsFloat(xAbs);
 }
-
-#define MTH3D_M_xSqrVector( VectA) \
-                MTH_M_xAdd( \
-                 MTH_M_xAdd( \
-                        MTH_M_xSqr((VectA)->xX), \
-                        MTH_M_xSqr((VectA)->xY) \
-                           ), \
-                MTH_M_xSqr((VectA)->xZ) )
-
-#define MTH_M_xSqrt( A ) ( (float) sqrt((double) (A)) )
-#define MTH_M_xDiv( A, B) ((A) / (B))
-
-#define MTH3D_M_bIsNullVector( VectA ) \
-                ( MTH_M_bEqualZero((VectA)->xX) && MTH_M_bEqualZero((VectA)->xY) && MTH_M_bEqualZero((VectA)->xZ) )
-#define MTH3D_M_xInvNormVector( VectA ) \
-                ( MTH_C_ONE / MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) ) )
-#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
-         { \
-            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA); \
-            MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA ); \
-         }
 
 __inline float CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {

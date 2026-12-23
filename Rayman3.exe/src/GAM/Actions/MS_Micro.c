@@ -61,6 +61,20 @@ __inline int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector
 
 __inline int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
 
+struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex);
+void fn_vAddMicro(struct tdstEngineObject_* hEngObj);
+void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj);
+int fn_rGetMicroVelocityX(int s32_ObjectId);
+int fn_rGetMicroVelocityY(int s32_ObjectId);
+int fn_rGetMicroVelocityZ(int s32_ObjectId);
+int fn_rGetMicroNormalX(int s32_ObjectId);
+int fn_rGetMicroNormalY(int s32_ObjectId);
+int fn_rGetMicroNormalZ(int s32_ObjectId);
+int fn_rGetMicroTangentX(int s32_ObjectId);
+int fn_rGetMicroTangentY(int s32_ObjectId);
+int fn_rGetMicroTangentZ(int s32_ObjectId);
+int RetMicroSonoreFILTRE(void);
+
 static __inline struct MTH3D_tdstVector_ fn_stClampVector(struct MTH3D_tdstVector_* p_stVector)
 {
     struct MTH3D_tdstVector_ stResult;
@@ -165,6 +179,37 @@ struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
     return NULL;
 }
 
+void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
+{
+    struct tdstIndexMicros_* hMicro;
+
+    hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
+    LST2_M_DynamicInitElement(hMicro);
+    hMicro->lIndex = SND_fn_lCreateMicroSound();
+    hMicro->hMicroObj = hEngObj;
+    LST2_M_DynamicAddTail(&g_stIndexMicrosList.hMicrosList, hMicro);
+    hEngObj->h_Micro->bIsActive = 1;
+}
+
+void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj)
+{
+    struct tdstIndexMicros_* hCurrentMicro;
+    struct tdstIndexMicros_* hMicro;
+
+    hMicro = NULL;
+    for (hCurrentMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn; hCurrentMicro != NULL; hCurrentMicro = hCurrentMicro->hNextBrotherDyn)
+    {
+        if (hCurrentMicro->hMicroObj == _hEngObj)
+            hMicro = hCurrentMicro;
+    }
+    if (hMicro != NULL)
+    {
+        SND_fn_vDestroyMicroSound(hMicro->lIndex);
+        LST2_M_DynamicIsolate(hMicro);
+        _hEngObj->h_Micro->bIsActive = 0;
+    }
+}
+
 void fn_vRemoveAllMicros()
 {
    MIC_tdxHandleToMicro hMicro,hNextElement;
@@ -177,6 +222,33 @@ void fn_vRemoveAllMicros()
 
    }
    LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
+}
+
+void fn_vInitMicrosFunction(void)
+{
+    struct _tdstAllRetMicroSound st_pfnRetMicroSound;
+
+    memset(&st_pfnRetMicroSound, 0, sizeof(st_pfnRetMicroSound));
+    st_pfnRetMicroSound.X = fn_rGetMicroCoordinateX;
+    st_pfnRetMicroSound.Y = fn_rGetMicroCoordinateY;
+    st_pfnRetMicroSound.Z = fn_rGetMicroCoordinateZ;
+    st_pfnRetMicroSound.VX = fn_rGetMicroVelocityX;
+    st_pfnRetMicroSound.VY = fn_rGetMicroVelocityY;
+    st_pfnRetMicroSound.VZ = fn_rGetMicroVelocityZ;
+    st_pfnRetMicroSound.DNX = fn_rGetMicroNormalX;
+    st_pfnRetMicroSound.DNY = fn_rGetMicroNormalY;
+    st_pfnRetMicroSound.DNZ = fn_rGetMicroNormalZ;
+    st_pfnRetMicroSound.DTX = fn_rGetMicroTangentX;
+    st_pfnRetMicroSound.DTY = fn_rGetMicroTangentY;
+    st_pfnRetMicroSound.DTZ = fn_rGetMicroTangentZ;
+    st_pfnRetMicroSound.Filtre = (int (*)(int))RetMicroSonoreFILTRE;
+    st_pfnRetMicroSound.pfnPosition = fn_bGetMicroPosition;
+    st_pfnRetMicroSound.pfnVelocity = fn_bGetMicroVelocity;
+    st_pfnRetMicroSound.pfnNormal = fn_bGetMicroNormal;
+    st_pfnRetMicroSound.pfnTangent = fn_bGetMicroTangent;
+
+    SND_fn_vSetRetMicroSound(&st_pfnRetMicroSound);
+    LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
 }
 
 int fn_rGetMicroVelocityX(int s32_ObjectId)
@@ -283,64 +355,6 @@ int fn_rGetMicroTangentZ(int s32_ObjectId)
 int RetMicroSonoreFILTRE(void)
 {
     return 0;
-}
-
-void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
-{
-    struct tdstIndexMicros_* hMicro;
-
-    hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
-    LST2_M_DynamicInitElement(hMicro);
-    hMicro->lIndex = SND_fn_lCreateMicroSound();
-    hMicro->hMicroObj = hEngObj;
-    LST2_M_DynamicAddTail(&g_stIndexMicrosList.hMicrosList, hMicro);
-    hEngObj->h_Micro->bIsActive = 1;
-}
-
-void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj)
-{
-    struct tdstIndexMicros_* hCurrentMicro;
-    struct tdstIndexMicros_* hMicro;
-
-    hMicro = NULL;
-    for (hCurrentMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn; hCurrentMicro != NULL; hCurrentMicro = hCurrentMicro->hNextBrotherDyn)
-    {
-        if (hCurrentMicro->hMicroObj == _hEngObj)
-            hMicro = hCurrentMicro;
-    }
-    if (hMicro != NULL)
-    {
-        SND_fn_vDestroyMicroSound(hMicro->lIndex);
-        LST2_M_DynamicIsolate(hMicro);
-        _hEngObj->h_Micro->bIsActive = 0;
-    }
-}
-
-void fn_vInitMicrosFunction(void)
-{
-    struct _tdstAllRetMicroSound st_pfnRetMicroSound;
-
-    memset(&st_pfnRetMicroSound, 0, sizeof(st_pfnRetMicroSound));
-    st_pfnRetMicroSound.X = fn_rGetMicroCoordinateX;
-    st_pfnRetMicroSound.Y = fn_rGetMicroCoordinateY;
-    st_pfnRetMicroSound.Z = fn_rGetMicroCoordinateZ;
-    st_pfnRetMicroSound.VX = fn_rGetMicroVelocityX;
-    st_pfnRetMicroSound.VY = fn_rGetMicroVelocityY;
-    st_pfnRetMicroSound.VZ = fn_rGetMicroVelocityZ;
-    st_pfnRetMicroSound.DNX = fn_rGetMicroNormalX;
-    st_pfnRetMicroSound.DNY = fn_rGetMicroNormalY;
-    st_pfnRetMicroSound.DNZ = fn_rGetMicroNormalZ;
-    st_pfnRetMicroSound.DTX = fn_rGetMicroTangentX;
-    st_pfnRetMicroSound.DTY = fn_rGetMicroTangentY;
-    st_pfnRetMicroSound.DTZ = fn_rGetMicroTangentZ;
-    st_pfnRetMicroSound.Filtre = (int (*)(int))RetMicroSonoreFILTRE;
-    st_pfnRetMicroSound.pfnPosition = fn_bGetMicroPosition;
-    st_pfnRetMicroSound.pfnVelocity = fn_bGetMicroVelocity;
-    st_pfnRetMicroSound.pfnNormal = fn_bGetMicroNormal;
-    st_pfnRetMicroSound.pfnTangent = fn_bGetMicroTangent;
-
-    SND_fn_vSetRetMicroSound(&st_pfnRetMicroSound);
-    LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
 }
 
 void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_* _hCharacter)

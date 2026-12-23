@@ -179,6 +179,18 @@
   "len": 33,
   "status": "EXACT"
  },
+ "0043f750": {
+  "name": "Mmg_fn_ucGiveChannelId",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 133,
+  "status": "EXACT"
+ },
+ "0043f830": {
+  "name": "Mmg_fn_vFirstInitMmgModule",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 86,
+  "status": "EXACT"
+ },
  "0043f920": {
   "name": "TXT_PauseInvIWantToDrawThisStringNumber",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -821,6 +833,12 @@
   "len": 97,
   "status": "EXACT"
  },
+ "00449a10": {
+  "name": "FUN_00449a10",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 28,
+  "status": "EXACT"
+ },
  "00449a30": {
   "name": "FUN_00449a30",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
@@ -1103,6 +1121,12 @@
   "len": 24,
   "status": "EXACT"
  },
+ "004513d0": {
+  "name": "CAM_fn_vReInitCameras",
+  "src": "Rayman3.exe/src/GAM/ToolCam.c",
+  "len": 88,
+  "status": "EXACT"
+ },
  "004514d0": {
   "name": "CAM_fn_bSuperObjectIsACamera",
   "src": "Rayman3.exe/src/GAM/ToolCam.c",
@@ -1275,6 +1299,12 @@
   "name": "fn_bGetIfCharacterIsInAlwaysActiveCharacterList",
   "src": "Rayman3.exe/src/GAM/AlwAct.c",
   "len": 20,
+  "status": "EXACT"
+ },
+ "00453740": {
+  "name": "fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived",
+  "src": "Rayman3.exe/src/GAM/AlwAct.c",
+  "len": 62,
   "status": "EXACT"
  },
  "00453780": {
@@ -3701,10 +3731,22 @@
   "len": 48,
   "status": "EXACT"
  },
+ "0046f060": {
+  "name": "GLD_bGetDeviceAttributes",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 70,
+  "status": "EXACT"
+ },
  "0046f360": {
   "name": "GLD_bWriteToViewportFinished",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
   "len": 39,
+  "status": "EXACT"
+ },
+ "0046f390": {
+  "name": "GLD_PC_fn_vRestartFrameTimer",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 119,
   "status": "EXACT"
  },
  "0046f640": {
@@ -3725,6 +3767,18 @@
   "len": 161,
   "status": "EXACT"
  },
+ "004711e0": {
+  "name": "GLI_xCreateTexture",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 45,
+  "status": "EXACT"
+ },
+ "00471210": {
+  "name": "FUN_00471210",
+  "src": "Rayman3.exe/src/GLI/Tex.c",
+  "len": 69,
+  "status": "EXACT"
+ },
  "004715b0": {
   "name": "GLI_vRealyComputeLod",
   "src": "Rayman3.exe/src/GLI/Tex.c",
@@ -3741,6 +3795,12 @@
   "name": "GLI_vDisplayFrame",
   "src": "Rayman3.exe/src/GLI/u_Draw.c",
   "len": 102,
+  "status": "EXACT"
+ },
+ "0047c150": {
+  "name": "GLI_xAdjustCameraToViewport",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 108,
   "status": "EXACT"
  },
  "0047cab0": {
@@ -3822,7 +3882,7 @@
   "status": "EXACT"
  },
  "00485b30": {
-  "name": "SECT_fn_vSetHandleOfLightsInDNMLightsList",
+  "name": "SECT_fn_vSetCharacterPointerInCharacterList",
   "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 11,
   "status": "EXACT"
@@ -5532,7 +5592,7 @@
   "status": "EXACT"
  },
  "004d8c60": {
-  "name": "fn_p_st_SFX_IsWaterCirclesPossible",
+  "name": "fn_p_st_SFX_GetWaterCirclesStatus",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 22,
   "status": "EXACT"
@@ -6549,6 +6609,12 @@
   "name": "fn_vDeletePersoAtPositionInList",
   "src": "Rayman3.exe/src/AI/AIBase/List.c",
   "len": 135,
+  "status": "EXACT"
+ },
+ "004e1370": {
+  "name": "fn_vSortListByModel",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 182,
   "status": "EXACT"
  },
  "004e17c0": {
@@ -8171,10 +8237,34 @@
   "len": 380,
   "status": "EXACT"
  },
+ "00504ef0": {
+  "name": "IPT_fn_vFirstInitInput",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 75,
+  "status": "EXACT"
+ },
+ "00504f40": {
+  "name": "IPT_fn_vInitInput",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 372,
+  "status": "EXACT"
+ },
+ "00505250": {
+  "name": "IPT_fn_vCreateMouseDevice",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 78,
+  "status": "EXACT"
+ },
  "005052a0": {
   "name": "IPT_fn_vDesinitInput",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 40,
+  "status": "EXACT"
+ },
+ "005052d0": {
+  "name": "IPT_fn_vDesinitInputWhenLoadSnapshot",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 5,
   "status": "EXACT"
  },
  "005052e0": {
@@ -8213,14 +8303,38 @@
   "len": 79,
   "status": "EXACT"
  },
+ "00505410": {
+  "name": "IPT_fn_szGetEntryActionName",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 15,
+  "status": "EXACT"
+ },
  "00505420": {
   "name": "IPT_fn_bIsAValidEntryActionHandle",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 41,
   "status": "EXACT"
  },
+ "00505450": {
+  "name": "IPT_fn_ulNumberOfEntryAction",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00505460": {
+  "name": "IPT_fn_szEntryActionNumber",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 45,
+  "status": "EXACT"
+ },
  "00505490": {
   "name": "IPT_fn_vActivateAllEntryElements",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "005054c0": {
+  "name": "IPT_fn_vDesactivateAllEntryElements",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 44,
   "status": "EXACT"
@@ -8237,10 +8351,46 @@
   "len": 20,
   "status": "EXACT"
  },
+ "00505530": {
+  "name": "IPT_fn_bGetActivationFlagOfEntryElement",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 15,
+  "status": "EXACT"
+ },
  "00505540": {
   "name": "IPT_fn_hGetCommandHandle",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 74,
+  "status": "EXACT"
+ },
+ "00505590": {
+  "name": "IPT_fn_cGetValidAsciiKey",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "005055c0": {
+  "name": "IPT_fn_bIsMouseControlAvailable",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "005055d0": {
+  "name": "IPT_fn_bIsKeyboardControlAvailable",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "005055e0": {
+  "name": "IPT_fn_bIsPaddleControlAvailable",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "00505610": {
+  "name": "IPT_fn_bIsJoystickControlAvailable",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 40,
   "status": "EXACT"
  },
  "00505640": {
@@ -8279,6 +8429,18 @@
   "len": 90,
   "status": "EXACT"
  },
+ "00505ad0": {
+  "name": "IPT_fn_ulGetUniqueValueForHandle",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 174,
+  "status": "EXACT"
+ },
+ "00505b80": {
+  "name": "IPT_fn_vSetUniqueValueForHandle",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 197,
+  "status": "EXACT"
+ },
  "00505c50": {
   "name": "IPT_fn_hAllocKeyWord",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
@@ -8301,6 +8463,12 @@
   "name": "IPT_fn_ucScanForAnASCIIKey",
   "src": "Rayman3.exe/src/Ipt/ipt_main.c",
   "len": 58,
+  "status": "EXACT"
+ },
+ "00505d20": {
+  "name": "IPT_fn_ucGetLastKeyPressedForChat",
+  "src": "Rayman3.exe/src/Ipt/ipt_main.c",
+  "len": 99,
   "status": "EXACT"
  },
  "00505d90": {
@@ -8387,6 +8555,12 @@
   "len": 48,
   "status": "EXACT"
  },
+ "00505fe0": {
+  "name": "IPT_fn_vReadInput",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 337,
+  "status": "EXACT"
+ },
  "00506140": {
   "name": "IPT_fn_bIsJustValidated",
   "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
@@ -8411,6 +8585,18 @@
   "len": 24,
   "status": "EXACT"
  },
+ "005061c0": {
+  "name": "IPT_fn_lHowManyFrame",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "005061e0": {
+  "name": "IPT_fn_ulHowManyAbsoluteFrame",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 21,
+  "status": "EXACT"
+ },
  "00506200": {
   "name": "IPT_fn_xGetAnalogicValue",
   "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
@@ -8429,6 +8615,24 @@
   "len": 98,
   "status": "EXACT"
  },
+ "00506310": {
+  "name": "IPT_fn_bAtLeastOneActionIsValidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_anal.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00506360": {
+  "name": "IPT_fn_swGetKeyValue",
+  "src": "Rayman3.exe/src/Ipt/p5/ipt_scpt.c",
+  "len": 165,
+  "status": "EXACT"
+ },
+ "00506410": {
+  "name": "IPT_fn_szGetKeyName",
+  "src": "Rayman3.exe/src/Ipt/p5/ipt_scpt.c",
+  "len": 130,
+  "status": "EXACT"
+ },
  "005064a0": {
   "name": "IPT_fn_p_szGetKeyPointerOfName",
   "src": "Rayman3.exe/src/Ipt/p5/ipt_scpt.c",
@@ -8445,6 +8649,234 @@
   "name": "IPT_fn_bIsEntryActionValid",
   "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
   "len": 38,
+  "status": "EXACT"
+ },
+ "00506590": {
+  "name": "IPT_fn_bIsKeyWordValid",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 92,
+  "status": "EXACT"
+ },
+ "005065f0": {
+  "name": "IPT_fn_bIsKeyWordValid_And",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 57,
+  "status": "EXACT"
+ },
+ "00506630": {
+  "name": "IPT_fn_bIsKeyWordValid_Or",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 57,
+  "status": "EXACT"
+ },
+ "00506670": {
+  "name": "IPT_fn_bIsKeyWordValid_Not",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "00506690": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 91,
+  "status": "EXACT"
+ },
+ "005066f0": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyJustReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 91,
+  "status": "EXACT"
+ },
+ "00506750": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "005067b0": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "00506810": {
+  "name": "IPT_fn_bIsKeyWordValid_PadJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 304,
+  "status": "EXACT"
+ },
+ "00506940": {
+  "name": "IPT_fn_bIsKeyWordValid_PadJustReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 308,
+  "status": "EXACT"
+ },
+ "00506a80": {
+  "name": "IPT_fn_bIsKeyWordValid_PadPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 232,
+  "status": "EXACT"
+ },
+ "00506b70": {
+  "name": "IPT_fn_bIsKeyWordValid_PadReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 236,
+  "status": "EXACT"
+ },
+ "00506c60": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickAxeValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 464,
+  "status": "EXACT"
+ },
+ "00506e30": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickAngularValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 500,
+  "status": "EXACT"
+ },
+ "00507030": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickTrueNormValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 432,
+  "status": "EXACT"
+ },
+ "005071e0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 552,
+  "status": "EXACT"
+ },
+ "00507410": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 155,
+  "status": "EXACT"
+ },
+ "005074b0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickJustReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 155,
+  "status": "EXACT"
+ },
+ "00507550": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 136,
+  "status": "EXACT"
+ },
+ "005075e0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 136,
+  "status": "EXACT"
+ },
+ "00507670": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 304,
+  "status": "EXACT"
+ },
+ "005077a0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 308,
+  "status": "EXACT"
+ },
+ "005078e0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 248,
+  "status": "EXACT"
+ },
+ "005079e0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 248,
+  "status": "EXACT"
+ },
+ "00507ae0": {
+  "name": "IPT_fn_bIsKeyWordValid_ActionJustValidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "00507b10": {
+  "name": "IPT_fn_bIsKeyWordValid_ActionValidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "00507b40": {
+  "name": "IPT_fn_bIsKeyWordValid_ActionJustInvalidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "00507b70": {
+  "name": "IPT_fn_bIsKeyWordValid_ActionInvalidated",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "00507ba0": {
+  "name": "IPT_fn_bIsKeyWordValid_Sequence",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "00507be0": {
+  "name": "IPT_fn_bIsKeyWordValid_SequenceKey",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 113,
+  "status": "EXACT"
+ },
+ "00507c60": {
+  "name": "IPT_fn_bIsKeyWordValid_SequenceKeyEnd",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 113,
+  "status": "EXACT"
+ },
+ "00507ce0": {
+  "name": "IPT_fn_bIsKeyWordValid_SequencePad",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "00507d60": {
+  "name": "IPT_fn_bIsKeyWordValid_SequencePadEnd",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "00507de0": {
+  "name": "IPT_fn_bIsKeyWordValid_MouseAxeValue",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 211,
+  "status": "EXACT"
+ },
+ "00507ec0": {
+  "name": "IPT_fn_bIsKeyWordValid_MouseAxePosition",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 161,
+  "status": "EXACT"
+ },
+ "00507f70": {
+  "name": "IPT_fn_bIsKeyWordValid_MouseJustPressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "00507f90": {
+  "name": "IPT_fn_bIsKeyWordValid_MouseJustReleased",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 380,
+  "status": "EXACT"
+ },
+ "00508110": {
+  "name": "IPT_fn_bIsKeyWordValid_MousePressed",
+  "src": "Rayman3.exe/src/Ipt/ipt_kwan.c",
+  "len": 232,
   "status": "EXACT"
  },
  "00508200": {
@@ -8669,10 +9101,70 @@
   "len": 43,
   "status": "EXACT"
  },
+ "005089e0": {
+  "name": "IPT_fn_cReadCommand",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 522,
+  "status": "EXACT"
+ },
  "00508bf0": {
   "name": "IPT_fn_vInitCommandLines",
   "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
   "len": 64,
+  "status": "EXACT"
+ },
+ "00508c30": {
+  "name": "IPT_fn_vClearCommandLines",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "00508c50": {
+  "name": "IPT_fn_vInitCommandClearLines",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "00508c60": {
+  "name": "IPT_fn_vInitCommandLinesSwapper",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "00508c70": {
+  "name": "IPT_fn_szGetInternalCommandLine",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00508c80": {
+  "name": "IPT_fn_szGetCommandLine",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00508c90": {
+  "name": "IPT_fn_vDecomposeCommandLine",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 281,
+  "status": "EXACT"
+ },
+ "00508db0": {
+  "name": "IPT_fn_bIsCommandValid",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00508dd0": {
+  "name": "IPT_fn_szCommandLineAction",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00508de0": {
+  "name": "IPT_fn_szCommandLineAllParameters",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
   "status": "EXACT"
  },
  "00508df0": {
@@ -8681,10 +9173,28 @@
   "len": 31,
   "status": "EXACT"
  },
+ "00508e10": {
+  "name": "IPT_fn_szCommandLineParameter",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "00508e30": {
+  "name": "IPT_fn_ucCommandLineNumberOfParameters",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00508e40": {
   "name": "IPT_fn_vCleanString",
   "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
   "len": 180,
+  "status": "EXACT"
+ },
+ "00508f00": {
+  "name": "IPT_fn_cSearchCommandInCommandList",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 164,
   "status": "EXACT"
  },
  "00508fb0": {
@@ -8711,16 +9221,40 @@
   "len": 164,
   "status": "EXACT"
  },
+ "005091f0": {
+  "name": "IPT_fn_ulGetNumberOfCommand",
+  "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00509200": {
   "name": "IPT_fn_vGetCommandeSyntaxe",
   "src": "Rayman3.exe/src/Ipt/IPT_Cmd.c",
   "len": 56,
   "status": "EXACT"
  },
+ "00509240": {
+  "name": "IPT_fn_ulSizeOfHistoric",
+  "src": "Rayman3.exe/src/Ipt/ipt_hist.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "00509250": {
   "name": "IPT_fn_bIsEmptyHistoricElement",
   "src": "Rayman3.exe/src/Ipt/ipt_hist.c",
   "len": 29,
+  "status": "EXACT"
+ },
+ "00509270": {
+  "name": "IPT_fn_bIsKeyboardHistoricElement",
+  "src": "Rayman3.exe/src/Ipt/ipt_hist.c",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "00509290": {
+  "name": "IPT_fn_bIsPadHistoricElement",
+  "src": "Rayman3.exe/src/Ipt/ipt_hist.c",
+  "len": 34,
   "status": "EXACT"
  },
  "0050a9e0": {
@@ -9209,6 +9743,12 @@
   "len": 48,
   "status": "EXACT"
  },
+ "0051bf40": {
+  "name": "HIE_fn_vSendCharacterModulesToViewPort",
+  "src": "Rayman3.exe/src/SPO/HieDraw.c",
+  "len": 221,
+  "status": "EXACT"
+ },
  "0051cae0": {
   "name": "HIE_fn_bFindMirrorInHierarchy",
   "src": "Rayman3.exe/src/SPO/HieDraw.c",
@@ -9491,6 +10031,18 @@
   "len": 6,
   "status": "EXACT"
  },
+ "0055a930": {
+  "name": "FUN_0055a930",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 170,
+  "status": "EXACT"
+ },
+ "0055aad0": {
+  "name": "fn_vComputeTempDataPath",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_File.c",
+  "len": 87,
+  "status": "EXACT"
+ },
  "0055ab30": {
   "name": "FIL_fn_vFirstInit",
   "src": "Rayman3.exe/src/fmn/filemng.c",
@@ -9581,10 +10133,34 @@
   "len": 3,
   "status": "EXACT"
  },
+ "00583fc0": {
+  "name": "INO_fn_vUpdateLastError",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 49,
+  "status": "EXACT"
+ },
+ "00584000": {
+  "name": "FUN_00584000",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "00584060": {
+  "name": "FUN_00584060",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 73,
+  "status": "EXACT"
+ },
  "005840b0": {
   "name": "INO_PC_bIsInited",
   "src": "Rayman3.exe/src/Ino/INO.c",
   "len": 29,
+  "status": "EXACT"
+ },
+ "005840d0": {
+  "name": "INO_fn_wInit",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 232,
   "status": "EXACT"
  },
  "005841c0": {
@@ -9617,6 +10193,12 @@
   "len": 26,
   "status": "EXACT"
  },
+ "005844c0": {
+  "name": "INO_fn_wReadAllDevices",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 149,
+  "status": "EXACT"
+ },
  "00584560": {
   "name": "INO_fn_wActivateDevice",
   "src": "Rayman3.exe/src/Ino/INO.c",
@@ -9629,10 +10211,166 @@
   "len": 50,
   "status": "EXACT"
  },
+ "005846e0": {
+  "name": "INO_PC_bInitDirectInput",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 161,
+  "status": "EXACT"
+ },
+ "00584790": {
+  "name": "INO_PC_wAssignDeviceSlot",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "005848c0": {
+  "name": "INO_PC_wReleaseDeviceSlot",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 86,
+  "status": "EXACT"
+ },
+ "00584920": {
+  "name": "INO_PC_fn_vReleaseDirectInput",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 80,
+  "status": "EXACT"
+ },
+ "00584970": {
+  "name": "INO_fn_wGetNbDevices",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "005849e0": {
+  "name": "INO_PC_wAcquireDeviceAndGetCaps",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 483,
+  "status": "EXACT"
+ },
+ "00584bd0": {
+  "name": "INO_PC_wRefreshDeviceCaps",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 143,
+  "status": "EXACT"
+ },
+ "00584c60": {
+  "name": "FUN_00584c60",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 87,
+  "status": "EXACT"
+ },
+ "00584cc0": {
+  "name": "INO_fn_cPreCreateConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 1105,
+  "status": "EXACT"
+ },
+ "00585120": {
+  "name": "INO_fn_vDeletePreCreatedConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 147,
+  "status": "EXACT"
+ },
+ "005851c0": {
+  "name": "INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 125,
+  "status": "EXACT"
+ },
+ "00585240": {
+  "name": "INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 71,
+  "status": "EXACT"
+ },
+ "00585290": {
+  "name": "INO_fn_vStartPreCreatedFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "00585310": {
+  "name": "INO_fn_vStopPreCreatedFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 123,
+  "status": "EXACT"
+ },
+ "00585390": {
+  "name": "INO_fn_cCreateAndLaunchConstantFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 1195,
+  "status": "EXACT"
+ },
+ "00585840": {
+  "name": "INO_fn_vStopFFBEffect",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 165,
+  "status": "EXACT"
+ },
  "005858f0": {
   "name": "INO_fn_vStopAllFFBEffectForDevice",
   "src": "Rayman3.exe/src/Ino/INO.c",
   "len": 61,
+  "status": "EXACT"
+ },
+ "00585930": {
+  "name": "INO_fn_vStopAllFFBEffectForAllDevice",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 56,
+  "status": "EXACT"
+ },
+ "00585970": {
+  "name": "INO_fn_cStopFFBEffectWithFade",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 193,
+  "status": "EXACT"
+ },
+ "00585a40": {
+  "name": "INO_fn_vPauseAllFFBEffectForAllDevice",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 78,
+  "status": "EXACT"
+ },
+ "00585a90": {
+  "name": "INO_fn_vResumeAllFFBEffectForAllDevice",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "00585ae0": {
+  "name": "INO_fn_vForceFeedBackRunTime",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 124,
+  "status": "EXACT"
+ },
+ "00585b60": {
+  "name": "INO_PC_hCreateMouseDevice",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "00585c40": {
+  "name": "INO_PC_wSetupMouseDI",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 392,
+  "status": "EXACT"
+ },
+ "00585e40": {
+  "name": "INO_PC_wReadMouseDemo",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 355,
+  "status": "EXACT"
+ },
+ "00585fb0": {
+  "name": "INO_PC_wReadMouseDI",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 702,
+  "status": "EXACT"
+ },
+ "00586270": {
+  "name": "INO_PC_fn_vAccumulateMouseAxes",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 326,
   "status": "EXACT"
  },
  "005863c0": {
@@ -9653,10 +10391,28 @@
   "len": 36,
   "status": "EXACT"
  },
+ "005864a0": {
+  "name": "FUN_005864a0",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 52,
+  "status": "EXACT"
+ },
+ "005864e0": {
+  "name": "INO_PC_wTranslateScanCodeToAscii",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 341,
+  "status": "EXACT"
+ },
  "00586640": {
   "name": "INO_fn_wAddActiveKey",
   "src": "Rayman3.exe/src/Ino/INO.c",
   "len": 85,
+  "status": "EXACT"
+ },
+ "005866a0": {
+  "name": "INO_PC_wSetupKeyboardDI",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 504,
   "status": "EXACT"
  },
  "005868e0": {
@@ -9665,10 +10421,28 @@
   "len": 56,
   "status": "EXACT"
  },
+ "00586920": {
+  "name": "INO_fn_wReadKeyboard",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 352,
+  "status": "EXACT"
+ },
  "00586a80": {
   "name": "INO_PC_fn_wReadKeyboardFrame",
   "src": "Rayman3.exe/src/Ino/INO.c",
   "len": 520,
+  "status": "EXACT"
+ },
+ "00586ec0": {
+  "name": "INO_PC_wReadJoystickDemo",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 674,
+  "status": "EXACT"
+ },
+ "00587170": {
+  "name": "INO_PC_wReadJoystickDI",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 506,
   "status": "EXACT"
  },
  "00587370": {
@@ -10065,6 +10839,12 @@
   "name": "COL_fn_bGetSurfaceInGeometricObject",
   "src": "Rayman3.exe/src/COL/CollGOUt.c",
   "len": 55,
+  "status": "EXACT"
+ },
+ "00593a70": {
+  "name": "COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj",
+  "src": "Rayman3.exe/src/COL/CollGO.c",
+  "len": 174,
   "status": "EXACT"
  },
  "00593b20": {

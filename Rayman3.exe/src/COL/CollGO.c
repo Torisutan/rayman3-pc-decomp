@@ -2,7 +2,49 @@
 #include "GEO.h"
 #include <stddef.h>
 
-void __cdecl COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(struct COL_tdstGVForCollision_ *p_stGV);
+#define COL_C_ulDynamicEdgWithStaticEdg 0x00000100
+#define COL_C_ulDynamicEdgWithStaticElt 0x00000600
+#define COL_C_ulDynamicEltWithStaticEdg 0x00001800
+#define COL_C_ulDynamicEltWithStaticPts 0x000000F0
+ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
+void POS_fn_vInvertMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource );
+void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
+void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
+MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
+
+void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(struct COL_tdstGVForCollision_ *p_stGV)
+{
+
+    POS_fn_vSetIdentityMatrix(&p_stGV->stInvMatrix);
+    POS_fn_vSetIdentityMatrix(&p_stGV->stD2ST0TransformMatrix);
+    POS_fn_vSetIdentityMatrix(&p_stGV->stD2ST1TransformMatrix);
+    POS_fn_vSetIdentityMatrix(&p_stGV->stS2DT0TransformMatrix);
+    POS_fn_vSetIdentityMatrix(&p_stGV->stS2DT1TransformMatrix);
+
+    POS_fn_vInvertMatrix(&p_stGV->stInvMatrix, p_stGV->p_stStaticGeomObjMatrix);
+    POS_fn_vMulMatrixMatrix(&p_stGV->stD2ST0TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT0DynamicGeomObjMatrix);
+    POS_fn_vMulMatrixMatrix(&p_stGV->stD2ST1TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT1DynamicGeomObjMatrix);
+
+    if (!COL_fn_bGetSurfaceInGeometricObject(p_stGV->p_stDynamicColObj))
+    {
+        p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEltWithStaticPts;
+        p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEdgWithStaticEdg;
+        p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEdgWithStaticElt;
+        p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEltWithStaticEdg;
+        p_stGV->ulSelectedCollisionCases &= ~COL_C_ulDynamicEltWithStaticElt;
+    }
+
+    p_stGV->p_stOctree = p_stGV->p_stStaticColObj->p_stOctree;
+
+    if (p_stGV->bStaticGeomObjHasNoTransformationMatrix)
+    {
+        p_stGV->xStaticScale = MTH_C_ONE;
+    }
+    else
+    {
+        p_stGV->xStaticScale = POS_fn_xGetMaxScale(p_stGV->p_stStaticGeomObjMatrix);
+    }
+}
 
 void __cdecl COL_fn_vComputeCollisionStaticGeomObjWithStaticGeomObj(struct COL_tdstGVForCollision_ *p_stGV)
 {

@@ -112,6 +112,33 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
         Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
 }
 
+void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_stModel)
+{
+    struct HIE_tdstSuperObject_* hPerso;
+    unsigned char ucPos;
+    struct HIE_tdstSuperObject_** p_hSupObjElt;
+    unsigned char ucI;
+    unsigned char ucJ;
+
+    ucPos = 0;
+    ucJ = 0;
+    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_stList->ucNbElt, 1);
+    hPerso = fn_p_stGetPersoInList(p_stList, 0);
+    while (hPerso != NULL)
+    {
+        if ((hPerso->hLinkedObject.p_stCharacter->h_Brain != NULL) && (hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel == _p_stModel))
+            p_hSupObjElt[ucJ++] = hPerso;
+        ucPos++;
+        hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+    }
+
+    p_stList->ucNbElt = 0;
+    for (ucI = 0; ucI < ucJ; ucI++)
+        fn_vPutInList(p_stList, p_hSupObjElt[ucI]);
+
+    HMU_fn_vFree((void**)&p_hSupObjElt, 1);
+}
+
 unsigned char fn_ucAtLeastOnePersoInZdd(struct HIE_tdstSuperObject_* p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {
     unsigned short uwNbDetectedPerso;

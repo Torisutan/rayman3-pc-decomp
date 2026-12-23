@@ -29,6 +29,8 @@ static unsigned int gs_hRandomHandleForTFMT;
 
 struct tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter;
 
+void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue);
+
 __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, float _xScreenWidth)
 {
     OffsetObjectTable = 0;
@@ -64,6 +66,22 @@ __inline void TFMT_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, tdu
 }
 
 __inline struct tdstFamilyList_* fn_h3dDataGetFamily(struct tdst3dData_* h_3dData) { return h_3dData->h_Family; }
+
+void __cdecl TFMT_vSetDefaultValuesCharacter(
+    MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
+{
+	g_stDefaultValuesForCharacter.m_xCharWidth  = MTH_C_ZERO ;
+	if ( MTH_M_bGreaterEqual(_xLineHeight, MTH_C_ZERO) )
+	{
+		g_stDefaultValuesForCharacter.m_xLineHeight = _xLineHeight;
+
+	}
+	if ( MTH_M_bGreaterEqual(_xCharZoom, MTH_C_ZERO) )
+	{
+		g_stDefaultValuesForCharacter.m_xCharZoom   = _xCharZoom;
+	}
+    TFMT_vInitScapingTable(_xCharWidth);
+}
 
 void __cdecl TFMT_vInitFormatterStatus(struct stTfmtStatus_ *_p_stStatus,
                                        struct HIE_tdstSuperObject_ *_hSuperObjPerso,
@@ -195,20 +213,4 @@ struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)
 {
 
     return *(struct tdstAnim3d_**)h_State;
-}
-
-void __cdecl TFMT_vSetDefaultValuesCharacter(
-    MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
-{
-	g_stDefaultValuesForCharacter.m_xCharWidth  = MTH_C_ZERO ;
-	if ( MTH_M_bGreaterEqual(_xLineHeight, MTH_C_ZERO) )
-	{
-		g_stDefaultValuesForCharacter.m_xLineHeight = _xLineHeight;
-
-	}
-	if ( MTH_M_bGreaterEqual(_xCharZoom, MTH_C_ZERO) )
-	{
-		g_stDefaultValuesForCharacter.m_xCharZoom   = _xCharZoom;
-	}
-    TFMT_vInitScapingTable(_xCharWidth);
 }
