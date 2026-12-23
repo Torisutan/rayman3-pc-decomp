@@ -92,21 +92,28 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
 
 struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    *(int *)p_stValue = 0;
+    p_stValue->uDummy.uParam.lValue = 0;
     p_stValue->eType = 6;
     return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    *(int *)p_stValue = 0;
+    p_stValue->uDummy.uParam.lValue = 0;
     p_stValue->eType = 6;
     return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    *(int *)p_stValue = 0;
+    p_stValue->uDummy.uParam.lValue = 0;
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.lValue = 0;
     p_stValue->eType = 6;
     return p_stTree;
 }
@@ -270,6 +277,18 @@ struct tdstNodeInterpret_* fn_p_stMathFunctionInt(struct HIE_tdstSuperObject_* p
         return p_stTree;
     }
     p_stValue->uDummy.uParam.lValue = lFirstValue; p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMathAbsoluteValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    float xValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    xValue = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+    xValue = MTH_M_xAbs(xValue);
+    p_stValue->uDummy.uParam.xValue = xValue;
+    p_stValue->eType = E_vt_Float;
     return p_stTree;
 }
 
@@ -855,13 +874,6 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperO
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    *(int *)p_stValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
 struct tdstNodeInterpret_* fn_p_stIsMcValid(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
@@ -870,7 +882,7 @@ struct tdstNodeInterpret_* fn_p_stIsMcValid(struct HIE_tdstSuperObject_* p_Super
 struct tdstNodeInterpret_* fn_p_st_FormatMC(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    *(int *)p_stValue = 0;
+    p_stValue->uDummy.uParam.lValue = 0;
     p_stValue->eType = 6;
     return p_stTree;
 }
@@ -898,7 +910,7 @@ struct tdstNodeInterpret_* fn_p_st_AGO_GetHandle(struct HIE_tdstSuperObject_* p_
 {
     int iHandle;
     iHandle = AGO3_dwGetLastHandle();
-    *(int *)p_stValue = iHandle;
+    p_stValue->uDummy.uParam.lValue = iHandle;
     p_stValue->eType = 6;
     return p_stTree;
 }

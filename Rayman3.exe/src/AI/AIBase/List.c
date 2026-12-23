@@ -166,6 +166,31 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
         Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
 }
 
+void fn_vSortListByFamily(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
+{
+    unsigned char ucI;
+    unsigned char ucJ;
+    struct HIE_tdstSuperObject_** p_hSupObjElt;
+    struct HIE_tdstSuperObject_* hSupObjElt;
+
+    ucJ = 0;
+    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+    for (ucI = 0; ucI < p_List->ucNbElt; ucI++)
+    {
+        hSupObjElt = p_List->p_hTabElt[ucI];
+        if (hSupObjElt->hLinkedObject.p_stCharacter->h_3dData->h_Family == hFamily)
+            p_hSupObjElt[ucJ++] = hSupObjElt;
+    }
+
+    p_List->ucNbElt = 0;
+    for (ucI = 0; ucI < ucJ; ucI++)
+    {
+        fn_vPutInList(p_List, p_hSupObjElt[ucI]);
+    }
+
+    HMU_fn_vFree((void**)&p_hSupObjElt, 1);
+}
+
 void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_stModel)
 {
     struct HIE_tdstSuperObject_* hPerso;

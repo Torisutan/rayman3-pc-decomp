@@ -140,6 +140,53 @@ char CAM_fn_cFindCorrectPosWithDir
 	}
 }
 
+float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct MTH3D_tdstVector_* _pst_Dir)
+{
+    struct tdstInternalStructurCineinfo_ st_Temp;
+    struct tdstInternalStructurCineinfo_* pst_Memo;
+    float x_P3;
+    float x_P2;
+    float x_P1;
+    float x_Pound;
+    struct MTH3D_tdstVector_ stPos;
+
+    MTH3D_M_vAddVector(&stPos, &_pst_Struct->stTargetedPersoPos, _pst_Dir);
+
+    pst_Memo = _pst_Struct->hCineinfoWork;
+
+    st_Temp.hSuperObjectTargeted = _pst_Struct->hCineinfoWork->hSuperObjectTargeted;
+    st_Temp.hSecondSuperObjectTargeted = _pst_Struct->hCineinfoWork->hSecondSuperObjectTargeted;
+    st_Temp.cChannel = _pst_Struct->hCineinfoWork->cChannel;
+
+    _pst_Struct->hCineinfoWork = &st_Temp;
+    CAM_fn_vComputeCineinfoWorkForAPosition(_pst_Struct, &stPos);
+    _pst_Struct->hCineinfoWork = pst_Memo;
+
+    x_P1 = (gst_Ideal.xAngleAlpha > 3.1415927f) ? 6.2831855f - gst_Ideal.xAngleAlpha : gst_Ideal.xAngleAlpha;
+    x_P2 = (st_Temp.xAngleAlpha > 3.1415927f) ? 6.2831855f - st_Temp.xAngleAlpha : st_Temp.xAngleAlpha;
+    x_P1 = MTH_M_xAbs(x_P1 - x_P2);
+
+    x_P1 = 0.01f * (float)CAM_M_lRound(100.0f * x_P1);
+
+    x_P2 = (gst_Ideal.xAngleTheta > 3.1415927f) ? 6.2831855f - gst_Ideal.xAngleTheta : gst_Ideal.xAngleTheta;
+    x_P3 = (st_Temp.xAngleTheta > 3.1415927f) ? st_Temp.xAngleTheta - 6.2831855f : st_Temp.xAngleTheta;
+    x_P2 = MTH_M_xAbs(x_P2 - x_P3);
+
+    x_P2 = (float)CAM_M_lRound(100.0f * x_P2);
+
+    x_P2 = 0.1f * x_P2;
+
+    x_P3 = MTH_M_xAbs(gst_Ideal.xDistMin - st_Temp.xDistMin);
+
+    x_P3 = (float)CAM_M_lRound(100.0f * x_P3);
+    x_P3 = 0.01f * x_P3;
+
+    x_Pound = x_P1 + x_P2;
+    x_Pound += 0.1f * x_P3;
+
+    return x_Pound;
+}
+
 int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
 {
     float xPound1;

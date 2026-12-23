@@ -168,3 +168,13 @@ void CINE_SendRequestsBeginSounds(struct CINE_tdstCineActor_* hElement)
         }
     }
 }
+
+struct CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
+{
+    int iIndex;
+    struct CINE_tdstCine_* hCine;
+    hCine = g_stEngineStructure.stCineManager->hCineList.hFirstElementDyn;
+    for (iIndex = 0; iIndex < iPos; iIndex++)
+        hCine = hCine->hNextBrotherDyn;
+    return hCine;
+}

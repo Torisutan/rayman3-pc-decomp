@@ -280,6 +280,34 @@ __inline void LNK_vDisplaySegment(struct LinkActorType_* p_link, unsigned char a
     else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
 
+struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    agoType = stValue.uDummy.uParam.lValue;
+    if (stValue.uDummy.uParam.lValue < 0) agoType = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    agoXParam = stValue.uDummy.uParam.xValue;
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct LinkActorType_* p_link;
+    unsigned short uwNb;
+    enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    uwNb = p_link ? p_link->ui_CutPointNb : 0;
+    p_stValue->uDummy.uParam.ulValue = uwNb;
+    p_stValue->eType = (enum tdeVariableType_)6;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct LinkActorType_* p_link;

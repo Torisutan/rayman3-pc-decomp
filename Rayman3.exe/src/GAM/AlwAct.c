@@ -91,3 +91,10 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
     for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
         hCharNode->bDynamicAlwaysActive = 1;
 }
+
+void fn_vReInitAllMiscFlagForAlwaysActiveState(void)
+{
+    struct tdstAlwaysActiveCharacter_* hCharNode;
+    for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
+        hCharNode->hAlwActSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= 0x40;
+}

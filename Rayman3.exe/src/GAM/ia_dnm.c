@@ -114,6 +114,42 @@ void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObj
     }
 }
 
+void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj)
+{
+    struct AI_tdstAIModel_* p_stAIModel;
+    struct tdstBrain_* h_Brain;
+    struct AI_tdstMind_* p_stMind;
+
+    fn_v3dDataUpdateBrainCounter(p_stSuperObj);
+    if (fn_b3dDataCanComputeBrain(p_stSuperObj))
+    {
+        if ((h_Brain = p_stSuperObj->hLinkedObject.p_stCharacter->h_Brain) != NULL)
+        {
+            if ((p_stMind = h_Brain->p_stMind) != NULL)
+            {
+                if (h_Brain->bActiveDuringTransition || !fn_bIsTransitionInProgress())
+                {
+                    if (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL) p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter++;
+                    gcGlobAleat = (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL ? p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter : 0) & 0xffff;
+                    fn_vInitDistanceWaypoint();
+                    fn_vInitDistanceAct();
+                    fn_vInitRecherchePerso();
+                    if (!fn_bDoReflexPerso(p_stSuperObj))
+                    {
+                        if ((h_Brain = p_stSuperObj->hLinkedObject.p_stCharacter->h_Brain) != NULL)
+                        {
+                            if ((p_stMind = h_Brain->p_stMind) != NULL)
+                            {
+                                fn_bDoIntelligencePerso(p_stSuperObj);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_stSuperObj)
 {
     struct tdstDynam_* h_Dynam;

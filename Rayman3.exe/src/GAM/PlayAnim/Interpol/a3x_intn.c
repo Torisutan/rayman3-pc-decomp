@@ -27,6 +27,11 @@ __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
+struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d)
+{
+    return _p_stAnim3d->d_stAnimEvent;
+}
+
 void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;

@@ -23,13 +23,6 @@ __inline unsigned char MEC_fn_bMaterialIsSolid(struct GMT_tdstGameMaterial_* hMa
     return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & 0x1F88) != 0.0f);
 }
 
-__inline float MTH_M_xAbs(float _xA)
-{
-    float _xResult;
-    _xResult = (float)fabs((double)(_xA));
-    return _xResult;
-}
-
 __inline unsigned char MEC_fn_bObstacleNotDeleted(struct DNM_stMecObstacle* p_stObstacle) { return p_stObstacle->m_xCollidedEntity != 99; }
 
 static __inline void MEC_vCopyVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s) { MTH3D_M_vCopyVector((_d), (_s)); }

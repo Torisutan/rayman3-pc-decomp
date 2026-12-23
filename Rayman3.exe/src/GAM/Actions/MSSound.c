@@ -21,10 +21,10 @@
 #include "SND.h"
 
 void SND_CALL SND_fn_vGetDefaultRollOff(struct _RollOffParam* rolloff);
-struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void);
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 
+struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void);
 void __cdecl fn_vMSSoundInitValueSAI(struct tdstMSSound_* h_MSSound);
 
 void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)

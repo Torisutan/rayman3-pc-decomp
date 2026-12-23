@@ -126,15 +126,13 @@ struct CAM_Shooter_ {
     unsigned char iMode;
     struct MTH3D_tdstVector_ vCeilingCollisionPoint;
 
-    __int64 iOldInputAxisZ;
+    int iOldInputAxisZ;
     unsigned int m_ulOldButtons;
     unsigned int m_ulJustPressedButtons;
-    __int64 llUnknown2A0;
-    unsigned char _unknown_04[8];
+    int llUnknown2A0;
     struct GMT_tdstGameMaterial_* hWaterGMT;
     float xViewFinderWidth_2;
     float xViewFinderHeight_2;
-    unsigned char _unknown_03[4];
 };
 
 struct CAM_Shooter_CV_ {
@@ -641,6 +639,64 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
     pcs->bFastAlign = 1;
 }
 
+struct tdstNodeInterpret_* fn_p_BackMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct CAM_Shooter_* pcs;
+
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    p_stValue->uDummy.uParam.lValue = (long)fn_BackMode(pcs);
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_MarioMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct CAM_Shooter_* pcs;
+
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    p_stValue->uDummy.uParam.lValue = fn_MarioMode(pcs);
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct CAM_Shooter_* pcs;
+
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    p_stValue->uDummy.uParam.lValue = fn_StrafeLockMode(pcs);
+    p_stValue->eType = 6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_GetMainActorComports(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstGetSetParam_ stValue;
+    struct CAM_Shooter_* pcs;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Wait = stValue.uDummy.uParam.pComport;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Run = stValue.uDummy.uParam.pComport;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Hang = stValue.uDummy.uParam.pComport;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Climb = stValue.uDummy.uParam.pComport;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Reborn = stValue.uDummy.uParam.pComport;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pcs->pMAComport_Fall = stValue.uDummy.uParam.pComport;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -650,6 +706,72 @@ struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     stCamShooter_CV.hVMTViewFinder_red = (struct GLI_tdstMaterial_*)stValue.uDummy.uParam.ulValue;
 
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_AddMainActor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct CAM_Shooter_* pcs;
+    struct HIE_tdstSuperObject_* pMainActor;
+    struct tdstGetSetParam_ stValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pMainActor = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    hCineInfo = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    if (fn_bIsValidObject(pMainActor) && pcs->iNumberOfMainActors < 4)
+    {
+        pcs->apMainActors[pcs->iNumberOfMainActors++] = pMainActor;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_RemoveMainActor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* pMainActor;
+    int bFound;
+    int k;
+    struct CAM_Shooter_* pcs;
+    struct tdstGetSetParam_ stValue;
+    struct tdstEngineObject_* p_stEngObj;
+
+    bFound = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    p_stEngObj = stValue.uDummy.uParam.p_stEngObjValue;
+    pMainActor = fn_h_StandardGameGetSuperObject(p_stEngObj->h_StandardGame);
+    hCineInfo = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    for (k = 0; k < pcs->iNumberOfMainActors; k++)
+    {
+        if (pcs->apMainActors[k] == pMainActor)
+            bFound = 1;
+        if (bFound && k < 3)
+            pcs->apMainActors[k] = pcs->apMainActors[k + 1];
+        pcs->apSkins[k] = pcs->apSkins[k + 1];
+    }
+    if (bFound)
+        pcs->iNumberOfMainActors--;
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_SetSkin(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* pSkin;
+    int iSkinIndex;
+    struct CAM_Shooter_* pcs;
+    struct tdstGetSetParam_ stValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    pSkin = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    iSkinIndex = stValue.uDummy.uParam.ulValue;
+    hCineInfo = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo;
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    if (fn_bIsValidObject(pSkin) && iSkinIndex < pcs->iNumberOfMainActors && iSkinIndex >= 0)
+    {
+        pcs->apSkins[iSkinIndex] = pSkin;
+    }
     return p_stTree;
 }
 

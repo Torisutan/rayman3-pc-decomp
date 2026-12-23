@@ -370,6 +370,25 @@ void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)
     ComputePixelWidthAndHeightOfString((unsigned char*)_szText, W, H);
 }
 
+void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z)
+{
+    struct _JFFTXT_* p;
+    struct _JFFTXT_ DummyString;
+    p = &DummyString;
+    if (String) {
+        p->pString = (int)String;
+        p->ucTransparency = 255;
+        p->a3_Pos[0] = x;
+        p->a3_Pos[1] = y;
+        p->a3_Pos[2] = z;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->bOther = 0;
+        g_GLI_bForceAAAColor = 0;
+        TXT_g_GettingExtents = 0;
+        TXT_vDrawString(stVpt, p);
+    }
+}
+
 void fn_vInitFont(void)
 {
     g_NbFont = 0;

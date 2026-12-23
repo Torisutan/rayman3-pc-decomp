@@ -56,9 +56,101 @@ static __inline unsigned char __fastcall MTH_M_bEqualZeroAsm( float A)
         adc al,0
     }
 }
+
+static __inline unsigned char __fastcall MTH_M_bDifferentZeroAsm( float A)
+{
+    __asm
+    {
+        mov ecx,A
+        mov al,1
+        and ecx,0x7FFFFFFF
+        cmp ecx,1
+        sbb al,0
+    }
+}
+
+static __inline unsigned char __fastcall MTH_M_bGreaterZeroAsm( float A)
+{
+    __asm
+    {
+        mov ecx,A
+        mov al,0
+        sub ecx,1
+        cmp ecx,0x7fffffff
+        adc al,0
+    }
+}
+
+static __inline unsigned char __fastcall MTH_M_bLessEqualZeroAsm( float A)
+{
+    __asm
+    {
+        mov ecx,A
+        mov al,1
+        sub ecx,1
+        cmp ecx,0x7fffffff
+        sbb al,0
+    }
+}
+
+static __inline unsigned char __fastcall MTH_M_bLessZeroAsm( float A)
+{
+    __asm
+    {
+        mov al,1
+        cmp A,0x80000001
+        sbb al,0
+    }
+}
+
+static __inline unsigned char __fastcall MTH_M_bGreaterEqualZeroAsm( float A)
+{
+    __asm
+    {
+        mov al,0
+        cmp A,0x80000001
+        adc al,0
+    }
+}
+
 #pragma warning( default : 4035 )
 
 #define MTH_M_bEqualZero(a) (MTH_M_bEqualZeroAsm(a))
+#define MTH_M_bDifferentZero(a) (MTH_M_bDifferentZeroAsm(a))
+#define MTH_M_bGreaterZero(a) (MTH_M_bGreaterZeroAsm(a))
+#define MTH_M_bLessEqualZero(a) (MTH_M_bLessEqualZeroAsm(a))
+#define MTH_M_bLessZero(a) (MTH_M_bLessZeroAsm(a))
+#define MTH_M_bGreaterEqualZero(a) (MTH_M_bGreaterEqualZeroAsm(a))
+
+__inline MTH_tdxReal MTH_M_xSign( MTH_tdxReal x)
+{
+    register long*  px=(long*)&x;
+    long            xSign;
+    if (((*px)&0x7FFFFFFF)==0) return MTH_C_ZERO;
+    else
+        {
+            xSign=*px;
+            xSign&=0x80000000;
+            xSign|=0x3f800000;
+            return  MTH_M_xInterpretLongAsFloat(xSign) ;
+        }
+}
+
+__inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
+{
+    register long*  px=(long*)&x;
+    long            xAbs;
+    xAbs=(*px)&0x7FFFFFFF;
+    return MTH_M_xInterpretLongAsFloat(xAbs);
+}
+
+__inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
+{
+    register long*  px=(long*)&x;
+    long            xNegAbs;
+    xNegAbs=(*px)|0x80000000;
+    return MTH_M_xInterpretLongAsFloat(xNegAbs);
+}
 
 #include <math.h>
 #define MTH_M_xATan(X) (float)atan(X)

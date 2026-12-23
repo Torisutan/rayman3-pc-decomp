@@ -328,3 +328,17 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 
     return (0);
 }
+
+short __stdcall TMR_fn_wWait(unsigned int ulTimeToWait)
+{
+
+    if (!TimerLibOk)
+    {
+        Erm_fn_v_UpdateLastError(1, g_ucTmrModuleId, 0, 2, -1, 255, 255, NULL);
+        return 0x7FFF;
+    }
+
+    fn_vTimerWait(ulTimeToWait);
+
+    return 0;
+}

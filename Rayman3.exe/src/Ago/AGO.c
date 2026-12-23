@@ -441,6 +441,57 @@ void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long 
         g_stTheBitmaps[Num].ucDestinationViewport = NumeroVp - 1;
 }
 
+void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
+{
+    int i;
+    float diffx;
+    float diffy;
+    float position;
+
+    AGO_g_b_DisplayingAGOs = 1;
+
+    GLI_vPrepareDisplayingAGOs(p_stVpt);
+
+    if (!fn_bIsEngineInPause() || !g_stEngineStructure.bEngineFrozen)
+    {
+        AGO_vDisplayIcones(p_stVpt);
+
+        for (i = 0; i < 40; i++)
+        {
+            if (g_TheGauges[i].Transparency > 0 && g_TheGauges[i].DestinationViewport == g_ucCurrentViewport)
+            {
+                diffx = g_TheGauges[i].Coords[2] - g_TheGauges[i].Coords[0];
+                diffy = g_TheGauges[i].Coords[3] - g_TheGauges[i].Coords[1];
+
+                if (diffx > diffy)
+                {
+                    position = g_TheGauges[i].Coords[0] + diffx * g_TheGauges[i].Position / 100.0f;
+                    GLI_vSetGlobalAlpha((float)g_TheGauges[i].Transparency);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], position, g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
+                    if (g_TheGauges[i].Position < 100.0f)
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, position, g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].EmptyMaterial);
+                }
+                else
+                {
+                    position = g_TheGauges[i].Coords[3] - diffy * g_TheGauges[i].Position / 100.0f;
+                    GLI_vSetGlobalAlpha((float)g_TheGauges[i].Transparency);
+                    GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], position, g_TheGauges[i].Coords[2], g_TheGauges[i].Coords[3], (void*)g_TheGauges[i].FullMaterial);
+                    if (g_TheGauges[i].Position < 100.0f)
+                        GLI_vDraw2DSpriteWithPercent(p_stVpt, g_TheGauges[i].Coords[0], g_TheGauges[i].Coords[1], g_TheGauges[i].Coords[2], position, (void*)g_TheGauges[i].EmptyMaterial);
+                }
+            }
+        }
+
+    }
+
+    TXT_vAffiche(p_stVpt, g_fTimeDifference);
+
+    AGO_g_b_DisplayingAGOs = 0;
+
+    if (g_ucCurrentViewport == 0xff)
+        ProcessOldMovieEffect();
+}
+
 void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     int i;

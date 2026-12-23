@@ -203,6 +203,13 @@ void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _l
     }
 }
 
+int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex)
+{
+    if ((_lIndex < 2) && (_lIndex >= 0))
+        return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex];
+    return 0;
+}
+
 void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue)
 {
     struct tdstEngineObject_* p_stObject;

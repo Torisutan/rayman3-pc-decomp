@@ -84,3 +84,9 @@ unsigned char fn_ucFrozenWait(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 
     return ucReturn;
 }
+
+void fn_vInitDistanceWaypoint(void)
+{
+    g_DistanceWaypointMin = 0.0f;
+    g_DistanceWaypointMax = 0.0f;
+}

@@ -514,6 +514,14 @@ struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    *p_lValue = (fn_ulStandardGameGetLastTrame(stParam.uDummy.uParam.p_stEngObjValue->h_StandardGame) == g_stEngineStructure.stEngineTimer.ulTrameNumber);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;

@@ -64,16 +64,6 @@ __inline float MTH_M_xSqrOpt( MTH_tdxReal xA )
     return (xA*xA);
 }
 
-__inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
-{
-    register long* px=(long*)&x;
-    long xAbs;
-
-    xAbs=(*px)&0x7FFFFFFF;
-
-    return MTH_M_xInterpretLongAsFloat(xAbs);
-}
-
 __inline float CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xResult, xSqr, xZ, xY, xX;

@@ -299,6 +299,12 @@
   "len": 45,
   "status": "EXACT"
  },
+ "00441cd0": {
+  "name": "TXT_vAfficheSimple",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 94,
+  "status": "EXACT"
+ },
  "00441e10": {
   "name": "fn_vInitFont",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -449,6 +455,12 @@
   "len": 7,
   "status": "EXACT"
  },
+ "004453f0": {
+  "name": "FUN_004453f0",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 46,
+  "status": "EXACT"
+ },
  "00445420": {
   "name": "GAM_fn_bIsEngineInFixMode",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -477,6 +489,18 @@
   "name": "GAM_fn_vSetEngineInTransitionMode",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 67,
+  "status": "EXACT"
+ },
+ "004454d0": {
+  "name": "GAM_fn_vPushAllocMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004454f0": {
+  "name": "GAM_fn_vPopAllocMode",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 27,
   "status": "EXACT"
  },
  "00445510": {
@@ -723,6 +747,12 @@
   "name": "fn_vDestroyAllHierarchy",
   "src": "Rayman3.exe/src/GAM/Objinit.c",
   "len": 158,
+  "status": "EXACT"
+ },
+ "00448990": {
+  "name": "fn_vRemoveWorldSectInfo",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 84,
   "status": "EXACT"
  },
  "00448bc0": {
@@ -1421,6 +1451,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "00453830": {
+  "name": "fn_vReInitAllMiscFlagForAlwaysActiveState",
+  "src": "Rayman3.exe/src/GAM/AlwAct.c",
+  "len": 39,
+  "status": "EXACT"
+ },
  "00453860": {
   "name": "fn_ulMicroSizeOf",
   "src": "Rayman3.exe/src/GAM/Actions/SectInfo.c",
@@ -2021,6 +2057,12 @@
   "len": 96,
   "status": "EXACT"
  },
+ "0045d6e0": {
+  "name": "fn_vMakeCharacterThink",
+  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "len": 158,
+  "status": "EXACT"
+ },
  "0045d780": {
   "name": "fn_vMakeCharacterMechanicallyReact",
   "src": "Rayman3.exe/src/GAM/ia_dnm.c",
@@ -2193,6 +2235,12 @@
   "name": "CINE_SendRequestsBeginSounds",
   "src": "Rayman3.exe/src/GAM/CineDef.c",
   "len": 197,
+  "status": "EXACT"
+ },
+ "0045f260": {
+  "name": "CINE_fn_hGetCineAtIndex",
+  "src": "Rayman3.exe/src/GAM/CineDef.c",
+  "len": 22,
   "status": "EXACT"
  },
  "0045f400": {
@@ -2709,6 +2757,12 @@
   "name": "fn_bMSLightGetPulse",
   "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00461380": {
+  "name": "fn_xComputeAngleOfPerso",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 93,
   "status": "EXACT"
  },
  "00461990": {
@@ -3293,6 +3347,12 @@
   "len": 32,
   "status": "EXACT"
  },
+ "004637e0": {
+  "name": "fn_lStandardGameGetCustomLongSO",
+  "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
+  "len": 31,
+  "status": "EXACT"
+ },
  "00463800": {
   "name": "fn_vStandardGameSetCustomLongSO",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
@@ -3315,6 +3375,12 @@
   "name": "fn_ucStdGameCheckValidity",
   "src": "Rayman3.exe/src/GAM/Actions/StdGame.c",
   "len": 16,
+  "status": "EXACT"
+ },
+ "00463920": {
+  "name": "fn_h_3dDataRealAlloc",
+  "src": "Rayman3.exe/src/GAM/Actions/3dData.c",
+  "len": 384,
   "status": "EXACT"
  },
  "00463aa0": {
@@ -3933,6 +3999,12 @@
   "name": "fn_vDesInitAllSubEvents",
   "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
   "len": 121,
+  "status": "EXACT"
+ },
+ "0046e640": {
+  "name": "fn_vPlayLastSubEventsBeforeRestart",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 148,
   "status": "EXACT"
  },
  "0046e760": {
@@ -5111,6 +5183,12 @@
   "len": 131,
   "status": "EXACT"
  },
+ "0049e310": {
+  "name": "AGO_vDisplayGAUGES",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 386,
+  "status": "EXACT"
+ },
  "0049e4a0": {
   "name": "AGO_fn_vDisplayBitmaps",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -5609,6 +5687,12 @@
   "len": 178,
   "status": "EXACT"
  },
+ "004b99c0": {
+  "name": "fn_p_stMusicMarkerSlotControlProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/AiProcSound.c",
+  "len": 106,
+  "status": "EXACT"
+ },
  "004b9af0": {
   "name": "fn_pstAllocMind",
   "src": "Rayman3.exe/src/AI/AIBase/AI_Proto.c",
@@ -5843,6 +5927,12 @@
   "len": 161,
   "status": "EXACT"
  },
+ "004ca350": {
+  "name": "fn_p_stTransparenceProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 476,
+  "status": "EXACT"
+ },
  "004ca530": {
   "name": "fn_p_stVisualMaterialProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -5871,6 +5961,12 @@
   "name": "fn_p_st_SinusEffect_SetRLIParams",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 145,
+  "status": "EXACT"
+ },
+ "004caba0": {
+  "name": "fn_p_st_SPO_SetDrawFlag",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 138,
   "status": "EXACT"
  },
  "004cac30": {
@@ -5903,6 +5999,12 @@
   "len": 47,
   "status": "EXACT"
  },
+ "004cae80": {
+  "name": "fn_p_stBreakKeyword",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 93,
+  "status": "EXACT"
+ },
  "004cb710": {
   "name": "fn_p_stInGameMenuProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -5919,6 +6021,12 @@
   "name": "fn_p_stMultiPlayerProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 677,
+  "status": "EXACT"
+ },
+ "004cc710": {
+  "name": "fn_p_stRLIProcedure2",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 451,
   "status": "EXACT"
  },
  "004cca30": {
@@ -6359,6 +6467,12 @@
   "len": 131,
   "status": "EXACT"
  },
+ "004db7f0": {
+  "name": "fn_p_stMathAbsoluteValue",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 71,
+  "status": "EXACT"
+ },
  "004dbc20": {
   "name": "fn_p_stLocalToGlobal",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
@@ -6597,6 +6711,12 @@
   "name": "fn_vConvertColorToParam",
   "src": "Rayman3.exe/src/AI/AIGame/AITools.c",
   "len": 86,
+  "status": "EXACT"
+ },
+ "004de600": {
+  "name": "fn_vInitDistanceWaypoint",
+  "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
+  "len": 21,
   "status": "EXACT"
  },
  "004de6a0": {
@@ -6915,6 +7035,12 @@
   "name": "fn_p_stEvalCineRef",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "004df8b0": {
+  "name": "fn_p_stVectorOperator",
+  "src": "Rayman3.exe/src/AI/AIGame/Operator.c",
+  "len": 262,
   "status": "EXACT"
  },
  "004df9c0": {
@@ -7325,6 +7451,12 @@
   "len": 135,
   "status": "EXACT"
  },
+ "004e12b0": {
+  "name": "fn_vSortListByFamily",
+  "src": "Rayman3.exe/src/AI/AIBase/List.c",
+  "len": 178,
+  "status": "EXACT"
+ },
  "004e1370": {
   "name": "fn_vSortListByModel",
   "src": "Rayman3.exe/src/AI/AIBase/List.c",
@@ -7469,6 +7601,12 @@
   "len": 121,
   "status": "EXACT"
  },
+ "004e4c40": {
+  "name": "CAM_fnx_ComputePosPound",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 532,
+  "status": "EXACT"
+ },
  "004e4fa0": {
   "name": "CAM_fni_ComparePositions",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
@@ -7565,6 +7703,18 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004e6460": {
+  "name": "LNK_fn_p_SetAgo",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 81,
+  "status": "EXACT"
+ },
+ "004e68c0": {
+  "name": "LNK_fn_p_GetNoCutPoints",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 81,
+  "status": "EXACT"
+ },
  "004e6a30": {
   "name": "LNK_fn_p_SetGaugeSpeed",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
@@ -7637,10 +7787,52 @@
   "len": 110,
   "status": "EXACT"
  },
+ "004ea2b0": {
+  "name": "fn_p_BackMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004ea610": {
+  "name": "fn_p_MarioMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004eaaa0": {
+  "name": "fn_p_StrafeLockMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004eaaf0": {
+  "name": "fn_p_GetMainActorComports",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 220,
+  "status": "EXACT"
+ },
  "004eaca0": {
   "name": "fn_p_GetViewFinderVMT",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 64,
+  "status": "EXACT"
+ },
+ "004eaed0": {
+  "name": "fn_p_AddMainActor",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 125,
+  "status": "EXACT"
+ },
+ "004eaf50": {
+  "name": "fn_p_RemoveMainActor",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 172,
+  "status": "EXACT"
+ },
+ "004eb000": {
+  "name": "fn_p_SetSkin",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 150,
   "status": "EXACT"
  },
  "004eb0a0": {
@@ -8147,6 +8339,12 @@
   "len": 79,
   "status": "EXACT"
  },
+ "004f6f00": {
+  "name": "fn_p_st_HandledCondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "len": 61,
+  "status": "EXACT"
+ },
  "004f7180": {
   "name": "fn_p_stRLITransitionCondition",
   "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
@@ -8265,6 +8463,12 @@
   "name": "fn_ucFrozenWait",
   "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
   "len": 30,
+  "status": "EXACT"
+ },
+ "004f9590": {
+  "name": "fn_GetPersoSighting",
+  "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
+  "len": 51,
   "status": "EXACT"
  },
  "004f95d0": {
@@ -9983,6 +10187,12 @@
   "len": 34,
   "status": "EXACT"
  },
+ "0050a930": {
+  "name": "MEC_vImposeRotationMatrix",
+  "src": "Rayman3.exe/src/MEC/MECBase.c",
+  "len": 168,
+  "status": "EXACT"
+ },
  "0050a9e0": {
   "name": "MEC_vImposeRotationVector",
   "src": "Rayman3.exe/src/MEC/MECBase.c",
@@ -10215,6 +10425,18 @@
   "name": "MEC_fn_bMainActor",
   "src": "Rayman3.exe/src/MEC/MECTools.c",
   "len": 31,
+  "status": "EXACT"
+ },
+ "00510da0": {
+  "name": "MEC_fn_bNoMove",
+  "src": "Rayman3.exe/src/MEC/MECTools.c",
+  "len": 170,
+  "status": "EXACT"
+ },
+ "00512b50": {
+  "name": "MEC_fn_vBaseObstacleManagement",
+  "src": "Rayman3.exe/src/MEC/MECBhv.c",
+  "len": 231,
   "status": "EXACT"
  },
  "005187c0": {
@@ -11481,6 +11703,12 @@
   "name": "TMR_fn_wGetTimerFrequency",
   "src": "Rayman3.exe/src/Tmr/Timer.c",
   "len": 164,
+  "status": "EXACT"
+ },
+ "0058fd50": {
+  "name": "TMR_fn_wWait",
+  "src": "Rayman3.exe/src/Tmr/Timer.c",
+  "len": 70,
   "status": "EXACT"
  },
  "0058fe30": {

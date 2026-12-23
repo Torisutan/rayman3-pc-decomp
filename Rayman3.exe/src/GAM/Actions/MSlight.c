@@ -291,6 +291,44 @@ unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
     return h_MSLight->bPulsing;
 }
 
+float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+{
+    struct MTH3D_tdstVector_ p_stI;
+    struct MTH3D_tdstVector_ p_stJ;
+    struct MTH3D_tdstVector_ p_stK;
+    float xAngle;
+    float xSin;
+    float xCos;
+    float xHalfPi = 1.57079632679489661923f;
+
+    MAT_fn_vGetRotationVectors(p_SuperObjPerso->hLocalMatrix, &p_stI, &p_stJ, &p_stK);
+    xCos = p_stI.xX;
+    xSin = p_stI.xY;
+    if ((xCos > 1.175495e-38f) && (xCos < 1.175495e-38f))
+    {
+        xAngle = MTH_M_xATan(xSin / xCos);
+        if (xCos < 0.0f)
+        {
+            xAngle = 3.14159265358979323846f + xAngle; }
+        if (xAngle < 0.0f)
+        {
+            xAngle = 6.28318530717958647692f + xAngle; }
+        else if (!(xAngle < 6.28318530717958647692f))
+        {
+            xAngle = xAngle - 6.28318530717958647692f; }
+    }
+    else
+    {
+        if (xSin >= 0.0f)
+        {
+            xAngle = xHalfPi; }
+        else
+        {
+            xAngle = MTH_M_xNeg(xHalfPi); }
+    }
+    return xAngle;
+}
+
 void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
 {
     if (hMSLight != NULL) {

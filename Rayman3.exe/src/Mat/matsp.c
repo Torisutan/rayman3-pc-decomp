@@ -3,7 +3,6 @@
 #include "AI.h"
 #include "MAT.h"
 #include "GAM.h"
-#include "MEC.h"
 
 #define MAT_COPY_ROTATION_AND_SCALE(_hDest, _hSource) do { \
     MAT_COPY_VECTOR((_hDest)->stTransformMatrix.stCol_0, (_hSource)->stTransformMatrix.stCol_0); \

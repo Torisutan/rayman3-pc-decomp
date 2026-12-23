@@ -9,18 +9,6 @@
 #include "MEC.h"
 #include "GAM.h"
 
-static __inline unsigned char __fastcall MTH_M_bGreaterZeroAsm( float A)
-	{
-		__asm
-		{
-			mov ecx,A
-			mov al,0
-			sub ecx,1
-			cmp ecx,0x7fffffff
-			adc al,0
-		}
-	}
-
 __inline float MTH_xSqrtNoHazard(float _x)
 {
     return (float)sqrt((double)(_x));

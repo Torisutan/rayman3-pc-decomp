@@ -38,6 +38,11 @@ static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
+void GAM_fn_vSetEngineInFixMode(void);
+void GAM_fn_vSetEngineInLevelMode(void);
+void GAM_fn_vSetEngineInTransitionMode(void);
+
 long __cdecl fn_lAToI(char *szString)
 {
 
@@ -159,6 +164,25 @@ unsigned short GAM_fn_uwGetEngineLoading(void)
     return (unsigned short)GAM_gs_tdeLoadingMode;
 }
 
+void FUN_004453f0(unsigned short usMode)
+{
+    if (GAM_gs_tdeLoadingMode != usMode)
+    {
+        switch (usMode)
+        {
+        case GAM_eFixLoading:
+            GAM_fn_vSetEngineInFixMode();
+            break;
+        case GAM_eLevelLoading:
+            GAM_fn_vSetEngineInLevelMode();
+            break;
+        case GAM_eTransitionLoading:
+            GAM_fn_vSetEngineInTransitionMode();
+            break;
+        }
+    }
+}
+
 unsigned char GAM_fn_bIsEngineInFixMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
@@ -199,6 +223,17 @@ void GAM_fn_vSetEngineInTransitionMode(void)
             GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetTransition2NormalMemoryBlock());
         }
     }
+}
+
+void GAM_fn_vPushAllocMode(enum GAM_eLoadingMode eMode)
+{
+    g_a_cAllocModeStack[g_iAllocModePos++] = GAM_gs_tdeLoadingMode;
+    FUN_004453f0(eMode);
+}
+
+void GAM_fn_vPopAllocMode(void)
+{
+    FUN_004453f0(g_a_cAllocModeStack[--g_iAllocModePos]);
 }
 
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)

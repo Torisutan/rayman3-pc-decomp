@@ -137,6 +137,45 @@ __inline float MTH_xAbsInPlace(float xValue)
     return xValue;
 }
 
+struct tdstNodeInterpret_* fn_p_stVectorOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstGetSetParam_ stParam1;
+    struct tdstGetSetParam_ stParam2;
+    enum tdeOperatorId_ eOperatorId;
+    struct MTH3D_tdstVector_* p_stVector1;
+    struct MTH3D_tdstVector_* p_stVector2;
+    struct MTH3D_tdstVector_* p_stResult;
+
+    eOperatorId = p_stTree[-1].uDummy.uId.eOperatorId;
+    p_stVector2 = NULL;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stVector1 = &stParam1.uDummy.uParam.stVectorValue;
+    if (eOperatorId != eOperator_VectorUnaryMinus)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+        p_stVector2 = &stParam2.uDummy.uParam.stVectorValue;
+    }
+    p_stResult = &p_stValue->uDummy.uParam.stVectorValue;
+    p_stValue->eType = E_vt_Vector;
+    switch (eOperatorId)
+    {
+    case eOperator_VectorPlusVector:
+        MTH3D_M_vAddVector(p_stResult, p_stVector1, p_stVector2);
+        return p_stTree;
+    case eOperator_VectorMinusVector:
+        MTH3D_M_vSubVector(p_stResult, p_stVector1, p_stVector2);
+        return p_stTree;
+    case eOperator_VectorUnaryMinus:
+        MTH3D_M_vNegVector(p_stResult, p_stVector1);
+        return p_stTree;
+    default:
+        p_stResult->xX = 0;
+        p_stResult->xY = 0;
+        p_stResult->xZ = 0;
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stOperatorGetPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct HIE_tdstSuperObject_** hSuperObjPersoFound)
 {
     struct { struct tdstEngineObject_* p_stEngObjValue; unsigned char pad[12]; } stValue;

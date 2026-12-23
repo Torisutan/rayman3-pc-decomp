@@ -17,13 +17,73 @@
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
+unsigned int fn_ul3dDataSizeOf(void);
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);
+void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
+void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
 static __inline
 struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->h_CurrentState);
+}
+
+struct tdst3dData_* fn_h_3dDataRealAlloc(void)
+{
+    struct tdst3dData_* h_3dData;
+
+    h_3dData = (struct tdst3dData_*)HMU_fn_p_vMalloc(fn_ul3dDataSizeOf(), 0);
+    MAT_fn_vSetIdentity(&h_3dData->stGLIObjectMatrix);
+    h_3dData->ucFlagEndState = 0;
+    h_3dData->ucFlagEndOfAnim = 0;
+    h_3dData->ucFlagModifState = 0;
+    h_3dData->xForcedFrame = 0.0f;
+    h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
+    h_3dData->wSizeOfArrayOfElts3d = 0;
+    h_3dData->hMorphChannelList = NULL;
+    h_3dData->h_StateInLastFrame = NULL;
+    h_3dData->h_WantedState = NULL;
+    h_3dData->h_CurrentState = NULL;
+    h_3dData->h_CurrentObjectsTable = NULL;
+    h_3dData->h_InitialObjectsTable = NULL;
+    h_3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    h_3dData->bSkipCurrentFrame = 0;
+    h_3dData->ulTimeDelay = 0;
+    h_3dData->xLastFrame = -1.0f;
+    h_3dData->bStateJustModified = 0;
+    h_3dData->uwNbEngineFrameSinceLastMechEvent = 0xFFFF;
+    h_3dData->ucFrameRate = 0;
+    h_3dData->lDrawMask = -1;
+    h_3dData->lDrawMaskInit = -1;
+    h_3dData->xShadowScaleX = 1.0f;
+    h_3dData->xShadowScaleY = 1.0f;
+    h_3dData->xShadowQuality = 2;
+    h_3dData->ucIsShadowClosed = 0;
+    h_3dData->stLightDirForDynamicShadow.xX = 0.0f;
+    h_3dData->stLightDirForDynamicShadow.xY = 0.0f;
+    h_3dData->stLightDirForDynamicShadow.xZ = -1.0f;
+    h_3dData->ucShadowRecLevel = 5;
+    h_3dData->p_stShadowTexture = NULL;
+    h_3dData->p_stShadowVisualMaterial = NULL;
+    h_3dData->stSHWDeformationVector.xX = 0.0f;
+    h_3dData->stSHWDeformationVector.xY = 0.0f;
+    h_3dData->stSHWDeformationVector.xZ = 0.0f;
+    h_3dData->xSHWHeight = 0.2f;
+    fn_v3dDataSetBrainComputationFrequency(h_3dData, 1);
+    h_3dData->cBrainCounter = -1;
+    h_3dData->uwBrainMainCounter = (unsigned short)RND_fn_lGetLongRandomValue(0, 1, 17);
+    fn_v3dDataSetLightComputationFrequency(h_3dData, 1);
+    h_3dData->cLightCounter = -1;
+    h_3dData->ucTransparency = 255;
+    h_3dData->bDiscreetSpeed = 0;
+    h_3dData->xDistNoInterpol = 30.0f;
+    h_3dData->xDistNoDEnv = 50.0f;
+    h_3dData->xDistNoMorphing = 10.0f;
+    LST2_M_DynamicInitAnchor(&h_3dData->hForSubAnimInUseArray);
+    h_3dData->NbSkinMaterials = 0;
+    h_3dData->d_ucEventActivation = 0;
+    return h_3dData;
 }
 
 void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)

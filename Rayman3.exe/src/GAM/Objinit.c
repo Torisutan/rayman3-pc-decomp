@@ -145,6 +145,24 @@ void __cdecl fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_ *p_stSuperObjec
 	}
 }
 
+void fn_vRemoveWorldSectInfo(void)
+{
+    struct HIE_tdstSuperObject_* hNextCharacter;
+    struct HIE_tdstSuperObject_* hCharacter;
+    struct tdstEngineObject_* p_stObject;
+    hCharacter = ((struct HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); while (hCharacter)
+    {
+        if (hCharacter->ulTypeOfLinkedObject == 2)
+        {
+            p_stObject = hCharacter->hLinkedObject.p_stCharacter;
+            if (p_stObject->h_StandardGame->otObjectFamilyType == fn_otFindFamilyTypeOfFamilyTypeName("World"))
+            {
+                fn_vRemoveObjectInSectorList(hCharacter);
+            }
+        }
+        hCharacter = hNextCharacter; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); }
+}
+
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType)
 {
     int i;

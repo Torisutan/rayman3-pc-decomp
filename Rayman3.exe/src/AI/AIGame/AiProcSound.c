@@ -446,3 +446,32 @@ struct tdstNodeInterpret_* fn_p_stLipsChannelControl(struct HIE_tdstSuperObject_
 
     return p_stTree;
 }
+
+struct tdstNodeInterpret_* fn_p_stMusicMarkerSlotControlProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct stMusicMarkerSlot* p_stMarkerSlots;
+    int s32_Index;
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_SND_ResetMusicMarkerSlot:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        s32_Index = stParam.uDummy.uParam.lValue - 1;
+
+        if (s32_Index < SND_fn_iGetNbMusicMarkerSlots() && s32_Index >= 0)
+        {
+            p_stMarkerSlots = SND_fn_p_stGetMusicMarkerSlots();
+            strcpy((char*)p_stMarkerSlots[s32_Index].szBuffer, "");
+        }
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
+    }
+
+    return p_stTree;
+}
