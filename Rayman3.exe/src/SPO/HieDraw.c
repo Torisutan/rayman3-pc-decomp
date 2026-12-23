@@ -32,6 +32,17 @@ void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
 #define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
 
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
+{
+	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
+}
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+
 __inline void HIE_fn_vFastPS2PopMatrix(void)
 {
     if (PS2_MatStackIndex)
@@ -177,6 +188,90 @@ int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
     }
 
     return 0;
+}
+
+void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperObject_ *hSprObj,
+    struct HIE_tdstSuperObject_ **p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror,
+    short *p_shNbOfMirrors, short shNbMaxOfMirrors)
+{
+    ACP_tdxIndex                    i;
+    struct HIE_tdstSuperObject_             *hChild;
+    void *   hBoundingSphere = NULL;
+    struct MTH3D_tdstVector_                stSphereCenter;
+    MTH_tdxReal                     xSphereRadius;
+    void *      hParallelBox = NULL;
+    struct MTH3D_tdstVector_                stMinPoint;
+    struct MTH3D_tdstVector_                stMaxPoint;
+    struct MAT_tdstTransformation_        stIdentityMatrix;
+    ACP_tdxBool                     bHasABoxBoundingVolume;
+    long                            lType;
+
+    lType = HIE_fn_ulGetSuperObjectType(hSprObj);
+    bHasABoxBoundingVolume = HIE_fn_SO_bHasABoxBoundingVolume(hSprObj);
+    if( bHasABoxBoundingVolume )
+        hParallelBox = hSprObj->hVisualBoundingVolume;
+    else
+        hBoundingSphere = hSprObj->hVisualBoundingVolume;
+
+    if ( (bHasABoxBoundingVolume) && (hParallelBox) )
+    {
+        struct MTH3D_tdstVector_    *p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
+        struct MTH3D_tdstVector_    *p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
+        struct MTH3D_tdstVector_    *p_stTranslation = ((struct MTH3D_tdstVector_ *)&HIE_fn_hGetSuperObjectGlobalMatrix(hSprObj)->stTransformMatrix.stCol_3);
+
+        MTH3D_M_vAddVector(&stMinPoint, p_stMinPoint , p_stTranslation);
+        MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint , p_stTranslation);
+
+        MAT_fn_vSetIdentity(&stIdentityMatrix);
+    }
+    if ( (!bHasABoxBoundingVolume) && (hBoundingSphere) )
+    {
+        MTH3D_M_vCopyVector(&stSphereCenter, COL_fn_pGetMinPointOfParallelBox(hBoundingSphere));
+        xSphereRadius = COL_fn_xGetRadiusOfBoundingSphere(hBoundingSphere);
+    }
+
+    if
+    (
+        ( (!hBoundingSphere) && (!hParallelBox) )
+        ||
+        (
+            (!bHasABoxBoundingVolume)
+            && (GEO_lCullingSphere(hVpt, &stSphereCenter, xSphereRadius, HIE_fn_hGetSuperObjectGlobalMatrix(hSprObj), 0) != GEO_C_lCullingOut)
+        )
+        ||
+        (
+            (bHasABoxBoundingVolume)
+            && (GEO_lCullingBox(hVpt, &stMinPoint, &stMaxPoint, 0) != GEO_C_lCullingOut)
+        )
+    )
+    {
+        if (lType & (HIE_C_ulMirror | HIE_C_ulPO_Mirror | HIE_C_ulIPO_Mirror))
+        {
+            if (*p_shNbOfMirrors < shNbMaxOfMirrors)
+            {
+                p_hHandleOfMirror[*p_shNbOfMirrors] = hSprObj;
+                if (lType == HIE_C_ulMirror)
+                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = HIE_fn_hGetSuperObjectObject(hSprObj);
+                else if (lType == HIE_C_ulPO_Mirror)
+                {
+                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(hSprObj)), 0, &VoidReal, &GeoHandle);
+                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = GeoHandle;
+                }
+                else if (lType == HIE_C_ulIPO_Mirror)
+                {
+                    GLI_vGetVisualSetLOD(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(hSprObj))), 0, &VoidReal, &GeoHandle);
+                    p_hHandleOfGeometricMirror[*p_shNbOfMirrors] = GeoHandle;
+                }
+                (*p_shNbOfMirrors)++;
+            }
+        }
+        HIE_M_ForEachChildOf(hSprObj, hChild, i)
+        {
+            HIE_fn_hFindAllMirrorsInHierarchy(hVpt, hChild, p_hHandleOfMirror,
+                                               p_hHandleOfGeometricMirror,
+                                               p_shNbOfMirrors, shNbMaxOfMirrors);
+        }
+    }
 }
 
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask)

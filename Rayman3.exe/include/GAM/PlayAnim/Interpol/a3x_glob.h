@@ -80,4 +80,6 @@ struct tdstStackInfos_ {
     unsigned int ulFamilyPos;
 };
 
+#define SEB_Invalid	0xFFFF
+
 #endif

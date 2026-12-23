@@ -285,6 +285,13 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
     }
 }
 
+extern unsigned long GAM_g_ulEngineLoading;
+unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
+{
+    unsigned char bRet = ((unsigned short)GAM_g_ulEngineLoading & _uiLevelTag) != 0;
+    return bRet;
+}
+
 unsigned char fn_bIsEngineInPause(void)
 {
     return g_stEngineStructure.bEngineIsInPaused;

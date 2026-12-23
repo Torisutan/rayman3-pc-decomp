@@ -89,6 +89,11 @@ static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(st
 	return HIE_M_hFirstChild(_hSprObj);
 }
 
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
+}
+
 static
 __inline long HIE_fn_lGetNumberOfChildren(struct HIE_tdstSuperObject_ *_hSprObj)
 {

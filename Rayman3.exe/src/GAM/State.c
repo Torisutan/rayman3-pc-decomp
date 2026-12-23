@@ -7,6 +7,7 @@
 #include "LST.h"
 #include "SCT.h"
 #include "LDR/Specif/u_memory.h"
+#include "SND.h"
 
 void fn_vSetAnimInState(struct tdstState_* h_State, struct tdstAnim3d_* p_stAnim)
 {
@@ -46,6 +47,23 @@ int fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
 unsigned char fn_ucGetStateCustomBits(struct tdstState_* h_State)
 {
     return h_State->ucCustomBits;
+}
+
+struct tdstState_* fn_h_TmpStateAlloc(void)
+{
+    struct tdstState_* h_State;
+    unsigned long ulSize;
+
+    ulSize = fn_ulStateSizeOf();
+    h_State = (struct tdstState_*)HMU_fn_p_vMalloc(ulSize, 1);
+    if (h_State == NULL)
+        return NULL;
+    memset(h_State, 0, ulSize);
+    LST2_M_StaticInitAnchor(&h_State->hForTransitionArray);
+    LST2_M_StaticInitAnchor(&h_State->hForProhibitArray);
+    h_State->ucTransitionStatusFlag = 0;
+    h_State->scSpeedAnim = 1;
+    return h_State;
 }
 
 struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transition)

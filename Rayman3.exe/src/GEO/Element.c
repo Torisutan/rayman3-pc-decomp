@@ -37,6 +37,52 @@ float GEO_xGetZFar(void)
     return GEO_g_xZFar;
 }
 
+struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
+{
+    struct GEO_tdstElementIndexedTriangles_* p_stLocalElement;
+
+    p_stLocalElement = (struct GEO_tdstElementIndexedTriangles_*)HMU_fn_p_vMalloc(sizeof(struct GEO_tdstElementIndexedTriangles_), 0);
+    if (xNbFaces)
+    {
+        p_stLocalElement->d_stListOfFacesTripled = (struct GEO_tdstTripledIndex_*)HMU_fn_p_vMalloc(xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 0);
+        if (xNbUVStages)
+        {
+            p_stLocalElement->d_stListOfFacesTripledIndexUV = (struct GEO_tdstTripledIndex_*)HMU_fn_p_vMalloc(xNbUVStages * (xNbFaces * sizeof(struct GEO_tdstTripledIndex_)), 0);
+        }
+        else
+        {
+            p_stLocalElement->d_stListOfFacesTripledIndexUV = NULL;
+        }
+        p_stLocalElement->d_stListOfFacesNormals = (struct MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbFaces * sizeof(struct MTH3D_tdstVector_), 0);
+    }
+    else
+    {
+        p_stLocalElement->d_stListOfFacesTripled = NULL;
+        p_stLocalElement->d_stListOfFacesTripledIndexUV = NULL;
+        p_stLocalElement->d_stListOfFacesNormals = NULL;
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, 0, 9, -1, 255, 255, NULL);
+    }
+    if (xNbElementUV)
+    {
+        p_stLocalElement->d_stListOfElementUV = (struct ACP_tdst2DUVValues_*)HMU_fn_p_vMalloc(xNbElementUV * sizeof(struct ACP_tdst2DUVValues_), 0);
+    }
+    else
+    {
+        p_stLocalElement->d_stListOfElementUV = NULL;
+    }
+    p_stLocalElement->xNbElementUV = xNbElementUV;
+    p_stLocalElement->xNbUVStages = xNbUVStages;
+    p_stLocalElement->xNbFaces = xNbFaces;
+    p_stLocalElement->xNumberOfIndexsUsed = 0;
+    p_stLocalElement->d_stListOfIndexUsedByThisElement = NULL;
+    p_stLocalElement->xIndexOfParallelBox = -1;
+    p_stLocalElement->bVisibleInPortal = 1;
+    p_stLocalElement->xUnknown32 = 0;
+    p_stLocalElement->lUnknown4C = -1;
+    return p_stLocalElement;
+}
+
 void GEO_vCreateElementSpheres(
     ACP_tdxHandleOfObject   hObject,
     ACP_tdxHandleOfElement *p_hElement,

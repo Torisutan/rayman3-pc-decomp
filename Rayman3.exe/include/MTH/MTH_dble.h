@@ -7,10 +7,15 @@
 #define MTH_C_4                 (float)  4.0
 #define MTH_C_5                 (float)  5.0
 #define MTH_C_EpsilonPlus       (float)  1.0E-4
+#define MTH_C_InfinitMinus      (float) -3.402822E38
 #define MTH_C_InfinitPlus       (float)  3.402822E38
 #define MTH_C_Inv2              (float)  0.5
 #define MTH_C_InvSqrt3          (float)  5.773502691896259E-1
 #define MTH_M_bGreaterZero(x) (MTH_M_bGreaterZeroAsm(x))
+#define MTH_M_bInRange( x, a, b)        \
+                ( MTH_M_bGreater((x),(a)) && MTH_M_bLess((x),(b)) )
+#define MTH_M_bInRangeEqual( x, a, b)   \
+                ( MTH_M_bGreaterEqual((x),(a)) && MTH_M_bLessEqual((x),(b)) )
 #define MTH_M_bIsNull MTH_M_bEqualZero
 #define MTH_M_bIsNullWithEpsilon(A, EPS)                        \
                 (MTH_M_bLess( MTH_M_xAbs(A), (EPS) ))

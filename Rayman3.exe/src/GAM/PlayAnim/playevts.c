@@ -174,6 +174,32 @@ void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct td
     }
 }
 
+void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
+{
+    struct tdstEvent_* p_stEvent;
+    unsigned char ucNumberOfEvents;
+
+    p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+    if (p_stEvent != NULL)
+    {
+        ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents &&
+               (float)(unsigned int)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber <= hNewSubAnimInUse->xFrameNumber)
+        {
+            if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] == 0)
+            {
+                fn_vPlayEvent(&p_stEvent[hNewSubAnimInUse->ucNextEvent], 0, _hCharacter);
+                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = GAM_fn_ucGetPeriodOfEvent(&p_stEvent[hNewSubAnimInUse->ucNextEvent]);
+            }
+            else if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] != 0xFF)
+            {
+                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] - 1;
+            }
+            hNewSubAnimInUse->ucNextEvent = (signed char)(hNewSubAnimInUse->ucNextEvent + 1);
+        }
+    }
+}
+
 void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
 {
     struct tdstEvent_* p_stEvent;

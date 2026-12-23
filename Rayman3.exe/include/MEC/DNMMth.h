@@ -19,6 +19,7 @@ struct MTH_stRotation* MTH_p_stRotationComputeRotationWith2Vectors(struct MTH_st
 struct MTH3D_tdstVector_* MTH_p_stRotationMulVector(struct MTH_stRotation* _p_stRotation, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stResult);
 void MTH_fn_vVectorPlaneProjection(struct MTH3D_tdstVector_* _p_stResult, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stPlaneNorm, struct MTH3D_tdstVector_* _p_stProjDirection);
 
+#define MTH_M_p_stMoveGetLinear(_p_stMove) (&(_p_stMove)->m_stLinear)
 #define MTH_M_p_stRotationGetAxis(_p_stRotation) (&(_p_stRotation)->m_stAxis)
 #define MTH_M_xRotationGetAngle(_p_stRotation) ((_p_stRotation)->m_xAngle)
 

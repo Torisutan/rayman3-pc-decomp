@@ -11,6 +11,8 @@
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
+void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
+
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 #define MTH3D_M_xNormVector( VectA )                                            \
@@ -225,6 +227,40 @@ void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struc
     {
         fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
     }
+}
+
+void CAM_fn_vForceCameraTgt(struct HIE_tdstSuperObject_ *_hSuperObjCamera, struct MTH3D_tdstVector_ *_p_stPosition, struct MTH3D_tdstVector_ *_p_stRefAxisZ)
+{
+	struct tdstDynam_*		h_Dynam;
+	struct DNM_stParsingDatas	*p_stParsingDatas;
+	struct DNM_stReport			*p_stReport;
+	struct MTH3D_tdstVector_		stX, stY, stZ;
+	struct MTH3D_tdstVector_		stCameraPosition;
+
+	h_Dynam = M_GetMSHandle(_hSuperObjCamera, Dynam);
+	p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
+	p_stParsingDatas = fn_p_stDynamGetParsingDatas(h_Dynam);
+
+	{
+		struct MTH3D_tdstVector_ *p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera));
+		MTH3D_M_vCopyVector(&stCameraPosition, p_stTranslation);
+	}
+
+	MTH3D_M_vCopyVector(&stZ, _p_stRefAxisZ);
+	CAM_fn_vComputeCameraSystemAxis(
+		fn_p_stDynamGetDynamics(h_Dynam),
+		_hSuperObjCamera,
+		&stCameraPosition,
+		_p_stPosition,
+		&stX,
+		&stY,
+		&stZ);
+
+	POS_fn_vSetRotationMatrix(HIE_fn_hGetSuperObjectMatrix(_hSuperObjCamera), &stX, &stY, &stZ);
+	POS_fn_vSetRotationMatrix(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera), &stX, &stY, &stZ);
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetTarget(p_stParsingDatas), _p_stPosition);
+	MTH3D_M_vNullVector(DNM_M_p_stReportGetLastTgtMove(p_stReport));
 }
 
 ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)

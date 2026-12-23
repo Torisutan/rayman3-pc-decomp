@@ -6,6 +6,22 @@
 #include "PLD.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 
+void GLI_vRemoveScissors(void);
+
+void fn_vAskToDisplayVignette(char *_szName)
+{
+    if (_szName)
+    {
+        g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 1;
+        FUN_004fb2f0(_szName);
+    }
+    else
+    {
+        g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 0;
+        FUN_004fb300();
+    }
+}
+
 void GAM_fn_vSetFixClippingCoordinates(int _lTop, int _lLeft, int _lBottom, int _lRight)
 {
     GAM_g_dwClipping_Top = _lTop;
@@ -32,8 +48,6 @@ void GAM_fn_vClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportA
     _p_stFixViewportAttr->dwClipRightInPix = GAM_g_dwClipping_Bottom;
     GLI_vSetScissors(_p_stFixViewportAttr);
 }
-
-void GLI_vRemoveScissors(void);
 
 void GAM_fn_vResetClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportAttr)
 {

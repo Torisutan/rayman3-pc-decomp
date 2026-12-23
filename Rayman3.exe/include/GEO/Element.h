@@ -53,7 +53,10 @@ struct GEO_tdstElementIndexedTriangles_ {
     short xIndexOfParallelBox;
     int p_xSpecialValue;
     unsigned char bVisibleInPortal;
-    unsigned int pVertexArrays[4];
+    unsigned char ucUnknown31;
+    short xUnknown32;
+    unsigned long a6_ulUnknown34[6];
+    long lUnknown4C;
 };
 
 struct GEO_tdstElementLines_ {

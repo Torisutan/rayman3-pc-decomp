@@ -19,6 +19,9 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+#define min(a,b)            (((a) < (b)) ? (a) : (b))
+#define CONSTANT_CUT_COL		(CAM_g_stCameraConstants.wFlags & 0x0001)
+
 #define CAM_MTH_SQR3_TO(_result, _x, _y, _z) \
     _result = _x * _x + _y * _y + _z * _z;
 
@@ -168,6 +171,126 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
     MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
 }
 
+void CAM_fn_vBoundAngleWithTolerance
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	MTH_tdxReal				*_p_xAngleToBound,
+	MTH_tdxReal				*_p_xCutAngle,
+	MTH_tdxReal				*_p_xDeltaAngle,
+	MTH_tdxReal				_xRequestAngle,
+	MTH_tdxReal				_xTolerance
+)
+{
+
+	MTH_tdxReal	xAngleMin;
+	MTH_tdxReal	xAngleMax;
+	MTH_tdxReal	xDelta;
+	MTH_tdxReal	xNewAngle;
+	BOOL		bInTolerance;
+
+	if (MTH_M_bGreaterEqual(_xTolerance, MTH_C_Pi))
+	{
+		*_p_xCutAngle = *_p_xAngleToBound;
+		return;
+	}
+
+	xNewAngle = _xRequestAngle;
+	if (MTH_M_bGreater(_xTolerance, MTH_C_ZERO))
+	{
+
+		_xTolerance = MTH_M_xAdd(_xTolerance, MTH_C_EpsilonPlus);
+		xAngleMin = MTH_M_xSub(_xRequestAngle, _xTolerance);
+		if (MTH_M_bLessZero(xAngleMin))
+			xAngleMin = MTH_M_xAdd(xAngleMin, MTH_C_2Pi);
+
+		xAngleMax = MTH_M_xAdd(_xRequestAngle, _xTolerance);
+		if (MTH_M_bGreater(xAngleMax, MTH_C_2Pi))
+			xAngleMax = MTH_M_xSub(xAngleMax, MTH_C_2Pi);
+
+		if (MTH_M_bGreater(xAngleMax, xAngleMin))
+			bInTolerance = MTH_M_bInRangeEqual(*_p_xAngleToBound, xAngleMin, xAngleMax);
+		else
+			bInTolerance = !MTH_M_bInRange(*_p_xAngleToBound, xAngleMax, xAngleMin);
+
+		if (!bInTolerance)
+		{
+			xDelta = MTH_M_xSub(*_p_xAngleToBound, _xRequestAngle);
+			xDelta = CAM_fn_xSetAngleInIntervalPiPi(xDelta);
+
+			if (MTH_M_bGreater(xDelta, MTH_C_ZERO))
+				xNewAngle = xAngleMax;
+			else
+				xNewAngle = xAngleMin;
+		}
+		else
+			xNewAngle = *_p_xAngleToBound;
+	}
+
+	xDelta = MTH_M_xSub(xNewAngle, *_p_xAngleToBound);
+	xDelta = CAM_fn_xSetAngleInIntervalPiPi(xDelta);
+	*_p_xDeltaAngle = xDelta;
+	if(MTH_M_bGreaterEqual(MTH_M_xAbs(xDelta), CAM_C_xBaseCutAngle))
+	{
+		if (MTH_M_bGreaterZero(xDelta))
+			*_p_xCutAngle = MTH_M_xAdd(*_p_xAngleToBound, CAM_C_xBaseCutAngle);
+		else
+			*_p_xCutAngle = MTH_M_xSub(*_p_xAngleToBound, CAM_C_xBaseCutAngle);
+		*_p_xCutAngle  = CAM_fn_xSetAngleInInterval02Pi(*_p_xCutAngle);
+	}
+	else
+		*_p_xCutAngle = xNewAngle;
+
+	*_p_xAngleToBound = xNewAngle;
+}
+
+void CAM_fn_vComputeCameraAxisAngles
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stCameraAxis,
+	struct MTH3D_tdstVector_		*_p_stCamTargetAxis,
+	MTH_tdxReal				*_p_xHorAngle,
+	MTH_tdxReal				*_p_xVerAngle
+)
+{
+
+	MTH_tdxReal							xTemp, xShiftAlpha, xShiftTheta;
+	MTH_tdxReal							xAngleTheta;
+	struct tdstInternalStructurCineinfo_*		hCineInfoWork;
+
+	hCineInfoWork = _p_stStruct->hCineinfoWork;
+
+	CAM_fn_vComputeAnglesBetweenTwoVectors(hCineInfoWork, _p_stCameraAxis, _p_stCamTargetAxis,
+			_p_xHorAngle, _p_xVerAngle, &_p_stStruct->stCptPos.stRefAxisZ);
+
+	if ((_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_NoShift) ||
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoShiftUntilPosReached))
+	{
+		xShiftAlpha = MTH_C_ZERO;
+		xShiftTheta = MTH_C_ZERO;
+	}
+	else
+	{
+		xShiftAlpha = _p_stStruct->hCineinfoWork->xAngleShiftAlpha;
+		xShiftTheta = _p_stStruct->hCineinfoWork->xAngleShiftTheta;
+	}
+
+	_p_stStruct->cHasCutAlpha = 0;
+
+	CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xHorAngle, &_p_stStruct->xAngleAlphaCut,
+			&_p_stStruct->xAngleDeltaAlphaCut, _p_stStruct->hCineinfoWork->xAngleAlpha, xShiftAlpha);
+
+	if(!(MTH_M_bEqual(*_p_xHorAngle, _p_stStruct->xAngleAlphaCut)))
+		_p_stStruct->cHasCutAlpha = 1;
+
+	if(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal)
+		xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
+	else
+		xAngleTheta = _p_stStruct->hCineinfoWork->xAngleTheta;
+
+	CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp,
+					xAngleTheta, xShiftTheta);
+}
+
 void CAM_fn_vComputeRealWantedPos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
     struct CAM_tdstUpdateCamera_    stTempStruct;
@@ -226,6 +349,70 @@ MTH_tdxReal CAM_fn_xOppositeAngle(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 	xNewAngle = MTH_M_xAdd(_p_stStruct->xAngleAlphaCut, xNewAngle);
 	xNewAngle = CAM_fn_xSetAngleInInterval02Pi(xNewAngle);
 	return xNewAngle;
+}
+
+void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	MTH_tdxReal		xNewAngle;
+	char			cWantedSens;
+
+	if(_p_stStruct->hCineinfo->cLastCutAngleSens == -2)
+		return;
+
+	if(DNM_M_bReportCollision(_p_stStruct->p_stReport) && (!(CONSTANT_CUT_COL)))
+	{
+		_p_stStruct->hCineinfo->cLastCutAngleSens = -2;
+		return;
+	}
+
+	if ((MTH_M_bLess(MTH_M_xMul(_p_stStruct->hCineinfo->xLastDeltaCut, _p_stStruct->xAngleDeltaAlphaCut), MTH_C_ZERO)) &&
+		(MTH_M_bLess(MTH_M_xAbs(_p_stStruct->xAngleDeltaAlphaCut), MTH_M_xSub(MTH_C_Pi, CAM_C_xBaseCutAngle))))
+	{
+		_p_stStruct->hCineinfo->cLastCutAngleSens = 0;
+	}
+
+	if(_p_stStruct->hCineinfo->cLastCutAngleSens == 0)
+		_p_stStruct->hCineinfo->xLastDeltaCut = _p_stStruct->xAngleDeltaAlphaCut;
+
+	xNewAngle = _p_stStruct->xAngleAlphaCut;
+	if((_p_stStruct->hCineinfo->cLastCutAngleSens == -1) && (MTH_M_bGreater(_p_stStruct->xAngleDeltaAlphaCut, MTH_C_ZERO)))
+		xNewAngle = CAM_fn_xOppositeAngle(_p_stStruct);
+	if((_p_stStruct->hCineinfo->cLastCutAngleSens == 1) && (MTH_M_bLess(_p_stStruct->xAngleDeltaAlphaCut, MTH_C_ZERO)))
+		xNewAngle = CAM_fn_xOppositeAngle(_p_stStruct);
+
+	if(CAM_fn_cConstraintMoveCutTestAngle(_p_stStruct, xNewAngle))
+	{
+		cWantedSens = _p_stStruct->hCineinfo->cLastCutAngleSens;
+		if(cWantedSens == 0)
+		{
+
+			if(MTH_M_bGreater(_p_stStruct->xAngleDeltaAlphaCut, MTH_C_ZERO))
+				_p_stStruct->hCineinfo->cLastCutAngleSens = 1;
+			else
+				_p_stStruct->hCineinfo->cLastCutAngleSens = -1;
+		}
+		return;
+	}
+
+	if(_p_stStruct->hCineinfo->cLastCutAngleSens == 0)
+	{
+		if(MTH_M_bGreaterEqual(MTH_M_xAbs(_p_stStruct->xAngleDeltaAlphaCut), MTH_M_xSub(MTH_C_Pi, CAM_C_xBaseCutAngle)))
+		{
+			xNewAngle = CAM_fn_xOppositeAngle(_p_stStruct);
+			if(CAM_fn_cConstraintMoveCutTestAngle(_p_stStruct, xNewAngle))
+			{
+
+				if(MTH_M_bGreater(_p_stStruct->xAngleDeltaAlphaCut, MTH_C_ZERO))
+					_p_stStruct->hCineinfo->cLastCutAngleSens = -1;
+				else
+					_p_stStruct->hCineinfo->cLastCutAngleSens = 1;
+				return;
+			}
+		}
+	}
+
+	_p_stStruct->hCineinfo->cLastCutAngleSens = -2;
 }
 
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)

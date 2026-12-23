@@ -16,6 +16,7 @@
 #include "MEC/hIdCard.h"
 #include "MEC/MECTools.h"
 #include "MEC/MecBhv.h"
+#include "MEC/ParsData.h"
 #include "MEC/dnmcame.h"
 
 #include "MTH/MTH3d.h"

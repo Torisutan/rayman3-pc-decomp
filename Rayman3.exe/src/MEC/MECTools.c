@@ -12,6 +12,9 @@
 #include "ago.h"
 #include "SPO.h"
 
+#define MEC_C_xFrameEpsilon   1.0e-3f
+#define MEC_C_xFrameNominal   (MTH_C_ONE / 60.0f)
+
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
@@ -271,6 +274,32 @@ float MEC_fn_vRoundReal(float xReal, float xEpsilon)
     lValue = (long)xValue;
     xReal = (float)lValue;
     return xReal * xEpsilon;
+}
+
+MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )
+{
+
+	MTH_tdxReal xTmpValue;
+
+	if (xValue >= MTH_C_ONE)
+		xTmpValue = xValue;
+	else if (xValue > MTH_C_ZERO)
+	{
+		xTmpValue = MTH_M_xSub ( MTH_C_ONE, xValue );
+		xTmpValue = MTH_M_xMul ( xTmpValue, xTmpValue );
+		xTmpValue = MTH_M_xMul ( xTmpValue, xTmpValue );
+		xTmpValue = MTH_M_xSub ( MTH_C_ONE, xTmpValue );
+	}
+	else
+		xTmpValue = MTH_C_ZERO;
+
+	if (!_bFrameComp)
+		return xTmpValue;
+
+	if (MTH_M_xAbs(MTH_M_xSub(g_stEngineStructure.stEngineTimer.xFrameLength, MEC_C_xFrameNominal)) > MEC_C_xFrameEpsilon)
+		xTmpValue = (float)pow(xTmpValue, g_stEngineStructure.stEngineTimer.xFrameLength * 60.0f);
+
+	return xTmpValue;
 }
 
 void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector, struct DNM_stMecObstacle *p_stGroundObstacle )

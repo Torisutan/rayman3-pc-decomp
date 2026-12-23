@@ -280,6 +280,25 @@ __inline void LNK_vDisplaySegment(struct LinkActorType_* p_link, unsigned char a
     else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
 
+struct tdstNodeInterpret_* LNK_fn_p_InitAll(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int k;
+
+    for (k = 0; k < 8; k++) {
+        linkStructure[k].p_GhostLinkSPO = 0;
+        linkStructure[k].p_LinkSPO = 0;
+        linkStructure[k].iLinkID = -1;
+    }
+    ui_BCPindexWrite = 0;
+    ui_BCPindexRead = 0;
+    for (k = 0; k < 1000; k++) {
+        a_NetBuffer[k].Time = 30000000;
+    }
+    agoType = 21;
+    vNullVector.xX = 0; vNullVector.xY = 0; vNullVector.xZ = 0;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -544,6 +563,81 @@ struct tdstNodeInterpret_* LNK_fn_SetSendStatusPeriod(struct HIE_tdstSuperObject
         }
     }
     return p_stTree;
+}
+
+void fn_NetReceiveEvents(struct LinkActorType_* p_link)
+{
+    int i;
+    int k;
+    unsigned short cp;
+    unsigned short iAnotherLinkEventIndex;
+
+    iAnotherLinkEventIndex = 1000;
+    p_link->ui_BCPTimeRead++;
+    FUN_004e94f0(p_link);
+    if (!p_link->uiLag)
+    {
+        p_link->ulLastSendDataTime = p_link->ulCurrentTime;
+        while (p_link->ui_BCPTimeRead >= a_NetBuffer[ui_BCPindexRead].Time)
+        {
+            if (p_link->iLinkID == a_NetBuffer[ui_BCPindexRead].iLinkID)
+            {
+                switch (a_NetBuffer[ui_BCPindexRead].Event)
+                {
+                case LNE_CreateCP:
+                    k = a_NetBuffer[ui_BCPindexRead].iValue;
+                    cp = p_link->ui_CutPointNb;
+                    if (cp > 0)
+                    {
+                        for (i = cp - 1; i >= k; i--)
+                            p_link->a_Cutpoint[i + 1] = p_link->a_Cutpoint[i];
+                    }
+                    MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k].Position, &a_NetBuffer[ui_BCPindexRead].vValue);
+                    MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k].prevPosition, &p_link->a_Cutpoint[k].Position);
+                    p_link->ui_CutPointNb++;
+                    break;
+                case LNE_SetCPNormal:
+                    k = a_NetBuffer[ui_BCPindexRead].iValue;
+                    MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k].Normal, &a_NetBuffer[ui_BCPindexRead].vValue);
+                    break;
+                case LNE_CPsStatus:
+                    p_link->ui_CutPointNb = a_NetBuffer[ui_BCPindexRead].iValue;
+                    p_link->xEnergy = a_NetBuffer[ui_BCPindexRead].fValue;
+                    break;
+                case LNE_SetCPSpeed:
+                    k = a_NetBuffer[ui_BCPindexRead].iValue;
+                    MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k].Speed, &a_NetBuffer[ui_BCPindexRead].vValue);
+                    break;
+                case LNE_DeleteCP:
+                    k = a_NetBuffer[ui_BCPindexRead].iValue;
+                    p_link->ui_CutPointNb--;
+                    cp = p_link->ui_CutPointNb;
+                    for (; k < cp; k++)
+                        p_link->a_Cutpoint[k] = p_link->a_Cutpoint[k + 1];
+                    break;
+                case LNE_MoveCP:
+                    k = a_NetBuffer[ui_BCPindexRead].iValue;
+                    MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k].Position, &a_NetBuffer[ui_BCPindexRead].vValue);
+                    break;
+                case LNE_SetEnergy:
+                    p_link->xEnergy = a_NetBuffer[ui_BCPindexRead].fValue;
+                    break;
+                case LNE_Kill:
+                    FUN_004e7090(p_link, LS_Sleep, 1);
+                    break;
+                }
+                a_NetBuffer[ui_BCPindexRead].iLinkID = -1;
+            }
+            else
+            {
+                if (iAnotherLinkEventIndex == 1000 && a_NetBuffer[ui_BCPindexRead].iLinkID >= 0)
+                    iAnotherLinkEventIndex = ui_BCPindexRead;
+            }
+            ui_BCPindexRead = (ui_BCPindexRead + 1) % 1000;
+        }
+        if (iAnotherLinkEventIndex != 1000)
+            ui_BCPindexRead = iAnotherLinkEventIndex;
+    }
 }
 
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV)

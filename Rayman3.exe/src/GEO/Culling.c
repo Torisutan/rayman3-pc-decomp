@@ -98,3 +98,162 @@ long GEO_lCullingSphereNoMMM(
         p_stVpt, p_stShereCenter, xRadius,
         HIE_hRetrieveCurrentMatrix(), p_stMatrix, _lCullingresult);
 }
+
+long GEO_lCullingBox(
+	struct GLD_tdstViewportAttributes_	*p_stVpt,
+	struct MTH3D_tdstVector_			*p_stMin,
+	struct MTH3D_tdstVector_			*p_stMax,
+	long						_lCullingResult)
+{
+	struct MTH3D_tdstVector_				stMinWithCamera, stMaxWithCamera;
+	MTH_tdxReal						xCompute = 0.0f, xValue0, xValue1, xValue2, xValue3, xValue4, xValue5;
+	struct GLI_tdstCamera_*			hCamera;
+	ACP_tdxBool						bComputed = FALSE;
+
+	hCamera = ((struct GLI_tdstSpecificAttributesFor3D_ *) p_stVpt->p_vSpecificToXD)->p_stCam;
+	MTH3D_M_vSubVector( &stMinWithCamera, p_stMin, &gs_stCameraPosInGlobal );
+	MTH3D_M_vSubVector( &stMaxWithCamera, p_stMax, &gs_stCameraPosInGlobal );
+
+	_lCullingResult |= GEO_C_lCullingIntersect;
+	if ( !(_lCullingResult & GEO_C_lCullingNear) )
+	{
+		xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneNear.xX);
+		xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneNear.xY);
+		xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneNear.xZ);
+		xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneNear.xX);
+		xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneNear.xY);
+		xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneNear.xZ);
+
+		xCompute = MTH_M_xMin(xValue0, xValue3) + MTH_M_xMin(xValue1, xValue4) + MTH_M_xMin(xValue2, xValue5);
+		if ( MTH_M_bGreater(xCompute, (-(hCamera->xNear))))
+		{
+			return GEO_C_lCullingOut;
+		}
+		xCompute = MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5);
+		if ( MTH_M_bLess(xCompute, (-(hCamera->xNear))))
+		{
+			_lCullingResult |= GEO_C_lCullingNear;
+		}
+		bComputed = TRUE;
+	}
+	if ( !(_lCullingResult & GEO_C_lCullingFar) )
+	{
+		if ( MTH_M_bDifferentZero(GEO_g_xZFar) )
+		{
+			if ( !bComputed )
+			{
+				xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneNear.xX);
+				xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneNear.xY);
+				xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneNear.xZ);
+				xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneNear.xX);
+				xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneNear.xY);
+				xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneNear.xZ);
+				xCompute = -(MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5));
+			}
+			else
+			{
+				xCompute = -(xCompute);
+			}
+			if ( MTH_M_bGreater(xCompute, GEO_g_xZFar ))
+			{
+				return GEO_C_lCullingOut;
+			}
+
+			GEO_g_xZFarTransparencyLevel = MTH_M_xSub(GEO_g_xZFar, GEO_g_xZFarTransparencyZone);
+			if ( MTH_M_bGreater(xCompute, GEO_g_xZFarTransparencyLevel ))
+				GEO_g_xZFarTransparencyLevel = MTH_M_xSub(MTH_C_ONE, (MTH_M_xMul(MTH_M_xSub(xCompute, GEO_g_xZFarTransparencyLevel), GEO_g_xOoZFarTransparencyZone)));
+			else
+			{
+				GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+				_lCullingResult |= GEO_C_lCullingFar;
+			}
+		}
+		else
+		{
+			GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+			_lCullingResult |= GEO_C_lCullingFar;
+		}
+	}
+	else
+	{
+		GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+	}
+	if ( !(_lCullingResult & GEO_C_lCullingLeft) )
+	{
+		xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneLeft.xX);
+		xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneLeft.xY);
+		xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneLeft.xZ);
+		xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneLeft.xX);
+		xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneLeft.xY);
+		xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneLeft.xZ);
+		xCompute = MTH_M_xMin(xValue0, xValue3) + MTH_M_xMin(xValue1, xValue4) + MTH_M_xMin(xValue2, xValue5);
+		if ( xCompute > hCamera->xDistPlaneLeft )
+		{
+			return GEO_C_lCullingOut;
+		}
+		xCompute = MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5);
+		if (xCompute < hCamera->xDistPlaneLeft)
+		{
+			_lCullingResult |= GEO_C_lCullingLeft;
+		}
+	}
+	if ( !(_lCullingResult & GEO_C_lCullingRight) )
+	{
+		xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneRight.xX);
+		xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneRight.xY);
+		xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneRight.xZ);
+		xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneRight.xX);
+		xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneRight.xY);
+		xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneRight.xZ);
+		xCompute = MTH_M_xMin(xValue0, xValue3) + MTH_M_xMin(xValue1, xValue4) + MTH_M_xMin(xValue2, xValue5);
+		if (xCompute > hCamera->xDistPlaneRight)
+		{
+			return GEO_C_lCullingOut;
+		}
+		xCompute = MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5);
+		if (xCompute < hCamera->xDistPlaneRight)
+		{
+			_lCullingResult |= GEO_C_lCullingRight;
+		}
+	}
+	if ( !(_lCullingResult & GEO_C_lCullingUp) )
+	{
+		xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneUp.xX);
+		xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneUp.xY);
+		xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneUp.xZ);
+		xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneUp.xX);
+		xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneUp.xY);
+		xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneUp.xZ);
+		xCompute = MTH_M_xMin(xValue0, xValue3) + MTH_M_xMin(xValue1, xValue4) + MTH_M_xMin(xValue2, xValue5);
+		if (xCompute > hCamera->xDistPlaneUp)
+		{
+			return GEO_C_lCullingOut;
+		}
+		xCompute = MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5);
+		if (xCompute < hCamera->xDistPlaneUp)
+		{
+			_lCullingResult |= GEO_C_lCullingUp;
+		}
+	}
+	if ( !(_lCullingResult & GEO_C_lCullingDown) )
+	{
+		xValue0 = MTH_M_xMul(stMinWithCamera.xX, gs_stGlobalNormPlaneDown.xX);
+		xValue1 = MTH_M_xMul(stMinWithCamera.xY, gs_stGlobalNormPlaneDown.xY);
+		xValue2 = MTH_M_xMul(stMinWithCamera.xZ, gs_stGlobalNormPlaneDown.xZ);
+		xValue3 = MTH_M_xMul(stMaxWithCamera.xX, gs_stGlobalNormPlaneDown.xX);
+		xValue4 = MTH_M_xMul(stMaxWithCamera.xY, gs_stGlobalNormPlaneDown.xY);
+		xValue5 = MTH_M_xMul(stMaxWithCamera.xZ, gs_stGlobalNormPlaneDown.xZ);
+		xCompute = MTH_M_xMin(xValue0, xValue3) + MTH_M_xMin(xValue1, xValue4) + MTH_M_xMin(xValue2, xValue5);
+		if (xCompute > hCamera->xDistPlaneDown)
+		{
+			return GEO_C_lCullingOut;
+		}
+		xCompute = MTH_M_xMax(xValue0, xValue3) + MTH_M_xMax(xValue1, xValue4) + MTH_M_xMax(xValue2, xValue5);
+		if (xCompute < hCamera->xDistPlaneDown)
+		{
+			_lCullingResult |= GEO_C_lCullingDown;
+		}
+	}
+
+	return _lCullingResult;
+}

@@ -159,6 +159,12 @@ LST2_M_SingleLinkGetMember(n, hAnchor, hLastElement)
 LST2_M_SingleLinkGetMember(n, (hElement), hNextBrother)
 #define LST2_M_SingleLinkGetNumberOfElements(n, hAnchor)        \
 LST2_M_SingleLinkGetMember(n, hAnchor, lNumberOfElements)
+#define LST2_M_SingleLinkInitAnchor(n, hAnchor)             \
+{													\
+    LST2_M_SingleLinkGetFirstElement(n, (hAnchor))= LST2_C_SingleLinkInvalid;       \
+    LST2_M_SingleLinkGetLastElement(n, (hAnchor)) = LST2_C_SingleLinkInvalid;       \
+    LST2_M_SingleLinkGetNumberOfElements(n, (hAnchor))= 0;                              \
+}
 #define LST2_M_StaticAddHead(hAnchor, hElement)                         LST2_M_SingleLinkAddHead(SLk, hAnchor, hElement)
 #define LST2_M_StaticAddTail(hAnchor, hElement)                         LST2_M_SingleLinkAddTail(SLk, hAnchor, hElement)
 #define LST2_M_StaticElementDeclaration(TypeElement)                    LST2_M_SingleLinkElementDeclaration(SLk, TypeElement)
@@ -168,6 +174,7 @@ LST2_M_SingleLinkGetMember(n, hAnchor, lNumberOfElements)
 #define LST2_M_StaticGetLastElement(hAnchor)                            LST2_M_SingleLinkGetLastElement(SLk, hAnchor)
 #define LST2_M_StaticGetNextElement(_hElement)                          LST2_M_SingleLinkGetNextElement(SLk, _hElement)
 #define LST2_M_StaticGetNumberOfElements(hAnchor)                       LST2_M_SingleLinkGetNumberOfElements(SLk, hAnchor)
+#define LST2_M_StaticInitAnchor(hAnchor)                                LST2_M_SingleLinkInitAnchor(SLk, hAnchor)
 #define LST3_M_SingleLinkInsertBetween(n, hAnchor, hElement,hPrevElement,hNextElement)  \
 {                                                                                       \
     LST2_M_SingleLinkGetNextElement(n, (hElement)) = (hNextElement);                    \

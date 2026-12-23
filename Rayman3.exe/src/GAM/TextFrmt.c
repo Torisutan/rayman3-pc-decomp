@@ -149,6 +149,57 @@ unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, s
     return (unsigned short)wCharIndex;
 }
 
+long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
+                                  ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine)
+{
+    long i = 1;
+
+    switch (*(szString++))
+    {
+    case 'C':
+    case 'c':
+        p_stStatus->cJustificationMode = 'c';
+        break;
+
+    case 'H':
+    case 'h':
+
+        p_stStatus->xLineHeight = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'L':
+    case 'l':
+        *p_bLineBreak = TRUE;
+        *p_bStartLine = TRUE;
+        p_stStatus->xBaseCharX = p_stStatus->xBaseToAddX = MTH_C_ZERO;
+        p_stStatus->xBaseCharZ -= p_stStatus->xLineHeight;
+        break;
+
+    case 'W':
+    case 'w':
+
+        p_stStatus->xCharWidth = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'Z':
+    case 'z':
+
+        p_stStatus->xCharZoom = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'o':
+    case 'O':
+        OffsetObjectTable = atoi(szString);
+        break;
+    }
+    while (*szString != ':')
+    {
+        szString++;
+        i++;
+    }
+    return (++i);
+}
+
 void TFMT_vInitTextAfficheStructure(void)
 {
     int iCpt;

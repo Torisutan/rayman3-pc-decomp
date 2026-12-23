@@ -15,6 +15,12 @@
 #include "SCT.h"
 #include "LDR/Specif/u_memory.h"
 
+typedef signed short	tdxSShortQuater4[4];
+extern	tdxSShortQuater4			*p_a4_xQuaternions;
+extern	struct tdstOnlyFrame_				*p_stOnlyFrames;
+
+void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
+
 __inline unsigned int fn_ulFrameFromFloat(float xFrame)
 {
     return (unsigned int)xFrame;
@@ -149,6 +155,39 @@ struct MTH3D_tdstVector_* fn_p_stGetLinearSpeedVector(struct tdstAnim3d_* _p_stA
         if (p_stCurrentOnlyFrame->uwNumOfSpeedVector == 0xFFFF)
             return NULL;
         return &gp_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
+    }
+}
+
+struct MTH3D_tdstMatrix_ *__cdecl fn_p_stGetAngularSpeedMatrix(struct tdstAnim3d_ *_p_stAnim3d, unsigned short _uwFrame,
+                                                       struct MTH3D_tdstMatrix_ *p_stMatrix)
+{
+    unsigned short uwNumOfA3dGENERAL;
+    struct tdstA3dGENERAL_ *p_stCurrentA3dGENERAL;
+    struct tdstOnlyFrame_ *p_stCurrentOnlyFrame;
+
+    if (_uwFrame >= _p_stAnim3d->uwNumberOfFrames)
+        return NULL;
+
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(uwNumOfA3dGENERAL, _uwFrame);
+
+    _uwFrame -= p_stCurrentA3dGENERAL->uwStartFrame;
+
+    p_stCurrentOnlyFrame = &p_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame];
+
+    if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid)
+    {
+        return NULL;
+    }
+    else
+    {
+        float a4_xQuatOri[4];
+
+        fn_v_ExpandQuat(a4_xQuatOri,p_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
+
+        fn_v_QuatToMatrix((float (*)[3])(p_stMatrix), a4_xQuatOri);
+
+        return p_stMatrix;
     }
 }
 

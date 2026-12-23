@@ -218,6 +218,25 @@ void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_
     HMU_fn_vFree((void**)&p_hSupObjElt, 1);
 }
 
+void fn_vAddList (struct tdstList_ *p_ListA, struct tdstList_ *p_ListB)
+{
+    unsigned char ucA, ucB, ucSizeA;
+    struct HIE_tdstSuperObject_* hPerso;
+
+    ucSizeA = p_ListA->ucNbElt;
+    for (ucB = 0; ucB < p_ListB->ucNbElt; ucB++)
+    {
+        hPerso = p_ListB->p_hTabElt[ucB];
+
+        for (ucA = 0; (ucA<ucSizeA) && p_ListA->p_hTabElt[ucA] != hPerso; ucA++) {};
+
+        if (p_ListA->p_hTabElt[ucA] != hPerso)
+        {
+            fn_vPutInList(p_ListA,hPerso);
+        }
+    }
+}
+
 void fn_vAffectZddInList(struct tdstList_ *p_List, struct HIE_tdstSuperObject_* p_stPerso,
 						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {

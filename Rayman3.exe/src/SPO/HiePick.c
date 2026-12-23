@@ -48,3 +48,11 @@ short HIE_bIntersectSegmentWithSuperObject(
     HIE_fn_bPopMatrix();
     return xReturnValue;
 }
+
+ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj)
+{
+    short NumberOfObjectsFound = 0;
+    long lResult;
+
+    return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) != 0);
+}

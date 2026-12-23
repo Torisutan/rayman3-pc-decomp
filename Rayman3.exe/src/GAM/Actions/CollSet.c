@@ -145,6 +145,40 @@ void fn_vCollSetFree(struct tdstEngineObject_* p_stObject)
     fn_vCollSetFreeInitValueSAI(p_stObject->h_CollSet);
 }
 
+void fn_vCollSetInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (!p_stObject) {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (!p_stObject->h_CollSet) {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+
+    switch (eObjectInit)
+    {
+    case OTI_WhenGameStart:
+    case OTI_MapLoaded:
+    case OTI_LoadSavedGame:
+        fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
+        p_stObject->h_CollSet->stColliderInfo.ucColliderPriority = 0;
+        p_stObject->h_CollSet->ulFBZddPriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdePriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdmPriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdrPriviligedZones = 0;
+        break;
+    case OTI_ReinitTheMap:
+    case OTI_PlayerDead:
+        p_stObject->h_CollSet->stColliderInfo.ucColliderPriority = 0;
+        p_stObject->h_CollSet->ulFBZddPriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdePriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdmPriviligedZones = 0;
+        p_stObject->h_CollSet->ulFBZdrPriviligedZones = 0;
+        break;
+    case OTI_AlwaysCreated:
+        break;
+    }
+}
+
 void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

@@ -431,6 +431,14 @@ unsigned char AGO2_CreateOrdinaryParticle(void)
     return 1;
 }
 
+void AGO2_ProcessSimpleParticleWithSpeedAndGravity(struct AGO2_Part_ *p)
+{
+    p->Direction.xZ -= g_fTimeDifference * 9.81f;
+    p->Position.xX += MTH_M_xMul(p->Direction.xX, g_fTimeDifference);
+    p->Position.xY += MTH_M_xMul(p->Direction.xY, g_fTimeDifference);
+    p->Position.xZ += MTH_M_xMul(p->Direction.xZ, g_fTimeDifference);
+}
+
 void AGO2_FadeNormal(struct AGO2_Part_* p)
 {
     p->xTransparency -= g_fTimeDifference * p->xTransparencySpeed;
@@ -494,6 +502,49 @@ unsigned char AGO2_CreateFlow(unsigned int ulParticleType, struct AGO2_Part_* p,
         pParticleArray++;
     }
     return 1;
+}
+
+void AGO2_ProcessFlow(struct AGO2_Part_ *p)
+{
+    struct AGO2_FlowParticle_ *pParticleArray;
+    unsigned int i;
+    float LocalG;
+    float TimeDiff;
+    float fX;
+    float fY;
+    float fZ;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    pParticleArray = (struct AGO2_FlowParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArray)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    TimeDiff = g_fTimeDifference;
+    LocalG = TimeDiff * 19.62f;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(pParticleArray->Flags & 1))
+        {
+            pParticleArray->Direction.xZ -= LocalG;
+            fX = MTH_M_xMul(pParticleArray->Direction.xX, TimeDiff);
+            pParticleArray->PreviousPosition.xX = pParticleArray->Position.xX - fX;
+            fY = MTH_M_xMul(pParticleArray->Direction.xY, TimeDiff);
+            pParticleArray->PreviousPosition.xY = pParticleArray->Position.xY - fY;
+            fZ = MTH_M_xMul(pParticleArray->Direction.xZ, TimeDiff);
+            pParticleArray->PreviousPosition.xZ = pParticleArray->Position.xZ - fZ;
+            pParticleArray->Position.xX += fX;
+            pParticleArray->Position.xY += fY;
+            pParticleArray->Position.xZ += fZ;
+        }
+        pParticleArray++;
+    }
 }
 
 void AGO2_DisplayFlow(struct AGO2_Part_* p)
@@ -670,6 +721,61 @@ void AGO2_DisplayLeaves(struct AGO2_Part_* p)
     }
 }
 
+unsigned char AGO2_CreateBees(unsigned int ulParticleType, struct AGO2_Part_ *p, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    unsigned int i;
+    float RandomValue;
+    float RandomValueX;
+    float RandomValueY;
+    float RandomValueZ;
+    struct AGO2_BeeParticle_ *pParticleArray;
+    float *p1;
+    float *p2;
+
+    Position->xZ += 1.0f;
+    p1 = (float *)&AGO_g_BeeTargetPosition; p2 = (float *)Position;
+    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    if (AGO2_bIsTypeAlreadyExists(ulParticleType))
+        return 0;
+    p->GroupNumber = ParticleNumber;
+    p->hGroup = AGO2_MEM_Alloc(ParticleNumber * sizeof(struct AGO2_BeeParticle_));
+    if (p->hGroup == 0)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return 0;
+    }
+    pParticleArray = (struct AGO2_BeeParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (pParticleArray == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return 0;
+    }
+    p->xTransparencySpeed = 100.0f;
+    p->xSize[0] = 0.03f;
+    p->xSize[1] = 0.03f;
+    p->xShrinkingSpeed = 0.1f;
+    for (i = 0; i < ParticleNumber; i++)
+    {
+        RandomValue = AGO2_M_xRand(60.0f, 150.0f);
+        RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
+        RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
+        RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
+        pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].xTransparency = AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Position.xX = Position->xX + RandomValueX;
+        pParticleArray[i].Position.xY = Position->xY + RandomValueY;
+        pParticleArray[i].Position.xZ = Position->xZ + RandomValueZ;
+        pParticleArray[i].Direction.xX = AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Direction.xY = AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Direction.xZ = AGO2_M_xRand(-6.5f, 25.5f);
+        pParticleArray[i].Parameters.xX = AGO2_M_xRand(0.5f, 2.0f);
+        pParticleArray[i].Flags = 0;
+    }
+    return 1;
+}
+
 void AGO2_DisplayBees(struct AGO2_Part_* p)
 {
     struct AGO2_FlowParticle_* pParticleArray;
@@ -684,6 +790,44 @@ void AGO2_DisplayBees(struct AGO2_Part_* p)
         }
         GLI_vDisplaySerialBees((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (struct AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
     }
+}
+
+unsigned char AGO2_CreateFire(unsigned int ulParticleType, struct AGO2_Part_ *p, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    struct AGO2_FlowParticle_ *pParticleArray;
+    unsigned int i;
+
+    ParticleNumber = ParticleNumber * 2;
+    p->GroupNumber = ParticleNumber;
+    p->hGroup = AGO2_MEM_Alloc(ParticleNumber * sizeof(struct AGO2_FlowParticle_));
+    if (p->hGroup == 0)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return 0;
+    }
+    pParticleArray = (struct AGO2_FlowParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (pParticleArray == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return 0;
+    }
+    p->xTransparencySpeed = 400.0f;
+    p->xSize[0] = 0.3f;
+    p->xSize[1] = 0.3f;
+    p->xShrinkingSpeed = 0.1f;
+    for (i = 0; i < ParticleNumber; i++)
+    {
+        pParticleArray[i].Position.xX = Position->xX + AGO2_M_xRand(-1.3f, 1.3f);
+        pParticleArray[i].Position.xY = Position->xY + AGO2_M_xRand(-1.3f, 1.3f);
+        pParticleArray[i].Position.xZ = Position->xZ + AGO2_M_xRand(-1.3f, 1.3f);
+        pParticleArray[i].xTransparency = 255.0f;
+        pParticleArray[i].Direction.xX = AGO2_M_xRand(-0.5f, 0.5f);
+        pParticleArray[i].Direction.xY = AGO2_M_xRand(-0.5f, 0.5f);
+        pParticleArray[i].Direction.xZ = AGO2_M_xRand(1.5f, 1.6f);
+        pParticleArray[i].Flags = 0;
+    }
+    return 1;
 }
 
 void AGO2_ProcessFire(struct AGO2_Part_ *p)
@@ -712,9 +856,9 @@ void AGO2_ProcessFire(struct AGO2_Part_ *p)
         if (!(pParticleArray->Flags & 1))
         {
             pParticleArray->Direction.xZ += LocalG;
-            { float f = pParticleArray->Direction.xX; pParticleArray->Position.xX += f * TimeDiff; }
-            { float f = pParticleArray->Direction.xY; pParticleArray->Position.xY += f * TimeDiff; }
-            { float f = pParticleArray->Direction.xZ; pParticleArray->Position.xZ += f * TimeDiff; }
+            pParticleArray->Position.xX += MTH_M_xMul(pParticleArray->Direction.xX, TimeDiff);
+            pParticleArray->Position.xY += MTH_M_xMul(pParticleArray->Direction.xY, TimeDiff);
+            pParticleArray->Position.xZ += MTH_M_xMul(pParticleArray->Direction.xZ, TimeDiff);
         }
         pParticleArray++;
     }
@@ -741,6 +885,125 @@ unsigned char AGO2_CreateFFRing(int unused, struct AGO2_Part_* p, struct AGO_V4D
     p->xSize[1] = 1.0f;
     p->xTransparency = 255.0f;
     return 1;
+}
+
+void AGO2_DisplayFFWhirl(struct AGO2_Part_ *p)
+{
+    int i;
+    int j;
+    float p1b[3];
+    float p1h[3];
+    float p2b[3];
+    float p2h[3];
+    float cos1;
+    float sin1;
+    float CurrentHeight;
+    float DiameterMul;
+    float AlphaVal;
+    float CurrentAngle;
+
+    p->Direction.xX *= 0.5f;
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * -30.75f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.3f;
+            p1h[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * 0.25);
+            CurrentHeight += 0.2f;
+            p2b[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.3f;
+            p2h[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 5.0f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * 12.55f;
+    DiameterMul = 1.0f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p1h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+            CurrentHeight += 0.15f;
+            DiameterMul += 0.013f;
+            p2b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p2h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 4.5f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * 20.55f;
+    DiameterMul = 1.0f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p1h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+            CurrentHeight += 0.175f;
+            DiameterMul += 0.01f;
+            p2b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p2h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 4.0f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    p->ulType |= 1;
 }
 
 void AGO2_DisplayForceField(struct AGO2_Part_* p)
@@ -901,6 +1164,56 @@ void AGO2_DisplayIce(struct AGO2_Part_* p)
     MTH3D_M_vSetVectorElements(&Temp1, -0.707f, -0.707f, -0.707f);
     AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
     DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+}
+
+void AGO2_ProcessForceField(struct AGO2_Part_ *p)
+{
+    struct AGO2_BalloonPart_ *pParticleArray;
+    unsigned int i;
+    unsigned int j;
+    int FoundOneValidParticle;
+    struct MTH3D_tdstVector_ CenteredPoints[4];
+    float cos1;
+    float sin1;
+    float x;
+    float y;
+
+    pParticleArray = (struct AGO2_BalloonPart_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    FoundOneValidParticle = 0;
+    if (pParticleArray == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        p->ulType |= 1;
+        return;
+    }
+    for (i = 0; i < p->GroupNumber; pParticleArray++, i++)
+    {
+        pParticleArray->fTransparency -= pParticleArray->fTransparencySpeed * g_fTimeDifference;
+        cos1 = (float)cos(pParticleArray->f_GSpeed * g_fTimeDifference);
+        sin1 = (float)sin(pParticleArray->f_GSpeed * g_fTimeDifference);
+        if (pParticleArray->fTransparency > 0.0f)
+        {
+            FoundOneValidParticle = 1;
+            for (j = 0; j < 4; j++)
+            {
+                CenteredPoints[j].xX = pParticleArray->Points[j].xX - p->Position.xX;
+                CenteredPoints[j].xY = pParticleArray->Points[j].xY - p->Position.xY;
+                CenteredPoints[j].xZ = pParticleArray->Points[j].xZ - p->Position.xZ;
+                x = CenteredPoints[j].xX * cos1 + CenteredPoints[j].xY * sin1;
+                y = CenteredPoints[j].xY * cos1 - CenteredPoints[j].xX * sin1;
+                CenteredPoints[j].xX = x;
+                CenteredPoints[j].xY = y;
+            }
+            for (j = 0; j < 4; j++)
+            {
+                pParticleArray->Points[j].xX = CenteredPoints[j].xX + p->Position.xX;
+                pParticleArray->Points[j].xY = CenteredPoints[j].xY + p->Position.xY;
+                pParticleArray->Points[j].xZ = CenteredPoints[j].xZ + p->Position.xZ;
+            }
+        }
+    }
+    if (!FoundOneValidParticle)
+        p->ulType |= 1;
 }
 
 unsigned char AGO2_CreateCylinder(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)

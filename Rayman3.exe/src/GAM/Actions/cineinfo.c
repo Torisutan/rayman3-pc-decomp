@@ -61,6 +61,68 @@ unsigned int CAM_fn_ulCineinfoSizeOf(void)
     return(sizeof(struct tdstCineinfo_));
 }
 
+void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
+{
+	if (_p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (_p_stObject->h_Cineinfo!=NULL)
+		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+
+	_p_stObject->h_Cineinfo = CAM_fn_hCineinfoRealAlloc();
+	_p_stObject->h_Cineinfo->hInit = CAM_fn_hCineinfoInternalRealAlloc();
+	_p_stObject->h_Cineinfo->hCurrent = CAM_fn_hCineinfoInternalRealAlloc();
+	_p_stObject->h_Cineinfo->hVisibility = CAM_fn_hCineinfoInternalRealAlloc();
+	_p_stObject->h_Cineinfo->hWork = CAM_fn_hCineinfoInternalRealAlloc();
+
+
+	MTH3D_M_vNullVector(&_p_stObject->h_Cineinfo->hInit->stShiftTarget);
+	MTH3D_M_vNullVector(&_p_stObject->h_Cineinfo->hInit->stShiftPos);
+
+	_p_stObject->h_Cineinfo->hInit->xDistMin = (MTH_tdxReal)6.0f;
+	_p_stObject->h_Cineinfo->hInit->xDistMax = (MTH_tdxReal)6.0f;
+	_p_stObject->h_Cineinfo->hInit->xBoundDistMin = (MTH_tdxReal)2.0f;
+	_p_stObject->h_Cineinfo->hInit->xBoundDistMax = (MTH_tdxReal)10.0f;
+
+	_p_stObject->h_Cineinfo->hInit->xAngleAlpha = MTH_C_ZERO;
+	_p_stObject->h_Cineinfo->hInit->xAngleShiftAlpha = MTH_C_ZERO;
+	_p_stObject->h_Cineinfo->hInit->xAngleTheta = MTH_C_ZERO;
+	_p_stObject->h_Cineinfo->hInit->xAngleShiftTheta = MTH_C_ZERO;
+
+	_p_stObject->h_Cineinfo->hInit->xLinearSpeed = (MTH_tdxReal)200.0f;
+	_p_stObject->h_Cineinfo->hInit->xLinearIncreaseSpeed = (MTH_tdxReal)1.0f;
+	_p_stObject->h_Cineinfo->hInit->xLinearDecreaseSpeed = MTH_C_ZERO;
+
+	_p_stObject->h_Cineinfo->hInit->xAngularSpeed = (MTH_tdxReal)3.14f;
+	_p_stObject->h_Cineinfo->hInit->xAngularIncreaseSpeed = (MTH_tdxReal)1.0f;
+	_p_stObject->h_Cineinfo->hInit->xAngularDecreaseSpeed = MTH_C_ZERO;
+
+	_p_stObject->h_Cineinfo->hInit->xTargetSpeed = (MTH_tdxReal)200.0f;
+	_p_stObject->h_Cineinfo->hInit->xTargetIncreaseSpeed = (MTH_tdxReal)1.0f;
+	_p_stObject->h_Cineinfo->hInit->xTargetDecreaseSpeed = MTH_C_ZERO;
+
+	_p_stObject->h_Cineinfo->hInit->xFocal = (MTH_tdxReal)1.5f;
+
+	_p_stObject->h_Cineinfo->hInit->xZMin = MTH_C_InfinitMinus;
+	_p_stObject->h_Cineinfo->hInit->xZMax = MTH_C_InfinitPlus;
+
+	_p_stObject->h_Cineinfo->hInit->hSuperObjectTargeted = NULL;
+	_p_stObject->h_Cineinfo->hInit->hSecondSuperObjectTargeted = NULL;
+
+	_p_stObject->h_Cineinfo->hInit->uwDNMFlags = 0;
+	_p_stObject->h_Cineinfo->hInit->uwIAFlags = 0;
+
+	_p_stObject->h_Cineinfo->hInit->eTypeOfViewport = CAM_e_NoViewport;
+	_p_stObject->h_Cineinfo->hInit->cChannel = -1;
+	_p_stObject->h_Cineinfo->hInit->bIsActive = 0;
+
+	FUN_004602e0(_p_stObject->h_Cineinfo);
+	_p_stObject->h_Cineinfo->fTransparency = 128.0f;
+	_p_stObject->h_Cineinfo->fTransparencySpeed = 1.0f;
+	_p_stObject->h_Cineinfo->bLightComputation = 0;
+}
+
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
 {
     if (!_p_stObject) {
@@ -351,6 +413,8 @@ void CAM_fn_vAveragePosition(struct tdstCineinfo_* _hCineinfo,MTH_tdxReal xTimeW
 			if(tmpTime && !MTH3D_M_bIsNullVector(p_stTmp))
 			{
 				xCurrentTime += tmpTime;
+
+
 
 				MTH3D_M_vMulAddVector( p_result, tmpTime , p_stTmp , p_result );
 
