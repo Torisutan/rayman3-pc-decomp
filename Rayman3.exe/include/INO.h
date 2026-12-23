@@ -2,6 +2,7 @@
 #define __INO_H__
 
 #include "INO/Joystick.h"
+#include "INO/errino.h"
 #include "INO/inomain.h"
 #include "INO/joyinit.h"
 

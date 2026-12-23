@@ -5,6 +5,8 @@
 #include "ERM.h"
 #include "FMN.h"
 
+void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile);
+
 struct FIL_tdstConcatFileElement_
 {
     char *p_szFileName;
@@ -29,6 +31,27 @@ struct FIL_tdstConcatFile_
 
     struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
 };
+
+void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile)
+{
+    unsigned long i;
+
+    if (hConcatFile->d_szPathList != NULL) {
+        for (i = 0; i < hConcatFile->ulNumberOfPath; ++i) {
+            HMU_fn_vFree((void **)&hConcatFile->d_szPathList[i], 1);
+        }
+        HMU_fn_vFree((void **)&hConcatFile->d_szPathList, 1);
+    }
+
+    if (hConcatFile->d_stConcatFileElement != NULL) {
+        for (i = 0; i < hConcatFile->ulNumberOfFile; ++i) {
+            HMU_fn_vFree((void **)&hConcatFile->d_stConcatFileElement[i].p_szFileName, 1);
+        }
+        HMU_fn_vFree((void **)&hConcatFile->d_stConcatFileElement, 1);
+    }
+
+    HMU_fn_vFree((void **)&hConcatFile, 1);
+}
 
 FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
 {

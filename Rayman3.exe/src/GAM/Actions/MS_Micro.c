@@ -111,6 +111,15 @@ void fn_vMicroFree(struct tdstEngineObject_* p_stObject)
     }
 }
 
+struct tdstMicro_* fn_h_MicroRealAlloc()
+{
+   struct tdstMicro_* h_MS_Micro;
+
+   h_MS_Micro = (struct tdstMicro_*)M_p_GameMallocInHLM(fn_ulMicroSizeOf());
+   h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
+   return(h_MS_Micro);
+}
+
 void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

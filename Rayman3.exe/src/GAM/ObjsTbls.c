@@ -8,6 +8,34 @@
 #include "MOR.h"
 #include "PO.h"
 #include "SCT.h"
+#include "SPO.h"
+
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+static __inline
+struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_CurrentObjectsTable);
+}
+
+void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(struct HIE_tdstSuperObject_* p_stSuperObject,
+                                                         unsigned short w_ObjectA, unsigned short w_ObjectB)
+{
+    struct tdstObjectsTableElement_ stObjectsTableElement;
+
+    if (fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_stSuperObject, 3dData)) == NULL) return;
+
+    memcpy(&stObjectsTableElement,
+           &(fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_stSuperObject, 3dData))->d_stObjectsTable[w_ObjectB]),
+           sizeof(struct tdstObjectsTableElement_));
+
+    memcpy(&(fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_stSuperObject, 3dData))->d_stObjectsTable[w_ObjectB]),
+           &(fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_stSuperObject, 3dData))->d_stObjectsTable[w_ObjectA]),
+           sizeof(struct tdstObjectsTableElement_));
+
+    memcpy(&(fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_stSuperObject, 3dData))->d_stObjectsTable[w_ObjectA]),
+           &stObjectsTableElement,
+           sizeof(struct tdstObjectsTableElement_));
+}
 
 void fn_vCopyObjectFromObjectTabletoAnother(struct tdstObjectsTablesList_* _hTargetTable, struct tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject)
 {

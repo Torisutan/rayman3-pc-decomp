@@ -24,4 +24,7 @@ void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_* p_stSuperObjec
 void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
 void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
 
+#define C_ucNormal  0
+#define C_ucReverse 1
+
 #endif

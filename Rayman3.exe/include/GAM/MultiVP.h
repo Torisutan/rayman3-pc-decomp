@@ -3,8 +3,6 @@
 
 #include "GAM/AlwAct.h"
 #include "GAM/Family.h"
-#include "MAT/matsprot.h"
-#include "MTH/MTH3d.h"
 #include "GAM/GameMenu2D/DisplayMenu2D.h"
 #include "GAM/MainChar.h"
 #include "GAM/ToolCam.h"

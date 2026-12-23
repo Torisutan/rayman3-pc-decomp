@@ -6,6 +6,12 @@
 #include "COL.h"
 #include "GAM.h"
 #include "HMU.h"
+#include "GEO.h"
+
+struct COL_tdstCollideObject_ *FUN_005551d0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void FUN_00555230(struct COL_tdstCollideObject_ *hObject);
+void GEO_xGrowSphereWithPoint( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stInCenter, MTH_tdxReal xInRadius, struct MTH3D_tdstVector_ *p_stPoint);
+void GEO_xMergeSpheres( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stCenterA, MTH_tdxReal xRadiusA, struct MTH3D_tdstVector_ *p_stCenterB, MTH_tdxReal xRadiusB);
 
 static int gs_pstGeoObject;
 
@@ -39,6 +45,24 @@ void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, st
     {
         MTH3D_M_vSetZofVector(p_stMaxPoint, MTH3D_M_xGetZofVector(p_stPointToTest));
     }
+}
+
+void FUN_00555230(struct COL_tdstCollideObject_ *hObject)
+{
+    ACP_tdxIndex i;
+    ACP_tdxIndex xNb;
+
+    xNb = hObject->xNbElements;
+    for (i = 0; i < xNb; i++)
+        hObject->d_xListOfElementsTypes[i] = GEO_C_xElementNULL;
+
+    hObject->p_stOctree = NULL;
+    hObject->xNbParallelBoxes = 0;
+    hObject->d_stListOfParallelBoxes = NULL;
+    hObject->xBoudingSphereRadius = 0.0f;
+    hObject->xBoudingSphereCenter.xX = 0.0f;
+    hObject->xBoudingSphereCenter.xY = 0.0f;
+    hObject->xBoudingSphereCenter.xZ = 0.0f;
 }
 
 void COL_vCreateObjectListOfParallelBox(struct COL_tdstCollideObject_* hObject, short xNumberOfParallelBoxes)
@@ -133,6 +157,17 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
     }
 }
 
+void FUN_00555670(struct COL_tdstCollideObject_ *hObject)
+{
+    ACP_tdxIndex xIndex;
+
+    if (hObject->xNbParallelBoxes == 0) return;
+    if (hObject->d_stListOfParallelBoxes == NULL)
+        COL_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes);
+    for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
+        COL_vComputeObjectParallelBox(hObject, xIndex);
+}
+
 short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement)
 {
     return hObject->d_xListOfElementsTypes[xElement];
@@ -146,6 +181,12 @@ void COL_vSetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_
 void COL_vGetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_tdstVector_* p_stPoint, short xIndexOfPoint)
 {
     *p_stPoint = hObject->d_stListOfPoints[xIndexOfPoint];
+}
+
+void COL_vCreateCollideObject(struct COL_tdstCollideObject_ **p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    *p_hObject = FUN_005551d0(xNbPoints, xNbElements);
+    FUN_00555230(*p_hObject);
 }
 
 short COL_xGetCollideObjectNumberOfPoints(struct COL_tdstCollideObject_* hObject)
@@ -177,6 +218,25 @@ struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParall
     return (struct MTH3D_tdstVector_*)_p_stParallelBox;
 }
 
+void COL_vGetNormalOfGeometricObjectElement(
+    struct COL_tdstCollideObject_ *hObject,
+    ACP_tdxIndex           xElementIndex,
+    ACP_tdxIndex           xDataElementIndex,
+    struct MTH3D_tdstVector_      *p_stNormal)
+{
+    struct COL_tdstElementIndexedTriangles_ *p_stElementIndexedTriangles;
+
+    MTH3D_M_vNullVector ( p_stNormal );
+
+    switch ( hObject->d_xListOfElementsTypes[xElementIndex] )
+    {
+    case GEO_C_xElementIndexedTriangles :
+        p_stElementIndexedTriangles = (struct COL_tdstElementIndexedTriangles_ *)(hObject->d_stListOfElements[xElementIndex]);
+        MTH3D_M_vCopyVector ( p_stNormal, (p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex) );
+        break;
+    }
+}
+
 struct MTH3D_tdstVector_* COL_fn_pGetMaxPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox)
 {
     return &_p_stParallelBox->stMaxPoint;
@@ -190,4 +250,37 @@ void COL_fn_vGetInfoFromGeometricSphere(struct MTH3D_tdstVector_* _p_stSphereCen
     p_stCenter = &_hBoundingVolume->d_stListOfPoints[p_stOneSphere->xCenterPoint];
     MTH3D_M_vCopyVector(_p_stSphereCenter, p_stCenter);
     *_p_xSphereRadius = p_stOneSphere->xRadius;
+}
+
+void COL_fn_vAddObjectToSphere(
+    struct COL_tdstCollideObject_ *_hGeometricObject,
+    struct MTH3D_tdstVector_      *_p_stSphereCenter,
+    MTH_tdxReal           *_p_xSphereRadius)
+{
+    long              i, lElementCounter;
+    struct MTH3D_tdstVector_ *p_stVertex;
+    struct MTH3D_tdstVector_  stSphereCenterLocal;
+    MTH_tdxReal       xSphereRadiusLocal;
+
+    p_stVertex = _hGeometricObject->d_stListOfPoints;
+    for (i = 0; i < _hGeometricObject->xNbPoints; i++, p_stVertex++)
+        GEO_xGrowSphereWithPoint(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, p_stVertex);
+
+    for (lElementCounter = 0; lElementCounter < _hGeometricObject->xNbElements; lElementCounter++)
+    {
+        switch (_hGeometricObject->d_xListOfElementsTypes[lElementCounter])
+        {
+        case GEO_C_xElementSpheres:
+            {
+                struct COL_tdstElementSpheres_ *p_stLocalElementSphere = (struct COL_tdstElementSpheres_ *)_hGeometricObject->d_stListOfElements[lElementCounter];
+                for (i = 0; i < p_stLocalElementSphere->xNbSpheres; i++)
+                {
+                    stSphereCenterLocal = _hGeometricObject->d_stListOfPoints[p_stLocalElementSphere->d_stListOfSpheres[i].xCenterPoint];
+                    xSphereRadiusLocal = p_stLocalElementSphere->d_stListOfSpheres[i].xRadius;
+                    GEO_xMergeSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
+                }
+            }
+            break;
+        }
+    }
 }

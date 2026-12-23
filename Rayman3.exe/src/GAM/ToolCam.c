@@ -19,6 +19,17 @@
 #include "PLD.h"
 #include "VID.h"
 
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
+
+struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport);
+
+struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
+{
+    if (lViewport > 4 || lViewport < 0)
+        return NULL;
+    return &g_stEngineStructure.a_hViewportArray[lViewport];
+}
+
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
 {
 	struct tdstViewportManagement_*	hViewport;
@@ -61,4 +72,38 @@ struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index)
     }
 
     return NULL;
+}
+
+void CAM_fn_vCameraManagement(void)
+{
+    struct tdstInternalStructurCineinfo_ *hIntCineinfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstNodeCamera_* p_stNodeCamera;
+    long i;
+    struct tdstViewportManagement_ *p_stViewport;
+
+    if (g_DEMO_KeybTest != 2)
+    {
+        LST2_M_DynamicForEachElementOf(&g_stEngineStructure.hCameraList, p_stNodeCamera, i)
+        {
+            if (p_stNodeCamera)
+            {
+                hCamera = p_stNodeCamera->p_stSuperObjectCamera;
+                hIntCineinfo = (M_GetMSHandle(hCamera, Cineinfo)->ucVolIAFlags & 1) ? M_GetMSHandle(hCamera, Cineinfo)->hWork : M_GetMSHandle(hCamera, Cineinfo)->hCurrent;
+                if (hIntCineinfo->bIsActive || hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
+                {
+                    if (hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
+                        fn_vTreatCameraHierarchy(hCamera, TRUE);
+                    else
+                        fn_vTreatCameraHierarchy(hCamera, FALSE);
+                }
+            }
+        }
+    }
+    for (i = 3; i >= 0; i--)
+    {
+        p_stViewport = CAM_fn_p_stGetViewPortManagement(i);
+        if (p_stViewport->bValid)
+            CAM_fn_vActualizeAViewport(i);
+    }
 }

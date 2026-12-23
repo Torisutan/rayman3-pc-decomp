@@ -54,3 +54,31 @@ unsigned char fn_bEndOfOneStep(void)
     }
     return ucReturn;
 }
+
+void fn_vChooseTheGoodDesInit(void)
+{
+    switch (g_stEngineStructure.eEngineMode)
+    {
+    case 2:
+        fn_vDesInitLevelLoop();
+        PLD_fn_vUnLoadFix();
+        fn_vLastDesinitEngine();
+        break;
+
+    case 6:
+
+        fn_vDesInitLevelLoop();
+        fn_vSetLevelName(fn_p_szGetNextLevelName());
+        fn_vChangeEngineMode(5);
+        break;
+
+    case 8:
+        fn_vDesInitDeadLoop();
+        fn_vChangeEngineMode(7);
+        break;
+
+    default:
+        M_GameFatalError(E_uwGameChooseTheGoodDesinitInvalidMode);
+        break;
+    }
+}

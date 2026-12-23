@@ -2,6 +2,7 @@
 #define __AI_AIGAME_PROCEDUR_H__
 
 #include "GAM/Micros.h"
+#include "HDL.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
@@ -55,16 +56,6 @@ struct HIE_tdstSuperObject_ {
     unsigned char bIsSPO;
     unsigned char xTransition;
 };
-
-static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_* _hSprObj, long _lDrawMask)
-{
-    _hSprObj->lDrawModeMask = _lDrawMask;
-}
-
-static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_* _hSuperObj, float _fTransparenceLevel)
-{
-    _hSuperObj->fTransparenceLevel = _fTransparenceLevel;
-}
 
 struct _tdstCheapCharacter {
     struct MTH4D_tdstVector_ stPosition;
@@ -134,7 +125,7 @@ extern int g_PauseStringNumber;
 extern struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
 extern int AGO_g_SuperObjectForAGOs;
 
-void GLI_xGetMaterialSpecularCoef(struct GLI_tdstMaterial_* hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor);
+void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor);
 void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, struct MTH3D_tdstVector_* pPosition, struct MTH3D_tdstVector_* pDirection, struct GLI_tdstMaterial_* pMat1, float fParameter);
 void AGO3_vKill(int iHandle);
 char GLI_fn_SinusEffect_vGetFlag(void);
@@ -144,11 +135,11 @@ void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z);
 void GLI_fn_vSwitchTo50Hz(void);
-void GLI_vSetMaterialAsChromed(struct GLI_tdstMaterial_* hMaterial, int bChromed);
+void GLI_vSetMaterialAsChromed(ACP_tdxHandleOfMaterial hMaterial, int bChromed);
 void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue);
 void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue);
-void GLI_vUnLockAnimatedTexture(struct GLI_tdstMaterial_* _hMaterial);
-void GLI_xSetMaterialTextureScrollingCoef(struct GLI_tdstMaterial_* hMaterial, int lUnused, int bSwitch, float fUSpeed, float fVSpeed);
+void GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
+void GLI_xSetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int bSwitch, float fUSpeed, float fVSpeed);
 void PS2MC_fn_vStopPrompts(void);
 void PS2_fn_vSetControllerMessage(void);
 unsigned char SAV2_fn_bActualizeExistingSave(void);
@@ -258,7 +249,7 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuper
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct tdstFamilyList_* _hFamily);
 void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct AI_tdstAIModel_* _p_stModel);
-void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, unsigned char _bContinueExecution);
+void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, ACP_tdxBool _bContinueExecution);
 void fn_vSetMenuPausePad(void);
 void fn_vSetUnusedTextures(int bUnused);
 void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId);

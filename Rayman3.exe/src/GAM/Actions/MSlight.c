@@ -14,6 +14,11 @@
 #include "SPO.h"
 #include "TXT.h"
 
+void __cdecl fn_vMSLightSetGiroAngle(struct tdstMSLight_* h_MSLight, MTH_tdxReal xAngle);
+#define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
+struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
+void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
+
 #define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
@@ -77,6 +82,46 @@ void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
     }
     p_stObject->h_MSLight = fn_h_LightRealAlloc();
     fn_vLightInitValueSAI(p_stObject->h_MSLight);
+}
+
+struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void)
+{
+    struct tdstMSLight_* h_MSLight;
+
+    h_MSLight = M_p_GameMallocInHLM(fn_ulLightSizeOf());
+    fn_vMSLightSetGiroAngle(h_MSLight, 0.0f);
+    fn_vMSLightSetOffset(h_MSLight, 0.0f, 0.0f, 0.0f);
+    fn_vMSCreateLightWithType(h_MSLight, 1);
+    h_MSLight->hLightInSector = SECT_fn_hCreateElementLstDNMLights();
+    return h_MSLight;
+}
+
+void __cdecl fn_vLightFree(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (p_stObject->h_MSLight == NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+    fn_vLightFreeInitValueSAI(p_stObject->h_MSLight);
+}
+
+void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight)
+{
+    GLI_vStoreLightForInit(_h_MSLight->p_stLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stOffsetVect, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stAngle, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bPulsing, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bOnlyLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
 }
 
 void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)

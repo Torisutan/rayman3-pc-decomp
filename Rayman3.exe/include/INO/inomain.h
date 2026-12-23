@@ -21,6 +21,9 @@ short INO_fn_wReadAllDevices(unsigned short _uwType, short _wMode);
 #define INO_C_ucAccessError         (1 << 2)
 #define INO_C_ucAcquired            (1 << 1)
 #define INO_C_ucActivated           (1 << 4)
+#define INO_C_uwJoystick            DI8DEVTYPE_JOYSTICK
+#define INO_C_uwKeyboard	         DI8DEVTYPE_KEYBOARD
+#define INO_C_uwMouse		         DI8DEVTYPE_MOUSE
 #define INO_C_wNbMaxAxis            8
 #define INO_C_wNbMaxDevice          20
 

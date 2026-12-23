@@ -1,4 +1,33 @@
 #include "INO.h"
+#include "IPT.h"
+#include <stddef.h>
+
+#define DI8DEVTYPE_JOYSTICK         0x14
+#define DI8DEVTYPE_KEYBOARD         0x13
+#define DI8DEVTYPE_MOUSE            0x12
+void * __cdecl FUN_00584000(unsigned long ulSize);
+void __cdecl FUN_00584060(void *p_vMem);
+short INO_PC_g_wDeviceCount = 0;
+short __cdecl INO_PC_wAssignDeviceSlot(struct stDevice *pDevice);
+void INO_fn_vUpdateLastError(unsigned short uwErrorCode);
+struct INO_tdstKeyboardCaps_ {
+    unsigned char  m_ucNbButtons;
+    unsigned long  m_ulCapsFlags;
+    unsigned char  m_ucForceFeedBack;
+    unsigned short wIsAzerty;
+};
+short __cdecl INO_PC_wReleaseDeviceSlot(struct stDevice *pDevice);
+#define INO_PC_C_cNbMaxEffect            3
+struct stDevCaps
+{
+    unsigned char  m_ucNbButtons;
+    unsigned long  m_ulCapsFlags;
+    unsigned char  m_ucForceFeedBack;
+
+};
+
+short __cdecl INO_PC_bIsInited(void);
+short __cdecl INO_fn_wReleaseDevice(struct stDevice* hDevice);
 
 typedef short (*INO_fn_wMethod)(struct stDevice);
 struct stDevice
@@ -100,6 +129,17 @@ short INO_PC_g_bInited;
 unsigned short INO_PC_g_uwActiveKeyCount;
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 
+short __cdecl INO_PC_bIsInited(void)
+{
+    if (INO_PC_g_bInited == 0)
+    {
+        INO_fn_vUpdateLastError(E_uwINO_NotInitialized);
+        return 0;
+    }
+
+    return 1;
+}
+
 void __cdecl INO_fn_vRelease(void)
 {
     int i;
@@ -115,6 +155,123 @@ void __cdecl INO_fn_vRelease(void)
     INO_PC_g_bInited = 0;
 }
 
+struct stDevice* __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
+{
+    struct stDevice *pDevice;
+    unsigned int    uCapsSize, uStateSize;
+    int             iHistStride;
+    long            lSlot;
+
+    if (INO_PC_bIsInited())
+    {
+        if (INO_PC_g_wDeviceCount == INO_C_wNbMaxDevice)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_TooManyDevice);
+            return (struct stDevice*)0;
+        }
+        pDevice = (struct stDevice *)FUN_00584000(sizeof(struct stDevice));
+        if (pDevice == (struct stDevice *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            return (struct stDevice*)0;
+        }
+        pDevice->m_uwType = uwType;
+        switch (uwType)
+        {
+        case INO_C_uwMouse:
+            uCapsSize = sizeof(struct INO_PC_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_PC_tdstMouseState_); iHistStride = sizeof(struct INO_PC_tdstMouseRecord_);
+            break;
+        case INO_C_uwKeyboard:
+            uCapsSize = sizeof(struct INO_tdstKeyboardCaps_); uStateSize = sizeof(struct INO_tdstKeyboardState_); iHistStride = sizeof(struct INO_tdstKeyboardRecord_);
+            break;
+        case INO_C_uwJoystick:
+            uCapsSize = sizeof(struct INO_PC_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_PC_tdstJoyState_); iHistStride = sizeof(struct INO_PC_tdstJoyRecord_);
+            break;
+        default:
+            return (struct stDevice*)0;
+        }
+
+        pDevice->m_p_stCaps = (struct stDevCaps *)FUN_00584000(uCapsSize);
+        if (pDevice->m_p_stCaps == (struct stDevCaps *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_00584060(pDevice);
+            return (struct stDevice*)0;
+        }
+        memset(pDevice->m_p_stCaps, 0, uCapsSize);
+
+        pDevice->m_p_stState = (struct stDevState *)FUN_00584000(uStateSize);
+        if (pDevice->m_p_stState == (struct stDevState *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_00584060(pDevice->m_p_stCaps);
+            FUN_00584060(pDevice);
+            return (struct stDevice*)0;
+        }
+        memset(pDevice->m_p_stState, 0, uStateSize);
+
+        pDevice->m_pvHistoric = FUN_00584000(iHistStride * wHistoricSize);
+        if (pDevice->m_pvHistoric == (void *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_00584060(pDevice->m_p_stState);
+            FUN_00584060(pDevice->m_p_stCaps);
+            FUN_00584060(pDevice);
+            return (struct stDevice*)0;
+        }
+        pDevice->m_wHistoricSize = wHistoricSize;
+        pDevice->m_wHistoricHead = 0;
+        pDevice->m_wRecordNumber = 0;
+        memset(pDevice->m_pvHistoric, 0, iHistStride * wHistoricSize);
+        pDevice->m_ulLastTimeCount = 0;
+
+        lSlot = INO_PC_wAssignDeviceSlot(pDevice);
+        if (lSlot != -1)
+        {
+            INO_PC_g_a_hDevices[lSlot] = pDevice;
+            INO_PC_g_wDeviceCount++;
+            if (uwType & (INO_C_uwMouse | INO_C_uwKeyboard))
+                INO_fn_wActivateDevice(pDevice);
+            return pDevice;
+        }
+        FUN_00584060(pDevice->m_p_stState);
+        FUN_00584060(pDevice->m_p_stCaps);
+        FUN_00584060(pDevice);
+    }
+    return (struct stDevice*)0;
+}
+
+short __cdecl INO_fn_wReleaseDevice(struct stDevice* hDevice)
+{
+    int i;
+
+    if (!INO_PC_bIsInited())
+        return 0;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+    {
+        if (INO_PC_g_a_hDevices[i] == hDevice)
+        {
+            INO_PC_g_a_hDevices[i] = (struct stDevice*)0;
+            break;
+        }
+    }
+
+    if (i == INO_C_wNbMaxDevice)
+    {
+        INO_fn_vUpdateLastError(E_uwINO_WarningInvalidDevice);
+        return 0;
+    }
+    INO_PC_wReleaseDeviceSlot(hDevice);
+    INO_PC_g_a_hDevices[i] = (struct stDevice*)0;
+    FUN_00584060(hDevice->m_p_stState);
+    FUN_00584060(hDevice->m_p_stCaps);
+    FUN_00584060(hDevice->m_pvHistoric);
+    FUN_00584060(hDevice);
+    INO_PC_g_wDeviceCount--;
+    return 1;
+}
+
 short __cdecl INO_fn_wIsHandleValid(struct stDevice* hDev)
 {
     int i;
@@ -127,6 +284,14 @@ short __cdecl INO_fn_wIsHandleValid(struct stDevice* hDev)
         }
     }
     return 0;
+}
+
+short __cdecl INO_fn_wInvalidateHandle(struct stDevice* *hDev)
+{
+    if (!INO_PC_bIsInited())
+        return 0;
+    *hDev = (struct stDevice*)0;
+    return 1;
 }
 
 short __cdecl INO_fn_wActivateDevice(struct stDevice* hDev)
@@ -145,6 +310,16 @@ short __cdecl INO_fn_wDeactivateDevice(struct stDevice* hDev)
         return 1;
     }
     return 0;
+}
+
+void __cdecl INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, struct stDevice* hDev)
+{
+    signed char i;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    for (i = 0; i < INO_PC_C_cNbMaxEffect; i++)
+        INO_fn_vStopFFBEffect(ulCurrentTime, hDev, i);
 }
 
 void __cdecl INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice)

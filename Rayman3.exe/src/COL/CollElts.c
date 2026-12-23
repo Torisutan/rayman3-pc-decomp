@@ -3,6 +3,10 @@
 #include "GMT.h"
 #include "HMU.h"
 #include "IPT.h"
+#include "GEO.h"
+
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
+struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
 
 #define COL_ELEMENTTYPE_SPHERES 7
 
@@ -11,6 +15,25 @@
 void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObject, short hElement, struct GMT_tdstGameMaterial_** p_hMaterial)
 {
     *(struct GMT_tdstGameMaterial_**)p_hMaterial = (*(struct COL_tdstElementIndexedTriangles_***)&hObject->d_stListOfElements)[hElement]->hMaterial;
+}
+
+void COL_vCreateElementSpheres(
+    struct COL_tdstCollideObject_ *hObject,
+    ACP_tdxIndex          *p_hElement,
+    ACP_tdxIndex           xNbSpheres)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementSpheres;
+    *p_hElement = xElementToBuild;
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbSpheres);
 }
 
 struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere)
@@ -31,6 +54,25 @@ short COL_lGetIndexedSphereNbSpheres(struct COL_tdstCollideObject_* _hObject, sh
 void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere, float xRadius)
 {
     (*(struct COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
+}
+
+void COL_vCreateElementAlignedBoxes(
+    struct COL_tdstCollideObject_ *hObject,
+    ACP_tdxIndex          *p_hElement,
+    ACP_tdxIndex           xNbAlignedBoxes)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementAlignedBoxes;
+    *p_hElement = xElementToBuild;
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementAlignedBoxes(xNbAlignedBoxes);
 }
 
 void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint)

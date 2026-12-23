@@ -3,7 +3,6 @@
 
 #include <math.h>
 
-#include "MTH/MTH3d.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/cineinfo.h"
 

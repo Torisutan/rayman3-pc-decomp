@@ -1,7 +1,6 @@
 #ifndef __GAM_ACTIONS_COLLSET_H__
 #define __GAM_ACTIONS_COLLSET_H__
 
-#include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
 #include "acp_base.h"
 

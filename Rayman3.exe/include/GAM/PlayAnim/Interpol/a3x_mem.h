@@ -1,7 +1,6 @@
 #ifndef __GAM_PLAYANIM_INTERPOL_A3X_MEM_H__
 #define __GAM_PLAYANIM_INTERPOL_A3X_MEM_H__
 
-#include "MTH/MTH3d.h"
 #include "GAM/PlayAnim/Interpol/a3x_intn.h"
 
 struct tdstA3dGENERAL_ForTransitions_;

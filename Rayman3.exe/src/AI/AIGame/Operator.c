@@ -176,6 +176,20 @@ void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *
 	}
 }
 
+void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
+{
+  if (eTypeInterpret==E_ti_DsgVarRef)
+  {
+
+    fn_vOperatorSetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+  }
+  else if (eTypeInterpret==E_ti_Field)
+  {
+
+	fn_vOperatorSetField(eFieldId,hSuperObjPerso,p_stValue);
+  }
+}
+
 void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal)
 {
     switch (ucXYZflag)

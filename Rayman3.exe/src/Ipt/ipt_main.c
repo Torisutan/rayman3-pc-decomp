@@ -7,11 +7,9 @@
 #include "INO.h"
 #include "IPT.h"
 #include "LDR/Specif/u_memory.h"
+#include "cdapfn.h"
 
-#define IPT_E_KeyWord_KeyPressed ((short)0xf006)
-#define IPT_E_KeyWord_ActionValidated ((short)0xf00a)
-
-#define IPT_E_KeyWord_JoystickOrPadPressed ((short)0xf01a)
+CDAPFN_DECLARE_GLOBAL(IPT_fn_vResetInputEntry);
 
 struct anon_0 {
     unsigned char m_ucStatus;
@@ -53,9 +51,77 @@ void IPT_fn_vDesinitInput(void)
     INO_fn_vRelease();
 }
 
+void FUN_005052e0(struct IPT_tdstPadReadingOutput_* p_stPadReadingOutput)
+{
+    p_stPadReadingOutput->wHorizontalAxis = 0;
+    p_stPadReadingOutput->wVerticalAxis = 0;
+    p_stPadReadingOutput->xAnalogForce = 0.0f;
+    p_stPadReadingOutput->xRotationAngle = 0.0f;
+    p_stPadReadingOutput->xTrueAnalogForce = 0.0f;
+    p_stPadReadingOutput->lSector = 0;
+}
+
+void CDAPFN0506_X_IPT_fn_vResetInputEntry(void)
+{
+    CDAPFN_ENDMARK_X(IPT_fn_vResetInputEntry);
+}
+
+void IPT_fn_vResetInputEntry(void)
+{
+    unsigned int i;
+
+    for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
+    {
+        IPT_g_hInputStructure.d_stEntryElementArray[i].lState = -2;
+        IPT_g_hInputStructure.d_stEntryElementArray[i].xAnalogicValue = 0.0f;
+    }
+    for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
+        FUN_005052e0(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
+    CDAPFN_ENDMARK(IPT_fn_vResetInputEntry);
+}
+
+void IPT_fn_vEnableInput(unsigned char bEnable)
+{
+    if (bEnable != IPT_g_bInputEnabled)
+    {
+        if (!bEnable)
+            IPT_fn_vResetInputEntry();
+        IPT_g_bInputEnabled = bEnable;
+    }
+}
+
 unsigned char IPT_fn_bIsEnabled(void)
 {
     return IPT_g_bInputEnabled;
+}
+
+struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName)
+{
+    struct IPT_tdstEntryElement_ *hFound;
+    unsigned long         ulI;
+
+    hFound = NULL;
+    for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
+    {
+        if (IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName != NULL
+            && _stricmp(IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName, szName) == 0)
+        {
+            hFound = &IPT_g_hInputStructure.d_stEntryElementArray[ulI];
+        }
+    }
+    return hFound;
+}
+
+unsigned char IPT_fn_bIsAValidEntryActionHandle(struct IPT_tdstEntryElement_* hKeyActionHandle)
+{
+    unsigned char bReturn = IPT_C_FALSE;
+    unsigned long i;
+
+    if (hKeyActionHandle != NULL)
+        for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
+            if (hKeyActionHandle == &IPT_g_hInputStructure.d_stEntryElementArray[i])
+                bReturn = IPT_C_TRUE;
+    return bReturn;
 }
 
 void IPT_fn_vActivateAllEntryElements(void)
@@ -85,6 +151,17 @@ void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElemen
         _hEntryElement->bIsActivate = 0;
         _hEntryElement->lState = -2;
     }
+}
+
+struct IPT_tdstCommandElement_ *IPT_fn_hGetCommandHandle(char *_szCommandName)
+{
+    struct IPT_tdstCommandElement_ *hCommand = NULL;
+    unsigned long i;
+
+    for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
+        if (_stricmp(IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommandName, _szCommandName) == 0)
+            hCommand = &IPT_g_hInputStructure.d_stCommandElementArray[i];
+    return hCommand;
 }
 
 void IPT_fn_vDesactiveJoystickAndPadControl(void)

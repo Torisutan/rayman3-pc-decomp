@@ -17,6 +17,15 @@
 #include "LST.h"
 #include "PCS.h"
 #include "PIC.h"
+#include "ERM.h"
+
+struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
+
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+static
+__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
+    { return(hCharacterList->hPointerOfCharacter); }
 
 ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct MAT_tdstTransformation_ * _p_stMatrix,struct HIE_tdstSuperObject_ *_hCharacter);
 
@@ -120,6 +129,82 @@ struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneTyp
    return NULL;
 }
 
+long fn_bHadToCorrectActivationList(struct tdstCsaList_ *_p_stCsaList, long _lNumberOfState)
+{
+   struct tdstZoneSetEncapsulation_* p_stZSENew;
+   struct tdstZoneSetEncapsulation_* p_stZSECurrent;
+   struct tdstZoneSetEncapsulation_* p_stZSENext;
+   unsigned short uwIndex, uwNextIndex;
+   long bResult;
+
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) != _lNumberOfState)
+      bResult = TRUE;
+   else
+   {
+      bResult = FALSE;
+      for (uwIndex = 0, p_stZSECurrent = LST2_M_StaticGetFirstElement(&_p_stCsaList->hZoneSetEncapsulationList); p_stZSECurrent != LST2_C_StaticInvalid; p_stZSECurrent = LST2_M_StaticGetNextElement(p_stZSECurrent), uwIndex++)
+         if (p_stZSECurrent->uwIndex != uwIndex)
+            p_stZSECurrent->uwIndex = uwIndex;
+   }
+
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) == 0)
+   {
+
+      for (uwIndex = 0; uwIndex < _lNumberOfState; uwIndex++)
+      {
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddTail(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+      }
+   }
+   else
+   {
+
+      p_stZSECurrent = LST2_M_StaticGetFirstElement(&_p_stCsaList->hZoneSetEncapsulationList);
+      uwIndex = p_stZSECurrent->uwIndex;
+      while (uwIndex > 0)
+      {
+         uwIndex--;
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddHead(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+      }
+
+      p_stZSENext = LST2_M_StaticGetNextElement(p_stZSECurrent);
+      while (p_stZSENext != LST2_C_StaticInvalid)
+      {
+         uwIndex = (unsigned short)(p_stZSECurrent->uwIndex + 1);
+         uwNextIndex = p_stZSENext->uwIndex;
+         while (uwIndex < uwNextIndex)
+         {
+            p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+            p_stZSENew->uwIndex = uwIndex;
+            LST3_M_StaticInsertBetween(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew, p_stZSECurrent, p_stZSENext);
+            p_stZSECurrent = p_stZSENew;
+            uwIndex++;
+         }
+         p_stZSECurrent = p_stZSENext;
+         p_stZSENext = LST2_M_StaticGetNextElement(p_stZSENext);
+      }
+
+      p_stZSECurrent = LST2_M_StaticGetLastElement(&_p_stCsaList->hZoneSetEncapsulationList);
+      uwIndex = (unsigned short)(p_stZSECurrent->uwIndex + 1);
+      while (uwIndex < _lNumberOfState)
+      {
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddTail(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+         uwIndex++;
+      }
+   }
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) > _lNumberOfState)
+   {
+		M_GameWarningError(E_uwGameBadNumberOfStatesInActivationList);
+		Erm_M_ClearLastError(C_ucErmDefaultChannel);
+   }
+   return bResult;
+}
+
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short* _p_uwNumber, unsigned short _wMaterialMask)
 {
     int lCurrentNumberOfObjects;
@@ -142,6 +227,94 @@ void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSup
         }
     }
     *_p_uwNumber = lCurrentNumberOfObjects;
+}
+
+void fn_vGetAllCharacterInContactWithThisGeoObj(
+   struct HIE_tdstSuperObject_ *_hSuperObj,
+   struct COL_tdstCollideObject_ *_hGeoObj,
+   struct MAT_tdstTransformation_ *_hMatrix,
+   struct HIE_tdstSuperObject_ **_hSuperObjTable,
+   GMT_tdxMask _wMaterialMask,
+   long _lMaxNumberOfObjects,
+   long *_p_lCurrentNumberOfObjects)
+{
+    struct SECT_tdstListOfSOCharacters_* hCharacterList;
+    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
+    unsigned long ulI, ulJ;
+    struct HIE_tdstSuperObject_ *hCharInList;
+
+    int bThisActorIsAProjectile    = fn_ulStandardGameGetCustomBits(M_GetMSHandle(_hSuperObj,StandardGame)) & GAM_C_CustBitProjectile;
+    int bNoCollisionWithProjectile = fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(M_GetMSHandle(_hSuperObj,CollSet));
+
+    SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hSuperObj,SectInfo)),hCharacterList,ulI)
+    {
+        if( *_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
+        {
+            hCharInList = SECT_GetCharacterInList(hCharacterList);
+            if( _hSuperObj != hCharInList )
+            {
+                if( M_ObjectIsActive ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharInList)) )
+                {
+                    {
+
+                        struct tdstCollSet_* hCollSet;
+                        if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
+                            continue;
+
+                        if (bNoCollisionWithProjectile && (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hCharInList,StandardGame)) & GAM_C_CustBitProjectile))
+                            continue;
+                    }
+
+                    if( fn_bIsThisZdeInClashWithCharacterZdeOfTypes(_hGeoObj,_hMatrix,hCharInList,_wMaterialMask) )
+                    {
+
+                        _hSuperObjTable[(*_p_lCurrentNumberOfObjects)++] = hCharInList;
+                    }
+                }
+            }
+        }
+        else
+        {
+            return;
+        }
+    }
+
+    if( (*_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects) )
+    {
+
+        SECT_M_ForEachCollisionNodeInCollisionInteractionList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hSuperObj,SectInfo)),hCollisionList,ulI)
+        {
+            SECT_M_ForEachCharListInSector(SECT_GetSectorInCollisionList(hCollisionList),hCharacterList,ulJ)
+            {
+                if( (*_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects) )
+                {
+                    hCharInList = SECT_GetCharacterInList(hCharacterList);
+                    if( M_ObjectIsActive ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hCharInList)) )
+                    {
+                        {
+
+                            struct tdstCollSet_* hCollSet;
+                            if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
+                                continue;
+
+                            if (bNoCollisionWithProjectile && (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hCharInList,StandardGame)) & GAM_C_CustBitProjectile))
+                                continue;
+                        }
+
+                        if( fn_bIsThisZdeInClashWithCharacterZdeOfTypes(_hGeoObj,_hMatrix,hCharInList,_wMaterialMask) )
+                        {
+
+                            _hSuperObjTable[(*_p_lCurrentNumberOfObjects)++] = hCharInList;
+                        }
+                    }
+                }
+                else
+                {
+                    return;
+                }
+            }
+        }
+    }
 }
 
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
@@ -195,6 +368,69 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
    if( !hGeoObj )
       return FALSE;
    return( fn_bIsCharacterInZdd(hGeoObj,p_stMatrix,_hCharacterTWO) );
+}
+
+void fn_vDetectAllObjectsInThisModule(
+   struct HIE_tdstSuperObject_ *_hCharacter,
+   ACP_tdxHandleOfObject _hModule,
+   struct MAT_tdstTransformation_ * _p_stMatrix,
+   struct HIE_tdstSuperObject_ * * _p_hSuperObjTable,
+   long _lMaxNumberOfObjects,
+   long * _lCurrentNumberOfObjects)
+{
+	struct SECT_tdstListOfSOCharacters_* hCharacterList;
+	struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+	long i,j;
+	struct HIE_tdstSuperObject_ *hCharInList;
+
+	SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCharacterList,i)
+	{
+		hCharInList = SECT_GetCharacterInList(hCharacterList);
+		if( _hCharacter != hCharInList )
+		{
+			if( M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharInList)) )
+			{
+				if( fn_bIsCharacterInZdd(_hModule,_p_stMatrix,hCharInList) )
+				{
+					if( (*_lCurrentNumberOfObjects)< _lMaxNumberOfObjects )
+					{
+						_p_hSuperObjTable[(*_lCurrentNumberOfObjects)++] = hCharInList;
+					}
+					else
+						break;
+				}
+			}
+		}
+	}
+
+	if( *_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
+	{
+
+		SECT_M_ForEachActivityNodeInActivityInteractionList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hActivityList,i)
+		{
+			if( *_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
+			{
+				SECT_M_ForEachCharListInSector(SECT_GetSectorInActivityList(hActivityList),hCharacterList,j)
+				{
+					hCharInList = SECT_GetCharacterInList(hCharacterList);
+					if( M_ObjectIsActive ((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharInList)) )
+					{
+						if( fn_bIsCharacterInZdd(_hModule,_p_stMatrix,hCharInList) )
+						{
+							if( *_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
+							{
+								_p_hSuperObjTable[(*_lCurrentNumberOfObjects)++] = hCharInList;
+							}
+							else
+								break;
+						}
+					}
+				}
+			}
+			else
+				break;
+		}
+	}
 }
 
 void fn_vGetAllObjectsInZdd(struct HIE_tdstSuperObject_ *_hSuperObj,
@@ -746,4 +982,16 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	   hChannel = hChannel->p_stNextActiveChannel;
 	}
 	return FALSE;
+}
+
+struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void)
+{
+    struct tdstZoneSetEncapsulation_* p_stZSE;
+
+    p_stZSE = (struct tdstZoneSetEncapsulation_*)
+        M_p_GameMallocInHLM(sizeof(struct tdstZoneSetEncapsulation_));
+    p_stZSE->hNextBrotherSLk = NULL;
+    p_stZSE->p_stZoneSetList = NULL;
+    p_stZSE->uwIndex = 0;
+    return p_stZSE;
 }

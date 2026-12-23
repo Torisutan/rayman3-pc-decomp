@@ -1,65 +1,8 @@
 #ifndef __GAM_ACTIONS_3DDATA_H__
 #define __GAM_ACTIONS_3DDATA_H__
 
-#include "AI/AIBase/AI_Struc.h"
-#include "MTH/MTH3d.h"
-#include "AI/AIBase/GSParam.h"
-#include "AI/AIBase/ActParam.h"
-#include "AI/AIBase/ActTable.h"
-#include "AI/AIGame/EnumVar.h"
-#include "MAT/matsp.h"
-#include "MAT/matsprot.h"
-#include "GAM/Objinit.h"
-#include "AI/AIBase/DsgMem.h"
-#include "AI/AIGame/EnumAct.h"
-#include "AI/AIGame/EnumCond.h"
-#include "AI/AIGame/EnumFild.h"
-#include "AI/AIGame/EnumFunc.h"
-#include "AI/AIGame/EnumKey.h"
-#include "AI/AIGame/EnumOper.h"
-#include "AI/AIGame/EnumProc.h"
-#include "AI/AIBase/StrIntel.h"
-#include "AI/AIBase/WParc.h"
-#include "AI/AIBase/WPgraphe.h"
-#include "GAM/GameMenu2D/SoundMenu2D.h"
-#include "GAM/Micros.h"
-#include "acp_base.h"
-#include "AI/AIGame/Procedur.h"
-#include "COL/CollGO.h"
-#include "COL/CollObj.h"
-#include "COL/OctreeGO.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/Dynam.h"
-#include "GAM/Actions/MSSound.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "GAM/Actions/MSlight.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GAM/TYPECAM.H"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Family.h"
-#include "GAM/GameEng.h"
-#include "GAM/GameMenu2D/DisplayMenu2D.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "GAM/SOL.h"
-#include "GAM/STRUCTUR/Specif/Elem_3d.h"
-#include "GAM/State.h"
-#include "GEO/GEO_Ed/GeoObjEd.h"
-#include "GEO/GeoObj.h"
-#include "GMT/GmtFunc.h"
-#include "IPO/IPO_RLI.h"
-#include "IPT/IPT_Str.h"
-#include "MEC/DNMCame.h"
-#include "MEC/DNMMTH.h"
-#include "MEC/MECBase.h"
-#include "MOR/specif/morph.h"
-#include "PO/Specif/PhObjs.h"
-#include "SCT/Sectdraw.h"
-#include "SCT/Sectmir.h"
-#include "SPO/HieDraw.h"
-#include "AI/AIBase/Specif/ActTable.h"
-#include "GLI/Specif/cache.h"
+#include "SAI/SAI_Enum.h"
+#include "SAI/SAI_Pub.h"
 #include "SCT/Sector.h"
 
 struct CINE_tdstCine_;
@@ -99,10 +42,42 @@ void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNum
 void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
 void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
+#define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
+
 static __inline
 struct tdstAChannel_* fn_h3dDataGetFirstActiveChannel(struct tdst3dData_* h_3dData)
 {
 	return h_3dData->hFirstActiveChannel;
+}
+
+static __inline
+struct MAT_tdstTransformation_ *fn_p_st3dDataGetMatrixInit(struct tdst3dData_* h_3dData)
+{
+	return(struct MAT_tdstTransformation_ *)SAI_fn_p_vGetTableValuePointerOf((void*)&h_3dData->stGLIObjectMatrix,M_3dData_SAIFlags);
+}
+
+static __inline
+unsigned char fn_uc3dDataGetNextEvent(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->ucNextEvent);
+}
+
+static __inline
+void fn_v3dDataAddEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,char _cValue)
+{
+	h_3dData->d_ucEventActivation[ulIndex] = (unsigned char)((long)(h_3dData->d_ucEventActivation[ulIndex])+(long)_cValue);
+}
+
+static __inline
+void fn_v3dDataAddNextEvent(struct tdst3dData_* h_3dData,char _cNextEvent)
+{
+	h_3dData->ucNextEvent = (unsigned char)((long)(h_3dData->ucNextEvent)+(long)_cNextEvent);
+}
+
+static __inline
+void fn_v3dDataSetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,unsigned char ucValue)
+{
+	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
 }
 
 #endif

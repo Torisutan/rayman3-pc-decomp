@@ -472,11 +472,19 @@ def read_lines(path, a, b):
 
 
 # ---------------------------------------------------------------- measurement (one path for every tool)
-def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
+def retail_target(code, pe, va, off):
+    """The exe address the relocation at `off` of `code`, matched at `va`, names: a call's target or an operand's base."""
+    exe = pe.read(va, off + 4)
+    if off >= 1 and code[off - 1] in (0xE8, 0xE9):
+        return (va + off + 4 + struct.unpack_from("<i", exe, off)[0]) & 0xFFFFFFFF
+    return data_base(code, exe, off)
+
+
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, targets=None):
     """Compile `src` once and byte-check each {name: va} in `want` against Rayman3.exe.
 
     Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
-    `hints` (a dict) receives diff_hint() for each DIFF.
+    `hints` (a dict) receives diff_hint() for each DIFF, `targets` {symbol: exe address} for each EXACT.
     """
     import tempfile
     pe = pe or PE(EXE)
@@ -495,6 +503,8 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
         out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
+        if d == 0 and targets is not None:
+            targets[name] = {str(sym).lstrip("_@").split("@", 1)[0]: retail_target(f[0], pe, va, off) for off, sym in f[2]}
     return out, log
 
 

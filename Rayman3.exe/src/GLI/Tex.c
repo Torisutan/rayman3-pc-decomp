@@ -1,4 +1,47 @@
 #include "GLI.h"
+#include "MTH.h"
+
+struct GLI_tdstTexture_
+{
+    int            bIsAvailable;
+    unsigned char  ucIsLoaded;
+    unsigned char  ucUnknown5;
+    unsigned char  ucUnknown6;
+
+    void          *p_vBitMap;
+    void          *p_vColorTable;
+
+    void          *p_stSpecParam;
+
+    unsigned long  ulTextureCaps;
+
+    unsigned short uwHeight;
+    unsigned short uwWidth;
+
+    unsigned short uwRealHeight;
+    unsigned short uwRealWidth;
+
+    MTH_tdxReal    xAddU;
+    MTH_tdxReal    xAddV;
+    int            lIncrementIsEnable;
+
+    unsigned long  ulChromakeyColorRGBA;
+    unsigned long  ulBlendColorRGBA;
+
+    long           lNumberOfLod;
+    unsigned long  ulCompressionCounter;
+    unsigned long  ulTypeOfCompression;
+    unsigned long  ulTypeOfMipMapping;
+    struct GLI_tdstTexture_ *p_TextureOfSubstitution;
+
+    unsigned char  ucBilinearMode;
+    unsigned char  ucCyclingMode;
+
+    char           szFileName[128];
+};
+void FUN_00471aa0(long lNumber, long lTextureMode, int bReload);
+unsigned long         GLI_g_ulNumberOfLoadedTexture;
+long __cdecl GLI_lGetTextureMode(void);
 
 long g_lTextureMode = 6;
 
@@ -49,4 +92,26 @@ long __cdecl GLI_lGetLog2n(long lSize)
     if (lSize > 0x4)
         return 2;
     return (lSize > 2);
+}
+
+void __cdecl GLI_vRealyComputeLod(struct GLI_tdstTexture_ *p_stTexture)
+{
+    if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))
+    {
+        long lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
+        long lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
+
+        if (lLodH > lLodW)
+            p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwHeight) + 1;
+        else
+            p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwWidth) + 1;
+    }
+}
+
+void __cdecl GLI_vDownLoadTexture(int bReload)
+{
+    GLI_vAllocLoadingBloc();
+    GLI_g_ulNumberOfLoadedTexture = 0;
+    FUN_00471aa0(0, GLI_lGetTextureMode(), bReload);
+    GLI_vUnAllocLoadingBloc();
 }

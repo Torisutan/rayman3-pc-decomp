@@ -16,9 +16,11 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "LDR/Specif/u_memory.h"
-
 #include "MEC.h"
 #include "TMP.h"
+
+struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void);
+
 struct DNM_stAdvancedDynamics
 {
 	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
@@ -47,6 +49,15 @@ void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_Dynam = fn_h_DynamRealAlloc();
 
 	fn_v_DynamicAlloc ( p_stObject->h_Dynam, eDynamicSizeBase, FALSE, (ACP_tdxBool)fn_ucIsAnAlwaysObject(p_stObject)  );
+}
+
+struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void)
+{
+	struct tdstDynam_* h_Dynam;
+
+	h_Dynam = (struct tdstDynam_*)M_p_GameMallocInHLM(fn_ulDynamSizeOf());
+	fn_vDynamSetParsingDatas(h_Dynam,(struct DNM_stParsingDatas *)M_p_GameMallocInHLM(sizeof(struct DNM_stParsingDatas)));
+	return(h_Dynam);
 }
 
 void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize,

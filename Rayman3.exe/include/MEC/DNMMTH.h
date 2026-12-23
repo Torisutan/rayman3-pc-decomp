@@ -2,7 +2,6 @@
 #define __MEC_DNMMTH_H__
 
 #include "MAT/matsprot.h"
-#include "MTH/MTH3d.h"
 #include "MEC/DNMCame.h"
 
 struct DNM_stDynamics;

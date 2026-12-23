@@ -4,7 +4,6 @@
 #include <stddef.h>
 #include <string.h>
 
-#include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
 #include "GAM/TYPECAM.H"
 

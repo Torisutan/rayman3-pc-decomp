@@ -1,8 +1,6 @@
 #ifndef __GEO_GEOOBJ_H__
 #define __GEO_GEOOBJ_H__
 
-#include "acp_base.h"
-#include "HDL.h"
 #include "GEO/GEO_Ed/ElemEd.h"
 #include "MTH/MTH3d.h"
 
@@ -62,5 +60,7 @@ void GEO_vSetPointOfObject(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVecto
 void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_* p_stObj);
 ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xIndexElement);
 void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
+
+#define GEO_C_xNoParallelBox	((ACP_tdxIndex)-1)
 
 #endif

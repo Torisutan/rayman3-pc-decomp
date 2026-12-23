@@ -1,8 +1,6 @@
 #ifndef __SPO_HIEDRAW_H__
 #define __SPO_HIEDRAW_H__
 
-#include "acp_base.h"
-#include "HDL.h"
 #include "GAM/MultiVP.h"
 
 struct GEO_tdstColor_;

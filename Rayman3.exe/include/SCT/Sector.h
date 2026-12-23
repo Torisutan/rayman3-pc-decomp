@@ -2,30 +2,11 @@
 #define __SCT_SECTOR_H__
 
 #include "AI/AIBase/AI_Struc.h"
-#include "MTH/MTH3d.h"
-#include "AI/AIBase/GSParam.h"
-#include "AI/AIBase/ActParam.h"
 #include "AI/AIBase/ActTable.h"
-#include "AI/AIGame/EnumVar.h"
-#include "MAT/matsp.h"
-#include "MAT/matsprot.h"
-#include "GAM/Objinit.h"
 #include "AI/AIBase/DsgMem.h"
-#include "AI/AIGame/EnumAct.h"
-#include "AI/AIGame/EnumCond.h"
-#include "AI/AIGame/EnumFild.h"
-#include "AI/AIGame/EnumFunc.h"
-#include "AI/AIGame/EnumKey.h"
-#include "AI/AIGame/EnumOper.h"
-#include "AI/AIGame/EnumProc.h"
 #include "AI/AIBase/StrIntel.h"
 #include "AI/AIBase/WParc.h"
 #include "AI/AIBase/WPgraphe.h"
-#include "GAM/GameMenu2D/SoundMenu2D.h"
-#include "GAM/Micros.h"
-#include "acp_base.h"
-#include "HDL.h"
-#include "AI/AIGame/Procedur.h"
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
 #include "COL/OctreeGO.h"
@@ -36,11 +17,8 @@
 #include "GAM/Actions/MS_Micro.h"
 #include "GAM/Actions/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
-#include "GAM/TYPECAM.H"
 #include "GAM/Actions/cineinfo.h"
-#include "GAM/Family.h"
 #include "GAM/GameEng.h"
-#include "GAM/GameMenu2D/DisplayMenu2D.h"
 #include "GAM/ObjsTbls.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/SOL.h"
@@ -52,7 +30,6 @@
 #include "IPO/IPO_RLI.h"
 #include "IPT/IPT_Str.h"
 #include "LST/LstDef2.h"
-#include "MEC/DNMCame.h"
 #include "MEC/DNMMTH.h"
 #include "MEC/MECBase.h"
 #include "MOR/specif/morph.h"
@@ -677,11 +654,51 @@ static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdst
 }
 
 static
+__inline struct SCT_tdstListOfSoundEvent_* SCT_fn_hGetFirstSoundEventNodeInSoundEventList(struct HIE_tdstSuperObject_* _hSector)
+    { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSoundEvent)); }
+
+static
+__inline struct SCT_tdstListOfSoundEvent_* SCT_fn_hGetNextSoundEventNodeInSoundEventList(struct SCT_tdstListOfSoundEvent_* _hSoundEventNode)
+    { return(LST2_M_StaticGetNextElement( _hSoundEventNode)); }
+
+static
+__inline struct HIE_tdstSuperObject_* SCT_fn_hGetSectorInSoundEventList(struct SCT_tdstListOfSoundEvent_* hSoundEventList)
+    { return(hSoundEventList->hPointerOfSectorSO); }
+
+static
+__inline struct _SND_tdstBlockEvent* SCT_fn_uGetSoundEventInSoundEventList(struct SCT_tdstListOfSoundEvent_* hSoundEventList)
+    { return(hSoundEventList->uSoundEvent.pstPtr); }
+
+static
+__inline struct HIE_tdstSuperObject_ *SECT_GetSectorInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList)
+    { return(hActivityList->hPointerOfSectorSO); }
+
+static
+__inline struct HIE_tdstSuperObject_* SECT_GetSectorInCollisionList(struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList)
+    { return(hCollisionList->hPointerOfSectorSO); }
+
+static
+__inline struct SECT_tdstListOfSOSectorsInActivityInteraction_* SECT_fn_hGetFirstActivityNodeInActivityList(struct HIE_tdstSuperObject_ *_hSector)
+    { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInActivityInteraction)); }
+
+static
 __inline struct SECT_tdstListOfSOCharacters_* SECT_fn_hGetFirstCharListInSector(struct HIE_tdstSuperObject_ *_hSector)
     { return(LST2_M_DynamicGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters)); }
 
 static
+__inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetFirstCollisionNodeInCollisionList(struct HIE_tdstSuperObject_* _hSector)
+    { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInCollisionInteraction)); }
+
+static
+__inline struct SECT_tdstListOfSOSectorsInActivityInteraction_* SECT_fn_hGetNextActivityNodeInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* _hActNode)
+    { return(LST2_M_StaticGetNextElement( _hActNode)); }
+
+static
 __inline struct SECT_tdstListOfSOCharacters_* SECT_fn_hGetNextCharListInSector(struct SECT_tdstListOfSOCharacters_* _hCharList)
     { return(LST2_M_DynamicGetNextElement( _hCharList)); }
+
+static
+__inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetNextCollisionNodeInCollisionList(struct SECT_tdstListOfSOSectorsInCollisionInteraction_* _hCollNode)
+    { return(LST2_M_StaticGetNextElement( _hCollNode)); }
 
 #endif

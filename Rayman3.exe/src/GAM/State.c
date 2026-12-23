@@ -53,9 +53,29 @@ struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transi
     return h_Transition->h_StateToGo;
 }
 
+struct tdstState_* fn_hGetTargetStateInTransition(struct tdstTransition_* h_Transition)
+{
+    return h_Transition->h_TargetState;
+}
+
 unsigned char fn_ucGetLinkingTypeInTransition(struct tdstTransition_* h_Transition)
 {
     return h_Transition->ucLinkingType;
+}
+
+struct tdstTransition_* fn_hIfExistTransitionalWithTargetState(struct tdstState_* h_State, struct tdstState_* h_TargetState)
+{
+    int i;
+    struct tdstTransition_* p_stTransition;
+
+    LST2_M_StaticForEachElementOf(&h_State->hForTransitionArray, p_stTransition, i)
+    {
+        if (fn_hGetTargetStateInTransition(p_stTransition) == h_TargetState)
+        {
+            return p_stTransition;
+        }
+    }
+    return NULL;
 }
 
 int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_TargetState)

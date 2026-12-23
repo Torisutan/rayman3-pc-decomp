@@ -60,6 +60,61 @@ __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAt
     }
 }
 
+void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
+{
+    struct GEO_tdstColor_ stShadowPolygonColor;
+    short i;
+    struct GEO_tdstGeometricObject_** p_hHandleGeoShwObj;
+    short* p_hHandleOfElementForShadow;
+    unsigned char ucOldHMUNormalBloc;
+    unsigned char ucOldHMUTempBloc;
+    static struct GLI_tdstMaterial_* s_hShadowPolygonVisualMaterialLocal;
+
+    if (!bMustAlloc && !g_hShadowPolygonVisualMaterial)
+        return;
+
+    ucOldHMUNormalBloc = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+    ucOldHMUTempBloc = HMU_fn_ucGetActualTempMemoryBlockUsed();
+    HMU_fn_vSetMemoriesInFixMode();
+
+    if (!g_hShadowPolygonVisualMaterial)
+    {
+        GLI_xCreateMaterial(&g_hShadowPolygonVisualMaterial);
+        s_hShadowPolygonVisualMaterialLocal = g_hShadowPolygonVisualMaterial;
+    }
+    else
+    {
+        g_hShadowPolygonVisualMaterial = s_hShadowPolygonVisualMaterialLocal;
+    }
+
+    stShadowPolygonColor.xR = 0.0f;
+    stShadowPolygonColor.xG = 0.0f;
+    stShadowPolygonColor.xB = 0.0f;
+    stShadowPolygonColor.xA = 0.0f;
+    GLI_xSetMaterialAmbientCoef(g_hShadowPolygonVisualMaterial, &stShadowPolygonColor);
+    GLI_xSetMaterialDiffuseCoef(g_hShadowPolygonVisualMaterial, &stShadowPolygonColor);
+    GLI_xSetMaterialSpecularCoef(g_hShadowPolygonVisualMaterial, 2, &stShadowPolygonColor);
+    GLI_xSetMaterialType(g_hShadowPolygonVisualMaterial, 0xFFFFFFFF);
+    GLD_bGetDeviceAttributes(_hGLDDevice, &g_stDevAttrib);
+    GLI_xSetMaterialTexture(g_hShadowPolygonVisualMaterial, g_p_stTextureOfTextureShadow);
+
+    p_hHandleGeoShwObj = g_p_hHandleOfGeometricShadowObject;
+    p_hHandleOfElementForShadow = g_p_hHandleOfElementForShadow;
+    for (i = 0; i < 10; i++, p_hHandleGeoShwObj++, p_hHandleOfElementForShadow++)
+    {
+        if (bMustAlloc && !*p_hHandleGeoShwObj)
+        {
+            GEO_vCreateGeometricObject(p_hHandleGeoShwObj, 100, 1);
+            GEO_vCreateElementIndexedTriangles(*p_hHandleGeoShwObj, p_hHandleOfElementForShadow, 48, 100, 1);
+        }
+        GEO_vSetVisualMaterialOfIndexedTriangles(*p_hHandleGeoShwObj, *p_hHandleOfElementForShadow, g_hShadowPolygonVisualMaterial);
+        FUN_004894f0(*p_hHandleGeoShwObj);
+    }
+
+    HMU_fn_vSetActualNormalMemoryBlock(ucOldHMUNormalBloc);
+    HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
+}
+
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct HIE_tdstSuperObject_* hChild;

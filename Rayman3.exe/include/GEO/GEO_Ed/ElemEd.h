@@ -1,7 +1,6 @@
 #ifndef __GEO_GEO_ED_ELEMED_H__
 #define __GEO_GEO_ED_ELEMED_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 
 struct ACP_tdst2DUVValues_;

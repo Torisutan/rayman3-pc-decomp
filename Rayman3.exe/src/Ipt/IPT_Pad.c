@@ -20,6 +20,15 @@ struct anon_0 {
     unsigned char m_ucStatus;
 };
 
+unsigned char IPT_fn_bIsValidJoystick(unsigned char ucPadNumber)
+{
+    unsigned char bReturn = 0;
+
+    if (IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].ucValideAndActiveDevice == IPT_C_ActivateDevice)
+        bReturn = 1;
+    return bReturn;
+}
+
 void IPT_fn_vSetJoystickAxesForPadNumber(unsigned char ucPadNumber, struct IPT_tdstEntryElement_* hJoyAxeX, struct IPT_tdstEntryElement_* hJoyAxeY)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeX = hJoyAxeX;
@@ -107,6 +116,17 @@ void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector = lSector;
 }
 
+void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_ *p_stGlobalVector, short *p_wHorizontalAxis, short *p_wVerticalAxis, float *p_xAnalogForce, float *p_xTrueAnalogForce, float *p_xRotationAngle, long *p_lSector)
+{
+    *p_stGlobalVector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector;
+    *p_wHorizontalAxis = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis;
+    *p_wVerticalAxis = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wVerticalAxis;
+    *p_xAnalogForce = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xAnalogForce;
+    *p_xTrueAnalogForce = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xTrueAnalogForce;
+    *p_xRotationAngle = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle;
+    *p_lSector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector;
+}
+
 void IPT_fn_vSetGlobalVectorForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_* p_stGlobalVector)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector = *p_stGlobalVector;
@@ -181,6 +201,29 @@ void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned 
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = (int)hPadButton;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber] = (int)hKeyButton;
+}
+
+unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
+{
+    struct IPT_tdstEntryElement_* hPadButton;
+    struct IPT_tdstEntryElement_* param0;
+
+    hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    param0 = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+
+    if (hPadButton && param0)
+    {
+        return (((hPadButton->lState == 1) && (param0->lState < 1)) || ((hPadButton->lState < 1) && (param0->lState == 1))) ? (unsigned char)1 : (unsigned char)0;
+    }
+    else if (hPadButton != NULL)
+    {
+        return (hPadButton->lState == 1) ? (unsigned char)1 : (unsigned char)0;
+    }
+    else if (param0 != NULL)
+    {
+        return (param0->lState == 1) ? (unsigned char)1 : (unsigned char)0;
+    }
+    return (unsigned char)0;
 }
 
 unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)

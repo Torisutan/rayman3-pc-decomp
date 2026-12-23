@@ -1,6 +1,8 @@
 #ifndef __IPT_IPT_DEF_H__
 #define __IPT_IPT_DEF_H__
 
+#define IPT_C_ActivateDevice         2
 #define IPT_C_FALSE 0
+#define IPT_C_TRUE  1
 
 #endif

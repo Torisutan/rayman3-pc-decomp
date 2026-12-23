@@ -113,3 +113,15 @@ struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, flo
     GEO_vEndModifyObject(p_stSphere);
     return p_stSphere;
 }
+
+void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_MSSound != NULL)
+        M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+    p_stObject->h_MSSound = fn_h_MSSoundRealAlloc();
+    fn_vMSSoundInitValueSAI(p_stObject->h_MSSound);
+}

@@ -1,4 +1,30 @@
 #include <stddef.h>
+#include "GAM.h"
+
+void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
+struct GLI_PC_stProgressUi
+{
+    char                szName[0x208];
+    unsigned char       ucBitsPerPixel;
+    struct IDirect3DSurface8 *p_stSurface;
+    unsigned char      *p_ucBuffer;
+    long                lBufferDimC;
+    long                lBufferDim8;
+    unsigned char       ucProgressBarEnabled;
+    unsigned long       ulProgressBarDivisor;
+    unsigned long       ulProgressBarAccum;
+    unsigned long       ulProgressBarLastPos;
+    unsigned long       ulProgressBarCurPos;
+    unsigned long       ulBarXStart;
+    unsigned long       ulBarYStart;
+    unsigned long       ulBarXEnd;
+    unsigned long       ulBarYEnd;
+    float               a_xBorderBlend[4];
+    float               a_xBackgroundBlend[4];
+    float               a_xCornerBlend[4][4];
+};
+struct GLI_PC_stProgressUi VIG_g_stActualVignette;
+
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
@@ -8,4 +34,26 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
+}
+
+void __cdecl VIG_fn_vDisplayBarToVignette(void)
+{
+    if (VIG_g_stActualVignette.ucProgressBarEnabled && VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
+        VIG_fn_vDisplayVignette(0);
+}
+
+void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    FUN_00485110(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+}
+
+void __cdecl VIG_fn_vFreeVignette(void)
+{
+    VIG_g_stActualVignette.ucProgressBarEnabled = 0;
+    VIG_g_stActualVignette.szName[0] = 0;
+    if (VIG_g_stActualVignette.p_stSurface != NULL)
+        FUN_00484fb0(&VIG_g_stActualVignette.p_stSurface);
 }

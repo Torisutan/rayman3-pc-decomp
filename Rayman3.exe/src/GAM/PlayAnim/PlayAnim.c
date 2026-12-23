@@ -22,6 +22,9 @@
 #include "RND.h"
 #include "VID.h"
 #include "GLI.h"
+#include "cdapfn.h"
+
+CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
 
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
@@ -68,7 +71,7 @@ static unsigned int gulVectorAllocationIndex;
 
 static struct stSwapInfo_ gax_stSwapInfo[256];
 
-static int PLA_g_d_stMatrixHeap;
+static struct MAT_tdstTransformation_* PLA_g_d_stMatrixHeap;
 
 static unsigned int PLA_g_ulNbAllocInSupObjHeap;
 
@@ -76,15 +79,15 @@ static unsigned int PLA_g_ulCurrentPosInSupObjHeap;
 
 static unsigned short PLA_g_a_wStateOfSupObjHeap[1024];
 
-static int PLA_g_d_stSupObjHeap;
+static struct HIE_tdstSuperObject_* PLA_g_d_stSupObjHeap;
 
 #define PLA_M_vIsolateSupObj(_hSO) LST2_M_DynamicIsolate((_hSO));
 
 static __inline void PLA_fn_vReleaseSupObjInHeap(struct HIE_tdstSuperObject_* p_stSO)
 {
     GLI_vCleanDispTemporaryDataSPO(p_stSO);
-    if (p_stSO != (struct HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap + 1024)
-        PLA_g_a_wStateOfSupObjHeap[p_stSO - (struct HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap] = 0;
+    if (p_stSO != PLA_g_d_stSupObjHeap + 1024)
+        PLA_g_a_wStateOfSupObjHeap[p_stSO - PLA_g_d_stSupObjHeap] = 0;
     PLA_g_ulNbAllocInSupObjHeap--;
 }
 
@@ -439,11 +442,72 @@ void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
+void PLA_fn_vInitMatrixHeap(void)
+{
+    unsigned long i;
+
+
+    for (i = 0; i < __PLA_NB_MAX_SUPOBJ__ + 1; i++)
+    {
+        MAT_fn_vSetIdentity(&PLA_g_d_stMatrixHeap[i]);
+    }
+}
+
+void PLA_fn_vCreateMatrixHeap(void)
+{
+    PLA_g_d_stMatrixHeap = (struct MAT_tdstTransformation_*)HMU_fn_p_vMalloc((__PLA_NB_MAX_SUPOBJ__ + 1) * sizeof(struct MAT_tdstTransformation_), 0);
+}
+
+void PLA_fn_vInitSupObjHeap(void)
+{
+    struct MAT_tdstTransformation_* p_stMatrix;
+    struct HIE_tdstSuperObject_* p_stSO;
+    struct HIE_tdstSuperObject_* p_stSOStop;
+
+
+    p_stMatrix = PLA_g_d_stMatrixHeap;
+    p_stSO = PLA_g_d_stSupObjHeap;
+    p_stSOStop = p_stSO + __PLA_NB_MAX_SUPOBJ__ + 1;
+    while (p_stSO != p_stSOStop)
+    {
+        p_stSO->hFatherDyn = NULL;
+        p_stSO->hLocalMatrix = p_stMatrix;
+        p_stMatrix++;
+        p_stSO++;
+    }
+
+    PLA_g_ulCurrentPosInSupObjHeap = 0L;
+    PLA_g_ulNbAllocInSupObjHeap = 0L;
+}
+
 void __cdecl PLA_fn_vCreateSupObjHeap(void)
 {
 
     PLA_g_d_stSupObjHeap = HIE_fn_p_stCreateSuperObjectTab(__PLA_NB_MAX_SUPOBJ__ + 1);
     g_Randomhandle = 0;
+}
+
+void PLA_fn_vInitHeaps(void)
+{
+    PLA_fn_vInitMatrixHeap();
+    PLA_fn_vInitSupObjHeap();
+}
+
+void CDAPFN0506_X_PLA_fn_vCreateAndInitHeaps(void)
+{
+    CDAPFN_ENDMARK_X(PLA_fn_vCreateAndInitHeaps);
+}
+
+void PLA_fn_vCreateAndInitHeaps(void)
+{
+
+    PLA_fn_vCreateMatrixHeap();
+    PLA_fn_vCreateSupObjHeap();
+    PLA_fn_vInitMatrixHeap();
+    PLA_fn_vInitSupObjHeap();
+    PLA_g_ulMaxOccupationOfSupObjHeap = 0L;
+    PLA_g_ulMaxOccupationOfChannels = 0L;
+    CDAPFN_ENDMARK(PLA_fn_vCreateAndInitHeaps);
 }
 
 struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
@@ -454,7 +518,7 @@ struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
 
     if (PLA_g_ulNbAllocInSupObjHeap >= 1024L)
     {
-        p_stSO_Child = (struct HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap + 1024;
+        p_stSO_Child = PLA_g_d_stSupObjHeap + 1024;
     }
     else
     {
@@ -465,7 +529,7 @@ struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
                 PLA_g_ulCurrentPosInSupObjHeap = 0;
         }
         PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] = 1;
-        p_stSO_Child = (struct HIE_tdstSuperObject_*)PLA_g_d_stSupObjHeap; p_stSO_Child += PLA_g_ulCurrentPosInSupObjHeap;
+        p_stSO_Child = PLA_g_d_stSupObjHeap; p_stSO_Child += PLA_g_ulCurrentPosInSupObjHeap;
     }
 
     p_stSO_Child->lDrawModeMask = -1;

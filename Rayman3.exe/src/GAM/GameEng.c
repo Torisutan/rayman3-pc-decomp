@@ -16,8 +16,11 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
-
 #include "LST.h"
+
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
@@ -184,6 +187,92 @@ void fn_vDestructAllFatherSonLinks(void)
 	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
+void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj)
+{
+    struct HIE_tdstSuperObject_* hSprObjCamera;
+    struct HIE_tdstSuperObject_* hNextChild;
+    struct HIE_tdstSuperObject_* hMainChar;
+    struct tdstEngineObject_* p_stObj;
+    struct tdstStandardGame_* hStdGame;
+    struct HIE_tdstSuperObject_* hChild;
+
+    hMainChar = NULL;
+    hSprObjCamera = CAM_fn_hGetActiveCamera(0);
+    if (hSprObjCamera != NULL)
+        hMainChar = CAM_fn_hCineInfoGetSuperObjectTargeted(M_GetMSHandle(hSprObjCamera, Cineinfo)->hCurrent);
+    HIE_fn_vPushMatrix(hSuperObj);
+    for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+    {
+        if (HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
+        {
+            hStdGame = M_GetMSHandle(hChild, StandardGame);
+            p_stObj = (struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild);
+            if (hStdGame && M_ObjectIsActive(p_stObj)
+                && (!g_stEngineStructure.bEngineFrozen || !(fn_ulStandardGameGetCustomBits(hStdGame) ^ GAM_C_CustBitUnfreezable)))
+            {
+                if (!hStdGame->ucPlatFormType)
+                    break;
+                if (!M_ObjectIsAlreadyTreated(p_stObj))
+                {
+                    if (hChild == hMainChar)
+                        fn_vStandardGameSetTooFar(hStdGame, FALSE);
+                    else if (fn_ulStandardGameGetCustomBits(hStdGame) & (GAM_C_CustBitNoAnimPlayerWhenTooFar | GAM_C_CustBitNoAIWhenTooFar | GAM_C_CustBitNoMecaWhenTooFar))
+                        GAM_fn_vUpdateTooFarFlag(hChild);
+                    HIE_fn_vPushMatrix(hChild);
+                    fn_vTreatCharactersInSector(hChild);
+                    HIE_fn_bPopMatrix();
+                }
+            }
+        }
+    }
+    HIE_fn_bPopMatrix();
+}
+
+void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBool bForcedActivity)
+{
+    struct HIE_tdstSuperObject_* hSprObjCamera;
+    struct tdstStandardGame_* hStdGame;
+    ACP_tdxBool bTmp = FALSE;
+    struct tdstEngineObject_* p_stObj;
+    struct HIE_tdstSuperObject_* hChild;
+    long i;
+
+    HIE_fn_vPushMatrix(hSuperObj);
+    if ((HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor)
+        &&
+        (
+          !g_stEngineStructure.bEngineFrozen
+          || (fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSuperObj, StandardGame)) & GAM_C_CustBitUnfreezable)
+        ))
+    {
+        p_stObj = (struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hSuperObj);
+        if (bForcedActivity)
+            bTmp = TRUE;
+        if (M_ObjectIsActivable(p_stObj) && (!M_ObjectIsAlreadyTreated(p_stObj)))
+        {
+            hSprObjCamera = CAM_fn_hGetActiveCamera(0);
+            if (hSprObjCamera != NULL)
+                CAM_fn_hCineInfoGetSuperObjectTargeted(M_GetMSHandle(hSprObjCamera, Cineinfo)->hCurrent);
+
+            hStdGame = M_GetMSHandle(hSuperObj, StandardGame);
+            if (hStdGame)
+            {
+                if (fn_ulStandardGameGetCustomBits(hStdGame) & (GAM_C_CustBitNoAnimPlayerWhenTooFar | GAM_C_CustBitNoAIWhenTooFar | GAM_C_CustBitNoMecaWhenTooFar))
+                    GAM_fn_vUpdateTooFarFlag(hSuperObj);
+            }
+            fn_vTreatCharactersInSector(hSuperObj);
+            bTmp = TRUE;
+        }
+        HIE_fn_bPopMatrix();
+        HIE_fn_vPushMatrix(hSuperObj);
+    }
+    HIE_M_ForEachChildOf(hSuperObj, hChild, i)
+    {
+        fn_vTreatCameraHierarchy(hChild, bTmp);
+    }
+    HIE_fn_bPopMatrix();
+}
+
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
 {
     return (unsigned char)((hSuperObj->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
@@ -266,4 +355,62 @@ void fn_vToggleCinemascope(int bValue)
 
     else if (!bValue && (g_bCinemascopeOn == 1))
         g_bCinemascopeOn = -1;
+}
+
+void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)
+{
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
+    long i;
+
+    SECT_fn_cSetWantedActivity(hSectorSO, 0);
+    SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
+        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 0);
+}
+
+void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO)
+{
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
+    long i;
+
+    SECT_fn_cSetWantedActivity(hSectorSO, 1);
+    SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
+        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 1);
+}
+
+void GAM_fn_vUpdateDynamicHierarchy_New(unsigned char _bIsAnInit)
+{
+    GAM_fn_vRemoveActorsFromNewlyInactiveSectors();
+    GAM_fn_vAddActorsFromNewlyActiveSectors();
+    GAM_fn_vAddAlwaysActiveActors(_bIsAnInit);
+    fn_vDesinitInactivePerso();
+}
+
+void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
+{
+    struct HIE_tdstSuperObject_* hNextCharacter;
+    struct HIE_tdstSuperObject_* hCharacter;
+
+    for (hCharacter = gp_stDynamicWorld->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
+    {
+        if (hCharacter->ulTypeOfLinkedObject == 2 && !CAM_fn_bSuperObjectIsACamera(hCharacter))
+        {
+            if (SECT_fn_bIsSectorNewlyInactive(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter,SectInfo))))
+            {
+                HIE_fn_vIsolate(hCharacter);
+                if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+                {
+                    struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                    HIE_M_vIsolate(hCharacter);
+                    HIE_M_vAddHead(hWorld, hCharacter);
+                }
+                else
+                {
+                    struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                    HIE_M_vIsolate(hCharacter);
+                    HIE_M_vAddTail(hWorld, hCharacter);
+                }
+                hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~4;
+            }
+        }
+    }
 }

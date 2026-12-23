@@ -1,8 +1,23 @@
 #include "GLI.h"
-
 #include "GAM.h"
 #include "GEO.h"
 #include "GLD.h"
+
+void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float xNear, float xFar)
+{
+    p_stCam->xNear = 0.25f;
+    if (xFar == 0.0f)
+        p_stCam->xFar = 100000.0f;
+    else
+        p_stCam->xFar = xFar;
+}
+
+void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float xAlphaX, float xRatio)
+{
+    p_stCam->xAlphaX = xAlphaX;
+    p_stCam->xRatio = xRatio;
+    p_stCam->xAlphaY = xAlphaX * xRatio;
+}
 
 void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float *p_xAlphaX, float *p_xRatio)
 {

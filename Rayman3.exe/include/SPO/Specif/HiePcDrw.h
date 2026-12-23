@@ -1,7 +1,6 @@
 #ifndef __SPO_SPECIF_HIEPCDRW_H__
 #define __SPO_SPECIF_HIEPCDRW_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 
 struct GEO_tdstVisualSet_;

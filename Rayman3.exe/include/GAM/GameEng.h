@@ -4,7 +4,6 @@
 #include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
-struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
 struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
@@ -17,8 +16,6 @@ extern struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 extern unsigned int g_a2_ulPos[2];
 extern unsigned int g_a2_ulSize[2];
 extern int g_bCinemascopeOn;
-extern struct MAT_tdstTransformation_* g_p_stCurrentMatrix;
-extern struct MAT_tdstTransformation_* HIE_g_hCurrentMatrix;
 
 int DEMO_fn_bUpdateDynamicHierarchy(void);
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);

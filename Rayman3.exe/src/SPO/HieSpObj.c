@@ -12,6 +12,7 @@
 #include "HMU.h"
 #include "LST.h"
 #include "SPO.h"
+#include "GLI.h"
 
 #define HIE_M_vInvalidateOneGlobalMatrix(p_stSprObj) \
     if ((p_stSprObj)->lLastComputeFrame != -1) { \
@@ -157,6 +158,48 @@ struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_t
     if ((unsigned char)(_hSprObj != NULL)) return _hSprObj->hPrevBrotherDyn;
 
     return _hSprObj; }
+
+struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjectTab;
+    struct HIE_tdstSuperObject_* hNewSuperObject;
+    int lIndex;
+
+    hNewSuperObjectTab = (struct HIE_tdstSuperObject_*)HMU_fn_p_vMalloc(lSize * sizeof(struct HIE_tdstSuperObject_), 0);
+    for (lIndex = 0, hNewSuperObject = hNewSuperObjectTab; lIndex < lSize; lIndex++, hNewSuperObject++)
+    {
+        LST2_M_DynamicInitAnchor(hNewSuperObject);
+        LST2_M_DynamicInitElement(hNewSuperObject);
+        HIE_fn_vSetSuperObjectObjectAndType(hNewSuperObject, NULL, 0);
+        hNewSuperObject->hVisualBoundingVolume = NULL;
+        hNewSuperObject->hCollideBoundingVolume = NULL;
+        hNewSuperObject->lDrawModeMask = GLI_C_lAllIsEnable;
+        hNewSuperObject->ulFlags = 0;
+        hNewSuperObject->hGlobalMatrix = GEO_fn_hCreateMatrix();
+        MAT_fn_vSetIdentity(hNewSuperObject->hGlobalMatrix);
+        hNewSuperObject->lLastComputeFrame = 0;
+        HIE_fn_vInvalidateOneGlobalMatrix(hNewSuperObject);
+        MTH3D_M_vNullVector(&hNewSuperObject->stSemiLookAtVector);
+        hNewSuperObject->fTransparenceLevel = 255.0f;
+        HIE_fn_vSetSuperObjectExcluLight(hNewSuperObject, 0);
+        hNewSuperObject->lDisplayPrioriry = 0;
+        hNewSuperObject->ulOutlineColor = 0;
+        hNewSuperObject->bIsSPO = 0;
+        hNewSuperObject->lIL_Status = 0;
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_AmbientColor);
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelDirection);
+        MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelColor);
+        hNewSuperObject->ucSuperImposedOnWhichViewport = 0;
+    }
+    return hNewSuperObjectTab;
+}
+
+void HIE_fn_vUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO)
+{
+    g_pstMatrix = HIE_g_a_hMatrixStack[0];
+    HIE_fn_vRecUpdateGlobalMatrix(hSO);
+    MAT_fn_vCompose(hSO->hGlobalMatrix, g_pstMatrix, hSO->hLocalMatrix);
+}
 
 struct HIE_tdstSuperObject_* HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_* _hParent, int _lNumber)
 {

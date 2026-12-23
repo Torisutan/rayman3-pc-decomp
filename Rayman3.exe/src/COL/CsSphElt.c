@@ -6,6 +6,7 @@
 #include "MAT.h"
 #include "GEO.h"
 #include "GMT.h"
+#include "POS.h"
 
 static float COL_g_xEdgeCoeffForNewComputations;
 
@@ -58,6 +59,44 @@ __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
         MTH3D_M_vCopyVector(&p_stGV->stDinST0Point, &p_stGV->stSwapDinST0Point);
         MTH3D_M_vCopyVector(&p_stGV->stSwapDinST0Point, &stCenter);
         p_stGV->bUseEnlargeSphere = 0;
+    }
+}
+
+void __cdecl COL_fn_vUseInitialSphere(struct COL_tdstGVForCollision_ *p_stGV)
+{
+    MTH_tdxReal      xTmpRadius;
+    struct MTH3D_tdstVector_ stTmpVector;
+
+    if (p_stGV->bUseEnlargeSphere)
+    {
+        xTmpRadius          = p_stGV->xDynamicRadius;
+        p_stGV->xDynamicRadius = p_stGV->xSwapRadius;
+        p_stGV->xSwapRadius = xTmpRadius;
+
+        MTH3D_M_vCopyVector(&stTmpVector, &p_stGV->stDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stDinST0Point, &p_stGV->stSwapDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stSwapDinST0Point, &stTmpVector);
+
+        p_stGV->bUseEnlargeSphere = FALSE;
+    }
+}
+
+void __cdecl COL_fn_vUseEnlargeSphere(struct COL_tdstGVForCollision_ *p_stGV)
+{
+    MTH_tdxReal      xTmpRadius;
+    struct MTH3D_tdstVector_ stTmpVector;
+
+    if (!p_stGV->bUseEnlargeSphere)
+    {
+        xTmpRadius          = p_stGV->xDynamicRadius;
+        p_stGV->xDynamicRadius = p_stGV->xSwapRadius;
+        p_stGV->xSwapRadius = xTmpRadius;
+
+        MTH3D_M_vCopyVector(&stTmpVector, &p_stGV->stDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stDinST0Point, &p_stGV->stSwapDinST0Point);
+        MTH3D_M_vCopyVector(&p_stGV->stSwapDinST0Point, &stTmpVector);
+
+        p_stGV->bUseEnlargeSphere = TRUE;
     }
 }
 
@@ -194,4 +233,39 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForC
             COL_fn_vCollideStaticElementSpheresWithStaticOctree(p_stGV);
         }
     }
+}
+
+void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( struct COL_tdstGVForCollision_ *p_stGV )
+{
+	ACP_tdxIndex xDynamicIndexedSphereIndex;
+	ACP_tdxIndex xStaticIndexedBoxIndex;
+
+	for ( xDynamicIndexedSphereIndex = 0 ; xDynamicIndexedSphereIndex < p_stGV->p_stDynamicElementSpheres->xNbSpheres ; xDynamicIndexedSphereIndex++ )
+	{
+		struct MTH3D_tdstVector_ *p_stStaticTranslation;
+		struct MTH3D_tdstVector_ stT0, stT1;
+
+		p_stGV->p_stDynamicIndexedSphere = p_stGV->p_stDynamicElementSpheres->d_stListOfSpheres + xDynamicIndexedSphereIndex;
+		p_stGV->p_stDynamicCenter = p_stGV->p_stDynamicColObj->d_stListOfPoints + p_stGV->p_stDynamicIndexedSphere->xCenterPoint;
+		p_stGV->xDynamicRadius = MTH_M_xDiv ( p_stGV->p_stDynamicIndexedSphere->xRadius, p_stGV->xStaticScale );
+
+		p_stStaticTranslation = POS_fn_vGetTranslationVectorReadOnly(p_stGV->p_stStaticGeomObjMatrix);
+		MTH3D_M_vSubVector ( &stT0, POS_fn_vGetTranslationVectorReadOnly(p_stGV->p_stT0DynamicGeomObjMatrix), p_stStaticTranslation );
+		MTH3D_M_vSubVector ( &stT1, POS_fn_vGetTranslationVectorReadOnly(p_stGV->p_stT1DynamicGeomObjMatrix), p_stStaticTranslation );
+		MTH3D_M_vAddVector ( &p_stGV->stDinST0Point, &stT0, p_stGV->p_stDynamicCenter );
+		MTH3D_M_vAddVector ( &p_stGV->stDinST1Point, &stT1, p_stGV->p_stDynamicCenter );
+		MTH3D_M_vSubVector ( &p_stGV->stDinST01Vector, &p_stGV->stDinST1Point, &p_stGV->stDinST0Point );
+
+		COL_fn_vEnlargeSphereIfNecessary (p_stGV);
+
+		for ( xStaticIndexedBoxIndex = 0 ; xStaticIndexedBoxIndex < p_stGV->p_stStaticElementAlignedBoxes->xNbAlignedBoxes ; xStaticIndexedBoxIndex++ )
+		{
+			p_stGV->p_stStaticIndexedBox = p_stGV->p_stStaticElementAlignedBoxes->d_stListOfAlignedBoxes + xStaticIndexedBoxIndex;
+			p_stGV->p_stStaticMinPoint = p_stGV->p_stStaticColObj->d_stListOfPoints + p_stGV->p_stStaticIndexedBox->xMinPoint;
+			p_stGV->p_stStaticMaxPoint = p_stGV->p_stStaticColObj->d_stListOfPoints + p_stGV->p_stStaticIndexedBox->xMaxPoint;
+			p_stGV->hDynamicMaterial = p_stGV->p_stDynamicIndexedSphere->hMaterial;
+			p_stGV->hStaticMaterial = p_stGV->p_stStaticIndexedBox->hMaterial;
+			COL_fn_vCollideStaticSphereWithStaticAlignedBox ( p_stGV );
+		}
+	}
 }

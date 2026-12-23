@@ -17,6 +17,16 @@ typedef unsigned long    DWORD;
 #include "MMG.h"
 #include "TMR.h"
 #include "RM3.h"
+
+#include "GAM.h"
+#define M_GLD_OldViewportHandle( hViewport ) (GLD_tdhViewport)( (hViewport) % C_NB_MAX_VPT_IN_DEV );
+struct GLD_stViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP);
+struct GLD_stViewport
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    BOOL                                bIsLocked;
+};
+
 #define _szPersonalMsg_ "V5.9.0 - August 11th 1997"
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 void __cdecl GLD_vCloseErr(void);
@@ -90,4 +100,21 @@ BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     p_stDev = GLD_pGetDevice(hDev);
     p_stDev->lWriteInProgress = 0;
     return TRUE;
+}
+
+BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
+                                                    GLD_tdhViewport hVP,
+                                                    void          *p_vSpecAttrib)
+{
+    GLD_tdhDevice   hDev;
+    GLD_tdhViewport hOldVP;
+    struct GLD_stViewport* pstView;
+
+    hDev = M_GLD_ParentDeviceHandle(hVP);
+
+    hOldVP = M_GLD_OldViewportHandle(hVP);
+    pstView = (struct GLD_stViewport*)GLD_pGetViewport(hDev, hOldVP);
+    pstView->stViewAttrib.p_vSpecificToXD = p_vSpecAttrib;
+
+    return 1;
 }

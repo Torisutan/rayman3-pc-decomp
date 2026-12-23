@@ -18,4 +18,8 @@ struct IPT_tdstScriptValue_ {
 
 unsigned char (*fn_p_fn_pGetFieldGetFunctionPtr(enum tdeFieldId_ eFieldId))(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*);
 
+#define IPT_E_KeyWord_ActionValidated ((short)0xf00a)
+#define IPT_E_KeyWord_JoystickOrPadPressed ((short)0xf01a)
+#define IPT_E_KeyWord_KeyPressed ((short)0xf006)
+
 #endif

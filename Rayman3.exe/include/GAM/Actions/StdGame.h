@@ -1,67 +1,6 @@
 #ifndef __GAM_ACTIONS_STDGAME_H__
 #define __GAM_ACTIONS_STDGAME_H__
 
-#include "AI/AIBase/AI_Struc.h"
-#include "MTH/MTH3d.h"
-#include "AI/AIBase/GSParam.h"
-#include "AI/AIBase/ActParam.h"
-#include "AI/AIBase/ActTable.h"
-#include "AI/AIGame/EnumVar.h"
-#include "MAT/matsp.h"
-#include "MAT/matsprot.h"
-#include "GAM/Objinit.h"
-#include "AI/AIBase/DsgMem.h"
-#include "AI/AIGame/EnumAct.h"
-#include "AI/AIGame/EnumCond.h"
-#include "AI/AIGame/EnumFild.h"
-#include "AI/AIGame/EnumFunc.h"
-#include "AI/AIGame/EnumKey.h"
-#include "AI/AIGame/EnumOper.h"
-#include "AI/AIGame/EnumProc.h"
-#include "AI/AIBase/StrIntel.h"
-#include "AI/AIBase/WParc.h"
-#include "AI/AIBase/WPgraphe.h"
-#include "AI/AIGame/ConvFild.h"
-#include "GAM/GameMenu2D/SoundMenu2D.h"
-#include "GAM/Micros.h"
-#include "acp_base.h"
-#include "AI/AIGame/Procedur.h"
-#include "COL/CollGO.h"
-#include "COL/CollObj.h"
-#include "COL/OctreeGO.h"
-#include "GAM/Actions/CollSet.h"
-#include "GAM/Actions/Dynam.h"
-#include "GAM/Actions/MSSound.h"
-#include "GAM/Actions/MSWay.h"
-#include "GAM/Actions/MS_Micro.h"
-#include "GAM/Actions/MSlight.h"
-#include "GAM/Actions/SectInfo.h"
-#include "GAM/TYPECAM.H"
-#include "GAM/Actions/cineinfo.h"
-#include "GAM/Family.h"
-#include "GAM/GameEng.h"
-#include "GAM/GameMenu2D/DisplayMenu2D.h"
-#include "GAM/ObjsTbls.h"
-#include "GAM/PlayAnim/Interpol/a3x_mem.h"
-#include "GAM/SOL.h"
-#include "GAM/STRUCTUR/Specif/Elem_3d.h"
-#include "GAM/State.h"
-#include "GEO/GEO_Ed/GeoObjEd.h"
-#include "GEO/GeoObj.h"
-#include "GMT/GmtFunc.h"
-#include "IPO/IPO_RLI.h"
-#include "IPT/IPT_KDef.h"
-#include "IPT/IPT_Str.h"
-#include "MEC/DNMCame.h"
-#include "MEC/DNMMTH.h"
-#include "MEC/MECBase.h"
-#include "MOR/specif/morph.h"
-#include "PO/Specif/PhObjs.h"
-#include "SCT/Sectdraw.h"
-#include "SCT/Sectmir.h"
-#include "SPO/HieDraw.h"
-#include "AI/AIBase/Specif/ActTable.h"
-#include "GLI/Specif/cache.h"
 #include "SCT/Sector.h"
 
 struct HIE_tdstSuperObject_;
@@ -98,7 +37,14 @@ float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _
 #define GAM_C_Activable				0x02
 #define GAM_C_Active				0x04
 #define GAM_C_CustBitCameraHit					0x02000000
+#define GAM_C_CustBitNoAIWhenTooFar				0x00080000
+#define GAM_C_CustBitNoAnimPlayerWhenTooFar		0x00040000
+#define GAM_C_CustBitNoMecaWhenTooFar			0x00400000
+#define GAM_C_CustBitProjectile					0x00000008
+#define GAM_C_CustBitUnfreezable				0x00100000
 #define GAM_C_DesactivateAtAll		0x01
+#define GAM_C_SavedMiscFlags		(GAM_C_DesactivateAtAll|GAM_C_Activable|GAM_C_Active)
+#define GAM_C_TooFar				0x80
 
 INLINE
 unsigned char fn_bf1StandardGameGetIsActivable(struct tdstStandardGame_* h_StdGame)
@@ -137,6 +83,10 @@ unsigned long fn_ulStandardGameGetCustomBits(struct tdstStandardGame_* _hStdGame
     { return _hStdGame->ulCustomBits; }
 
 INLINE
+unsigned long fn_ulStandardGameGetLastTrame(struct tdstStandardGame_* h_StdGame)
+    { return(h_StdGame->ulLastTrame); }
+
+INLINE
 void fn_vStandardGameSetHitPoints(struct tdstStandardGame_* h_StdGame,unsigned char ucHitPoints)
     { h_StdGame->ucHitPoints=ucHitPoints; }
 
@@ -170,5 +120,9 @@ void fn_vStandardGameSetIsDesactivateAtAll(struct tdstStandardGame_* h_StdGame,u
 	  else
 		h_StdGame->ucMiscFlags &= ~GAM_C_DesactivateAtAll;
     }
+
+INLINE
+void fn_vStandardGameSetTooFar(struct tdstStandardGame_* h_StdGame,ACP_tdxBool _bTooFar)
+    { if(_bTooFar) h_StdGame->ucMiscFlags |= GAM_C_TooFar; else h_StdGame->ucMiscFlags &= ~GAM_C_TooFar; }
 
 #endif

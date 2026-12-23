@@ -80,6 +80,18 @@ int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
     return 1;
 }
 
+unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter)
+{
+    struct tdstNodeMainCharacter_* hMainCharNode;
+
+    for (hMainCharNode = LST2_M_DynamicGetFirstElement(&g_stEngineStructure.hMainCharacterList); hMainCharNode != NULL; hMainCharNode = LST2_M_DynamicGetNextElement(hMainCharNode))
+    {
+        if (MC_fn_hGetCharacterInMainCharacterNode(hMainCharNode) == hCharacter)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
 {
     return 1;

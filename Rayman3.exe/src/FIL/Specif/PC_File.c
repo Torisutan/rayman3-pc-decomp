@@ -2,8 +2,44 @@
 #include <io.h>
 #include <stdio.h>
 #include "FIL.h"
+#include "HMU.h"
+#include "LST.h"
+
+void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
+void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 
 #define _S_IREAD        0000400
+
+struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib)
+{
+    struct FIL_tdstFileNameList_* hFileNameList;
+
+    hFileNameList = (struct FIL_tdstFileNameList_*)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileNameList_), 1);
+    LST2_M_DynamicInitAnchor(&hFileNameList->hFileNameListAnchor);
+
+    FIL_PC_fn_vSearchOneDirectory(hFileNameList, _szFileName, ulAttrib);
+    return hFileNameList;
+}
+
+void FIL_fn_vDestroySearchedFile(struct FIL_tdstFileNameList_* _hFileNameList)
+{
+    struct FIL_tdstFileNameListElement_ *hElement, *hNextElement;
+    long i;
+
+    LST2_M_DynamicForEachMovingElementOf(&_hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
+    {
+        FIL_fn_vDestroyOnElementInFileNameList(hElement);
+    }
+    HMU_fn_vFree(&_hFileNameList, 1);
+}
+
+void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement)
+{
+    LST2_M_DynamicIsolate(hFileNameListElement);
+
+    HMU_fn_vFree((void **)&hFileNameListElement->szFileName, 1);
+    HMU_fn_vFree((void **)&hFileNameListElement, 1);
+}
 
 unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
 {

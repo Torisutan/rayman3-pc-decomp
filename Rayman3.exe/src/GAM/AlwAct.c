@@ -46,6 +46,24 @@ struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAl
     return hNextCharNode;
 }
 
+void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, unsigned char bNewState)
+{
+    struct tdstAlwaysActiveCharacter_ *hCharNode;
+    unsigned char bFound;
+
+    bFound = 0;
+    for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
+    {
+        if (hCharNode->hAlwActSuperObject == hCharacter)
+        {
+            bFound = 1;
+            hCharNode->bDynamicAlwaysActive = bNewState;
+        }
+    }
+    if (!bFound)
+        M_GameInformationError(E_uwGameScriptCallBackDescriptionUnknownAction);
+}
+
 void fn_vReInitAllDynamicAlwaysActiveState(void)
 {
     struct tdstAlwaysActiveCharacter_* hCharNode;

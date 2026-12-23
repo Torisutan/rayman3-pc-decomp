@@ -1,7 +1,6 @@
 #ifndef __GAM_ACTIONS_MSLIGHT_H__
 #define __GAM_ACTIONS_MSLIGHT_H__
 
-#include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
 #include "HDL.h"
 

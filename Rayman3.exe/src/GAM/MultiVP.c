@@ -18,6 +18,20 @@
 #include "SPO.h"
 #include "PLD.h"
 
+long FUN_0044ea30(void)
+{
+    unsigned char ucIndex;
+
+    for (ucIndex = 0; ucIndex < 4; ucIndex++)
+    {
+        g_stEngineStructure.a_p_stFixCamera[ucIndex] = NULL;
+        fn_vCreateViewPort(ucIndex);
+    }
+    g_stEngineStructure.a_p_stFixCamera[4] = NULL;
+    fn_vCreateViewPort(4);
+    return 1;
+}
+
 unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
 {
     return 4;
@@ -26,6 +40,15 @@ unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
 unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void)
 {
     return g_stEngineStructure.ucNumberOfColumnsInMultiMode;
+}
+
+void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns)
+{
+    _ucNumberOfPlayers = (_ucNumberOfPlayers < 1) ? 1 : _ucNumberOfPlayers;
+    _ucNumberOfColumns = (_ucNumberOfColumns < 1) ? 1 : _ucNumberOfColumns;
+    g_stEngineStructure.ucNumberOfPlayersInMultiMode = (_ucNumberOfPlayers > 4) ? 4 : _ucNumberOfPlayers;
+    g_stEngineStructure.ucNumberOfColumnsInMultiMode = _ucNumberOfColumns;
+    GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
 }
 
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct HIE_tdstSuperObject_* hCameraTargetSO)
@@ -80,6 +103,95 @@ void GAM_MultiVP_fn_vInvertViewPorts(unsigned char _ucVPIndex1, unsigned char _u
     GAM_MultiVP_fn_vInvertOneVP(1, _ucVPIndex1, _ucVPIndex2);
 }
 
+void GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts(void)
+{
+    struct tdstNodeMainCharacter_* hMCN;
+    unsigned char uc_ViewPortIndex;
+
+    hMCN = MC_fn_hGetFirstMainCharNode();
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+    {
+        if (hMCN == NULL)
+            break;
+        GAM_MultiVP_fn_vSetPlayerForViewPort(uc_ViewPortIndex, MC_fn_hGetCharacterInMainCharacterNode(hMCN));
+        if (g_stEngineStructure.h_DbgCamCharacter == NULL)
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+    }
+}
+
+void GAM_MultiVP_fn_vInitMultiPlayerMode(void)
+{
+    memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
+    if (g_stEngineStructure.h_DbgCamCharacter == NULL)
+        GAM_MultiVP_fn_vSetNumberOfPlayers(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
+    else
+        GAM_MultiVP_fn_vSetNumberOfPlayers(2, 1);
+    GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts();
+}
+
+void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns)
+{
+    unsigned char ucIndex;
+    unsigned short uwLinePercent;
+    unsigned short uwColumnPercent;
+    unsigned short uwLinePercentInit = 0;
+    unsigned short uwColumnPercentInit = 0;
+    unsigned short uwColumnSizePercentage;
+    unsigned short uwLineSizePercentage;
+    unsigned char ucNumberOfLines;
+
+    ucNumberOfLines = _ucNumberOfPlayers / _ucNumberOfColumns;
+    if (_ucNumberOfPlayers % _ucNumberOfColumns)
+        ucNumberOfLines++;
+
+    if (g_stEngineStructure.ucMiniScreenRatioInMultiMode == 1)
+    {
+        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
+        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
+    }
+    else if (ucNumberOfLines > _ucNumberOfColumns)
+    {
+        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
+        uwColumnSizePercentage = uwLineSizePercentage;
+        uwColumnPercentInit = (100 - uwLineSizePercentage * _ucNumberOfColumns) / 2;
+    }
+    else
+    {
+        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
+        uwLineSizePercentage = uwColumnSizePercentage;
+        uwLinePercentInit = (100 - uwColumnSizePercentage * ucNumberOfLines) / 2;
+    }
+
+    uwLinePercent = uwLinePercentInit;
+    uwColumnPercent = uwColumnPercentInit;
+    for (ucIndex = 0; ucIndex < _ucNumberOfPlayers; ucIndex++)
+    {
+        fn_vChangeViewPortPercent(ucIndex, 1, 1, uwColumnSizePercentage, uwLineSizePercentage, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(ucIndex, 1, 5, 0, 0, 0, 0, 0, 0, uwColumnPercent, uwLinePercent);
+
+        fn_vChangeViewPortPercent(ucIndex, 0, 1, uwColumnSizePercentage, uwLineSizePercentage, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(ucIndex, 0, 5, 0, 0, 0, 0, 0, 0, uwColumnPercent, uwLinePercent);
+
+        if ((ucIndex + 1) % _ucNumberOfColumns)
+        {
+            uwColumnPercent = uwColumnPercent + (short)uwColumnSizePercentage;
+        }
+        else
+        {
+            uwColumnPercent = uwColumnPercentInit;
+            uwLinePercent = uwLinePercent + (short)uwLineSizePercentage;
+        }
+    }
+
+    if (g_stEngineStructure.h_DbgCamCharacter)
+    {
+        fn_vChangeViewPortPercent(0, 1, 1, 100, 100, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(0, 0, 1, 100, 100, 0, 0, 0, 0, 0, 0);
+        fn_vChangeViewPortPercent(1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 360);
+        fn_vChangeViewPortPercent(1, 1, 1, 25, 25, 0, 0, 0, 0, 0, 0);
+    }
+}
+
 void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, unsigned int* a2_ulSize, unsigned int* a2_ulPos)
 {
     int iGameOrFix;
@@ -89,6 +201,18 @@ void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, un
         fn_vChangeViewPortPercent(ucVpNum, iGameOrFix, 1, a2_ulSize[0], a2_ulSize[1], 0, 0, 0, 0, 0, 0);
         fn_vChangeViewPortPercent(ucVpNum, iGameOrFix, 5, 0, 0, 0, 0, 0, 0, a2_ulPos[0], a2_ulPos[1]);
     }
+}
+
+void FUN_0044f430(unsigned char _ucIndex)
+{
+    struct GLI_tdstCamera_ *p_stCam;
+
+    GLI_xCreateCamera(&p_stCam, 0x67);
+    g_stEngineStructure.a_p_stFixCamera[_ucIndex] = p_stCam;
+    GLI_xSetCameraAspectAndRatio(p_stCam, 1.5f, 0.75f);
+    GLI_xSetCameraNearFar(p_stCam, 0.1f, 1000.0f);
+    fn_vInitCameraMatrix(p_stCam);
+    ((struct GLI_tdstSpecificAttributesFor3D_ *)g_stEngineStructure.a_stFixViewportAttr[_ucIndex].p_vSpecificToXD)->p_stCam = p_stCam;
 }
 
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera)

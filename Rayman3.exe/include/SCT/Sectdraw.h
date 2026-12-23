@@ -1,8 +1,6 @@
 #ifndef __SCT_SECTDRAW_H__
 #define __SCT_SECTDRAW_H__
 
-#include "MAT/matsprot.h"
-#include "MTH/MTH3d.h"
 #include "AI/AIGame/Procedur.h"
 
 struct GEO_tdstColor_;

@@ -1,7 +1,6 @@
 #ifndef __GAM_OBJINIT_H__
 #define __GAM_OBJINIT_H__
 
-#include "MAT/matsp.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 

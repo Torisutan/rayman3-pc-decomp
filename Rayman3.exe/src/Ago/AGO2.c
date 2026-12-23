@@ -210,6 +210,62 @@ static __inline void AGO2_vCrossProductVector(struct MTH3D_tdstVector_* p_stDst,
     AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB);
 }
 
+void FUN_004b2990(void)
+{
+    int i;
+    float xAngle;
+
+    xAngle = 0.0f;
+    for (i = 0; i < 512; i++)
+    {
+        AGO2_g_pfCosTable[i] = (float)cos(xAngle);
+        xAngle += 0.012271847f;
+    }
+}
+
+struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    float *p2;
+    float *p1;
+    struct AGO2_Part_ *p;
+    unsigned char (*pCreation)(unsigned int ulParticleType, struct AGO2_Part_ *p, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber);
+
+    if (g_ulNumberOfAgos2 != 300 && ulParticleType < 50
+        && g_pAGO2Types[ulParticleType].pDisplayFunction
+        && g_pAGO2Types[ulParticleType].pProcessFunction
+        && (pCreation = g_pAGO2Types[ulParticleType].pCreationFunction) != NULL)
+    {
+    p = &g_pAGO2Parts[g_ulNumberOfAgos2];
+    memset(p, 0, sizeof(struct AGO2_Part_));
+    p->ulType = 0;
+    p->AnimTime = (long)g_ffFrameTime;
+    p->fAnimTimeScale = 1.0f;
+    p->ulBaseID = ulParticleType;
+    p1 = (float *)&p->Position; p2 = (float *)Position;
+    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    p1 = (float *)&p->Direction; p2 = (float *)Direction;
+    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    p->pMaterial1 = (long)pMaterial1;
+    p->pMaterial2 = (long)pMaterial2;
+    p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
+    p->pProcessFnct = g_pAGO2Types[ulParticleType].pProcessFunction;
+    p->pTransparencyFunction = g_pAGO2Types[ulParticleType].pTransparencyFunction;
+    p->pSizingFunction = g_pAGO2Types[ulParticleType].pSizingFunction;
+    p->pLauchingCharacter = pLaunchingCharacter;
+    p->xTransparencySpeed = 100.0f;
+    p->xShrinkingSpeed = 1.0f;
+    p->xTransparency = 255.0f;
+    p->xLimit = 0.0f;
+    p->Channel = 0;
+
+    if (pCreation(ulParticleType, p, Position, Direction, Vector1, Vector2, Vector3, Vector4, pMaterial1, pMaterial2, xParam1, xParam2, xParam3, xParam4, pLaunchingCharacter, ParticleNumber))
+        g_ulNumberOfAgos2++;
+
+    return p;
+    }
+    return NULL;
+}
+
 void AGO2_vDestroyAllParts(void)
 {
     unsigned int Source;
@@ -267,6 +323,71 @@ void AGO2_vProcessAllParts(void)
         if (p->pSizingFunction)
             p->pSizingFunction(p);
     }
+}
+
+void AGO2_vDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
+{
+    unsigned int i;
+    unsigned int j;
+    struct AGO2_Part_ *p;
+    float xAlphaTemp;
+    unsigned int BaseID;
+    void *pCurrentMaterial;
+    unsigned int NextMaterialIndex;
+    unsigned int DisplayPending;
+    unsigned int SkipThisOne;
+
+    g_AGO2_p_stViewport = (int)_p_stViewport;
+    xAlphaTemp = GLI_vGetGlobalAlpha();
+    memset(g_pAGO2TypesDisplayed, 0, sizeof(g_pAGO2TypesDisplayed));
+    for (i = 0; i < g_ulNumberOfAgos2; i++)
+        g_pAGO2Parts[i].InternalHasBeenDisplayed = 0;
+    while (1)
+    {
+        for (i = 0; i < g_ulNumberOfAgos2 && g_pAGO2TypesDisplayed[g_pAGO2Parts[i].ulBaseID] == 1; i++);
+        if (i >= g_ulNumberOfAgos2)
+            break;
+        BaseID = g_pAGO2Parts[i].ulBaseID;
+        g_pAGO2TypesDisplayed[BaseID] = 1;
+        do
+        {
+            pCurrentMaterial = NULL;
+            DisplayPending = 0;
+            NextMaterialIndex = g_ulNumberOfAgos2;
+            for (j = i; j < g_ulNumberOfAgos2; j++)
+            {
+                p = &g_pAGO2Parts[j];
+                if (p->ulBaseID == BaseID && !p->InternalHasBeenDisplayed)
+                {
+                    SkipThisOne = 0;
+                    if (!DisplayPending)
+                    {
+                        if (g_pAGO2Types[BaseID].pStartDisplayFunction)
+                            g_pAGO2Types[BaseID].pStartDisplayFunction(_p_stViewport);
+                        DisplayPending = 1;
+                        pCurrentMaterial = (void *)p->pMaterial1;
+                    }
+                    else if ((void *)p->pMaterial1 != pCurrentMaterial)
+                    {
+                        NextMaterialIndex = j;
+                        SkipThisOne = 1;
+                    }
+                    g_AGO_AnimTimeScale = p->fAnimTimeScale;
+                    if (!SkipThisOne)
+                    {
+                        if (p->pDisplayFnct)
+                            p->pDisplayFnct(p);
+                        p->InternalHasBeenDisplayed = 1;
+                    }
+                }
+            }
+            if (DisplayPending && g_pAGO2Types[BaseID].pEndDisplayFunction)
+                g_pAGO2Types[BaseID].pEndDisplayFunction(_p_stViewport);
+        } while (NextMaterialIndex != g_ulNumberOfAgos2);
+    }
+    GLI_vEndWorldSprites();
+    g_AGO_AnimTimeScale = 1.0f;
+    GLI_vSetGlobalAlpha(xAlphaTemp);
 }
 
 struct AGO2_Part_* AGO2_bIsTypeAlreadyExists(unsigned int PartType)
@@ -562,6 +683,40 @@ void AGO2_FadeFire(struct AGO2_Part_* p)
     }
 }
 
+void AGO2_ProcessFire(struct AGO2_Part_ *p)
+{
+    struct AGO2_FlowParticle_ *pParticleArray;
+    unsigned int i;
+    float TimeDiff;
+    float LocalG;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    pParticleArray = (struct AGO2_FlowParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArray)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
+    LocalG = 9.81f * TimeDiff;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(pParticleArray->Flags & 1))
+        {
+            pParticleArray->Direction.xZ += LocalG;
+            { float f = pParticleArray->Direction.xX; pParticleArray->Position.xX += f * TimeDiff; }
+            { float f = pParticleArray->Direction.xY; pParticleArray->Position.xY += f * TimeDiff; }
+            { float f = pParticleArray->Direction.xZ; pParticleArray->Position.xZ += f * TimeDiff; }
+        }
+        pParticleArray++;
+    }
+}
+
 void AGO2_ShrinkFire(struct AGO2_Part_* p)
 {
     float Value;
@@ -672,6 +827,19 @@ void AGO2_ProcessIce(struct AGO2_Part_* p)
     p->ulType |= 1;
 }
 
+void FUN_004b7710(struct MTH3D_tdstVector_ *p_stDest, struct MTH3D_tdstVector_ *p_stSource)
+{
+    float x;
+    struct MTH3D_tdstVector_ stTemp;
+
+    x = p_stSource->xX;
+    stTemp.xY = p_stSource->xY * 0.53186071f + p_stSource->xZ * 0.84683186f;
+    stTemp.xZ = p_stSource->xZ * 0.53186071f - p_stSource->xY * 0.84683186f;
+    p_stDest->xX = x * -0.4441306f - stTemp.xZ * 0.89596206f;
+    p_stDest->xY = stTemp.xY;
+    p_stDest->xZ = x * 0.89596206f - stTemp.xZ * -0.4441306f;
+}
+
 void AGO2_DisplayIce(struct AGO2_Part_* p)
 {
     float radius;
@@ -742,4 +910,61 @@ unsigned char AGO2_CreateCylinder(int unused, struct AGO2_Part_* p, struct AGO_V
 void AGO2_ProcessDieAtOnce(struct AGO2_Part_* p)
 {
     p->ulType |= 1;
+}
+
+unsigned int AGO2_MEM_Alloc(unsigned int Size)
+{
+    unsigned int i;
+    unsigned int TempSize;
+    unsigned int* Pointer;
+    unsigned int MinZone;
+    unsigned int MinDifference;
+    unsigned int j;
+    unsigned int Difference;
+
+    if (g_AGO2_MEM_NbOfAllocatedBlocs >= 5000)
+    {
+        printf("AGO2 : Too many allocations done !!\n");
+        return 0;
+    }
+
+    TempSize = (Size + 0x1F) & 0xFFFFFFF0;
+
+    for (i = 0; i < g_AGO2_MEM_NumberOfFreeZones && g_AGO2_MEM_FreeZones[i].Size < TempSize; i++);
+
+    if (i == g_AGO2_MEM_NumberOfFreeZones)
+    {
+        if (g_AGO2_MEM_NumberOfFreeZones <= 1)
+            return 0;
+        AGO2_MEM_Shrink();
+        return AGO2_MEM_Alloc(Size);
+    }
+
+    MinDifference = g_AGO2_MEM_FreeZones[i].Size - TempSize;
+    MinZone = i;
+    for (j = i + 1; j < g_AGO2_MEM_NumberOfFreeZones; j++)
+    {
+        if (g_AGO2_MEM_FreeZones[j].Size < TempSize)
+        {
+            Difference = g_AGO2_MEM_FreeZones[j].Size - TempSize;
+            if (Difference < MinDifference)
+            {
+                MinDifference = Difference;
+                MinZone = j;
+            }
+        }
+    }
+
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer = g_AGO2_MEM_FreeZones[MinZone].pStart;
+    memset((void*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer, 0, TempSize);
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Handle = g_AGO2_MEM_CurrentHandle;
+    g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Size = TempSize;
+    Pointer = (unsigned int*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer;
+    *Pointer = g_AGO2_MEM_CurrentHandle;
+    *(Pointer + 1) = TempSize;
+    g_AGO2_MEM_FreeZones[MinZone].pStart += TempSize;
+    g_AGO2_MEM_FreeZones[MinZone].Size -= TempSize;
+    g_AGO2_MEM_NbOfAllocatedBlocs++;
+    g_AGO2_MEM_CurrentHandle++;
+    return g_AGO2_MEM_CurrentHandle - 1;
 }

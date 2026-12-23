@@ -4,7 +4,6 @@
 #include <stddef.h>
 #include <string.h>
 
-#include "HDL.h"
 #include "AI/AIGame/Procedur.h"
 
 struct GLI_tdstTexture_;

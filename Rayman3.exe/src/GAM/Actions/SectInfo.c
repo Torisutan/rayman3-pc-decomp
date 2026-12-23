@@ -16,6 +16,8 @@
 #include "SPO.h"
 #include "PLD.h"
 
+struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
+
 struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;
@@ -32,6 +34,15 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
 
 	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
+}
+
+struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void)
+{
+	struct tdstSectInfo_* h_SectInfo;
+
+	h_SectInfo = (struct tdstSectInfo_*)M_p_GameMallocInHLM(fn_ulSectInfoSizeOf());
+	h_SectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
+	return(h_SectInfo);
 }
 
 void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject)
@@ -166,6 +177,24 @@ struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject
         return 0;
     else
         return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? fn_h_SectInfoGetCurrentSector(_hCharacter->hLinkedObject.p_stCharacter->h_SectInfo) : 0;
+}
+
+void fn_vSectInfoLaunchEventsFromS1ToS2(struct HIE_tdstSuperObject_* _hSector1,struct HIE_tdstSuperObject_* _hSector2)
+{
+	unsigned long  ulI;
+	struct SCT_tdstListOfSoundEvent_* hSoundEventList;
+	union _SND_tduRefEvt stEvent;
+
+	SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector2,hSoundEventList,ulI)
+	{
+		if( SCT_fn_hGetSectorInSoundEventList(hSoundEventList) == _hSector1 ||
+			SCT_fn_hGetSectorInSoundEventList(hSoundEventList) == NULL)
+		{
+
+			stEvent.pstPtr = SCT_fn_uGetSoundEventInSoundEventList(hSoundEventList);
+			SND_fn_s32SendRequestSound(-1,-1,g_lSoundObjectTypeMusic,stEvent,0,NULL);
+		}
+	}
 }
 
 void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter)

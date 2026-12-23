@@ -2,7 +2,6 @@
 #define __GAM_ACTIONS_SECTINFO_H__
 
 #include "GAM/GameMenu2D/SoundMenu2D.h"
-#include "MTH/MTH3d.h"
 #include "GAM/Objinit.h"
 #include "acp_base.h"
 

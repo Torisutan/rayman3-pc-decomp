@@ -13,6 +13,8 @@
 
 struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
+
 struct GEO_tdstInteriorPoints_ {
     struct MTH3D_tdstVector_ st_4Points[4];
 };
@@ -96,6 +98,22 @@ void GEO_vCreateElementCones(
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbCones);
 }
 
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres)
+{
+    struct GEO_tdstElementSpheres_ *p_stLocalElement;
+
+    GEO_M_CPAMalloc(p_stLocalElement, struct GEO_tdstElementSpheres_ *,
+        sizeof(struct GEO_tdstElementSpheres_), E_uwGEONotEnoughtMemory);
+
+    GEO_M_CPAMalloc(p_stLocalElement->d_stListOfSpheres, struct GEO_tdstIndexedSphere_ *,
+        sizeof(struct GEO_tdstIndexedSphere_) * xNbSpheres, E_uwGEONotEnoughtMemory);
+
+    p_stLocalElement->xNbSpheres = xNbSpheres;
+    p_stLocalElement->xIndexOfParallelBox = GEO_C_xNoParallelBox;
+
+    return p_stLocalElement;
+}
+
 void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxIndex xTopPoint, ACP_tdxIndex xBasePoint)
 {
     ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones))[xNumberOfCone * 6] = xTopPoint;
@@ -125,4 +143,20 @@ void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObjec
 float GEO_xGetZFar(void)
 {
     return GEO_g_xZFar;
+}
+
+struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes)
+{
+    struct GEO_tdstElementAlignedBoxes_ *p_stLocalElement;
+
+    GEO_M_CPAMalloc(p_stLocalElement, struct GEO_tdstElementAlignedBoxes_ *,
+        sizeof(struct GEO_tdstElementAlignedBoxes_), E_uwGEONotEnoughtMemory);
+
+    GEO_M_CPAMalloc(p_stLocalElement->d_stListOfAlignedBoxes, struct GEO_tdstIndexedAlignedBox_ *,
+        sizeof(struct GEO_tdstIndexedAlignedBox_) * xNbAlignedBoxes, E_uwGEONotEnoughtMemory);
+
+    p_stLocalElement->xNbAlignedBoxes = xNbAlignedBoxes;
+    p_stLocalElement->xIndexOfParallelBox = GEO_C_xNoParallelBox;
+
+    return p_stLocalElement;
 }

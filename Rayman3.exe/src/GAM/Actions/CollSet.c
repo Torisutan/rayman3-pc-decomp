@@ -10,6 +10,8 @@
 #include "SAI.h"
 #include "VID.h"
 
+void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet);
+
 #define CS_M_SAIInitFlags            0x13u
 
 __inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
@@ -72,6 +74,18 @@ struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
     h_CollSet->ucCollComputeFrequency = 1;
 
     return h_CollSet;
+}
+
+void fn_vCollSetFree(struct tdstEngineObject_* p_stObject)
+{
+    if (!p_stObject) {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (!p_stObject->h_CollSet) {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+
+    fn_vCollSetFreeInitValueSAI(p_stObject->h_CollSet);
 }
 
 void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject)
@@ -448,4 +462,11 @@ void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
 
     p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
     fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
+}
+
+void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet)
+{
+
+    SAI_fn_bRemoveValueFromTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollisionFlag,		CS_M_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void*)&((struct tdstCollSet_*)hCollSet)->ucCollComputeFrequency,	CS_M_SAIInitFlags);
 }

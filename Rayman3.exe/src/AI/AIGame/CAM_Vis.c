@@ -40,6 +40,20 @@ __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_t
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
+char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector, struct HIE_tdstSuperObject_* _hTestSector)
+{
+
+	int												i;
+	struct SECT_tdstListOfSOSectorsInCollisionInteraction_*	hList;
+
+	SECT_M_ForEachCollisionNodeInCollisionInteractionList(_hFirstSector, hList, i)
+	{
+		if(SECT_GetSectorInCollisionList(hList) == _hTestSector)
+			return 1;
+	}
+	return 0;
+}
+
 char CAM_fn_cSendSegmentInDynamicWorld
 (
 	struct MTH3D_tdstVector_			*_p_stSource,

@@ -4,6 +4,7 @@
 #include "GLI/GLI_Defn.h"
 #include "GLI/camera.h"
 #include "GLI/material.h"
+#include "GLI/matstack.h"
 #include "GLI/object.h"
 #include "GLI/send.h"
 #include "GLI/watrplan.h"

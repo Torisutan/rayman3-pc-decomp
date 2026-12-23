@@ -20,6 +20,12 @@
 #include "PLD.h"
 #include "SAI.h"
 
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+
 enum tdeObjectinitInit_
 {
 	OI_WhenPlayerGoOutOfActionZone = 0,
@@ -102,6 +108,37 @@ static __inline void fn_vKillEngineObject(struct tdstEngineObject_* p_stObject)
             p_stObject->h_StandardGame->ucMiscFlags &= 0xFB;
     }
     SND_fn_vKillObjectSound2(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), g_lSoundObjectTypeAnim);
+}
+
+void __cdecl fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_ *p_stSuperObject)
+{
+    struct HIE_tdstSuperObject_ *p_stChild;
+    struct HIE_tdstSuperObject_ *p_stNextChild;
+
+    p_stChild     = HIE_M_hFirstChild(p_stSuperObject);
+    p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
+    while (p_stChild != NULL)
+    {
+        fn_vDestroyAllHierarchy(p_stChild);
+        p_stChild     = p_stNextChild;
+        p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stNextChild);
+    }
+
+    HIE_fn_vIsolate(p_stSuperObject);
+
+	switch (HIE_fn_ulGetSuperObjectType(p_stSuperObject))
+	{
+	case HIE_C_ulActor:
+		if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
+		{
+
+			if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
+				fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject),OTI_MapLoaded);
+			else
+				fn_p_stFreeEngineSuperObject(p_stSuperObject);
+		}
+		break;
+	}
 }
 
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType)
@@ -295,6 +332,120 @@ static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsi
         bFound = pList->a_ucId[i] == ucId;
     }
     return bFound;
+}
+
+void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo)
+{
+    struct HIE_tdstSuperObject_* hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+
+    g_stEngineStructure.bResurection = FALSE;
+
+    if (_hCharacterPositionOne && hMaincharacter)
+    {
+
+        g_stEngineStructure.stMainCharacterPosition = *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData));
+
+        *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData)) = *HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterPositionOne);
+        g_stEngineStructure.bResurection = TRUE;
+    }
+    else if (hMaincharacter)
+    {
+
+        g_stEngineStructure.stMainCharacterPosition = *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter,3dData));
+        g_stEngineStructure.bResurection = TRUE;
+    }
+
+    if (_hCharacterPositionTwo && g_stEngineStructure.h_StdCamCaracter)
+    {
+
+        g_stEngineStructure.stMainCameraPosition = *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData));
+
+        *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData)) = *HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacterPositionTwo);
+        g_stEngineStructure.bResurection = TRUE;
+    }
+    else if (g_stEngineStructure.h_StdCamCaracter)
+    {
+
+        g_stEngineStructure.stMainCameraPosition = *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter,3dData));
+        g_stEngineStructure.bResurection = TRUE;
+    }
+
+    SND_fn_vKillAllObjectTypeSound( g_lSoundObjectTypeAnim );
+    fn_vChangeEngineMode(EM_ModePlayerDead);
+}
+
+void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject)
+{
+    struct tdstEngineObject_* p_stObject;
+    struct HIE_tdstSuperObject_* p_stChild;
+    unsigned int ulType;
+
+    HIE_fn_vPushMatrix(p_stSupObject);
+    *p_stSupObject->hGlobalMatrix = *(struct MAT_tdstTransformation_*)g_p_stCurrentMatrix;
+    HIE_fn_vInvalidateOneGlobalMatrix(p_stSupObject);
+
+    for (p_stChild = p_stSupObject->hFirstElementDyn; p_stChild; p_stChild = p_stChild->hNextBrotherDyn)
+    {
+        fn_vInitAllObjectTree(eObjIniType, p_stChild);
+    }
+
+    HIE_fn_bPopMatrix();
+
+    p_stObject = p_stSupObject->hLinkedObject.p_stCharacter;
+    ulType = p_stSupObject->ulTypeOfLinkedObject;
+
+    if (!p_stObject && !(ulType & 0x101))
+    {
+        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0xA, -1, 0xFF, 0xFF, NULL);
+    }
+
+    if (ulType == 2)
+    {
+        switch (eObjIniType)
+        {
+        case OTI_ReinitTheMap:
+            fn_vInitOneObject(p_stObject, eObjIniType);
+            break;
+        case OTI_MapLoaded:
+        case OTI_LoadSavedGame:
+            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 0 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 1 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 3 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4 || (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 5 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+            {
+                if (eObjIniType == OTI_LoadSavedGame && fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4)
+                    fn_vInitOneObject(p_stObject, OTI_ReinitTheMap);
+                else
+                    fn_vInitOneObject(p_stObject, eObjIniType);
+            }
+            else
+            {
+                fn_vDesinitOneObject(p_stObject, eObjIniType);
+            }
+            {
+                struct tdstFamilyList_* h_Family = p_stSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family;
+
+                p_stSupObject->hVisualBoundingVolume = h_Family->hBoundingSphere;
+                p_stSupObject->hCollideBoundingVolume = h_Family->hBoundingSphere;
+            }
+            break;
+        case OTI_AlwaysCreated:
+        case OTI_PlayerDead:
+            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 0 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 1 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2 || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)) || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 3 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+            {
+                fn_vInitOneObject(p_stObject, eObjIniType);
+            }
+            else
+            {
+                fn_vDesinitOneObject(p_stObject, eObjIniType);
+            }
+            break;
+        default:
+            Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0xB, -1, 0xFF, 0xFF, NULL);
+            break;
+        }
+        HIE_fn_vPushMatrix(p_stSupObject);
+        HIE_fn_bPopMatrix();
+        if (p_stSupObject->hLinkedObject.p_stCharacter->h_Dynam)
+            fn_vDynamInit(p_stObject, eObjIniType);
+    }
 }
 
 void GAM_fn_vInitFamiliesToLoad(void)

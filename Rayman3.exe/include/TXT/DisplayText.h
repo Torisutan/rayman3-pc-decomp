@@ -1,7 +1,6 @@
 #ifndef __TXT_DISPLAYTEXT_H__
 #define __TXT_DISPLAYTEXT_H__
 
-#include "HDL.h"
 #include "AI/AIGame/Procedur.h"
 
 struct GEO_tdstColor_;

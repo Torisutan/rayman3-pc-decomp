@@ -1,11 +1,11 @@
 #ifndef __SCT_H__
 #define __SCT_H__
 
-#include "SCT/SectExt.h"
-#include "SCT/SectList.h"
 #include "SCT/Sectdraw.h"
 #include "SCT/Sectmir.h"
 #include "SCT/Sector.h"
+#include "SCT/SectExt.h"
+#include "SCT/SectList.h"
 
 struct GLD_tdstViewportAttributes_;
 struct HIE_tdstSuperObject_;

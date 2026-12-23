@@ -413,6 +413,25 @@ void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, uns
     }
 }
 
+void fn_Mechanics(struct LinkActorType_ * p_link)
+{
+    unsigned short k;
+    unsigned short n;
+
+    n = (unsigned short)(p_link->ui_CutPointNb - 2);
+    if (n > 0)
+    {
+        for (k = 0; k < n; k++)
+        {
+            fn_MoveCutPoint(p_link, k);
+        }
+        if (bSendStatus)
+        {
+            fn_NetSendEvent(p_link, (enum LinkNetEventType_)0x6b, 0, &vNullVector, 0.0f);
+        }
+    }
+}
+
 struct tdstNodeInterpret_* LNK_fn_p_SetLag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     return p_stTree;

@@ -1,7 +1,6 @@
 #ifndef __GEO_ELEMENT_H__
 #define __GEO_ELEMENT_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 
 struct GEO_tdstElementIndexedTriangles_;

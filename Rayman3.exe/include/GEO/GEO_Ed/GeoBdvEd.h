@@ -1,7 +1,6 @@
 #ifndef __GEO_GEO_ED_GEOBDVED_H__
 #define __GEO_GEO_ED_GEOBDVED_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 
 struct MTH3D_tdstVector_;

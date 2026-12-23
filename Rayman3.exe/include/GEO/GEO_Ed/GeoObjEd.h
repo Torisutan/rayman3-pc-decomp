@@ -1,7 +1,6 @@
 #ifndef __GEO_GEO_ED_GEOOBJED_H__
 #define __GEO_GEO_ED_GEOOBJED_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"

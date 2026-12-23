@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "AI.h"
+#include "SPO.h"
 #include "MAT.h"
 #include "MTH.h"
 #include "ERM.h"

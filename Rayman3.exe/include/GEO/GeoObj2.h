@@ -1,9 +1,6 @@
 #ifndef __GEO_GEOOBJ2_H__
 #define __GEO_GEOOBJ2_H__
 
-#include "acp_base.h"
-#include "HDL.h"
-#include "MTH/MTH3d.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH2d.h"
 

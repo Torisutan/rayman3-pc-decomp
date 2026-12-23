@@ -1,7 +1,6 @@
 #ifndef __MEC_MECCOL_H__
 #define __MEC_MECCOL_H__
 
-#include "acp_base.h"
 #include "SCT/Sector.h"
 
 struct DNM_stDynamics;

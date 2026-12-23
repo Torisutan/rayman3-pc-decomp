@@ -1,7 +1,6 @@
 #ifndef __MOR_SPECIF_MORPH_H__
 #define __MOR_SPECIF_MORPH_H__
 
-#include "acp_base.h"
 #include "HDL.h"
 #include "MTH/MTH3d.h"
 
