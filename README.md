@@ -8,7 +8,7 @@ public headers per module with an umbrella header, private headers beside the so
 
 ## Status
 
-**`Rayman3.exe`**: 6026 functions in `.text` (1,263,745 bytes, statically linked C runtime included). **2278 are byte-exact** (22.60% of the code); 55 more compile to the right length but differ.
+**`Rayman3.exe`**: 6027 functions in `.text` (1,263,914 bytes, statically linked C runtime included). **2301 are byte-exact** (23.29% of the code); 53 more compile to the right length but differ.
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
@@ -18,12 +18,13 @@ public headers per module with an umbrella header, private headers beside the so
 | COL | 82 | 22,927 |
 | Ago | 93 | 18,123 |
 | Ipt | 169 | 14,922 |
+| GLI | 166 | 13,335 |
 | Ino | 57 | 11,849 |
-| GLI | 159 | 11,798 |
+| FIL | 51 | 11,725 |
 | GEO | 52 | 7,719 |
-| FIL | 43 | 7,621 |
 | SPO | 42 | 3,728 |
 | TXT | 22 | 3,486 |
+| Mat | 11 | 3,424 |
 | SCT | 30 | 2,420 |
 | Tmr | 12 | 2,302 |
 | HMU | 34 | 2,256 |
@@ -38,7 +39,6 @@ public headers per module with an umbrella header, private headers beside the so
 | MTH | 4 | 353 |
 | GMT | 14 | 324 |
 | RND | 4 | 321 |
-| Mat | 3 | 278 |
 | MNC | 5 | 244 |
 | VID | 2 | 135 |
 | SHW | 4 | 111 |
@@ -46,7 +46,7 @@ public headers per module with an umbrella header, private headers beside the so
 | rm3 | 3 | 42 |
 | DPT | 2 | 40 |
 
-_Generated on 2026-12-23._
+_Generated on 2026-12-24._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

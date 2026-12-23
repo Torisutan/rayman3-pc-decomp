@@ -44,4 +44,9 @@ void GLI_xSetCameraRatio(struct GLI_tdstCamera_* p_stCamera, float fRatio);
 void GLI_xSetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
 void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float* p_xAlphaX, float* p_xRatio);
 
+#define GLI_C_lIsoCamWithDistorsion     100
+#define GLI_C_lIsoCamWithoutDistorsion  101
+#define GLI_C_lPersCamWithDistorsion    102
+#define GLI_C_lPersCamWithoutDistorsion 103
+
 #endif

@@ -7,7 +7,34 @@
 #include "FMN.h"
 #include "HMU.h"
 #include "FIL/Specif/PC_Pict.h"
+#include "FIL/Specif/jpeglib.h"
 #include "FIL/Specif/png.h"
+
+struct FIL_tdstJPGError_
+{
+    struct jpeg_error_mgr stError;
+    jmp_buf stJump;
+};
+struct FIL_tdstJPG_
+{
+    struct FIL_tdstJPGError_ stError;
+    struct jpeg_decompress_struct stDecompress;
+    struct jpeg_compress_struct stCompress;
+    unsigned char *p_ucBitMap;
+};
+
+struct FIL_tdstRiffChunk_
+{
+    char a4_cId[4];
+    long lSize;
+};
+struct FIL_tdstRiffChunk_ DAT_00782658;
+struct FIL_tdstRiffHeader_
+{
+    struct FIL_tdstRiffChunk_ stChunk;
+    char a4_cType[4];
+};
+struct FIL_tdstRiffHeader_ DAT_00782660;
 
 struct FIL_tdstPNG_
 {
@@ -34,7 +61,6 @@ void FUN_0055af40(struct FIL_tdstGF_ *p_stGF);
 unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF);
 unsigned char DAT_00755ee4;
 extern struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile;
-void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
 struct FIL_tdstFileInConcatFile_
 {
@@ -84,10 +110,122 @@ struct FIL_tdstConcatFile_
 
 void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c070(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile( struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFilename);
 void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile);
 long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, struct FIL_tdstFileInConcatFile_ *hHandleToFile);
+
+void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+{
+    FILE *pFile;
+    struct FIL_tdstGFHeader_ stHeader;
+    unsigned char *p_ucOldBitMap;
+    unsigned long a256_ulNumber[256];
+    unsigned long ulSize, ulPaletteSize, i, j;
+    long lComponent;
+    unsigned char ucCount;
+
+    stHeader.ucRepeatByte = 0;
+    stHeader.ulWidth = p_stGF->ulWidth;
+    stHeader.ulHeight = p_stGF->ulHeight;
+    stHeader.ucBytesPerPixel = p_stGF->ucBytesPerPixel;
+    stHeader.ulFormat = p_stGF->ulFormat;
+    stHeader.ucNumberOfLod = p_stGF->ucNumberOfLod;
+
+    ulSize = FUN_0055aec0(p_stGF);
+    ulPaletteSize = (p_stGF->ucBytesPerPixel == 1) ? 0x400 : 0;
+    p_ucOldBitMap = p_stGF->p_ucBitMap;
+    stHeader.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(ulSize * p_stGF->ucBytesPerPixel + ulPaletteSize, 1);
+    memcpy(stHeader.p_ucBitMap, p_stGF->p_ucBitMap, ulSize * p_stGF->ucBytesPerPixel + ulPaletteSize);
+    p_stGF->p_ucBitMap = stHeader.p_ucBitMap;
+    FUN_0055af40(p_stGF);
+
+    memset(a256_ulNumber, 0, sizeof(a256_ulNumber));
+    for (i = ulPaletteSize; i < ulSize * p_stGF->ucBytesPerPixel + ulPaletteSize; i++)
+        a256_ulNumber[stHeader.p_ucBitMap[i]]++;
+    for (i = 0; i < 256; i++)
+        if (a256_ulNumber[i] < a256_ulNumber[stHeader.ucRepeatByte])
+            stHeader.ucRepeatByte = (unsigned char)i;
+
+    FIL_fn_bValidatePath("", p_szFileName);
+    pFile = fopen(p_szFileName, "wb");
+    if (pFile != NULL)
+    {
+        fwrite(&stHeader, 15, 1, pFile);
+        if (p_stGF->ucBytesPerPixel == 1)
+        {
+            fwrite(stHeader.p_ucBitMap, 1, ulPaletteSize, pFile);
+            stHeader.p_ucBitMap += ulPaletteSize;
+        }
+
+        for (lComponent = 0; lComponent < p_stGF->ucBytesPerPixel; lComponent++)
+        {
+            i = 0;
+            while (i < ulSize)
+            {
+                if (stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent] == stHeader.ucRepeatByte)
+                {
+                    if (i < ulSize - 1)
+                    {
+                        for (j = 1; j < 256 && i + j < ulSize && stHeader.p_ucBitMap[(i + j) * p_stGF->ucBytesPerPixel + lComponent] == stHeader.p_ucBitMap[(i + j - 1) * p_stGF->ucBytesPerPixel + lComponent]; j++)
+                            ;
+                        if (j == 256 || i + j == ulSize)
+                            j--;
+                        ucCount = (unsigned char)j;
+                        fwrite(&stHeader.ucRepeatByte, 1, 1, pFile);
+                        fwrite(&stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent], 1, 1, pFile);
+                        fwrite(&ucCount, 1, 1, pFile);
+                        i += ucCount;
+                    }
+                    else
+                    {
+                        ucCount = 1;
+                        fwrite(&stHeader.ucRepeatByte, 1, 1, pFile);
+                        fwrite(&stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent], 1, 1, pFile);
+                        fwrite(&ucCount, 1, 1, pFile);
+                        i += ucCount;
+                    }
+                }
+                else if (i < ulSize - 4)
+                {
+                    if (stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent] == stHeader.p_ucBitMap[(i + 1) * p_stGF->ucBytesPerPixel + lComponent]
+                        && stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent] == stHeader.p_ucBitMap[(i + 2) * p_stGF->ucBytesPerPixel + lComponent]
+                        && stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent] == stHeader.p_ucBitMap[(i + 3) * p_stGF->ucBytesPerPixel + lComponent])
+                    {
+                        j = 1;
+                        while (stHeader.p_ucBitMap[(i + j) * p_stGF->ucBytesPerPixel + lComponent] == stHeader.p_ucBitMap[(i + j - 1) * p_stGF->ucBytesPerPixel + lComponent] && j < 256 && i + j < ulSize)
+                            j++;
+                        if (j == 256)
+                            j = 255;
+                        if (i + j == ulSize)
+                            j--;
+                        ucCount = (unsigned char)j;
+                        fwrite(&stHeader.ucRepeatByte, 1, 1, pFile);
+                        fwrite(&stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent], 1, 1, pFile);
+                        fwrite(&ucCount, 1, 1, pFile);
+                        i += ucCount;
+                    }
+                    else
+                    {
+                        fwrite(&stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent], 1, 1, pFile);
+                        i++;
+                    }
+                }
+                else
+                {
+                    fwrite(&stHeader.p_ucBitMap[i * p_stGF->ucBytesPerPixel + lComponent], 1, 1, pFile);
+                    i++;
+                }
+            }
+        }
+        fclose(pFile);
+        if (p_stGF->ucBytesPerPixel == 1)
+            stHeader.p_ucBitMap -= ulPaletteSize;
+    }
+    HMU_fn_vFree(&stHeader.p_ucBitMap, 1);
+    p_stGF->p_ucBitMap = p_ucOldBitMap;
+}
 
 void FUN_0055bd70(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
 {
@@ -260,6 +398,134 @@ void FUN_0055c280(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
     FUN_0055c2b0(p_szPath, p_szFileName, p_stGF);
     if (p_stGF->p_ucBitMap)
         FUN_0055af40(p_stGF);
+}
+
+void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+{
+    struct FIL_tdstPictureFile_ stFile;
+    struct FIL_tdstTGA_ stTGA;
+    char szPath[260];
+    unsigned char a4_ucPixel[4];
+    unsigned char ucByte;
+    unsigned long i, j;
+
+    if (p_szFileName != NULL)
+    {
+        if (p_szPath != NULL && *p_szPath != 0)
+            sprintf(szPath, "%s\\%s", p_szPath, p_szFileName);
+        else
+            sprintf(szPath, "%s", p_szFileName);
+        FUN_0055e1c0(&stFile, szPath, "rb", 0);
+    }
+    else
+        FUN_0055e1c0(&stFile, p_szPath, "", 1);
+
+    p_stGF->p_ucBitMap = NULL;
+    p_stGF->ucNumberOfLod = 0;
+    p_stGF->ucBytesPerPixel = 0;
+    p_stGF->ulWidth = 0;
+    p_stGF->ulHeight = 0;
+    p_stGF->ulFormat = 0;
+
+    stTGA.p_ucBitMap = NULL;
+    if (stFile.p_cData != NULL)
+    {
+        FUN_0055e220(&stTGA.stHeader, sizeof(struct FIL_tdstTGAHeader_), 1, &stFile);
+        if (((stTGA.stHeader.ucBitsPerPixel == 24 && stTGA.stHeader.ucDescriptor == 0) || (stTGA.stHeader.ucBitsPerPixel == 32 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)) || (stTGA.stHeader.ucBitsPerPixel == 8 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)))
+            && (stTGA.stHeader.ucImageType == 1 || stTGA.stHeader.ucImageType == 2 || stTGA.stHeader.ucImageType == 3 || stTGA.stHeader.ucImageType == 10))
+        {
+            p_stGF->ucBytesPerPixel = stTGA.stHeader.ucBitsPerPixel / 8;
+            p_stGF->ulWidth = stTGA.stHeader.uwWidth;
+            p_stGF->ulHeight = stTGA.stHeader.uwHeight;
+            if (stTGA.stHeader.ucBitsPerPixel == 8)
+                p_stGF->ulFormat = 8;
+            else if (stTGA.stHeader.ucBitsPerPixel == 24)
+                p_stGF->ulFormat = 888;
+            else if (stTGA.stHeader.ucBitsPerPixel == 32)
+                p_stGF->ulFormat = 8888;
+
+            if (stTGA.stHeader.ucImageType == 1)
+            {
+                if (stTGA.stHeader.ucBitsPerPixel == 8 && stTGA.stHeader.ucColorMapEntrySize == 24)
+                {
+                    stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth + stTGA.stHeader.uwColorMapLength * 4, 1);
+                    FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + sizeof(struct FIL_tdstTGAHeader_));
+                    stTGA.p_ucColorMap = (unsigned char *)HMU_fn_p_vMalloc(stTGA.stHeader.uwColorMapLength * stTGA.stHeader.ucColorMapEntrySize / 8, 1);
+                    FUN_0055e220(stTGA.p_ucColorMap, stTGA.stHeader.ucColorMapEntrySize / 8, stTGA.stHeader.uwColorMapLength, &stFile);
+                    for (i = 0; i < stTGA.stHeader.uwColorMapLength; i++)
+                    {
+                        stTGA.p_ucBitMap[i * 4] = stTGA.p_ucColorMap[i * stTGA.stHeader.ucColorMapEntrySize / 8];
+                        stTGA.p_ucBitMap[i * 4 + 1] = stTGA.p_ucColorMap[i * stTGA.stHeader.ucColorMapEntrySize / 8 + 1];
+                        stTGA.p_ucBitMap[i * 4 + 2] = stTGA.p_ucColorMap[i * stTGA.stHeader.ucColorMapEntrySize / 8 + 2];
+                        stTGA.p_ucBitMap[i * 4 + 3] = 0;
+                    }
+                    FUN_0055e220(stTGA.p_ucBitMap + stTGA.stHeader.uwColorMapLength * 4, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
+                    HMU_fn_vFree(&stTGA.p_ucColorMap, 1);
+                }
+                else
+                {
+                    Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 9, (long)-1, g_stInternalGeneral.ucDisplayInformation, C_ucNeverStopForDebug, szPath);
+                    Erm_fn_ClearLastError(0);
+                    p_stGF->p_ucBitMap = NULL;
+                    p_stGF->ucNumberOfLod = 0;
+                    p_stGF->ucBytesPerPixel = 0;
+                    p_stGF->ulWidth = 0;
+                    p_stGF->ulHeight = 0;
+                    p_stGF->ulFormat = 0;
+                    stTGA.p_ucBitMap = NULL;
+                }
+            }
+            else if (stTGA.stHeader.ucImageType == 2)
+            {
+                stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth, 1);
+                FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + stTGA.stHeader.uwColorMapLength + sizeof(struct FIL_tdstTGAHeader_));
+                FUN_0055e220(stTGA.p_ucBitMap, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
+            }
+            else if (stTGA.stHeader.ucImageType == 3)
+            {
+                p_stGF->ucBytesPerPixel = 3;
+                stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ulHeight * p_stGF->ulWidth * 3, 1);
+                FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + stTGA.stHeader.uwColorMapLength + sizeof(struct FIL_tdstTGAHeader_));
+                for (i = 0; i < p_stGF->ulWidth * p_stGF->ulHeight; i++)
+                {
+                    FUN_0055e220(&ucByte, 1, 1, &stFile);
+                    memset(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, ucByte, p_stGF->ucBytesPerPixel);
+                }
+            }
+            else if (stTGA.stHeader.ucImageType == 10)
+            {
+                stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth, 1);
+                FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + stTGA.stHeader.uwColorMapLength + sizeof(struct FIL_tdstTGAHeader_));
+                i = 0;
+                while (i < p_stGF->ulWidth * p_stGF->ulHeight)
+                {
+                    FUN_0055e220(&ucByte, 1, 1, &stFile);
+                    if (ucByte & 0x80)
+                    {
+                        ucByte = (ucByte & 0x7f) + 1;
+                        FUN_0055e220(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
+                        for (j = 0; j < ucByte; j++)
+                        {
+                            memcpy(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, a4_ucPixel, p_stGF->ucBytesPerPixel);
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        ucByte = (ucByte & 0x7f) + 1;
+                        for (j = 0; j < ucByte; j++)
+                        {
+                            FUN_0055e220(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
+                            memcpy(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, a4_ucPixel, p_stGF->ucBytesPerPixel);
+                            i++;
+                        }
+                    }
+                }
+            }
+            FUN_0055e200(&stFile);
+            p_stGF->p_ucBitMap = stTGA.p_ucBitMap;
+        }
+    }
 }
 
 void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
@@ -477,6 +743,114 @@ void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
     }
 }
 
+void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+{
+    struct FIL_tdstPictureFile_ stFile;
+    struct FIL_tdstJPG_ stJPG;
+    JSAMPROW p_ucLine;
+    unsigned long ulBytesPerLine;
+
+    FIL_fn_bValidatePath("", p_szFileName);
+    FUN_0055e1c0(&stFile, p_szFileName, "wb", 0);
+    if (stFile.p_cData != NULL)
+    {
+        FUN_0055b0a0(p_stGF);
+        stJPG.stCompress.err = jpeg_std_error(&stJPG.stError.stError);
+        jpeg_create_compress(&stJPG.stCompress);
+        jpeg_stdio_dest(&stJPG.stCompress, &stFile);
+        stJPG.stCompress.image_width = p_stGF->ulWidth;
+        stJPG.stCompress.image_height = p_stGF->ulHeight;
+        stJPG.stCompress.input_components = 3;
+        stJPG.stCompress.in_color_space = JCS_RGB;
+        jpeg_set_defaults(&stJPG.stCompress);
+        jpeg_start_compress(&stJPG.stCompress, 1);
+        ulBytesPerLine = p_stGF->ulWidth * 3;
+        while (stJPG.stCompress.next_scanline < stJPG.stCompress.image_height)
+        {
+            p_ucLine = &p_stGF->p_ucBitMap[stJPG.stCompress.next_scanline * ulBytesPerLine];
+            jpeg_write_scanlines(&stJPG.stCompress, &p_ucLine, 1);
+        }
+        jpeg_finish_compress(&stJPG.stCompress);
+        jpeg_destroy_compress(&stJPG.stCompress);
+        FUN_0055e200(&stFile);
+        FUN_0055b0a0(p_stGF);
+    }
+}
+
+void FUN_0055d120(j_common_ptr cinfo)
+{
+    longjmp(((struct FIL_tdstJPGError_ *)cinfo->err)->stJump, 1);
+}
+
+void FUN_0055d140(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+{
+    struct FIL_tdstPictureFile_ stFile;
+    struct FIL_tdstJPG_ stJPG;
+    JSAMPARRAY d_p_ucLine;
+    unsigned long ulBytesPerLine;
+    char szPath[260];
+
+    if (p_szFileName != NULL)
+    {
+        if (p_szPath != NULL && *p_szPath != 0)
+            sprintf(szPath, "%s\\%s", p_szPath, p_szFileName);
+        else
+            sprintf(szPath, "%s", p_szFileName);
+        FUN_0055e1c0(&stFile, szPath, "rb", 0);
+    }
+    else
+        FUN_0055e1c0(&stFile, p_szPath, "", 1);
+
+    stJPG.p_ucBitMap = NULL;
+    p_stGF->p_ucBitMap = NULL;
+    p_stGF->ucNumberOfLod = 0;
+    p_stGF->ucBytesPerPixel = 0;
+    p_stGF->ulWidth = 0;
+    p_stGF->ulHeight = 0;
+    p_stGF->ulFormat = 0;
+
+    if (stFile.p_cData != NULL)
+    {
+        stJPG.stDecompress.err = jpeg_std_error(&stJPG.stError.stError);
+        stJPG.stError.stError.error_exit = FUN_0055d120;
+        if (setjmp(stJPG.stError.stJump) == 0)
+        {
+            jpeg_create_decompress(&stJPG.stDecompress);
+            jpeg_stdio_src(&stJPG.stDecompress, &stFile);
+            if (jpeg_read_header(&stJPG.stDecompress, 1) != 0)
+            {
+                if (stJPG.stError.stError.num_warnings != 0)
+                {
+                    jpeg_destroy_decompress(&stJPG.stDecompress);
+                    FUN_0055e200(&stFile);
+                    return;
+                }
+                jpeg_start_decompress(&stJPG.stDecompress);
+                p_stGF->ucBytesPerPixel = (unsigned char)stJPG.stDecompress.output_components;
+                p_stGF->ulWidth = stJPG.stDecompress.image_width;
+                p_stGF->ulHeight = stJPG.stDecompress.image_height;
+                p_stGF->ulFormat = 888;
+                stJPG.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(stJPG.stDecompress.image_width * stJPG.stDecompress.image_height * stJPG.stDecompress.output_components, 1);
+                ulBytesPerLine = stJPG.stDecompress.output_width * stJPG.stDecompress.output_components;
+                d_p_ucLine = (*stJPG.stDecompress.mem->alloc_sarray)((j_common_ptr)&stJPG.stDecompress, JPOOL_IMAGE, ulBytesPerLine, 1);
+                if (stJPG.p_ucBitMap != NULL && d_p_ucLine != NULL)
+                {
+                    while (stJPG.stDecompress.output_scanline < stJPG.stDecompress.output_height)
+                    {
+                        jpeg_read_scanlines(&stJPG.stDecompress, d_p_ucLine, 1);
+                        memcpy(stJPG.p_ucBitMap + (stJPG.stDecompress.output_scanline - 1) * ulBytesPerLine, d_p_ucLine[0], ulBytesPerLine);
+                    }
+                }
+            }
+            jpeg_destroy_decompress(&stJPG.stDecompress);
+        }
+        FUN_0055e200(&stFile);
+        p_stGF->p_ucBitMap = stJPG.p_ucBitMap;
+        if (stJPG.p_ucBitMap != NULL)
+            FUN_0055b0a0(p_stGF);
+    }
+}
+
 void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile)
 {
     unsigned long i;
@@ -498,6 +872,34 @@ void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile
     HMU_fn_vFree((void **)&hConcatFile, 1);
 }
 
+unsigned char __cdecl FIL_fn_bSetConcatPathElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulPathNumber, char *p_szPathName)
+{
+    unsigned char bResult;
+
+    bResult = 0;
+    if (ulPathNumber < hConcatFile->ulNumberOfPath)
+    {
+        hConcatFile->d_szPathList[ulPathNumber] = (char *)HMU_fn_p_vMalloc(strlen(p_szPathName) + 1, 1);
+        strcpy(hConcatFile->d_szPathList[ulPathNumber], p_szPathName);
+        bResult = 1;
+    }
+    return bResult;
+}
+
+unsigned char __cdecl FIL_fn_bSetConcatFileElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulFileNumber, char *p_szFileName)
+{
+    unsigned char bResult;
+
+    bResult = 0;
+    if (ulFileNumber < hConcatFile->ulNumberOfFile)
+    {
+        hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName = (char *)HMU_fn_p_vMalloc(strlen(p_szFileName) + 1, 1);
+        strcpy(hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName, p_szFileName);
+        bResult = 1;
+    }
+    return bResult;
+}
+
 void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                                                   struct FIL_tdstConcatFile_* hConcatFile,
                                                   unsigned long ulIndex)
@@ -512,6 +914,40 @@ void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                 pConcatFile->d_szPathList[pEntry->lPathNumber],
                 pEntry->p_szFileName);
     }
+}
+
+long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension)
+{
+    long lResult;
+    long lScanEnd;
+    long lPos;
+    unsigned char ucNameLength;
+    char szRecordName[260];
+
+    lResult = -1;
+    if (fseek(pFile, 0, SEEK_SET) == 0 && fread(&DAT_00782660, 1, sizeof(DAT_00782660), pFile) == sizeof(DAT_00782660)
+        && strncmp(DAT_00782660.stChunk.a4_cId, "RIFF", 4) == 0 && strncmp(DAT_00782660.a4_cType, "AVI ", 4) == 0)
+    {
+        lScanEnd = DAT_00782660.stChunk.lSize + 8;
+        ucNameLength = 0;
+        lPos = ftell(pFile);
+        while (lPos != -1 && lPos < lScanEnd)
+        {
+            if (fread(&DAT_00782658, 1, sizeof(DAT_00782658), pFile) != sizeof(DAT_00782658))
+                break;
+            if (strncmp(DAT_00782658.a4_cId, szExtension, 4) == 0 && fread(&ucNameLength, 1, 1, pFile) == 1
+                && fread(szRecordName, 1, ucNameLength, pFile) == ucNameLength
+                && (strlen(szSectionName) == 0 || _stricmp(szRecordName, szSectionName) == 0))
+            {
+                lResult = ftell(pFile);
+                break;
+            }
+            if (fseek(pFile, (DAT_00782658.lSize & 1) + DAT_00782658.lSize, SEEK_CUR) != 0)
+                break;
+            lPos = ftell(pFile);
+        }
+    }
+    return lResult;
 }
 
 FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)

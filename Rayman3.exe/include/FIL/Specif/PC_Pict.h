@@ -53,6 +53,22 @@ struct FIL_tdstBMPInfoHeader_
     unsigned long ulClrImportant;
 };
 
+struct FIL_tdstTGAHeader_
+{
+    unsigned char ucImageIdLength;
+    unsigned char ucColorMapType;
+    unsigned char ucImageType;
+    unsigned short uwColorMapOrigin;
+    unsigned short uwColorMapLength;
+    unsigned char ucColorMapEntrySize;
+    unsigned short uwXOrigin;
+    unsigned short uwYOrigin;
+    unsigned short uwWidth;
+    unsigned short uwHeight;
+    unsigned char ucBitsPerPixel;
+    unsigned char ucDescriptor;
+};
+
 struct FIL_tdstBMPHeader_
 {
     struct FIL_tdstBMPFileHeader_ stFileHeader;
@@ -63,6 +79,14 @@ struct FIL_tdstBMPHeader_
 struct FIL_tdstBMP_
 {
     struct FIL_tdstBMPHeader_ stHeader;
+    unsigned char *p_ucBitMap;
+};
+
+struct FIL_tdstTGA_
+{
+    struct FIL_tdstTGAHeader_ stHeader;
+    unsigned char *p_ucImageId;
+    unsigned char *p_ucColorMap;
     unsigned char *p_ucBitMap;
 };
 

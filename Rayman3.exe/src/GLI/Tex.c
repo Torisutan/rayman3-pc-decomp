@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <string.h>
 #include "GLI.h"
+#include "TEX.H"
 #include "MTH.h"
 #include "GLI/Specif/cache.h"
 #include "GLI/Specif/d3d8.h"
@@ -9,6 +10,7 @@
 #include "GEO.h"
 
 #include "ERM.h"
+#include "ENG.h"
 #include "FIL/Specif/PC_Pict.h"
 
 char *FUN_00489fd0(void);
@@ -140,7 +142,7 @@ void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture)
 {
     *h_stTexture = (struct GLI_tdstTexture_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstTexture_), 0);
     memset(*h_stTexture, 0, sizeof(struct GLI_tdstTexture_));
-    FUN_00485920(*h_stTexture, 20);
+    TEX_vSetTextureQualityLevel(*h_stTexture, TEX_C_QNORMAL);
 }
 
 struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth)
@@ -151,7 +153,7 @@ struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned 
     memset(p_stTexture, 0, sizeof(struct GLI_tdstTexture_));
     p_stTexture->uwHeight = p_stTexture->uwRealHeight = uwHeight;
     p_stTexture->uwWidth = p_stTexture->uwRealWidth = uwWidth;
-    FUN_00485920(p_stTexture, 20);
+    TEX_vSetTextureQualityLevel(p_stTexture, TEX_C_QNORMAL);
     return p_stTexture;
 }
 
@@ -426,7 +428,7 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
 extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern unsigned long DAT_005f5e80;
 extern long DAT_007e3a90;
-extern long DAT_007e5aa8;
+extern struct tdstGliCaps_ GLI_g_stCaps;
 void FUN_00470b30(HRESULT hr);
 extern unsigned char DAT_007edd65;
 unsigned char FUN_00496b60(D3DFORMAT eFormat);
@@ -470,7 +472,7 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
     long lFormat;
     long lNextStep = DAT_007e3a90 / 10;
     D3DFORMAT eFormat = D3DFMT_UNKNOWN;
-    long lMipMapping = DAT_007e5aa8 & 4;
+    long lMipMapping = GLI_g_stCaps.ulTextureCaps & 4;
     struct GLI_tdstTexture_ *p_stTexture;
     IDirect3DTexture8 *p_stD3DTexture;
     unsigned char *p_ucBitMap;
@@ -542,7 +544,7 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
     long lFormat;
     long lNextStep = DAT_007e3a90 / 10;
     D3DFORMAT eFormat = D3DFMT_UNKNOWN;
-    long lMipMapping = DAT_007e5aa8 & 4;
+    long lMipMapping = GLI_g_stCaps.ulTextureCaps & 4;
     struct GLI_tdstTexture_ *p_stTexture;
     IDirect3DTexture8 *p_stD3DTexture;
     unsigned char *p_ucBitMap;

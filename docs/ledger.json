@@ -4932,9 +4932,15 @@
   "status": "EXACT"
  },
  "00485920": {
-  "name": "FUN_00485920",
+  "name": "TEX_vSetTextureQualityLevel",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00485930": {
+  "name": "TEX_ucGetTextureQualityLevel",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
+  "len": 8,
   "status": "EXACT"
  },
  "00485940": {
@@ -5406,7 +5412,7 @@
   "status": "EXACT"
  },
  "004998c0": {
-  "name": "FUN_004998c0",
+  "name": "GLI_lComputeTexturesSize",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 66,
   "status": "EXACT"
@@ -5421,6 +5427,42 @@
   "name": "FUN_00499960",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 74,
+  "status": "EXACT"
+ },
+ "004999b0": {
+  "name": "GLI_lCompressTexturesSizeInX",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureCompression.c",
+  "len": 42,
+  "status": "EXACT"
+ },
+ "004999e0": {
+  "name": "GLI_lCompressTexturesSizeInY",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureCompression.c",
+  "len": 42,
+  "status": "EXACT"
+ },
+ "00499a10": {
+  "name": "GLI_lCompressTextureSize",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureCompression.c",
+  "len": 67,
+  "status": "EXACT"
+ },
+ "00499a60": {
+  "name": "TEX_lComputeCompression",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureCompression.c",
+  "len": 815,
+  "status": "EXACT"
+ },
+ "00499d90": {
+  "name": "GLI_xSerialProjection",
+  "src": "Rayman3.exe/src/GLI/Proj.c",
+  "len": 244,
+  "status": "EXACT"
+ },
+ "00499e90": {
+  "name": "GLI_xSerialLinearOp",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_LinearOp.c",
+  "len": 319,
   "status": "EXACT"
  },
  "0049ad70": {
@@ -12641,6 +12683,12 @@
   "len": 58,
   "status": "EXACT"
  },
+ "0055b900": {
+  "name": "FUN_0055b900",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 1134,
+  "status": "EXACT"
+ },
  "0055bd70": {
   "name": "FUN_0055bd70",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
@@ -12675,6 +12723,12 @@
   "name": "FUN_0055c280",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
   "len": 41,
+  "status": "EXACT"
+ },
+ "0055c2b0": {
+  "name": "FUN_0055c2b0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 1434,
   "status": "EXACT"
  },
  "0055c850": {
@@ -12719,16 +12773,52 @@
   "len": 772,
   "status": "EXACT"
  },
+ "0055cfd0": {
+  "name": "FUN_0055cfd0",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 330,
+  "status": "EXACT"
+ },
+ "0055d120": {
+  "name": "FUN_0055d120",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "0055d140": {
+  "name": "FUN_0055d140",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 613,
+  "status": "EXACT"
+ },
  "0055d410": {
   "name": "fn_vDestroyConcatFileHandle",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
   "len": 146,
   "status": "EXACT"
  },
+ "0055d4b0": {
+  "name": "FIL_fn_bSetConcatPathElement",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 78,
+  "status": "EXACT"
+ },
+ "0055d500": {
+  "name": "FIL_fn_bSetConcatFileElement",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 82,
+  "status": "EXACT"
+ },
  "0055d560": {
   "name": "FIL_fn_vBuildConcatCompleteFileName",
   "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
   "len": 71,
+  "status": "EXACT"
+ },
+ "0055d5b0": {
+  "name": "fn_lCheckForFileinAVI",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_ConcatFile.c",
+  "len": 413,
   "status": "EXACT"
  },
  "0055d750": {
@@ -13209,6 +13299,54 @@
   "name": "MAT_fn_vSetIdentity",
   "src": "Rayman3.exe/src/Mat/matspscl.c",
   "len": 78,
+  "status": "EXACT"
+ },
+ "00588190": {
+  "name": "MAT_fn_vApplyOnVertex",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 512,
+  "status": "EXACT"
+ },
+ "00588390": {
+  "name": "MAT_fn_vApplyOnVector",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 340,
+  "status": "EXACT"
+ },
+ "005884f0": {
+  "name": "MAT_fn_vRotateVector",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 512,
+  "status": "EXACT"
+ },
+ "005886f0": {
+  "name": "FUN_005886f0",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 83,
+  "status": "EXACT"
+ },
+ "00588750": {
+  "name": "MAT_fn_vInvert",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 1524,
+  "status": "EXACT"
+ },
+ "00588d50": {
+  "name": "FUN_00588d50",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "00588d80": {
+  "name": "FUN_00588d80",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "00589020": {
+  "name": "FUN_00589020",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 41,
   "status": "EXACT"
  },
  "0058a410": {

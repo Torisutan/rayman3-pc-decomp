@@ -36,9 +36,14 @@ void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilin
     }
 }
 
-void __cdecl FUN_00485920(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
+void __cdecl TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown5 = ucValue;
+}
+
+unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture)
+{
+    return p_stTexture->ucUnknown5;
 }
 
 void __cdecl FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
@@ -70,7 +75,7 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
     }
 }
 
-long FUN_004998c0(unsigned char ucChannel)
+long GLI_lComputeTexturesSize(unsigned char ucChannel)
 {
     int  i;
     long lSize = 0;

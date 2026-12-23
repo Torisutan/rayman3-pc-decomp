@@ -49,27 +49,6 @@ void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, str
 	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
 }
 
-__inline void MTH3D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_* VectDest, struct MTH4D_tdstMatrix_* MatA, struct MTH3D_tdstVector_* VectA)
-{
-    VectDest->xX = MatA->stCol_0.xX * VectA->xX + MatA->stCol_1.xX * VectA->xY + MatA->stCol_2.xX * VectA->xZ;
-    VectDest->xY = MatA->stCol_0.xY * VectA->xX + MatA->stCol_1.xY * VectA->xY + MatA->stCol_2.xY * VectA->xZ;
-    VectDest->xZ = MatA->stCol_0.xZ * VectA->xX + MatA->stCol_1.xZ * VectA->xY + MatA->stCol_2.xZ * VectA->xZ;
-}
-
-__inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_* VectDest, struct MTH4D_tdstMatrix_* MatA, struct MTH3D_tdstVector_* VectA)
-{
-    struct MTH3D_tdstVector_ VectTmp;
-    if (VectA == VectDest)
-    {
-        MTH3D_M_vCopyVector(&VectTmp, VectA);
-        MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, &VectTmp);
-    }
-    else
-    {
-        MTH3D_M_vMulMatrixVectorWithoutBuffer(VectDest, MatA, VectA);
-    }
-}
-
 __inline struct tdstNodeInterpret_* fn_p_stEvalRGB(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int lBlue;

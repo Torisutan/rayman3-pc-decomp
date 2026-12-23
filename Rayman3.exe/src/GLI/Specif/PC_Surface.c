@@ -1,4 +1,5 @@
 #include "GLI.h"
+#include "TEX.H"
 #include "GAM.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/cache.h"
@@ -8,7 +9,7 @@
 void __cdecl FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
 void __cdecl FUN_00470b30(HRESULT hr);
 struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth);
-void __cdecl FUN_00485920(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
+void __cdecl TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil;
 IDirect3DSurface8        *GLI_g_p_stRenderSurface;
 struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
@@ -178,7 +179,7 @@ void __cdecl FUN_00485180(void)
         {
             GLI_xCreateTexture(&GLI_g_p_stBlitTexture);
             TEX_vSetTextureCyclingMode(GLI_g_p_stBlitTexture, 0);
-            FUN_00485920(GLI_g_p_stBlitTexture, 30);
+            TEX_vSetTextureQualityLevel(GLI_g_p_stBlitTexture, TEX_C_QHIGH);
             TEX_vSetTextureTilingMode(GLI_g_p_stBlitTexture, FALSE, FALSE);
             strcpy(GLI_g_p_stBlitTexture->szFileName, "BlitTexture");
             GLI_g_p_stBlitTexture->lNumberOfLod = 1;
@@ -322,7 +323,7 @@ void __cdecl FUN_004855c0(void)
         {
             GLI_g_p_stRenderTexture = FUN_00471210(512, 512);
             TEX_vSetTextureCyclingMode(GLI_g_p_stRenderTexture, 0);
-            FUN_00485920(GLI_g_p_stRenderTexture, 30);
+            TEX_vSetTextureQualityLevel(GLI_g_p_stRenderTexture, TEX_C_QHIGH);
             TEX_vSetTextureTilingMode(GLI_g_p_stRenderTexture, FALSE, FALSE);
             strcpy(GLI_g_p_stRenderTexture->szFileName, "RenderingTexture");
             GLI_g_p_stRenderTexture->lNumberOfLod = 1;
