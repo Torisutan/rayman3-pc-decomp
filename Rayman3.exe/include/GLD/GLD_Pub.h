@@ -67,7 +67,7 @@ struct GLD_tdstViewportAttributes_ {
     short hViewport;
 };
 
-int GLD_bWriteToViewportFinished(int hDevice, short hVP);
+int GLD_bWriteToViewportFinished(short hDevice, short hVP);
 int GLD_bCreateViewport();
 int GLD_bGetDeviceAttributes(short hDev, struct GLD_tdstDeviceAttributes_* p_stAttrib);
 int GLD_bGiveSpecificAttributesToViewport(short hDev, short hVP, struct GLI_tdstSpecificAttributesFor3D_* p_stAttrib);

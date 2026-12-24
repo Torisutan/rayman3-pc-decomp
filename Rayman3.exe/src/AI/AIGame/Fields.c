@@ -14,12 +14,9 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
 struct SYSTEMTIME_ {
     unsigned short wYear;

@@ -18,10 +18,6 @@ void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , stru
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-
 #define MTH3D_M_xSqrVector( VectA) \
                 MTH_M_xAdd( \
                  MTH_M_xAdd( \
@@ -42,7 +38,6 @@ typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
 
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {

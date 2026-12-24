@@ -177,6 +177,7 @@ void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_* _hCineinfo);
 void fn_vGetPersoSightAxisSystem(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_* _p_stSightAxis, struct MTH3D_tdstVector_* _p_stFirstComplementaryAxis, struct MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 
+typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define CAM_C_xAverageForComputePos							(CAM_g_stCameraConstants.xAverageForComputePos)
 #define CAM_C_xBaseAngleComputePosFailure					(CAM_g_stCameraConstants.xBaseAngleComputePosFailure)
 #define CAM_C_xBaseAngleComputePosNormal					(CAM_g_stCameraConstants.xBaseAngleComputePosNormal)

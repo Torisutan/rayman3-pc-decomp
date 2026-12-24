@@ -22,8 +22,6 @@
 #include "SND.h"
 #include "GLI.h"
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-
 enum tdeObjectinitInit_
 {
 	OI_WhenPlayerGoOutOfActionZone = 0,
@@ -154,7 +152,7 @@ void fn_vRemoveWorldSectInfo(void)
     struct HIE_tdstSuperObject_* hNextCharacter;
     struct HIE_tdstSuperObject_* hCharacter;
     struct tdstEngineObject_* p_stObject;
-    hCharacter = ((struct HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); while (hCharacter)
+    hCharacter = gp_stDynamicWorld->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); while (hCharacter)
     {
         if (hCharacter->ulTypeOfLinkedObject == 2)
         {
@@ -268,9 +266,9 @@ void fn_vInitAllObjectsWhenMapJustLoaded(void)
 {
     HIE_fn_vInitMatrixStack();
     if (!fn_bLevelHadTransitionMemory()) {
-        fn_vInitAllObjectTree(OTI_MapLoaded, (struct HIE_tdstSuperObject_*)gp_stDynamicWorld);
+        fn_vInitAllObjectTree(OTI_MapLoaded, gp_stDynamicWorld);
     } else {
-        fn_vInitAllObjectTree(OTI_MapLoaded, (struct HIE_tdstSuperObject_*)gp_stNewDynamicWorld);
+        fn_vInitAllObjectTree(OTI_MapLoaded, gp_stNewDynamicWorld);
     }
     fn_vInitAlwaysModel(OTI_MapLoaded);
 }

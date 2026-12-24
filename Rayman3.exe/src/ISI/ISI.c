@@ -5,6 +5,8 @@
 #include "IPT.h"
 #include "ISI.h"
 
+#include "GLI.h"
+
 struct ISI_tdstISILOD_ {
     short xNbVertexRLI;
     struct ISI_tdstColor_* d_stVertexRLI;
@@ -23,6 +25,25 @@ unsigned char IPT_fn_ucGetFirstValidJoystick(void)
             ucReturn = (unsigned char)(i - 2);
     }
     return ucReturn;
+}
+
+struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+{
+    short xI;
+    struct ISI_tdstColor_* d_stColor;
+    struct ISI_tdstISI_* hISI = (struct ISI_tdstISI_*)_hISI;
+
+    hISI->d_stISILOD[_xNumISILOD].xNbVertexRLI = _xNbVertexRLI;
+    d_stColor = (struct ISI_tdstColor_*)HMU_fn_p_vMalloc(_xNbVertexRLI * sizeof(struct ISI_tdstColor_), 0);
+    hISI->d_stISILOD[_xNumISILOD].d_stVertexRLI = d_stColor;
+    for (xI = 0; xI < _xNbVertexRLI; xI++)
+    {
+        d_stColor[xI].xRed = 32000;
+        d_stColor[xI].xGreen = 32000;
+        d_stColor[xI].xBlue = 32000;
+        d_stColor[xI].xAlpha = 0;
+    }
+    return d_stColor;
 }
 
 float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)

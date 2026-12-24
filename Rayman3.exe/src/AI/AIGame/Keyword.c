@@ -19,6 +19,20 @@
 #include "SVG.h"
 #include "ago.h"
 
+#define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\
+ \
+{ \
+ if (ErrorNum > E_uwAIStartOfWarning) \
+ { \
+    Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, ErrorNum, C_lErmNoDebugData, ucOpenInfoWindow, C_ucNeverStopForDebug, szMytxt);\
+	Erm_M_ClearLastError(C_ucErmDefaultChannel);\
+ } \
+ else \
+ { \
+    M_AIFatalError(E_uwAIFatalNotAFatalError);\
+ } \
+}
+
 struct tdst_WhileInfo_ {
     struct tdstNodeInterpret_* Tree;
     struct tdstNodeInterpret_* TreeInit;
@@ -216,4 +230,56 @@ struct tdstNodeInterpret_* fn_p_stEndWhileKeyWord(struct HIE_tdstSuperObject_* p
     if (stValue.uDummy.uParam.lValue) return p_stWhileInfo->Tree;
     iNumWhile--;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEngineGotoKeyWord(
+struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    char szForErrorString[200];
+    struct tdstNodeInterpret_ *p_stTempTree;
+    long lValue;
+
+    M_EvalNextParameter(p_stValue);
+    lValue = M_ReturnParam_lValue(p_stValue);
+
+    M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+
+    if (lValue == 0)
+    {
+        sprintf(szForErrorString,"parameter zero in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+    }
+    else
+        if (lValue < 0)
+    {
+        struct tdstNodeInterpret_ *p_stBeginTree = M_GetNodeInterpret(M_GetRuleN(g_p_stIntelligence, g_ucNRule));
+        p_stTempTree = p_stTree+lValue;
+        if (p_stTempTree < p_stBeginTree)
+        {
+            sprintf(szForErrorString,"out of interpret tree (negative) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+            M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+        }
+        else
+            return p_stTempTree;
+    }
+    else
+
+    {
+        long i;
+        p_stTempTree = p_stTree;
+        for (i = 0; i < lValue; i++)
+        {
+            if (M_IsTheEndOfTree(p_stTempTree))
+            {
+                sprintf(szForErrorString,"out of interpret tree (positive) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+                M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+                return p_stTree;
+            }
+            else
+                p_stTempTree++;
+        }
+        return p_stTempTree;
+
+    }
+    return(p_stTree);
 }

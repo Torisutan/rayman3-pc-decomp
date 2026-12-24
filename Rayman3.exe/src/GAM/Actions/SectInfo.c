@@ -16,8 +16,6 @@
 #include "SPO.h"
 #include "PLD.h"
 
-typedef struct tdstMSLight_* MS_tdxHandleToMSLight;
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 struct GAM_PC_tdstMapLinkPos_
 {

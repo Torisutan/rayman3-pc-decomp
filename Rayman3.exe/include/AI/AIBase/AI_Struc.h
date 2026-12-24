@@ -28,5 +28,6 @@ struct AI_tdstMind_ {
 #define AI_M_p_stGetDsgVar(p_stMind)                    (AI_M_p_stGetAIModel(p_stMind)->p_stDsgVar)
 #define AI_M_p_stGetIntelligence(p_stMind)              ((p_stMind)->p_stIntelligence)
 #define AI_M_p_stGetReflex(p_stMind)                    ((p_stMind)->p_stReflex)
+#define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(M_GetEngineObject(p_stSupObj))))
 
 #endif

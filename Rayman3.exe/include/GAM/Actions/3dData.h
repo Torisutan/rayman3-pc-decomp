@@ -1,6 +1,8 @@
 #ifndef __GAM_ACTIONS_3DDATA_H__
 #define __GAM_ACTIONS_3DDATA_H__
 
+#include "AI/AIGame/ConvFild.h"
+#include "GAM/Macros.h"
 #include "HMU/Scr/HMU_Public.h"
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
@@ -44,6 +46,7 @@ void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNum
 void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue);
 void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
+typedef struct tdst3dData_ *MS_tdxHandleTo3dData;
 #define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
 
 static __inline
@@ -68,6 +71,18 @@ static __inline
 struct MAT_tdstTransformation_ *fn_p_st3dDataGetMatrixInit(struct tdst3dData_* h_3dData)
 {
 	return(struct MAT_tdstTransformation_ *)SAI_fn_p_vGetTableValuePointerOf((void*)&h_3dData->stGLIObjectMatrix,M_3dData_SAIFlags);
+}
+
+static __inline
+struct MTH3D_tdstVector_	*fn_p_st3dDataGetSHWDeformationVectorFromSO(struct HIE_tdstSuperObject_* _hSO)
+{
+	return &(M_GetMSHandle(_hSO,3dData)->stSHWDeformationVector);
+}
+
+static __inline
+MTH_tdxReal	*fn_p_x3dDataGetSHWHeightFromSO(struct HIE_tdstSuperObject_* _hSO)
+{
+	return &(M_GetMSHandle(_hSO,3dData)->xSHWHeight);
 }
 
 static __inline

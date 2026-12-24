@@ -34,4 +34,6 @@ void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,
 void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_tdstSuperObject_* hCurrentSector);
 unsigned int fn_ulSectInfoSizeOf(void);
 
+typedef struct tdstSectInfo_ *MS_tdxHandleToSectInfo;
+
 #endif

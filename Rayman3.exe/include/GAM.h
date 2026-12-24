@@ -2,7 +2,6 @@
 #define __GAM_H__
 
 #include "GAM/InitEnum.h"
-#include "GAM/Actions/Brain.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/MSSound.h"
@@ -14,6 +13,7 @@
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/Family.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
+#include "GAM/Macros.h"
 #include "GAM/Micros.h"
 #include "GAM/PlayAnim/Interpol/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
@@ -23,6 +23,7 @@
 #include "GAM/STRUCTUR/ObjsTbls.h"
 #include "GAM/STRUCTUR/State.h"
 #include "GAM/Actions/3dData.h"
+#include "GAM/Actions/Brain.h"
 #include "GAM/STRUCTUR/StdObjSt.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/AlwAct.h"
@@ -51,7 +52,6 @@
 #include "GAM/Input.h"
 #include "GAM/LSmem.h"
 #include "GAM/LipsSync.h"
-#include "GAM/Macros.h"
 #include "GAM/MainChar.h"
 #include "GAM/MultiVP.h"
 #include "GAM/ObjType.h"

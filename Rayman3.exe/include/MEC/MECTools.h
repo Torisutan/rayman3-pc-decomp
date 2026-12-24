@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "AI/AIGame/CAM_Base.h"
+#include "AI/AIGame/ConvFild.h"
 #include "COL/CollGOCo.h"
 #include "COL/IntersGO.h"
 #include "GAM/Objinit.h"

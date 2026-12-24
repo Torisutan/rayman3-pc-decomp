@@ -34,8 +34,6 @@
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-typedef struct tdstMSWay_* MS_tdxHandleToMSWay;
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
@@ -543,6 +541,37 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stActivate(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+
+    struct tdstCineinfo_*  hCineInfo;
+    struct HIE_tdstSuperObject_    *hCamera;
+    struct tdstGetSetParam_      stValue;
+    ACP_tdxBool             bActive;
+    long                    lTypeOfChange;
+    long                    lValue;
+    enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+
+    hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
+
+    M_EvalNextParameter(&stValue);
+    lTypeOfChange = M_GetSetParam_lValue(&stValue);
+
+    M_EvalNextParameter(&stValue);
+    lValue = M_GetSetParam_lValue(&stValue);
+    if(lValue == 0)
+        bActive = FALSE;
+    else
+        bActive = TRUE;
+
+    CAM_fn_vActivateCamera(hCineInfo, lTypeOfChange, bActive);
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -837,6 +866,89 @@ struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_Su
     case 1: hCineInfo->ucPerIAFlags |= 1; break;
     }
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stChangeConstants(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+
+    struct tdstCineinfo_*		hCineInfo;
+	struct HIE_tdstSuperObject_			*hCamera;
+	register long				lMode;
+	MTH_tdxReal					xVal;
+
+	struct tdstGetSetParam_			stValue;
+    enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    int iValue;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
+
+	M_EvalNextParameter(&stValue);
+	lMode = M_GetSetParam_lValue(&stValue);
+
+	M_EvalNextParameter(&stValue);
+	xVal = M_GetSetParam_xValue(&stValue);
+
+	if (lMode == 39)
+	{
+		hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
+		iValue = MTH_M_xRealToLong(xVal);
+		if(iValue & 0x0002)
+		{
+			hCineInfo->ucVolIAFlags &= ~(C_VolIAFlags_CurrentAlreadyCopiedInWork);
+			CAM_g_stCameraConstants.wFlags &= ~iValue;
+			return p_stTree;
+		}
+		else
+		{
+			CAM_g_stCameraConstants.wFlags |= iValue;
+			return p_stTree;
+		}
+	}
+
+	if (lMode < 17)
+	{
+
+		*( ((MTH_tdxReal*)(&CAM_g_stCameraConstants.xRayCameraSphereToGo1)) + (lMode-1)) = xVal;
+		return p_stTree;
+	}
+	if (lMode < 23)
+	{
+
+		iValue = MTH_M_xRealToLong(xVal);
+		*( ((short*)(&CAM_g_stCameraConstants.xNumRayCameraCanGo)) + (lMode-17)) = ((short)iValue);
+		return p_stTree;
+	}
+	if (lMode < 30)
+	{
+
+		return p_stTree;
+	}
+	if (lMode < 39)
+	{
+
+		*( ((MTH_tdxReal*)(&CAM_g_stCameraConstants.xDynSpeed_LinearFactNorm)) + (lMode-30)) = xVal;
+		return p_stTree;
+	}
+	if (lMode == 40)
+	{
+
+		iValue = MTH_M_xRealToLong(xVal);
+		CAM_g_stCameraConstants.wFlags &= ~((short) iValue);
+		return p_stTree;
+	}
+	if (lMode < 44)
+	{
+
+		*( ((MTH_tdxReal*)(&CAM_g_stCameraConstants.xBaseCutAngle)) + (lMode-41)) = xVal;
+		return p_stTree;
+	}
+	if (lMode == 44)
+	{
+		hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
+		hCineInfo -> bCanDoBestPos = xVal ? TRUE : FALSE;
+		return p_stTree;
+	}
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

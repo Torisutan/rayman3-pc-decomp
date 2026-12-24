@@ -25,8 +25,6 @@ unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxI
 
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
 
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
@@ -35,7 +33,6 @@ ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct 
 
 void fn_vGetAllObjectsInModuleZdd( struct HIE_tdstSuperObject_ *hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_ * * p_hSuperObjTable, long _lNumberMaxOfObjects, long * _p_lCurrentNumberOfObjects);
 
-typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
@@ -605,7 +602,6 @@ enum tdeCollSetPrivilegedActivation_
 };
 typedef unsigned char tdeCollSetPrivilegedActivation;
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
 struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
 {

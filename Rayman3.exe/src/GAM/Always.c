@@ -21,8 +21,6 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-
 static int g_swAlwaysNumber;
 
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)

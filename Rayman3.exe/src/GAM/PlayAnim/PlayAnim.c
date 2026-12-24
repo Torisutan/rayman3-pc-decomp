@@ -97,7 +97,6 @@ void PLA_fn_vCreateAndInitHeaps(void);
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
 unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject);
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
 struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData)
 {

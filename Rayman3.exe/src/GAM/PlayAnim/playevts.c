@@ -16,8 +16,6 @@
 #include "PLD.h"
 #include "TMP.h"
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 

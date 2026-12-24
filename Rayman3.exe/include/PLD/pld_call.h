@@ -10,6 +10,7 @@ struct GLI_tdstTexture_;
 struct HIE_tdstSuperObject_;
 struct tdstA3dGENERAL_;
 struct tdstSubMapPosition_;
+struct tdstViewportManagement_;
 
 enum _tdeAreaName {
     E_FixArea = 0,
@@ -260,10 +261,10 @@ struct _tdstFixInfo {
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern int g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
-extern int SECT_hNewFatherSector;
-extern int gp_stNewActualWorld;
-extern int gp_stNewDynamicWorld;
-extern int gp_stNewInactiveDynamicWorld;
+extern struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
+extern struct HIE_tdstSuperObject_* gp_stNewActualWorld;
+extern struct HIE_tdstSuperObject_* gp_stNewDynamicWorld;
+extern struct HIE_tdstSuperObject_* gp_stNewInactiveDynamicWorld;
 extern int g_iLinkNumberA;
 extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
@@ -282,9 +283,9 @@ extern int g_ax_pQuaternions[100];
 extern int g_ax_pVectors[100];
 extern struct tdstStackInfos_ g_tdstStackInfos[100][13];
 extern struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
-extern int g_pstBinaryViewport;
+extern struct tdstViewportManagement_* g_pstBinaryViewport;
 extern struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;
-extern int g_stNewCineManager;
+extern struct CINE_Manager_* g_stNewCineManager;
 extern unsigned int ChosenLanguage;
 extern int GLI_g_StaticCopyOfArrayOfVisualMaterial[256];
 extern unsigned int GLI_g_ulNumberOfVisualMaterials;
@@ -310,7 +311,7 @@ extern int g_pcLvlTimeStamp;
 extern unsigned char g_ucIdOfNextTransitionbloc;
 extern unsigned int g_ulEngineClass;
 extern unsigned int g_ulFixChecksum;
-extern int gp_stPersoInDynamicHierarchy[30];
+extern struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 extern int gs_aDEFTableOfTextureAlreadyRead;
 extern int gs_aDEFTableOfTextureMemoryChannels;
 extern int gs_lNumberOfTextureToCreate;

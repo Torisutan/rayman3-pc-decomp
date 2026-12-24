@@ -36,7 +36,6 @@
                 MTH_M_xSqr((VectA)->xZ) )
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
 #define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & 0x0008)
 #define C_mode_MUSTGO					2
 #define C_mode_MUSTSEE					1
@@ -106,7 +105,6 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct 
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {

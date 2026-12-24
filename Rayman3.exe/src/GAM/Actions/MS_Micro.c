@@ -18,7 +18,6 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
 struct tdstIndexMicros_ {
     struct tdstIndexMicros_* hNextBrotherDyn;

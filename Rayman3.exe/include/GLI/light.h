@@ -27,16 +27,18 @@ extern float GLI_xFogFar;
 extern float GLI_xFogInfinite;
 extern float GLI_xFogNear;
 
+void GLI_vSetLightNearFar(struct GLI_tdstLight_*, float, float);
+void GLI_xSetLightColor(struct GLI_tdstLight_*, struct GEO_tdstColor_*);
+void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff);
 unsigned short GLI_lGetLightType(struct GLI_tdstLight_* p_stLight);
 void GLI_vCopyLight(struct GLI_tdstLight_* p_stDest, struct GLI_tdstLight_* p_stSrc);
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha);
 void GLI_vRemoveLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUserFlags);
 void GLI_vSetLightAlphas(struct GLI_tdstLight_* p_stLight, float xLittleAlpha, float xBigAlpha);
-void GLI_vSetLightNearFar(struct GLI_tdstLight_* p_stLight, float xNear, float xFar);
 void GLI_vStoreLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUserFlags);
 void GLI_xCreateLight(struct GLI_tdstLight_** h_stLight, int lTypeOfLight);
-void GLI_xSetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetLightMatrix(struct GLI_tdstLight_* p_stLight, struct MAT_tdstTransformation_* p_stMatrix);
+void GLI_xGetLightBackgroundColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 float GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight);
 float GLI_fn_xFogGetFar(struct GLI_tdstLight_* p_stLight);
@@ -55,6 +57,7 @@ void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 
 #define GLI_C_lAmbientLight					4
 #define GLI_C_lHotSpotLight					3
+#define GLI_C_lMaxFog 16
 #define GLI_C_lParallelLight				1
 #define GLI_C_lParallelLight_With_Limit		5
 #define GLI_C_lSphericalLight				2

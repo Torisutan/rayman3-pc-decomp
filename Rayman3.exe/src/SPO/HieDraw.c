@@ -47,7 +47,6 @@ void FUN_0049ac70(long a, unsigned long b, float c);
         GLI_vAddLightToViewport(_hVpt,_hLight);             \
 }
 long GEO_lCullingSphereNoMMM ( struct GLD_tdstViewportAttributes_ *p_stVpt , struct MTH3D_tdstVector_ *p_stShereCenter , MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult );
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
 
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \

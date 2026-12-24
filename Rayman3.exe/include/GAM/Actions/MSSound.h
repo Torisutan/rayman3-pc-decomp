@@ -30,4 +30,6 @@ int fn_xMSSoundGetBackGroundDistance(struct tdstMSSound_* h_MSSound);
 int fn_xMSSoundGetSaturationDistance(struct tdstMSSound_* h_MSSound);
 unsigned int fn_ulMSSoundSizeOf(void);
 
+typedef struct tdstMSSound_ *MS_tdxHandleToMSSound;
+
 #endif

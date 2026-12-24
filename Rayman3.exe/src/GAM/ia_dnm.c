@@ -16,10 +16,6 @@
 #include "SPO.h"
 #include "PLD.h"
 
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
-
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \
 { \
 struct DNM_stParsingDatas* p_stParsingDatas; \

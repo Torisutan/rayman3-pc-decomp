@@ -14,12 +14,12 @@ struct tdstBlockInfo_ {
 
 extern unsigned char g_ucMmgModuleId;
 extern unsigned char g_ucErmNbOfModule;
-extern int g_a_p_stMmgModuleBlocksInfo[255];
+extern struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
 extern unsigned char Mmg_g_bAllocationError;
 extern CRITICAL_SECTION g_MmgCriticalSection;
 extern unsigned char g_a_ucBlocksNbInModule[255];
 extern int g_d_p_stMmgModuleDynInfo;
-extern int g_d_stCurrentModeInfo;
+extern struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
 void Mmg_fn_cCheckAlignmentValidity(void);
 void* malloc(size_t size);
@@ -68,6 +68,7 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 #define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 #define Mmg_M_UpdateLastErrorWithModuleIdAnducModeReference(ucModuleId, ucMode, uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
+#define Mmg_M_ucIsStaticMode(ucChannel) ((g_d_stCurrentModeInfo[ucChannel]).ucMode!= E_ucDynamic)
 #define Mmg_fn_p_vAlloc4Ch(ulSize, ucChannel) fn_p_vGenAlloc((ulSize), (ucChannel))
 #define Mmg_fn_vFree4Ch(p_vMmgBlock, ucChannel) fn_vGenFree (p_vMmgBlock, ucChannel)
 #define __CPAMMG_EXTERN extern

@@ -24,6 +24,10 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 
+#define M_EvalNextTwoParameter() \
+	    M_EvalNextParameter(&stParam1); \
+		M_EvalNextParameter(&stParam2);
+
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 __inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
@@ -83,6 +87,107 @@ struct tdstNodeInterpret_* fn_p_stTextRealParameter(struct HIE_tdstSuperObject_*
         l_NumInt = 9;
     TEXT_gaf_FloatParameters[l_NumInt] = x_ValInt;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stCode4ChangeCaractere(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+  struct tdstGetSetParam_ stParam;
+  struct tdstEngineObject_ *p_stEngineObject = NULL;
+
+  enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+
+  unsigned char ucPosLetter = 0 , ucLetter = 0 ;
+  char          *pszString = NULL ;
+
+  M_EvalNextParameter(&stParam);
+  p_stEngineObject = M_GetSetParam_p_stEngineObjValue(&stParam);
+
+  M_EvalNextParameter(&stParam);
+  pszString = (char *)fn_szGetStringFromTextOrStringParam(&stParam);
+
+  M_EvalNextParameter(&stParam);
+  ucPosLetter = M_GetSetParam_ucValue(&stParam);
+
+  M_EvalNextParameter(&stParam);
+  ucLetter = M_GetSetParam_ucValue(&stParam);
+
+  switch ( eProcedureId )
+  {
+    case eProc_ChangeCaractere:
+        {
+					if  ( pszString )
+					{
+            register int iCpt = 0;
+						int iStrLen = strlen(pszString), iTrueLetterPos;
+
+            while( pszString[iCpt++] == '/')
+            {
+                while( pszString[iCpt++] != ':' )
+				{}
+            }
+						iTrueLetterPos = ucPosLetter + iCpt - 1;
+
+            if ( iTrueLetterPos > iStrLen )
+            {
+                pszString[iStrLen - 1] = ucLetter;
+            }
+            else
+            {
+                pszString[iTrueLetterPos] = ucLetter;
+            }
+
+            TFMT_vChangeLetter( M_GetSuperObject(p_stEngineObject), ucPosLetter, ucLetter );
+        }
+        }
+        break;
+
+	default:
+		break;
+  }
+
+  return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stCode4AirPointsProcedures(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+	{
+	float xSign = 1.0f;
+	M_EvalNextParameter(&stParam);
+	switch (eProcedureId)
+	{
+	case eProc_FixePointsDair:
+	case eProc_InitPointsDair:
+		stExtendDatas4Ray.xAirPoints4Ray = M_GetSetParam_xValue(&stParam);
+		break;
+	case eProc_FixePointsDairMax:
+	case eProc_InitPointsDairMax:
+		stExtendDatas4Ray.xAirPointsMax4Ray = M_GetSetParam_xValue(&stParam);
+		break;
+	case eProc_EnlevePointsDair:
+		xSign = -1.0f;
+	case eProc_AjoutePointsDair:
+		stExtendDatas4Ray.xAirPoints4Ray += xSign * M_GetSetParam_xValue(&stParam);
+		if (stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray)
+			stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
+		else if (stExtendDatas4Ray.xAirPoints4Ray < 0.0f)
+			stExtendDatas4Ray.xAirPoints4Ray = 0.0f;
+		break;
+	case eProc_EnlevePointsDairMax:
+		xSign = -1.0f;
+	case eProc_AjoutePointsDairMax:
+		stExtendDatas4Ray.xAirPointsMax4Ray += xSign * M_GetSetParam_xValue(&stParam);
+		if (stExtendDatas4Ray.xAirPointsMax4Ray < 0.0f)
+			stExtendDatas4Ray.xAirPointsMax4Ray = 0.0f;
+		if (stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray)
+			stExtendDatas4Ray.xAirPoints4Ray = stExtendDatas4Ray.xAirPointsMax4Ray;
+		break;
+	}
+	}
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stCode4MagicPointsProcedures(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -293,6 +398,39 @@ struct tdstNodeInterpret_* fn_p_stACTSetRangeValue(struct HIE_tdstSuperObject_* 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     fn_vSetDistanceActMax(stParam.uDummy.uParam.xValue);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stSetCoordWP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstGetSetParam_ stParam1, stParam2;
+	struct WP_tdstWayPoint_* hWP;
+	struct MTH3D_tdstVector_ stVertex;
+
+	M_EvalNextTwoParameter();
+	hWP = M_GetSetParam_WayPointValue(&stParam1);
+	MTH3D_M_vCopyVector(&stVertex, &M_GetSetParam_stVertexValue(&stParam2));
+
+	if (WP_fnb_WayPoint_IsDynamic(hWP))
+	{
+		switch (M_eProcedureIdInterpret(p_stTree-1))
+		{
+		case eProc_SetPositionRelWP:
+			WP_fnv_WayPoint_SetVertex(hWP, &stVertex);
+			break;
+		case eProc_SetPositionAbsWP:
+			{
+				struct MAT_tdstTransformation_ *hMatrix = hWP->m_hSuperObject->hGlobalMatrix;
+
+				MAT_fn_vInvert(hMatrix, hMatrix);
+				MAT_fn_vApplyOnVertex(&stVertex, hMatrix, &stVertex);
+				MTH3D_M_vCopyVector(&hWP->m_stVertex, &stVertex);
+			}
+			break;
+		}
+	}
+	else
+		WP_fnv_WayPoint_SetVertex(hWP, &stVertex);
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stWPSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -813,6 +951,46 @@ struct tdstNodeInterpret_* fn_p_stSetOutlineMode(struct HIE_tdstSuperObject_* p_
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     HIE_fn_SO_vSetOutLineMode(hSuperObj, bMode, stParam.uDummy.uParam.ulValue | ((ulRed << 16) | (ulGreen << 8)));
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stSHWSetDynShadow(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+	struct tdstGetSetParam_ stParam;
+	struct tdst3dData_* h_3dData;
+	unsigned char ucLevel;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+	h_3dData = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
+
+	switch (eProcedureId)
+	{
+	case eProc_SetDynShadowLevel:
+		M_EvalNextParameter(&stParam);
+		ucLevel = M_GetSetParam_ucValue(&stParam);
+		if (ucLevel >= 1)
+			h_3dData->ucShadowRecLevel = ucLevel;
+		else
+			h_3dData->ucShadowRecLevel = 1;
+		break;
+	case eProc_SetDynShadowClosed:
+		M_EvalNextParameter(&stParam);
+		h_3dData->ucIsShadowClosed = M_GetSetParam_ucValue(&stParam);
+		break;
+	case eProc_SetDynShadowSensitive:
+		M_EvalNextParameter(&stParam);
+		if (M_GetSetParam_ucValue(&stParam))
+			hNewSuperObjPerso->lDrawModeMask |= 0x200;
+		else
+			hNewSuperObjPerso->lDrawModeMask &= ~0x200;
+		break;
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return p_stTree;
+	}
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stPS2SetLanguageProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

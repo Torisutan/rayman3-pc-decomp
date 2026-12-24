@@ -25,6 +25,7 @@ void COL_fn_vMinMaxBox2VerticesBox(struct MTH3D_tdstVector_* a8_stBoxDest, struc
 #define COL_C_ulYMinMask 0x04
 #define COL_C_ulZMaxMask 0x20
 #define COL_C_ulZMinMask 0x10
+#define COL_C_xNbEdgesPerBox 12
 #define COL_C_xNbVerticesPerBox 8
 #define COL_C_xXMax 1
 #define COL_C_xXMaxYMaxZMax 7

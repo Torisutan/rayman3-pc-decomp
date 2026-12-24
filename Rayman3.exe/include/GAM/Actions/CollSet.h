@@ -90,4 +90,6 @@ unsigned int fn_ulCollSetSizeOf(void);
 
 #define C_wCollsetNbCollisionReals	2
 
+typedef struct tdstCollSet_ *MS_tdxHandleToCollSet;
+
 #endif

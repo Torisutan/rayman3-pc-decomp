@@ -37,6 +37,16 @@ float GEO_xGetZFar(void)
     return GEO_g_xZFar;
 }
 
+void GEO_vGetVisualMaterialOfIndexedTriangles(
+    ACP_tdxHandleOfObject        hObject,
+    ACP_tdxHandleOfElement       hElement,
+    struct GLI_tdstMaterial_* *p_hMaterial)
+{
+   *p_hMaterial = ((struct GEO_tdstElementIndexedTriangles_ *)
+           hObject->
+             d_stListOfElements[hElement]) -> hVisualMaterial ;
+}
+
 struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
 {
     struct GEO_tdstElementIndexedTriangles_* p_stLocalElement;

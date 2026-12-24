@@ -19,15 +19,12 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
-typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 #define M_Trunc(Vector, Type)\
 {\
 	int _iTemp_;\
 	_iTemp_ = MTH_M_xRealToLong(MTH_M_xMul(MTH3D_M_xGet##Type##ofVector(&Vector), MTH_M_xLongToReal(1000)));\
 	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
 }
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \

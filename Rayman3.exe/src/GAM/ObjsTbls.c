@@ -10,7 +10,6 @@
 #include "SCT.h"
 #include "SPO.h"
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
 {
     return g_stEngineStructure.ucNumberOfPlayersInMultiMode;

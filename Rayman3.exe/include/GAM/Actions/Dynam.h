@@ -38,4 +38,6 @@ unsigned int fn_ulDynamSizeOf(void);
 
 void fn_vDynamSetDynamics(struct tdstDynam_* h_Dynam, struct DNM_stDynamics* p_stDynam);
 
+typedef struct tdstDynam_ *MS_tdxHandleToDynam;
+
 #endif

@@ -64,8 +64,6 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
-
 CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
 
 struct _SND_tdstInitStruct {
@@ -144,7 +142,7 @@ void fn_vInitDeadLoop(void)
     g_stEngineStructure.cCameraMode = 0;
     InitListOfCheapCharacterList();
     fn_vStartEngineClock();
-    fn_vReinitTheStaticHierarchie((struct HIE_tdstSuperObject_*)SECT_hFatherSector);
+    fn_vReinitTheStaticHierarchie(SECT_hFatherSector);
 
     for (i = 0; i < 300; i++)
     {

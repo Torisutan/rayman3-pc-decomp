@@ -20,8 +20,6 @@
 
 #include "SPO.h"
 
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-
 struct _tdstAllRetObjectSound {
     int (*X)(int);
     int (*Y)(int);
@@ -42,6 +40,8 @@ struct _tdstAllRetObjectSound {
 
 void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
 int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff);
+int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector);
+int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector);
 int fn_s32ObjectTypeAnimationX(int s32_ObjectId);
 int fn_s32ObjectTypeAnimationY(int s32_ObjectId);
 int fn_s32ObjectTypeAnimationZ(int s32_ObjectId);
@@ -264,6 +264,69 @@ int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffPa
         pst_RollOff->rDistBackGround = 0;
         pst_RollOff->rDistSatur = 0;
         b_Answer = 1;
+    }
+    return b_Answer;
+}
+
+int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector)
+{
+    struct MTH3D_tdstVector_ st_Vertex;
+    struct HIE_tdstSuperObject_* h_Object;
+    struct HIE_tdstSuperObject_* h_Channel;
+    int b_Answer = 0;
+
+    if (pst_Vector != NULL)
+    {
+        h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+        if (h_Object != NULL)
+        {
+            h_Channel = fn_hGetSuperObjectActorHandle(s32_ChannelId);
+            if (h_Channel != NULL)
+                h_Object = h_Channel;
+            if (h_Object->hGlobalMatrix != NULL)
+            {
+                MTH3D_M_vCopyVector(&st_Vertex, (struct MTH3D_tdstVector_ *)&h_Object->hGlobalMatrix->stTransformMatrix.stCol_3);
+                pst_Vector->f32x = st_Vertex.xX;
+                pst_Vector->f32y = st_Vertex.xY;
+                pst_Vector->f32z = st_Vertex.xZ;
+                b_Answer = 1;
+            }
+        }
+    }
+    return b_Answer;
+}
+
+int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector)
+{
+    struct MTH3D_tdstVector_ st_Vertex;
+    struct HIE_tdstSuperObject_* h_Object;
+    struct HIE_tdstSuperObject_* h_Channel;
+    struct DNM_stDynamics* pst_Dynamics;
+    struct tdstDynam_* h_Dynamic;
+    int b_Answer = 0;
+
+    if (pst_Vector != NULL)
+    {
+        h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+        if (h_Object != NULL)
+        {
+            h_Channel = fn_hGetSuperObjectActorHandle(s32_ChannelId);
+            if (h_Channel != NULL)
+                h_Object = h_Channel;
+            h_Dynamic = M_GetMSHandle(h_Object, Dynam);
+            if (h_Dynamic != NULL)
+            {
+                pst_Dynamics = fn_p_stDynamGetDynamics(h_Dynamic);
+                if (pst_Dynamics != NULL)
+                {
+                    MTH3D_M_vCopyVector(&st_Vertex, &pst_Dynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed);
+                    pst_Vector->f32x = st_Vertex.xX;
+                    pst_Vector->f32y = st_Vertex.xY;
+                    pst_Vector->f32z = st_Vertex.xZ;
+                    b_Answer = 1;
+                }
+            }
+        }
     }
     return b_Answer;
 }

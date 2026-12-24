@@ -1,7 +1,7 @@
 #ifndef __MTH_MTH3D_H__
 #define __MTH_MTH3D_H__
 
-#include "AI/AIGame/ConvFild.h"
+#include "Erm/CpaError.h"
 #include "MTH/MTH_Real.h"
 
 struct MTH3D_tdstVector_ {
@@ -261,6 +261,7 @@ __inline void MTH3D_M_vMulMatrixVectorWithoutBufferASM( struct MTH3D_tdstVector_
 #define MTH3D_M_xDetXYVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX)
 #define MTH3D_M_xDetYZVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY)
 #define MTH3D_M_xDetZXVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ)
+#define MTH3D_M_xNorm1Vector( VectA )     MTH_M_xAdd3( MTH_M_xAbs((VectA)->xX) , MTH_M_xAbs((VectA)->xY) , MTH_M_xAbs((VectA)->xZ) )
 #define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
                         (MTH_M_xSqrAddSqrAddSqr(                                \
              MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \

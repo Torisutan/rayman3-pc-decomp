@@ -1,6 +1,7 @@
 #ifndef __GAM_ACTIONS_STDGAME_H__
 #define __GAM_ACTIONS_STDGAME_H__
 
+#include "AI/AIGame/ConvFild.h"
 #include "GAM/STRUCTUR/StdObjSt.h"
 #include "SCT/Sector.h"
 
@@ -35,8 +36,10 @@ unsigned int fn_ulStdGameSizeOf(void);
 #define GAM_C_Always	0x10
 #define GAM_C_AlwaysActive	0x40
 
+typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_Activable				0x02
 #define GAM_C_Active				0x04
+#define GAM_C_CustBitActorHasShadow				0x00000100
 #define GAM_C_CustBitCameraHit					0x02000000
 #define GAM_C_CustBitNoAI						0x00010000
 #define GAM_C_CustBitNoAIWhenTooFar				0x00080000
@@ -45,8 +48,10 @@ unsigned int fn_ulStdGameSizeOf(void);
 #define GAM_C_CustBitNoMechanic					0x00008000
 #define GAM_C_CustBitOutOfVisibility			0x00000800
 #define GAM_C_CustBitProjectile					0x00000008
+#define GAM_C_CustBitShadowOnMe					0x00000200
 #define GAM_C_CustBitUnfreezable				0x00100000
 #define GAM_C_CustBitUnseenFrozen				0x00001000
+#define GAM_C_CustBitUsesTransparencyZone		0x00200000
 #define GAM_C_DesactivateAtAll		0x01
 #define GAM_C_SavedMiscFlags		(GAM_C_DesactivateAtAll|GAM_C_Activable|GAM_C_Active)
 #define GAM_C_TooFar				0x80

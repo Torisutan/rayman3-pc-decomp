@@ -1,8 +1,6 @@
 #ifndef __ERM_CPAERROR_H__
 #define __ERM_CPAERROR_H__
 
-extern int p_fn_ExitAppliCallBack;
-
 #ifdef __ERROR_STRINGS__
 void Erm_fn_ClearLastError(unsigned int ulChannelId, char* p_cFileName, unsigned short uwLineNumber);
 #else
@@ -33,6 +31,7 @@ enum e_uwErmErrNumber_
     E_uwErm_M_InitErrMsgCallAgain,
     E_uwErmErrNumber
 };
+extern void (*p_fn_ExitAppliCallBack)(void);
 #define C_lErmNoDebugData           (0xFFFFFFFF)
 #define C_ucAllowStopForDebug       (0xFF)
 #define C_ucErmDefaultChannel       (0)

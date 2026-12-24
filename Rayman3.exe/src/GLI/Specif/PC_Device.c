@@ -59,7 +59,7 @@ extern char             *DAT_005f5e8c;
 extern ACP_tdxHandleOfObject *DAT_007efbbc;
 extern long              DAT_007eeeec;
 extern char             *DAT_007eeee0;
-unsigned char FUN_00447580(void);
+unsigned char fn_bDoTransition(void);
 void FUN_00499620(void);
 void FUN_00497ab0(void);
 void FUN_00497580(void);
@@ -247,7 +247,7 @@ void FUN_00470410(void)
     p_hLast = DAT_005f5e74 + DAT_005f5e78;
     for (i = 0, p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++)
     {
-        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i] && FUN_00447580())
+        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i] && fn_bDoTransition())
             continue;
         if (*p_hObject != NULL)
             FUN_004894b0(*p_hObject, 1);

@@ -211,6 +211,19 @@ struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_t
     return _hSprObj;
 }
 
+void HIE_fn_vRecUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO)
+{
+    struct HIE_tdstSuperObject_* hFather;
+
+    hFather = hSO->hFatherDyn;
+    if (hFather)
+    {
+        HIE_fn_vRecUpdateGlobalMatrix(hFather);
+        MAT_fn_vCompose(hFather->hGlobalMatrix, g_pstMatrix, hFather->hLocalMatrix);
+        g_pstMatrix = hFather->hGlobalMatrix;
+    }
+}
+
 void HIE_fn_vUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO)
 {
     g_pstMatrix = HIE_g_a_hMatrixStack[0];

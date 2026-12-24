@@ -285,7 +285,7 @@ unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight)
 
 void fn_vMSLightSetOnOff(struct tdstMSLight_* h_MSLight, unsigned char ucOnOff)
 {
-    GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight), (int)ucOnOff);
+    GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight), ucOnOff);
 }
 
 void fn_vMSLightSetNearFar(struct tdstMSLight_* h_MSLight, float xNear, float xFar)

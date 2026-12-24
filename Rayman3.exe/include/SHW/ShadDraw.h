@@ -8,7 +8,7 @@ struct GLD_tdstViewportAttributes_;
 struct HIE_tdstSuperObject_;
 
 extern short g_xIndexOfShadow;
-extern int p_hHandleOfShadowedSuperObject[10];
+extern struct HIE_tdstSuperObject_* p_hHandleOfShadowedSuperObject[10];
 
 void GLI_SendShadowElementToViewport(struct GLD_tdstViewportAttributes_* p_stVpt, struct GEO_tdstGeometricObject_* p_stObj, int lDrawModeMask);
 void GLI_fn_vApplyChangesToObjectVerticesAndUvs(struct GEO_tdstGeometricObject_* _p_stObj);

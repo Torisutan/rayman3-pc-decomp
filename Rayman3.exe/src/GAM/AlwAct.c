@@ -20,7 +20,6 @@
 #include "SVG.h"
 #include "ago.h"
 
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 
 
 static __inline unsigned char fn_bStandardGameIsAlwaysActive(struct tdstStandardGame_* h_StdGame)

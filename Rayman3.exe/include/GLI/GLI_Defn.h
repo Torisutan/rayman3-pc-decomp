@@ -12,6 +12,7 @@ void GLI_xClearViewingList(void);
 
 #define C_lMaxLightInViewport   50
 #define GLI_C_lAllIsEnable 0xFFFFFFFF
+#define GLI_C_lHasNotSinusEffect					0x80000000
 #define GLI_C_lIsNotChromed							0x400000
 #define GLI_C_lIsNotDrawingInMirror					0x2000000
 #define GLI_C_lIsNotDrawingSuperObjectBoundingVolume 2048
@@ -22,6 +23,7 @@ void GLI_xClearViewingList(void);
 #define GLI_C_lIsNotVisibleInSymetricWorld			0x1000000
 #define GLI_C_lIsNotWired							4
 #define GLI_C_lIsWriteZBuffer						0x8000000
+#define GLI_C_lNotForceZSorting						262144
 #define GLI_C_lNotHideWhatIsUnderWater				0x100000
 #define GLI_C_lNotInvertBackfaces					524288
 #define ISI_tdxColorCompFac 256.f

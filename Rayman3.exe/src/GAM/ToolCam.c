@@ -19,8 +19,6 @@
 #include "PLD.h"
 #include "VID.h"
 
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-
 struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
 {
     if (lViewport > 4 || lViewport < 0)

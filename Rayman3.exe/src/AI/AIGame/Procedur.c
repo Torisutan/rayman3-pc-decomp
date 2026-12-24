@@ -27,9 +27,14 @@
 #include "ERM.h"
 #include "GLI.h"
 
+#define CHEAT_CODE_DELTA_TIME	1
+#define CHEAT_CODE_INVERT_PAD	2
+#define CHEAT_CODE_RANDOM_PAD	3
+#define PRF_C_lMaxNbCheatCodeVariable 3
+extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
 
 struct _stMenuPause {
@@ -68,6 +73,18 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints( struct HIE_tdstSuperObje
 struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
+
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
 
 __inline void fn_vResetCheapCharacterList(unsigned int ulInd)
 {
@@ -171,6 +188,58 @@ struct tdstNodeInterpret_* fn_p_stR3SetValue(struct HIE_tdstSuperObject_* p_Supe
     }
 
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stMiscUltraProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+
+    enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    struct tdstGetSetParam_    stParam;
+
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    switch(eProcedureId)
+    {
+    case eProc_SetCharacterPriority :
+        {
+            M_EvalNextParameter(&stParam);
+            CS_fn_vSetCharacterPriority(M_GetMSHandle(hNewSuperObjPerso, CollSet), (unsigned char) M_ReturnParam_lValue(&stParam));
+        }
+        return(p_stTree);
+        break;
+
+    case eProc_EraseLastGoThroughMaterial:
+        M_vSetLastCollidedGoThroughMaterialOfBrain(M_GetMSHandle(hNewSuperObjPerso,Brain), GMT_C_ulInvalidHandle);
+        return p_stTree;
+        break;
+
+    case eProc_FactorAnimationFrameRate:
+        M_EvalNextParameter(&stParam);
+        fn_v3dDataFactorFrameRate(((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(hNewSuperObjPerso)))->h_3dData,M_ReturnParam_lValue(&stParam));
+        return(p_stTree);
+        break;
+
+    case eProc_SetGoThroughMechanicsHandling:
+        {
+            ACP_tdxBool bFlag;
+            M_EvalNextParameter(&stParam);
+            bFlag = M_GetSetParam_lValue(&stParam);
+            M_vSetWarnMechanicsFlagOfBrain(M_GetMSHandle(hNewSuperObjPerso,Brain), bFlag);
+        }
+        return(p_stTree);
+        break;
+
+    case eProc_SetDynamicAlwaysActive:
+        M_EvalNextParameter(&stParam);
+        fn_vChangeDynamicAlwaysActiveState(hNewSuperObjPerso, (unsigned char)M_GetSetParam_lValue(&stParam));
+        return(p_stTree);
+
+    default:
+        break;
+    }
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stMiscNoProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -644,6 +713,52 @@ struct tdstNodeInterpret_* fn_p_stListProcedure(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stListEnsembleProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+    struct tdstList_ *p_stListA,*p_stListB,*p_stListC;
+
+    M_EvalNextParameter(&stValue);
+    p_stListA=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+
+    M_EvalNextParameter(&stValue);
+    p_stListB=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+
+    if (eProcedureId==eProc_ListAdd)
+    {
+        fn_vAddList(p_stListA,p_stListB);
+    }
+    else
+    {
+        M_EvalNextParameter(&stValue);
+        p_stListC=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+
+        switch(eProcedureId)
+        {
+        case eProc_ListUnion :
+            fn_vUnionList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        case eProc_ListInter :
+            fn_vInterList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        case eProc_ListDiff :
+            fn_vDiffList(p_stListA,p_stListB,p_stListC);
+            return(p_stTree);
+            break;
+
+        default:
+            break;
+        }
+    }
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stLinkTableProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstObjectsTablesList_* hTable;
@@ -678,6 +793,81 @@ struct tdstNodeInterpret_* fn_p_stLinkTableProcedure(struct HIE_tdstSuperObject_
         return p_stTree;
     }
 
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_    stParam;
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    char                 *pszChar;
+
+    M_EvalNextParameter(&stParam);
+    switch (eProcedureId)
+    {
+    case eProc_BuildObjectTableFromFormattedString:
+    {
+        float         xScreenWidth;
+        long          lStart, lEnd;
+        struct stTfmtStatus_ stStatus;
+
+        pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
+        M_EvalNextParameter(&stParam);
+        xScreenWidth = M_ReturnParam_xValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        lStart = M_ReturnParam_lValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        lEnd = M_ReturnParam_lValue(&stParam);
+
+        if (lStart < 0)
+            lStart = 0;
+
+        TFMT_wPositionModulesAccordingToText(&stStatus, p_SuperObjPerso, pszChar,
+                                             lStart, lEnd, xScreenWidth, NULL, -1);
+    }
+        return p_stTree;
+
+    case eProc_BuildObjectTableFromTableAndString:
+    {
+			short wNbObjectsInTargetTable = 0, wNbObjectsInSourceTable = 0;
+			short wTargetObject = 0;
+
+			struct tdstObjectsTablesList_* hSourceObjectTable = M_GetSetParam_hObjectTable(&stParam);
+
+			struct tdstObjectsTablesList_* hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_SuperObjPerso,3dData));
+			wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
+			wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(hSourceObjectTable);
+
+			M_EvalNextParameter(&stParam);
+			pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
+
+			while ( (*pszChar) && (wTargetObject < wNbObjectsInTargetTable) )
+			{
+
+				short wSourceObject = toupper(*pszChar) - ' ';
+				if ( wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable )
+					wSourceObject = 0;
+
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, wSourceObject);
+
+				pszChar ++;
+				wTargetObject ++;
+			}
+
+			while ( wTargetObject < wNbObjectsInTargetTable )
+			{
+
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, 0);
+
+				wTargetObject ++;
+			}
+    }
+        return p_stTree;
+
+    default:
+        break;
+    }
     return p_stTree;
 }
 
@@ -937,6 +1127,96 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
                 MEC_vTurnAroundZAxis(p_stDynamics, 0.017453292f * xAngle);
                 break;
             }
+        }
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stShellExecuteProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_    stParam;
+    char                 *szFile;
+
+    if (M_eProcedureIdInterpret(p_stTree-1) != eProc_ShellExecute)
+    {
+        M_AIFatalError(E_uwAIFatalNotValidProcedure);
+        return(p_stTree);
+    }
+    M_EvalNextParameter(&stParam);
+    szFile = fn_szGetStringFromTextOrStringParam(&stParam);
+    ShellExecuteA(NULL, NULL, szFile, NULL, NULL, 0);
+    return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stTextSuperImposed(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+  struct tdstGetSetParam_ stParam;
+  M_EvalNextParameter(&stParam);
+  TEXT_gc_ViewportFixed = (char) M_GetSetParam_lValue(&stParam);
+  return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stTurnPersoProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_    stParam;
+    void                 *h_Dynam;
+    void                 *p_stDynamic;
+    struct HIE_tdstSuperObject_  *p_stAimedObject;
+    struct MTH3D_tdstVector_      stVertexDirection, stVertex1;
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+
+    p_stAimedObject = M_GetSetParam_p_stSupObjValue(&stParam);
+
+    h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
+    if (h_Dynam)
+    {
+        p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+        if (p_stDynamic)
+        {
+
+            POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stVertex1);
+
+            switch (eProcedureId)
+            {
+
+            case eProc_DeltaTurnPerso:
+            {
+                MTH_tdxReal xDX, xDY, xDZ;
+
+                M_EvalNextParameter(&stParam);
+                xDX = M_ReturnParam_xValue(&stParam);
+
+                M_EvalNextParameter(&stParam);
+                xDY = M_ReturnParam_xValue(&stParam);
+
+                M_EvalNextParameter(&stParam);
+                xDZ = M_ReturnParam_xValue(&stParam);
+
+                MTH3D_M_vSetVectorElements(&stVertexDirection, xDX, xDY, xDZ);
+                MAT_fn_vApplyOnVertex(&stVertexDirection,
+                    HIE_fn_hGetSuperObjectGlobalMatrix(p_stAimedObject), &stVertexDirection);
+            }
+            break;
+
+            case eProc_TurnPerso:
+                POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_stAimedObject), &stVertexDirection);
+                break;
+
+            default:
+                return p_stTree;
+            }
+
+            MTH3D_M_vSubVector(&stVertexDirection, &stVertexDirection, &stVertex1);
+            MEC_vTurnAbsolute(p_stDynamic, &stVertexDirection);
         }
     }
 
@@ -1553,6 +1833,35 @@ struct tdstNodeInterpret_* fn_p_stInGameMenuProcedure(struct HIE_tdstSuperObject
 struct tdstNodeInterpret_* fn_p_stCheatCodeProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
 {
     return p_stTree2;
+}
+
+struct tdstNodeInterpret_ * FUN_004cb790(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+
+    switch (M_eProcedureIdInterpret(p_stTree-1))
+    {
+    case eProc_CheatDoubleSpeed:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a_lCheatCodeVariable[CHEAT_CODE_DELTA_TIME] = (M_GetSetParam_lValue(&stParam) != 0);
+        break;
+
+    case eProc_CheatInvertPad:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD] = (M_GetSetParam_lValue(&stParam) != 0);
+        break;
+
+    case eProc_CheatRandomPad:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD] = (M_GetSetParam_lValue(&stParam) != 0);
+        break;
+
+    case eProc_CheatRandomVignette:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        break;
+    }
+
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stJFFTXTSettings(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

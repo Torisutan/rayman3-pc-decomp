@@ -3,6 +3,8 @@
 #include "GAM.h"
 #include "ERM.h"
 
+void * fn_p_vStaRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
+
 #define C_FirstFreeValueForBlockWithoutFree ((char *)0XFFFFFFFF)
 #define C_uaCleanKey (0XAAAAAAAA)
 #define C_uaCleanKeyForBlockWithoutFree (0XAA)
@@ -51,6 +53,8 @@ struct tdstBlockInfoPriv_{
 
 
 
+
+void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
 
 void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
@@ -541,4 +545,39 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 void Mmg_fn_vDisableAllocationError(void)
 {
     Mmg_g_bAllocationError = 0;
+}
+
+void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                return (fn_p_vStaAlloc (ulSize, ucChannel));
+        else
+                return (fn_p_vDynAlloc (ulSize, ucChannel));
+}
+
+void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                fn_vStaFree (p_vMemBlock, ucChannel);
+        else
+                fn_vDynFree (p_vMemBlock, ucChannel);
+}
+
+void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                return (fn_p_vStaRealloc (p_vMemBlock, ulSize, ucChannel));
+        else
+                return (fn_p_vDynRealloc (p_vMemBlock, ulSize, ucChannel));
+}
+
+void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
+                              unsigned char ucNewMode,
+                              unsigned char ucChannel)
+{
+    (g_d_stCurrentModeInfo[ucChannel]).ucMode = (ucNewMode);
+    (g_d_stCurrentModeInfo[ucChannel]).ucModuleId = ucModuleId;
+    if ((ucNewMode) != E_ucDynamic){
+        (g_d_stCurrentModeInfo[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo = (void *) (g_a_p_stMmgModuleBlocksInfo[ucModuleId]+ucNewMode);
+    }
 }

@@ -19,15 +19,14 @@
 #include "LST.h"
 #include "SND.h"
 
+extern unsigned int DAT_005be710;
+
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
@@ -134,6 +133,24 @@ void fn_vToggleCinemascope(int bValue)
 
     else if (!bValue && (g_bCinemascopeOn == 1))
         g_bCinemascopeOn = -1;
+}
+
+void FUN_00447130(void)
+{
+    if (g_bCinemascopeOn)
+    {
+        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * g_bCinemascopeOn * 0.1);
+        if (g_a2_ulSize[1] < DAT_005be710)
+            g_a2_ulSize[1] = DAT_005be710;
+        if (g_a2_ulSize[1] > 100)
+            g_a2_ulSize[1] = 100;
+        g_a2_ulPos[1] = (100 - g_a2_ulSize[1]) / 2;
+        if (g_a2_ulPos[1] > (100 - DAT_005be710) / 2)
+            g_a2_ulPos[1] = (100 - DAT_005be710) / 2;
+        GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(0, g_a2_ulSize, g_a2_ulPos);
+        if ((g_bCinemascopeOn == -1) && (g_a2_ulSize[1] == 100))
+            g_bCinemascopeOn = 0;
+    }
 }
 
 void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HIE_tdstSuperObject_* hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation)
@@ -297,7 +314,7 @@ void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupO
 {
     struct HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
     HIE_fn_vChangeFather(h_SupObject,
-                         (struct HIE_tdstSuperObject_*)gp_stDynamicWorld,
+                         gp_stDynamicWorld,
                          *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
 }
 
@@ -380,7 +397,7 @@ long GAM_fn_lGetNbPersoActive()
 
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
 {
-    return (unsigned char)((hSuperObj->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == (struct HIE_tdstSuperObject_*)gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
+    return (unsigned char)((hSuperObj->hFatherDyn == gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) == 1));
 }
 
 void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
@@ -392,19 +409,19 @@ void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
     struct HIE_tdstSuperObject_* hCharacter;
 
     i = 0;
-    for (hCharacter = ((struct HIE_tdstSuperObject_*)gp_stDynamicWorld)->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++, hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
+    for (hCharacter = gp_stDynamicWorld->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++, hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
     {
         if (hCharacter->ulTypeOfLinkedObject == 2 && !CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
             HIE_fn_vIsolate(hCharacter);
             if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
             {
-                struct HIE_tdstSuperObject_* hWorld = (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
+                struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
                 LST2_M_DynamicAddHead(hWorld, hCharacter);
             }
             else
             {
-                struct HIE_tdstSuperObject_* hWorld = (struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld;
+                struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
                 LST2_M_DynamicAddTail(hWorld, hCharacter);
             }
         }
@@ -423,7 +440,7 @@ void fn_vDesinitInactivePerso(void)
     struct HIE_tdstSuperObject_* hCharacter;
     struct HIE_tdstSuperObject_* hChild;
 
-    for (hCharacter = ((struct HIE_tdstSuperObject_*)gp_stInactiveDynamicWorld)->hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn)
+    for (hCharacter = gp_stInactiveDynamicWorld->hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn)
     {
         if (((unsigned char)((hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0)) == 1)
         {

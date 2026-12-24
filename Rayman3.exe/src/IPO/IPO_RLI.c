@@ -79,7 +79,7 @@ void IPO_fn_vLevelReInitRLI(void)
 
     IPO_g_fAddWantedRatio = 0.0f;
 
-    IPO_fn_vReInitIPO((struct HIE_tdstSuperObject_*)gp_stActualWorld);
+    IPO_fn_vReInitIPO(gp_stActualWorld);
 }
 
 void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)

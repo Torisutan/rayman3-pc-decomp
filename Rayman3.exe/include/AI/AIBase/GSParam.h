@@ -122,6 +122,9 @@ union tduGetSetParamForNode_ {
 #define C_INVALID_GET 0
 #define C_INVALID_SET 0
 #define C_VALID_GET   1
+#define M_Full_GetSetParam_ActionReturn(p_stValue,ucActionReturn) \
+   M_GetSetParam_ActionReturnValue(p_stValue)=(ucActionReturn); \
+   M_GetSetParam_Type(p_stValue)=E_vt_MetaActionReturn;
 #define M_Full_GetSetParam_Caps(p_stValue, CapsValue) \
    M_GetSetParam_CapsValue(p_stValue)=(CapsValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Caps;
@@ -131,6 +134,15 @@ union tduGetSetParamForNode_ {
 #define M_Full_GetSetParam_Integer(p_stValue,lValue) \
    M_GetSetParam_lValue(p_stValue)=(long) (lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Integer;
+#define M_Full_GetSetParam_Perso(p_stValue,pPerso) \
+   M_GetSetParam_p_stEngineObjValue(p_stValue) = ((pPerso==NULL)?NULL:M_GetEngineObject(pPerso)); \
+   M_GetSetParam_Type(p_stValue)=E_vt_Perso;
+#define M_Full_GetSetParam_String(p_stValue, szString) \
+	M_GetSetParam_szString(p_stValue) = (szString);	\
+	M_GetSetParam_Type(p_stValue) = E_vt_String;
+#define M_Full_GetSetParam_WayPoint(p_stValue,lWP)\
+  M_GetSetParam_WayPointValue(p_stValue) = (lWP);\
+  M_GetSetParam_Type(p_stValue) = E_vt_WayPoint;
 #define M_Full_GetSetParam_p_stVertex(p_stValue,p_stVertex) \
 	MTH3D_M_vCopyVector(&M_GetSetParam_stVertexValue(p_stValue),p_stVertex);	\
     M_GetSetParam_Type(p_stValue)=E_vt_Vector;
@@ -140,6 +152,7 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_BlueValue(n)          M_tduGetSetParam_BlueValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_CapsValue(n)          M_tduGetSetParam_ubf32Caps(M_GetSetParam_Param(n))
 #define M_GetSetParam_Clear(n)    M_tduGetSetParam_Clear(M_GetSetParam_Param(n));M_GetSetParam_Type(n)=E_vt_None;
+#define M_GetSetParam_Dsg_List(n)              M_GetSetParam_lValue(n)
 #define M_GetSetParam_GraphValue(n)         M_tduGetSetParam_hGraph(M_GetSetParam_Param(n))
 #define M_GetSetParam_GreenValue(n)         M_tduGetSetParam_GreenValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_Param(n)    (&((n)->uDummy.uParam))
@@ -149,17 +162,28 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_WayPointValue(n)      M_tduGetSetParam_hWayPoint(M_GetSetParam_Param(n))
 #define M_GetSetParam_cValue(n)             M_tduGetSetParam_cValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_hGameMaterial(n)      M_tduGetSetParam_hGameMaterial(M_GetSetParam_Param(n))
+#define M_GetSetParam_hObjectTable(n)       M_tduGetSetParam_hObjectTable(M_GetSetParam_Param(n))
 #define M_GetSetParam_hText(n)	            M_tduGetSetParam_hText(M_GetSetParam_Param(n))
 #define M_GetSetParam_lModuleValue(n)       M_GetSetParam_lValue(n)
 #define M_GetSetParam_lValue(n)             M_tduGetSetParam_lValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_lZDMIdValue(n)			     M_GetSetParam_lValue(n)
 #define M_GetSetParam_p_stEngineObjValue(n)	M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_p_stSupObjValue(n)    M_GetSuperObject(M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n)))
 #define M_GetSetParam_stVectorValue(n)      M_tduGetSetParam_stVectorValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_stVertexValue(n)      M_GetSetParam_stVectorValue(n)
+#define M_GetSetParam_szString(n)           M_tduGetSetParam_szString(M_GetSetParam_Param(n))
 #define M_GetSetParam_ucValue(n)            M_tduGetSetParam_ucValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_ulValue(n)            M_tduGetSetParam_ulValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_uwValue(n)            M_tduGetSetParam_uwValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_xMaskValue(n)         M_tduGetSetParam_xMaskValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_xValue(n)             M_tduGetSetParam_xValue(M_GetSetParam_Param(n))
+#define M_IsVectorType(p_stParam)                   (M_GetSetParam_Type((p_stParam))==E_vt_Vector)
+#define M_ReturnParam_lValue(n) \
+  (  \
+    (M_GetSetParam_Type(n)==E_vt_Float) \
+    ? ( MTH_M_xRealToLong(M_GetSetParam_xValue(n)) ) \
+	: ( M_GetSetParam_lValue(n) ) \
+  )
 #define M_ReturnParam_xValue(n) \
   (  \
     (M_GetSetParam_Type(n)==E_vt_Float) \
@@ -176,16 +200,19 @@ union tduGetSetParamForNode_ {
 #define M_tduGetSetParam_cValue(n)				((n)->cValue)
 #define M_tduGetSetParam_hGameMaterial(n)      ((n)->hGameMaterial)
 #define M_tduGetSetParam_hGraph(n)				((n)->hGraph)
+#define M_tduGetSetParam_hObjectTable(n)		   ((n)->hObjectTable)
 #define M_tduGetSetParam_hSuperObject(n)		   ((n)->hSuperObject)
 #define M_tduGetSetParam_hText(n)              ((n)->hText)
 #define M_tduGetSetParam_hWayPoint(n)			     ((n)->m_hWayPoint)
 #define M_tduGetSetParam_lValue(n)				     ((n)->lValue)
 #define M_tduGetSetParam_p_stEngObjValue(n)		 ((n)->p_stEngObjValue)
 #define M_tduGetSetParam_stVectorValue(n)		   ((n)->stVectorValue)
+#define M_tduGetSetParam_szString(n)			     ((n)->szString)
 #define M_tduGetSetParam_ubf32Caps(n)			((n)->ulValue)
 #define M_tduGetSetParam_ucValue(n)				((n)->ucValue)
 #define M_tduGetSetParam_ulValue(n)				     ((n)->ulValue)
 #define M_tduGetSetParam_uwValue(n)				((n)->uwValue)
+#define M_tduGetSetParam_xMaskValue(n)    ((n)->xMask)
 #define M_tduGetSetParam_xValue(n)				     ((n)->xValue)
 #define RGBA_Alpha(n) (RGBA_Component(n).Alpha)
 #define RGBA_Blue(n)  (RGBA_Component(n).Blue)

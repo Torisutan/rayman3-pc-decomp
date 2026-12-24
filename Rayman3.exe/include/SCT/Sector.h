@@ -10,7 +10,6 @@
 #include "COL/CollGO.h"
 #include "COL/CollObj.h"
 #include "COL/OctreeGO.h"
-#include "GAM/Actions/Brain.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/Dynam.h"
 #include "GAM/Actions/MSSound.h"
@@ -46,6 +45,7 @@
 #include "GLI/Specif/light_st.h"
 #include "GLI/Specif/mater_st.h"
 
+struct AI_tdstMind_;
 struct CINE_tdstChannelLink_;
 struct COL_tdstBoundingSphere_;
 struct COL_tdstCollideObject_;
@@ -53,12 +53,12 @@ struct GEO_tdstGeometricObject_;
 struct GLI_tdstLight_;
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
+struct GMT_tdstGameMaterial_;
 struct IPO_tdstInstanciatedPhysicalObject_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 struct PO_tdstPhysicalObject_;
 struct tdstAnim3d_;
-struct tdstBrain_;
 struct tdstCineinfo_;
 struct tdstCollSet_;
 struct tdstComport_;
@@ -436,6 +436,13 @@ struct tdstAChannel_ {
     unsigned char bControlledChannel;
     unsigned char bLipsChannel;
     unsigned char bActiveChannel;
+};
+
+struct tdstBrain_ {
+    struct AI_tdstMind_* p_stMind;
+    struct GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial;
+    unsigned char bWarnMechanicsFlag;
+    unsigned char bActiveDuringTransition;
 };
 
 struct tdstCollideZdxList_ {

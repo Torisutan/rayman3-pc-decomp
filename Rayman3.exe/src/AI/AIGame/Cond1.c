@@ -124,6 +124,90 @@ struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stCheckCapabilities(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+{
+	enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
+  struct tdstGetSetParam_ stParam;
+
+  unsigned long ubf32CapabilityToTest = 0;
+  unsigned long  ubf32BitOfCapability = 0;
+  unsigned char ucBitNumber;
+  struct tdstEngineObject_ * hEngineObj;
+
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+  *p_lValue = FALSE;
+
+  switch(eCondId)
+  {
+    case eCond_HasTheCapability:
+    case eCond_HasOneOfTheCapabilities:
+    {
+		  M_EvalNextParameter(&stParam);
+			ubf32CapabilityToTest = M_GetSetParam_CapsValue(&stParam);
+
+		  M_EvalNextParameter(&stParam);
+			ubf32BitOfCapability = M_GetSetParam_CapsValue(&stParam);
+      break;
+    }
+    case eCond_HasTheCapabilityNumber:
+    {
+		  M_EvalNextParameter(&stParam);
+			ubf32CapabilityToTest = M_GetSetParam_CapsValue(&stParam);
+
+		  M_EvalNextParameter(&stParam);
+      ucBitNumber = (unsigned char) M_GetSetParam_lValue(&stParam);
+
+      if (ucBitNumber >= 32)
+      {
+        return(p_stTree);
+		break;
+      }
+      ubf32BitOfCapability = 1<<ucBitNumber;
+      break;
+    }
+    case eCond_PersoHasTheCapability:
+    case eCond_PersoHasOneOfTheCapabilities:
+    {
+
+      hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+      ubf32CapabilityToTest = fn_ulGetCapabilities(hEngineObj);
+
+		  M_EvalNextParameter(&stParam);
+			ubf32BitOfCapability = M_GetSetParam_CapsValue(&stParam);
+      break;
+    }
+    case eCond_PersoHasTheCapabilityNumber:
+    {
+
+      hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+      ubf32CapabilityToTest = fn_ulGetCapabilities(hEngineObj);
+
+		  M_EvalNextParameter(&stParam);
+      ucBitNumber = (unsigned char) M_GetSetParam_lValue(&stParam);
+
+      if (ucBitNumber >= 32)
+      {
+        return(p_stTree);
+		break;
+      }
+      ubf32BitOfCapability = 1<<ucBitNumber;
+      break;
+    }
+	default:
+	  break;
+  }
+
+  if ( (eCondId == eCond_HasOneOfTheCapabilities) || (eCondId == eCond_PersoHasOneOfTheCapabilities) )
+    *p_lValue = ((ubf32CapabilityToTest & ubf32BitOfCapability) != 0);
+  else
+    *p_lValue = ((ubf32CapabilityToTest & ubf32BitOfCapability) == ubf32BitOfCapability);
+
+	return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stIsPersoActive(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     struct tdstGetSetParam_ stParam;

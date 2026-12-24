@@ -80,6 +80,18 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
 }
 
+void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
+{
+	if (mp->bInUse == FALSE)
+	{
+		return;
+	}
+
+	memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
+
+	mp->bInUse = FALSE;
+}
+
 ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;

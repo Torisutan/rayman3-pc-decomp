@@ -1,7 +1,7 @@
 #include <stddef.h>
-#include "AI.h"
-#include "MTH.h"
 #include "ERM.h"
+#include "MTH.h"
+#include "AI.h"
 #include "GLI/Specif/mater_st.h"
 #include "SCT.h"
 #include "GAM.h"

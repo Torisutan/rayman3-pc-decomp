@@ -12,6 +12,8 @@
 #define MTH_C_Inv2              (float)  0.5
 #define MTH_C_InvSqrt3          (float)  5.773502691896259E-1
 #define MTH_C_Minus2            (float) -2.0
+#define MTH_C_MinusInv2         (float) -0.5
+#define MTH_C_PiBy180           (float)  1.745329251994329E-2
 #define MTH_C_PiBy4             (float)  7.853981633974482E-1
 #define MTH_M_bEqualWithEpsilon( A, B, EPS)                     \
                 (MTH_M_bLess( MTH_M_xAbs((A)-(B)), (EPS) ))
@@ -28,6 +30,8 @@
 #define MTH_M_bLessZero(x) (MTH_M_bLessZeroAsm(x))
 #define MTH_M_xCos( X )                                \
                 (float) cos((double) (X) )
+#define MTH_M_xDegToRad( X )            \
+                (float) ( ( X ) *( MTH_C_PiBy180 ) )
 #define MTH_M_xDiv MTH_M_xDivOpt
 #define MTH_M_xInv(A) (  MTH_C_ONE / (A) )
 #define MTH_M_xInvSqrt( A ) (  MTH_C_ONE / MTH_M_xSqrt( A ) )
@@ -47,5 +51,11 @@
 #define MTH_M_xSqrAddSqrAddSqr(a, b, c)                         \
                 (MTH_M_xSqr(a) + MTH_M_xSqr(b) + MTH_M_xSqr(c))
 #define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
+#define MTH_M_xTan( X )                                \
+                (float) tan((double) (X) )
+#define MTH_M_xTrinomeDelta( a, b, c)                                   \
+     ( MTH_M_xSub ( MTH_M_xSqr ( (b) ),                                 \
+                    MTH_M_xMul ( MTH_C_4, MTH_M_xMul ( (a), (c) ) ) )   \
+     )
 
 #endif

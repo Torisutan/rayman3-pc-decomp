@@ -26,16 +26,30 @@
 #include "PCS.h"
 #include "SND.h"
 
-typedef struct tdstMSSound_* MS_tdxHandleToMSSound;
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         {																		   \
+			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
+			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
+         }
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
 
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
+
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
 	__asm
@@ -58,7 +72,6 @@ INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
-typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 static __inline
 unsigned char fn_uc3dDataGetBrainComputationFrequency(struct tdst3dData_* h_3dData)
 {
@@ -116,6 +129,49 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lAlpha);
     *((char*)&p_stValue->uDummy.uParam.ColorValue.Color + 3) = (char)lAlpha;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stCode4VitessePadAnalogique(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+
+    switch (eFuncId)
+    {
+    case eFunc_VitessePadAnalogique:
+        {
+            long                  lSpeedFromIA;
+            MTH_tdxReal           xXvalue, xYvalue, xSpeedX, xSpeedY;
+            struct MTH3D_tdstVector_      stSpeedVector;
+
+            M_EvalNextParameter(p_stValue);
+            xYvalue = MTH_M_xNeg( M_ReturnParam_xValue(p_stValue) );
+
+            M_EvalNextParameter(p_stValue);
+            xXvalue = MTH_M_xNeg( M_ReturnParam_xValue(p_stValue) );
+
+            M_EvalNextParameter(p_stValue);
+            lSpeedFromIA = M_ReturnParam_lValue(p_stValue);
+
+            xSpeedX = MTH_M_xMul( lSpeedFromIA, MTH_M_xDiv( xXvalue, 100 ) );
+
+            xSpeedY = MTH_M_xMul( lSpeedFromIA, MTH_M_xDiv( xYvalue, 100 ) );
+
+            MTH3D_M_vNullVector( &stSpeedVector );
+            MTH3D_M_vSetXofVector( &stSpeedVector, xSpeedX );
+            MTH3D_M_vSetZofVector( &stSpeedVector, xSpeedY );
+            MTH3D_M_vNormalizeVector( &stSpeedVector, &stSpeedVector );
+            MTH3D_M_vMulScalarVector( &stSpeedVector, lSpeedFromIA, &stSpeedVector );
+
+            M_Full_GetSetParam_p_stVertex( p_stValue, &stSpeedVector );
+        }
+        return p_stTree;
+
+    default:
+        break;
+    }
+    return(p_stTree);
 }
 
 unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
@@ -452,6 +508,68 @@ struct tdstNodeInterpret_* fn_p_stGlobalToLocal(struct HIE_tdstSuperObject_* p_S
     MAT_fn_vInvertRotation(&stInvertRotation, hNewSuperObjPerso->hGlobalMatrix);
     MAT_fn_vApplyOnVector(&p_stValue->uDummy.uParam.stVectorValue, &stInvertRotation, &p_stValue->uDummy.uParam.stVectorValue);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stRealFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+
+	MTH_tdxReal xValue1, xValue2, xCoeff, xResult, xTmp;
+	int iNbFrames;
+
+	M_EvalNextParameter(p_stValue);
+	xValue1 = M_ReturnParam_xValue (p_stValue);
+
+	M_EvalNextParameter(p_stValue);
+	xCoeff = M_ReturnParam_xValue (p_stValue);
+
+	M_EvalNextParameter(p_stValue);
+	xValue2 = M_ReturnParam_xValue (p_stValue);
+
+	iNbFrames = MTH_M_xRealToLong(
+		MTH_M_xAdd(
+			MTH_M_xDiv(
+				MTH_M_xLongToReal(M_ulGetUsefulDeltaTimeInMilliSeconds(g_stEngineStructure.stEngineTimer)),
+				MTH_M_xMul(M_xGetFrameLength(g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))
+		),
+			MTH_C_Inv2
+		)
+	);
+
+	switch ( iNbFrames )
+	{
+	case 1:
+		xResult = xCoeff;
+		break;
+
+	case 2:
+		xResult = MTH_M_xMul(xCoeff, xCoeff);
+		break;
+
+	case 3:
+		xResult = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
+		break;
+
+	case 4:
+		xTmp = MTH_M_xMul(xCoeff, xCoeff);
+		xResult = MTH_M_xMul(xTmp, xTmp);
+		break;
+
+	case 5:
+		xTmp = MTH_M_xMul(xCoeff, xCoeff);
+		xResult = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xCoeff);
+		break;
+
+	default:
+		xTmp = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
+		xResult = MTH_M_xMul(xTmp, xTmp);
+	}
+
+	xValue1 = MTH_M_xSub ( xValue1, xValue2 );
+	xResult = MTH_M_xMul ( xValue1,xResult );
+	xResult = MTH_M_xAdd ( xResult, xValue2 );
+	M_Full_GetSetParam_Float ( p_stValue, xResult );
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stHitPointsAndHitPointsMaxFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

@@ -3,6 +3,7 @@
 
 struct HIE_tdstSuperObject_;
 struct tdstEngineObject_;
+struct tdstGraphChainedListNode_;
 
 enum GAM_eLoadingMode {
     GAM_eFixLoading = 0,
@@ -19,7 +20,7 @@ extern unsigned char g_bLoadingIsFinished;
 extern unsigned char g_bTransitionInProgress;
 extern unsigned char g_bTransitionIsRunning;
 extern int g_lTransitionBloc;
-extern int g_p_stCurrentGraphNode;
+extern struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
 extern int g_xTransitionSector;
 extern unsigned char ucCurrentNormalMemoryBlockBeforePlayingOneTrame;
 extern unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;

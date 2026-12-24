@@ -17,7 +17,6 @@
 #include "SPO.h"
 
 #define TFMT_C_xZero                  (0.0f)
-typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 struct tdstDefaultValuesForCharacter_ {
     float m_xCharWidth;

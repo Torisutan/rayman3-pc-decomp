@@ -13,7 +13,6 @@ void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObjec
 void fn_v_TranslateMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct MTH3D_tdstVector_* _p_stVector);
 
 void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stTranslation);
-typedef struct tdstDynam_* MS_tdxHandleToDynam;
 static __inline
 void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {

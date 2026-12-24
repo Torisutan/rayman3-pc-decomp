@@ -10,6 +10,8 @@
 
 #include "TMP.h"
 
+struct tdstMorphChannelList_ *fn_p_stCreateMorphListElement(void);
+
 __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;
@@ -156,6 +158,85 @@ void fn_vInitMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn** 
     }
 }
 
+void __cdecl fn_vFreeMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * *p_hMorphList)
+{
+    if (*p_hMorphList == NULL) return;
+
+    while (LST2_M_DynamicGetNumberOfElements(*p_hMorphList) > 0)
+    {
+
+        struct tdstMorphChannelList_ *p_hMorphElt = LST2_M_DynamicGetFirstElement(*p_hMorphList);
+
+        LST2_M_DynamicIsolate(p_hMorphElt);
+
+        fn_vFreeMorphListElement(p_hMorphElt);
+    }
+    TMP_M_Free(*p_hMorphList);
+    *p_hMorphList = NULL;
+}
+
+void __cdecl fn_vPutMorphElementInChannel(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList)
+{
+    struct tdstMorphChannelList_ *p_stMorph, *p_stMorph2;
+    unsigned short uwIndex, uwNumOfElts;
+
+    if (!hMorphList) return;
+
+    uwNumOfElts = (unsigned short)LST2_M_DynamicGetNumberOfElements(hMorphList);
+    LST2_M_DynamicForEachElementOf(hMorphList, p_stMorph2, uwIndex)
+    {
+        if (p_stMorph2->uwChannelNumber == uwChannel)
+
+        {	p_stMorph2->MorphListIndex = IndexOfMorphList;
+        break;
+        }
+        if (p_stMorph2->uwChannelNumber > uwChannel)
+
+        {	break;
+        }
+    }
+    if (!p_stMorph2)
+
+    {
+        p_stMorph = fn_p_stCreateMorphListElement();
+        p_stMorph->uwChannelNumber = uwChannel;
+        p_stMorph->MorphListIndex = IndexOfMorphList;
+        LST2_M_DynamicAddTail(hMorphList, p_stMorph);
+    }
+    else
+    {
+        if (p_stMorph2->uwChannelNumber != uwChannel)
+
+        {
+            p_stMorph = fn_p_stCreateMorphListElement();
+            p_stMorph->uwChannelNumber = uwChannel;
+            p_stMorph->MorphListIndex = IndexOfMorphList;
+            LST2_M_DynamicInsertBetween(p_stMorph, LST2_M_DynamicGetPrevElement(p_stMorph2), p_stMorph2);
+        }
+    }
+
+    (void)uwNumOfElts;
+}
+
+void __cdecl fn_vRemoveChannelFromMorphList(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * hMorphList, unsigned short uwChannel)
+{
+    struct tdstMorphChannelList_ *p_stMorph, *p_stMorph_Next;
+    unsigned short uwIndex;
+
+    if (!hMorphList) return;
+
+    LST2_M_DynamicForEachMovingElementOf(hMorphList, p_stMorph, p_stMorph_Next, uwIndex)
+    {
+        if (p_stMorph->uwChannelNumber == uwChannel)
+        {
+            if (!LST2_M_DynamicGetNumberOfElements(hMorphList))  break;
+            LST2_M_DynamicIsolate(p_stMorph);
+            fn_vFreeMorphListElement(p_stMorph);
+            break;
+        }
+    }
+}
+
 ACP_tdxIndex fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;
@@ -173,6 +254,12 @@ ACP_tdxIndex fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElem
         }
     }
     return -1;
+}
+
+struct PO_tdstPhysicalObject_* __cdecl fn_hGetMorphedObjectInChannel(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * hMorphList, unsigned short uwChannel)
+{
+    ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
+    return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;
 }
 
 void fn_vSetCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int _ubf32Capabilities)

@@ -1,6 +1,7 @@
 #ifndef __SPO_HIESPOBJ_H__
 #define __SPO_HIESPOBJ_H__
 
+#include "AI/AIGame/ConvFild.h"
 #include "MAT/matspscl.h"
 #include "SCT/Sector.h"
 #include "SPO/HieConst.h"
@@ -35,7 +36,7 @@ void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char 
 struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void);
 void HIE_fn_vApplyFunctionOnHierarchy(struct HIE_tdstSuperObject_* _hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_*));
 void HIE_fn_vInitPS2MatStack(void);
-int HIE_fn_vRecUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO);
+void HIE_fn_vRecUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO);
 void HIE_fn_vStartPS2MatStack(void);
 void HIE_fn_vUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO);
 void MAT_M_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);

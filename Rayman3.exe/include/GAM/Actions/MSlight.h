@@ -64,4 +64,6 @@ void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, long lTypeOfLight
 void fn_vUpdateLight(struct HIE_tdstSuperObject_* hSupObject);
 float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 
+typedef struct tdstMSLight_ *MS_tdxHandleToMSLight;
+
 #endif

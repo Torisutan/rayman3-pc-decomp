@@ -6,7 +6,51 @@
 #include "PLD.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 
+#include "ago.h"
+#include "ERM.h"
+#include "GEO.h"
+#include "SPO.h"
+
+int FUN_004012e0(void);
+void FUN_004693f0(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_0047a6e0(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent);
+void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00494a30(void);
+void GLI_RefreshUiSurfaceUnsynchronized(void);
+
+
 void GLI_vRemoveScissors(void);
+
+void fn_vDisplayFix(unsigned char _ucVPIndex)
+{
+    int bWriteEnabled;
+
+    if (FUN_004012e0())
+    {
+        if (g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette)
+            GLI_RefreshUiSurfaceUnsynchronized();
+        FUN_00494a30();
+        GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], 0.0f);
+        if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], &bWriteEnabled))
+        {
+            M_GameFatalError(E_uwGameCantWriteToViewPort);
+        }
+        HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], g_stEngineStructure.ulDisplayMode);
+        if (g_bCinemascopeOn)
+            FUN_0047a6e0(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], g_a2_ulPos[1], g_a2_ulSize[1]);
+        AGO_vDisplayGAUGES(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        AGO_fn_vDisplayBitmaps(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        if (g_InGameMenu2DActivated)
+            FUN_004693f0(&g_stEngineStructure.a_stViewportAttr[_ucVPIndex]);
+        FUN_00493250(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex]))
+        {
+            M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
+        }
+        FUN_0047b600(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+    }
+}
 
 void fn_vAskToDisplayVignette(char *_szName)
 {

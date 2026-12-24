@@ -19,9 +19,10 @@
 #include "AI/AIGame/Specif/AITools.h"
 
 #define ACTIVE_EDITOR
-void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 
-typedef struct tdstBrain_* MS_tdxHandleToBrain;
+void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
+
 static __inline
 struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_* h_Brain)
 {
@@ -119,6 +120,43 @@ struct tdstNodeInterpret_ *fn_p_stDotOperator(struct HIE_tdstSuperObject_* p_Sup
     return(p_stTree);
 }
 
+void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+{
+   if (fn_ucGetFieldValue(eFieldId, hSuperObjPerso, p_stValue) == C_INVALID_GET)
+   {
+	  M_AIFatalError(E_uwAIFatalInvalidAccessToField);
+   }
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stVectorDotOperator(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeOperatorId_ eOperatorId=M_eOperatorIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter(p_stValue);
+    if (M_IsVectorType(p_stValue))
+	{
+    	struct MTH3D_tdstVector_ *p_stVector=&M_GetSetParam_stVertexValue(p_stValue);
+
+		switch(eOperatorId)
+		{
+			case eOperator_GetVectorX:
+				M_Full_GetSetParam_Float(p_stValue,MTH3D_M_xGetXofVector(p_stVector) );
+				return(p_stTree);
+
+			case eOperator_GetVectorY:
+				M_Full_GetSetParam_Float(p_stValue,MTH3D_M_xGetYofVector(p_stVector) );
+				return(p_stTree);
+
+			case eOperator_GetVectorZ:
+				M_Full_GetSetParam_Float(p_stValue,MTH3D_M_xGetZofVector(p_stVector) );
+				return(p_stTree);
+		default:
+		  break;
+		}
+	}
+    return(p_stTree);
+}
+
 void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
                                    struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
 {
@@ -154,6 +192,14 @@ void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *
 
 	fn_vOperatorSetField(eFieldId,hSuperObjPerso,p_stValue);
   }
+}
+
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue)
+{
+   if (fn_ucSetFieldValue(eFieldId, hSuperObjPerso, p_stValue) == C_INVALID_SET)
+   {
+	  M_AIFatalError(E_uwAIFatalInvalidAccessToField);
+   }
 }
 
 void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal)
@@ -203,6 +249,17 @@ void fn_vGetUltraOperatorPerso(unsigned char bYouHaveRightToUseThisFunction, str
     }
     else
         *hNewSuperObjPerso = hCurrentSuperObjPerso;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stUltraOperator(struct HIE_tdstSuperObject_ *hCurrentSuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	struct HIE_tdstSuperObject_ *hNewCurrentSuperObjPerso;
+
+    p_stTree=fn_p_stOperatorGetPerso(hCurrentSuperObjPerso,p_stTree,&hNewCurrentSuperObjPerso);
+
+	fn_vSetUltraOperatorPerso(hCurrentSuperObjPerso,hNewCurrentSuperObjPerso);
+	M_EvalOneParameter(hCurrentSuperObjPerso,p_stTree,p_stTree,p_stValue);
+   	return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stModelCastOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
