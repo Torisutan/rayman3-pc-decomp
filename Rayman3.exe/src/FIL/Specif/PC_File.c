@@ -12,47 +12,11 @@ struct FIL_tdstPixel_
     union { unsigned long ulValue; float fValue; } a4_uComponent[4];
 };
 
-#define FIL_PATH_BUFFER(i) (FIL_g_aaszPathRegistry[i])
-#define FIL_PATH_BUFFER_SIZE  0x104
-#define FIL_PC_M_ulGetTempPath(ulSize, szOut) GetTempPathA((ulSize), (szOut))
-#define FIL_PATH_BUFFER_COUNT 11
-char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
-
 void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
 
 #define _S_IREAD        0000400
 
 void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
-
-char *__cdecl fn_szGetEngineDLLPath(void)
-{
-    return FIL_PATH_BUFFER(1);
-}
-
-char *FUN_0055a930(void)
-{
-    static char szDefaultSaveDir[260];
-    static char szSaveDir[260];
-    char szIniFile[260];
-
-    if (szDefaultSaveDir[0] == 0)
-        strcpy(szDefaultSaveDir, "SaveGame");
-    GetWindowsDirectory(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileString("Rayman Arena", "SaveDir", szDefaultSaveDir, szSaveDir, sizeof(szSaveDir), szIniFile);
-    return szSaveDir;
-}
-
-void fn_vComputeTempDataPath(void)
-{
-    char  *szTemp = FIL_PATH_BUFFER(10);
-    size_t ulLen;
-
-    FIL_PC_M_ulGetTempPath(FIL_PATH_BUFFER_SIZE, szTemp);
-
-    if (szTemp[strlen(szTemp) - 1] == '\\' || szTemp[strlen(szTemp) - 1] == '/')
-        szTemp[strlen(szTemp) - 1] = '\0';
-}
 
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib)
 {

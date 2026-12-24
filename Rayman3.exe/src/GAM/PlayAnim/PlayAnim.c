@@ -227,6 +227,11 @@ __inline void PLA_fn_vAllocTempVertices(struct GEO_tdstGeometricObject_* p_stGeo
     }
 }
 
+void FUN_004545c0(void)
+{
+    memset(PLA_g_a_wStateOfSupObjHeap, 0, sizeof(PLA_g_a_wStateOfSupObjHeap));
+}
+
 float FUN_004545e0(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tdstSuperObject_* p_stSuperObject2)
 {
     struct MTH3D_tdstVector_* p_stPosition;

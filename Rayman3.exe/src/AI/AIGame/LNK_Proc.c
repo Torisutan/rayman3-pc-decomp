@@ -138,6 +138,7 @@ struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
 
 void fn_StateConstructor(struct LinkActorType_* p_link);
+void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
 void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);
 void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k);
@@ -598,6 +599,23 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
+void FUN_00401100(struct LinkActorType_* p_link)
+{
+    switch (p_link->State)
+    {
+    case LS_CheckCollision:
+        break;
+    case LS_Launch:
+        break;
+    case LS_Unlaunch:
+        break;
+    case LS_Destroying:
+        break;
+    case LS_Sleep:
+        break;
+    }
+}
+
 void fn_StateConstructor(struct LinkActorType_* p_link)
 {
     float xTemp;
@@ -645,6 +663,14 @@ void fn_StateConstructor(struct LinkActorType_* p_link)
         p_link->p_LinkSPO = 0;
         break;
     }
+}
+
+void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit)
+{
+    if (bInit)
+        FUN_00401100(p_link);
+    p_link->State = eState;
+    fn_StateConstructor(p_link);
 }
 
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)

@@ -5,6 +5,8 @@
 #include "MEC.h"
 #include "SCT.h"
 
+#include "GAM.h"
+
 struct DNM_stReport *fn_pstGetDNMReport(struct HIE_tdstSuperObject_ *p_SuperObjPerso);
 
 struct tdstNodeInterpret_* fn_p_GetCollidedSPO(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -44,6 +46,13 @@ struct tdstNodeInterpret_* fn_p_GetCollidedSPO(struct HIE_tdstSuperObject_* p_Su
     M_GetSetParam_lValue(p_stValue) = p_CollidedSPO;
     M_GetSetParam_Type(p_stValue) = E_vt_SuperObject;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl FUN_004d8ca0(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue,(long)g_stEngineStructure.ucNbLanguages);
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stGetCurrentFrame(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

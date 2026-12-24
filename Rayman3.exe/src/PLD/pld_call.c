@@ -187,6 +187,20 @@ void FUN_0049b980(unsigned long *p_ulValue, unsigned long ulAlign)
         *p_ulValue = *p_ulValue - *p_ulValue % ulAlign + ulAlign;
 }
 
+#pragma optimize("", off)
+char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
+{
+    char *szFile;
+
+    szFile = PLD_szLocationFromAreaId(_eAreaId, _szAreaName);
+    if (_eAreaId == E_FixArea)
+        strcpy(szLastFixLoaded, szFile);
+    else if (_eAreaId == E_TransitionArea)
+        _eAreaId = fn_lGetTransitionBloc() == 2 ? E_TransitionAreaOdd : E_TransitionAreaEven;
+    return MNC_fn_pcLoadArea(szFile, _eAreaId);
+}
+#pragma optimize("", on)
+
 char *FUN_0049baa0(unsigned char ucId)
 {
     sprintf(DAT_006152F8, "%d", ucId);

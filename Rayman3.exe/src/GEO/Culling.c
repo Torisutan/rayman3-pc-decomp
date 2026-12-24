@@ -7,6 +7,8 @@
 #include "GLI.h"
 #include "IPT.h"
 
+extern struct GLI_tdstMaterial_ *DAT_0083bf04;
+
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
@@ -29,6 +31,11 @@ __inline unsigned char MAT_M_bTransformHasScale(struct MAT_tdstTransformation_* 
     return _hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom
         || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom
         || _hTransform->eType == MAT_eTransform_ComplexRotationScale;
+}
+
+void FUN_004fb4a0(void)
+{
+    GLI_xCreateMaterial(&DAT_0083bf04);
 }
 
 void GEO_xInitGEOError(void)

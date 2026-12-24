@@ -39,3 +39,11 @@ void VID_fn_vPlayVideoIfAskedAfterLevel(void)
         VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 0;
     }
 }
+
+void FUN_00442de0(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
+{
+    VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt = bCanBeInterrupt;
+    VID_g_stGeneralVideos.stNextVideoToPlay.bLoop = bLoop;
+    VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 0;
+    VIDSPE_fn_vPlayVideoNow(p_szFileName, bStopSound, lVolume);
+}

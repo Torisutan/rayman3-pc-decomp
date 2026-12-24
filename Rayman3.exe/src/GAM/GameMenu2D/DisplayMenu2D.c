@@ -13,6 +13,18 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 
+extern ACP_tdxHandleOfMaterial DAT_005e696c;
+extern ACP_tdxHandleOfMaterial DAT_005e6970;
+extern int DAT_007a77e0;
+extern int DAT_007a77e4;
+extern int DAT_007a77e8;
+extern char DAT_007a77ec[260];
+extern int DAT_007a78f0;
+int FUN_00464db0(char *szName, int iIndex);
+void FUN_004717b0(char *szName, ACP_tdxHandleOfMaterial *p_hMaterial);
+int FUN_00464e40(char *szName, int iIndex);
+void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial);
+
 struct {
     unsigned int Reserved_Key;
     unsigned int Reserved_Key2;
@@ -554,4 +566,64 @@ void fn_vChangeCurrentSelectedChar(void)
 unsigned int fn_uiOpenStream(char* szFilename)
 {
     return fs_uiOpen__Q24usnd11CPS2FileMgrFPCc13_ERamLocation(szFilename, 0);
+}
+
+void FUN_00468260(void)
+{
+    ACP_tdxHandleOfMaterial hMaterial;
+
+    if (DAT_007a77e4 == 0 && DAT_007a77e8 == 0)
+    {
+        if (FUN_00464db0(DAT_007a77ec, 0) == -1)
+            return;
+        hMaterial = DAT_005e6970;
+        DAT_005e6970 = DAT_005e696c;
+        DAT_005e696c = hMaterial;
+        FUN_004717b0(DAT_007a77ec, &DAT_005e696c);
+        DAT_007a77e0 = 0;
+    }
+    else
+    {
+        DAT_007a78f0--;
+        if (DAT_007a78f0 != 0)
+            return;
+        FUN_00464db0(DAT_007a77ec, 0);
+        DAT_007a77e4 = 0;
+    }
+    DAT_007a77e8 = 1;
+    DAT_007a78f0--;
+}
+
+void FUN_00468300(void)
+{
+    if (DAT_007a77e4 == 0 && DAT_007a77e8 == 0)
+    {
+        if (FUN_00464e40(DAT_007a77ec, 0) == -1)
+            return;
+        FUN_004717b0(DAT_007a77ec, &DAT_005e6970);
+    }
+    else
+    {
+        DAT_007a78f0++;
+        if (DAT_007a78f0 != 0)
+            return;
+        FUN_00464e40(DAT_007a77ec, 0);
+        DAT_007a77e8 = 0;
+    }
+    DAT_007a77e4 = 1;
+    DAT_007a78f0++;
+}
+
+void FUN_00468580(void)
+{
+    if (DAT_005e696c != NULL)
+    {
+        FUN_00471770(DAT_005e696c);
+        DAT_005e696c = NULL;
+    }
+    if (DAT_005e6970 != NULL)
+    {
+        FUN_00471770(DAT_005e6970);
+        DAT_005e6970 = NULL;
+    }
 }

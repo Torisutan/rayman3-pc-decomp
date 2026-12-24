@@ -253,6 +253,11 @@ void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1,
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
+void GAM_fn_vCreateGameDeviceAndViewPorts(void)
+{
+    FUN_0044ea30();
+}
+
 void FUN_0044f430(unsigned char _ucIndex)
 {
     struct GLI_tdstCamera_ *p_stCam;

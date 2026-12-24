@@ -6,6 +6,8 @@
 #include "RM3.h"
 
 void FUN_00441e70(void);
+
+void FUN_00441e70(void);
 struct tdstVideoQuality_
 {
 	unsigned char ucBPP;
@@ -34,6 +36,35 @@ struct BINK_
 	unsigned long Frames;
 	unsigned long FrameNum;
 };
+
+void FUN_00441e70(void)
+{
+    char szFileName[MAX_PATH];
+
+    GetWindowsDirectoryA(szFileName, MAX_PATH);
+    strcat(szFileName, "/UbiSoft/Ubi.ini");
+    g_stVideoQuality.ucWantedQuality = GetPrivateProfileIntA("Rayman Arena", "Video_WantedQuality", 0, szFileName);
+    g_stVideoQuality.ucRealQuality = GetPrivateProfileIntA("Rayman Arena", "Video_RealQuality", 0, szFileName);
+    g_stVideoQuality.ucBPP = GetPrivateProfileIntA("Rayman Arena", "Video_BPP", 32, szFileName);
+    g_stVideoQuality.bAutoAdjustQuality = GetPrivateProfileIntA("Rayman Arena", "Video_AutoAdjustQuality", 1, szFileName);
+}
+
+void FUN_00441f30(void)
+{
+    char szFileName[MAX_PATH];
+    char szValue[256];
+
+    GetWindowsDirectoryA(szFileName, MAX_PATH);
+    strcat(szFileName, "/UbiSoft/Ubi.ini");
+    sprintf(szValue, "%d", g_stVideoQuality.ucWantedQuality);
+    WritePrivateProfileStringA("Rayman Arena", "Video_WantedQuality", szValue, szFileName);
+    sprintf(szValue, "%d", g_stVideoQuality.ucRealQuality);
+    WritePrivateProfileStringA("Rayman Arena", "Video_RealQuality", szValue, szFileName);
+    sprintf(szValue, "%d", g_stVideoQuality.ucBPP);
+    WritePrivateProfileStringA("Rayman Arena", "Video_BPP", szValue, szFileName);
+    sprintf(szValue, "%d", g_stVideoQuality.bAutoAdjustQuality);
+    WritePrivateProfileStringA("Rayman Arena", "Video_AutoAdjustQuality", szValue, szFileName);
+}
 
 void FUN_00442070(void)
 {

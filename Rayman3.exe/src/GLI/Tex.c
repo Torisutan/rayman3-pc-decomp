@@ -48,7 +48,7 @@ long g_lTextureMode = 6;
 void FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_tdstTexture_ *p_stTexture);
 struct GLI_tdstTexture_ *FUN_00486300(struct GLI_tdstMaterial_ *hMaterial, long lIndex);
 void FUN_0045dc00(void *p_vBlock);
-void MNC_fn_vDefaultDeallocator(void *p_vBlock);
+void GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
 void GLI_fn_vUnallocAllTextures(void);
 extern IDirect3DSurface8 *DAT_005f5e34;
@@ -384,7 +384,7 @@ void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial)
         }
         FUN_0045dc00(p_stTexture);
     }
-    MNC_fn_vDefaultDeallocator(hMaterial);
+    GLI_xDeleteMaterial(hMaterial);
 }
 
 BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)

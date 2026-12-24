@@ -2,6 +2,12 @@
 #include <stddef.h>
 #include "GAM.h"
 
+#include "ERM.h"
+
+void __cdecl VIG_fn_vFreeVignette(void);
+
+extern char g_szCDRomPath[];
+
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
@@ -20,8 +26,9 @@ struct FIL_tdstConcatFile_
 
     struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
 };
-extern struct FIL_tdstConcatFile_ DAT_00754eb0;
-void __cdecl FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_ *hConcatFile);
+static struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
+struct FIL_tdstConcatFile_* FIL_fn_vOpenConcatFile(char *p_szFilename);
+void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
 
 void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
 struct GLI_PC_stProgressUi
@@ -60,9 +67,33 @@ void __cdecl VIG_fn_vInitVignette(void)
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
+#pragma optimize("", off)
+void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
+{
+    char szPath[256];
+
+    FUN_00447860();
+    VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+    if (VIG_g_hConcatVignetteFile == NULL)
+    {
+        strcpy(szPath, p_szArchivePath);
+        sprintf(p_szArchivePath, "%s\\%s", g_szCDRomPath, szPath);
+        VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+        while (VIG_g_hConcatVignetteFile == NULL)
+        {
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                exit(-1);
+            VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+        }
+        strcpy(p_szArchivePath, szPath);
+    }
+    FUN_00447890();
+}
+#pragma optimize("", on)
+
 void FUN_004fa610(void)
 {
-    FIL_fn_vCloseConcatFile(&DAT_00754eb0);
+    FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
 }
 
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
@@ -114,6 +145,12 @@ void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
             }
         }
     }
+}
+
+void __cdecl VIG_fn_vLoadVignetteInStructure(char *p_szName)
+{
+    VIG_fn_vFreeVignette();
+    VIG_fn_vLoadBMPVignette(p_szName);
 }
 
 void __cdecl VIG_fn_vFreeVignette(void)

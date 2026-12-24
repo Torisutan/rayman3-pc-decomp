@@ -1,4 +1,7 @@
+#include <direct.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <string.h>
 #include "AI.h"
 #include "MAT.h"
 #include "MTH.h"
@@ -24,6 +27,22 @@
 #include "cdapfn.h"
 
 #include "SND.h"
+
+#include "DPT.h"
+
+extern char DAT_005d28b8[];
+void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
+void __cdecl VIG_fn_vCloseBigFileVignette(void);
+void __cdecl VIG_fn_vOpenBigFileVignette(char *path);
+void __cdecl fn_vSetEngineDLLPath(char *szDirectory);
+void __cdecl fn_vSetLevelsDataPath(char *szDirectory);
+void __cdecl fn_vSetOptionsDataPath(char *szDirectory);
+void __cdecl fn_vSetSaveGameDataPath(char *szDirectory);
+void __cdecl fn_vSetSoundDataPath(char *szDirectory);
+void __cdecl fn_vSetVignettesDataPath(char *szDirectory);
+void __cdecl fn_vSetWorldDataPath(char *szDirectory);
+
+long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 
 void __stdcall FUN_0043a5a0(void *);
 void SND_fn_iInitSound(void *);
@@ -209,6 +228,21 @@ unsigned char EngineIsFrozen(void)
     return g_stEngineStructure.bEngineFrozen;
 }
 
+void FUN_00443730(void)
+{
+    char szDirectory[260];
+    char szPath[260];
+
+    _getcwd(szDirectory, sizeof(szDirectory));
+    if (DAT_005d28b8[0])
+        SND_fn_bAddDataDirectory(DAT_005d28b8);
+    else
+        SND_fn_bAddDataDirectory(szDirectory);
+    sprintf(szPath, "%s%s\\World\\Sound", g_stDataPath.szGameData, "BIN");
+    strcat(szPath, "\\");
+    SND_fn_bAddDataDirectory(szPath);
+}
+
 void FUN_004437b0(void)
 {
     long a3_lSndInit[3];
@@ -218,6 +252,40 @@ void FUN_004437b0(void)
     SND_fn_iInitSound(a3_lSndInit);
     fn_vReinitEngineClock(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
+}
+
+void FUN_004437f0(void)
+{
+    char szPath[256];
+
+    fn_vSetEngineDLLPath("DLL");
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\World");
+    fn_vSetWorldDataPath(szPath);
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\World\\Levels");
+    fn_vSetLevelsDataPath(szPath);
+    FUN_00443730();
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\SaveGame");
+    fn_vSetSaveGameDataPath(szPath);
+    VIG_fn_vCloseBigFileVignette();
+    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445f20());
+    VIG_fn_vOpenBigFileVignette(szPath);
+    GLI_fn_vCloseBigFileTextures();
+    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445db0());
+    GLI_fn_vOpenBigFileTextures(szPath);
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\Vignette");
+    fn_vSetVignettesDataPath(szPath);
+    strcpy(szPath, "Videos");
+    FUN_0055a9e0(szPath);
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\Options");
+    fn_vSetOptionsDataPath(szPath);
+    strcpy(szPath, fn_szGetGameDataPath());
+    strcat(szPath, "\\World\\Sound");
+    fn_vSetSoundDataPath(szPath);
 }
 
 void FUN_00443a50(void)
@@ -236,6 +304,11 @@ void FUN_00443a50(void)
     g_stEngineStructure.ucNumberOfColumnsInMultiMode = 1;
     g_stEngineStructure.ucMiniScreenRatioInMultiMode = 0;
     memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
+}
+
+void FUN_00443af0(void)
+{
+    FUN_00442de0("Ubi.bik", 0, 0, 0, 0x4000);
 }
 
 void FUN_00443b10(void)
