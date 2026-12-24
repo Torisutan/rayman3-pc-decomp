@@ -12,6 +12,7 @@ struct CUUID
 {
     CUUID(void);
     CUUID(const CUUID &ro_Id);
+    CUUID(const char *cz_Id) { f_bSetIdFromString(cz_Id); }
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
     int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
     bool operator<(const CUUID &ro_Id) const
@@ -21,6 +22,8 @@ struct CUUID
         return m_uiHighWord < ro_Id.m_uiHighWord;
     }
     void f_vGenerate(void);
+
+    bool f_bSetIdFromString(const char *cz_Id);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
     void f_vWriteToFlow(CDestFlow &ro_Flow) const;
     unsigned int m_uiHighWord;
@@ -139,6 +142,7 @@ public:
     void f_vAddIdObj(CIdObj &ro_Obj);
     void f_vRemoveIdObj(CIdObj &ro_Obj);
     CIdObj *f_poGetIdObj(const CUUID &ro_Id);
+    unsigned int f_uiGetPendingReferences(CUUID *po_Ids, unsigned int uiNbMaxIds);
     CLookupElement &f_roFindOrCreateLUTElement(const CUUID &ro_Id);
     CLookupElement &f_roAddIdObjReference(const CUUID &ro_Id);
     void f_vRemoveElement(CLookupElement &ro_Element);

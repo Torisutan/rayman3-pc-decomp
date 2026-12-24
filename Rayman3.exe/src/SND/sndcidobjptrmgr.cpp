@@ -118,3 +118,25 @@ CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
         ro_Element.m_iNbReferences++;
     return ro_Element;
 }
+
+unsigned int usnd::CIdObjPtrMgr::f_uiGetPendingReferences(CUUID *po_Ids, unsigned int uiNbMaxIds)
+{
+    unsigned int          uiNbIds = 0;
+    tdoElements::iterator it;
+
+    for (it = m_oElements.begin(); it != m_oElements.end(); it++)
+    {
+        CLookupElement *po_Element = (*it).second.second;
+
+        if (po_Element->m_iNbReferences > 0 && !po_Element->m_poObj)
+        {
+            if (uiNbIds < uiNbMaxIds)
+            {
+                po_Ids[uiNbIds].m_uiHighWord = po_Element->m_oId.m_uiHighWord;
+                po_Ids[uiNbIds].m_uiLowWord = po_Element->m_oId.m_uiLowWord;
+            }
+            uiNbIds++;
+        }
+    }
+    return uiNbIds;
+}

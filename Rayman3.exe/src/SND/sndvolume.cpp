@@ -1,6 +1,14 @@
 #undef _DLL
 #include <stdio.h>
+#include <math.h>
 #include "SND/sndclink.hpp"
+#include "SND/sndclanguagemng.hpp"
+#include "SND/sndldbin.hpp"
+
+extern "C"
+{
+#include "GAM/STRUCTUR/Engmode.h"
+}
 
 extern float dB[128];
 
@@ -79,6 +87,20 @@ unsigned char FUN_00411f50(const char *sz_Name)
     if (b_Answer)
         ro_GlobVar.FUN_00411b20(sz_Name);
     return b_Answer;
+}
+
+unsigned int c_uiLanguages[6] = { 'en  ', 'fr  ', 'es  ', 'it  ', 'de  ' };
+
+unsigned char fn_bSetLanguage(void)
+{
+    unsigned char bRet = 0;
+
+    if (g_stEngineStructure.ucCurrentLanguage < 6)
+    {
+        usnd::CLanguageMng::fs_roGetInst().f_vSetCurrentLanguage(c_uiLanguages[g_stEngineStructure.ucCurrentLanguage]);
+        bRet = 1;
+    }
+    return bRet;
 }
 
 unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, int s32_Size)

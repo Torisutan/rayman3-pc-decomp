@@ -1,6 +1,37 @@
 #undef _DLL
 #include <string.h>
 #include "SND/sndclink.hpp"
+#include "SND/sndcidobjloader.hpp"
+#include "SND/snddatadirectory.hpp"
+
+using namespace usnd;
+
+static int DAT_005cfd04;
+
+SndReal fn_s32GhostObjectCoordinate(long l_Object);
+unsigned char fn_u8GhostObjectReverb(long l_Object);
+void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol);
+long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch);
+SndBool fn_bGhostObjectLink(long l_Object, long l_Micro);
+int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector);
+int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2);
+int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff);
+int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size);
+
+static const tdstAllRetObjectSound gst_IGhostActor =
+{
+    fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate,
+    fn_u8GhostObjectReverb,
+    fn_vGhostObjectExtraCoef,
+    fn_s32GhostObjectSwitch,
+    fn_bGhostObjectLink,
+    fn_bObjectPosition,
+    fn_bObjectPosition,
+    fn_bGhostObjectLinkBis,
+    fn_bGhostObjectRollOff,
+    fn_bGhostObjectInfo
+};
 
 extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void);
 
@@ -9,6 +40,40 @@ CLinkTypeActorCont::CLinkTypeActorCont()
     m_poStandardActorResData = NULL;
     m_poMusicActorResData = NULL;
     m_poMusicProgramResData = NULL;
+}
+
+unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
+{
+    char szDataPath[1024];
+
+    if (m_poMusicActorResData != NULL)
+        return 1;
+
+    if (!SND_fn_bResolveFileName("themeprog.hxc", szDataPath))
+        if (!SND_fn_bResolveFileName("themeprog.hxb", szDataPath))
+            if (!SND_fn_bResolveFileName("drivers\\themeprog.hxb", szDataPath))
+                SND_fn_bResolveFileName("drivers\\themeprog.hxc", szDataPath);
+
+    if (!DAT_005d0818.f_bLoadBank(szDataPath))
+        return 0;
+
+    usnd::CUUID oId2Load[2];
+
+    oId2Load[0] = usnd::CUUID("2ACB4039-11EC-579D");
+    oId2Load[1] = usnd::CUUID("2ACA41B9-C913-8EA1");
+    DAT_005d0818.f_vPreloadObjects(&oId2Load[0], 2);
+
+    m_poMusicActorResData = (CActorResData *)DAT_005d0818.f_poLoadIdObj(oId2Load[0]);
+    m_poMusicProgramResData = (CResData *)DAT_005d0818.f_poLoadIdObj(oId2Load[1]);
+    if (m_poMusicActorResData == NULL || m_poMusicProgramResData == NULL)
+        return 0;
+
+    m_poStandardActorResData = (CActorResData *)CClassFactory::fs_roGetInst().f_poCreateObj("CActorResData");
+    mfn_s32AddActorType(SND_fn_s32AddVolumeLineSound(), NULL);
+
+    DAT_005d0818.f_vClearIndex();
+    DAT_005d0818.fv_FlushCache();
+    return 1;
 }
 
 CLinkTypeActor *CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)

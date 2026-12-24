@@ -34,6 +34,7 @@ public:
     CIdObjInfo(void);
     CIdObjInfo(const CIdObjInfo &ro_Info);
     const char *f_czGetFilename(void) const { return m_strFileName.c_str(); }
+    const char *f_czGetClassName(void) const { return m_strClassName.c_str(); }
     void f_vSetFileName(const char *cz_FileName) { m_strFileName = cz_FileName; }
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
     static unsigned int ms_uiLoadedVersion;

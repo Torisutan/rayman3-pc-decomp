@@ -12,16 +12,27 @@ struct sstring
 
     sstring(void) { m_pcData = ms_szEmpty; }
     sstring(const char *czData) { _Init(czData, strlen(czData)); }
-    sstring(const char *czData, unsigned int uiSize) { _Init(czData, uiSize); }
-    sstring(const sstring &roString) { _Init(roString.m_pcData, roString.length()); }
+    sstring(const char *czData, unsigned int uiSize)
+    {
+        _Init(czData, uiSize);
+        if (uiSize > 0)
+            m_pcData[uiSize] = 0;
+    }
+    sstring(const sstring &roString) { _Init(roString.c_str(), roString.length()); }
     ~sstring()
     {
         if (m_pcData != ms_szEmpty)
             usnd_free(m_pcData);
     }
     const char *c_str(void) const { return m_pcData; }
-    unsigned short length(void) const { return m_pcData ? strlen(m_pcData) : 0; }
-    unsigned int size(void) const { return length(); }
+    unsigned short length(void) const
+    {
+        if (m_pcData)
+            return strlen(m_pcData);
+        else
+            return 0;
+    }
+    unsigned int size(void) const { return (unsigned short)(m_pcData ? strlen(m_pcData) : 0); }
 
     void AttachBuffer(char *szBuffer)
     {
@@ -34,7 +45,7 @@ struct sstring
     }
     sstring &operator=(const sstring &roString)
     {
-        assign(roString.m_pcData, roString.length());
+        assign(roString.m_pcData, roString.size());
         return *this;
     }
     sstring &operator=(const char *czData)
@@ -42,6 +53,8 @@ struct sstring
         assign(czData, strlen(czData));
         return *this;
     }
+    bool empty(void) const { return m_pcData == ms_szEmpty; }
+    sstring &operator+=(const sstring &roString) { return *this += roString.c_str(); }
     sstring &operator+=(const char *czData)
     {
         unsigned int uiSize = strlen(czData);
@@ -68,10 +81,10 @@ struct sstring
     bool FUN_00413000(const sstring &roString) const;
     bool operator<(const sstring &roString) const
     {
-        if (m_pcData == ms_szEmpty)
-            return roString.m_pcData != ms_szEmpty;
         if (roString.m_pcData == ms_szEmpty)
             return false;
+        if (m_pcData == ms_szEmpty)
+            return true;
         return strcmp(m_pcData, roString.m_pcData) < 0;
     }
     void _Init(const char *czData, unsigned int uiSize)

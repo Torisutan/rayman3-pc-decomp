@@ -14,7 +14,7 @@ struct SND_tdstInitStruct
     HANDLE    hMutexDX;
 };
 
-extern "C" int __stdcall FUN_004112f0(const char *czName, char *czPath);
+extern "C" int __stdcall SND_fn_bResolveFileName(const char *czName, char *czPath);
 extern "C" long SND_fn_iTestInitSound(void);
 #include "SND/sndcwavresdata.hpp"
 extern "C" void SND_fn_vSynchroSound(void);
@@ -47,7 +47,7 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
         RollOffParam st_RollOff = { 8 << 16, 64 << 16, 0 };
         char cz_Path[1024];
 
-        if (FUN_004112f0(gs_czIni, cz_Path))
+        if (SND_fn_bResolveFileName(gs_czIni, cz_Path))
         {
             char  cz_Value[1024];
             float f_Value;

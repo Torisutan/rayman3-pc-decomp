@@ -45,8 +45,3 @@ extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId)
         s32_Answer = Jingle::fs_uGetOldVolume(fn_s32GetVolumeModifier(ch_Buffer), s32_LineId);
     return s32_Answer;
 }
-
-extern "C" long SND_fn_lCreateMicroSound(void)
-{
-    return CLinkMicroCont::mfn_roGetInstance().mfn_s32AddMicroInstance();
-}

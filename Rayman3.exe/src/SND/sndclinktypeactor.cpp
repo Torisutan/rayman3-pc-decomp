@@ -1,5 +1,26 @@
 #include "SND/sndclink.hpp"
 
+CLinkTypeActor::CLinkTypeActor(TTypedVar<float> &ro_VolumeModifier, int s32_TypeId, int s32_LineId, const tdstAllRetObjectSound *pst_IActor)
+    : mroVolumeModifier(ro_VolumeModifier), ms32TypeId(s32_TypeId), ms32LineId(s32_LineId)
+{
+    mstIActor.X = pst_IActor->X;
+    mstIActor.Y = pst_IActor->Y;
+    mstIActor.Z = pst_IActor->Z;
+    mstIActor.VX = pst_IActor->VX;
+    mstIActor.VY = pst_IActor->VY;
+    mstIActor.VZ = pst_IActor->VZ;
+    mstIActor.REVERB = pst_IActor->REVERB;
+    mstIActor.ExtraCoef = pst_IActor->ExtraCoef;
+    mstIActor.Switch = pst_IActor->Switch;
+    mstIActor.MicroLink = pst_IActor->MicroLink;
+    mstIActor.pfnPosition = pst_IActor->pfnPosition;
+    mstIActor.pfnVelocity = pst_IActor->pfnVelocity;
+    mstIActor.pfnMicroLink = pst_IActor->pfnMicroLink;
+    mstIActor.pfnRollOff = pst_IActor->pfnRollOff;
+    mstIActor.pfnInfo = pst_IActor->pfnInfo;
+    mfn_poAddActorInTypeActorInstance(-1, -1);
+}
+
 CLinkTypeActor::~CLinkTypeActor()
 {
 }

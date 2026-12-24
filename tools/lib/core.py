@@ -285,7 +285,7 @@ def sym_name(sym):
 # listed here, have exception frames, -GX; the sound library usnd has none and calls the tree helpers out of line, -MT.
 SND_R3 = {"%s.cpp" % n for n in """snd3d sndactor sndcJingle sndcextraeventactor sndclinkactor sndclinkcallbackresobj
     sndclinkcallbackresobjcont sndclinkmicro sndclinkmicrocont sndclinktypeactor sndclinktypeactorcont
-    sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume""".split()}
+    snddatadirectory sndcdatadirectory sndcbankdesc sndcbankdesccont sndctextfilesrc sndldbin sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume""".split()}
 
 
 # the one file of the sound library that retail has without optimisation (inline functions expanded all the same)

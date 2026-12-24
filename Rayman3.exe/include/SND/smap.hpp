@@ -699,6 +699,8 @@ template <class K, class CMP = less<K>, class A = sallocator<K> > struct sset
 
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
+    iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     void clear(void) { _Tr.clear(); }
     _Imp _Tr;
