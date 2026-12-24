@@ -274,9 +274,17 @@ def prune_cache():
                 os.remove(p)
 
 
+def sym_name(sym):
+    """obj symbol -> the ledger's name: `_foo`, `_foo@8`, `@foo@4` -> foo; a C++ name (`?f_vRun@CFoo@@QAEXXZ`)
+    stays decorated, for it alone tells a class's functions and overloads apart."""
+    sym = str(sym)
+    return sym if sym.startswith("?") else sym.lstrip("_@").split("@", 1)[0]
+
+
 def compile_c(src, outdir, extra=(), include=()):
     """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error.
     The result comes from build/cache when nothing the compile reads has changed."""
+    extra = list(extra) + (["-GX"] if src.lower().endswith(".cpp") else [])  # the C++ TUs catch exceptions
     dirs = [os.path.abspath(d) for d in list(include) + [os.path.join(VC6, "VC98", "Include")]]
     key = None if os.environ.get("R3_NO_CACHE") else _compile_key(src, CC_FLAGS + list(extra), dirs)
     if key is None:
@@ -328,7 +336,7 @@ def obj_functions(obj):
                 raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):
                 continue
-            name = s["name"].lstrip("_@").split("@", 1)[0]
+            name = sym_name(s["name"])
             end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
             raw = raw[:end]  # drop /Gy alignment padding
             out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
@@ -508,7 +516,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, targets=None):
         fns = obj_functions(obj)
     out = {}
     for name, va in want.items():
-        f = fns.get(name.lstrip("_@").split("@", 1)[0])
+        f = fns.get(sym_name(name))
         if not f:
             out[name] = ("NOSYM", None, None)
             continue
@@ -517,7 +525,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, targets=None):
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
         if d == 0 and targets is not None:
-            targets[name] = {str(sym).lstrip("_@").split("@", 1)[0]: retail_target(f[0], pe, va, off) for off, sym in f[2]}
+            targets[name] = {sym_name(sym): retail_target(f[0], pe, va, off) for off, sym in f[2]}
     return out, log
 
 

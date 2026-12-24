@@ -1,0 +1,702 @@
+#ifndef SND_SMAP_HPP
+#define SND_SMAP_HPP
+
+#include <new.h>
+
+extern "C" void *usnd_malloc(unsigned int uiSize);
+extern "C" void usnd_free(void *pvPtr);
+extern "C" void usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
+
+namespace usnd
+{
+struct salloc
+{
+    static void *allocate(unsigned int uiSize) { return usnd_malloc(uiSize); }
+    static void _S_dealloc(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
+    static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
+};
+
+template <class T> struct sallocator
+{
+    sallocator(void) {}
+    static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
+    static void deallocate(T *poPtr, unsigned int uiCount)
+    {
+        if (uiCount != 0)
+            salloc::deallocate(poPtr, uiCount * sizeof(T));
+    }
+    static void destroy(T *poPtr) { poPtr->~T(); }
+};
+
+template <class T> struct less
+{
+    bool operator()(const T &ro_Left, const T &ro_Right) const { return ro_Left < ro_Right; }
+};
+
+template <class T1, class T2> struct spair
+{
+    spair(void) {}
+    spair(const T1 &ro_First, const T2 &ro_Second) : first(ro_First), second(ro_Second) {}
+    spair(const spair<T1, T2> &ro_Pair) : first(ro_Pair.first), second(ro_Pair.second) {}
+    T1 first;
+    T2 second;
+};
+
+struct _Lockit
+{
+    _Lockit(void);
+    ~_Lockit();
+};
+
+struct CUnknownLock
+{
+    CUnknownLock(void) {}
+    ~CUnknownLock() {}
+};
+
+template <class T> inline void sswap(T &_roA, T &_roB)
+{
+    T _oTmp = _roA;
+
+    _roA = _roB;
+    _roB = _oTmp;
+}
+
+struct streebase
+{
+    enum _Redbl
+    {
+        _Red = 0,
+        _Black = 1
+    };
+
+    struct sTreeLink
+    {
+        sTreeLink *m_poLeft;
+        sTreeLink *m_poParent;
+        sTreeLink *m_poRight;
+        _Redbl     m_eColor;
+    };
+
+    struct iterator_base
+    {
+        iterator_base(void) {}
+        iterator_base(sTreeLink *_pLink) : _Ptr(_pLink) {}
+        bool operator==(const iterator_base &_roIt) const { return _Ptr == _roIt._Ptr; }
+        bool operator!=(const iterator_base &_roIt) const { return !(*this == _roIt); }
+        void _Dec(void)
+        {
+            CUnknownLock _Lk;
+
+            if (_Color(_Ptr) == _Red && _Parent(_Parent(_Ptr)) == _Ptr)
+                _Ptr = _Right(_Ptr);
+            else if (_Left(_Ptr) != &_NilElmt)
+                _Ptr = _Max(_Left(_Ptr));
+            else
+            {
+                sTreeLink *_pLink;
+
+                while (_Ptr == _Left(_pLink = _Parent(_Ptr)))
+                    _Ptr = _pLink;
+                _Ptr = _pLink;
+            }
+        }
+        void _Inc(void)
+        {
+            CUnknownLock _Lk;
+
+            if (_Right(_Ptr) != &_NilElmt)
+                _Ptr = _Min(_Right(_Ptr));
+            else
+            {
+                sTreeLink *_pLink;
+
+                while (_Ptr == _Right(_pLink = _Parent(_Ptr)))
+                    _Ptr = _pLink;
+                if (_Right(_Ptr) != _pLink)
+                    _Ptr = _pLink;
+            }
+        }
+        sTreeLink *_Ptr;
+    };
+
+    static _Redbl &_Color(sTreeLink *_pLink) { return _pLink->m_eColor; }
+    static sTreeLink *&_Left(sTreeLink *_pLink) { return _pLink->m_poLeft; }
+    static sTreeLink *&_Parent(sTreeLink *_pLink) { return _pLink->m_poParent; }
+    static sTreeLink *&_Right(sTreeLink *_pLink) { return _pLink->m_poRight; }
+    static sTreeLink *_Min(sTreeLink *_pLink)
+    {
+        while (_Left(_pLink) != &_NilElmt)
+            _pLink = _Left(_pLink);
+        return _pLink;
+    }
+    static sTreeLink *_Max(sTreeLink *_pLink)
+    {
+        while (_Right(_pLink) != &_NilElmt)
+            _pLink = _Right(_pLink);
+        return _pLink;
+    }
+
+    streebase(bool _bMulti) : _Multi(_bMulti) {}
+
+    void _Lrotate(sTreeLink *_X)
+    {
+        sTreeLink *_Y = _Right(_X);
+
+        _Right(_X) = _Left(_Y);
+        if (_Left(_Y) != &_NilElmt)
+            _Parent(_Left(_Y)) = _X;
+        _Parent(_Y) = _Parent(_X);
+        if (_X == _Root())
+            _Root() = _Y;
+        else if (_X == _Left(_Parent(_X)))
+            _Left(_Parent(_X)) = _Y;
+        else
+            _Right(_Parent(_X)) = _Y;
+        _Left(_Y) = _X;
+        _Parent(_X) = _Y;
+    }
+    void _Rrotate(sTreeLink *_X)
+    {
+        sTreeLink *_Y = _Left(_X);
+
+        _Left(_X) = _Right(_Y);
+        if (_Right(_Y) != &_NilElmt)
+            _Parent(_Right(_Y)) = _X;
+        _Parent(_Y) = _Parent(_X);
+        if (_X == _Root())
+            _Root() = _Y;
+        else if (_X == _Right(_Parent(_X)))
+            _Right(_Parent(_X)) = _Y;
+        else
+            _Left(_Parent(_X)) = _Y;
+        _Right(_Y) = _X;
+        _Parent(_X) = _Y;
+    }
+
+    void base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z);
+    sTreeLink *base_erase(sTreeLink *_pLink);
+
+    sTreeLink *&_Lmost(void) { return _Left(_HeadLink); }
+    sTreeLink *&_Root(void) { return _Parent(_HeadLink); }
+    sTreeLink *&_Rmost(void) { return _Right(_HeadLink); }
+
+    static sTreeLink _NilElmt;
+
+    sTreeLink   *_HeadLink;
+    bool         _Multi;
+    unsigned int _Size;
+};
+
+inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
+{
+    CUnknownLock _Lk;
+
+    for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red;)
+        if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+        {
+            _Y = _Right(_Parent(_Parent(_X)));
+            if (_Color(_Y) == _Red)
+            {
+                _Color(_Parent(_X)) = _Black;
+                _Color(_Y) = _Black;
+                _Color(_Parent(_Parent(_X))) = _Red;
+                _X = _Parent(_Parent(_X));
+            }
+            else
+            {
+                if (_X == _Right(_Parent(_X)))
+                {
+                    _X = _Parent(_X);
+                    _Lrotate(_X);
+                }
+                _Color(_Parent(_X)) = _Black;
+                _Color(_Parent(_Parent(_X))) = _Red;
+                _Rrotate(_Parent(_Parent(_X)));
+            }
+        }
+        else
+        {
+            _Y = _Left(_Parent(_Parent(_X)));
+            if (_Color(_Y) == _Red)
+            {
+                _Color(_Parent(_X)) = _Black;
+                _Color(_Y) = _Black;
+                _Color(_Parent(_Parent(_X))) = _Red;
+                _X = _Parent(_Parent(_X));
+            }
+            else
+            {
+                if (_X == _Left(_Parent(_X)))
+                {
+                    _X = _Parent(_X);
+                    _Rrotate(_X);
+                }
+                _Color(_Parent(_X)) = _Black;
+                _Color(_Parent(_Parent(_X))) = _Red;
+                _Lrotate(_Parent(_Parent(_X)));
+            }
+        }
+    _Color(_Root()) = _Black;
+}
+
+inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
+{
+    sTreeLink *_X;
+    sTreeLink *_Y = _Z;
+
+    if (_Left(_Y) == &_NilElmt)
+        _X = _Right(_Y);
+    else if (_Right(_Y) == &_NilElmt)
+        _X = _Left(_Y);
+    else
+        _Y = _Min(_Right(_Y)), _X = _Right(_Y);
+    {
+        _Lockit _Lk;
+
+        if (_Y != _Z)
+        {
+            _Parent(_Left(_Z)) = _Y;
+            _Left(_Y) = _Left(_Z);
+            if (_Y == _Right(_Z))
+                _Parent(_X) = _Y;
+            else
+            {
+                _Parent(_X) = _Parent(_Y);
+                _Left(_Parent(_Y)) = _X;
+                _Right(_Y) = _Right(_Z);
+                _Parent(_Right(_Z)) = _Y;
+            }
+            if (_Root() == _Z)
+                _Root() = _Y;
+            else if (_Left(_Parent(_Z)) == _Z)
+                _Left(_Parent(_Z)) = _Y;
+            else
+                _Right(_Parent(_Z)) = _Y;
+            _Parent(_Y) = _Parent(_Z);
+            sswap(_Color(_Y), _Color(_Z));
+            _Y = _Z;
+        }
+        else
+        {
+            _Parent(_X) = _Parent(_Y);
+            if (_Root() == _Z)
+                _Root() = _X;
+            else if (_Left(_Parent(_Z)) == _Z)
+                _Left(_Parent(_Z)) = _X;
+            else
+                _Right(_Parent(_Z)) = _X;
+            if (_Lmost() != _Z)
+                ;
+            else if (_Right(_Z) == &_NilElmt)
+                _Lmost() = _Parent(_Z);
+            else
+                _Lmost() = _Min(_X);
+            if (_Rmost() != _Z)
+                ;
+            else if (_Left(_Z) == &_NilElmt)
+                _Rmost() = _Parent(_Z);
+            else
+                _Rmost() = _Max(_X);
+        }
+        if (_Color(_Y) == _Black)
+        {
+            while (_X != _Root() && _Color(_X) == _Black)
+                if (_X == _Left(_Parent(_X)))
+                {
+                    sTreeLink *_W = _Right(_Parent(_X));
+
+                    if (_Color(_W) == _Red)
+                    {
+                        _Color(_W) = _Black;
+                        _Color(_Parent(_X)) = _Red;
+                        _Lrotate(_Parent(_X));
+                        _W = _Right(_Parent(_X));
+                    }
+                    if (_Color(_Left(_W)) == _Black && _Color(_Right(_W)) == _Black)
+                    {
+                        _Color(_W) = _Red;
+                        _X = _Parent(_X);
+                    }
+                    else
+                    {
+                        if (_Color(_Right(_W)) == _Black)
+                        {
+                            _Color(_Left(_W)) = _Black;
+                            _Color(_W) = _Red;
+                            _Rrotate(_W);
+                            _W = _Right(_Parent(_X));
+                        }
+                        _Color(_W) = _Color(_Parent(_X));
+                        _Color(_Parent(_X)) = _Black;
+                        _Color(_Right(_W)) = _Black;
+                        _Lrotate(_Parent(_X));
+                        break;
+                    }
+                }
+                else
+                {
+                    sTreeLink *_W = _Left(_Parent(_X));
+
+                    if (_Color(_W) == _Red)
+                    {
+                        _Color(_W) = _Black;
+                        _Color(_Parent(_X)) = _Red;
+                        _Rrotate(_Parent(_X));
+                        _W = _Left(_Parent(_X));
+                    }
+                    if (_Color(_Right(_W)) == _Black && _Color(_Left(_W)) == _Black)
+                    {
+                        _Color(_W) = _Red;
+                        _X = _Parent(_X);
+                    }
+                    else
+                    {
+                        if (_Color(_Left(_W)) == _Black)
+                        {
+                            _Color(_Right(_W)) = _Black;
+                            _Color(_W) = _Red;
+                            _Lrotate(_W);
+                            _W = _Left(_Parent(_X));
+                        }
+                        _Color(_W) = _Color(_Parent(_X));
+                        _Color(_Parent(_X)) = _Black;
+                        _Color(_Left(_W)) = _Black;
+                        _Rrotate(_Parent(_X));
+                        break;
+                    }
+                }
+            _Color(_X) = _Black;
+        }
+    }
+    --_Size;
+    return _Y;
+}
+
+struct bidirectional_iterator_tag
+{
+};
+
+template <class IT> inline void _Distance2(IT o_First, IT o_Last, unsigned int &ro_uiCount, bidirectional_iterator_tag)
+{
+    while (o_First != o_Last)
+    {
+        ++o_First;
+        ++ro_uiCount;
+    }
+}
+
+template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
+{
+    _Distance2(o_First, o_Last, ro_uiCount, bidirectional_iterator_tag());
+}
+
+template <class K, class V, class KFN, class CMP> struct stree : public streebase
+{
+    struct sTreeNode : public streebase::sTreeLink
+    {
+        V m_oValue;
+    };
+
+    struct iterator : public streebase::iterator_base
+    {
+        iterator(void) {}
+        iterator(streebase::sTreeLink *_pLink) : streebase::iterator_base(_pLink) {}
+        V &operator*(void) const { return ((sTreeNode *)_Ptr)->m_oValue; }
+        iterator &operator++(void) { _Inc(); return *this; }
+        iterator operator++(int) { iterator _oIt = *this; ++*this; return _oIt; }
+        iterator &operator--(void) { _Dec(); return *this; }
+        iterator operator--(int) { iterator _oIt = *this; --*this; return _oIt; }
+        sTreeNode *_Mynode(void) const { return (sTreeNode *)_Ptr; }
+    };
+
+    explicit stree(const CMP &_roPred, bool _bMulti, const sallocator<V> &_roAlloc)
+        : streebase(_bMulti), allocator(_roAlloc), key_compare(_roPred)
+    {
+        _Init();
+    }
+    stree(const stree<K, V, KFN, CMP> &_roTree)
+        : streebase(_roTree._Multi), allocator(_roTree.allocator), key_compare(_roTree.key_compare)
+    {
+        _Init();
+        _Copy(_roTree);
+    }
+    ~stree()
+    {
+        erase(begin(), end());
+        _Freenode(_GetHead());
+        _HeadLink = 0, _Size = 0;
+    }
+    iterator begin(void) { return iterator(_Lmost()); }
+    iterator end(void) { return iterator(_HeadLink); }
+    unsigned int size(void) const { return _Size; }
+    spair<iterator, bool> insert(const V &_roValue)
+    {
+        sTreeNode *_pNode = _Root();
+        sTreeNode *_pNode2 = _GetHead();
+        bool       _Ans = true;
+
+        while (_pNode != &_NilElmt)
+        {
+            _pNode2 = _pNode;
+            _Ans = key_compare(KFN::_Get(_roValue), _Key(_pNode));
+            _pNode = _Ans ? (sTreeNode *)_Left(_pNode) : (sTreeNode *)_Right(_pNode);
+        }
+        if (_Multi)
+            return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
+
+        iterator _oIt = iterator(_pNode2);
+
+        if (!_Ans)
+            ;
+        else if (_oIt == begin())
+            return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
+        else
+            --_oIt;
+        if (key_compare(_Key(_oIt._Mynode()), KFN::_Get(_roValue)))
+            return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
+        return spair<iterator, bool>(_oIt, false);
+    }
+    iterator insert(iterator _oPos, const V &_roValue)
+    {
+        if (size() == 0)
+            ;
+        else if (_oPos == begin())
+        {
+            if (key_compare(KFN::_Get(_roValue), _Key(_oPos._Mynode())))
+                return _Insert(_oPos._Mynode(), _oPos._Mynode(), _roValue);
+        }
+        else if (_oPos == end())
+        {
+            if (key_compare(_Key(_Rmost()), KFN::_Get(_roValue)))
+                return _Insert((sTreeNode *)&_NilElmt, _Rmost(), _roValue);
+        }
+        else
+        {
+            iterator _oIt = _oPos;
+
+            if (key_compare(_Key((--_oIt)._Mynode()), KFN::_Get(_roValue)) && key_compare(KFN::_Get(_roValue), _Key(_oPos._Mynode())))
+                if (_oIt._Right(_Mynode()) == &_NilElmt)
+                    return _Insert((sTreeNode *)&_NilElmt, _oIt._Mynode(), _roValue);
+                else
+                    return _Insert(_oPos._Mynode(), _oPos._Mynode(), _roValue);
+        }
+        return insert(_roValue).first;
+    }
+    iterator erase(iterator _oPos)
+    {
+        sTreeNode *_pNode = (sTreeNode *)base_erase((_oPos++)._Mynode());
+
+        sallocator<V>::destroy(&_pNode->m_oValue);
+        _Freenode(_pNode);
+        return _oPos;
+    }
+    iterator erase(iterator _oFirst, iterator _oLast)
+    {
+        if (size() == 0 || _oFirst != begin() || _oLast != end())
+        {
+            while (_oFirst != _oLast)
+                erase(_oFirst++);
+            return _oFirst;
+        }
+        else
+        {
+            _Erase(_Root());
+            _Root() = (sTreeNode *)&_NilElmt, _Size = 0;
+            _Lmost() = _GetHead(), _Rmost() = _GetHead();
+            return begin();
+        }
+    }
+    unsigned int erase(const K &_roKey)
+    {
+        spair<iterator, iterator> _oRange = equal_range(_roKey);
+        unsigned int              _uiCount = 0;
+
+        _Distance(_oRange.first, _oRange.second, _uiCount);
+        erase(_oRange.first, _oRange.second);
+        return _uiCount;
+    }
+    void clear(void) { erase(begin(), end()); }
+    iterator find(const K &_roKey)
+    {
+        iterator _oIt = lower_bound(_roKey);
+
+        return (_oIt == end() || key_compare(_roKey, _Key(_oIt._Mynode()))) ? end() : _oIt;
+    }
+    iterator lower_bound(const K &_roKey) { return iterator(_Lbound(_roKey)); }
+    iterator upper_bound(const K &_roKey) { return iterator(_Ubound(_roKey)); }
+    spair<iterator, iterator> equal_range(const K &_roKey) { return spair<iterator, iterator>(lower_bound(_roKey), upper_bound(_roKey)); }
+
+    void _Copy(const stree<K, V, KFN, CMP> &_roTree)
+    {
+        _Root() = _Copy(_roTree._Root(), _GetHead());
+        _Size = _roTree.size();
+        if (_Root() != &_NilElmt)
+        {
+            _Lmost() = (sTreeNode *)_Min(_Root());
+            _Rmost() = (sTreeNode *)_Max(_Root());
+        }
+        else
+            _Lmost() = _GetHead(), _Rmost() = _GetHead();
+    }
+    sTreeNode *_Copy(sTreeNode *_X, sTreeNode *_P)
+    {
+        sTreeNode *_R = _X;
+
+        for (; _X != &_NilElmt; _X = (sTreeNode *)_Left(_X))
+        {
+            sTreeNode *_Y = _Buynode(_P, _Color(_X));
+
+            if (_R == _X)
+                _R = _Y;
+            _Right(_Y) = _Copy((sTreeNode *)_Right(_X), _Y);
+            _Consval(&_Y->m_oValue, _X->m_oValue);
+            _Left(_P) = _Y;
+            _P = _Y;
+        }
+        _Left(_P) = &_NilElmt;
+        return _R;
+    }
+    void _Erase(sTreeNode *_pNode)
+    {
+        for (sTreeNode *_pNode2 = _pNode; _pNode2 != &_NilElmt; _pNode = _pNode2)
+        {
+            _Erase((sTreeNode *)_Right(_pNode2));
+            _pNode2 = (sTreeNode *)_Left(_pNode2);
+            sallocator<V>::destroy(&_pNode->m_oValue);
+            _Freenode(_pNode);
+        }
+    }
+    void _Init(void)
+    {
+        _HeadLink = _Buynode((sTreeNode *)&_NilElmt, _Red);
+        _Size = 0;
+        _Lmost() = _GetHead(), _Rmost() = _GetHead();
+    }
+    iterator _Insert(sTreeNode *_X, sTreeNode *_Y, const V &_roValue)
+    {
+        sTreeNode *_Z = _Buynode(_Y, _Red);
+
+        _Left(_Z) = &_NilElmt, _Right(_Z) = &_NilElmt;
+        _Consval(&_Z->m_oValue, _roValue);
+        ++_Size;
+        if (_Y == _HeadLink || _X != &_NilElmt || key_compare(KFN::_Get(_roValue), _Key(_Y)))
+        {
+            _Left(_Y) = _Z;
+            if (_Y == _HeadLink)
+            {
+                _Root() = _Z;
+                _Rmost() = _Z;
+            }
+            else if (_Y == _Lmost())
+                _Lmost() = _Z;
+        }
+        else
+        {
+            _Right(_Y) = _Z;
+            if (_Y == _Rmost())
+                _Rmost() = _Z;
+        }
+        base_insert(_X, _Y, _Z);
+        return iterator(_Z);
+    }
+    sTreeNode *_Lbound(const K &_roKey) const
+    {
+        sTreeNode *_pNode = _Root();
+        sTreeNode *_pNode2 = _GetHead();
+
+        while (_pNode != &_NilElmt)
+            if (key_compare(_Key(_pNode), _roKey))
+                _pNode = (sTreeNode *)_Right(_pNode);
+            else
+                _pNode2 = _pNode, _pNode = (sTreeNode *)_Left(_pNode);
+        return _pNode2;
+    }
+    sTreeNode *_Ubound(const K &_roKey) const
+    {
+        sTreeNode *_pNode = _Root();
+        sTreeNode *_pNode2 = _GetHead();
+
+        while (_pNode != &_NilElmt)
+            if (key_compare(_roKey, _Key(_pNode)))
+                _pNode2 = _pNode, _pNode = (sTreeNode *)_Left(_pNode);
+            else
+                _pNode = (sTreeNode *)_Right(_pNode);
+        return _pNode2;
+    }
+    static const K &_Key(sTreeNode *_pNode) { return KFN::_Get(_pNode->m_oValue); }
+    sTreeNode *&_Lmost(void) { return (sTreeNode *&)_Left(_HeadLink); }
+    sTreeNode *&_Lmost(void) const { return (sTreeNode *&)_Left(_HeadLink); }
+    sTreeNode *&_Root(void) { return (sTreeNode *&)_Parent(_HeadLink); }
+    sTreeNode *&_Root(void) const { return (sTreeNode *&)_Parent(_HeadLink); }
+    sTreeNode *&_Rmost(void) { return (sTreeNode *&)_Right(_HeadLink); }
+    sTreeNode *&_Rmost(void) const { return (sTreeNode *&)_Right(_HeadLink); }
+    sTreeNode *_Buynode(sTreeNode *_pParent, _Redbl _eColor)
+    {
+        sTreeNode *_pNode = (sTreeNode *)salloc::allocate(sizeof(sTreeNode));
+
+        _Parent(_pNode) = _pParent;
+        _Color(_pNode) = _eColor;
+        return _pNode;
+    }
+    void _Consval(V *_pValue, const V &_roValue) { new (_pValue) V(_roValue); }
+    void _Freenode(sTreeNode *_pNode) { salloc::deallocate(_pNode, 1); }
+    sTreeNode *_GetHead(void) const { return (sTreeNode *)_HeadLink; }
+
+    sallocator<V> allocator;
+    CMP           key_compare;
+};
+template <class K, class T, class CMP> struct smap
+{
+    typedef spair<const K, T> V;
+    struct _Kfn
+    {
+        static const K &_Get(const V &ro_Value) { return ro_Value.first; }
+    };
+    typedef stree<K, V, _Kfn, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    explicit smap(const CMP &ro_Pred = CMP(), const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
+    void clear(void) { _Tr.clear(); }
+    iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    iterator lower_bound(const K &ro_Key) { return _Tr.lower_bound(ro_Key); }
+    T &operator[](const K &ro_Key)
+    {
+        iterator o_It = insert(V(ro_Key, T())).first;
+
+        return (*o_It).second;
+    }
+    iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert(o_It, ro_Value); }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
+    unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
+    spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
+    _Imp _Tr;
+};
+
+template <class K, class CMP> struct sset
+{
+    struct _Kfn
+    {
+        static const K &_Get(const K &ro_Value) { return ro_Value; }
+    };
+    typedef stree<K, K, _Kfn, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    explicit sset(const CMP &ro_Pred = CMP(), const sallocator<K> &ro_Alloc = sallocator<K>()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
+    spair<iterator, bool> insert(const K &ro_Value)
+    {
+        spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);
+
+        return spair<iterator, bool>(o_Pair.first, o_Pair.second);
+    }
+    unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
+    _Imp _Tr;
+};
+}
+
+#endif

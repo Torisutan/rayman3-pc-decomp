@@ -1,0 +1,69 @@
+#include "SND/sndresdata.hpp"
+
+using namespace usnd;
+
+usnd::CIdObjPtrMgr::CLookupTable::CLookupTable(unsigned int uiNbElements) : m_po_Elements(NULL), m_uiNbUsed(0)
+{
+    m_po_Elements = (CLookupElement *)usnd_malloc(uiNbElements * sizeof(CLookupElement));
+    CLookupElement *po_Element = m_po_Elements;
+
+    for (unsigned int ui = 0; ui < uiNbElements; ui++, po_Element++)
+        po_Element->f_vReset();
+    m_uiNbElements = uiNbElements;
+}
+
+CLookupElement *usnd::CIdObjPtrMgr::CLookupTable::FUN_00416770(void)
+{
+    if (!FUN_004167c0())
+    {
+        CLookupElement *po_Element = m_po_Elements;
+
+        for (unsigned int ui = 0; ui < m_uiNbElements; ui++, po_Element++)
+        {
+            if (po_Element->m_iNbReferences == -1)
+            {
+                m_uiNbUsed++;
+                po_Element->m_iNbReferences = 0;
+                return po_Element;
+            }
+        }
+    }
+    return NULL;
+}
+
+bool usnd::CIdObjPtrMgr::CLookupTable::FUN_004167c0(void)
+{
+    return m_uiNbUsed == m_uiNbElements;
+}
+
+void usnd::CIdObjPtrMgr::CLookupTable::FUN_004167e0(CLookupElement &ro_Element)
+{
+    m_uiNbUsed--;
+    ro_Element.f_vReset();
+}
+
+usnd::CIdObjPtrMgr::CIdObjPtrMgr(void) : m_bUnknown18(true)
+{
+}
+
+CIdObjPtrMgr &usnd::CIdObjPtrMgr::fs_roGetInst(void)
+{
+    static CIdObjPtrMgr o_Inst;
+
+    return o_Inst;
+}
+
+void usnd::CIdObjPtrMgr::f_vAddIdObj(CIdObj &ro_Obj)
+{
+    if (m_bUnknown18)
+        f_roFindOrCreateLUTElement(ro_Obj.m_oId).m_poObj = &ro_Obj;
+}
+
+CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
+{
+    CLookupElement &ro_Element = f_roFindOrCreateLUTElement(ro_Id);
+
+    if (!(DAT_005d07fc == ro_Element.m_oId))
+        ro_Element.m_iNbReferences++;
+    return ro_Element;
+}
