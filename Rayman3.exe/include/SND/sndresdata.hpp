@@ -134,6 +134,8 @@ public:
     };
     struct tdoElements : public smap<CUUID, tdoPlace, less<CUUID> >
     {
+
+        void f_vAdd(const CUUID &ro_Id, CLookupTable *po_Table, CLookupElement *po_Element) { insert(V(ro_Id, tdoPlace(po_Table, po_Element))); }
     };
 
     CIdObjPtrMgr(void);
@@ -173,6 +175,7 @@ public:
     }
     CLookupElement(void) { f_vReset(); }
     void f_vReset(void);
+    void f_vSetId(const CUUID &ro_Id) { m_oId = ro_Id; }
     static CLookupElement ms_NULL;
     int          m_iNbReferences;
     CUUID        m_oId;

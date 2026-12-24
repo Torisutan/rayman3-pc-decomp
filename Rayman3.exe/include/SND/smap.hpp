@@ -28,7 +28,7 @@ template <class T> struct sallocator
     sallocator(void) {}
     static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
     static void *_Charalloc(unsigned int uiSize) { return usnd_malloc(uiSize); }
-    static void deallocate(void *pvPtr, unsigned int uiCount) { salloc::_S_dealloc(pvPtr, uiCount); }
+    void deallocate(void *pvPtr, unsigned int uiCount) { salloc::_S_dealloc(pvPtr, uiCount); }
     static void construct(T *poPtr, const T &roValue) { _Construct(poPtr, roValue); }
     static void destroy(T *poPtr) { _Destroy(poPtr); }
 };
@@ -377,7 +377,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
     struct iterator : public streebase::iterator_base
     {
         iterator(void) {}
-        iterator(streebase::sTreeLink *_pLink) : streebase::iterator_base(_pLink) {}
+        iterator(sTreeNode *_pLink) : streebase::iterator_base(_pLink) {}
         V &operator*(void) const { return ((sTreeNode *)_Ptr)->m_oValue; }
         iterator &operator++(void) { _Inc(); return *this; }
         iterator operator++(int) { iterator _oIt = *this; ++*this; return _oIt; }
@@ -404,7 +404,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
         _Clear();
     }
     iterator begin(void) { return iterator(_Lmost()); }
-    iterator end(void) { return iterator(_HeadLink); }
+    iterator end(void) { return iterator(_GetHead()); }
     unsigned int size(void) const { return _Size; }
     spair<iterator, bool> insert(const V &_roValue)
     {
@@ -506,7 +506,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
     void _Copy(const stree<K, V, KFN, CMP, A> &_roTree)
     {
         _Root() = _Copy(_roTree._Root(), _GetHead());
-        _Size = _roTree.size();
+        _Size = _roTree._Size;
         if (_Root() != &_NilElmt)
         {
             _Lmost() = (sTreeNode *)_Min(_Root());
@@ -616,7 +616,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
         return _pNode;
     }
     static void _Consval(V *_pValue, const V &_roValue) { _Construct(_pValue, _roValue); }
-    static void _Destval(V *_pValue) { _Destroy(_pValue); }
+    void _Destval(V *_pValue) { _Destroy(_pValue); }
     void _Freenode(sTreeNode *_pNode) { allocator.deallocate(_pNode, 1); }
     sTreeNode *_GetHead(void) const { return (sTreeNode *)_HeadLink; }
 
@@ -632,7 +632,7 @@ template <class K, class T, class CMP = less<K>, class A = sallocator<T> > struc
     };
     typedef stree<K, V, _Kfn, CMP, A> _Imp;
     typedef typename _Imp::iterator iterator;
-    explicit smap(const CMP &ro_Pred = CMP(), const A &ro_Alloc = A()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    smap(void) : _Tr(CMP(), false, A()) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -700,6 +700,7 @@ template <class K, class CMP = less<K>, class A = sallocator<K> > struct sset
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
     iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    bool f_bContains(const K &ro_Key) { return find(ro_Key) != end(); }
     iterator erase(iterator o_It) { return _Tr.erase(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     void clear(void) { _Tr.clear(); }

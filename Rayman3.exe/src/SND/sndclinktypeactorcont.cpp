@@ -100,9 +100,8 @@ unsigned char CLinkTypeActorCont::mfn_bExecuteActorType(int s32_Cmd, int s32_Typ
     else
     {
         usnd::slist<int> o_Types;
-        iterator it;
 
-        for (it = begin(); it != end(); it++)
+        for (iterator it = begin(); it != end(); it++)
             o_Types.push_back((*it).first);
         b_Answer = FUN_0040a8e0(s32_Cmd, o_Types);
     }

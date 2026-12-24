@@ -330,8 +330,8 @@
   "status": "EXACT"
  },
  "0040ab70": {
-  "name": "?erase@?$slist@HU?$sallocator@H@usnd@@@usnd@@QAE?AUiterator@12@U312@@Z",
-  "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
+  "name": "?erase@?$slist@PBVCCmdDescr@usnd@@U?$sallocator@PBVCCmdDescr@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 52,
   "status": "EXACT"
  },
@@ -1781,6 +1781,12 @@
   "len": 42,
   "status": "EXACT"
  },
+ "00413790": {
+  "name": "?insert@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AU?$spair@Uiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@_N@2@ABQAVCLookupTable@CIdObjPtrMgr@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 419,
+  "status": "EXACT"
+ },
  "00413940": {
   "name": "?erase@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
@@ -1797,6 +1803,12 @@
   "name": "?_Init@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@usnd@@QAEXXZ",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 39,
+  "status": "EXACT"
+ },
+ "00413a70": {
+  "name": "?_Construct@usnd@@YAXPAPAVCLookupTable@CIdObjPtrMgr@1@ABQAV231@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 17,
   "status": "EXACT"
  },
  "00413a90": {
@@ -2064,7 +2076,7 @@
   "status": "EXACT"
  },
  "004153f0": {
-  "name": "?fs_roGetInst@CMicroManager@@SAAAV1@XZ",
+  "name": "?fs_roGetInst@CMicroManager@usnd@@SAAAV12@XZ",
   "src": "Rayman3.exe/src/SND/sndcmicromanager.cpp",
   "len": 51,
   "status": "EXACT"
@@ -2166,9 +2178,15 @@
   "status": "EXACT"
  },
  "00415f60": {
-  "name": "??0V3Ds@@QAE@MMM@Z",
-  "src": "Rayman3.exe/src/SND/sndv3ds.cpp",
+  "name": "??0V3Ds@usnd@@QAE@MMM@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorobjctor.cpp",
   "len": 25,
+  "status": "EXACT"
+ },
+ "00415f80": {
+  "name": "??0C3DDirection@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcactorobjctor.cpp",
+  "len": 27,
   "status": "EXACT"
  },
  "00415fa0": {
@@ -2190,7 +2208,7 @@
   "status": "EXACT"
  },
  "00416170": {
-  "name": "?f_roGet3DParams@CActorResObj@@QAEAAUC3DParam@@XZ",
+  "name": "?f_roGet3DParams@CActorResObj@@QAEAAUC3DParam@usnd@@XZ",
   "src": "Rayman3.exe/src/SND/sndcactorobj.cpp",
   "len": 4,
   "status": "EXACT"
@@ -2339,6 +2357,18 @@
   "len": 93,
   "status": "EXACT"
  },
+ "00416c60": {
+  "name": "?f_vRemoveElement@CIdObjPtrMgr@usnd@@QAEXAAVCLookupElement@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 263,
+  "status": "EXACT"
+ },
+ "00416d70": {
+  "name": "?f_roFindOrCreateLUTElement@CIdObjPtrMgr@usnd@@QAEAAVCLookupElement@2@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 510,
+  "status": "EXACT"
+ },
  "00416f70": {
   "name": "?f_roAddIdObjReference@CIdObjPtrMgr@usnd@@QAEAAVCLookupElement@2@ABUCUUID@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
@@ -2375,9 +2405,15 @@
   "len": 57,
   "status": "EXACT"
  },
+ "00417190": {
+  "name": "?_Insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@U_Kfn@?$smap@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 174,
+  "status": "EXACT"
+ },
  "00417240": {
-  "name": "?_Buynode@?$stree@Usstring@usnd@@U12@U_Kfn@?$sset@Usstring@usnd@@U?$less@Usstring@usnd@@@2@U?$sallocator@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@U?$sallocator@Usstring@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
-  "src": "Rayman3.exe/src/SND/sndldbin.cpp",
+  "name": "?_Buynode@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 27,
   "status": "EXACT"
  },
@@ -2391,6 +2427,12 @@
   "name": "?_Distance@usnd@@YAXUiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@1@0AAI@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 92,
+  "status": "EXACT"
+ },
+ "00417310": {
+  "name": "??0?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@usnd@@QAE@ABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 33,
   "status": "EXACT"
  },
  "00417340": {
@@ -3971,10 +4013,22 @@
   "len": 7,
   "status": "EXACT"
  },
+ "00420990": {
+  "name": "??0CCmdInterface@usnd@@QAE@PBD@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 165,
+  "status": "EXACT"
+ },
  "00420a40": {
   "name": "?f_vAddCommand@CCmdInterface@usnd@@QAEXIPBD_N@Z",
   "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 49,
+  "status": "EXACT"
+ },
+ "00420a80": {
+  "name": "?f_vInsertInterface@CCmdInterface@usnd@@QAEXABV12@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 263,
   "status": "EXACT"
  },
  "00420b90": {
@@ -3995,10 +4049,22 @@
   "len": 123,
   "status": "EXACT"
  },
+ "00420f70": {
+  "name": "?_Buynode@?$slist@PBVCCmdDescr@usnd@@U?$sallocator@PBVCCmdDescr@usnd@@@2@@usnd@@QAEPAU_Node@12@PAU312@0@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 41,
+  "status": "EXACT"
+ },
  "00420fa0": {
   "name": "?_Insert@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIVCCmdDescr@usnd@@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 159,
+  "status": "EXACT"
+ },
+ "00421040": {
+  "name": "?insert@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@_N@2@ABU?$spair@QBDPBVCCmdInterface@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 658,
   "status": "EXACT"
  },
  "004212e0": {
@@ -4043,6 +4109,36 @@
   "len": 658,
   "status": "EXACT"
  },
+ "00421f90": {
+  "name": "?erase@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 139,
+  "status": "EXACT"
+ },
+ "00422020": {
+  "name": "?deallocate@?$sallocator@PBVCCmdInterface@usnd@@@usnd@@QAEXPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 14,
+  "status": "EXACT"
+ },
+ "00422030": {
+  "name": "?_Erase@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 225,
+  "status": "EXACT"
+ },
+ "00422120": {
+  "name": "?_GetHead@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 3,
+  "status": "EXACT"
+ },
+ "00422130": {
+  "name": "??0iterator@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAE@PAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 11,
+  "status": "EXACT"
+ },
  "00422140": {
   "name": "?_Insert@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QBDVCCmdInterface@usnd@@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
@@ -4073,6 +4169,18 @@
   "len": 226,
   "status": "EXACT"
  },
+ "004223e0": {
+  "name": "?_Copy@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAEXABU12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 240,
+  "status": "EXACT"
+ },
+ "004224d0": {
+  "name": "?_Copy@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAEXABU12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 240,
+  "status": "EXACT"
+ },
  "004225c0": {
   "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBIVCCmdDescr@usnd@@@1@ABU21@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
@@ -4091,9 +4199,39 @@
   "len": 92,
   "status": "EXACT"
  },
+ "004228a0": {
+  "name": "?f_poCreateMicrophone@CMicroFactory@usnd@@QAEPAVCMicrophone@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcmicrofactory.cpp",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "00422910": {
+  "name": "?f_bDeleteMicrophone@CMicroFactory@usnd@@QAE_NPAVCMicrophone@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrofactory.cpp",
+  "len": 125,
+  "status": "EXACT"
+ },
+ "00422990": {
+  "name": "?erase@?$stree@PAVCMicrophone@usnd@@PAV12@U_Kfn@?$sset@PAVCMicrophone@usnd@@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@2@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@usnd@@QAEIABQAVCMicrophone@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrofactory.cpp",
+  "len": 307,
+  "status": "EXACT"
+ },
+ "00422ad0": {
+  "name": "?find@?$stree@PAVCMicrophone@usnd@@PAV12@U_Kfn@?$sset@PAVCMicrophone@usnd@@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@2@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@usnd@@QAE?AUiterator@12@ABQAVCMicrophone@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrofactory.cpp",
+  "len": 101,
+  "status": "EXACT"
+ },
+ "00422b80": {
+  "name": "?_Erase@?$stree@PAVCMicrophone@usnd@@PAV12@U_Kfn@?$sset@PAVCMicrophone@usnd@@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@2@U?$less@PAVCMicrophone@usnd@@@2@U?$sallocator@PAVCMicrophone@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrofactory.cpp",
+  "len": 57,
+  "status": "EXACT"
+ },
  "00422bc0": {
-  "name": "?_Insert@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABQAVCVarNotifTarget@2@@Z",
-  "src": "Rayman3.exe/src/SND/sndcvar.cpp",
+  "name": "?_Insert@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABQAVCLookupTable@CIdObjPtrMgr@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 154,
   "status": "EXACT"
  },
@@ -5009,9 +5147,27 @@
   "len": 88,
   "status": "EXACT"
  },
+ "00429bf0": {
+  "name": "?f_vInitHandlers@CProgramHdr@usnd@@QAEXPAE@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogramhdr.cpp",
+  "len": 475,
+  "status": "EXACT"
+ },
+ "00429dd0": {
+  "name": "?f_uiGetHandlerId@CProgramHdr@usnd@@QAEIPBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogramhdr.cpp",
+  "len": 133,
+  "status": "EXACT"
+ },
+ "00429e60": {
+  "name": "?find@?$smap@PBDIUCStringIsLess@usnd@@U?$sallocator@I@2@@usnd@@QAE?AUiterator@?$stree@PBDU?$spair@QBDI@usnd@@U_Kfn@?$smap@PBDIUCStringIsLess@usnd@@U?$sallocator@I@2@@2@UCStringIsLess@2@U?$sallocator@I@2@@2@ABQBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogramhdr.cpp",
+  "len": 124,
+  "status": "EXACT"
+ },
  "00429ee0": {
   "name": "?_Construct@usnd@@YAXPAU?$spair@QBDPBVCCmdInterface@usnd@@@1@ABU21@@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 23,
   "status": "EXACT"
  },
@@ -5199,6 +5355,54 @@
   "name": "??0CCmdDescr@usnd@@QAE@ABV01@@Z",
   "src": "Rayman3.exe/src/SND/sndccmddescr.cpp",
   "len": 25,
+  "status": "EXACT"
+ },
+ "0042b210": {
+  "name": "??0CMicrophone@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "0042b280": {
+  "name": "??_GCMicrophone@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0042b2a0": {
+  "name": "??1CMicrophone@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 162,
+  "status": "EXACT"
+ },
+ "0042b350": {
+  "name": "?fv_vSetPos@CMicrophone@usnd@@UAEXMMM@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 69,
+  "status": "EXACT"
+ },
+ "0042b3a0": {
+  "name": "?fv_vSetSpeed@CMicrophone@usnd@@UAEXMMM@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 70,
+  "status": "EXACT"
+ },
+ "0042b3f0": {
+  "name": "?fv_vSetOrientation@CMicrophone@usnd@@UAEXMMMMMM@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 130,
+  "status": "EXACT"
+ },
+ "0042b480": {
+  "name": "??0V3Ds@usnd@@QAE@ABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "0042b4a0": {
+  "name": "?_Erase@?$stree@PAVCMicrophoneNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCMicrophoneNotifTarget@usnd@@U?$less@PAVCMicrophoneNotifTarget@usnd@@@2@U?$sallocator@PAVCMicrophoneNotifTarget@usnd@@@2@@2@U?$less@PAVCMicrophoneNotifTarget@usnd@@@2@U?$sallocator@PAVCMicrophoneNotifTarget@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicrophone.cpp",
+  "len": 57,
   "status": "EXACT"
  },
  "0042b4e0": {
@@ -6531,6 +6735,12 @@
   "name": "?f_vWrite@CIntPtr@usnd@@QAEXH@Z",
   "src": "Rayman3.exe/src/SND/sndcintptr.cpp",
   "len": 43,
+  "status": "EXACT"
+ },
+ "00436790": {
+  "name": "?f_vWrite@CStringPtr@usnd@@QAEXPBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcstringptr.cpp",
+  "len": 254,
   "status": "EXACT"
  },
  "00436b60": {
@@ -20295,6 +20505,18 @@
   "name": "?mfn_poAddBankDesc@CBankDescCont@@QAEPAVCBankDesc@@PBD@Z",
   "src": "Rayman3.exe/src/SND/sndcbankdesccont.cpp",
   "len": 345,
+  "status": "EXACT"
+ },
+ "00554630": {
+  "name": "?mfn_bRemoveBankDesc@CBankDescCont@@QAE_NPBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcbankdesccont.cpp",
+  "len": 907,
+  "status": "EXACT"
+ },
+ "005549c0": {
+  "name": "?f_vExecCmd@CResObjState@usnd@@QAEXIPAX@Z",
+  "src": "Rayman3.exe/src/SND/sndcbankdesccont.cpp",
+  "len": 100,
   "status": "EXACT"
  },
  "00554a30": {

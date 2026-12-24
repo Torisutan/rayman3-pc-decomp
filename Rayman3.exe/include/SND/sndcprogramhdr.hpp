@@ -15,14 +15,18 @@ class CProgramHdr
 public:
     CProgramHdr(void);
     void f_vSetDefaultValues(void);
+    void f_vInitHandlers(unsigned char *p_ucProgram);
     unsigned int f_uiGetNbHandlers(void) { return m_oHandlerIds.size(); }
     unsigned int f_uiGetHandlerId(const char *pcName)
     {
-        CHandlerMap::iterator it = m_oHandlerIds.find(pcName);
+        CHandlerMap::iterator it;
+
+        it = m_oHandlerIds.find(pcName);
 
         if (it == m_oHandlerIds.end())
             return f_uiGetNbHandlers();
-        return (*it).second;
+        else
+            return (*it).second;
     }
     unsigned int m_uiConstHdrSize;
     unsigned int m_uiSectionNb;

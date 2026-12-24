@@ -176,6 +176,7 @@ public:
     bool f_bWriteAccess(void);
     bool f_bReadWriteAccess(const char *&rcz_Value);
     void f_vWrite(const char *cz_Value);
+    void f_vWriteVar(const char *cz_Value) { m_poVar->f_vSetValue(cz_Value); }
     TTypedVar<sstring> *m_poVar;
     sstring           **m_ppoValue;
 };

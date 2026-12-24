@@ -18,6 +18,20 @@ struct PostponedPlay
     static unsigned char fs_bExecute(int s32_CmdId, const CUUID &roId, CExtraEventActor *pEActor);
     static void fs_vEmpty(void);
     static unsigned char fs_bIsPending(CExtraEventActor *pEActor);
+    static PostponedPlay *fs_pGetNext(PostponedPlay *p) { return p ? p->m_pNext : ms_pFirst; }
+    static void fs_vRemove(PostponedPlay *p)
+    {
+        if (p->m_pPrev)
+            p->m_pPrev->m_pNext = p->m_pNext;
+        else
+            ms_pFirst = ms_pFirst->m_pNext;
+        if (p->m_pNext)
+            p->m_pNext->m_pPrev = p->m_pPrev;
+        else
+            ms_pLast = p->m_pPrev;
+        p->m_pPrev = 0;
+        delete p;
+    }
     static PostponedPlay *fs_pPopLast(void)
     {
         PostponedPlay *p = 0;

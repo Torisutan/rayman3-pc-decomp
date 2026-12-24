@@ -25,10 +25,13 @@ struct stMiniStackDesc
 
 class CLinkTypeActor;
 
+namespace usnd
+{
 struct V3Ds
 {
     V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
-    V3Ds(float f_X, float f_Y, float f_Z);
+    V3Ds(float f_X, float f_Y, float f_Z) : fX(f_X), fY(f_Y), fZ(f_Z) {}
+    V3Ds(const V3Ds &ro_V) : fX(ro_V.fX), fY(ro_V.fY), fZ(ro_V.fZ) {}
 
     void f_vSet(float f_X, float f_Y, float f_Z)
     {
@@ -43,18 +46,22 @@ struct V3Ds
 
 struct C3DDirection
 {
-    C3DDirection(void);
+    C3DDirection(void) : m_oFront(0.0f, 0.0f, 1.0f), m_oTop(0.0f, 1.0f, 0.0f) {}
+    C3DDirection(const V3Ds &ro_Front, const V3Ds &ro_Top) : m_oFront(ro_Front), m_oTop(ro_Top) {}
+    C3DDirection &operator=(const C3DDirection &ro_Direction);
     V3Ds m_oFront;
     V3Ds m_oTop;
 };
 
 struct C3DParam
 {
-    C3DParam(void) : m_oSpeed(0.0f, 0.0f, 0.0f) {}
+    C3DParam(void) : m_oPos(0.0f, 0.0f, 0.0f), m_oSpeed(0.0f, 0.0f, 0.0f) {}
+    void f_vSetDir(const V3Ds &ro_Front, const V3Ds &ro_Top) { m_oDir = C3DDirection(ro_Front, ro_Top); }
     V3Ds         m_oPos;
     V3Ds         m_oSpeed;
     C3DDirection m_oDir;
 };
+}
 
 class CActorResObj : public CResObj
 {
@@ -301,13 +308,45 @@ public:
     unsigned char mfn_bSynchroCallbackInstance(void);
 };
 
+namespace usnd
+{
 class CMicrophone;
 
-class CMicrophoneCont
+class CMicrophoneNotifTarget
+{
+public:
+    virtual void fv_vPosChanged(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vSpeedChanged(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vOrientationChanged(CMicrophone &ro_Microphone) = 0;
+};
+
+class CMicrophone
+{
+public:
+    SND_M_UsndNewDelete
+    CMicrophone(void);
+    virtual ~CMicrophone();
+    virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
+    virtual void fv_vSetSpeed(float f_X, float f_Y, float f_Z);
+    virtual void fv_vSetOrientation(float f_FrontX, float f_FrontY, float f_FrontZ, float f_TopX, float f_TopY, float f_TopZ);
+    C3DParam                       m_o3DParams;
+    sset<CMicrophoneNotifTarget *> m_oNotifTargets;
+};
+
+class CMicroFactoryNotifTarget
+{
+public:
+    virtual void fv_vMicrophoneCreated(CMicrophone &ro_Microphone) = 0;
+    virtual void fv_vMicrophoneDeleted(CMicrophone &ro_Microphone) = 0;
+};
+
+class CMicroFactory
 {
 public:
     CMicrophone *f_poCreateMicrophone(void);
-    unsigned char f_bDeleteMicrophone(CMicrophone *po_Microphone);
+    bool f_bDeleteMicrophone(CMicrophone *po_Microphone);
+    sset<CMicroFactoryNotifTarget *> m_oNotifTargets;
+    sset<CMicrophone *>              m_oMicrophones;
 };
 
 class CMicroManager
@@ -319,9 +358,10 @@ public:
     static void fs_vSetPanOn(bool bOn) { ms_bPanOn = bOn; }
     virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
     virtual unsigned int fv_uiGetNbMicrophones(void);
-    CMicrophoneCont m_oMicrophones;
-    static bool     ms_bPanOn;
+    CMicroFactory m_oMicrophones;
+    static bool   ms_bPanOn;
 };
+}
 
 class CLinkMicro
 {

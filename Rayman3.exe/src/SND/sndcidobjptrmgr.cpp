@@ -110,6 +110,54 @@ CIdObj *usnd::CIdObjPtrMgr::f_poGetIdObj(const CUUID &ro_Id)
     return (*o_It).second.second->m_poObj;
 }
 
+void usnd::CIdObjPtrMgr::f_vRemoveElement(CLookupElement &ro_Element)
+{
+    tdoElements::iterator o_It = m_oElements.find(ro_Element.m_oId);
+    CLookupTable         *po_Table = (*o_It).second.first;
+
+    po_Table->FUN_004167e0(*(*o_It).second.second);
+    if (po_Table->FUN_004167b0())
+    {
+        m_oTables.erase(po_Table);
+        delete po_Table;
+    }
+    m_oElements.erase(o_It);
+}
+
+CLookupElement &usnd::CIdObjPtrMgr::f_roFindOrCreateLUTElement(const CUUID &ro_Id)
+{
+    tdoElements::iterator o_It;
+    CLookupElement       *po_Element;
+    CLookupTable         *po_Table;
+
+    if (DAT_005d07fc == ro_Id)
+        return CLookupElement::ms_NULL;
+    o_It = m_oElements.find(ro_Id);
+    if (o_It != m_oElements.end())
+        po_Element = (*o_It).second.second;
+    else
+    {
+    po_Table = NULL;
+    for (tdoTables::iterator o_ItTable = m_oTables.begin(); o_ItTable != m_oTables.end(); o_ItTable++)
+    {
+        if (!(*o_ItTable)->FUN_004167c0())
+        {
+            po_Table = *o_ItTable;
+            break;
+        }
+    }
+    if (!po_Table)
+    {
+        po_Table = new CLookupTable(64);
+        m_oTables.insert(po_Table);
+    }
+    po_Element = po_Table->FUN_00416770();
+    po_Element->f_vSetId(ro_Id);
+    m_oElements.f_vAdd(ro_Id, po_Table, po_Element);
+    }
+    return *po_Element;
+}
+
 CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
 {
     CLookupElement &ro_Element = f_roFindOrCreateLUTElement(ro_Id);

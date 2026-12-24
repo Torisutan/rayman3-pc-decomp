@@ -1,8 +1,10 @@
 #include "SND/sndclink.hpp"
 
-bool CMicroManager::ms_bPanOn = true;
+using namespace usnd;
 
-CMicroManager &CMicroManager::fs_roGetInst(void)
+bool usnd::CMicroManager::ms_bPanOn = true;
+
+CMicroManager &usnd::CMicroManager::fs_roGetInst(void)
 {
     static CMicroManager o_Inst;
 
