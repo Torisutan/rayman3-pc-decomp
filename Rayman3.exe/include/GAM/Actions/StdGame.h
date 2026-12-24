@@ -75,11 +75,11 @@ unsigned char fn_bf1StandardGameGetIsDesactivateAtAll(struct tdstStandardGame_* 
 
 INLINE
 enum tdeObjectinitInit_ fn_eStandardGameGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
-    { return(h_StdGame->eInitFlagWhenDeadOrTaken); }
+    { return((enum tdeObjectinitInit_)h_StdGame->eInitFlagWhenDeadOrTaken); }
 
 INLINE
 enum tdeObjectinitInit_ fn_eStandardGameGetInitFlagWhenOutOfZone(struct tdstStandardGame_* h_StdGame)
-    { return(h_StdGame->eInitFlagWhenOutOfZone); }
+    { return((enum tdeObjectinitInit_)h_StdGame->eInitFlagWhenOutOfZone); }
 
 INLINE
 tdObjectType fn_otStandardGameGetPersonalType(struct tdstStandardGame_* h_StdGame)

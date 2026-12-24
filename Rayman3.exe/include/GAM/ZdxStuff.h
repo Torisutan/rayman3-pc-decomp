@@ -1,8 +1,6 @@
 #ifndef __GAM_ZDXSTUFF_H__
 #define __GAM_ZDXSTUFF_H__
 
-#include <stdlib.h>
-
 #include "SCT/Sector.h"
 
 struct COL_tdstCollideObject_;
@@ -14,7 +12,6 @@ struct tdstCsaList_;
 extern int g_hCollisionGeoObj;
 extern int g_hStaticCollisionGeoObj;
 
-void qsort(void*, unsigned int, unsigned int, int (*)(void*, void*));
 ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacterForONE, unsigned char _ucChannelNumberForONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned char _ucModuleOrCharacterForTWO, unsigned char _ucChannelNumberForTWO);
 struct COL_tdstCollideObject_* ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct MAT_tdstTransformation_** _p_hMatrix);
 int fn_bHadToCorrectActivationList(struct tdstCsaList_* _p_stCsaList);

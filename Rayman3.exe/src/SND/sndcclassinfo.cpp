@@ -9,6 +9,10 @@ usnd::CClassInfo::CClassInfo(const char *cz_Name, unsigned int uiObjectSize, uns
     CClassFactory::fs_roGetInst().f_vRegisterClass(*this);
 }
 
+usnd::CClassInfo::~CClassInfo()
+{
+}
+
 bool usnd::CClassInfo::f_bIs(const CClassInfo &ro_Info) const
 {
     return this == &ro_Info;

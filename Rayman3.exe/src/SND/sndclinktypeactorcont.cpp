@@ -18,6 +18,39 @@ int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2);
 int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff);
 int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size);
 
+int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
+{
+    int b_Answer = 0;
+
+    if (pst_Vector)
+    {
+        pst_Vector->f32x = 0.0f;
+        pst_Vector->f32y = 0.0f;
+        pst_Vector->f32z = 0.0f;
+        b_Answer = 1;
+    }
+    return b_Answer;
+}
+
+int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)
+{
+    int b_Answer = 0;
+
+    if (pst_RollOff)
+    {
+        pst_RollOff->rDistBackGround = 0;
+        pst_RollOff->rDistSatur = 0;
+        pst_RollOff->ucBackgroundVol = 0;
+        b_Answer = 1;
+    }
+    return b_Answer;
+}
+
+int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size)
+{
+    return strncpy(pch_String, "Nul string", s32_Size) != NULL;
+}
+
 static const tdstAllRetObjectSound gst_IGhostActor =
 {
     fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate,

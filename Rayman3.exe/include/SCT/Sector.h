@@ -172,7 +172,7 @@ union HIE_tduLinkedObject_ {
     struct tdstEngineObject_* p_stCharacter;
     struct GLI_tdstLight_* p_stLight;
     struct HIE_tdstModifierObject_* p_stModifierObject;
-    int p_Void;
+    void* p_Void;
 };
 
 struct HIE_tdstSuperObject_ {

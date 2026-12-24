@@ -282,10 +282,10 @@ def sym_name(sym):
 
 
 # The C++ behaves like two projects (inferred from the code, no build file survives): the engine's own sound files,
-# listed here, have exception frames, -GX; the sound library usnd has none and calls the tree helpers out of line, -MT.
+# and its effects, listed here, have exception frames, -GX; the sound library usnd has none and calls the tree helpers out of line, -MT.
 SND_R3 = {"%s.cpp" % n for n in """snd3d sndactor sndcJingle sndcextraeventactor sndclinkactor sndclinkcallbackresobj
     sndclinkcallbackresobjcont sndclinkmicro sndclinkmicrocont sndclinktypeactor sndclinktypeactorcont
-    snddatadirectory sndcdatadirectory sndcbankdesc sndcbankdesccont sndctextfilesrc sndldbin sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume""".split()}
+    snddatadirectory sndcdatadirectory sndcbankdesc sndcbankdesccont sndctextfilesrc sndldbin sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume AGO3""".split()}
 
 
 # the one file of the sound library that retail has without optimisation (inline functions expanded all the same)

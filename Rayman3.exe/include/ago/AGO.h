@@ -66,7 +66,7 @@ extern unsigned int g_ulNumberOfAgos;
 extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
 extern void AGO3_DisplayDigitalScore(struct GLD_tdstViewportAttributes_* p_stVpt);
-void AGO3_vAddPart(unsigned int PartNumber, struct MTH3D_tdstVector_* pPosition, struct MTH3D_tdstVector_* pDirection, struct GLI_tdstMaterial_* pMat1, float fParam1, float fParam2, struct MTH3D_tdstVector_* V1, struct MTH3D_tdstVector_* V2, struct MTH3D_tdstVector_* V3);
+void AGO3_vAddPart(unsigned int PartNumber, struct MTH3D_tdstVector_* pPosition, struct MTH3D_tdstVector_* pDirection, struct GLI_tdstMaterial_* pMat1, float fParam1, struct MTH3D_tdstVector_* V1, struct MTH3D_tdstVector_* V2, struct MTH3D_tdstVector_* V3, float fParam2);
 extern void AGO3_vBurryDiedParts(void);
 extern void AGO3_vDisplayAll(struct GLD_tdstViewportAttributes_* p_stViewport);
 extern void AGO3_vInit(void);
@@ -125,7 +125,7 @@ extern void GLI_vDesinitLifeBars(void);
 extern void GLI_vDisplayBigBossLifeBars(void);
 extern void GLI_vDisplayLifeBars(void);
 extern void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float yYMin, float xXMax, float yYMax, void* hMaterial);
-extern void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_* p_stPos1, struct MTH3D_tdstVector_* p_stPos2, float SizeX, float AnimTime, float Angle1, float Angle2, struct GLI_tdstMaterial_* hMaterial, struct GLD_tdstViewportAttributes_* p_stVpt, int bMode);
+extern void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_* p_stPos1, struct MTH3D_tdstVector_* p_stPos2, struct GLI_tdstMaterial_* hMaterial, float SizeX, struct GLD_tdstViewportAttributes_* p_stVpt, float AnimTime, int bMode, float fAlpha1, float fAlpha2);
 extern int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
 extern int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_* hMaterial, struct MTH3D_tdstVector_* p_stPos, float SizeX, float SizeY, float AnimTime);
 extern void GLI_vEndNewSprite(void);
@@ -133,7 +133,7 @@ extern void GLI_vPrepareDisplayingAGOs(struct GLD_tdstViewportAttributes_* p_stV
 extern void GLI_vProcessFilters(void);
 extern void GLI_vRemoveLights(void);
 extern void GLI_v_DisplayTobies(struct GLD_tdstViewportAttributes_* p_stViewport);
-extern int GLI_xRefreshAnimatedTextureIfNeeded(int hMaterial);
+extern long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_* hMaterial);
 unsigned int LUM_TestPosition(float* pPosition);
 extern void PS2GL_SetDestinationFrame(unsigned int ulFrame);
 extern void ProcessOldMovieEffect(void);

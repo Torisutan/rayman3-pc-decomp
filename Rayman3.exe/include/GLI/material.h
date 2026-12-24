@@ -14,7 +14,7 @@ void GLI_xGetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstCol
 void GLI_xGetMaterialDiffuseCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor);
 void GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int* p_bSwitch, float* p_fUSpeed, float* p_fVSpeed);
-void GLI_xSetMaterialTextureDecalage(struct GLI_tdstMaterial_*, float, float, int, int);
+void GLI_xSetMaterialTextureDecalage(ACP_tdxHandleOfMaterial hMaterial, long lNumberOfTexture, long bSwitch, float fUSpeed, float fVSpeed);
 void GLI_xSetMaterialTextureScrollingCoef(struct GLI_tdstMaterial_*, int, int, float, float);
 void GLI_xSetMaterialTextureScrollingOnOff(struct GLI_tdstMaterial_*, int);
 void GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);

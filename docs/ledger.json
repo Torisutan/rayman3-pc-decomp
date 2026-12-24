@@ -257,6 +257,24 @@
   "len": 3,
   "status": "EXACT"
  },
+ "0040a2b0": {
+  "name": "?fn_bObjectPosition@@YAHHHPAU_stVector@@@Z",
+  "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "0040a2d0": {
+  "name": "?fn_bGhostObjectRollOff@@YAHHHPAU_RollOffParam@@@Z",
+  "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "0040a2f0": {
+  "name": "?fn_bGhostObjectInfo@@YAHHHPADH@Z",
+  "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
  "0040a340": {
   "name": "??0CLinkTypeActorCont@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
@@ -726,8 +744,8 @@
   "status": "EXACT"
  },
  "0040c8c0": {
-  "name": "?fv_vVarAccessed@CMusicMarkerNotifTarget@@UAEXAAVCVar@usnd@@@Z",
-  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "name": "?Display@AGO3_DigitalScoreDisplay@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 3,
   "status": "EXACT"
  },
@@ -882,8 +900,8 @@
   "status": "EXACT"
  },
  "0040d450": {
-  "name": "?fv_vAddRef@CNotifTarget@usnd@@UAEXXZ",
-  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "name": "??1C_Vector@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 1,
   "status": "EXACT"
  },
@@ -2718,8 +2736,8 @@
   "status": "EXACT"
  },
  "00418870": {
-  "name": "??0CStdFileDestFlow@usnd@@QAE@XZ",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "??0CStdFileSrcFlow@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 113,
   "status": "EXACT"
  },
@@ -2748,8 +2766,8 @@
   "status": "EXACT"
  },
  "004189b0": {
-  "name": "?fv_uiSetPos@CStdFileDestFlow@usnd@@UAEIHW4ESEEKMODE@CFlow@2@@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "?fv_uiSetPos@CStdFileSrcFlow@usnd@@UAEIHW4ESEEKMODE@CFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 87,
   "status": "EXACT"
  },
@@ -2766,26 +2784,26 @@
   "status": "EXACT"
  },
  "00418a50": {
-  "name": "??_ECStdFileDestFlow@usnd@@$4PPPPPPPM@A@AEPAXI@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "??_ECStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
   "status": "EXACT"
  },
  "00418a90": {
-  "name": "?fv_uiGetPos@CStdFileDestFlow@usnd@@$4PPPPPPPM@A@AEIXZ",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "?fv_uiGetPos@CStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AEIXZ",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
   "status": "EXACT"
  },
  "00418aa0": {
-  "name": "?fv_uiSetPos@CStdFileDestFlow@usnd@@$4PPPPPPPM@A@AEIHW4ESEEKMODE@CFlow@2@@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "?fv_uiSetPos@CStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AEIHW4ESEEKMODE@CFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
   "status": "EXACT"
  },
  "00418ab0": {
-  "name": "?fv_uiWrite@CStdFileDestFlow@usnd@@$4PPPPPPPM@A@AEIPBXII@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdfiledestflow.cpp",
+  "name": "?fv_bIsEnd@CStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AE_NXZ",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
   "status": "EXACT"
  },
@@ -4020,8 +4038,8 @@
   "status": "EXACT"
  },
  "0041f6a0": {
-  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@1@ABU21@@Z",
-  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBUsstring@usnd@@PAVCBankDesc@@@1@ABU21@@Z",
+  "src": "Rayman3.exe/src/SND/sndcbankdesccont.cpp",
   "len": 106,
   "status": "EXACT"
  },
@@ -5873,6 +5891,12 @@
   "len": 113,
   "status": "EXACT"
  },
+ "0042eba0": {
+  "name": "??1CUnknownEnumVarTypes@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndunknown42EBA0.cpp",
+  "len": 235,
+  "status": "EXACT"
+ },
  "0042ec90": {
   "name": "?fs_roGetInst@CUnknownEnumVarTypes@usnd@@SAAAV12@XZ",
   "src": "Rayman3.exe/src/SND/sndunknown42EBA0.cpp",
@@ -5883,6 +5907,12 @@
   "name": "?f_roGetEnumVarType@CUnknownEnumVarTypes@usnd@@QAEABVCUnknownEnumVarType@2@PBD@Z",
   "src": "Rayman3.exe/src/SND/sndunknown42EBA0.cpp",
   "len": 430,
+  "status": "EXACT"
+ },
+ "0042ee90": {
+  "name": "?_Erase@?$stree@PBDU?$spair@QBDPAVCUnknownEnumVarType@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCUnknownEnumVarType@usnd@@UCStringIsLess@2@U?$sallocator@PAVCUnknownEnumVarType@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PAVCUnknownEnumVarType@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndunknown42EBA0.cpp",
+  "len": 57,
   "status": "EXACT"
  },
  "0042eed0": {
@@ -15699,6 +15729,636 @@
   "name": "Toby_SetTransparency",
   "src": "Rayman3.exe/src/Ago/Tobies.c",
   "len": 84,
+  "status": "EXACT"
+ },
+ "004a8220": {
+  "name": "AGO3_vInit",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "004a8240": {
+  "name": "AGO3_vProcessAll",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004a8280": {
+  "name": "AGO3_vDisplayAll",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 93,
+  "status": "EXACT"
+ },
+ "004a82e0": {
+  "name": "AGO3_vBurryDiedParts",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "004a8350": {
+  "name": "FUN_004a8350",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 81,
+  "status": "EXACT"
+ },
+ "004a83b0": {
+  "name": "?Display@AGO3_Part@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004a83e0": {
+  "name": "?Init@AGO3_SimpleSparks@@QAEXPAUMTH3D_tdstVector_@@PAUGLI_tdstMaterial_@@0M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 309,
+  "status": "EXACT"
+ },
+ "004a8520": {
+  "name": "?DesInit@AGO3_SimpleSparks@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 28,
+  "status": "EXACT"
+ },
+ "004a8540": {
+  "name": "?Process@AGO3_SimpleSparks@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 220,
+  "status": "EXACT"
+ },
+ "004a8620": {
+  "name": "?Display@AGO3_SimpleSparks@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 87,
+  "status": "EXACT"
+ },
+ "004a8680": {
+  "name": "?Init@AGO3_GrowingUVAnimatedFireBallMoving@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 180,
+  "status": "EXACT"
+ },
+ "004a8740": {
+  "name": "?Init@AGO3_GrowingUVAnimatedFireBall@@QAEXPAUMTH3D_tdstVector_@@PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 159,
+  "status": "EXACT"
+ },
+ "004a87e0": {
+  "name": "?Process@AGO3_GrowingUVAnimatedFireBall@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 103,
+  "status": "EXACT"
+ },
+ "004a8850": {
+  "name": "?Process@AGO3_GrowingUVAnimatedFireBallMoving@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 221,
+  "status": "EXACT"
+ },
+ "004a8930": {
+  "name": "?Display@AGO3_GrowingUVAnimatedFireBall@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 95,
+  "status": "EXACT"
+ },
+ "004a8990": {
+  "name": "?Display@AGO3_GrowingFireBall@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "004a89e0": {
+  "name": "?Init@AGO3_Target@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "004a8a70": {
+  "name": "?Process@AGO3_BeamWithUVs@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "004a8a80": {
+  "name": "?Display@AGO3_Target@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 89,
+  "status": "EXACT"
+ },
+ "004a8ae0": {
+  "name": "?Init@AGO3_Smoke@@QAEXPAUMTH3D_tdstVector_@@PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 487,
+  "status": "EXACT"
+ },
+ "004a8cd0": {
+  "name": "?Process@AGO3_Smoke@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 171,
+  "status": "EXACT"
+ },
+ "004a8d80": {
+  "name": "?Display@AGO3_Smoke@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 148,
+  "status": "EXACT"
+ },
+ "004a8e20": {
+  "name": "?Init@AGO3_BeamWithUVs@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@MM@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "004a8e80": {
+  "name": "?Display@AGO3_BeamWithUVs@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "004a8ec0": {
+  "name": "??0AGO3_WaveEnvelopedFist@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "004a8f10": {
+  "name": "?DesInit@AGO3_WaveEnvelopedFist@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "004a8f30": {
+  "name": "?Init@AGO3_WaveEnvelopedFist@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 353,
+  "status": "EXACT"
+ },
+ "004a94e0": {
+  "name": "??0AGO3_WaveEnvelopedFist2@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "004a9520": {
+  "name": "?DesInit@AGO3_WaveEnvelopedFist2@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "004a9540": {
+  "name": "?Init@AGO3_WaveEnvelopedFist2@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 332,
+  "status": "EXACT"
+ },
+ "004a9ac0": {
+  "name": "?Init@AGO3_ShootSmoke@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 341,
+  "status": "EXACT"
+ },
+ "004a9c20": {
+  "name": "?Process@AGO3_ShootSmoke@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 35,
+  "status": "EXACT"
+ },
+ "004a9eb0": {
+  "name": "??0C_Vector@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 3,
+  "status": "EXACT"
+ },
+ "004a9f70": {
+  "name": "??0AGO3_TurningFistSmoke@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 124,
+  "status": "EXACT"
+ },
+ "004aa000": {
+  "name": "??0AGO3_FS_SpriteData@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "004aa030": {
+  "name": "??1AGO3_FS_SpriteData@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "004aa960": {
+  "name": "??0AGO3_FistSmoke@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 124,
+  "status": "EXACT"
+ },
+ "004aa9e0": {
+  "name": "?DesInit@AGO3_FistSmoke@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "004aae40": {
+  "name": "?Process@AGO3_FistSmoke@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 628,
+  "status": "EXACT"
+ },
+ "004ab360": {
+  "name": "?Init@AGO3_SpriteDurationFade@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 156,
+  "status": "EXACT"
+ },
+ "004ab400": {
+  "name": "?Process@AGO3_SpriteDurationFade@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 108,
+  "status": "EXACT"
+ },
+ "004ab470": {
+  "name": "?Display@AGO3_SpriteDurationFade@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004ab4c0": {
+  "name": "?Init@AGO3_SpriteZoom@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 87,
+  "status": "EXACT"
+ },
+ "004ab520": {
+  "name": "?Process@AGO3_SpriteZoom@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 126,
+  "status": "EXACT"
+ },
+ "004ab5a0": {
+  "name": "?Display@AGO3_SpriteZoom@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 47,
+  "status": "EXACT"
+ },
+ "004ab5d0": {
+  "name": "?Init@AGO3_ScrollMatUV@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 372,
+  "status": "EXACT"
+ },
+ "004ab750": {
+  "name": "?DesInit@AGO3_ScrollMatUV@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004ab860": {
+  "name": "?Init@AGO3_Chain@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 489,
+  "status": "EXACT"
+ },
+ "004aba50": {
+  "name": "?Display@AGO3_Chain@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 109,
+  "status": "EXACT"
+ },
+ "004abac0": {
+  "name": "??0AGO3_HurricaneUpper@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 99,
+  "status": "EXACT"
+ },
+ "004abb30": {
+  "name": "?Kill_Enabled@AGO3_HurricaneUpper@@UAEHXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 3,
+  "status": "EXACT"
+ },
+ "004abb40": {
+  "name": "?Init@AGO3_HurricaneUpper@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 526,
+  "status": "EXACT"
+ },
+ "004abd50": {
+  "name": "?Process@AGO3_HurricaneUpper@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 730,
+  "status": "EXACT"
+ },
+ "004ac190": {
+  "name": "?Init@AGO3_CanRipple@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 252,
+  "status": "EXACT"
+ },
+ "004ac290": {
+  "name": "?Process@AGO3_CanRipple@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 395,
+  "status": "EXACT"
+ },
+ "004ac420": {
+  "name": "?Display@AGO3_CanRipple@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 204,
+  "status": "EXACT"
+ },
+ "004ac4f0": {
+  "name": "??0AGO3_SwirlingBubbles@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 38,
+  "status": "EXACT"
+ },
+ "004ac520": {
+  "name": "?DesInit@AGO3_SwirlingBubbles@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004ac530": {
+  "name": "?Init@AGO3_SwirlingBubbles@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 103,
+  "status": "EXACT"
+ },
+ "004aca80": {
+  "name": "?Display@AGO3_SwirlingBubbles@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 81,
+  "status": "EXACT"
+ },
+ "004acae0": {
+  "name": "??0AGO3_SphericalRadiance@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 333,
+  "status": "EXACT"
+ },
+ "004acc30": {
+  "name": "?DesInit@AGO3_SphericalRadiance@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "004acc50": {
+  "name": "?Init@AGO3_SphericalRadiance@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 147,
+  "status": "EXACT"
+ },
+ "004ad320": {
+  "name": "?Display@AGO3_SphericalRadiance@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 143,
+  "status": "EXACT"
+ },
+ "004ad3b0": {
+  "name": "??0AGO3_LightExplosion@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 17,
+  "status": "EXACT"
+ },
+ "004ad860": {
+  "name": "?Process@AGO3_LightExplosion@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 816,
+  "status": "EXACT"
+ },
+ "004adb90": {
+  "name": "?Display@AGO3_LightExplosion@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 232,
+  "status": "EXACT"
+ },
+ "004adc80": {
+  "name": "?Init@AGO3_ScoreDisplay@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "004add00": {
+  "name": "?Display@AGO3_ScoreDisplay@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 139,
+  "status": "EXACT"
+ },
+ "004add90": {
+  "name": "AGO3_DisplayDigitalScore",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "004adde0": {
+  "name": "??0AGO3_DigitalScoreDisplay@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 138,
+  "status": "EXACT"
+ },
+ "004ade70": {
+  "name": "?SetSizes@AGO3_DigitalScoreDisplay@@QAEXM@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 390,
+  "status": "EXACT"
+ },
+ "004ae000": {
+  "name": "?FUN_004ae000@AGO3_DigitalScoreDisplay@@QAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004ae040": {
+  "name": "?DesInit@AGO3_DigitalScoreDisplay@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "004ae0a0": {
+  "name": "?Init@AGO3_DigitalScoreDisplay@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 1343,
+  "status": "EXACT"
+ },
+ "004ae5e0": {
+  "name": "?Process@AGO3_DigitalScoreDisplay@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 1497,
+  "status": "EXACT"
+ },
+ "004aebc0": {
+  "name": "?FUN_004aebc0@AGO3_DigitalScoreDisplay@@QAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 74,
+  "status": "EXACT"
+ },
+ "004af0a0": {
+  "name": "??0AGO3_Snowboard_SnowEffect@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 84,
+  "status": "EXACT"
+ },
+ "004af100": {
+  "name": "?DesInit@AGO3_Snowboard_SnowEffect@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004af110": {
+  "name": "?Init@AGO3_Snowboard_SnowEffect@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 642,
+  "status": "EXACT"
+ },
+ "004af580": {
+  "name": "?GeneratePartsOnAir@AGO3_Snowboard_SnowEffect@@QAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 506,
+  "status": "EXACT"
+ },
+ "004af780": {
+  "name": "?GeneratePartsOnLanding@AGO3_Snowboard_SnowEffect@@QAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 243,
+  "status": "EXACT"
+ },
+ "004af880": {
+  "name": "?Process@AGO3_Snowboard_SnowEffect@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 42,
+  "status": "EXACT"
+ },
+ "004af8b0": {
+  "name": "?Display@AGO3_Snowboard_SnowEffect@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 113,
+  "status": "EXACT"
+ },
+ "004af930": {
+  "name": "?Init@AGO3_SpriteDurationFade2@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 121,
+  "status": "EXACT"
+ },
+ "004af9b0": {
+  "name": "?Process@AGO3_ScoreDisplay@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "004af9f0": {
+  "name": "?Display@AGO3_SpriteDurationFade2@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "004afa50": {
+  "name": "??0AGO3_CustomRipple@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 113,
+  "status": "EXACT"
+ },
+ "004afe00": {
+  "name": "?Process@AGO3_CustomRipple@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 774,
+  "status": "EXACT"
+ },
+ "004b0110": {
+  "name": "?Display@AGO3_CustomRipple@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "004b0190": {
+  "name": "??0AGO3_OrientedTarget@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "004b01a0": {
+  "name": "?Init@AGO3_OrientedTarget@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 102,
+  "status": "EXACT"
+ },
+ "004b05c0": {
+  "name": "AGO3_DisplayTransitionMessage",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "004b05e0": {
+  "name": "??0AGO3_Transition@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 54,
+  "status": "EXACT"
+ },
+ "004b0620": {
+  "name": "?DesInit@AGO3_Transition@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004b0630": {
+  "name": "?Init@AGO3_Transition@@QAEXPAUMTH3D_tdstVector_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 70,
+  "status": "EXACT"
+ },
+ "004b0680": {
+  "name": "?Process@AGO3_Transition@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 215,
+  "status": "EXACT"
+ },
+ "004b0f90": {
+  "name": "?Process@AGO3_LinkChainComputing@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004b13f0": {
+  "name": "?FUN_004b13f0@@YAHXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "004b2860": {
+  "name": "?DesInit@AGO3_LightExplosion@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "004b2890": {
+  "name": "??0AGO3_LinkChainComputing@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "004b28b0": {
+  "name": "?DesInit@AGO3_LinkChainComputing@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "004b28c0": {
+  "name": "AGO3_dwGetLastHandle",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "004b28d0": {
+  "name": "?AGO3_vKill@@YAXH@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "004b2920": {
+  "name": "?AGO3_ReInit@@YAXIIPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 108,
   "status": "EXACT"
  },
  "004b2990": {

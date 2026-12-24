@@ -33,6 +33,22 @@ void usnd::CStdFileSrcFlow::f_vClose(void)
     }
 }
 
+unsigned int usnd::CStdFileSrcFlow::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
+{
+    if (!m_pFile)
+        return 0;
+    switch (e_Mode)
+    {
+    case E_Begin:
+        return FUN_00424bf0(m_pFile, iOffset, SEEK_SET);
+    case E_End:
+        return FUN_00424bf0(m_pFile, iOffset, SEEK_END);
+    case E_Current:
+        return FUN_00424bf0(m_pFile, iOffset, SEEK_CUR);
+    }
+    return 0;
+}
+
 unsigned int usnd::CStdFileSrcFlow::fv_uiGetPos(void)
 {
     int iPos;
