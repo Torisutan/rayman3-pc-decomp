@@ -3,6 +3,7 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "FIL.h"
 #include "HMU.h"
+#include "FIL/Specif/PC_Pict.h"
 #include "GLI/Specif/d3d8.h"
 
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
@@ -27,10 +28,15 @@ GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 long                 DAT_005e6c50;
-void                *DAT_007edb20;
+char                 DAT_005bf694[] = "Bmp";
+struct FIL_tdstGF_   DAT_007edb20;
 
 void FUN_004852f0(void);
 void FUN_0046fd60(void);
+void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
 void __cdecl FUN_004704e0(char *p_szMode)
 {
@@ -97,13 +103,28 @@ BOOL FUN_004709b0(char *p_szName)
 {
     char szPath[24];
 
-    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, "Bmp");
+    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, DAT_005bf694);
     return FIL_fn_bIsFileExist(szPath) != FALSE;
+}
+
+void FUN_004709f0(char *p_szName)
+{
+    char szPath[24];
+
+    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, DAT_005bf694);
+    if (!_stricmp(DAT_005bf694, "Bmp"))
+        FUN_0055c850(szPath, &DAT_007edb20);
+    else if (!_stricmp(DAT_005bf694, "Jpg"))
+        FUN_0055cfd0(szPath, &DAT_007edb20);
+    else if (!_stricmp(DAT_005bf694, "Png"))
+        FUN_0055cb70(szPath, &DAT_007edb20);
+    else if (!_stricmp(DAT_005bf694, "Gf"))
+        FUN_0055b900(szPath, &DAT_007edb20);
 }
 
 void FUN_00470ad0(void)
 {
-    HMU_fn_vFree(&DAT_007edb20, 1);
+    HMU_fn_vFree((void **)&DAT_007edb20.p_ucBitMap, 1);
 }
 
 void FUN_00470ae0(void)
@@ -154,4 +175,24 @@ void FUN_00470db0(void)
         FUN_0046fd60();
         DAT_005e6c50 = 0;
     }
+}
+
+long FUN_0047bae0(void)
+{
+    return GLI_g_stDisplayMode.bFullScreen;
+}
+
+long FUN_0047baf0(void)
+{
+    return GLI_g_stDisplayMode.lWidth;
+}
+
+long FUN_0047bb00(void)
+{
+    return GLI_g_stDisplayMode.lHeight;
+}
+
+long FUN_0047bb10(void)
+{
+    return GLI_g_stDisplayMode.lBitsPerPixel;
 }

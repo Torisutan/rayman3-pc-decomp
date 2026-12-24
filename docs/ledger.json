@@ -4841,6 +4841,12 @@
   "len": 15,
   "status": "EXACT"
  },
+ "00470200": {
+  "name": "FUN_00470200",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 335,
+  "status": "EXACT"
+ },
  "00470350": {
   "name": "FUN_00470350",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -4905,6 +4911,12 @@
   "name": "FUN_004709b0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
   "len": 53,
+  "status": "EXACT"
+ },
+ "004709f0": {
+  "name": "FUN_004709f0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 209,
   "status": "EXACT"
  },
  "00470ad0": {
@@ -5177,6 +5189,12 @@
   "len": 48,
   "status": "EXACT"
  },
+ "00472310": {
+  "name": "FUN_00472310",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 214,
+  "status": "EXACT"
+ },
  "004723f0": {
   "name": "FUN_004723f0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -5189,10 +5207,82 @@
   "len": 11,
   "status": "EXACT"
  },
+ "00472640": {
+  "name": "FUN_00472640",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 248,
+  "status": "EXACT"
+ },
+ "00472fc0": {
+  "name": "FUN_00472fc0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 203,
+  "status": "EXACT"
+ },
+ "00473090": {
+  "name": "FUN_00473090",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 215,
+  "status": "EXACT"
+ },
+ "004787a0": {
+  "name": "FUN_004787a0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 91,
+  "status": "EXACT"
+ },
+ "00478800": {
+  "name": "FUN_00478800",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "00478810": {
+  "name": "FUN_00478810",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "00478870": {
+  "name": "FUN_00478870",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 11,
+  "status": "EXACT"
+ },
  "0047a300": {
   "name": "GLI_vDisplayFrame",
   "src": "Rayman3.exe/src/GLI/u_Draw.c",
   "len": 102,
+  "status": "EXACT"
+ },
+ "0047b550": {
+  "name": "FUN_0047b550",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 173,
+  "status": "EXACT"
+ },
+ "0047bae0": {
+  "name": "FUN_0047bae0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "0047baf0": {
+  "name": "FUN_0047baf0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0047bb00": {
+  "name": "FUN_0047bb00",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0047bb10": {
+  "name": "FUN_0047bb10",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 6,
   "status": "EXACT"
  },
  "0047c150": {
@@ -5907,6 +5997,24 @@
   "name": "FUN_00496b90",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
   "len": 82,
+  "status": "EXACT"
+ },
+ "004975e0": {
+  "name": "FUN_004975e0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_FireFx.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "00497ac0": {
+  "name": "FUN_00497ac0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_GrassFx.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004997b0": {
+  "name": "FUN_004997b0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_WaterFx.c",
+  "len": 72,
   "status": "EXACT"
  },
  "00499800": {

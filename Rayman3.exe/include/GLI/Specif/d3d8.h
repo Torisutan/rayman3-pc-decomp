@@ -22,6 +22,8 @@ typedef enum _D3DFORMAT
     D3DFMT_FORCE_DWORD = 0x7fffffff
 } D3DFORMAT;
 
+#define D3DCOLOR_ARGB(a,r,g,b) \
+    ((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define D3DDEVTYPE_HAL          1
 #define D3DRTYPE_TEXTURE        3
 #define D3DPOOL_DEFAULT         0
@@ -31,6 +33,7 @@ typedef enum _D3DFORMAT
 #define D3DUSAGE_WRITEONLY      0x00000008L
 #define D3DUSAGE_SOFTWAREPROCESSING 0x00000010L
 #define D3DUSAGE_DYNAMIC        0x00000200L
+#define D3DLOCK_NOOVERWRITE     0x00001000L
 #define D3DLOCK_DISCARD         0x00002000L
 #define D3DFVF_XYZ              0x002
 #define D3DLOCK_NOSYSLOCK       0x00000800L
