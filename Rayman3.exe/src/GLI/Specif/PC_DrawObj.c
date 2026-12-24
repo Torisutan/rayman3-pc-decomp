@@ -7,6 +7,7 @@
 #include "GLI/Specif/mater_st.h"
 #include "GEO.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DrawList.h"
 #include "GAM.h"
 #include "MTH.h"
 
@@ -36,12 +37,6 @@ extern float             DAT_0063c03c;
 
 #define C_SpriteVertices 4000
 #define C_ScreenVertices 1000
-typedef struct GLI_tdstSpriteVertex_ {
-    struct MTH3D_tdstVector_ stPosition;
-    unsigned long ulColor;
-    float xU;
-    float xV;
-} GLI_tdstSpriteVertex;
 typedef struct GLI_tdstScreenVertex_ {
     float xX;
     float xY;

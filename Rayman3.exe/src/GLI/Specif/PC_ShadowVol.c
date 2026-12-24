@@ -27,7 +27,7 @@ ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
 extern unsigned char     DAT_0063be50;
 extern unsigned char     DAT_00637d8c;
-extern BOOL              DAT_007eb184;
+extern struct ISI_tdstColor_ *DAT_007eb184;
 unsigned long            DAT_00637d98;
 unsigned long            DAT_005f5ea0;
 unsigned long            DAT_005f5ea4;
@@ -57,10 +57,19 @@ struct MTH3D_tdstVector_ DAT_005bfb00 = { 0.0f, 0.0f, -1.0f };
 float                    DAT_005bfb0c = 10.0f;
 
 #define C_ShadowVolumes 100
+#define C_ShadowFaces   15000
 GLI_tdstShadowVolume     DAT_007e6460[C_ShadowVolumes];
 extern unsigned char     DAT_007e758d;
+long                     DAT_00637d60;
+struct MTH3D_tdstVector_ DAT_00637d64;
+float                    DAT_00637d70;
+struct MTH3D_tdstVector_ DAT_00637d74;
+struct MTH3D_tdstVector_ DAT_00637d80;
 void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
 extern struct MAT_tdstTransformation_ *g_p_stCurrentMatrix;
+unsigned char FUN_00492730(void);
+void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown);
+void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown);
 void FUN_0048c770(void);
 void FUN_00495940(void *p_vUnknown08, unsigned long ulUnknown18, unsigned long ulUnknown10, unsigned long ulUnknown1C, unsigned long ulUnknown14);
 void FUN_004943a0(void *p_vUnknown04);
@@ -215,7 +224,7 @@ void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
         FUN_00496ee0(p_stVpt);
         FUN_0048b6c0(FALSE);
         FUN_00496f30(p_stVpt);
-        DAT_007eb184 = TRUE;
+        DAT_007eb184 = (struct ISI_tdstColor_ *)TRUE;
         FUN_00492720(FALSE);
         GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
         FUN_00477cb0(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);

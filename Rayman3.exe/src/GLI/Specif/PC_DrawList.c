@@ -18,7 +18,9 @@ extern long              DAT_00754fc8;
 extern struct MAT_tdstTransformation_ DAT_007e6340;
 extern void             *DAT_007e6440;
 extern float             DAT_007eaf68;
-extern BOOL              DAT_007eb184;
+extern struct ISI_tdstColor_ *DAT_007eb184;
+extern unsigned char     DAT_00637d9c;
+extern unsigned char     DAT_007e758d;
 extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
 extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
@@ -58,7 +60,13 @@ void FUN_0048e1f0(void *p_vElement);
 void FUN_004943a0(void *p_vElement);
 void FUN_004fd5d0(struct GEO_tdstGeometricObject_ *p_stObj, ACP_tdxIndex xElement, struct GLI_tdstMaterial_ **p_hMaterial);
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
-void FUN_00493060(struct GEO_tdstGeometricObject_ *p_stObj, struct GLI_tdstLight_ **d_p_stLights, long lNbLights);
+void FUN_0047d320(void);
+void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
+void FUN_0048c770(void);
+void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown);
+void FUN_00496c10(void);
+void FUN_00496c90(void);
+void FUN_0049ac90(void);
 
 long FUN_004928a0(struct GLI_tdstCamera_ *p_stCam);
 void FUN_00492980(ACP_tdxIndex xElement);
@@ -141,9 +149,9 @@ long FUN_004928a0(struct GLI_tdstCamera_ *p_stCam)
     return SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_PROJECTION, &stProjection));
 }
 
-void FUN_00492930(BOOL bValue)
+void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj)
 {
-    DAT_007eb184 = bValue;
+    DAT_007eb184 = p_ListOfRLI;
 }
 
 void FUN_00492940(void *p_vValue)
@@ -352,6 +360,53 @@ void FUN_00492fc0(struct GLI_tdstLight_ **d_p_stLights, long lNbLights)
     }
 }
 
+void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, int lDrawModeMask)
+{
+    struct MAT_tdstTransformation_ stSavedMatrix = { 0 };
+    struct GLI_tdstSpecificAttributesFor3D_ *p_stSpecific;
+
+    if (p_stObj->xNbPoints > GLI_C_lMaxVertexPerObject)
+        return;
+    p_stSpecific = (struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD;
+    GLI_BIG_GLOBALS->p_stVpt = p_stVpt;
+    GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
+    GLI_BIG_GLOBALS->lClippingModeMask = 0;
+    GLI_BIG_GLOBALS->p_stObj = p_stObj;
+    GLI_BIG_GLOBALS->gs_st_CurrentMatrix = g_p_stCurrentMatrix;
+    GLI_BIG_GLOBALS->gs_st_CameraMatrix = &p_stSpecific->p_stCam->stMatrix;
+    GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
+    if (GEO_bIsLookAt(p_stObj))
+    {
+        stSavedMatrix = *g_p_stCurrentMatrix;
+        GEO_vTurnLookAt(p_stObj, p_stVpt, NULL, g_p_stCurrentMatrix);
+    }
+    FUN_00494d70((D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix);
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix)))
+        return;
+    FUN_0047d320();
+    FUN_00492f20(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
+    FUN_00496290(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport, 0);
+    if (DAT_00637d9c)
+        FUN_00496c10();
+    if ((DAT_007e758d == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (DAT_007e758d == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || DAT_007e758d == 3)
+        FUN_00489b50(p_stObj);
+    FUN_00492cc0(0, p_stVpt);
+    FUN_0049ac90();
+    if (DAT_00637d9c && (lDrawModeMask & GLI_C_lIsNotVisibleInSymetricWorld))
+    {
+        FUN_00496c90();
+        FUN_0048c770();
+    }
+    if (GEO_bIsLookAt(p_stObj))
+        *g_p_stCurrentMatrix = stSavedMatrix;
+    FUN_00492fc0(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
+}
+
+void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag)
+{
+    GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
+}
+
 void FUN_00494a30(void)
 {
     struct GLI_tdstDrawList_ *p_stList = NULL;
@@ -410,7 +465,7 @@ void FUN_00494ad0(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stLi
     p_stList->stElements.p_stCurrent->hIPO = DAT_00841670;
     p_stList->stElements.p_stCurrent->p_stObj = GLI_BIG_GLOBALS->p_stObj;
     p_stList->stElements.p_stCurrent->lType = lType;
-    p_stList->stElements.p_stCurrent->lUnknown_90 = DAT_007eb184;
+    p_stList->stElements.p_stCurrent->p_stRLI = DAT_007eb184;
     p_stList->stElements.p_stCurrent->p_stMatrix = GLI_DRAW_LIST->stMatrices.p_stCurrent;
     p_stList->stElements.p_stCurrent->stMatrix = *GLI_BIG_GLOBALS->gs_st_CurrentMatrix;
     FUN_00495850();

@@ -5519,6 +5519,12 @@
   "len": 108,
   "status": "EXACT"
  },
+ "0047c1c0": {
+  "name": "FUN_0047c1c0",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 380,
+  "status": "EXACT"
+ },
  "0047ca90": {
   "name": "GLI_vCopyCamera",
   "src": "Rayman3.exe/src/GLI/Camera.c",
@@ -6065,6 +6071,30 @@
   "len": 68,
   "status": "EXACT"
  },
+ "0048a140": {
+  "name": "GLI_lSendVisualSetToViewportWithRLI2",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 362,
+  "status": "EXACT"
+ },
+ "0048a2b0": {
+  "name": "GLI_lSendVisualSetToViewportWithRLI2Flag",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 367,
+  "status": "EXACT"
+ },
+ "0048a420": {
+  "name": "GLI_lSendVisualSetToViewportBV2",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 288,
+  "status": "EXACT"
+ },
+ "0048a540": {
+  "name": "GLI_lSendVisualSetToViewport2",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 172,
+  "status": "EXACT"
+ },
  "0048a5f0": {
   "name": "GLI_hGetRLI",
   "src": "Rayman3.exe/src/GLI/VisuaSet.c",
@@ -6191,6 +6221,84 @@
   "len": 185,
   "status": "EXACT"
  },
+ "0048cb60": {
+  "name": "FUN_0048cb60",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 366,
+  "status": "EXACT"
+ },
+ "0048d110": {
+  "name": "FUN_0048d110",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 321,
+  "status": "EXACT"
+ },
+ "0048d260": {
+  "name": "FUN_0048d260",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "0048d280": {
+  "name": "FUN_0048d280",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 1241,
+  "status": "EXACT"
+ },
+ "0048d760": {
+  "name": "FUN_0048d760",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 1117,
+  "status": "EXACT"
+ },
+ "0048dbc0": {
+  "name": "FUN_0048dbc0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 1417,
+  "status": "EXACT"
+ },
+ "0048e150": {
+  "name": "FUN_0048e150",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 159,
+  "status": "EXACT"
+ },
+ "0048f140": {
+  "name": "FUN_0048f140",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 309,
+  "status": "EXACT"
+ },
+ "0048f280": {
+  "name": "FUN_0048f280",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 137,
+  "status": "EXACT"
+ },
+ "0048f310": {
+  "name": "FUN_0048f310",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 39,
+  "status": "EXACT"
+ },
+ "0048f340": {
+  "name": "FUN_0048f340",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 395,
+  "status": "EXACT"
+ },
+ "0048f4d0": {
+  "name": "FUN_0048f4d0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 951,
+  "status": "EXACT"
+ },
+ "0048f890": {
+  "name": "FUN_0048f890",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 1000,
+  "status": "EXACT"
+ },
  "004912a0": {
   "name": "GLD_vSetDefinedPixelFormat",
   "src": "Rayman3.exe/src/GLI/PixFmt.c",
@@ -6288,7 +6396,7 @@
   "status": "EXACT"
  },
  "00492930": {
-  "name": "FUN_00492930",
+  "name": "GLI_xSetRLIForNextObjectToDraw",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
   "len": 10,
   "status": "EXACT"
@@ -6327,6 +6435,18 @@
   "name": "FUN_00492fc0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
   "len": 154,
+  "status": "EXACT"
+ },
+ "00493060": {
+  "name": "GLI_xSendObjectToViewportWithLights",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
+  "len": 455,
+  "status": "EXACT"
+ },
+ "00493230": {
+  "name": "GLI_xSendObjectToViewportWithLightsFlag",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
+  "len": 24,
   "status": "EXACT"
  },
  "00494a30": {

@@ -50,6 +50,52 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
 }
 
+void FUN_0047c1c0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stResult, float xX, float xY, float xDepth)
+{
+    struct MAT_tdstTransformation_ stMatrix;
+    struct MAT_tdstTransformation_ stInvMatrix;
+    struct MTH3D_tdstVector_ stVertex;
+    struct GLI_tdst2DVertex_ stScreen;
+    struct GLI_tdstCamera_ *p_stCam;
+    float xWidth, xRatio, xScreen, xInvDepth;
+
+    xWidth = (float)p_stVpt->dwWidth;
+    xRatio = xWidth / 640.0f;
+    stScreen.xX = xX * 640.0f;
+    stScreen.xY = xY * 480.0f;
+    p_stCam = ((struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD)->p_stCam;
+    switch (p_stCam->lCameraMode)
+    {
+    case GLI_C_lIsoCamWithDistorsion:
+    case GLI_C_lIsoCamWithoutDistorsion:
+        xScreen = 0.1f;
+        break;
+    case GLI_C_lPersCamWithDistorsion:
+    case GLI_C_lPersCamWithoutDistorsion:
+        xScreen = xWidth * p_stCam->xScreen / 640.0f;
+        break;
+    default:
+        p_stResult->xX = p_stResult->xY = p_stResult->xZ = MTH_C_ZERO;
+        return;
+    }
+    if (xDepth != 0.0)
+    {
+        xInvDepth = 1.0f / xDepth;
+        stVertex.xX = (stScreen.xX - 320.0f) / p_stCam->stScale.xX * xInvDepth;
+        stVertex.xY = (stScreen.xY - 240.0f) / p_stCam->stScale.xY * xInvDepth;
+        stVertex.xZ = (xDepth + 1.0f) * xInvDepth * xScreen / (xRatio * xRatio);
+    }
+    else
+    {
+        stVertex.xX = (stScreen.xX - 320.0f) / p_stCam->stScale.xX;
+        stVertex.xY = (stScreen.xY - 240.0f) / p_stCam->stScale.xY;
+        stVertex.xZ = 0.0f;
+    }
+    GLI_xGetCameraMatrix(p_stCam, &stMatrix);
+    MAT_fn_vInvert(&stInvMatrix, &stMatrix);
+    MAT_fn_vApplyOnVertex(p_stResult, &stInvMatrix, &stVertex);
+}
+
 void GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
 {
     memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));

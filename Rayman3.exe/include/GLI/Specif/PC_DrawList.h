@@ -31,7 +31,7 @@ typedef struct GLI_tdstDrawElement_
     struct MAT_tdstTransformation_ stMatrix;
     GLI_tdstDrawState *p_stState;
     struct tdstFogParams_ stFog;
-    long lUnknown_90;
+    struct ISI_tdstColor_ *p_stRLI;
     long lCurrentDrawMask;
     long xSkinIndex;
     long hSkinMaterial;
@@ -108,5 +108,12 @@ typedef struct GLI_tdstDrawList_
 
 #define GLI_C_lNbDrawLists	3
 #define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->pvUnknown_5A668)
+
+typedef struct GLI_tdstSpriteVertex_ {
+    struct MTH3D_tdstVector_ stPosition;
+    unsigned long ulColor;
+    float xU;
+    float xV;
+} GLI_tdstSpriteVertex;
 
 #endif
