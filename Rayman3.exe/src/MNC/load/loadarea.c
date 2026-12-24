@@ -50,11 +50,6 @@ __inline unsigned int MNC_fn_ulComputeChecksum(char* _pcBuffer, unsigned int _u3
     return u32Checksum;
 }
 
-void* MNC_fn_pvDefaultAllocator(unsigned int u32Size)
-{
-    return HMU_fn_p_vMalloc(u32Size, 0);
-}
-
 void MNC_fn_vDefaultDeallocator(void* pvPointer)
 {
     HMU_fn_vFree(&pvPointer, 0);

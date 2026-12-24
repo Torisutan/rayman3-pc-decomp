@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "SND/smap.hpp"
 #include "SND/sndrestype.hpp"
+#include "SND/sndsampledata.hpp"
 
 namespace usnd
 {
@@ -76,15 +77,6 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void *m_pvUnknown40;
-};
-
-struct sUnknownWav0
-{
-    int            m_iUnknown0;
-    unsigned int   m_uiNbChannels;
-    unsigned int   m_uiFrequency;
-    unsigned char  m_ucNbBits;
-    unsigned short m_uwNbBlockBytes;
 };
 
 class CUnknownWav1

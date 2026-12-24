@@ -923,6 +923,18 @@
   "len": 180,
   "status": "EXACT"
  },
+ "00410c20": {
+  "name": "?FUN_00410c20@usnd@@YAHPBD0PADI@Z",
+  "src": "Rayman3.exe/src/SND/sndpath.cpp",
+  "len": 87,
+  "status": "EXACT"
+ },
+ "00410c80": {
+  "name": "?FUN_00410c80@usnd@@YAHPBD0PADI@Z",
+  "src": "Rayman3.exe/src/SND/sndpath.cpp",
+  "len": 179,
+  "status": "EXACT"
+ },
  "00411760": {
   "name": "??1CLinkCallbackResObjCont@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/snd3d.cpp",
@@ -2999,6 +3011,84 @@
   "len": 6,
   "status": "EXACT"
  },
+ "0042ba20": {
+  "name": "??0CUnknownMpeg1@usnd@@QAE@PAVCSrcFlow@1@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "0042ba40": {
+  "name": "??_GCUnknownMpeg1@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "0042ba60": {
+  "name": "??_GCUnknownMpeg0@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "0042ba80": {
+  "name": "?fv_uiRead@CUnknownMpeg1@usnd@@UAEIPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0042baa0": {
+  "name": "??0CUnknownMpeg3@usnd@@QAE@PAVCSrcFlow@1@ABUsUnknownWav0@1@I@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 138,
+  "status": "EXACT"
+ },
+ "0042bb30": {
+  "name": "??_GCUnknownMpeg3@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 30,
+  "status": "EXACT"
+ },
+ "0042bb50": {
+  "name": "??1CUnknownMpeg3@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
+  "len": 59,
+  "status": "EXACT"
+ },
+ "0042bd00": {
+  "name": "??0CUnknownSmp3@usnd@@QAE@ABUsUnknownWav0@1@II@Z",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 151,
+  "status": "EXACT"
+ },
+ "0042bda0": {
+  "name": "??1CUnknownSmp3@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 24,
+  "status": "EXACT"
+ },
+ "0042bdc0": {
+  "name": "?FUN_0042bdc0@CUnknownSmp3@usnd@@QAEXAAUsUnknownSmp0@2@I@Z",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 126,
+  "status": "EXACT"
+ },
+ "0042be40": {
+  "name": "?FUN_0042be40@CUnknownSmp3@usnd@@QAE_NXZ",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 132,
+  "status": "EXACT"
+ },
+ "0042bed0": {
+  "name": "?fv_vUnknown0@CUnknownSmp3@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 17,
+  "status": "EXACT"
+ },
+ "0042bef0": {
+  "name": "?fv_vGetData@CUnknownSmp3@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
+  "len": 152,
+  "status": "EXACT"
+ },
  "0042f330": {
   "name": "??0?$spair@Uiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@_N@usnd@@QAE@ABUiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@1@AB_N@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
@@ -3749,6 +3839,54 @@
   "len": 31,
   "status": "EXACT"
  },
+ "00433320": {
+  "name": "?FUN_00433320@usnd@@YAXPAFPBMI@Z",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 100,
+  "status": "EXACT"
+ },
+ "00433390": {
+  "name": "?FUN_00433390@usnd@@YAXPAFPBMI@Z",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004333d0": {
+  "name": "??0CUnknownMpeg2@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "00433420": {
+  "name": "??_GArgs@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 32,
+  "status": "EXACT"
+ },
+ "00433440": {
+  "name": "??1CUnknownMpeg2@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "00433450": {
+  "name": "?FUN_00433450@CUnknownMpeg2@usnd@@QAE_NPAVCUnknownMpeg0@2@I@Z",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 381,
+  "status": "EXACT"
+ },
+ "004335d0": {
+  "name": "?FUN_004335d0@CUnknownMpeg2@usnd@@QAEIPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 1121,
+  "status": "EXACT"
+ },
+ "00433a40": {
+  "name": "?FUN_00433a40@CUnknownMpeg2@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndmpegdecoder.cpp",
+  "len": 139,
+  "status": "EXACT"
+ },
  "00433c20": {
   "name": "??_GCVarData@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcvardata.cpp",
@@ -4013,10 +4151,46 @@
   "len": 34,
   "status": "EXACT"
  },
+ "0043a520": {
+  "name": "??0Obuffer@@QAE@IPAVMPEG_Args@@@Z",
+  "src": "Rayman3.exe/src/SND/obuffer.cpp",
+  "len": 115,
+  "status": "EXACT"
+ },
  "0043a5a0": {
   "name": "?fv_vNewPrgObj@CDefPrgDbgInterf@usnd@@UAEXPAVCResObj@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcdefprgdbginterf.cpp",
   "len": 3,
+  "status": "EXACT"
+ },
+ "0043a5b0": {
+  "name": "?FUN_0043a5b0@Obuffer@@QAEPAMPAI@Z",
+  "src": "Rayman3.exe/src/SND/obuffer.cpp",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "0043a5f0": {
+  "name": "??1Obuffer@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/obuffer.cpp",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "0043a600": {
+  "name": "?create_obuffer@@YAPAVObuffer@@PAVMPEG_Args@@@Z",
+  "src": "Rayman3.exe/src/SND/obuffer.cpp",
+  "len": 77,
+  "status": "EXACT"
+ },
+ "0043c200": {
+  "name": "??0Ibitstream@@QAE@PAVCUnknownMpeg0@usnd@@I@Z",
+  "src": "Rayman3.exe/src/SND/ibitstr.cpp",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "0043c240": {
+  "name": "?get_header@Ibitstream@@QAE_NPAIW4e_syncmode@@@Z",
+  "src": "Rayman3.exe/src/SND/ibitstr.cpp",
+  "len": 244,
   "status": "EXACT"
  },
  "0043d410": {
@@ -18291,18 +18465,6 @@
   "name": "FUN_0055e2c0",
   "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
   "len": 42,
-  "status": "EXACT"
- },
- "00567100": {
-  "name": "MNC_fn_pvDefaultAllocator",
-  "src": "Rayman3.exe/src/MNC/load/loadarea.c",
-  "len": 16,
-  "status": "EXACT"
- },
- "00575d70": {
-  "name": "fn_bBbStopMonitoring",
-  "src": "Rayman3.exe/src/GAM/BlackBox.c",
-  "len": 3,
   "status": "EXACT"
  },
  "00583fa0": {
