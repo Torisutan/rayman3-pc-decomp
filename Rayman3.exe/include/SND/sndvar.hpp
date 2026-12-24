@@ -55,6 +55,13 @@ inline void WriteToFlow(CDestFlow &ro_Flow, float fValue)
     ro_Flow.fv_uiWrite(&fValue, 4, 1);
 }
 
+inline void WriteToFlow(CDestFlow &ro_Flow, unsigned short uwValue)
+{
+    if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
+        uwValue = (unsigned short)((uwValue >> 8) | (uwValue << 8));
+    ro_Flow.fv_uiWrite(&uwValue, 2, 1);
+}
+
 inline void WriteToFlow(CDestFlow &ro_Flow, char cValue)
 {
     ro_Flow.fv_uiWrite(&cValue, 1, 1);
@@ -189,7 +196,9 @@ public:
     enum tdeType
     {
         eBaseType = 0,
-        eObjVar = 3
+        eObjVar = 3,
+        eResIdVar = 4,
+        eEnumVar = 5
     };
     CSndVarType(tdeType eType, const char *sz_Name);
     tdeType f_eGetType(void) const;

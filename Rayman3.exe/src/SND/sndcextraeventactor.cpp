@@ -490,7 +490,7 @@ unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &roId)
 
     while (pParams)
     {
-        if (roId == pParams->m_poResData->m_oId)
+        if (pParams->m_poResData->m_oId == roId)
         {
             mpoActorObj->m_oProgramContext.f_vExecCmdOnObjsWithUserData(s32_CmdId, pParams, -1);
             bAnswer = 1;

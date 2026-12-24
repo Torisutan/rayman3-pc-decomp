@@ -130,7 +130,7 @@ CLookupElement &usnd::CIdObjPtrMgr::f_roFindOrCreateLUTElement(const CUUID &ro_I
     CLookupElement       *po_Element;
     CLookupTable         *po_Table;
 
-    if (DAT_005d07fc == ro_Id)
+    if (ro_Id == DAT_005d07fc)
         return CLookupElement::ms_NULL;
     o_It = m_oElements.find(ro_Id);
     if (o_It != m_oElements.end())
@@ -162,7 +162,7 @@ CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
 {
     CLookupElement &ro_Element = f_roFindOrCreateLUTElement(ro_Id);
 
-    if (!(DAT_005d07fc == ro_Element.m_oId))
+    if (!(ro_Element.m_oId == DAT_005d07fc))
         ro_Element.m_iNbReferences++;
     return ro_Element;
 }

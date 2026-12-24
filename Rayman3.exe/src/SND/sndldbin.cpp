@@ -11,11 +11,22 @@ using namespace usnd;
 
 extern "C" void SND_fn_vClearLastTheme(void);
 
-typedef sset<CUUID>   tdoIdSet;
-typedef sset<sstring> tdoNameSet;
+class CLesser
+{
+public:
+    bool operator()(const CUUID &ro_Left, const CUUID &ro_Right) const
+    {
+        if (ro_Left.m_uiLowWord == ro_Right.m_uiLowWord)
+            return ro_Left.m_uiHighWord < ro_Right.m_uiHighWord;
+        return ro_Left.m_uiLowWord < ro_Right.m_uiLowWord;
+    }
+};
 
-static tdoIdSet   gs_oListToLoad;
+typedef sset<CUUID, CLesser> tdoIdSet;
+typedef sset<sstring>        tdoNameSet;
+
 static tdoNameSet DAT_00755e50;
+static tdoIdSet   gs_oListToLoad;
 static bool       DAT_00755e60 = false;
 
 SndBool SND_CALL SND_fn_bInitDataLoadSnd(char *szName)

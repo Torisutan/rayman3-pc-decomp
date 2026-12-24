@@ -56,11 +56,51 @@ void usnd::CActorResData::FUN_0041e8a0(const CUUID &ro_Id)
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
 }
 
+void usnd::CActorResData::FUN_0041ea10(CVarData *po_Data, const char *cz_Name)
+{
+    m_oVars.insert(CVarDataMap::V(cz_Name, po_Data));
+}
+
 void usnd::CActorResData::FUN_0041eb50(void)
 {
     for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
         delete (*it).second;
     m_oVars.clear();
+}
+
+void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
+{
+    unsigned int uiNb;
+    unsigned int ui;
+
+    CResData::fv_vReadFromFlow(ro_Flow);
+    if (m_uiVersion > 1)
+    {
+        sstring o_Unknown;
+
+        ReadFromFlow(ro_Flow, o_Unknown);
+        m_oUnknown14 = o_Unknown.c_str();
+    }
+    ReadFromFlow(ro_Flow, uiNb);
+    for (ui = 0; ui < uiNb; ui++)
+    {
+        CUUID o_Id;
+
+        o_Id.f_vReadFromFlow(ro_Flow);
+        FUN_0041e8a0(o_Id);
+    }
+    ReadFromFlow(ro_Flow, uiNb);
+    for (ui = 0; ui < uiNb; ui++)
+    {
+        sstring   o_Name;
+        CVarData *po_Data;
+
+        ReadFromFlow(ro_Flow, o_Name);
+        po_Data = CVarFactory::fs_roGetInst().f_poReadVarDataFromFlow(ro_Flow);
+        FUN_0041ea10(po_Data, o_Name.c_str());
+    }
+    m_oRolloff.f_vReadFromFlow(ro_Flow);
+    ReadFromFlow(ro_Flow, m_b3D);
 }
 
 void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)

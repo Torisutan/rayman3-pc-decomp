@@ -127,6 +127,7 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_0041e8a0(const CUUID &ro_Id);
+    void FUN_0041ea10(CVarData *po_Data, const char *cz_Name);
     void FUN_0041eb50(void);
     void FUN_0041e7f0(CVarAccess *po_VarAccess);
     bool          m_b3D;
@@ -152,6 +153,9 @@ public:
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
     unsigned int FUN_004206f0(void) const;
+    void FUN_00420710(void);
+    void FUN_004208b0(void);
+    void FUN_00420760(const CUUID &ro_Id);
     bool                    m_bUnknown18;
     unsigned short         *m_p_uwObjectVars;
     CProgramHdr             m_oHdr;

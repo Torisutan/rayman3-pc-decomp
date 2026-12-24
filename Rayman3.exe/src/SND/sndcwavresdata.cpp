@@ -37,7 +37,7 @@ CResType &usnd::CWavResData::fv_roGetResType(void)
 
 void usnd::CWavResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
 {
-    if (DAT_005d07fc == m_oWaveFile.f_roGetId())
+    if (m_oWaveFile.f_roGetId() == DAT_005d07fc)
     {
         rui_NbIds = 0;
         rui_NbObjs = 0;

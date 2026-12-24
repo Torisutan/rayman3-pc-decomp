@@ -14,7 +14,7 @@ struct CUUID
     CUUID(const CUUID &ro_Id);
     CUUID(const char *cz_Id) { f_bSetIdFromString(cz_Id); }
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
-    int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
+    bool operator==(const CUUID &ro_Id) const { return ro_Id.m_uiHighWord == m_uiHighWord && ro_Id.m_uiLowWord == m_uiLowWord; }
     bool operator<(const CUUID &ro_Id) const
     {
         if (ro_Id.m_uiHighWord == m_uiHighWord)
@@ -164,13 +164,13 @@ class CLookupElement
 public:
     void FUN_0041e1f0(void)
     {
-        if (!(DAT_005d07fc == m_oId) && --m_iNbReferences == 0 && m_poObj == NULL)
+        if (!(m_oId == DAT_005d07fc) && --m_iNbReferences == 0 && m_poObj == NULL)
             CIdObjPtrMgr::fs_roGetInst().f_vRemoveElement(*this);
     }
 
     void f_vAddReference(void)
     {
-        if (!(DAT_005d07fc == m_oId))
+        if (!(m_oId == DAT_005d07fc))
             ++m_iNbReferences;
     }
     CLookupElement(void) { f_vReset(); }
@@ -205,7 +205,7 @@ public:
     const CUUID &f_roGetId(void) const { return m_poElement->m_oId; }
     void f_vSetId(const CUUID &ro_Id)
     {
-        if (!(m_poElement->m_oId == ro_Id))
+        if (!(ro_Id == m_poElement->m_oId))
         {
             m_poElement->FUN_0041e1f0();
             m_poElement = &CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(ro_Id);

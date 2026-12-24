@@ -37,6 +37,27 @@ CResType &usnd::CEventResData::fv_roGetResType(void)
     return CEventResType::fs_roGetInst();
 }
 
+void usnd::CEventResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
+{
+    unsigned int e_Type;
+
+    CResData::fv_vReadFromFlow(ro_Flow);
+    if (m_uiVersion > 1)
+    {
+        sstring o_Unknown;
+
+        ReadFromFlow(ro_Flow, o_Unknown);
+        m_oUnknown14 = o_Unknown.c_str();
+    }
+    ReadFromFlow(ro_Flow, e_Type);
+    m_eEventType = (tdeEventType)e_Type;
+    m_oTargetRes.f_vReadFromFlow(ro_Flow);
+    ReadFromFlow(ro_Flow, m_fCoeffA);
+    ReadFromFlow(ro_Flow, m_fCoeffB);
+    ReadFromFlow(ro_Flow, m_fCoeffC);
+    ReadFromFlow(ro_Flow, m_fCoeffD);
+}
+
 void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
@@ -55,7 +76,7 @@ void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
 void usnd::CEventResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
 {
-    if (DAT_005d07fc == m_oTargetRes.f_roGetId())
+    if (m_oTargetRes.f_roGetId() == DAT_005d07fc)
     {
         rui_NbIds = 0;
         rui_NbObjs = 0;

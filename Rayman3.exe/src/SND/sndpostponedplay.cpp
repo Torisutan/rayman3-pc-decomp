@@ -68,7 +68,7 @@ unsigned char PostponedPlay::fs_bExecute(int s32_CmdId, const CUUID &roId, CExtr
 
     for (e = ms_pFirst; e; e = e->m_pNext)
     {
-        if (e->m_pEActor == pEActor && roId == e->m_pData->m_oTargetRes->m_oId && e->m_s32LastCmd != 1)
+        if (e->m_pEActor == pEActor && e->m_pData->m_oTargetRes->m_oId == roId && e->m_s32LastCmd != 1)
         {
             e->m_s32LastCmd = s32_CmdId;
             bRet = 1;
