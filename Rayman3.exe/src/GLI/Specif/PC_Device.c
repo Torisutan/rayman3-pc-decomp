@@ -1,6 +1,11 @@
 #include <stdio.h>
 #include "GLI.h"
+#include "GLI/GLI_BigGlobals.h"
+#include "FIL.h"
+#include "HMU.h"
 #include "GLI/Specif/d3d8.h"
+
+unsigned char FIL_fn_bIsFileExist(char *_szFileName);
 
 extern char DAT_007edb40[512];
 
@@ -21,6 +26,11 @@ GLI_tdstDisplayMode  GLI_g_stDisplayMode;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
+long                 DAT_005e6c50;
+void                *DAT_007edb20;
+
+void FUN_004852f0(void);
+void FUN_0046fd60(void);
 
 void __cdecl FUN_004704e0(char *p_szMode)
 {
@@ -83,6 +93,24 @@ unsigned char __cdecl FUN_00470670(void)
     return DAT_007edd64;
 }
 
+BOOL FUN_004709b0(char *p_szName)
+{
+    char szPath[24];
+
+    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, "Bmp");
+    return FIL_fn_bIsFileExist(szPath) != FALSE;
+}
+
+void FUN_00470ad0(void)
+{
+    HMU_fn_vFree(&DAT_007edb20, 1);
+}
+
+void FUN_00470ae0(void)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, 0);
+}
+
 void __cdecl FUN_00470b00(void)
 {
     if (!GLI_g_bTrilinear)
@@ -94,4 +122,36 @@ void __cdecl FUN_00470b00(void)
 void FUN_00470b30(HRESULT hr)
 {
     D3DXGetErrorStringA(hr, DAT_007edb40, 512);
+}
+
+BOOL FUN_00470b50(void)
+{
+    return DAT_005e6c50 == 1;
+}
+
+void FUN_00470b60(unsigned long ulMask, BOOL bSet)
+{
+    if (bSet)
+        GLI_BIG_GLOBALS->lUnknown_5A6E0 |= ulMask;
+    else
+        GLI_BIG_GLOBALS->lUnknown_5A6E0 &= ~ulMask;
+}
+
+void FUN_00470ba0(unsigned long ulMask, BOOL bSet)
+{
+    if (bSet)
+        GLI_BIG_GLOBALS->lUnknown_5A6E4 |= ulMask;
+    else
+        GLI_BIG_GLOBALS->lUnknown_5A6E4 &= ~ulMask;
+}
+
+void FUN_00470db0(void)
+{
+    if (DAT_005e6c50 == 1)
+    {
+        FUN_004852f0();
+        DAT_005e6c50 = 3;
+        FUN_0046fd60();
+        DAT_005e6c50 = 0;
+    }
 }

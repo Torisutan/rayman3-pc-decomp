@@ -418,6 +418,25 @@ unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToC
     return 0;
 }
 
+short FUN_00505770(struct IPT_tdstEntryElement_* _hElement)
+{
+    short swValue = 0;
+
+    if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
+        swValue = _hElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey;
+    else if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+        swValue = _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction;
+    return swValue;
+}
+
+void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue)
+{
+    if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
+        _hElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey = _swValue;
+    else if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+        _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction = _swValue;
+}
+
 void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
 {
     unsigned long i;

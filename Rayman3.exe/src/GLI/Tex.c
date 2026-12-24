@@ -45,6 +45,14 @@ unsigned long         GLI_g_ulNumberOfLoadedTexture;
 
 long g_lTextureMode = 6;
 
+void FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_tdstTexture_ *p_stTexture);
+struct GLI_tdstTexture_ *FUN_00486300(struct GLI_tdstMaterial_ *hMaterial, long lIndex);
+void FUN_0045dc00(void *p_vBlock);
+void MNC_fn_vDefaultDeallocator(void *p_vBlock);
+void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
+void GLI_fn_vUnallocAllTextures(void);
+extern IDirect3DSurface8 *DAT_005f5e34;
+
 void GLI_vUnloadTexture(unsigned char ucChannel);
 void FUN_00471720(unsigned char ucChannel, int bReload);
 void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szText);
@@ -82,6 +90,12 @@ void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
     GLI_gsCurrentMemoryChannel = ucChannel;
 }
 
+void FUN_00471030(unsigned char ucChannel)
+{
+    GLI_vUnloadTexture(ucChannel);
+    GLI_fn_vUnallocTextureInChannel(ucChannel);
+}
+
 long __cdecl GLI_lGetLog2n(long lSize)
 {
     if (lSize > 0x2000)
@@ -109,6 +123,12 @@ long __cdecl GLI_lGetLog2n(long lSize)
     if (lSize > 0x4)
         return 2;
     return (lSize > 2);
+}
+
+void FUN_00471100(void)
+{
+    GLI_fn_vUnallocAllTextures();
+    GLI_g_ulNumberOfLoadedTexture = 0;
 }
 
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
@@ -343,6 +363,63 @@ void FUN_00471720(unsigned char ucChannel, int bReload)
     GLI_g_ulNumberOfLoadedTexture = 0;
     FUN_00471e10(ucChannel, 0, GLI_lGetTextureMode(), bReload, &DAT_007d7c58);
     GLI_vUnAllocLoadingBloc();
+}
+
+void FUN_00471760(void)
+{
+    GLI_vDownLoadTexture(TRUE);
+}
+
+void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial)
+{
+    struct GLI_tdstTexture_ *p_stTexture;
+
+    p_stTexture = FUN_00486300(hMaterial, 0);
+    if (p_stTexture != NULL)
+    {
+        if (p_stTexture->p_stSpecParam != NULL)
+        {
+            ((IDirect3DTexture8 *)p_stTexture->p_stSpecParam)->lpVtbl->Release((IDirect3DTexture8 *)p_stTexture->p_stSpecParam);
+            p_stTexture->p_stSpecParam = NULL;
+        }
+        FUN_0045dc00(p_stTexture);
+    }
+    MNC_fn_vDefaultDeallocator(hMaterial);
+}
+
+BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
+{
+    IDirect3DTexture8       *p_stD3DTexture = NULL;
+    struct _D3DSURFACE_DESC          stDesc;
+    struct GLI_tdstTexture_ *p_stTexture;
+
+    if (SUCCEEDED(D3DXCreateTextureFromFileA(GLI_g_p_stD3DDevice, p_szFileName, &p_stD3DTexture)))
+    {
+        if (*p_hMaterial == NULL)
+            GLI_xCreateMaterial(p_hMaterial);
+        else
+        {
+            p_stTexture = FUN_00486300(*p_hMaterial, 0);
+            if (p_stTexture != NULL)
+            {
+                ((IDirect3DTexture8 *)p_stTexture->p_stSpecParam)->lpVtbl->Release((IDirect3DTexture8 *)p_stTexture->p_stSpecParam);
+                p_stTexture->p_stSpecParam = NULL;
+                FUN_0045dc00(p_stTexture);
+            }
+        }
+        p_stD3DTexture->lpVtbl->GetLevelDesc(p_stD3DTexture, 0, &stDesc);
+        p_stTexture = FUN_00471210((unsigned short)stDesc.Width, (unsigned short)stDesc.Height);
+        FUN_00486270(*p_hMaterial, 0, p_stTexture);
+        p_stTexture->p_stSpecParam = p_stD3DTexture;
+        p_stTexture->ucIsLoaded = TRUE;
+        return TRUE;
+    }
+    if (*p_hMaterial != NULL)
+    {
+        FUN_00471770(*p_hMaterial);
+        *p_hMaterial = NULL;
+    }
+    return FALSE;
 }
 
 long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
@@ -601,6 +678,40 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
         i++;
         *p_ucState &= ~2;
     }
+}
+
+void FUN_00472150(void)
+{
+    struct GLI_tdstTexture_ *p_stTexture;
+    IDirect3DTexture8 *p_stD3DTexture;
+    long i;
+
+    if (GLI_g_p_stD3DDevice != NULL)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 2, NULL);
+    }
+    for (i = 0; i < 1024; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == 0xC0DE0005)
+            continue;
+        p_stTexture = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
+        if (p_stTexture != NULL && p_stTexture->ucIsLoaded)
+        {
+            p_stD3DTexture = (IDirect3DTexture8 *)p_stTexture->p_stSpecParam;
+            if (p_stD3DTexture != NULL)
+            {
+                while (p_stD3DTexture->lpVtbl->Release(p_stD3DTexture) != 0)
+                    ;
+                p_stTexture->p_stSpecParam = NULL;
+                p_stTexture->ucIsLoaded = FALSE;
+            }
+        }
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &DAT_005f5e34);
+    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 
 void FUN_00472210(unsigned char ucChannel)

@@ -5,6 +5,7 @@
 #include "GAM.h"
 #include "GLD.h"
 #include "GLI.h"
+#include "IPT.h"
 #include "SVG.h"
 #include "TXT.h"
 #include "ago.h"
@@ -21,16 +22,40 @@ struct {
     unsigned int ulNbCage;
 } g_aFileEntryArray;
 
+typedef struct GAM_tdstMenuControl_ {
+    char szTitle[50];
+    char szKeyAction[50];
+    char szPadAction[50];
+    char szUnknown96[50];
+    int  lType;
+} GAM_tdstMenuControl;
+
+GAM_tdstMenuControl             DAT_007a7920[13];
+int                             DAT_007a7914;
+struct IPT_tdstEntryElement_*   DAT_005e6a24;
+struct IPT_tdstEntryElement_*   DAT_005e6a28;
+unsigned int                    DAT_005e6a2c;
+unsigned int                    DAT_005e6a30;
+char*                           DAT_005bf1f8 = "???";
+char*                           DAT_005bf1fc = "...";
+char                            DAT_005bf200[] = "\\f1:u";
+char                            DAT_005bf208[] = "\\f1:d";
+char                            DAT_005bf210[] = "\\f1:r";
+char                            DAT_005bf218[] = "\\f1:l";
+
+short FUN_00505770(struct IPT_tdstEntryElement_* _hElement);
+void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue);
+
 void fn_vDrawSelectedText(float X, float Y, char* szText);
+
+void fn_vDrawSelectedText(float X, float Y, char* szText);
+
+void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2);
 
 static __inline void fn_vDrawUnselectedText(char* szText, float X, float Y)
 {
     TXT_vAfficheSimpleWithShadow((struct GLD_tdstViewportAttributes_*)g_p_stVpt, szText, X, Y, 0.0f, 0xFFF5E9CF);
 }
-
-void fn_vDrawSelectedText(float X, float Y, char* szText);
-
-void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2);
 
 static __inline void fn_vDrawSelectedText(float X, float Y, char* szText)
 {
@@ -349,6 +374,128 @@ int fn_GetAreYouSureValue(void)
 void fn_vChangeAreYouSureValue(void)
 {
     g_AreYouSureValue = 1 - g_AreYouSureValue;
+}
+
+short FUN_00466c10(int lControl)
+{
+    if (DAT_007a7920[lControl].lType != 2)
+        return FUN_00505770(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction));
+    return 0;
+}
+
+void FUN_00466c50(int lControl, short wValue)
+{
+    if (DAT_007a7920[lControl].lType != 2)
+        FUN_005057a0(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction), wValue);
+}
+
+short FUN_00466c90(int lControl)
+{
+    if (DAT_007a7920[lControl].lType != 1)
+        return FUN_00505770(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction));
+    return 0;
+}
+
+void FUN_00466cd0(int lControl, short wValue)
+{
+    if (DAT_007a7920[lControl].lType != 1)
+        FUN_005057a0(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction), wValue);
+}
+
+void FUN_00466d10(void)
+{
+    int i;
+
+    for (i = 0; i < 13; i++)
+    {
+        if (DAT_007a7920[i].lType != 2)
+            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[i].szKeyAction));
+        if (DAT_007a7920[i].lType != 1)
+            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[i].szPadAction));
+    }
+}
+
+void FUN_00466d60(void)
+{
+    int lControl;
+
+    DAT_007a7914 = 1 - DAT_007a7914;
+    if (DAT_007a7914)
+    {
+        lControl = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + g_CurrentSelection;
+        if (DAT_007a7920[lControl].lType == 1)
+        {
+            DAT_005e6a24 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction);
+            DAT_005e6a28 = NULL;
+        }
+        else if (DAT_007a7920[lControl].lType == 2)
+        {
+            DAT_005e6a24 = NULL;
+            DAT_005e6a28 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction);
+        }
+        else if (DAT_007a7920[lControl].lType == 3)
+        {
+            DAT_005e6a24 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction);
+            DAT_005e6a28 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction);
+        }
+    }
+    else
+    {
+        DAT_005e6a24 = NULL;
+        DAT_005e6a28 = NULL;
+        IPT_fn_vReadInput(++g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+        IPT_fn_vReadInput(++g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    }
+}
+
+char* FUN_00466e60(struct IPT_tdstEntryElement_* hEntryElement)
+{
+    char* p_szName = IPT_fn_szGetStringOf(hEntryElement);
+
+    if (p_szName == NULL)
+        return DAT_005bf1f8;
+    if (stricmp(p_szName, "Up") == 0)
+        return DAT_005bf200;
+    if (stricmp(p_szName, "Down") == 0)
+        return DAT_005bf208;
+    if (stricmp(p_szName, "Left") == 0)
+        return DAT_005bf218;
+    if (stricmp(p_szName, "Right") == 0)
+        return DAT_005bf210;
+    return p_szName;
+}
+
+void FUN_00466ef0(char* p_szText, int lControl)
+{
+    switch (DAT_007a7920[lControl].lType)
+    {
+    case 1:
+        sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction)));
+        break;
+    case 2:
+        sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction)));
+        break;
+    case 3:
+        sprintf(p_szText, "\\jc%s : %s / %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction)), FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction)));
+        break;
+    }
+}
+
+void FUN_00466f90(char* p_szText, int lControl)
+{
+    char szDots[12];
+
+    strncpy(szDots, DAT_005bf1fc, DAT_005e6a2c);
+    szDots[DAT_005e6a2c] = 0;
+    if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - DAT_005e6a30 > 500)
+    {
+        if (DAT_005e6a2c == strlen(DAT_005bf1fc))
+            DAT_005e6a2c = 0;
+        else
+            DAT_005e6a2c++;
+        DAT_005e6a30 = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    }
+    sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, szDots);
 }
 
 void fn_vIncreaseGrad(void)

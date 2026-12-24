@@ -1,6 +1,26 @@
 #include "GLI.h"
+#include "TEX.H"
+
+#include <stddef.h>
+
+void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
+
+void FUN_00470ed0(void *p_vValue)
+{
+    GLI_BIG_GLOBALS->pvUnknown_5A58C = p_vValue;
+}
+
+void FUN_00470ef0(unsigned char ucChannel)
+{
+    GLI_TEX_vSignalCurrentMemoryChannel(ucChannel);
+}
 
 void __cdecl GLI_fn_vDrawMirror(int bDetected)
 {
     GLI_BIG_GLOBALS->lAMirrorIsDetected = (bDetected != 0) ? 3 : 0;
+}
+
+void FUN_00470f20(void)
+{
+    GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
 }

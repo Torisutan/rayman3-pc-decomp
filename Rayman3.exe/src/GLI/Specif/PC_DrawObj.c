@@ -6,10 +6,17 @@
 #include "GEO.h"
 #include "GLI/Specif/d3d8.h"
 
+#include "GAM.h"
+
 extern long              DAT_005bfaf8;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;
+extern long             *DAT_005f5e7c;
+extern char             *DAT_005f5e8c;
+extern ACP_tdxHandleOfObject *DAT_007efbbc;
+extern long              DAT_007eeeec;
+extern char             *DAT_007eeee0;
 
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -40,6 +47,12 @@ void FUN_00497980(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00499630(ACP_tdxHandleOfObject hObject, struct GEO_tdstElementIndexedTriangles_* p_stElement, long lFirstPoint);
 long FUN_004997b0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+void FUN_00470200(ACP_tdxHandleOfObject hObject);
+unsigned char FUN_00447580(void);
+void FUN_00499620(void);
+void FUN_00497ab0(void);
+void FUN_00497580(void);
+void FUN_00473170(void);
 void FUN_0049a250(void);
 long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_00487170(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, short xElement, void* p_vUnknown2, void* p_vUnknown3);
@@ -48,13 +61,109 @@ void FUN_00489510(short xElement, ACP_tdxHandleOfObject hObject);
 
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
+unsigned long            DAT_005bf810 = 1;
+unsigned long            DAT_007eafa0;
+unsigned long            DAT_005f5e00;
+
 long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
+long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
+void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask);
+
+void FUN_00470350(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long          *p_lFirstPoint;
+    unsigned char  ucModeChanged;
+    short          i;
+
+    p_lFirstPoint = DAT_005f5e7c;
+    p_hLast = DAT_005f5e74 + DAT_005f5e78;
+    i = 0;
+    for (p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++, p_lFirstPoint++)
+    {
+        ucModeChanged = FALSE;
+        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i])
+        {
+            GAM_fn_vSetEngineInTransitionMode();
+            ucModeChanged = TRUE;
+        }
+        FUN_004891c0(*p_hObject, *p_lFirstPoint);
+        if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
+            FUN_00470200(*p_hObject);
+        if (ucModeChanged)
+            GAM_fn_vSetEngineInLevelMode();
+    }
+}
+
+void FUN_00470410(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long i;
+
+    p_hLast = DAT_005f5e74 + DAT_005f5e78;
+    for (i = 0, p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++)
+    {
+        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i] && FUN_00447580())
+            continue;
+        if (*p_hObject != NULL)
+            FUN_004894b0(*p_hObject, 1);
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
+    FUN_00499620();
+    FUN_00497ab0();
+    FUN_00497580();
+}
+
+void FUN_004704a0(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long i;
+
+    i = 0;
+    p_hObject = DAT_007efbbc;
+    p_hLast = p_hObject + DAT_007eeeec;
+    for (; p_hObject < p_hLast; p_hObject++, i++)
+    {
+        if (DAT_007eeee0[i] && *p_hObject != NULL)
+            FUN_004894b0(*p_hObject, 1);
+    }
+}
+
+void FUN_004722a0(void)
+{
+    FUN_00473170();
+    GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &DAT_005bf810);
+    if (DAT_007eafa0 != 0)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, 0);
+        DAT_007eafa0 = 0;
+    }
+}
+
+void FUN_004722e0(void)
+{
+    FUN_00473170();
+    if (DAT_007eafa0 != DAT_005bf810)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, DAT_005bf810);
+        DAT_007eafa0 = DAT_005bf810;
+    }
+}
 
 void FUN_004723f0(void)
 {
     if (GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer])
         GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer] = 0;
+}
+
+void FUN_00472420(void)
+{
+    DAT_005f5e00 = 0;
 }
 
 void FUN_0047cc80(float xAlpha)
