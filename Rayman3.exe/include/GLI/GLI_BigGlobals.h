@@ -49,9 +49,9 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     void* pvUnknown_5A588;
     void* pvUnknown_5A58C;
     void* pvUnknown_5A590;
+    void* pvUnknown_5A594;
     struct MAT_tdstTransformation_* gs_st_CameraMatrix;
     struct MAT_tdstTransformation_* gs_st_CurrentMatrix;
-    void* pvUnknown_5A59C;
     struct MAT_tdstTransformation_ gs_st_CurrentMatrixInverted;
     struct MAT_tdstTransformation_ gs_st_CurrentMatrixMultiplyedWithCameraMatrix;
 

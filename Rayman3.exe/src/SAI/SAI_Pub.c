@@ -6,32 +6,37 @@
 #include "SAI/Sai_str.h"
 #include "SAI/SAI_Priv.h"
 
-unsigned char SAI_fn_bInsertCharInTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bInsertCharInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 1, 0x1000, _eFlags);
 }
 
-unsigned char SAI_fn_bInsertLongInTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bInsertLongInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 4, 0x3000, _eFlags);
 }
 
-unsigned char SAI_fn_bInsertPointerInTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bInsertFloatInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
+{
+    return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 4, 0x3000, _eFlags);
+}
+
+unsigned char SAI_fn_bInsertPointerInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 8, 0x7000, _eFlags);
 }
 
-unsigned char SAI_fn_bInsertMTHRealInTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bInsertMTHRealInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
-    return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 4, 0x3000, _eFlags);
+    return SAI_fn_bInsertFloatInTable(_p_vValue, _eFlags);
 }
 
-unsigned char SAI_fn_bInsertMTHVectorInTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bInsertMTHVectorInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertArrayInTable(_p_vValue, 3 * 4, _eFlags);
 }
 
-unsigned char SAI_fn_bRemoveValueFromTable(void* _p_vValue, int _eFlags)
+unsigned char SAI_fn_bRemoveValueFromTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bFreeAnElementFromList(&SAI_g_stInternalStructure, _p_vValue, _eFlags);
 }
@@ -76,12 +81,12 @@ void* SAI_fn_p_vGetTableValuePointerOf(void* _p_vValue, unsigned short _eFlags)
     return p_vReturn;
 }
 
-unsigned char SAI_fn_bInsertArrayInTable(void* param0, unsigned int _ulSize, int _eFlags)
+unsigned char SAI_fn_bInsertArrayInTable(void* param0, unsigned int _ulSize, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, param0, _ulSize, 0x5000, _eFlags);
 }
 
-unsigned char SAI_fn_bInitAllWhen(int _eUserFlags)
+unsigned char SAI_fn_bInitAllWhen(SAI_tdeFlags _eUserFlags)
 {
     return SAI_fn_bInitAllTableWhen(&SAI_g_stInternalStructure, _eUserFlags);
 }

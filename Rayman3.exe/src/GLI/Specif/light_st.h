@@ -17,7 +17,7 @@ struct GLI_tdstZBufferForLight_ {
 struct GLI_tdstLight_ {
     char b_lOnOff;
     long bThisLightIsZBuffered;
-    short lTypeOfLight;
+    unsigned short lTypeOfLight;
     float xFar;
     float xNear;
     float xLittleAlpha;

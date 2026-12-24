@@ -1,0 +1,224 @@
+#include "GLI.h"
+#include "AI.h"
+#include "TXT.h"
+#include "HMU.h"
+#include "SPO.h"
+#include <string.h>
+#include "GLI/Specif/cache.h"
+#include "GLI/Specif/mater_st.h"
+#include "GEO.h"
+#include "GLI/Specif/d3d8.h"
+#include "GAM.h"
+#include "MTH.h"
+#include "GLI/Specif/VisuS_st.h"
+
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
+extern long              DAT_005bfaf8;
+ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
+
+extern unsigned char     DAT_0063be50;
+extern unsigned char     DAT_00637d8c;
+extern BOOL              DAT_007eb184;
+unsigned long            DAT_00637d98;
+unsigned long            DAT_005f5ea0;
+unsigned long            DAT_005f5ea4;
+unsigned long            DAT_005f5ea8;
+unsigned long            DAT_007e7270;
+
+typedef struct GLI_tdstShadowVolume_ {
+    long lUnknown00;
+    void *p_vElement;
+    struct MTH4D_tdstMatrix_ *p_stMatrix;
+    struct GEO_tdstGeometricObject_ *p_stObj;
+    unsigned long ulUnknown10;
+    unsigned long ulUnknown14;
+    unsigned long ulUnknown18;
+    unsigned long ulUnknown1C;
+    struct MAT_tdstTransformation_ *p_stTransformation;
+} GLI_tdstShadowVolume;
+
+typedef struct GLI_tdstShadowEdge_ {
+    short xPoint1;
+    short xPoint2;
+} GLI_tdstShadowEdge;
+
+unsigned char            DAT_00637d94;
+unsigned char            DAT_00637d9c;
+struct MTH3D_tdstVector_ DAT_005bfb00 = { 0.0f, 0.0f, -1.0f };
+float                    DAT_005bfb0c = 10.0f;
+
+#define C_ShadowVolumes 100
+GLI_tdstShadowVolume     DAT_007e6460[C_ShadowVolumes];
+extern unsigned char     DAT_007e758d;
+void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
+extern struct MAT_tdstTransformation_ *g_p_stCurrentMatrix;
+void FUN_0048c770(void);
+void FUN_00495940(void *p_vUnknown08, unsigned long ulUnknown18, unsigned long ulUnknown10, unsigned long ulUnknown1C, unsigned long ulUnknown14);
+void FUN_004943a0(void *p_vUnknown04);
+void FUN_00492720(unsigned char bValue);
+void FUN_00496bf0(void);
+void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00477cb0(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor);
+
+void FUN_0048b130(long lParam1, long lParam2)
+{
+    if (GLI_BIG_GLOBALS->lUnknown_5A6D4 != lParam1 || GLI_BIG_GLOBALS->lUnknown_5A6D8 != lParam2)
+    {
+        GLI_BIG_GLOBALS->lUnknown_5A6D4 = lParam1;
+        DAT_005bfaf8 = lParam1;
+        GLI_BIG_GLOBALS->lUnknown_5A6D8 = lParam2;
+    }
+}
+
+unsigned char FUN_0048b170(void *p_vElement, long lUnknown)
+{
+    if (DAT_005f5ea0 < C_ShadowVolumes)
+    {
+        DAT_007e6460[DAT_005f5ea0].lUnknown00 = lUnknown;
+        DAT_007e6460[DAT_005f5ea0].p_vElement = p_vElement;
+        DAT_007e6460[DAT_005f5ea0].p_stMatrix = &GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix;
+        DAT_007e6460[DAT_005f5ea0].p_stObj = GLI_BIG_GLOBALS->p_stObj;
+        DAT_007e6460[DAT_005f5ea0].p_stTransformation = GLI_BIG_GLOBALS->gs_st_CurrentMatrix;
+        DAT_005f5ea0++;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void FUN_0048b6c0(unsigned char bFirstPass)
+{
+    unsigned char bSaved = DAT_007e758d;
+    unsigned long i;
+
+    DAT_007e758d = FALSE;
+    if (bFirstPass)
+    {
+        for (i = 0; i < DAT_005f5ea0; i++)
+        {
+            if (DAT_007e6460[i].p_vElement != NULL)
+                FUN_0048b1d0(&DAT_007e6460[i]);
+        }
+    }
+    for (i = 0; i < DAT_005f5ea0; i++)
+    {
+        if (DAT_007e6460[i].ulUnknown10 != 0)
+            FUN_00495940(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].ulUnknown18, DAT_007e6460[i].ulUnknown10, DAT_007e6460[i].ulUnknown1C, DAT_007e6460[i].ulUnknown14);
+        if (DAT_007e6460[i].p_vElement != NULL)
+            FUN_004943a0(DAT_007e6460[i].p_vElement);
+    }
+    DAT_007e758d = bSaved;
+}
+
+void FUN_0048b760(unsigned char bUnknown)
+{
+    DAT_00637d9c = bUnknown;
+}
+
+void FUN_0048b770(unsigned char bUnknown, struct MTH3D_tdstVector_ *p_stDirection, long lUnknown, float xLength, unsigned char ucUnknown)
+{
+    float xInvNorm;
+
+    DAT_00637d9c = bUnknown;
+    xInvNorm = MTH3D_M_xInvNormVector(p_stDirection);
+    MTH3D_M_vMulScalarVector(&DAT_005bfb00, xInvNorm, p_stDirection);
+    DAT_005bfb0c = xLength;
+    DAT_00637d94 = ucUnknown;
+}
+
+unsigned char FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
+{
+    struct MTH3D_tdstVector_ stNormal, stVector1, stVector2;
+
+    MTH3D_M_vSubVector(&stVector1, p_stPoint2, p_stPoint1);
+    MTH3D_M_vSubVector(&stVector2, p_stPoint3, p_stPoint2);
+    MTH3D_M_vCrossProductVectorWithoutBuffer(&stNormal, &stVector1, &stVector2);
+    return (unsigned char)((MTH3D_M_xDotProductVector(&stNormal, p_stDirection) <= 0.0f) ? TRUE : FALSE);
+}
+
+unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge)
+{
+    unsigned long i;
+    unsigned long ulNbEdges = *p_ulNbEdges;
+
+    for (i = 0; i < ulNbEdges; i++)
+    {
+        if ((p_stEdge->xPoint1 == xPoint1 && p_stEdge->xPoint2 == xPoint2) || (p_stEdge->xPoint1 == xPoint2 && p_stEdge->xPoint2 == xPoint1))
+            return (unsigned short)i;
+        p_stEdge++;
+    }
+    p_stEdge->xPoint1 = xPoint1;
+    p_stEdge->xPoint2 = xPoint2;
+    (*p_ulNbEdges)++;
+    return (unsigned short)ulNbEdges;
+}
+
+void FUN_0048c990(struct GEO_tdstGeometricObject_ *p_stObj)
+{
+    GLI_BIG_GLOBALS->gs_st_CameraMatrix = &GLI_BIG_GLOBALS->p_stCurrentCamera->stMatrix;
+    GLI_BIG_GLOBALS->lClippingModeMask = 0;
+    GLI_BIG_GLOBALS->p_stObj = p_stObj;
+    FUN_0048c770();
+}
+
+void FUN_0048c9d0(struct GEO_tdstVisualSet_ *hVisualSet)
+{
+    GLI_BIG_GLOBALS->gs_st_CurrentMatrix = HIE_g_hCurrentMatrix;
+    if (hVisualSet->xType == 0)
+        FUN_0048c990(hVisualSet->d_p_stLodDefinitions->p_stGeometricObject);
+}
+
+void FUN_0048ca00(void)
+{
+    struct GEO_tdstColor_ stColor;
+
+    stColor.xA = 0.7f;
+    stColor.xG = stColor.xB = stColor.xR = 0.0f;
+    GLI_xCreateMaterial(&GLI_g_hShadowMaterial);
+    GLI_xSetMaterialAmbientCoef(GLI_g_hShadowMaterial, &stColor);
+    GLI_xSetMaterialDiffuseCoef(GLI_g_hShadowMaterial, &stColor);
+    GLI_g_hShadowMaterial->a_stMultiMaterial[0].c_Operator = 3;
+}
+
+void FUN_0048ca60(void)
+{
+    if (DAT_0063be50)
+    {
+        FUN_00496bf0();
+        DAT_00637d98 = 0;
+        DAT_005f5ea8 = 0;
+        DAT_007e7270 = 0;
+        DAT_005f5ea4 = 0;
+        DAT_005f5ea0 = 0;
+    }
+}
+
+void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+{
+    struct GLI_tdstSpecificAttributesFor3D_ *p_stSpecific = (struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD;
+
+    if (DAT_0063be50 && !DAT_00637d8c)
+    {
+        FUN_00496d50(p_stVpt);
+        FUN_0048b6c0(TRUE);
+        FUN_00496ee0(p_stVpt);
+        FUN_0048b6c0(FALSE);
+        FUN_00496f30(p_stVpt);
+        DAT_007eb184 = TRUE;
+        FUN_00492720(FALSE);
+        GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
+        FUN_00477cb0(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);
+        FUN_00496cb0(p_stVpt);
+    }
+}

@@ -25,6 +25,7 @@ typedef enum _D3DFORMAT
 #define D3DCOLOR_ARGB(a,r,g,b) \
     ((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define D3DDEVTYPE_HAL          1
+#define D3DPTEXTURECAPS_PERSPECTIVE 0x00000001L
 #define D3DRTYPE_TEXTURE        3
 #define D3DPOOL_DEFAULT         0
 #define D3DPOOL_MANAGED         1
@@ -46,6 +47,8 @@ typedef enum _D3DFORMAT
 #define D3DX_FILTER_LINEAR      3
 
 #define D3DTEXOPCAPS_DISABLE    0x00000001L
+#define D3DTEXOPCAPS_ADDSIGNED  0x00000080L
+#define D3DTEXOPCAPS_SUBTRACT   0x00000200L
 
 typedef struct _D3DCAPS8
 {
@@ -157,6 +160,9 @@ typedef struct _D3DVIEWPORT8
 #define D3DRS_DESTBLEND         20
 #define D3DRS_CULLMODE          22
 #define D3DRS_ALPHABLENDENABLE  27
+#define D3DRS_FOGCOLOR          34
+#define D3DRS_FOGSTART          36
+#define D3DRS_FOGEND            37
 #define D3DRS_STENCILENABLE     52
 #define D3DRS_STENCILFAIL       53
 #define D3DRS_STENCILZFAIL      54
@@ -188,6 +194,16 @@ typedef struct _D3DVIEWPORT8
 #define D3DBACKBUFFER_TYPE_MONO 0
 #define D3D_OK                  S_OK
 #define D3DTTFF_DISABLE         0
+#define D3DTSS_COLOROP          1
+#define D3DTSS_COLORARG1        2
+#define D3DTSS_COLORARG2        3
+#define D3DTSS_ALPHAOP          4
+#define D3DTSS_ALPHAARG1        5
+#define D3DTSS_ALPHAARG2        6
+#define D3DTOP_SELECTARG1       2
+#define D3DTOP_MODULATE2X       5
+#define D3DTA_DIFFUSE           0
+#define D3DTA_TEXTURE           2
 #define D3DTSS_TEXTURETRANSFORMFLAGS 24
 #define D3DTSS_MIPFILTER        18
 #define D3DTEXF_NONE            0

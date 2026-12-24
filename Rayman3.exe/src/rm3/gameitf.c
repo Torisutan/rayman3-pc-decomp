@@ -3,6 +3,7 @@
 #include "AI.h"
 #include "ERM.h"
 #include "GAM.h"
+#include "GLI/Init_Gli.h"
 #include "GLI.h"
 #include "GMT.h"
 #include "IPT.h"
@@ -42,8 +43,6 @@ void FUN_00470f20(void);
 void FUN_004725a0(void);
 void FUN_00470410(void);
 void FUN_00470350(void);
-void FUN_00470be0(void);
-void FUN_00470db0(void);
 void FUN_00472150(void);
 void FUN_00471760(void);
 void FUN_0051a900(short _hDevice);
@@ -215,9 +214,9 @@ int FUN_00401490(int _iReason)
             FUN_00503710();
             VIG_fn_vFreeVignette();
             FUN_00472150();
-            FUN_00470db0();
+            GLI_vCloseGli();
             GAM_fn_vSetEngineInFixMode();
-            FUN_00470be0();
+            GLI_xInitGli();
             GAM_fn_vSetEngineInLevelMode();
             FUN_00402470(hWnd);
             SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);

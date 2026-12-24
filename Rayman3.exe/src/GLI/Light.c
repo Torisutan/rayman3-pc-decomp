@@ -38,6 +38,14 @@ void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ 
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
+void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
+{
+    int i;
+
+    for (i = 0; i < gs_CurrentNumberOfLightInViewport; i++)
+        gs_aDEF_p_CurrentListOfLight[i]->bValid = bOnOff;
+}
+
 void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
 {
     *h_stLight = (struct GLI_tdstLight_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstLight_), 0);
@@ -66,6 +74,46 @@ void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
 void __cdecl GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *p_stLightSrc)
 {
     memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
+}
+
+void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight, unsigned int eUserFlags)
+{
+    SAI_fn_bInsertCharInTable(&p_stLight->b_lOnOff, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xFar, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xNear, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xLittleAlpha, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xBigAlpha, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->stColor.xR, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->stColor.xG, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->stColor.xB, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->stColor.xA, eUserFlags);
+    SAI_fn_bInsertCharInTable(&p_stLight->ucObjectLighted, eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xInter_Min_Pos, sizeof(p_stLight->xInter_Min_Pos), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xInter_Max_Pos, sizeof(p_stLight->xInter_Max_Pos), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xExter_Min_Pos, sizeof(p_stLight->xExter_Min_Pos), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xExter_Max_Pos, sizeof(p_stLight->xExter_Max_Pos), eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xIntensity_Min, eUserFlags);
+    SAI_fn_bInsertMTHRealInTable(&p_stLight->xIntensity_Max, eUserFlags);
+}
+
+void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight, unsigned int eUserFlags)
+{
+    SAI_fn_bRemoveValueFromTable(&p_stLight->b_lOnOff, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xFar, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xNear, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xLittleAlpha, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xBigAlpha, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xR, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xG, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xB, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xA, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->ucObjectLighted, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xInter_Min_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xInter_Max_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xExter_Min_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xExter_Max_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xIntensity_Min, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xIntensity_Max, eUserFlags);
 }
 
 void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
@@ -131,7 +179,7 @@ void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha
     *p_xBigAlpha = p_stLight->xBigAlpha;
 }
 
-short FUN_00496080(struct GLI_tdstLight_ *p_stLight)
+unsigned short GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
 {
     return p_stLight->lTypeOfLight;
 }

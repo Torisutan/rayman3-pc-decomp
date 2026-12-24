@@ -15,12 +15,13 @@
 #include "MAT/matsprot.h"
 
 struct GEO_tdstGeometricObject_;
+struct GLI_tdstLight_;
 
 extern float VoidReal;
 extern struct GEO_tdstGeometricObject_* GeoHandle;
 extern int g_hFakeInstance;
 extern int gs_CurrentNumberOfLightInViewport;
-extern int gs_aDEF_p_CurrentListOfLight[300];
+extern struct GLI_tdstLight_* gs_aDEF_p_CurrentListOfLight[300];
 extern struct MAT_tdstTransformation_ Global_tempCamStackMatrix;
 
 #endif

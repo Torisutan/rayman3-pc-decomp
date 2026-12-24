@@ -1,11 +1,21 @@
 #include <stdio.h>
 #include "GLI.h"
 #include "GLI/GLI_BigGlobals.h"
+#include "GLI/Init_Gli.h"
 #include "FIL.h"
 #include "HMU.h"
 #include "FIL/Specif/PC_Pict.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "TXT.h"
+#include "GLI/Specif/cache.h"
+#include "GLI/Specif/mater_st.h"
+#include <string.h>
+
+static __inline long GLI_lGetTextureEffect(char* p_szName);
 
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
 
@@ -20,7 +30,6 @@ float                DAT_007edd80;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
-long                 DAT_005e6c50;
 char                 DAT_005bf694[] = "Bmp";
 struct FIL_tdstGF_   DAT_007edb20;
 extern IDirect3D8   *GLI_g_p_stD3D;
@@ -39,8 +48,75 @@ void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
+void FUN_0046f870(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
+void FUN_00472430(void);
+void FUN_00494a30(void);
+
+extern ACP_tdxHandleOfObject *DAT_005f5e74;
+extern long              DAT_005f5e78;
+extern long             *DAT_005f5e7c;
+extern char             *DAT_005f5e8c;
+extern ACP_tdxHandleOfObject *DAT_007efbbc;
+extern long              DAT_007eeeec;
+extern char             *DAT_007eeee0;
+unsigned char FUN_00447580(void);
+void FUN_00499620(void);
+void FUN_00497ab0(void);
+void FUN_00497580(void);
+
 void FUN_0046fd70(void);
-BOOL FUN_00470b50(void);
+
+static __inline long GLI_lGetTextureEffect(char* p_szName)
+{
+    if (p_szName != NULL && *p_szName != 0)
+    {
+        if (strstr(p_szName, "_reflect1") != NULL)
+            return 1;
+        if (strstr(p_szName, "_REFLECT1") != NULL)
+            return 1;
+        if (strstr(p_szName, "_reflect2") != NULL)
+            return 2;
+        if (strstr(p_szName, "_REFLECT2") != NULL)
+            return 2;
+        if (strstr(p_szName, "_heatfx") != NULL)
+            return 3;
+        if (strstr(p_szName, "_HEATFX") != NULL)
+            return 3;
+    }
+    return 0;
+}
+
+void FUN_0046f6f0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
+{
+    struct _D3DVIEWPORT8 stViewport;
+
+    GAM_fn_vPushAllocMode(0);
+    if (GLI_BIG_GLOBALS->pvUnknown_5A668 == NULL)
+        GLI_BIG_GLOBALS->pvUnknown_5A668 = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    if (GLI_BIG_GLOBALS->pvUnknown_5A66C == NULL)
+        GLI_BIG_GLOBALS->pvUnknown_5A66C = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    memset(GLI_BIG_GLOBALS->pvUnknown_5A66C, 0, sizeof(struct GLI_tdstDrawList_));
+    if (GLI_BIG_GLOBALS->pvUnknown_5A670 == NULL)
+        GLI_BIG_GLOBALS->pvUnknown_5A670 = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    memset(GLI_BIG_GLOBALS->pvUnknown_5A670, 0, sizeof(struct GLI_tdstDrawList_));
+    GAM_fn_vPopAllocMode();
+    memset(GLI_BIG_GLOBALS->pvUnknown_5A668, 0, sizeof(struct GLI_tdstDrawList_));
+    FUN_00494a30();
+    GLI_g_hWindow = hWnd;
+    FUN_0046f870(hWnd, bFullScreen, ulWidth, ulHeight, ulBPP);
+    SetFocus(GLI_g_hWindow);
+    hWnd = 0;
+    SystemParametersInfoA(97, TRUE, &hWnd, 0);
+    FUN_00472430();
+    stViewport.MinZ = 0.0f;
+    stViewport.MaxZ = 1.0f;
+    stViewport.X = 0;
+    stViewport.Y = 0;
+    stViewport.Width = ulWidth;
+    stViewport.Height = ulHeight;
+    GLI_g_p_stD3DDevice->lpVtbl->SetViewport(GLI_g_p_stD3DDevice, &stViewport);
+    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+}
 
 void FUN_0046fd60(void)
 {
@@ -76,7 +152,7 @@ void FUN_0046fd70(void)
 
 void FUN_0046fe20(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
 {
-    if (FUN_00470b50())
+    if (GLI_xIsGliInit())
     {
         GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, (DAT_0063be50 ? D3DCLEAR_STENCIL : 0) | (bClearZBuffer ? D3DCLEAR_ZBUFFER : 0) | (bClearTarget ? D3DCLEAR_TARGET : 0), (((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF)), 1.0f, 127);
         if (DAT_007eafa8 != (D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE))
@@ -90,6 +166,113 @@ void FUN_0046fe20(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
 void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4)
 {
     FUN_0046fe20(TRUE, FALSE, 0);
+}
+
+void FUN_00470200(ACP_tdxHandleOfObject hObject)
+{
+    struct GEO_tdstElementIndexedTriangles_* p_stElement;
+    struct GLI_tdstMaterial_* p_stMaterial;
+    long  bFound = FALSE;
+    long  i;
+    short xElement;
+
+    for (xElement = 0; xElement < hObject->xNbElements; xElement++)
+    {
+        if (hObject->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            p_stElement = (struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xElement];
+            p_stMaterial = p_stElement->hVisualMaterial;
+            for (i = 0; i < 4; i++)
+            {
+                if (p_stMaterial->a_stMultiMaterial[i].pst_Texture != NULL)
+                {
+                    switch (GLI_lGetTextureEffect(p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName))
+                    {
+                        case 1:
+                            hObject->ulUnknown58 |= 0x10;
+                            p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
+                            bFound = TRUE;
+                            break;
+                        case 2:
+                            hObject->ulUnknown58 |= 0x20;
+                            bFound = TRUE;
+                            break;
+                        case 3:
+                            hObject->ulUnknown58 |= 8;
+                            p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
+                            bFound = TRUE;
+                            break;
+                    }
+                }
+            }
+            if (bFound)
+                break;
+        }
+    }
+}
+
+void FUN_00470350(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long          *p_lFirstPoint;
+    unsigned char  ucModeChanged;
+    short          i;
+
+    p_lFirstPoint = DAT_005f5e7c;
+    p_hLast = DAT_005f5e74 + DAT_005f5e78;
+    i = 0;
+    for (p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++, p_lFirstPoint++)
+    {
+        ucModeChanged = FALSE;
+        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i])
+        {
+            GAM_fn_vSetEngineInTransitionMode();
+            ucModeChanged = TRUE;
+        }
+        FUN_004891c0(*p_hObject, *p_lFirstPoint);
+        if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
+            FUN_00470200(*p_hObject);
+        if (ucModeChanged)
+            GAM_fn_vSetEngineInLevelMode();
+    }
+}
+
+void FUN_00470410(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long i;
+
+    p_hLast = DAT_005f5e74 + DAT_005f5e78;
+    for (i = 0, p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++)
+    {
+        if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i] && FUN_00447580())
+            continue;
+        if (*p_hObject != NULL)
+            FUN_004894b0(*p_hObject, 1);
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
+    FUN_00499620();
+    FUN_00497ab0();
+    FUN_00497580();
+}
+
+void FUN_004704a0(void)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    long i;
+
+    i = 0;
+    p_hObject = DAT_007efbbc;
+    p_hLast = p_hObject + DAT_007eeeec;
+    for (; p_hObject < p_hLast; p_hObject++, i++)
+    {
+        if (DAT_007eeee0[i] && *p_hObject != NULL)
+            FUN_004894b0(*p_hObject, 1);
+    }
 }
 
 void __cdecl FUN_004704e0(char *p_szMode)
@@ -197,36 +380,4 @@ void __cdecl FUN_00470b00(void)
 void FUN_00470b30(HRESULT hr)
 {
     D3DXGetErrorStringA(hr, DAT_007edb40, 512);
-}
-
-BOOL FUN_00470b50(void)
-{
-    return DAT_005e6c50 == 1;
-}
-
-void FUN_00470b60(unsigned long ulMask, BOOL bSet)
-{
-    if (bSet)
-        GLI_BIG_GLOBALS->lUnknown_5A6E0 |= ulMask;
-    else
-        GLI_BIG_GLOBALS->lUnknown_5A6E0 &= ~ulMask;
-}
-
-void FUN_00470ba0(unsigned long ulMask, BOOL bSet)
-{
-    if (bSet)
-        GLI_BIG_GLOBALS->lUnknown_5A6E4 |= ulMask;
-    else
-        GLI_BIG_GLOBALS->lUnknown_5A6E4 &= ~ulMask;
-}
-
-void FUN_00470db0(void)
-{
-    if (DAT_005e6c50 == 1)
-    {
-        FUN_004852f0();
-        DAT_005e6c50 = 3;
-        FUN_0046fd60();
-        DAT_005e6c50 = 0;
-    }
 }

@@ -30,7 +30,7 @@ extern float GLI_xFogNear;
 unsigned short GLI_lGetLightType(struct GLI_tdstLight_* p_stLight);
 void GLI_vCopyLight(struct GLI_tdstLight_* p_stDest, struct GLI_tdstLight_* p_stSrc);
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha);
-void GLI_vRemoveLightForInit(struct GLI_tdstLight_* p_stLight, unsigned short eUserFlags);
+void GLI_vRemoveLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUserFlags);
 void GLI_vSetLightAlphas(struct GLI_tdstLight_* p_stLight, float xLittleAlpha, float xBigAlpha);
 void GLI_vSetLightNearFar(struct GLI_tdstLight_* p_stLight, float xNear, float xFar);
 void GLI_vStoreLightForInit(struct GLI_tdstLight_* p_stLight, unsigned int eUserFlags);
