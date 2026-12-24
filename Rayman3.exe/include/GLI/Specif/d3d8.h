@@ -33,9 +33,11 @@ typedef enum _D3DFORMAT
 #define D3DUSAGE_WRITEONLY      0x00000008L
 #define D3DUSAGE_SOFTWAREPROCESSING 0x00000010L
 #define D3DUSAGE_DYNAMIC        0x00000200L
+#define D3DLOCK_READONLY        0x00000010L
 #define D3DLOCK_NOOVERWRITE     0x00001000L
 #define D3DLOCK_DISCARD         0x00002000L
 #define D3DFVF_XYZ              0x002
+#define D3DFVF_XYZRHW           0x004
 #define D3DFVF_DIFFUSE          0x040
 #define D3DFVF_TEX1             0x100
 #define D3DLOCK_NOSYSLOCK       0x00000800L
@@ -163,6 +165,10 @@ typedef struct _D3DVIEWPORT8
 #define D3DRS_STENCILREF        57
 #define D3DRS_STENCILMASK       58
 #define D3DRS_STENCILWRITEMASK  59
+#define D3DRS_COLORWRITEENABLE  168
+#define D3DCOLORWRITEENABLE_RED   (1L<<0)
+#define D3DCOLORWRITEENABLE_GREEN (1L<<1)
+#define D3DCOLORWRITEENABLE_BLUE  (1L<<2)
 #define D3DSHADE_FLAT           1
 #define D3DSHADE_GOURAUD        2
 #define D3DBLEND_ZERO           1
@@ -175,9 +181,14 @@ typedef struct _D3DVIEWPORT8
 #define D3DSTENCILOP_REPLACE    3
 #define D3DSTENCILOP_INCR       7
 #define D3DSTENCILOP_DECR       8
+#define D3DTS_VIEW              2
+#define D3DTS_PROJECTION        3
 #define D3DTS_WORLD             256
 #define D3DPT_TRIANGLELIST      4
 #define D3DBACKBUFFER_TYPE_MONO 0
+#define D3D_OK                  S_OK
+#define D3DTTFF_DISABLE         0
+#define D3DTSS_TEXTURETRANSFORMFLAGS 24
 #define D3DTSS_MIPFILTER        18
 #define D3DTEXF_NONE            0
 #define D3DTEXF_POINT           1

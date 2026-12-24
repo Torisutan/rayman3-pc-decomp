@@ -4817,16 +4817,76 @@
   "len": 16,
   "status": "EXACT"
  },
+ "0046ed00": {
+  "name": "GLD_bClearDeviceWithChoice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 60,
+  "status": "EXACT"
+ },
+ "0046ed40": {
+  "name": "GLD_bClearViewportWithChoice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "0046ed70": {
+  "name": "GLD_bCreateDevice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 250,
+  "status": "EXACT"
+ },
  "0046ee70": {
   "name": "GLD_PC_lFindFreeDeviceHandle",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
   "len": 48,
   "status": "EXACT"
  },
+ "0046eea0": {
+  "name": "fn_vUpdateViewportSizesInPixels",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 434,
+  "status": "EXACT"
+ },
  "0046f060": {
   "name": "GLD_bGetDeviceAttributes",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
   "len": 70,
+  "status": "EXACT"
+ },
+ "0046f0b0": {
+  "name": "GLD_bCreateViewport",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 330,
+  "status": "EXACT"
+ },
+ "0046f200": {
+  "name": "fn_bGetVPHandle",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 61,
+  "status": "EXACT"
+ },
+ "0046f240": {
+  "name": "GLD_bGetViewportAttributes",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 105,
+  "status": "EXACT"
+ },
+ "0046f2b0": {
+  "name": "GLD_bBeginWriteToDevice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "0046f2c0": {
+  "name": "GLD_bEndWriteToDevice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "0046f2d0": {
+  "name": "GLD_bRequestWriteToViewport",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 142,
   "status": "EXACT"
  },
  "0046f360": {
@@ -4841,6 +4901,24 @@
   "len": 119,
   "status": "EXACT"
  },
+ "0046f410": {
+  "name": "GLD_bFlipDeviceWithSynchro",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 80,
+  "status": "EXACT"
+ },
+ "0046f460": {
+  "name": "GLD_bSetViewportPosition",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 143,
+  "status": "EXACT"
+ },
+ "0046f4f0": {
+  "name": "GLD_bDeleteViewport",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 170,
+  "status": "EXACT"
+ },
  "0046f640": {
   "name": "GLD_bGiveSpecificAttributesToViewport",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
@@ -4850,6 +4928,36 @@
  "0046f680": {
   "name": "GLD_bSetBackgroundColorForDevice",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "0046f6d0": {
+  "name": "FUN_0046f6d0",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0046fd60": {
+  "name": "FUN_0046fd60",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "0046fd70": {
+  "name": "FUN_0046fd70",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 163,
+  "status": "EXACT"
+ },
+ "0046fe20": {
+  "name": "FUN_0046fe20",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 154,
+  "status": "EXACT"
+ },
+ "0046fec0": {
+  "name": "FUN_0046fec0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
   "len": 15,
   "status": "EXACT"
  },
@@ -5219,6 +5327,12 @@
   "len": 11,
   "status": "EXACT"
  },
+ "00472430": {
+  "name": "FUN_00472430",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 355,
+  "status": "EXACT"
+ },
  "004725a0": {
   "name": "FUN_004725a0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -5229,6 +5343,12 @@
   "name": "FUN_00472640",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 248,
+  "status": "EXACT"
+ },
+ "00472ba0": {
+  "name": "FUN_00472ba0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 684,
   "status": "EXACT"
  },
  "00472fc0": {
@@ -5247,6 +5367,30 @@
   "name": "FUN_00473170",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 307,
+  "status": "EXACT"
+ },
+ "004732b0": {
+  "name": "FUN_004732b0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 729,
+  "status": "EXACT"
+ },
+ "00473590": {
+  "name": "FUN_00473590",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 702,
+  "status": "EXACT"
+ },
+ "00474130": {
+  "name": "FUN_00474130",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 1135,
+  "status": "EXACT"
+ },
+ "004745a0": {
+  "name": "FUN_004745a0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 776,
   "status": "EXACT"
  },
  "004787a0": {
@@ -5351,10 +5495,22 @@
   "len": 194,
   "status": "EXACT"
  },
+ "0047c0d0": {
+  "name": "GLI_xCreateCamera",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 120,
+  "status": "EXACT"
+ },
  "0047c150": {
   "name": "GLI_xAdjustCameraToViewport",
   "src": "Rayman3.exe/src/GLI/Camera.c",
   "len": 108,
+  "status": "EXACT"
+ },
+ "0047ca90": {
+  "name": "GLI_vCopyCamera",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 20,
   "status": "EXACT"
  },
  "0047cab0": {
@@ -5387,10 +5543,28 @@
   "len": 26,
   "status": "EXACT"
  },
+ "0047cb70": {
+  "name": "GLI_xSetCameraRatio",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 25,
+  "status": "EXACT"
+ },
  "0047cb90": {
   "name": "GLI_xSetViewportCamera",
   "src": "Rayman3.exe/src/GLI/Camera.c",
   "len": 66,
+  "status": "EXACT"
+ },
+ "0047cbe0": {
+  "name": "GLI_xGetViewportCamera",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "0047cc10": {
+  "name": "GLI_fn_vSetCameraMirrorMode",
+  "src": "Rayman3.exe/src/GLI/Camera.c",
+  "len": 15,
   "status": "EXACT"
  },
  "0047cc20": {
@@ -5417,6 +5591,42 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0047cd10": {
+  "name": "FUN_0047cd10",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 176,
+  "status": "EXACT"
+ },
+ "0047cdc0": {
+  "name": "FUN_0047cdc0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 712,
+  "status": "EXACT"
+ },
+ "0047d320": {
+  "name": "FUN_0047d320",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 56,
+  "status": "EXACT"
+ },
+ "0047d360": {
+  "name": "FUN_0047d360",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 45,
+  "status": "EXACT"
+ },
+ "0047d390": {
+  "name": "FUN_0047d390",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "0047e9b0": {
+  "name": "FUN_0047e9b0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 88,
+  "status": "EXACT"
+ },
  "00484ea0": {
   "name": "FUN_00484ea0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
@@ -5433,6 +5643,12 @@
   "name": "FUN_00484f00",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
   "len": 164,
+  "status": "EXACT"
+ },
+ "00484fb0": {
+  "name": "FUN_00484fb0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
+  "len": 21,
   "status": "EXACT"
  },
  "00484fd0": {
@@ -5879,6 +6095,12 @@
   "len": 59,
   "status": "EXACT"
  },
+ "0048b6c0": {
+  "name": "FUN_0048b6c0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 155,
+  "status": "EXACT"
+ },
  "0048ca00": {
   "name": "FUN_0048ca00",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -5925,6 +6147,48 @@
   "name": "GLD_vBitmapConvert24bTo16bPixelFormat",
   "src": "Rayman3.exe/src/GLI/PixFmt.c",
   "len": 112,
+  "status": "EXACT"
+ },
+ "00492740": {
+  "name": "FUN_00492740",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 337,
+  "status": "EXACT"
+ },
+ "004928a0": {
+  "name": "FUN_004928a0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 132,
+  "status": "EXACT"
+ },
+ "00492930": {
+  "name": "FUN_00492930",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "00492940": {
+  "name": "FUN_00492940",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 17,
+  "status": "EXACT"
+ },
+ "00492960": {
+  "name": "FUN_00492960",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "004958d0": {
+  "name": "FUN_004958d0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 82,
+  "status": "EXACT"
+ },
+ "00495930": {
+  "name": "FUN_00495930",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 15,
   "status": "EXACT"
  },
  "00495a70": {
@@ -14613,6 +14877,30 @@
   "name": "TMR_fn_wWait",
   "src": "Rayman3.exe/src/Tmr/Timer.c",
   "len": 70,
+  "status": "EXACT"
+ },
+ "0058fda0": {
+  "name": "fn_ulTimerTickPerSecond",
+  "src": "Rayman3.exe/src/Tmr/Specif/U_timer.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0058fdd0": {
+  "name": "fn_ulTimerEventTickPerSecond",
+  "src": "Rayman3.exe/src/Tmr/Specif/U_timer.c",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "0058fde0": {
+  "name": "fn_vTimerGetCounter",
+  "src": "Rayman3.exe/src/Tmr/Specif/U_timer.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "0058fe00": {
+  "name": "fn_vTimerWait",
+  "src": "Rayman3.exe/src/Tmr/Specif/U_timer.c",
+  "len": 29,
   "status": "EXACT"
  },
  "0058fe30": {

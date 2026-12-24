@@ -5,8 +5,6 @@
 #include "TMR.h"
 #include "Tmr/Specif/TimerPrv.h"
 
-void fn_vTimerGetCounter( short, void *);
-
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
 {
     if (ucNbRLI <= 2 || ucNbRLI >= 0)

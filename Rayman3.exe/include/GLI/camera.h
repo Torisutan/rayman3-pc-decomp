@@ -36,7 +36,7 @@ struct GLI_tdstCamera_ {
 void GLI_xAdjustCameraToViewport(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
 void GLI_xCreateCamera(struct GLI_tdstCamera_** p_stCam, int lSize);
 void GLI_xGetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);
-int GLI_xGetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_** p_stCamera);
+void GLI_xGetViewportCamera(short hDev, short hVP, struct GLI_tdstCamera_** p_stCamera);
 void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float fAspect, float fRatio);
 void GLI_xSetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);
 void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float fNear, float fFar);

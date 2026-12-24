@@ -23,13 +23,74 @@ IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 long                 DAT_005e6c50;
 char                 DAT_005bf694[] = "Bmp";
 struct FIL_tdstGF_   DAT_007edb20;
+extern IDirect3D8   *GLI_g_p_stD3D;
+extern HWND          GLI_g_hWindow;
+
+extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
+extern unsigned long  DAT_005f5e6c;
+extern unsigned char  DAT_0063be50;
+extern unsigned long  DAT_007eafa8;
+extern IDirect3DTexture8 *DAT_007eb048;
+extern IDirect3DTexture8 *DAT_007eb074;
 
 void FUN_004852f0(void);
-void FUN_0046fd60(void);
 void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+
+void FUN_0046fd70(void);
+BOOL FUN_00470b50(void);
+
+void FUN_0046fd60(void)
+{
+    DAT_005f5e6c = 0;
+    FUN_0046fd70();
+}
+
+void FUN_0046fd70(void)
+{
+    if (GLI_g_p_stD3DDevice)
+        GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
+    if (GLI_g_p_stBackBuffer)
+    {
+        while (GLI_g_p_stBackBuffer->lpVtbl->Release(GLI_g_p_stBackBuffer) != 0)
+            ;
+        GLI_g_p_stBackBuffer = NULL;
+    }
+    if (DAT_007eb074)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
+        DAT_007eb074 = NULL;
+    }
+    if (DAT_007eb048)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+        DAT_007eb048 = NULL;
+    }
+    while (GLI_g_p_stD3DDevice->lpVtbl->Release(GLI_g_p_stD3DDevice) != 0)
+        ;
+    while (GLI_g_p_stD3D->lpVtbl->Release(GLI_g_p_stD3D) != 0)
+        ;
+}
+
+void FUN_0046fe20(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
+{
+    if (FUN_00470b50())
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, (DAT_0063be50 ? D3DCLEAR_STENCIL : 0) | (bClearZBuffer ? D3DCLEAR_ZBUFFER : 0) | (bClearTarget ? D3DCLEAR_TARGET : 0), (((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF)), 1.0f, 127);
+        if (DAT_007eafa8 != (D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE))
+        {
+            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
+            DAT_007eafa8 = D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE;
+        }
+    }
+}
+
+void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4)
+{
+    FUN_0046fe20(TRUE, FALSE, 0);
+}
 
 void __cdecl FUN_004704e0(char *p_szMode)
 {

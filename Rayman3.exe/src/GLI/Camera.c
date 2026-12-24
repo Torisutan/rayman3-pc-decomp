@@ -6,6 +6,31 @@
 void GLI_xAdjustCameraToViewport2 ( struct GLD_tdstDeviceAttributes_ *p_stDev, struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstCamera_ *p_stCam ) ;
 static struct GLI_tdstCamera_ *p_stCamAntiBug;
 
+void GLI_xCreateCamera(struct GLI_tdstCamera_ **p_stCam, int lCameraMode)
+{
+    *p_stCam = (struct GLI_tdstCamera_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstCamera_), 0);
+    if (*p_stCam != NULL)
+    {
+        (*p_stCam)->lCameraMode = lCameraMode;
+        switch ((*p_stCam)->lCameraMode)
+        {
+            case GLI_C_lIsoCamWithDistorsion:
+            case GLI_C_lIsoCamWithoutDistorsion:
+                (*p_stCam)->xAlphaX = 1.0f;
+                (*p_stCam)->xAlphaY = 1.0f;
+                break;
+            case GLI_C_lPersCamWithDistorsion:
+            case GLI_C_lPersCamWithoutDistorsion:
+                (*p_stCam)->xAlphaX = 0.7853982f;
+                (*p_stCam)->xAlphaY = 0.7853982f;
+                break;
+        }
+        (*p_stCam)->xNear = 0.25f;
+        (*p_stCam)->xFar = 10000.0f;
+        (*p_stCam)->xRatio = (*p_stCam)->xAlphaY / (*p_stCam)->xAlphaX;
+    }
+}
+
 void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
 {
 	struct GLD_tdstDeviceAttributes_        stDevAttrib;
@@ -23,6 +48,11 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 		p_stCamAntiBug = p_stCam;
 
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
+}
+
+void GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
+{
+    memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
 }
 
 void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float xNear, float xFar)
@@ -59,6 +89,12 @@ void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float
     *p_xRatio  = p_stCam -> xRatio ;
 }
 
+void GLI_xSetCameraRatio(struct GLI_tdstCamera_* p_stCam, float xRatio)
+{
+    p_stCam->xRatio = xRatio;
+    p_stCam->xAlphaY = MTH_M_xMul ( p_stCam->xAlphaX , xRatio );
+}
+
 void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ *p_stCam )
 {
     struct GLD_tdstViewportAttributes_      stViewAttrib;
@@ -73,4 +109,21 @@ void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hVi
         p_stSpecAttrib3D->p_stCam = p_stCam;
         GLI_xAdjustCameraToViewport ( hDevice, hViewport, p_stCam );
     }
+}
+
+void GLI_xGetViewportCamera(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, struct GLI_tdstCamera_ **p_stCam)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    struct GLI_tdstSpecificAttributesFor3D_ *p_stSpecAttrib3D;
+
+    if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+        return;
+
+    p_stSpecAttrib3D = (struct GLI_tdstSpecificAttributesFor3D_ *)stViewAttrib.p_vSpecificToXD;
+    (*p_stCam) = p_stSpecAttrib3D->p_stCam;
+}
+
+void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, unsigned char _bMirrorMode)
+{
+    p_stCam->bCameraIsMirrored = _bMirrorMode;
 }

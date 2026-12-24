@@ -70,6 +70,12 @@ unsigned char __cdecl FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth
     return ucBitsPerPixel;
 }
 
+void FUN_00484fb0(IDirect3DSurface8 **pp_stSurface)
+{
+    (*pp_stSurface)->lpVtbl->Release(*pp_stSurface);
+    *pp_stSurface = NULL;
+}
+
 unsigned char *__cdecl FUN_00484fd0(IDirect3DSurface8 *p_stSurface)
 {
     struct _D3DLOCKED_RECT stLockedRect;
