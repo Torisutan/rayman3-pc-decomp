@@ -15,6 +15,7 @@ typedef enum _D3DFORMAT
     D3DFMT_A1R5G5B5 = 25,
     D3DFMT_A4R4G4B4 = 26,
     D3DFMT_D16      = 80,
+    D3DFMT_INDEX16  = 101,
     D3DFMT_DXT1     = 0x31545844,
     D3DFMT_DXT3     = 0x33545844,
     D3DFMT_FORCE_DWORD = 0x7fffffff
@@ -24,7 +25,13 @@ typedef enum _D3DFORMAT
 #define D3DRTYPE_TEXTURE        3
 #define D3DPOOL_DEFAULT         0
 #define D3DPOOL_MANAGED         1
+#define D3DPOOL_SYSTEMMEM       2
 #define D3DUSAGE_RENDERTARGET   0x00000001L
+#define D3DUSAGE_WRITEONLY      0x00000008L
+#define D3DUSAGE_SOFTWAREPROCESSING 0x00000010L
+#define D3DUSAGE_DYNAMIC        0x00000200L
+#define D3DLOCK_DISCARD         0x00002000L
+#define D3DFVF_XYZ              0x002
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
 #define D3DX_FILTER_POINT       2
@@ -105,8 +112,10 @@ struct IDirect3DDevice8Vtbl
     D3D_SLOT(16);
     D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19);
     D3D_METHOD(HRESULT, CreateTexture)(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
-    D3D_SLOT(21); D3D_SLOT(22); D3D_SLOT(23);
-    D3D_SLOT(24); D3D_SLOT(25);
+    D3D_SLOT(21); D3D_SLOT(22);
+    D3D_METHOD(HRESULT, CreateVertexBuffer)(IDirect3DDevice8 *, UINT, DWORD, DWORD, DWORD, IDirect3DVertexBuffer8 **);
+    D3D_METHOD(HRESULT, CreateIndexBuffer)(IDirect3DDevice8 *, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DIndexBuffer8 **);
+    D3D_SLOT(25);
     D3D_METHOD(HRESULT, CreateDepthStencilSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, DWORD, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, CreateImageSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, IDirect3DSurface8 **);
     D3D_SLOT(28); D3D_SLOT(29); D3D_SLOT(30);

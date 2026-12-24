@@ -3,6 +3,7 @@
 
 #include "AI/AIBase/VarType.h"
 
+struct FIL_tdstFileNameList_;
 struct MTH3D_tdstVector_;
 
 enum SAV2_tdeDataType_ {
@@ -28,6 +29,8 @@ struct SAV2_MenuOptionHeader_ {
     char bVibration;
     char bInversionHor;
     char bInversionVert;
+    short a13_wUnknown0C[13];
+    short a13_wUnknown26[13];
 };
 
 union SAV2_tduData_ {
@@ -81,7 +84,7 @@ extern float GLI_g_ScreenPos_DY;
 extern int PS2_g_SaveBloc;
 extern unsigned char SAV2_ExitCode;
 extern char SAV2_g_LevelNameAfterReinitToSave[20];
-extern int SAV2_g_hExistSaveOnDisk;
+extern struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk;
 extern struct SAV2_tdstList_ SAV2_g_stList;
 extern int g_RevisitIndEnvironementFromWhereWeCome;
 extern unsigned int g_UserWarnedAboutAutoSave;

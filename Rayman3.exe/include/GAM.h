@@ -152,6 +152,12 @@ struct tdstDeformation_ {
     unsigned short uwFrontier2;
 };
 
+struct tdstSaveGameSlot_ {
+    unsigned int ulDate;
+    char szNewSlotName[2];
+    char szOldSlotName[2];
+};
+
 extern int g_BlackScreenUntilNextMap;
 extern unsigned char g_bDumpMemory;
 extern int g_iComplete;
