@@ -67,7 +67,7 @@ void CLinkTypeActorCont::mfn_vSynchroActorInstance(void)
 {
     iterator it;
 
-    for (it = begin(); it != end(); ++it)
+    for (it = begin(); it != end(); it++)
         (*it).second->mfn_vSynchronizeActorInTypeActorInstance();
 }
 

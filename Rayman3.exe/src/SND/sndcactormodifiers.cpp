@@ -13,7 +13,26 @@ void usnd::CActorModifiers::fv_vAddModifier(TTypedVar<float> &ro_Var, float fCoe
     fv_vRecomputeResult();
 }
 
+void usnd::CActorModifiers::fv_vRemoveModifier(TTypedVar<float> &ro_Var)
+{
+    ro_Var.FUN_00415a20(*this);
+    m_oVariables.erase(&ro_Var);
+    fv_vRecomputeResult();
+}
+
 void usnd::CActorModifiers::fv_vVarChanged(CVar &ro_Var)
 {
+    fv_vRecomputeResult();
+}
+
+void usnd::CActorModifiers::fv_vVarDestroyed(CVar &ro_Var)
+{
+    m_oVariables.erase((TTypedVar<float> *)&ro_Var);
+    fv_vRecomputeResult();
+}
+
+void usnd::CActorModifiers::f_vSetDirectValue(float fValue)
+{
+    m_fDirectValue = fValue;
     fv_vRecomputeResult();
 }

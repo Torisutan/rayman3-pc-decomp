@@ -10,8 +10,12 @@ namespace usnd
 class CProgramContext
 {
 public:
-    CProgramContext(void);
-    void f_vSetVarAccess(CVarAccess *po_First, CVarAccess *po_Second);
+    CProgramContext(void) : m_poGlobVarAcc(0), m_poOwnerVarAcc(0) {}
+    void f_vSetVarAccess(CVarAccess *po_First, CVarAccess *po_Second)
+    {
+        m_poGlobVarAcc = po_First;
+        m_poOwnerVarAcc = po_Second;
+    }
     virtual void fv_vAddRunningObj(CResObj &ro_Obj, void *pv_UserData, int s32_Data, bool b_Flag, CResObj *po_Parent) = 0;
     virtual bool fv_bAddRunningObj(CResObj &ro_Obj, CResObj &ro_Parent, bool b_Flag) = 0;
     virtual void fv_vRemoveRunningObj(CResObj &ro_Obj) = 0;

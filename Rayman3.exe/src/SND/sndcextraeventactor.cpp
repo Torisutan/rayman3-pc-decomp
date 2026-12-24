@@ -298,7 +298,7 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
     if (ms32ACPObjectId != -1)
     {
         b_Answer = 0;
-        for (it = CLinkMicroCont::mfn_roGetInstance().begin(); !b_Answer && it != CLinkMicroCont::mfn_roGetInstance().end(); ++it)
+        for (it = CLinkMicroCont::mfn_roGetInstance().begin(); !b_Answer && it != CLinkMicroCont::mfn_roGetInstance().end(); it++)
         {
             int s32_MicroId = (*it).first;
 

@@ -10,13 +10,13 @@ class CBoolRefParam
 public:
     CBoolRefParam(void);
     CBoolRefParam(int *p_iValue);
-    char f_bGetValue(void);
-    void f_vSetValue(char bValue);
+    bool f_bGetValue(void);
+    void f_vSetValue(bool bValue);
     int uiRefType;
     union
     {
         int             *p_iValue;
-        TTypedVar<char> *poVar;
+        TTypedVar<bool> *poVar;
     } m_uValue;
     int m_uiValue;
 };

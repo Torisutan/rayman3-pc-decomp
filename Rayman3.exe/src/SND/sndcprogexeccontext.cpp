@@ -3,7 +3,22 @@
 
 using namespace usnd;
 
-bool usnd::CProgExecContext::f_bSetForHdlr(CProgHdlr &ro_Handler)
+bool usnd::CProgExecContext::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgGlobals &ro_Globals, unsigned char *p_ucParams)
+{
+    f_vRelease();
+    if (!p_ucProgram)
+        return false;
+    m_p_ucParams = p_ucParams;
+    m_poHdlrMgr = &ro_Globals.m_oHdlrMgr;
+    m_p_ucGlobals = ro_Globals.m_p_ucGlobals;
+    m_p_stFnHdrs = ro_Globals.m_p_stFnHdrs;
+    if (ro_Hdr.m_uiConstVarSize)
+        m_czStrings = (char *)&p_ucProgram[ro_Hdr.m_uiConstVarPos];
+    m_p_ucProgram = p_ucProgram;
+    return true;
+}
+
+bool usnd::CProgExecContext::f_bSetForHdlr(CHandler &ro_Handler)
 {
     m_uiStackSize = 0;
     if (m_p_ucStack)

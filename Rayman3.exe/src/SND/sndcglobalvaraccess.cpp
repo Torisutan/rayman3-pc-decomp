@@ -19,3 +19,14 @@ CGlobalVarAccess &usnd::CGlobalVarAccess::fs_roGetInst(void)
     static CGlobalVarAccess o_Inst;
     return o_Inst;
 }
+
+unsigned char usnd::CGlobalVarAccess::FUN_00411b20(const char *sz_Name)
+{
+    CVar *po_Var = fv_poGetVar(sz_Name);
+
+    if (!po_Var)
+        return false;
+    m_oVars.erase(sz_Name);
+    delete po_Var;
+    return true;
+}

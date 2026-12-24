@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-bool usnd::CProgGlobals::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CResObj *po_ResObj)
+bool usnd::CProgGlobals::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgramResObj *po_ResObj)
 {
     bool bOk = true;
 

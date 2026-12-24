@@ -56,3 +56,18 @@ unsigned char CSoundSemaphoreCont::mfn_bSynchroSoundSemaphore(void)
         (*it_Cont).second->f_vSynchro();
     return 1;
 }
+
+unsigned char CSoundSemaphoreCont::mfn_bRemoveSoundSemaphore(int s32_ChannelId)
+{
+    unsigned char b_Answer = 0;
+    iterator it;
+
+    it = find(s32_ChannelId);
+    if (it != end())
+    {
+        delete (*it).second;
+        erase(it);
+        b_Answer = 1;
+    }
+    return b_Answer;
+}

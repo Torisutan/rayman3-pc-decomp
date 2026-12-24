@@ -31,38 +31,40 @@ struct tdstNamedHandlerHdr
 class CNotifTarget
 {
 public:
+    virtual void fv_vRelease(void) {}
+    virtual void fv_vAddRef(void) {}
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param) = 0;
 };
+
+class CProgramResObj;
 
 class CHandler : public CNotifTarget
 {
 public:
-    CHandler(CResObj *po_ResObj);
-    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param) = 0;
-    virtual ~CHandler();
-    CResObj        *f_poGetResObj(void) const;
-    CResObj        *m_poResObj;
+    CHandler(CProgramResObj *po_ResObj, tdstNamedHandlerHdr &ro_Hdr) : m_poResObj(po_ResObj), m_p_stHdr(&ro_Hdr) {}
+    virtual ~CHandler() {}
+    SND_M_UsndNewDelete
+    CProgramResObj *m_poResObj;
+    tdstNamedHandlerHdr *m_p_stHdr;
 };
 
 class CProgHdlr : public CHandler
 {
 public:
-    CProgHdlr(tdstNamedHandlerHdr &ro_Hdr, CResObj *po_ResObj, const char *sz_Name);
+    CProgHdlr(tdstNamedHandlerHdr &ro_Hdr, CProgramResObj *po_ResObj, const char *sz_Name) : CHandler(po_ResObj, ro_Hdr), m_szName(sz_Name) {}
+    virtual void fv_vRelease(void);
+    virtual void fv_vAddRef(void);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param);
-    virtual ~CProgHdlr();
-    SND_M_UsndNewDelete
-    tdstNamedHandlerHdr *m_p_stHdr;
     const char     *m_szName;
 };
 
 class CHdlrMgr
 {
 public:
-    CHdlrMgr(void);
+    CHdlrMgr(void) : m_d_oHdlrs(0), m_poHdr(0) {}
     ~CHdlrMgr();
     virtual CProgHdlr *fv_poGetHdlr(const char *sz_Name);
-    bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CResObj *po_ResObj);
+    bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgramResObj *po_ResObj);
 
     CProgHdlr *f_poGetCmdHdlr(unsigned int uiCmd)
     {
@@ -79,9 +81,9 @@ public:
 class CProgGlobals
 {
 public:
-    CProgGlobals(void);
+    CProgGlobals(void) : m_p_ucGlobals(0) {}
     ~CProgGlobals();
-    bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CResObj *po_ResObj);
+    bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgramResObj *po_ResObj);
     CHdlrMgr &f_roGetHdlrMgr(void);
     unsigned char  *m_p_ucGlobals;
     tdstHandlerHdr *m_p_stFnHdrs;
@@ -91,15 +93,20 @@ public:
 class CTimer
 {
 public:
-    CTimer(void);
-    ~CTimer();
-    bool f_bSet(unsigned int uiDelay, unsigned int uiResolution, CNotifTarget *po_Target, void *pv_Param, bool bOnce);
+    CTimer(void) : m_pvParam(0), m_p_stTimer(0), m_bRepeat(true), m_uiDelay(0), m_uiStartTime(0), m_poTarget(0) {}
+    ~CTimer() { f_vKill(); }
+    bool f_bIsSet(void) const { return m_poTarget != 0; }
+    bool f_bSet(unsigned int uiDelay, unsigned int uiResolution, CNotifTarget *po_Target, void *pv_Param, bool bRepeat);
     void f_vKill(void);
-    static void fs_vLowLevelCallBack(unsigned int uiId, void *pv_Param);
-    CNotifTarget *m_poTarget;
+    void f_vPause(void);
+    void f_vResume(void);
+    static void fs_vLowLevelCallBack(tdstTimer *p_stTimer, void *pv_Param);
     void         *m_pvParam;
     tdstTimer    *m_p_stTimer;
     bool          m_bRepeat;
+    unsigned int  m_uiDelay;
+    unsigned int  m_uiStartTime;
+    CNotifTarget *m_poTarget;
 };
 
 struct CTimerMap : public smap<unsigned int, CTimer, less<unsigned int> >
@@ -111,6 +118,12 @@ class CTimers
 public:
     CTimers(void);
     ~CTimers();
+    void FUN_00429ff0(unsigned int uiId);
+    unsigned int FUN_0042a140(unsigned int uiDelay, CNotifTarget *po_Target);
+    void FUN_0042a220(void);
+    void FUN_0042a250(void);
+    void FUN_0042a280(void);
+    bool FUN_0042a2b0(void);
     unsigned int m_uiNextId;
     CTimerMap    m_oTimers;
 };
@@ -129,37 +142,55 @@ public:
     CProgramResObj(CProgramResData &ro_ResData);
     virtual ~CProgramResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
-    void f_vInterpretHdlr(CProgHdlr &ro_Handler, void *pv_Params, const sstring &ro_Name);
+    void FUN_0042a410(CProgramContext *po_Context);
+    bool FUN_0042a440(const char *sz_Name, void *pv_Params);
+    void f_vInterpretHdlr(CHandler &ro_Handler, void *pv_Params, const char *sz_Name);
+    bool FUN_0042aad0(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretConstr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretDestr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool FUN_0042add0(CProgExecContext &ro_Context);
+    CProgGlobals &FUN_0042ae00(void);
     CTimers          m_oTimers;
+    CCritSect        m_oCritSect;
     CProgGlobals     m_oGlobals;
     tdpfn_poGetFn    m_pfnGetFn;
-    bool             m_bUnknown34;
     bool             m_bInitialised;
-    CCritSect        m_oCritSect;
-    CProgramContext *m_poContext;
     int              m_iNbObjRefs;
+    bool             m_bPlayed;
+    CProgramContext *m_poContext;
 };
 
 class CPrgDbgInterf
 {
 public:
-    CPrgDbgInterf(void);
+    CPrgDbgInterf(void) {}
     virtual ~CPrgDbgInterf();
-    virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const sstring &ro_Name) = 0;
+    virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const char *sz_Name) = 0;
     virtual void fv_vNewPrgObj(CResObj *po_ResObj) = 0;
     virtual void fv_vSetPrgDbgMode(unsigned int uiMode) = 0;
-    virtual void fv_vOutput(CProgExecContext &ro_Context, const sstring &ro_Text) = 0;
+    virtual void fv_vOutput(CProgExecContext &ro_Context, const char *sz_Text) = 0;
+    SND_M_UsndNewDelete
+};
+
+class CDefPrgDbgInterf : public CPrgDbgInterf
+{
+public:
+    CDefPrgDbgInterf(void);
+    virtual ~CDefPrgDbgInterf();
+    virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const char *sz_Name);
+    virtual void fv_vNewPrgObj(CResObj *po_ResObj);
+    virtual void fv_vSetPrgDbgMode(unsigned int uiMode);
+    virtual void fv_vOutput(CProgExecContext &ro_Context, const char *sz_Text);
+    static CDefPrgDbgInterf &fs_roGetInst(void);
 };
 
 class CPrgDbgCtrl
 {
 public:
     static CPrgDbgCtrl &fs_roGetInst(void);
-    CPrgDbgInterf &f_roGetInterf(void) { return *ms_poInterf; }
-    static CPrgDbgInterf *ms_poInterf;
+    CPrgDbgInterf &f_roGetInterf(void);
+    CPrgDbgCtrl(void);
+    CPrgDbgInterf *m_poInterf;
 };
 }
 

@@ -35,3 +35,9 @@ CResObjState *usnd::CResObjStatePool::f_poGetAState(void)
     }
     return new CResObjState;
 }
+
+void usnd::CResObjStatePool::f_vSalvageState(CResObjState *po_State)
+{
+    po_State->m_poNext = m_poFirst;
+    m_poFirst = po_State;
+}

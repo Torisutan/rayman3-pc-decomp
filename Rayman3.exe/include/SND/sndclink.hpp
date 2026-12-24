@@ -29,6 +29,13 @@ struct V3Ds
 {
     V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
     V3Ds(float f_X, float f_Y, float f_Z);
+
+    void f_vSet(float f_X, float f_Y, float f_Z)
+    {
+        fX = f_X;
+        fY = f_Y;
+        fZ = f_Z;
+    }
     float fX;
     float fY;
     float fZ;

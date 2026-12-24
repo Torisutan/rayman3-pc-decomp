@@ -13,6 +13,64 @@ usnd::CResObjState::~CResObjState()
         delete m_poResObj;
 }
 
+void usnd::CResObjState::f_vScanAvailableCommands(void)
+{
+    m_bPlayable = m_poResObj->m_roResType.m_bPlayable;
+    m_b2DRes = m_poResObj->m_roResType.m_b2D;
+
+    CBoolRefParam oRef;
+
+    m_poResObj->fv_vExecCmd(0x1F, &oRef);
+    m_b3DRes = oRef.f_bGetValue();
+    m_poResObj->fv_vExecCmd(0x1E, &oRef);
+    if (oRef.f_bGetValue())
+        m_bHasPosition = true;
+    else
+        m_bHasPosition = false;
+
+    static const CClassInfo &sroProgramResDataClassInfo = CProgramResData::fs_roGetPrivateClassInfo();
+
+    if (m_poOwner)
+    {
+        m_bOwnerIsAProgram = m_poOwner->f_roGetResData().fv_roGetClassInfo().f_bIsKindOf(sroProgramResDataClassInfo);
+        if (m_bOwnerIsAProgram)
+        {
+            CBoolRefParam oDone;
+            tdstParentCmd stCmd;
+            unsigned int  uiCmd;
+
+            stCmd.m_p_uiCmd = &uiCmd;
+            stCmd.m_pvParam = &oDone;
+            m_bAcceptsSet2DParamsCmd = true;
+            uiCmd = 6;
+            m_poOwner->fv_vExecCmd(1000, &stCmd);
+            if (oDone.f_bGetValue() == true)
+                m_bAcceptsSet2DParamsCmd = false;
+            if (m_bAcceptsSet2DParamsCmd)
+            {
+                uiCmd = 0xC;
+                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bAcceptsSet2DParamsCmd = false;
+            }
+            if (m_bAcceptsSet2DParamsCmd)
+            {
+                uiCmd = 0x12;
+                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bAcceptsSet2DParamsCmd = false;
+            }
+            if (m_bAcceptsSet2DParamsCmd)
+            {
+                uiCmd = 0x16;
+                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bAcceptsSet2DParamsCmd = false;
+            }
+        }
+    }
+}
+
 void usnd::CResObjState::f_vInvalidate(void)
 {
     if (m_poResObj)

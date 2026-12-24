@@ -72,15 +72,11 @@ struct streebase
     {
         iterator_base(void) {}
         iterator_base(sTreeLink *_pLink) : _Ptr(_pLink) {}
+        iterator_base(const iterator_base &_roIt) : _Ptr(_roIt._Ptr) {}
         bool operator==(const iterator_base &_roIt) const { return _Ptr == _roIt._Ptr; }
         bool operator!=(const iterator_base &_roIt) const { return !(*this == _roIt); }
-#ifdef _MT
-        void _Dec(void);
-#else
         void _Dec(void)
         {
-            std::_Lockit _Lk;
-
             if (_Color(_Ptr) == _Red && _Parent(_Parent(_Ptr)) == _Ptr)
                 _Ptr = _Right(_Ptr);
             else if (_Left(_Ptr) != &_NilElmt)
@@ -94,14 +90,8 @@ struct streebase
                 _Ptr = _pLink;
             }
         }
-#endif
-#ifdef _MT
-        void _Inc(void);
-#else
         void _Inc(void)
         {
-            std::_Lockit _Lk;
-
             if (_Right(_Ptr) != &_NilElmt)
                 _Ptr = _Min(_Right(_Ptr));
             else
@@ -114,7 +104,6 @@ struct streebase
                     _Ptr = _pLink;
             }
         }
-#endif
         sTreeLink *_Ptr;
     };
 
@@ -251,8 +240,6 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
     else
         _Y = _Min(_Right(_Y)), _X = _Right(_Y);
     {
-        std::_Lockit _Lk;
-
         if (_Y != _Z)
         {
             _Parent(_Left(_Z)) = _Y;
@@ -374,22 +361,11 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
 
 #endif
 
-struct bidirectional_iterator_tag
-{
-};
-
-template <class IT> inline void _Distance2(IT o_First, IT o_Last, unsigned int &ro_uiCount, bidirectional_iterator_tag)
-{
-    while (o_First != o_Last)
-    {
-        ++o_First;
-        ++ro_uiCount;
-    }
-}
-
 template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
 {
-    _Distance2(o_First, o_Last, ro_uiCount, bidirectional_iterator_tag());
+    ro_uiCount = 0;
+    for (; o_First != o_Last; ++o_First)
+        ++ro_uiCount;
 }
 
 template <class K, class V, class KFN, class CMP> struct stree : public streebase
@@ -450,7 +426,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
 
         if (!_Ans)
             ;
-        else if (_oIt == begin())
+        else if (_oIt._Ptr == begin()._Ptr)
             return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
         else
             --_oIt;
@@ -608,9 +584,9 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
 
         while (_pNode != &_NilElmt)
             if (key_compare(_Key(_pNode), _roKey))
-                _pNode = (sTreeNode *)_Right(_pNode);
+                _pNode = (sTreeNode *)_pNode->m_poRight;
             else
-                _pNode2 = _pNode, _pNode = (sTreeNode *)_Left(_pNode);
+                _pNode2 = _pNode, _pNode = (sTreeNode *)_pNode->m_poLeft;
         return _pNode2;
     }
     sTreeNode *_Ubound(const K &_roKey) const
@@ -620,9 +596,9 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
 
         while (_pNode != &_NilElmt)
             if (key_compare(_roKey, _Key(_pNode)))
-                _pNode2 = _pNode, _pNode = (sTreeNode *)_Left(_pNode);
+                _pNode2 = _pNode, _pNode = (sTreeNode *)_pNode->m_poLeft;
             else
-                _pNode = (sTreeNode *)_Right(_pNode);
+                _pNode = (sTreeNode *)_pNode->m_poRight;
         return _pNode2;
     }
     static const K &_Key(sTreeNode *_pNode) { return KFN::_Get(_pNode->m_oValue); }
@@ -640,7 +616,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
         _Color(_pNode) = _eColor;
         return _pNode;
     }
-    void _Consval(V *_pValue, const V &_roValue) { new (_pValue) V(_roValue); }
+    static void _Consval(V *_pValue, const V &_roValue) { new (_pValue) V(_roValue); }
     void _Freenode(sTreeNode *_pNode) { salloc::deallocate(_pNode, 1); }
     sTreeNode *_GetHead(void) const { return (sTreeNode *)_HeadLink; }
 

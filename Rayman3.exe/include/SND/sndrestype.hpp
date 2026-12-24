@@ -53,6 +53,7 @@ public:
     ~CStdCmdInterfaces();
     static CStdCmdInterfaces &fs_roGetInst(void);
     CCmdInterface *f_poGetInterface(const char *sz_Name);
+    void FUN_00421920(const CCmdInterface &ro_Interface);
     CStdInterfaceMap m_oInterfaces;
 };
 
@@ -126,6 +127,7 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_0041e8a0(const CUUID &ro_Id);
+    void FUN_0041eb50(void);
     void FUN_0041e7f0(CVarAccess *po_VarAccess);
     bool          m_b3D;
     CProgramSet   m_oPrograms;
@@ -149,11 +151,13 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
-    unsigned int            m_auiUnknown18[2];
+    unsigned int FUN_004206f0(void) const;
+    bool                    m_bUnknown18;
+    unsigned short         *m_p_uwObjectVars;
     CProgramHdr             m_oHdr;
-    slist< CIdObjPtr<CResData> > m_oUnknownEC;
-    bool                    m_bUnknownF0;
+    slist< CIdObjPtr<CResData> > m_oUnknown118;
     unsigned char          *m_p_ucData;
+    unsigned int            m_uiFlags;
 };
 
 class CUnknownResTarget

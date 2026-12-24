@@ -12,6 +12,12 @@ usnd::CIdObjPtrMgr::CLookupTable::CLookupTable(unsigned int uiNbElements) : m_po
     m_uiNbElements = uiNbElements;
 }
 
+usnd::CIdObjPtrMgr::CLookupTable::~CLookupTable()
+{
+    if (m_po_Elements)
+        usnd_free(m_po_Elements);
+}
+
 CLookupElement *usnd::CIdObjPtrMgr::CLookupTable::FUN_00416770(void)
 {
     if (!FUN_004167c0())
@@ -29,6 +35,11 @@ CLookupElement *usnd::CIdObjPtrMgr::CLookupTable::FUN_00416770(void)
         }
     }
     return NULL;
+}
+
+bool usnd::CIdObjPtrMgr::CLookupTable::FUN_004167b0(void)
+{
+    return m_uiNbUsed == 0;
 }
 
 bool usnd::CIdObjPtrMgr::CLookupTable::FUN_004167c0(void)
@@ -57,6 +68,31 @@ void usnd::CIdObjPtrMgr::f_vAddIdObj(CIdObj &ro_Obj)
 {
     if (m_bUnknown18)
         f_roFindOrCreateLUTElement(ro_Obj.m_oId).m_poObj = &ro_Obj;
+}
+
+void usnd::CIdObjPtrMgr::f_vRemoveIdObj(CIdObj &ro_Obj)
+{
+    if (m_bUnknown18)
+    {
+        tdoElements::iterator o_It;
+
+        o_It = m_oElements.find(ro_Obj.m_oId);
+
+        CLookupTable *po_Table = (*o_It).second.first;
+        CLookupElement *po_Element = (*o_It).second.second;
+
+        po_Element->m_poObj = NULL;
+        if (po_Element->m_iNbReferences == 0)
+        {
+            po_Table->FUN_004167e0(*po_Element);
+            if (po_Table->FUN_004167b0())
+            {
+                m_oTables.erase(po_Table);
+                delete po_Table;
+            }
+            m_oElements.erase(o_It);
+        }
+    }
 }
 
 CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)

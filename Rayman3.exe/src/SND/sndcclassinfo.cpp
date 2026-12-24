@@ -9,6 +9,16 @@ usnd::CClassInfo::CClassInfo(const char *cz_Name, unsigned int uiObjectSize, uns
     CClassFactory::fs_roGetInst().f_vRegisterClass(*this);
 }
 
+bool usnd::CClassInfo::f_bIs(const CClassInfo &ro_Info) const
+{
+    return this == &ro_Info;
+}
+
+bool usnd::CClassInfo::f_bIs(const char *cz_Name) const
+{
+    return strcmp(m_czName, cz_Name) == 0;
+}
+
 bool usnd::CClassInfo::f_bIsKindOf(const CClassInfo &ro_Info) const
 {
     for (const CClassInfo *po_Info = this; po_Info; po_Info = po_Info->m_poBase)

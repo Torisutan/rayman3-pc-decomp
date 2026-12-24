@@ -29,6 +29,11 @@ usnd::CActorResData::CActorResData(void) : m_b3D(true), m_oRolloff(CRolloffParam
     FUN_0041e7f0(&CGlobalVarAccess::fs_roGetInst());
 }
 
+usnd::CActorResData::~CActorResData()
+{
+    FUN_0041eb50();
+}
+
 CResObj *usnd::CActorResData::fv_poCreateResObj(void)
 {
     CActorResObj *po_Obj = new CActorResObj(*this);
@@ -49,4 +54,11 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
 void usnd::CActorResData::FUN_0041e8a0(const CUUID &ro_Id)
 {
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
+}
+
+void usnd::CActorResData::FUN_0041eb50(void)
+{
+    for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
+        delete (*it).second;
+    m_oVars.clear();
 }

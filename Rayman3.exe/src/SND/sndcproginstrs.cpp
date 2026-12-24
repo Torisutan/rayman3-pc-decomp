@@ -20,7 +20,7 @@ const tdpfn_vProgInstr usnd::CProgInstrs::m_saFnLUT[151] =
     fs_vGtFloat, fs_vGtChar, fs_vGtString, fs_vGeInt, fs_vGeEnum,
     fs_vGeFloat, fs_vGeChar, fs_vGeString, fs_vErrorFn, fs_vErrorFn,
     fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
-    FUN_004347c0, fs_vPushInt, fs_vPushEnum, fs_vPushFloat, fs_vPushChar,
+    FUN_0048DA10, fs_vPushInt, fs_vPushEnum, fs_vPushFloat, fs_vPushChar,
     fs_vPushBool, fs_vPushString, FUN_00434560, fs_vPushObj, fs_vErrorFn,
     fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
     fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vOrInt, fs_vOrChar,
@@ -36,8 +36,13 @@ const tdpfn_vProgInstr usnd::CProgInstrs::m_saFnLUT[151] =
     fs_vRetHdlr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
     fs_vAssignHdlrPtr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vBool2String,
     fs_vEqBool, fs_vNeBool, fs_vEqNULLObj, fs_vNeNULLObj, fs_vErrorFn,
-    FUN_00434610
+    FUN_0048D6F0
 };
+
+tdpfn_vProgInstr usnd::CProgInstrs::fs_poGetFn(unsigned short uwInstr)
+{
+    return m_saFnLUT[uwInstr];
+}
 
 void usnd::CProgInstrs::fs_vAddChar(CProgExecContext &ro_Context)
 {

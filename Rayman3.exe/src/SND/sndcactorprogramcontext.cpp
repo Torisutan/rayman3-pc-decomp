@@ -3,6 +3,13 @@
 
 static CResObjState *gs_d_poFinished[100];
 
+usnd::CActorProgramContext::CActorProgramContext(CActorResObj *po_Actor) : m_pActor(po_Actor)
+{
+    f_vSetVarAccess(&CGlobalVarAccess::fs_roGetInst(), this);
+    if (ms_poNotifTarget)
+        ms_poNotifTarget->fv_vUnknown4(m_pActor);
+}
+
 void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_UserData, int s32_Data, bool b_Flag, CResObj *po_Parent)
 {
     static const CClassInfo &sroProgramResDataClassInfo = CProgramResData::fs_roGetPrivateClassInfo();

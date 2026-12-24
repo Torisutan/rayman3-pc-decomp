@@ -5,6 +5,25 @@ CSoundSemaphore::CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_Ch
 {
 }
 
+unsigned char CSoundSemaphore::mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
+{
+    unsigned char b_Answer = 0;
+
+    if (size() != mu32ChannelSize && find(s32_HandleId) == end())
+    {
+        CSoundSemaphoreInfo *po_Info = new CSoundSemaphoreInfo(s32_ObjectId, s32_TypeId, s32_HandleId);
+
+        if (po_Info)
+        {
+            usnd::spair<const int, CSoundSemaphoreInfo *> o_Pair(s32_HandleId, po_Info);
+
+            insert(o_Pair);
+            b_Answer = 1;
+        }
+    }
+    return b_Answer;
+}
+
 void CSoundSemaphore::f_vSynchro(void)
 {
     static int sauiHandlesToDelete[50];
@@ -33,4 +52,19 @@ void CSoundSemaphore::f_vSynchro(void)
         FUN_00414980(sauiHandlesToDelete[uiTemp]);
     if (uiNbHandlesToDelete == 50)
         f_vSynchro();
+}
+
+unsigned char CSoundSemaphore::FUN_00414980(int s32_HandleId)
+{
+    unsigned char b_Answer = 0;
+    iterator it;
+
+    it = find(s32_HandleId);
+    if (it != end())
+    {
+        usnd_free((*it).second);
+        erase(it);
+        b_Answer = 1;
+    }
+    return b_Answer;
 }

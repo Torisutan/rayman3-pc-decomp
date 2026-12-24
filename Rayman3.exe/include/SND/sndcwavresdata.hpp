@@ -195,11 +195,11 @@ public:
 class C2DParams
 {
 public:
-    C2DParams(void);
+    C2DParams(void) : m_fPan(0.5f), m_fPitch(1.0f), m_fVol(0.0f), m_fSpace(0.5f) {}
     float m_fPan;
     float m_fPitch;
     float m_fVol;
-    float m_fUnknownC;
+    float m_fSpace;
 };
 
 class CWavResObj : public CResObj

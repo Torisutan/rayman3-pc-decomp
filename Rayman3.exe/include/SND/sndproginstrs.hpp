@@ -51,11 +51,17 @@ class CProgExecContext
 public:
     ~CProgExecContext() { f_vRelease(); }
     bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgGlobals &ro_Globals, unsigned char *p_ucParams);
-    bool f_bSetForHdlr(CProgHdlr &ro_Handler);
+    bool f_bSetForHdlr(CHandler &ro_Handler);
     bool f_bSetForMain(CProgramHdr &ro_Hdr);
     bool f_bSetForConstr(CProgramHdr &ro_Hdr);
     bool f_bSetForDestr(CProgramHdr &ro_Hdr);
     void f_vRelease(void);
+    void FUN_0048E060(CProgramContext &ro_Context)
+    {
+        m_poContext = &ro_Context;
+        m_poVarAccess50 = ro_Context.m_poOwnerVarAcc;
+        m_poVarAccess4C = ro_Context.m_poGlobVarAcc;
+    }
     void FUN_004332d0(CProgExecContext &ro_Context);
     bool FUN_004331d0(CProgExecContext &ro_Context, unsigned int uiFn);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn, CVarAccess *poVarAccess4C = NULL, CVarAccess *poVarAccess50 = NULL)
@@ -330,8 +336,8 @@ public:
     static void FUN_00434560(CProgExecContext &ro_Context);
     static void fs_vPushInt(CProgExecContext &ro_Context);
     static void fs_vPushObj(CProgExecContext &ro_Context);
-    static void FUN_00434610(CProgExecContext &ro_Context);
-    static void FUN_004347c0(CProgExecContext &ro_Context);
+    static void FUN_0048D6F0(CProgExecContext &ro_Context);
+    static void FUN_0048DA10(CProgExecContext &ro_Context);
     static void fs_vPushString(CProgExecContext &ro_Context);
     static void fs_vRetHdlr(CProgExecContext &ro_Context);
     static void fs_vStoreBP(CProgExecContext &ro_Context);

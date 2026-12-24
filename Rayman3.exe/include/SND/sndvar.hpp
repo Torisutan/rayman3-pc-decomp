@@ -154,6 +154,7 @@ public:
     void f_vValueChanged(void);
     void f_vValueAccessed(void);
     void f_vAddNotifTarget(CVarNotifTarget &ro_Target);
+    void FUN_00415a20(CVarNotifTarget &ro_Target);
     const CSndVarType *m_poType;
     CVarNotifTargets   m_oTargets;
     sstring            m_oName;

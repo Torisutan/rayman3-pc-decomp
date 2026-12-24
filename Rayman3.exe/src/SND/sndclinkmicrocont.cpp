@@ -92,7 +92,7 @@ unsigned char CLinkMicroCont::mfn_bSynchroMicroInstance(void)
     iterator it;
     unsigned char b_Answer = 1;
 
-    for (it = begin(); it != end(); ++it)
+    for (it = begin(); it != end(); it++)
         b_Answer = (*it).second->mfn_bApplyPositionAndVelocity() && b_Answer;
     return b_Answer;
 }

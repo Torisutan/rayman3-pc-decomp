@@ -4,13 +4,13 @@ using namespace usnd;
 
 void usnd::CVar::f_vValueChanged(void)
 {
-    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); ++it)
+    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)
         (*it)->fv_vVarChanged(*this);
 }
 
 void usnd::CVar::f_vValueAccessed(void)
 {
-    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); ++it)
+    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)
         (*it)->fv_vVarAccessed(*this);
 }
 
@@ -21,4 +21,9 @@ void usnd::CVar::f_vAddNotifTarget(CVarNotifTarget &ro_Target)
 
 usnd::CVar::CVar(const char *sz_Name) : m_oName(sz_Name)
 {
+}
+
+void usnd::CVar::FUN_00415a20(CVarNotifTarget &ro_Target)
+{
+    m_oTargets.erase(&ro_Target);
 }
