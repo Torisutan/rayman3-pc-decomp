@@ -1,6 +1,32 @@
 #ifndef __MTH_MTH_FOPT_H__
 #define __MTH_MTH_FOPT_H__
 
+extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
+
+#define MTH_M_xSqrtLow( A )             \
+ ( MTH_fn_fSquareRootOpt( A ) )
+#define MTH_M_xQuickSqrt MTH_M_xSqrtLow
+
+__inline float MTH_fn_fSquareRootOpt(float f)
+{
+    float res_sqrt;
+
+    _asm
+    {
+        mov  ebx,f
+        mov  eax,f
+        and  ebx,0x7F800000
+        and  eax,0x00FFE000
+        add  ebx,0x3F800000
+        shr  ebx,1
+        shr  eax,11
+        and  ebx,0x7F800000
+        add  ebx,dword ptr[MTH_g_a2048_fSquareRootTable+eax]
+        mov  dword ptr[res_sqrt],ebx
+    }
+    return (res_sqrt);
+}
+
 extern unsigned long MTH_g_a1024_fInverse[1024];
 
 #define MTH_M_xInvLow( A )              \

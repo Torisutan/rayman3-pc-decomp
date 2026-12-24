@@ -13338,9 +13338,15 @@
   "status": "EXACT"
  },
  "00588d80": {
-  "name": "FUN_00588d80",
+  "name": "MTH4D_fn_vMulMatrixVectorWithoutBuffer",
   "src": "Rayman3.exe/src/Mat/matsp.c",
   "len": 90,
+  "status": "EXACT"
+ },
+ "00588de0": {
+  "name": "FUN_00588de0",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 565,
   "status": "EXACT"
  },
  "00589020": {
@@ -13349,16 +13355,178 @@
   "len": 41,
   "status": "EXACT"
  },
+ "00589050": {
+  "name": "MAT_fn_vFastInvert",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 1380,
+  "status": "EXACT"
+ },
+ "005895c0": {
+  "name": "MAT_fn_vCompose",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 1388,
+  "status": "EXACT"
+ },
+ "00589ca0": {
+  "name": "MTH4D_fn_vMulMatrixVertexWithoutBuffer",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 139,
+  "status": "EXACT"
+ },
  "0058a410": {
   "name": "MAT_fn_vTranslate",
   "src": "Rayman3.exe/src/Mat/matsp.c",
   "len": 108,
   "status": "EXACT"
  },
+ "0058aba0": {
+  "name": "MAT_fn_vInitTransformationAndType",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 548,
+  "status": "EXACT"
+ },
+ "0058add0": {
+  "name": "MAT_fn_bAreEquivalent",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 464,
+  "status": "EXACT"
+ },
+ "0058afa0": {
+  "name": "MAT_fn_bAreEquivalentWithEps",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 960,
+  "status": "EXACT"
+ },
+ "0058b360": {
+  "name": "MAT_fn_v_MatrixToQuat",
+  "src": "Rayman3.exe/src/Mat/matutils.c",
+  "len": 412,
+  "status": "EXACT"
+ },
+ "0058ba40": {
+  "name": "MAT_fn_vInvertRotation",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 684,
+  "status": "EXACT"
+ },
+ "0058bcf0": {
+  "name": "MAT_fn_vRotateAroundAxis",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 1236,
+  "status": "EXACT"
+ },
+ "0058c1d0": {
+  "name": "MAT_fn_vRotateAroundAxisNoTranslation",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 1148,
+  "status": "EXACT"
+ },
+ "0058c650": {
+  "name": "MAT_fn_vSetXRotation",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 118,
+  "status": "EXACT"
+ },
+ "0058c6d0": {
+  "name": "MAT_fn_vSetZRotation",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 116,
+  "status": "EXACT"
+ },
+ "0058c750": {
+  "name": "MAT_fn_vGetRotationMatrix",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 388,
+  "status": "EXACT"
+ },
+ "0058c8e0": {
+  "name": "MAT_fn_vGetRotationVectors",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 412,
+  "status": "EXACT"
+ },
+ "0058ca80": {
+  "name": "MAT_fn_vGetRotationVectorBaseI",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 184,
+  "status": "EXACT"
+ },
+ "0058cb40": {
+  "name": "MAT_fn_vGetRotationVectorBaseJ",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 224,
+  "status": "EXACT"
+ },
+ "0058cc20": {
+  "name": "MAT_fn_vGetRotationVectorBaseK",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 184,
+  "status": "EXACT"
+ },
+ "0058cce0": {
+  "name": "MAT_fn_vSetRotationMatrix",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 996,
+  "status": "EXACT"
+ },
+ "0058d0d0": {
+  "name": "MAT_fn_vSetRotationVectors",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 500,
+  "status": "EXACT"
+ },
+ "0058d2d0": {
+  "name": "MAT_fn_bAreRotationEquivalent",
+  "src": "Rayman3.exe/src/Mat/matsprot.c",
+  "len": 190,
+  "status": "EXACT"
+ },
+ "0058d430": {
+  "name": "MAT_fn_vZoom",
+  "src": "Rayman3.exe/src/Mat/matutils.c",
+  "len": 360,
+  "status": "EXACT"
+ },
+ "0058d5a0": {
+  "name": "MAT_fn_vScale",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 404,
+  "status": "EXACT"
+ },
+ "0058d740": {
+  "name": "MAT_fn_vSetZoom",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 744,
+  "status": "EXACT"
+ },
+ "0058dd00": {
+  "name": "MAT_fn_vRemoveScale",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 556,
+  "status": "EXACT"
+ },
  "0058df30": {
   "name": "MAT_fn_vGetScale",
   "src": "Rayman3.exe/src/Mat/matspscl.c",
   "len": 92,
+  "status": "EXACT"
+ },
+ "0058df90": {
+  "name": "MAT_fn_xGetMaxScale",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 388,
+  "status": "EXACT"
+ },
+ "0058e120": {
+  "name": "MAT_fn_xGetXScale",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 104,
+  "status": "EXACT"
+ },
+ "0058e3a0": {
+  "name": "MAT_fn_vInitTransformationWithNormQuaternion",
+  "src": "Rayman3.exe/src/Mat/matsppla.c",
+  "len": 59,
   "status": "EXACT"
  },
  "0058e3e0": {
