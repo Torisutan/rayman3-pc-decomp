@@ -77,7 +77,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    FUN_00485110(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
 void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
@@ -109,5 +109,5 @@ void __cdecl VIG_fn_vFreeVignette(void)
     VIG_g_stActualVignette.ucProgressBarEnabled = 0;
     VIG_g_stActualVignette.szName[0] = 0;
     if (VIG_g_stActualVignette.p_stSurface != NULL)
-        FUN_00484fb0(&VIG_g_stActualVignette.p_stSurface);
+        GLI_fn_vFreeSurfaceForBlit(&VIG_g_stActualVignette.p_stSurface);
 }

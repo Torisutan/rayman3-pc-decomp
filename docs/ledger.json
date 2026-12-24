@@ -1242,7 +1242,7 @@
   "status": "EXACT"
  },
  "0044a2a0": {
-  "name": "FUN_0044a2a0",
+  "name": "SAV2_fn_xGetASingleValue",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 21,
   "status": "EXACT"
@@ -1653,6 +1653,12 @@
   "name": "CAM_fn_vInvalidateViewports",
   "src": "Rayman3.exe/src/GAM/ToolCam.c",
   "len": 58,
+  "status": "EXACT"
+ },
+ "00451530": {
+  "name": "CAM_fn_vActualizeAViewport",
+  "src": "Rayman3.exe/src/GAM/ToolCam.c",
+  "len": 428,
   "status": "EXACT"
  },
  "004516e0": {
@@ -5106,7 +5112,7 @@
   "status": "EXACT"
  },
  "00470ef0": {
-  "name": "FUN_00470ef0",
+  "name": "GLI_vSignalCurrentMemoryChannel",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DllInterface.c",
   "len": 13,
   "status": "EXACT"
@@ -5364,7 +5370,7 @@
   "status": "EXACT"
  },
  "00472fc0": {
-  "name": "FUN_00472fc0",
+  "name": "GLI_vDrawWorldSpriteOpt",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 203,
   "status": "EXACT"
@@ -5376,7 +5382,7 @@
   "status": "EXACT"
  },
  "00473170": {
-  "name": "FUN_00473170",
+  "name": "GLI_vEndWorldSprites",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 307,
   "status": "EXACT"
@@ -5682,7 +5688,7 @@
   "status": "EXACT"
  },
  "00484fb0": {
-  "name": "FUN_00484fb0",
+  "name": "GLI_fn_vFreeSurfaceForBlit",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
   "len": 21,
   "status": "EXACT"
@@ -5706,7 +5712,7 @@
   "status": "EXACT"
  },
  "00485110": {
-  "name": "FUN_00485110",
+  "name": "GLI_fn_vBlitSurfaceForBlitInBackBuffer",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
   "len": 103,
   "status": "EXACT"
@@ -6234,7 +6240,7 @@
   "status": "EXACT"
  },
  "0048d260": {
-  "name": "FUN_0048d260",
+  "name": "GLI_v_CalculateInverseCamMat",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
   "len": 26,
   "status": "EXACT"
@@ -6264,39 +6270,51 @@
   "status": "EXACT"
  },
  "0048f140": {
-  "name": "FUN_0048f140",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_v_StartDrawingRain",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 309,
   "status": "EXACT"
  },
  "0048f280": {
-  "name": "FUN_0048f280",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_v_StopDrawingRain",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 137,
   "status": "EXACT"
  },
  "0048f310": {
-  "name": "FUN_0048f310",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_xRefreshAnimatedTextureIfNeeded",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 39,
   "status": "EXACT"
  },
  "0048f340": {
-  "name": "FUN_0048f340",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_v_CalculateVectorsFor3DRain",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 395,
   "status": "EXACT"
  },
  "0048f4d0": {
-  "name": "FUN_0048f4d0",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_vDisplaySerialParticleRain",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 951,
   "status": "EXACT"
  },
  "0048f890": {
-  "name": "FUN_0048f890",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "name": "GLI_vDisplaySerialFlow",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
   "len": 1000,
+  "status": "EXACT"
+ },
+ "004905f0": {
+  "name": "GLI_vDisplaySerialLeaves",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
+  "len": 865,
+  "status": "EXACT"
+ },
+ "00490960": {
+  "name": "GLI_vDisplaySerialBees",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
+  "len": 2368,
   "status": "EXACT"
  },
  "004912a0": {
@@ -6504,7 +6522,7 @@
   "status": "EXACT"
  },
  "004958d0": {
-  "name": "FUN_004958d0",
+  "name": "GLI_vSetScissors",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
   "len": 82,
   "status": "EXACT"

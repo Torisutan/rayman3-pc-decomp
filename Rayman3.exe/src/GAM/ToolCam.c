@@ -99,6 +99,51 @@ void CAM_fn_vInvalidateViewports(void)
     }
 }
 
+void CAM_fn_vActualizeAViewport(long _lViewport)
+{
+    struct tdstViewportManagement_ *p_stViewport;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct MTH3D_tdstVector_ K;
+    struct MTH3D_tdstVector_ J;
+    MTH_tdxReal xFocal;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xRatio;
+    struct MAT_tdstTransformation_ stMatrix;
+    struct GLI_tdstCamera_ *p_Camera;
+    struct MAT_tdstTransformation_ *p_stGlobalMatrix;
+
+    p_stViewport = CAM_fn_p_stGetViewPortManagement(_lViewport);
+    hCamera = p_stViewport->hCamera;
+    if (hCamera)
+    {
+        struct MTH3D_tdstVector_ I;
+        p_stGlobalMatrix = hCamera->hGlobalMatrix;
+        MAT_fn_vGetRotationVectors(p_stGlobalMatrix, &K, &J, &I);
+        stMatrix = *p_stGlobalMatrix;
+        MTH3D_M_vNegVector(&J, &J);
+        MAT_fn_vSetRotationVectors(&stMatrix, &K, &I, &J);
+        MAT_fn_vInvertRotation(&stMatrix, &stMatrix);
+        p_Camera = p_stViewport->p_stCamera;
+        GLI_xSetCameraMatrix(p_Camera, &stMatrix);
+        GLI_xGetCameraAspectAndRatio(p_Camera, &xAngle, &xRatio);
+        GLI_fn_vSetCameraMirrorMode(p_Camera, CAM_fn_bGetMirrorFlag(M_GetMSHandle(hCamera, Cineinfo)));
+        xFocal = M_GetMSHandle(hCamera, Cineinfo)->hWork->xFocal;
+        if (MTH_M_bIsNull(xFocal))
+            xFocal = M_GetMSHandle(hCamera, Cineinfo)->hCurrent->xFocal;
+        if (xFocal != xAngle)
+        {
+            GLI_xSetCameraAspectAndRatio(p_Camera, xFocal, xRatio);
+            GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_lViewport], p_Camera);
+            GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_lViewport], p_Camera);
+        }
+        else
+        {
+            GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_lViewport], p_Camera);
+            GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.a_stViewportAttr[_lViewport], 10000.0f);
+        }
+    }
+}
+
 struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index)
 {
     struct tdstNodeCamera_* p_stNodeCamera;

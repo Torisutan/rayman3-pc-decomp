@@ -143,7 +143,7 @@ long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
 void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask);
 
-void FUN_00473170(void);
+void GLI_vEndWorldSprites(void);
 void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
 void FUN_00473590(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
 void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ);
@@ -151,7 +151,7 @@ void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_s
 
 void FUN_004722a0(void)
 {
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &DAT_005bf810);
     if (DAT_007eafa0 != 0)
     {
@@ -162,7 +162,7 @@ void FUN_004722a0(void)
 
 void FUN_004722e0(void)
 {
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     if (DAT_007eafa0 != DAT_005bf810)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, DAT_005bf810);
@@ -176,7 +176,7 @@ void FUN_00472310(unsigned long ulNbVertices)
     {
         if (DAT_005f5de8 == GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture)
             return;
-        FUN_00473170();
+        GLI_vEndWorldSprites();
         DAT_005f5de4 = GLI_BIG_GLOBALS->hCurrentMaterial;
         DAT_005f5de8 = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture;
         if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_NOOVERWRITE)))
@@ -188,7 +188,7 @@ void FUN_00472310(unsigned long ulNbVertices)
     }
     else
     {
-        FUN_00473170();
+        GLI_vEndWorldSprites();
         if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_DISCARD)))
         {
             DAT_007eb1ec = NULL;
@@ -333,7 +333,7 @@ void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdst
     long lDrawModeMask;
     long i;
 
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     GLI_M_vTestSpriteVertices(4);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
@@ -365,7 +365,7 @@ void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdst
     DAT_005f5dec += 3;
 }
 
-long FUN_00472fc0(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, void *p_vViewport, unsigned long ulDepth)
+long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, void *p_vViewport, unsigned long ulDepth)
 {
     long lDrawModeMask;
 
@@ -411,7 +411,7 @@ long FUN_00473090(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_
     return DAT_005f5e5c;
 }
 
-void FUN_00473170(void)
+void GLI_vEndWorldSprites(void)
 {
     struct GLI_tdstMaterial_ *hSavedMaterial;
     unsigned long ulNbVertices;
@@ -529,7 +529,7 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     struct MTH3D_tdstVector_ stAxisY;
 
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     DAT_007e6418 = TRUE;
     FUN_0047ea10();
     GLI_M_vTestSpriteVertices(4);
@@ -575,7 +575,7 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
 
 void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor)
 {
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     FUN_0047ea10();
     GLI_M_vTestSpriteVertices(4);
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338)))

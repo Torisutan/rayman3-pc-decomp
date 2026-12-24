@@ -247,7 +247,7 @@ void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
-void FUN_0044a2a0(char* p_szElementName, void* p_stParam)
+void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam)
 {
     FUN_0044a0b0(p_szElementName, 0, p_stParam);
 }

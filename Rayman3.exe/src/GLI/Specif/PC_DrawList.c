@@ -50,7 +50,7 @@ IDirect3DIndexBuffer8   *DAT_0063be44;
 
 void FUN_00472420(void);
 void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, D3DMATRIX *p_stMatrix);
-void FUN_00473170(void);
+void GLI_vEndWorldSprites(void);
 void FUN_0047cd10(void);
 void FUN_0047cdc0(void);
 void FUN_004834a0(unsigned long ulFunction);
@@ -91,7 +91,7 @@ long FUN_00492740(struct GLI_tdstCamera_ *p_stCam)
     D3DMATRIX stView;
     struct MAT_tdstTransformation_ *p_stMatrix = &p_stCam->stMatrix;
 
-    FUN_00473170();
+    GLI_vEndWorldSprites();
     stView.m[0][0] = -p_stMatrix->stTransformMatrix.stCol_0.xX;
     stView.m[1][0] = -p_stMatrix->stTransformMatrix.stCol_1.xX;
     stView.m[2][0] = -p_stMatrix->stTransformMatrix.stCol_2.xX;
@@ -612,7 +612,7 @@ void FUN_00495890(void)
     p_stList->p_stCurrent = p_stList->stFirstBlock.a_stState;
 }
 
-void FUN_004958d0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct _D3DVIEWPORT8 stViewport;
 

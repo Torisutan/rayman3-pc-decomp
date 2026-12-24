@@ -24,8 +24,8 @@ void FUN_00402560(void);
 void FUN_00477cb0(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor);
 void FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
 unsigned char FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted);
-void FUN_00484fb0(IDirect3DSurface8 **pp_stSurface);
-void FUN_00485110(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
+void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
+void GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 void GLD_bFlipDeviceWithSynchro(short _hDevice, unsigned char _ucSynchro);
 
 void FUN_0047bce0(unsigned long ulNumberOfFrame);
@@ -97,7 +97,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
         FUN_0047bd00();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    FUN_00484fb0(&p_stSurface);
+    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     ReleaseSemaphore(DAT_007d83a8, 1, NULL);
 }
 
@@ -160,11 +160,11 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
             GLI_g_ulFadeCurrentFrameIn = GLI_g_ulFadeNumberOfFrameIn;
             break;
         }
-        FUN_00485110(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
+        GLI_fn_vBlitSurfaceForBlitInBackBuffer(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
         FUN_0047c000();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    FUN_00484fb0(&p_stSurface);
+    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     ReleaseSemaphore(DAT_007d83a8, 1, NULL);
 }
 

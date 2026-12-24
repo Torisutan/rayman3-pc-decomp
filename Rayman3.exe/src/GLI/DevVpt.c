@@ -58,7 +58,7 @@ void FUN_0046fed0(void);
 long FUN_0047d390(void);
 long FUN_00485bd0(void);
 long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
-void FUN_004958d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
+void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
 
 BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
@@ -421,7 +421,7 @@ BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
 
     p_stDev->lWriteInProgress = 1;
     g_bGLDBlockSwaping = 0;
-    FUN_004958d0(pstViewAttrib);
+    GLI_vSetScissors(pstViewAttrib);
     FUN_00492740(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 
     return TRUE;
@@ -544,6 +544,6 @@ int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
 
 void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib)
 {
-    FUN_004958d0(pstViewAttrib);
+    GLI_vSetScissors(pstViewAttrib);
     FUN_00492740(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 }

@@ -10,7 +10,7 @@ void FUN_00470ed0(void *p_vValue)
     GLI_BIG_GLOBALS->pvUnknown_5A58C = p_vValue;
 }
 
-void FUN_00470ef0(unsigned char ucChannel)
+void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel)
 {
     GLI_TEX_vSignalCurrentMemoryChannel(ucChannel);
 }

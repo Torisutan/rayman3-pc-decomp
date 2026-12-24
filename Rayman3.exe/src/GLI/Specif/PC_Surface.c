@@ -70,7 +70,7 @@ unsigned char __cdecl FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth
     return ucBitsPerPixel;
 }
 
-void FUN_00484fb0(IDirect3DSurface8 **pp_stSurface)
+void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface)
 {
     (*pp_stSurface)->lpVtbl->Release(*pp_stSurface);
     *pp_stSurface = NULL;
@@ -136,7 +136,7 @@ void __cdecl FUN_00485020(IDirect3DSurface8 *p_stSurface, struct GLD_stPixelForm
     }
 }
 
-void __cdecl FUN_00485110(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
+void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
 {
     RECT stSrcRect;
     RECT stDstRect;
