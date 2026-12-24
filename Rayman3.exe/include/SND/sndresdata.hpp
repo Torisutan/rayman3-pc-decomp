@@ -30,6 +30,7 @@ public:
     virtual ~CRTTIClass();
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
 };
 
 class CIdObj : public CRTTIClass
@@ -41,6 +42,7 @@ public:
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual void fv_vSetId(const CUUID &ro_Id);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     CUUID m_oId;
 };
 
@@ -51,8 +53,9 @@ public:
     virtual ~CRefIdObj();
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vSetId(const CUUID &ro_Id);
-    virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
+    virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     bool m_bUnknownC;
 };
 
@@ -79,6 +82,7 @@ public:
     virtual CResObj *fv_poCreateResObj(void) = 0;
     virtual void fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     unsigned int m_uiVersion;
     sstring      m_oUnknown14;
 };
@@ -224,10 +228,11 @@ public:
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
+    virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     virtual CResType &fv_roGetResType(void);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     float        m_fCoeffA;
     float        m_fCoeffB;

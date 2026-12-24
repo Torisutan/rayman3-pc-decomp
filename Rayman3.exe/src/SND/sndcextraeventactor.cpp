@@ -63,6 +63,14 @@ void CMusicMarkerNotifTarget::fv_vVarChanged(CVar &roVar)
     }
 }
 
+void CMusicMarkerNotifTarget::fv_vVarDestroyed(CVar &roVar)
+{
+}
+
+void CMusicMarkerNotifTarget::fv_vVarAccessed(CVar &roVar)
+{
+}
+
 CExtraEventActor::CResObjParams::CResObjParams(void) : m_poNext(0), m_poPrevious(0), m_uiNbRefs(0), m_s32Handle(0), m_poResData(0), m_pfn_Proc(0)
 {
 }

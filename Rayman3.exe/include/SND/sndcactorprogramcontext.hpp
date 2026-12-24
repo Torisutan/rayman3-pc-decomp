@@ -49,7 +49,10 @@ public:
                 po_State->f_vExecCmd(uiCmd, NULL);
         }
     }
-    CResObjState *f_poAddState(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, bool bResident, CResObj *po_Owner);
+    virtual bool fv_bGetRunningObjUserData(CResObj *po_Obj, void *&rpv_UserData, int &ri_UserDataSize, unsigned int &rui_Instance);
+    void f_vSetRunningObjResident(CResObj *po_Obj);
+    CResObjState *f_poAddState(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, CResObj *po_Owner);
+    CResObjState *f_poAddState(CResObj &ro_Obj, CResObjState &ro_Parent);
     CResObjState *f_poFindState(CResObj &ro_Obj);
     static CUnknownNotifTarget *ms_poNotifTarget;
     CResObjState  m_oObjStates;

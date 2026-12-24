@@ -593,6 +593,12 @@
   "len": 304,
   "status": "EXACT"
  },
+ "0040c8c0": {
+  "name": "?fv_vVarAccessed@CMusicMarkerNotifTarget@@UAEXAAVCVar@usnd@@@Z",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 3,
+  "status": "EXACT"
+ },
  "0040c910": {
   "name": "??0CResObjParams@CExtraEventActor@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
@@ -845,6 +851,42 @@
   "len": 84,
   "status": "EXACT"
  },
+ "0040fe40": {
+  "name": "?fs_roGetInst@CClassFactory@usnd@@SAAAV12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcclassfactory.cpp",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "0040fe90": {
+  "name": "?f_poCreateObj@CClassFactory@usnd@@QBEPAVCRTTIClass@2@PBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassfactory.cpp",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "0040feb0": {
+  "name": "?FUN_0040feb0@CClassFactory@usnd@@QBEPBVCClassInfo@2@PBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassfactory.cpp",
+  "len": 124,
+  "status": "EXACT"
+ },
+ "0040ff30": {
+  "name": "?f_vRegisterClass@CClassFactory@usnd@@QAEXAAVCClassInfo@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassfactory.cpp",
+  "len": 444,
+  "status": "EXACT"
+ },
+ "004100f0": {
+  "name": "?_InsertDirect@?$CStaticMap@PBDPBVCClassInfo@usnd@@UCStringIsLess@2@@usnd@@IAE?AUconst_iterator@12@PAUsTreeNode@12@00@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassfactory.cpp",
+  "len": 167,
+  "status": "EXACT"
+ },
+ "004101a0": {
+  "name": "?_Lbound@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QBEPAUsTreeNode@12@ABQBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 97,
+  "status": "EXACT"
+ },
  "00410280": {
   "name": "??0CUUID@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcuuid.cpp",
@@ -895,7 +937,7 @@
  },
  "00411cd0": {
   "name": "?_Insert@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QBDPAVCVar@usnd@@@2@@Z",
-  "src": "Rayman3.exe/src/SND/sndcglobalvaraccess.cpp",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
   "len": 199,
   "status": "EXACT"
  },
@@ -945,6 +987,12 @@
   "name": "??0CLinkActor@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndclinkactor.cpp",
   "len": 42,
+  "status": "EXACT"
+ },
+ "004120e0": {
+  "name": "??_GCLinkActor@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndclinkactor.cpp",
+  "len": 30,
   "status": "EXACT"
  },
  "00412100": {
@@ -1013,9 +1061,27 @@
   "len": 15,
   "status": "EXACT"
  },
+ "00413ba0": {
+  "name": "??0CProgramResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcprogramrestype.cpp",
+  "len": 151,
+  "status": "EXACT"
+ },
  "00413c40": {
   "name": "?fs_roGetInst@CProgramResType@usnd@@SAAAV12@XZ",
   "src": "Rayman3.exe/src/SND/sndcprogramrestype.cpp",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "00414010": {
+  "name": "??0CRandomResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 22,
+  "status": "EXACT"
+ },
+ "00414030": {
+  "name": "?fs_roGetInst@CRandomResType@usnd@@SAAAV12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 51,
   "status": "EXACT"
  },
@@ -1187,6 +1253,12 @@
   "len": 117,
   "status": "EXACT"
  },
+ "00415d40": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@M@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcfloatvartype.cpp",
+  "len": 87,
+  "status": "EXACT"
+ },
  "00415da0": {
   "name": "?fv_poCreateVar@?$TBaseVarType@M@usnd@@UBEPAVCVar@2@PBDPBVCVarData@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcfloatvartype.cpp",
@@ -1289,6 +1361,18 @@
   "len": 41,
   "status": "EXACT"
  },
+ "00417340": {
+  "name": "??0CWavResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcwavrestype.cpp",
+  "len": 335,
+  "status": "EXACT"
+ },
+ "00417490": {
+  "name": "?fs_roGetInst@CWavResType@usnd@@SAAAV12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcwavrestype.cpp",
+  "len": 51,
+  "status": "EXACT"
+ },
  "00417660": {
   "name": "??0CResObj@usnd@@QAE@AAVCResData@1@AAVCResType@1@@Z",
   "src": "Rayman3.exe/src/SND/sndcresobj.cpp",
@@ -1299,6 +1383,60 @@
   "name": "??1CResObj@usnd@@UAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcresobj.cpp",
   "len": 7,
+  "status": "EXACT"
+ },
+ "004176f0": {
+  "name": "?fs_roGetPrivateClassInfo@CSwitchResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00417720": {
+  "name": "??0CSwitchElement@CSwitchResData@usnd@@QAE@IABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 35,
+  "status": "EXACT"
+ },
+ "00417770": {
+  "name": "?fv_roGetClassInfo@CSwitchResData@usnd@@UBEABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "004177a0": {
+  "name": "??1CSwitchResData@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 115,
+  "status": "EXACT"
+ },
+ "00417820": {
+  "name": "?fv_roGetResType@CSwitchResData@usnd@@UAEAAVCResType@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "00417830": {
+  "name": "?fv_vGetReferencedObjects@CSwitchResData@usnd@@UAEXPAPAVCRefIdObj@2@AAIPAUCUUID@2@1@Z",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 152,
+  "status": "EXACT"
+ },
+ "004178d0": {
+  "name": "?fv_vReadFromFlow@CSwitchResData@usnd@@UAEXAAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 479,
+  "status": "EXACT"
+ },
+ "00417d30": {
+  "name": "??0CSwitchResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 88,
+  "status": "EXACT"
+ },
+ "00417d90": {
+  "name": "?fs_roGetInst@CSwitchResType@usnd@@SAAAV12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 51,
   "status": "EXACT"
  },
  "00417f60": {
@@ -1338,7 +1476,7 @@
   "status": "EXACT"
  },
  "00418350": {
-  "name": "?FUN_00418350@CFlowContextManager@usnd@@QAE_NXZ",
+  "name": "?f_bGetSwapWhenReading@CFlowContextManager@usnd@@QAE_NXZ",
   "src": "Rayman3.exe/src/SND/sndcflowcontextmanager.cpp",
   "len": 4,
   "status": "EXACT"
@@ -1493,6 +1631,30 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00419310": {
+  "name": "??0CClassInfo@usnd@@QAE@PBDIIPBV01@P6APAVCRTTIClass@1@XZP6APAV21@AAVCSrcFlow@1@@Z@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassinfo.cpp",
+  "len": 69,
+  "status": "EXACT"
+ },
+ "004193c0": {
+  "name": "?f_bIsKindOf@CClassInfo@usnd@@QBE_NABV12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassinfo.cpp",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "004193e0": {
+  "name": "?f_bIsKindOf@CClassInfo@usnd@@QBE_NPBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcclassinfo.cpp",
+  "len": 58,
+  "status": "EXACT"
+ },
+ "00419420": {
+  "name": "?f_poCreateObj@CClassInfo@usnd@@QBEPAVCRTTIClass@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcclassinfo.cpp",
+  "len": 3,
+  "status": "EXACT"
+ },
  "0041af30": {
   "name": "??0CMemSrcFlow@usnd@@QAE@PBXI@Z",
   "src": "Rayman3.exe/src/SND/sndcmemsrcflow.cpp",
@@ -1571,6 +1733,60 @@
   "len": 4,
   "status": "EXACT"
  },
+ "0041d810": {
+  "name": "?fs_roGetPrivateClassInfo@CRandomResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0041d840": {
+  "name": "??0CRandomElement@CRandomResData@usnd@@QAE@MABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 35,
+  "status": "EXACT"
+ },
+ "0041d890": {
+  "name": "?fv_roGetClassInfo@CRandomResData@usnd@@UBEABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "0041d8c0": {
+  "name": "??1CRandomResData@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 116,
+  "status": "EXACT"
+ },
+ "0041d940": {
+  "name": "?fv_poCreateResObj@CRandomResData@usnd@@UAEPAVCResObj@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 234,
+  "status": "EXACT"
+ },
+ "0041da30": {
+  "name": "?fv_roGetResType@CRandomResData@usnd@@UAEAAVCResType@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "0041da40": {
+  "name": "?fv_vReadFromFlow@CRandomResData@usnd@@UAEXAAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 410,
+  "status": "EXACT"
+ },
+ "0041de90": {
+  "name": "?fs_roGetPrivateClassInfo@CEventResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0041dea0": {
+  "name": "?fs_poCreateObj@CEventResData@usnd@@SAPAVCRTTIClass@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
+  "len": 24,
+  "status": "EXACT"
+ },
  "0041dec0": {
   "name": "??0CEventResData@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
@@ -1589,10 +1805,34 @@
   "len": 86,
   "status": "EXACT"
  },
+ "0041df70": {
+  "name": "?fv_poCreateResObj@CEventResData@usnd@@UAEPAVCResObj@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
+  "len": 54,
+  "status": "EXACT"
+ },
  "0041dfb0": {
   "name": "?fv_roGetResType@CEventResData@usnd@@UAEAAVCResType@2@XZ",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
   "len": 5,
+  "status": "EXACT"
+ },
+ "0041e4a0": {
+  "name": "?fv_vGetReferencedObjects@CEventResData@usnd@@UAEXPAPAVCRefIdObj@2@AAIPAUCUUID@2@1@Z",
+  "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
+  "len": 143,
+  "status": "EXACT"
+ },
+ "0041e590": {
+  "name": "?fs_roGetPrivateClassInfo@CActorResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0041e5a0": {
+  "name": "?fs_poCreateObj@CActorResData@usnd@@SAPAVCRTTIClass@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 24,
   "status": "EXACT"
  },
  "0041e5c0": {
@@ -1613,10 +1853,34 @@
   "len": 5,
   "status": "EXACT"
  },
+ "0041e810": {
+  "name": "?fv_poCreateResObj@CActorResData@usnd@@UAEPAVCResObj@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 137,
+  "status": "EXACT"
+ },
  "0041e8a0": {
   "name": "?FUN_0041e8a0@CActorResData@usnd@@QAEXABUCUUID@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 317,
+  "status": "EXACT"
+ },
+ "0041f820": {
+  "name": "?fs_roGetPrivateClassInfo@CProgramResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "00420a40": {
+  "name": "?f_vAddCommand@CCmdInterface@usnd@@QAEXIPBD_N@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 49,
+  "status": "EXACT"
+ },
+ "00420b90": {
+  "name": "?FUN_00420b90@CCmdInterface@usnd@@QAEXABVCCmdDescr@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 174,
   "status": "EXACT"
  },
  "00420c40": {
@@ -1629,6 +1893,24 @@
   "name": "?FUN_00420cc0@CCmdInterface@usnd@@QBEXAAU?$slist@PBVCCmdDescr@usnd@@U?$sallocator@PBVCCmdDescr@usnd@@@2@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 123,
+  "status": "EXACT"
+ },
+ "00421850": {
+  "name": "?fs_roGetInst@CStdCmdInterfaces@usnd@@SAAAV12@XZ",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "004218a0": {
+  "name": "?f_poGetInterface@CStdCmdInterfaces@usnd@@QAEPAVCCmdInterface@2@PBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 118,
+  "status": "EXACT"
+ },
+ "004226d0": {
+  "name": "??0CResType@usnd@@QAE@PBD0@Z",
+  "src": "Rayman3.exe/src/SND/sndcrestype.cpp",
+  "len": 92,
   "status": "EXACT"
  },
  "00422bc0": {
@@ -1697,6 +1979,42 @@
   "len": 21,
   "status": "EXACT"
  },
+ "004233b0": {
+  "name": "?fv_vAddRunningObj@CActorProgramContext@usnd@@UAEXAAVCResObj@2@PAXH_NPAV32@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 297,
+  "status": "EXACT"
+ },
+ "004234e0": {
+  "name": "?fv_bAddRunningObj@CActorProgramContext@usnd@@UAE_NAAVCResObj@2@0_N@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 314,
+  "status": "EXACT"
+ },
+ "00423780": {
+  "name": "?fv_vRemoveRunningObj@CActorProgramContext@usnd@@UAEXAAVCResObj@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 70,
+  "status": "EXACT"
+ },
+ "004237d0": {
+  "name": "?fv_poCreateVar@CActorProgramContext@usnd@@UAEPAVCVar@2@PBDABVCSndVarType@2@PBVCVarData@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 335,
+  "status": "EXACT"
+ },
+ "00423920": {
+  "name": "?fv_poGetVar@CActorProgramContext@usnd@@UAEPAVCVar@2@PBD@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "004239b0": {
+  "name": "?fv_vCallHandler@CActorProgramContext@usnd@@UAEXPBDPAX@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 8,
+  "status": "EXACT"
+ },
  "004239c0": {
   "name": "?fv_vAddRunningObjRef@CActorProgramContext@usnd@@UAEXAAVCResObj@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
@@ -1715,10 +2033,52 @@
   "len": 50,
   "status": "EXACT"
  },
+ "00423a60": {
+  "name": "?f_poAddState@CActorProgramContext@usnd@@QAEPAVCResObjState@2@AAVCResObj@2@PAXHPAV42@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 96,
+  "status": "EXACT"
+ },
+ "00423ac0": {
+  "name": "?f_poAddState@CActorProgramContext@usnd@@QAEPAVCResObjState@2@AAVCResObj@2@AAV32@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 86,
+  "status": "EXACT"
+ },
+ "00423b20": {
+  "name": "?fv_bAreThereRunningObjs@CActorProgramContext@usnd@@UAE_NXZ",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 23,
+  "status": "EXACT"
+ },
  "00423b40": {
   "name": "?f_poFindState@CActorProgramContext@usnd@@QAEPAVCResObjState@2@AAVCResObj@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
   "len": 25,
+  "status": "EXACT"
+ },
+ "00423c90": {
+  "name": "?f_vSetRunningObjResident@CActorProgramContext@usnd@@QAEXPAVCResObj@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 17,
+  "status": "EXACT"
+ },
+ "00423cb0": {
+  "name": "?fv_uiGetRunningObjsWithUserData@CActorProgramContext@usnd@@UAEIPBXHPAPAVCResObj@2@I@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "00423d20": {
+  "name": "?fv_bGetRunningObjUserData@CActorProgramContext@usnd@@UAE_NPAVCResObj@2@AAPAXAAHAAI@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 85,
+  "status": "EXACT"
+ },
+ "00423ea0": {
+  "name": "??0CActorResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcactorrestype.cpp",
+  "len": 175,
   "status": "EXACT"
  },
  "00423f50": {
@@ -1763,6 +2123,12 @@
   "len": 31,
   "status": "EXACT"
  },
+ "00424800": {
+  "name": "?fs_roGetPrivateClassInfo@CResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00424810": {
   "name": "??0CResData@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
@@ -1785,6 +2151,18 @@
   "name": "?fv_vReadFromFlow@CResData@usnd@@UAEXAAVCSrcFlow@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
   "len": 88,
+  "status": "EXACT"
+ },
+ "00424900": {
+  "name": "?fv_vWriteToFlow@CResData@usnd@@UAEXAAVCDestFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
+  "len": 109,
+  "status": "EXACT"
+ },
+ "004249d0": {
+  "name": "?fs_roGetPrivateClassInfo@CRefIdObj@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrefidobj.cpp",
+  "len": 6,
   "status": "EXACT"
  },
  "004249e0": {
@@ -1811,6 +2189,18 @@
   "len": 45,
   "status": "EXACT"
  },
+ "004260a0": {
+  "name": "?f_roGetResData@CResObj@usnd@@QAEAAVCResData@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcresobj.cpp",
+  "len": 4,
+  "status": "EXACT"
+ },
+ "004270c0": {
+  "name": "?fs_roGetPrivateClassInfo@CIdObj@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
  "004270d0": {
   "name": "??0CIdObj@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
@@ -1824,8 +2214,8 @@
   "status": "EXACT"
  },
  "00427110": {
-  "name": "??_GCIdObj@usnd@@UAEPAXI@Z",
-  "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
+  "name": "??_GCRTTIClass@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 30,
   "status": "EXACT"
  },
@@ -1847,6 +2237,12 @@
   "len": 18,
   "status": "EXACT"
  },
+ "004277a0": {
+  "name": "?fs_roGetPrivateClassInfo@CWavResData@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
  "004296a0": {
   "name": "??0CEventResObj@usnd@@QAE@AAVCResData@1@@Z",
   "src": "Rayman3.exe/src/SND/sndceventrestype.cpp",
@@ -1857,6 +2253,12 @@
   "name": "??_GCEventResObj@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndceventrestype.cpp",
   "len": 30,
+  "status": "EXACT"
+ },
+ "004296f0": {
+  "name": "??0CEventResType@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndceventrestype.cpp",
+  "len": 47,
   "status": "EXACT"
  },
  "00429720": {
@@ -1871,6 +2273,12 @@
   "len": 76,
   "status": "EXACT"
  },
+ "00429b90": {
+  "name": "?f_vSetDefaultValues@CProgramHdr@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcprogramhdr.cpp",
+  "len": 88,
+  "status": "EXACT"
+ },
  "0042add0": {
   "name": "?FUN_0042add0@CProgramResObj@usnd@@QAE_NAAVCProgExecContext@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
@@ -1883,10 +2291,64 @@
   "len": 44,
   "status": "EXACT"
  },
+ "0042b1d0": {
+  "name": "??0CCmdDescr@usnd@@QAE@IPBD_N@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "0042b1f0": {
+  "name": "??0CCmdDescr@usnd@@QAE@ABV01@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "0042b4e0": {
+  "name": "??0CResObjState@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "0042b510": {
+  "name": "??1CResObjState@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 13,
+  "status": "EXACT"
+ },
+ "0042b6b0": {
+  "name": "?f_vInvalidate@CResObjState@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 36,
+  "status": "EXACT"
+ },
+ "0042b6e0": {
+  "name": "?f_vSetValue@CResObjState@usnd@@QAEXAAVCResObj@2@PAXHPAV32@@Z",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 75,
+  "status": "EXACT"
+ },
  "0042b730": {
   "name": "?f_vIsolate@CResObjState@usnd@@QAEXXZ",
   "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
   "len": 37,
+  "status": "EXACT"
+ },
+ "0042b760": {
+  "name": "?f_vSetUserData@CResObjState@usnd@@QAEXPAXH_N@Z",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 107,
+  "status": "EXACT"
+ },
+ "0042b7d0": {
+  "name": "?f_vSetValue@CResObjState@usnd@@QAEXAAVCResObj@2@AAV12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcresobjstate.cpp",
+  "len": 76,
+  "status": "EXACT"
+ },
+ "0042b830": {
+  "name": "??1CResObjStatePool@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcresobjstatepool.cpp",
+  "len": 46,
   "status": "EXACT"
  },
  "0042b860": {
@@ -1917,6 +2379,12 @@
   "name": "?fv_roGetClassInfo@CRTTIClass@usnd@@UBEABVCClassInfo@2@XZ",
   "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 5,
+  "status": "EXACT"
+ },
+ "0042b980": {
+  "name": "?fs_roGetPrivateClassInfo@CRTTIClass@usnd@@SAABVCClassInfo@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
+  "len": 6,
   "status": "EXACT"
  },
  "0042f330": {
@@ -1967,6 +2435,12 @@
   "len": 107,
   "status": "EXACT"
  },
+ "0042f630": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@_N@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcboolvartype.cpp",
+  "len": 168,
+  "status": "EXACT"
+ },
  "0042f6e0": {
   "name": "?fv_poCreateVar@?$TBaseVarType@_N@usnd@@UBEPAVCVar@2@PBDPBVCVarData@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcboolvartype.cpp",
@@ -1989,6 +2463,12 @@
   "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@H@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcintvartype.cpp",
   "len": 105,
+  "status": "EXACT"
+ },
+ "0042fe20": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@H@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcintvartype.cpp",
+  "len": 92,
   "status": "EXACT"
  },
  "0042fe80": {
@@ -2271,6 +2751,12 @@
   "name": "?fs_vGtString@CProgInstrs@usnd@@SAXAAVCProgExecContext@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcproginstrs.cpp",
   "len": 149,
+  "status": "EXACT"
+ },
+ "00431930": {
+  "name": "?fs_vHandlerCall@CProgInstrs@usnd@@SAXAAVCProgExecContext@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcproginstrs.cpp",
+  "len": 81,
   "status": "EXACT"
  },
  "00431990": {
@@ -2661,6 +3147,12 @@
   "name": "?fs_vPushObj@CProgInstrs@usnd@@SAXAAVCProgExecContext@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcproginstrs.cpp",
   "len": 62,
+  "status": "EXACT"
+ },
+ "00434560": {
+  "name": "?FUN_00434560@CProgInstrs@usnd@@SAXAAVCProgExecContext@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcproginstrs.cpp",
+  "len": 111,
   "status": "EXACT"
  },
  "004345d0": {

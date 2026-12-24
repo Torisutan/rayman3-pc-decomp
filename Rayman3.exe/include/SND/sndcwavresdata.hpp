@@ -27,6 +27,7 @@ public:
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     CEdiWaveFile *f_poGetEdiWaveFile(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     float         m_fUnknown10;
     bool          m_bUnknown14;
@@ -47,9 +48,10 @@ public:
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
+    virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     virtual CResType &fv_roGetResType(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     float        m_fUnknown20;
     float        m_fUnknown24;
     float        m_fUnknown28;
@@ -71,6 +73,7 @@ public:
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void *m_pvUnknown40;
 };
@@ -183,6 +186,7 @@ public:
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     int               m_iUnknown50;
     CUnknownWav2 *m_poUnknown54;

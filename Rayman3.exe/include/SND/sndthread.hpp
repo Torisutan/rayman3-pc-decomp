@@ -10,6 +10,8 @@ void usnd_vEnterCritSect(unsigned int uiCritSect);
 unsigned int usnd_uiTryToEnterCritSect(unsigned int uiCritSect);
 void usnd_vLeaveCritSect(unsigned int uiCritSect);
 
+unsigned int usnd_uiRand(unsigned int uiMax);
+
 typedef void (*tdpfn_vTimer)(unsigned int uiId, void *pv_Param);
 struct tdstTimer;
 }

@@ -14,71 +14,37 @@ namespace usnd
 class CCmdDescr
 {
 public:
-    CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
+    CCmdDescr(unsigned int uiId, const char *sz_Declaration, bool bUnknown);
     CCmdDescr(const CCmdDescr &ro_Command);
     unsigned int f_uiGetId(void) const { return m_uiId; }
-    bool f_bGetUnknown10(void) const { return m_bUnknown10; }
+    bool f_bGetUnknown8(void) const { return m_bUnknown8; }
     unsigned int m_uiId;
-    sstring      m_oDeclaration;
-    bool         m_bUnknown10;
+    const char  *m_szDeclaration;
+    bool         m_bUnknown8;
 };
-
-typedef slist<const CCmdDescr *> CCmdDescrList;
 
 class CCmdInterface;
 
-typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMapBase;
-
-struct CCmdDescrMap1 : public CCmdDescrMapBase
-{
-    CCmdDescrMap1(const less<unsigned int> &ro_Pred = less<unsigned int>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdDescrMapBase(ro_Pred, ro_Alloc) {}
-};
-
-struct CCmdDescrMap : public CCmdDescrMap1
-{
-    CCmdDescrMap(void) {}
-};
-
-typedef smap<sstring, const CCmdInterface *, less<sstring> > CCmdInterfacePtrMap;
-
-struct CCmdInterfacePtrMap1 : public CCmdInterfacePtrMap
-{
-    CCmdInterfacePtrMap1(const less<sstring> &ro_Pred = less<sstring>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdInterfacePtrMap(ro_Pred, ro_Alloc) {}
-};
-
-struct CInterfaceMap : public CCmdInterfacePtrMap1
-{
-    CInterfaceMap(void) {}
-};
-
-struct CSubInterfaceMap1 : public CCmdInterfacePtrMap
-{
-    CSubInterfaceMap1(void) : CCmdInterfacePtrMap(less<sstring>(), sallocator<V>()) {}
-};
-
-struct CSubInterfaceMap : public CSubInterfaceMap1
-{
-    CSubInterfaceMap(void) {}
-};
+typedef slist<const CCmdDescr *> CCmdDescrList;
+typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMap;
+typedef smap<const char *, const CCmdInterface *, CStringIsLess> CCmdInterfacePtrMap;
 
 class CCmdInterface
 {
 public:
-    CCmdInterface(const sstring &ro_Name);
-    void f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
+    CCmdInterface(const char *sz_Name);
+    void f_vAddCommand(unsigned int uiId, const char *sz_Declaration, bool bUnknown);
+    void FUN_00420b90(const CCmdDescr &ro_Command);
     void f_vInsertInterface(const CCmdInterface &ro_Interface);
     void FUN_00420c40(CCmdDescrList &ro_List) const;
     void FUN_00420cc0(CCmdDescrList &ro_List) const;
-
-    mutable CCmdDescrMap     m_oCommands;
-    mutable CInterfaceMap    m_oInterfaces;
-    mutable CSubInterfaceMap m_oSubInterfaces;
-    sstring                     m_oName;
+    mutable CCmdDescrMap        m_oCommands;
+    mutable CCmdInterfacePtrMap m_oInterfaces;
+    mutable CCmdInterfacePtrMap m_oSubInterfaces;
+    const char                 *m_czInterfaceName;
 };
 
-struct CStdInterfaceMap : public smap<sstring, CCmdInterface, less<sstring> >
-{
-};
+typedef smap<const char *, CCmdInterface, CStringIsLess> CStdInterfaceMap;
 
 class CStdCmdInterfaces
 {
@@ -86,22 +52,21 @@ public:
     CStdCmdInterfaces(void);
     ~CStdCmdInterfaces();
     static CStdCmdInterfaces &fs_roGetInst(void);
-    CCmdInterface *f_poGetInterface(const sstring &ro_Name);
+    CCmdInterface *f_poGetInterface(const char *sz_Name);
     CStdInterfaceMap m_oInterfaces;
-};
-
-struct CResTypeMap : public CCmdDescrMapBase
-{
 };
 
 class CResType
 {
 public:
-    CResType(const sstring &ro_DataClassName, const sstring &ro_Name);
+    CResType(const char *cz_ResDataClassName, const char *cz_Name);
     ~CResType();
-    CResTypeMap   m_oUnknown00;
-    CCmdInterface m_oCommands;
-    sstring       m_oDataClassName;
+    bool          m_b2D;
+    bool          m_b3D;
+    bool          m_bPlayable;
+    CCmdInterface m_oInterface;
+    const char   *m_czResDataClassName;
+    CCmdDescrMap  m_oCommands;
 };
 
 class CEventResType : public CResType
@@ -154,10 +119,11 @@ public:
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
+    virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     virtual CResType &fv_roGetResType(void);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_0041e8a0(const CUUID &ro_Id);
     void FUN_0041e7f0(CVarAccess *po_VarAccess);
@@ -176,10 +142,11 @@ public:
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual void fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs);
+    virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     virtual CResType &fv_roGetResType(void);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
     unsigned int            m_auiUnknown18[2];
@@ -192,8 +159,12 @@ public:
 class CUnknownResTarget
 {
 public:
-    virtual void fv_vUnknown0(CResData &ro_ResData, CResObj *po_ResObj) = 0;
+    virtual void fv_vUnknown0(void) = 0;
+    virtual void fv_vUnknown4(void) = 0;
+    virtual void fv_vUnknown8(CResData &ro_ResData, CResObj *po_ResObj) = 0;
 };
 }
+
+extern usnd::CUnknownResTarget *DAT_005d214c;
 
 #endif

@@ -2,6 +2,18 @@
 
 using namespace usnd;
 
+CClassInfo usnd::CActorResData::ms_oClassInfo("CActorResData", sizeof(CActorResData), 2, &CResData::ms_oClassInfo, fs_poCreateObj, 0);
+
+const CClassInfo &usnd::CActorResData::fs_roGetPrivateClassInfo(void)
+{
+    return ms_oClassInfo;
+}
+
+CRTTIClass *usnd::CActorResData::fs_poCreateObj(void)
+{
+    return new CActorResData;
+}
+
 const CClassInfo &usnd::CActorResData::fv_roGetClassInfo(void) const
 {
     return fs_roGetPrivateClassInfo();
@@ -15,6 +27,23 @@ CResType &usnd::CActorResData::fv_roGetResType(void)
 usnd::CActorResData::CActorResData(void) : m_b3D(true), m_oRolloff(CRolloffParam::ms_DefaultParams), m_poVarAccess(NULL)
 {
     FUN_0041e7f0(&CGlobalVarAccess::fs_roGetInst());
+}
+
+CResObj *usnd::CActorResData::fv_poCreateResObj(void)
+{
+    CActorResObj *po_Obj = new CActorResObj(*this);
+
+    if (DAT_005d214c)
+        DAT_005d214c->fv_vUnknown8(*this, po_Obj);
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+    {
+        CResObj *po_Program = (*it)->fv_poCreateResObj();
+        CActorProgramContext &ro_Context = po_Obj->m_oProgramContext;
+
+        ro_Context.fv_vAddRunningObj(*po_Program, 0, 0, true, po_Obj);
+        ro_Context.f_vSetRunningObjResident(po_Program);
+    }
+    return po_Obj;
 }
 
 void usnd::CActorResData::FUN_0041e8a0(const CUUID &ro_Id)

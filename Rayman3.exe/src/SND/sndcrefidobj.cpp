@@ -2,6 +2,13 @@
 
 using namespace usnd;
 
+CClassInfo usnd::CRefIdObj::ms_oClassInfo("CRefIdObj", sizeof(CRefIdObj), 1, &CIdObj::ms_oClassInfo, 0, 0);
+
+const CClassInfo &usnd::CRefIdObj::fs_roGetPrivateClassInfo(void)
+{
+    return ms_oClassInfo;
+}
+
 usnd::CRefIdObj::CRefIdObj(void) : m_bUnknownC(false)
 {
     CIdObjPtrMgr::fs_roGetInst().f_vAddIdObj(*this);

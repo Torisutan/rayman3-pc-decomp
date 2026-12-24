@@ -9,3 +9,8 @@ usnd::CResObj::CResObj(CResData &ro_ResData, CResType &ro_ResType) : m_roResType
 usnd::CResObj::~CResObj()
 {
 }
+
+CResData &usnd::CResObj::f_roGetResData(void)
+{
+    return m_roResData;
+}

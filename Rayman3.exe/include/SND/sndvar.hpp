@@ -80,18 +80,16 @@ public:
     static void fs_vRead(CSrcFlow &ro_Flow, sstring &ro_String);
 };
 
-inline void SwapBytes(void *pv_Value)
+inline void SwapBytes(unsigned int *p_uiValue)
 {
-    unsigned int *p_uiValue = (unsigned int *)pv_Value;
-
     *p_uiValue = ((*p_uiValue & 0xFF) << 24) + ((*p_uiValue & 0xFF00) << 8) + ((*p_uiValue >> 8) & 0xFF00) + (*p_uiValue >> 24);
 }
 
 template <class T> inline void ReadFromFlow(CSrcFlow &ro_Flow, T &ro_Value)
 {
     ro_Flow.fv_uiRead(&ro_Value, 4, 1);
-    if (CFlowContextManager::fs_roGetInst().FUN_00418350())
-        SwapBytes(&ro_Value);
+    if (CFlowContextManager::fs_roGetInst().f_bGetSwapWhenReading())
+        SwapBytes((unsigned int *)&ro_Value);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, char &rc_Value)
@@ -105,8 +103,8 @@ inline void ReadFromFlow(CSrcFlow &ro_Flow, bool &rb_Value)
 
     ReadFromFlow(ro_Flow, uiValue);
     rb_Value = uiValue != 0;
-    if (CFlowContextManager::fs_roGetInst().FUN_00418350())
-        SwapBytes(&rb_Value);
+    if (CFlowContextManager::fs_roGetInst().f_bGetSwapWhenReading())
+        SwapBytes((unsigned int *)&rb_Value);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, sstring &ro_String)
@@ -128,7 +126,7 @@ public:
 template <class T> class TTypedVarData : public CVarData
 {
 public:
-    TTypedVarData(const CSndVarType *po_Type) : CVarData(po_Type) {}
+    TTypedVarData(const CSndVarType *po_Type) : CVarData(po_Type), m_oValue(0) {}
     T f_oGetValue(void) const { return m_oValue; }
     void f_vSetValue(T oValue) { m_oValue = oValue; }
     T m_oValue;

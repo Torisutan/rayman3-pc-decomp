@@ -7,13 +7,13 @@ int usnd::CFlowContextManager::f_eGetWritingMode(void)
     return m_eWritingMode;
 }
 
-bool usnd::CFlowContextManager::FUN_00418350(void)
+bool usnd::CFlowContextManager::f_bGetSwapWhenReading(void)
 {
-    return m_bUnknown1C;
+    return m_bSwapWhenReading;
 }
 
 usnd::CFlowContextManager::CFlowContextManager(void)
-    : m_bInEditor(false), m_eWritingMode(0), m_bUnknown1C(false)
+    : m_bInEditor(false), m_eWritingMode(0), m_bSwapWhenReading(false)
 {
 }
 

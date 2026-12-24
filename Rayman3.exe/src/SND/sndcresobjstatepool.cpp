@@ -2,6 +2,20 @@
 
 using namespace usnd;
 
+usnd::CResObjStatePool::~CResObjStatePool()
+{
+    CResObjState *po_State = m_poFirst;
+
+    while (po_State)
+    {
+        CResObjState *po_Old = po_State;
+
+        po_State = po_State->m_poNext;
+        delete po_Old;
+    }
+    m_poFirst = 0;
+}
+
 CResObjStatePool &usnd::CResObjStatePool::fs_roGetInst(void)
 {
     static CResObjStatePool so_Inst;

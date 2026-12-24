@@ -2,6 +2,13 @@
 
 using namespace usnd;
 
+CClassInfo usnd::CIdObj::ms_oClassInfo("CIdObj", sizeof(CIdObj), 1, &CRTTIClass::ms_oClassInfo, 0, 0);
+
+const CClassInfo &usnd::CIdObj::fs_roGetPrivateClassInfo(void)
+{
+    return ms_oClassInfo;
+}
+
 usnd::CIdObj::CIdObj(void)
 {
     m_oId.f_vGenerate();

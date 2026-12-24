@@ -2,6 +2,18 @@
 
 using namespace usnd;
 
+CClassInfo usnd::CEventResData::ms_oClassInfo("CEventResData", sizeof(CEventResData), 2, &CResData::ms_oClassInfo, fs_poCreateObj, 0);
+
+const CClassInfo &usnd::CEventResData::fs_roGetPrivateClassInfo(void)
+{
+    return ms_oClassInfo;
+}
+
+CRTTIClass *usnd::CEventResData::fs_poCreateObj(void)
+{
+    return new CEventResData;
+}
+
 usnd::CEventResData::CEventResData(void) : m_fCoeffA(1.0f), m_fCoeffB(1.0f), m_fCoeffC(1.0f), m_fCoeffD(1.0f), m_eEventType(EPLAYEVENT)
 {
 }
@@ -11,7 +23,43 @@ const CClassInfo &usnd::CEventResData::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+CResObj *usnd::CEventResData::fv_poCreateResObj(void)
+{
+    CResObj *po_Obj = new CEventResObj(*this);
+
+    if (DAT_005d214c)
+        DAT_005d214c->fv_vUnknown8(*this, po_Obj);
+    return po_Obj;
+}
+
 CResType &usnd::CEventResData::fv_roGetResType(void)
 {
     return CEventResType::fs_roGetInst();
+}
+
+void usnd::CEventResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
+{
+    if (DAT_005d07fc == m_oTargetRes.f_roGetId())
+    {
+        rui_NbIds = 0;
+        rui_NbObjs = 0;
+        return;
+    }
+
+    CRefIdObj *po_Obj = m_oTargetRes;
+
+    if (po_Obj)
+    {
+        if (rui_NbObjs > 0)
+            ppo_Objs[0] = po_Obj;
+        rui_NbObjs = 1;
+        rui_NbIds = 0;
+    }
+    else
+    {
+        if (rui_NbIds > 0)
+            po_Ids[0] = m_oTargetRes.f_roGetId();
+        rui_NbIds = 1;
+        rui_NbObjs = 0;
+    }
 }

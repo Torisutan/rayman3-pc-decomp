@@ -47,7 +47,9 @@ public:
     void f_vScanAvailableCommands(void);
     char f_bIsPlaying(void);
     void f_vInvalidate(void);
-    void f_vSetValue(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, bool bResident, CResObj *po_Owner);
+    void f_vSetValue(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, CResObj *po_Owner);
+    void f_vSetValue(CResObj &ro_Obj, CResObjState &ro_Parent);
+    void f_vSetUserData(void *pv_UserData, int i_UserDataSize, bool bAddRef);
     void f_vIsolate(void);
     void f_vExecCmd(unsigned int uiCmd, void *pv_Param);
     bool f_bHasUserData(const void *pv_UserData, int i_UserDataSize) const
@@ -56,7 +58,7 @@ public:
             return false;
         if (m_iUserDataSize <= 0)
             return m_pvUserData == pv_UserData;
-        return memcmp(m_pvUserData, pv_UserData, m_iUserDataSize) == 0;
+        return usnd_memcmp(m_pvUserData, pv_UserData, m_iUserDataSize) == 0;
     }
     static unsigned int ms_uiNextInstanceId;
     CResObj      *m_poResObj;

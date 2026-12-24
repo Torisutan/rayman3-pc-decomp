@@ -701,6 +701,21 @@ void usnd::CProgInstrs::fs_vGtString(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(strcmp(czValue1, czValue2) > 0);
 }
 
+void usnd::CProgInstrs::fs_vHandlerCall(CProgExecContext &ro_Context)
+{
+    tdstNamedHandlerCall stCall;
+    int iOffset = ro_Context.f_iGetOperand();
+
+    ro_Context.m_uiCodePos += 6;
+
+    const char *szName = ro_Context.m_czStrings + iOffset;
+    void *pvParams = ro_Context.f_p_ucGetParams();
+
+    stCall.m_szName = szName;
+    stCall.m_pvParams = pvParams;
+    ro_Context.m_poResObj->fv_vExecCmd(0x3E9, &stCall);
+}
+
 void usnd::CProgInstrs::fs_vIncChar(CProgExecContext &ro_Context)
 {
     CCharPtr o_Dest(ro_Context);
@@ -1327,6 +1342,29 @@ void usnd::CProgInstrs::fs_vPushEnum(CProgExecContext &ro_Context)
     fs_vReadEnum(ro_Context, uwValue1);
     *(unsigned short *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = uwValue1;
     ro_Context.m_uiStackPos += 2;
+}
+
+void usnd::CProgInstrs::FUN_00434560(CProgExecContext &ro_Context)
+{
+    ro_Context.m_uiCodePos += 2;
+    if (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos] == eOperandHdlr)
+    {
+        int iOffset = ro_Context.f_iGetOperand();
+
+        ro_Context.m_uiCodePos += 6;
+
+        const char *szName = ro_Context.m_czStrings + iOffset;
+        CHandler *poHdlr = ro_Context.m_poHdlrMgr->fv_poGetHdlr(szName);
+
+        ro_Context.m_poContext->fv_vAddRunningObjRef(*ro_Context.m_poResObj);
+        *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poHdlr;
+        ro_Context.m_uiStackPos += 8;
+    }
+    else
+    {
+        fs_vWarning(ro_Context, "Internal error: Hdlr pointer expected!");
+        ro_Context.m_uiCodePos += 6;
+    }
 }
 
 void usnd::CProgInstrs::fs_vPushInt(CProgExecContext &ro_Context)

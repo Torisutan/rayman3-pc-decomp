@@ -1,3 +1,4 @@
+#include "SND/sndcrandomresdata.hpp"
 #include "SND/sndclink.hpp"
 #include "SND/sndcJingle.hpp"
 #include "SND/sndclink.hpp"
