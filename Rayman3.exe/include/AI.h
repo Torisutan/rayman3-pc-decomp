@@ -1,6 +1,8 @@
 #ifndef __AI_H__
 #define __AI_H__
 
+#include "AI/AIBase/AIMacros.h"
+#include "AI/AIBase/AI_Erm.h"
 #include "AI/AIBase/AI_Proto.h"
 #include "AI/AIBase/AI_Struc.h"
 #include "AI/AIBase/ActConst.h"

@@ -20,6 +20,8 @@
 #include "PLD.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
+
 typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 
 static __inline unsigned char fn_bZDMMaterialMatch(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask)
@@ -423,6 +425,70 @@ struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stValidityCondition(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter(&stParam);
+
+    switch(eCondId)
+    {
+    case eCond_IsValidWayPoint:
+        *p_lValue=(long) ((M_GetSetParam_WayPointValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidVMT:
+        *p_lValue=(long) ((stParam.uDummy.uParam.hVisualMaterial)!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidSPO:
+        *p_lValue=(long) ((M_GetSetParam_SuperObjectValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidGraph:
+        *p_lValue=(long) (M_GetSetParam_GraphValue(&stParam)!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidGMT:
+        *p_lValue=(long) ((M_GetSetParam_hGameMaterial(&stParam))!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidAction:
+        *p_lValue=(long) ((M_GetSetParam_ActionValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidText:
+        *p_lValue = (long) ( M_GetSetParam_hText(&stParam) != -1 );
+        return(p_stTree);
+        break;
+
+    case eCond_IsValidObject:
+        {
+            struct tdstStandardGame_* hStdGame;
+            struct tdstEngineObject_ *hObject = M_GetSetParam_p_stEngineObjValue(&stParam);
+            *p_lValue = (long) (	( hObject != NULL )
+            && ( (hStdGame = hObject->h_StandardGame) != NULL )
+            && !fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame)
+            && ( hStdGame->otObjectFamilyType != -1 )
+            );
+        }
+        return(p_stTree);
+        break;
+
+    default:
+        break;
+    }
+    *p_lValue=(long) FALSE;
+    return(p_stTree);
+}
+
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2)
 {
     struct MTH3D_tdstVector_ stTempVector;
@@ -554,6 +620,28 @@ struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* 
         break;
     case eCond_IsAlwaysActive:
         lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(hNewSuperObjPerso);
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stInputCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    int lValue;
+    struct tdstGetSetParam_ stParam;
+
+    lValue = 0;
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
+    switch (eCondId) {
+    case eCond_IsAnActivePad:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lValue = IPT_fn_bIsValidJoystick(M_GetSetParam_lValue(&stParam));
+        break;
+    case eCond_IsMultitap:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lValue = 0;
         break;
     }
     *p_lValue = lValue;

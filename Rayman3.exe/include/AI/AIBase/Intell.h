@@ -62,4 +62,9 @@ unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_Sup
 void fn_vSetFieldTypeComport(void);
 void fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
 
+#define M_EvalNextParameter(p_stValue) \
+		M_EvalOneParameter(p_SuperObjPerso,p_stTree,p_stTree,(p_stValue))
+#define M_EvalOneParameter(p_SuperObjPerso,p_stTreeOut,p_stTreeIn,p_stParam) \
+        (p_stTreeOut) = fn_p_stEvalTree( (p_SuperObjPerso), (p_stTreeIn), (p_stParam) );
+
 #endif

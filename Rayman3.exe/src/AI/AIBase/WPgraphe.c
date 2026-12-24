@@ -12,6 +12,7 @@ void WPG_fn_vClearAllocMode(void);
 int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability);
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
+struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
 int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue);
 struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
@@ -547,6 +548,43 @@ struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph
 
     *_plTypeOfWP = hElement->m_lTypeOfWP;
     return hElement->m_hWayPoint;
+}
+
+struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP)
+{
+    struct WP_tdstGraphNode_* hNode;
+
+    hNode = NULL;
+    WPG_fn_vSetAllocMode();
+    if (hWayPoint != NULL)
+    {
+        hNode = (struct WP_tdstGraphNode_*)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraphNode_), 1);
+        if (hNode != NULL)
+        {
+            LST2_M_DynamicInitElement(hNode);
+            hNode->m_hWayPoint = hWayPoint;
+            hNode->m_lTypeOfWP = lTypeOfWP;
+            hNode->m_lTypeOfWPInit = lTypeOfWP;
+            hNode->m_hListOfArc = WPARCLST_fn_hInit();
+        }
+    }
+    WPG_fn_vClearAllocMode();
+    return hNode;
+}
+
+void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode)
+{
+    if (fn_bScriptTransitionDeallocationCondition())
+    {
+        WPG_fn_vSetAllocMode();
+        if (hNode != NULL)
+        {
+            WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
+            HMU_fn_vFree((void**)&hNode, 1);
+            hNode = NULL;
+        }
+        WPG_fn_vClearAllocMode();
+    }
 }
 
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight)

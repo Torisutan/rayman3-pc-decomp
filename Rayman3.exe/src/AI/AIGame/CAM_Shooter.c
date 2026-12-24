@@ -21,6 +21,8 @@
 #include "PLD.h"
 #include "ago.h"
 
+#define CSH_M_hCineInfo(hPerso)	((hPerso)->hLinkedObject.p_stCharacter->h_Cineinfo)
+
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_xSqrVector( VectA)                                              \
@@ -710,6 +712,23 @@ struct tdstNodeInterpret_* fn_p_GetMainActorComports(struct HIE_tdstSuperObject_
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_GetViewFinderDistance(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct CAM_Shooter_* pcs;
+    struct MTH3D_tdstVector_ vTemp;
+
+    eProcedureId = M_GetSetParam_ulValue(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = CSH_M_hCineInfo(hCamera);
+    pcs = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    MTH3D_M_vSubVectorASM(&vTemp, &pcs->vViewFinderPosition, pcs->pTargetActor_position);
+    M_GetSetParam_xValue(p_stValue) = MTH3D_M_xNormVector(&vTemp);
+    M_GetSetParam_Type(p_stValue) = E_vt_Float;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
@@ -719,6 +738,60 @@ struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     stCamShooter_CV.hVMTViewFinder_red = (struct GLI_tdstMaterial_*)stValue.uDummy.uParam.ulValue;
 
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_RegisterDesignVar(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stValue;
+    unsigned char iCSVarId;
+    struct CAM_Shooter_* pCamShooter;
+    unsigned char ucVarId;
+    struct AI_tdstMind_* p_stMind;
+    enum tdeProcedureId_ eProcedureId;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
+
+    eProcedureId = M_GetSetParam_ulValue(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineInfo = CSH_M_hCineInfo(hCamera);
+    pCamShooter = &a_stCamShooter[hCineInfo->hCurrent->eTypeOfViewport];
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    iCSVarId = stValue.uDummy.uParam.ucValue;
+    if (M_GetTypeInterpret(p_stTree) == E_ti_Operator)
+    {
+        p_stTree++;
+        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &p_stResultOwnerPerso);
+    }
+    else
+        p_stResultOwnerPerso = p_SuperObjPerso;
+    p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+    ucVarId = p_stTree->uDummy.uParam.ucValue;
+    p_stTree++;
+
+    switch (eProcedureId)
+    {
+    case eProc_CSHRegisterIntegerVar:
+        if (iCSVarId >= 0 && iCSVarId < 5)
+            pCamShooter->aiExternDsgVarInt[iCSVarId] = (long)M_GetDsgVarAddr(p_stMind, ucVarId);
+        break;
+    case eProc_CSHRegisterVectorVar:
+        if (iCSVarId >= 0 && iCSVarId < 5)
+            pCamShooter->avExternDsgVarVector[iCSVarId] = (long)M_GetDsgVarAddr(p_stMind, ucVarId);
+        break;
+    case eProc_CSHRegisterPersoVar:
+        if (iCSVarId >= 0 && iCSVarId < 5)
+            pCamShooter->apExternDsgVarPerso[iCSVarId] = (long)M_GetDsgVarAddr(p_stMind, ucVarId);
+        break;
+    case eProc_CSHRegisterBooleanVar:
+        if (iCSVarId >= 0 && iCSVarId < 5)
+            pCamShooter->abExternDsgVarBoolean[iCSVarId] = (long)M_GetDsgVarAddr(p_stMind, ucVarId);
+        break;
+    case eProc_CSHRegisterFloatVar:
+        if (iCSVarId >= 0 && iCSVarId < 5)
+            pCamShooter->axExternDsgVarFloat[iCSVarId] = (long)M_GetDsgVarAddr(p_stMind, ucVarId);
+        break;
+    }
     return p_stTree;
 }
 

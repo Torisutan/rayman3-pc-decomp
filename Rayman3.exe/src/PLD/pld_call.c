@@ -259,6 +259,26 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
     }
 }
 
+void FUN_0049c370(char *szName, unsigned char ucId)
+{
+    char *pcFamilyAnimCMBAddress;
+
+    pcFamilyAnimCMBAddress = PLD_fn_pcLoadArea(E_FirstAnimationsArea + ucId - 5, szName);
+    if (pcFamilyAnimCMBAddress)
+    {
+        g_pcAnimationsTimeStamp = (int)pcFamilyAnimCMBAddress;
+        pcFamilyAnimCMBAddress += 40;
+        pcFamilyAnimCMBAddress += 4;
+        PLD_fn_vReadAnimationsBanks(&pcFamilyAnimCMBAddress, ucId, 1);
+    }
+}
+
+void FUN_0049c3b0(unsigned char ucId)
+{
+    PLD_fn_vClearAnimationsBanks(ucId, 1);
+    MNC_fn_pcUnLoadArea(E_FirstAnimationsArea + ucId - 5);
+}
+
 void FUN_0049d1a0(void)
 {
     struct HIE_tdstSuperObject_ *hSprObj;
@@ -272,6 +292,18 @@ void FUN_0049d1a0(void)
             if (GAM_fn_bIsActorToLoad(ucId))
                 SND_fn_bUnloadBank(FUN_0049bad0(ucId));
         }
+    }
+}
+
+void PLD_fn_vUnLoadLevelFamilies(void)
+{
+    struct tdstFamilyList_* p_stThisFamily;
+
+    FUN_0049d1a0();
+    for (p_stThisFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn; p_stThisFamily; p_stThisFamily = p_stThisFamily->hNextBrotherDyn)
+    {
+        if (fn_bGetFamilyProperty(p_stThisFamily, 1) && g_ax_pA3dGENERAL[p_stThisFamily->ucStorageBank])
+            FUN_0049c3b0(p_stThisFamily->ucStorageBank);
     }
 }
 

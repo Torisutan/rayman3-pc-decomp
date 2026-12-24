@@ -23,8 +23,9 @@
 #include "ago.h"
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
+#include "PCS.h"
+#include "SND.h"
 
-void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
 typedef struct tdstMSSound_* MS_tdxHandleToMSSound;
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
 
@@ -34,99 +35,6 @@ ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, s
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
-#include "PCS.h"
-#include "SND.h"
-#define __FATAL_ERR_AI__
-#define __WARNING_ERR_AI__
-typedef enum e_uwAIErrNumber_{
-	E_uwAIFatalErr = 0,
-#ifdef __FATAL_ERR_AI__
-		E_uwAIFatalNotAFatalError,
-		E_uwAIFatalTooMuchCond,
-		E_uwAIFatalTooMuchAction,
-		E_uwAIFatalTooMuchParamCond,
-		E_uwAIFatalTooMuchParamAction,
-		E_uwAIFatalNoEltInStackCond,
-		E_uwAIFatalTooMuchEltInStackCond,
-		E_uwAIFatalWrongParamCond,
-		E_uwAIFatalWrongParamAction,
-		E_uwAIFatalNotValidField,
-		E_uwAIFatalInvalidAction,
-		E_uwAIFatalFailedAllocationMem,
-		E_uwAIFatalWrongTypeVar,
-		E_uwAIFatalPersoListFull,
-		E_uwAIFatalPbPersoListInsert,
-		E_uwAIFatalPbDeleteInPersoList,
-		E_uwAIFatalUnknownFieldName,
-		E_uwAIFatalUnknownFunc,
-		E_uwAIFatalUnknownProcedure,
-		E_uwAIFatalUnknownCond,
-		E_uwAIFatalNotValidPriority,
-		E_uwAIFatalUnknownKeyWord,
-		E_uwAIFatalTooMuchNode,
-		E_uwAIActionTableTooSmall,
-		E_uwAIBadLeftInAffectation,
-		E_uwAIFatalBadComportNumber,
-		E_uwAIFatalBadNodeNumber,
-		E_uwAIFatalBadRuleNumber,
-		E_uwAIFatalNodeNotInRule,
-		E_uwAIFatalRuleNotInComport,
-		E_uwAIFatalComportNotInIntelligence,
-		E_uwAIFatalCantFindPerso,
-		E_uwAIFatalUnknownNode,
-		E_uwAIFatalInvalidAccessToField,
-		E_uwAIFatalInvalidAccessToDsgVar,
-		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
-		E_uwAIFatalNotAGoodAction,
-		E_uwAIFatalWrongTypeParamAction,
-		E_uwAIFatalNotValidFunction,
-		E_uwAIFatalNotValidProcedure,
-		E_uwAIFatalNotValidDsgVarId,
-		E_uwAIFatalNotValidOperator,
-		E_uwAIFatalNotValidCondition,
-		E_uwAIFatalUnknownOperator,
-		E_uwAIFatalInvalidParameter,
-		E_uwAIFatalInvalidWPValue,
-		E_uwAIFatalArrayAlreadyFull,
-		E_uwAIFatalArrayEmpty,
-		E_uwAIFatalAssertionFailure,
-		E_uwAIFatalTypeLinkInvalid,
-		E_uwAIFatalDynTypeLinkInvalid,
-		E_uwAIFatalWayPositionInvalid,
-		E_uwAIFatalWayFirstLinkMustBeLine,
-		E_uwAIFatalNullVectorNotAllowed,
-		E_uwAIFatalBadEntryAIModel,
-		E_uwAIWrongOperatorInLeftAffect,
-		E_uwAIDivisionByZero,
-		E_uwAIFatalUnknown_42,
-		E_uwAIFatalNoDynamics,
-		E_uwAIFatalUnknownButton,
-		E_uwAIFatalReferenceNotLoaded,
-		E_uwAIFatalScriptError,
-		E_uwAIFatalNotMSCamera,
-		E_uwAIFatalInvalidUseOfUltraOperator,
-		E_uwAIFatalInvalidModelCast,
-		E_uwAIFatalInvalidDsgvarSaveType,
-#endif
-		E_uwAIStartOfWarning,
-#ifdef __WARNING_ERR_AI__
-		E_uwAIWarningCanNotFree,
-		E_uwAIWarningTruncateAffectation,
-		E_uwAIWarningBadType,
-		E_uwAIWarningChangeToCurrentComport,
-        E_uwAIWarningCycleComport,
-		E_uwAIWarningArrayCyclingComportTooSmall,
-		E_uwAIWarningExecuteActionInt,
-		E_uwAIWarningComportOfAnotherPerso,
-	    E_uwAIDebugDynamicAllocation,
-		E_uwAIWarningScriptError,
-		E_uwAIWarningEngineGoto,
-		E_uwAIWarningChannelNotControlled,
-#endif
-		E_uwAIErrNumber
-} e_uwAIErrNumber;
-#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
-#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
 #define MAT_M_bTransformHasScale(_hTransform)	((_hTransform)->eType == MAT_eTransform_Scale || (_hTransform)->eType == MAT_eTransform_Zoom || (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
@@ -1403,6 +1311,61 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveFunction(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* fn_p_stGetTransitionSectorIDFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.lValue = GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter)->hLinkedObject.p_stSector->xTransition; p_stValue->eType = (enum tdeVariableType_)6;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stFFBFunctions(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    signed char cEffectNumber;
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucPadNumber;
+    struct MTH3D_tdstVector_ stFadeIn;
+    struct MTH3D_tdstVector_ stConstant;
+    struct MTH3D_tdstVector_ stFadeOut;
+    unsigned int ulCurrentTime;
+
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    cEffectNumber = -1;
+    ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucPadNumber = stParam.uDummy.uParam.ucValue;
+    if (ucPadNumber > 15)
+        ucPadNumber = 0;
+
+    switch (eFuncId)
+    {
+    case eFunc_FFBPreCreateConstantEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stFadeIn = M_GetSetParam_stVectorValue(&stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stConstant = M_GetSetParam_stVectorValue(&stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stFadeOut = M_GetSetParam_stVectorValue(&stParam);
+        cEffectNumber = IPT_fn_cPreCreateConstantFFBEffect(ucPadNumber, stFadeIn.xX, stFadeIn.xY, stConstant.xX, stConstant.xY, stFadeOut.xX, stFadeOut.xY);
+        break;
+
+    case eFunc_FFBCreateAndLaunchConstantEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stFadeIn = M_GetSetParam_stVectorValue(&stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stConstant = M_GetSetParam_stVectorValue(&stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stFadeOut = M_GetSetParam_stVectorValue(&stParam);
+        cEffectNumber = IPT_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, ucPadNumber, stFadeIn.xX, stFadeIn.xY, stConstant.xX, stConstant.xY, stFadeOut.xX, stFadeOut.xY);
+        break;
+
+    case eFunc_FFBStopEffectWithFade:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        cEffectNumber = M_GetSetParam_cValue(&stParam);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stFadeOut = M_GetSetParam_stVectorValue(&stParam);
+        cEffectNumber = IPT_fn_cStopFFBEffectWithFade(ulCurrentTime, ucPadNumber, cEffectNumber, stFadeOut.xX, stFadeOut.xY);
+        break;
+    }
+
+    M_GetSetParam_lValue(p_stValue) = cEffectNumber;
+    M_GetSetParam_Type(p_stValue) = E_vt_Integer;
     return p_stTree;
 }
 

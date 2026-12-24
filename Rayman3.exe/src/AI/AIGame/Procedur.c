@@ -31,97 +31,6 @@
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
-#define __FATAL_ERR_AI__
-#define __WARNING_ERR_AI__
-typedef enum e_uwAIErrNumber_{
-	E_uwAIFatalErr = 0,
-#ifdef __FATAL_ERR_AI__
-		E_uwAIFatalNotAFatalError,
-		E_uwAIFatalTooMuchCond,
-		E_uwAIFatalTooMuchAction,
-		E_uwAIFatalTooMuchParamCond,
-		E_uwAIFatalTooMuchParamAction,
-		E_uwAIFatalNoEltInStackCond,
-		E_uwAIFatalTooMuchEltInStackCond,
-		E_uwAIFatalWrongParamCond,
-		E_uwAIFatalWrongParamAction,
-		E_uwAIFatalNotValidField,
-		E_uwAIFatalInvalidAction,
-		E_uwAIFatalFailedAllocationMem,
-		E_uwAIFatalWrongTypeVar,
-		E_uwAIFatalPersoListFull,
-		E_uwAIFatalPbPersoListInsert,
-		E_uwAIFatalPbDeleteInPersoList,
-		E_uwAIFatalUnknownFieldName,
-		E_uwAIFatalUnknownFunc,
-		E_uwAIFatalUnknownProcedure,
-		E_uwAIFatalUnknownCond,
-		E_uwAIFatalNotValidPriority,
-		E_uwAIFatalUnknownKeyWord,
-		E_uwAIFatalTooMuchNode,
-		E_uwAIActionTableTooSmall,
-		E_uwAIBadLeftInAffectation,
-		E_uwAIFatalBadComportNumber,
-		E_uwAIFatalBadNodeNumber,
-		E_uwAIFatalBadRuleNumber,
-		E_uwAIFatalNodeNotInRule,
-		E_uwAIFatalRuleNotInComport,
-		E_uwAIFatalComportNotInIntelligence,
-		E_uwAIFatalCantFindPerso,
-		E_uwAIFatalUnknownNode,
-		E_uwAIFatalInvalidAccessToField,
-		E_uwAIFatalInvalidAccessToDsgVar,
-		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
-		E_uwAIFatalNotAGoodAction,
-		E_uwAIFatalWrongTypeParamAction,
-		E_uwAIFatalNotValidFunction,
-		E_uwAIFatalNotValidProcedure,
-		E_uwAIFatalNotValidDsgVarId,
-		E_uwAIFatalNotValidOperator,
-		E_uwAIFatalNotValidCondition,
-		E_uwAIFatalUnknownOperator,
-		E_uwAIFatalInvalidParameter,
-		E_uwAIFatalInvalidWPValue,
-		E_uwAIFatalArrayAlreadyFull,
-		E_uwAIFatalArrayEmpty,
-		E_uwAIFatalAssertionFailure,
-		E_uwAIFatalTypeLinkInvalid,
-		E_uwAIFatalDynTypeLinkInvalid,
-		E_uwAIFatalWayPositionInvalid,
-		E_uwAIFatalWayFirstLinkMustBeLine,
-		E_uwAIFatalNullVectorNotAllowed,
-		E_uwAIFatalBadEntryAIModel,
-		E_uwAIWrongOperatorInLeftAffect,
-		E_uwAIDivisionByZero,
-		E_uwAIFatalUnknown_42,
-		E_uwAIFatalNoDynamics,
-		E_uwAIFatalUnknownButton,
-		E_uwAIFatalReferenceNotLoaded,
-		E_uwAIFatalScriptError,
-		E_uwAIFatalNotMSCamera,
-		E_uwAIFatalInvalidUseOfUltraOperator,
-		E_uwAIFatalInvalidModelCast,
-		E_uwAIFatalInvalidDsgvarSaveType,
-#endif
-		E_uwAIStartOfWarning,
-#ifdef __WARNING_ERR_AI__
-		E_uwAIWarningCanNotFree,
-		E_uwAIWarningTruncateAffectation,
-		E_uwAIWarningBadType,
-		E_uwAIWarningChangeToCurrentComport,
-        E_uwAIWarningCycleComport,
-		E_uwAIWarningArrayCyclingComportTooSmall,
-		E_uwAIWarningExecuteActionInt,
-		E_uwAIWarningComportOfAnotherPerso,
-	    E_uwAIDebugDynamicAllocation,
-		E_uwAIWarningScriptError,
-		E_uwAIWarningEngineGoto,
-		E_uwAIWarningChannelNotControlled,
-#endif
-		E_uwAIErrNumber
-} e_uwAIErrNumber;
-#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
-#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
 
 struct AI_tdstBatchOrder_ {
     struct {
@@ -2204,6 +2113,61 @@ struct tdstNodeInterpret_* fn_p_stPortalActivationProcedure(struct HIE_tdstSuper
 struct tdstNodeInterpret_* fn_p_stLogFileProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
 {
     return p_stTree2;
+}
+
+struct tdstNodeInterpret_* fn_p_stFFBProcedures(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    unsigned long ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucDevice = 0;
+
+    if (eProcedureId != eProc_FFBDeleteAllPreCreatedEffectForAllPad && eProcedureId != eProc_FFBStopAllEffectForAllPad && eProcedureId != eProc_FFBPauseAllEffectForAllPad && eProcedureId != eProc_FFBResumeAllEffectForAllPad)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucDevice = stParam.uDummy.uParam.ucValue;
+        if (ucDevice > 15)
+            ucDevice = 0;
+    }
+
+    switch (eProcedureId)
+    {
+    case eProc_FFBDeletePreCreatedEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        IPT_fn_vDeletePreCreatedConstantFFBEffect(ucDevice, M_GetSetParam_cValue(&stParam));
+        break;
+    case eProc_FFBDeleteAllPreCreatedEffectForAPad:
+        IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(ucDevice);
+        break;
+    case eProc_FFBDeleteAllPreCreatedEffectForAllPad:
+        IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+        break;
+    case eProc_FFBStartPreCreatedEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        IPT_fn_vStartPreCreatedFFBEffect(ulCurrentTime, ucDevice, M_GetSetParam_cValue(&stParam));
+        break;
+    case eProc_FFBStopPreCreatedEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        IPT_fn_vStopPreCreatedFFBEffect(ulCurrentTime, ucDevice, M_GetSetParam_cValue(&stParam));
+        break;
+    case eProc_FFBStopAllEffectForAPad:
+        IPT_fn_vStopAllConstantFFBEffectForDevice(ulCurrentTime, ucDevice);
+        break;
+    case eProc_FFBStopAllEffectForAllPad:
+        IPT_fn_vStopAllConstantFFBEffectForAllDevices(ulCurrentTime);
+        break;
+    case eProc_FFBPauseAllEffectForAllPad:
+        IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
+        break;
+    case eProc_FFBResumeAllEffectForAllPad:
+        IPT_fn_vResumeAllConstantFFBEffectForAllDevices(ulCurrentTime);
+        break;
+    case eProc_FFBStopEffect:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        IPT_fn_vStopFFBEffect(ulCurrentTime, ucDevice, M_GetSetParam_cValue(&stParam));
+        break;
+    }
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stHandleFamilyDynamicLoad(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

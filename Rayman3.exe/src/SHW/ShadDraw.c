@@ -23,6 +23,19 @@ void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3
     MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
 }
 
+void FUN_0051a900(short hDevice)
+{
+    long i;
+    struct GEO_tdstGeometricObject_ **p_hHandleGeoShwObj = g_p_hHandleOfGeometricShadowObject;
+
+    for (i = 10; i != 0; i--, p_hHandleGeoShwObj++)
+    {
+        if (*p_hHandleGeoShwObj)
+            FUN_00489500(*p_hHandleGeoShwObj);
+    }
+    FUN_00495a30();
+}
+
 void SHW_fn_vInitShadowCounter(void)
 {
     g_xIndexOfShadow = 0;

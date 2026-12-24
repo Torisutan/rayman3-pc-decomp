@@ -14,95 +14,6 @@
 #include "GLI/Specif/VisuS_st.h"
 #include "SCT.h"
 
-#define __FATAL_ERR_AI__
-#define __WARNING_ERR_AI__
-typedef enum e_uwAIErrNumber_{
-	E_uwAIFatalErr = 0,
-#ifdef __FATAL_ERR_AI__
-		E_uwAIFatalNotAFatalError,
-		E_uwAIFatalTooMuchCond,
-		E_uwAIFatalTooMuchAction,
-		E_uwAIFatalTooMuchParamCond,
-		E_uwAIFatalTooMuchParamAction,
-		E_uwAIFatalNoEltInStackCond,
-		E_uwAIFatalTooMuchEltInStackCond,
-		E_uwAIFatalWrongParamCond,
-		E_uwAIFatalWrongParamAction,
-		E_uwAIFatalNotValidField,
-		E_uwAIFatalInvalidAction,
-		E_uwAIFatalFailedAllocationMem,
-		E_uwAIFatalWrongTypeVar,
-		E_uwAIFatalPersoListFull,
-		E_uwAIFatalPbPersoListInsert,
-		E_uwAIFatalPbDeleteInPersoList,
-		E_uwAIFatalUnknownFieldName,
-		E_uwAIFatalUnknownFunc,
-		E_uwAIFatalUnknownProcedure,
-		E_uwAIFatalUnknownCond,
-		E_uwAIFatalNotValidPriority,
-		E_uwAIFatalUnknownKeyWord,
-		E_uwAIFatalTooMuchNode,
-		E_uwAIActionTableTooSmall,
-		E_uwAIBadLeftInAffectation,
-		E_uwAIFatalBadComportNumber,
-		E_uwAIFatalBadNodeNumber,
-		E_uwAIFatalBadRuleNumber,
-		E_uwAIFatalNodeNotInRule,
-		E_uwAIFatalRuleNotInComport,
-		E_uwAIFatalComportNotInIntelligence,
-		E_uwAIFatalCantFindPerso,
-		E_uwAIFatalUnknownNode,
-		E_uwAIFatalInvalidAccessToField,
-		E_uwAIFatalInvalidAccessToDsgVar,
-		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
-		E_uwAIFatalNotAGoodAction,
-		E_uwAIFatalWrongTypeParamAction,
-		E_uwAIFatalNotValidFunction,
-		E_uwAIFatalNotValidProcedure,
-		E_uwAIFatalNotValidDsgVarId,
-		E_uwAIFatalNotValidOperator,
-		E_uwAIFatalNotValidCondition,
-		E_uwAIFatalUnknownOperator,
-		E_uwAIFatalInvalidParameter,
-		E_uwAIFatalInvalidWPValue,
-		E_uwAIFatalArrayAlreadyFull,
-		E_uwAIFatalArrayEmpty,
-		E_uwAIFatalAssertionFailure,
-		E_uwAIFatalTypeLinkInvalid,
-		E_uwAIFatalDynTypeLinkInvalid,
-		E_uwAIFatalWayPositionInvalid,
-		E_uwAIFatalWayFirstLinkMustBeLine,
-		E_uwAIFatalNullVectorNotAllowed,
-		E_uwAIFatalBadEntryAIModel,
-		E_uwAIWrongOperatorInLeftAffect,
-		E_uwAIDivisionByZero,
-		E_uwAIFatalUnknown_42,
-		E_uwAIFatalNoDynamics,
-		E_uwAIFatalUnknownButton,
-		E_uwAIFatalReferenceNotLoaded,
-		E_uwAIFatalScriptError,
-		E_uwAIFatalNotMSCamera,
-		E_uwAIFatalInvalidUseOfUltraOperator,
-		E_uwAIFatalInvalidModelCast,
-		E_uwAIFatalInvalidDsgvarSaveType,
-#endif
-		E_uwAIStartOfWarning,
-#ifdef __WARNING_ERR_AI__
-		E_uwAIWarningCanNotFree,
-		E_uwAIWarningTruncateAffectation,
-		E_uwAIWarningBadType,
-		E_uwAIWarningChangeToCurrentComport,
-        E_uwAIWarningCycleComport,
-		E_uwAIWarningArrayCyclingComportTooSmall,
-		E_uwAIWarningExecuteActionInt,
-		E_uwAIWarningComportOfAnotherPerso,
-	    E_uwAIDebugDynamicAllocation,
-		E_uwAIWarningScriptError,
-		E_uwAIWarningEngineGoto,
-		E_uwAIWarningChannelNotControlled,
-#endif
-		E_uwAIErrNumber
-} e_uwAIErrNumber;
 #define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\
  \
 { \
@@ -116,8 +27,6 @@ typedef enum e_uwAIErrNumber_{
     M_AIFatalError(E_uwAIFatalNotAFatalError);\
  } \
 }
-#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
-#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
 
 struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

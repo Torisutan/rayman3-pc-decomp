@@ -84,6 +84,27 @@ void GLI_vSaveSinusContext(void)
     g_cSinusEffectFlagSaved = g_cSinusEffectFlag;
 }
 
+void GLI_vRestoreSinusContext(void)
+{
+    a3_lSinEffectFreqRLI[0] = a3_lSinEffectFreqRLISaved[0];
+    a3_lSinEffectFreqRLI[1] = a3_lSinEffectFreqRLISaved[1];
+    a3_lSinEffectFreqRLI[2] = a3_lSinEffectFreqRLISaved[2];
+    a3_xSinEffectBaseRLI[0] = a3_xSinEffectBaseRLISaved[0];
+    a3_xSinEffectBaseRLI[1] = a3_xSinEffectBaseRLISaved[1];
+    a3_xSinEffectBaseRLI[2] = a3_xSinEffectBaseRLISaved[2];
+    a3_lSinEffectFreq[0] = a3_lSinEffectFreqSaved[0];
+    a3_lSinEffectFreq[1] = a3_lSinEffectFreqSaved[1];
+    a3_lSinEffectFreq[2] = a3_lSinEffectFreqSaved[2];
+    a3_xSinEffectBase[0] = a3_xSinEffectBaseSaved[0];
+    a3_xSinEffectBase[1] = a3_xSinEffectBaseSaved[1];
+    a3_xSinEffectBase[2] = a3_xSinEffectBaseSaved[2];
+    stSinEffectAmp = stSinEffectAmpSaved;
+    stSinEffectVector = stSinEffectVectorSaved;
+    xSinusEffectDepthStart = xSinusEffectDepthStartSaved;
+    g_cSinusEffectState = g_cSinusEffectStateSaved;
+    g_cSinusEffectFlag = g_cSinusEffectFlagSaved;
+}
+
 void GLI_vUpdateEffectData(unsigned long _ulDeltaT)
 {
     float xFactor;

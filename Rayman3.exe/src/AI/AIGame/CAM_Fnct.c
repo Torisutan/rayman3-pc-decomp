@@ -371,3 +371,26 @@ void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct
     pDestination2D->xY = (stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
     pDestination2D->xZ = stProjected.xZ;
 }
+
+struct tdstNodeInterpret_* CAM_fn_p_GetViewportCoordinates(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct GLD_tdstViewportAttributes_* _p_stViewport;
+    struct MTH3D_tdstVector_ vWorldPoint;
+    struct MTH3D_tdstVector_ st2DVertex;
+    struct tdstCineinfo_* hCineInfo;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct tdstGetSetParam_ stValue;
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    _p_stViewport = &g_stEngineStructure.a_stViewportAttr[hCineInfo->hCurrent->eTypeOfViewport];
+    vWorldPoint.xX = M_GetSetParam_stVectorValue(&stValue).xX;
+    vWorldPoint.xY = M_GetSetParam_stVectorValue(&stValue).xY;
+    vWorldPoint.xZ = M_GetSetParam_stVectorValue(&stValue).xZ;
+    fn_vGetViewportCoordinates(&st2DVertex, &vWorldPoint, _p_stViewport);
+    MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &st2DVertex); M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+    return p_stTree;
+}
