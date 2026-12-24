@@ -44,6 +44,7 @@
 #include "AI/AIGame/CAM_Tool.h"
 #include "AI/AIGame/CAM_Vis.h"
 #include "AI/AIGame/Cond.h"
+#include "AI/AIGame/Cond1.h"
 #include "AI/AIGame/ConvAct.h"
 #include "AI/AIGame/ConvCond.h"
 #include "AI/AIGame/ConvFunc.h"
@@ -52,10 +53,15 @@
 #include "AI/AIGame/ConvProc.h"
 #include "AI/AIGame/ConvVar.h"
 #include "AI/AIGame/Fields.h"
+#include "AI/AIGame/FuncRay2.h"
+#include "AI/AIGame/Functio1.h"
 #include "AI/AIGame/Function.h"
 #include "AI/AIGame/Keyword.h"
 #include "AI/AIGame/LNK_Proc.h"
 #include "AI/AIGame/Operator.h"
+#include "AI/AIGame/ProcOptim.h"
+#include "AI/AIGame/ProcRay2.h"
+#include "AI/AIGame/Procedu1.h"
 #include "AI/AIGame/Procedur.h"
 #include "AI/AIGame/procMorf.h"
 
@@ -157,26 +163,15 @@ struct tm {
 
 #define R3_AI_H
 
-extern int COLANTIBUG_hHandleOfCharacter;
-extern float TEXT_gaf_FloatParameters[10];
-extern int TEXT_gai_IntParameters[10];
-extern char TEXT_gc_ViewportFixed;
 extern char g_CreditsPath[256];
 extern int g_CreditsVariables;
-extern float g_DistanceActMax;
-extern float g_DistanceActMin;
 extern unsigned int g_MaxLinePerChapter;
 extern int g_bReInitAllDynamicActors;
-extern int g_hCharacterMaskedForResearch;
-extern int g_iNewImpulseTribe;
 extern int g_ppCreditsCurrentChapter;
 extern int g_szDummy;
 extern char g_szDummyDate[12];
 extern char g_szDummyScore[6];
-extern unsigned int g_ulTypeMode;
 extern float xLinkPosThr;
-extern float MEC_g_xBaseCoeff;
-extern float MEC_g_xWalkCoeff;
 
 void fn_vGetFieldTypeComport(void);
 void fn_vGetFieldTypeVector(void);

@@ -5,7 +5,9 @@
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
+struct GLD_tdstViewportAttributes_;
 struct MAT_tdstTransformation_;
+struct MTH3D_tdstVector_;
 
 struct GLI_tdstCamera_ {
     int lCameraMode;
@@ -33,6 +35,7 @@ struct GLI_tdstCamera_ {
     unsigned char bCameraIsMirrored;
 };
 
+void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stPos3D, float xRatioX, float xRatioY, float xSize);
 void GLI_xAdjustCameraToViewport(short hDev, short hVP, struct GLI_tdstCamera_* p_stCamera);
 void GLI_xCreateCamera(struct GLI_tdstCamera_** p_stCam, int lSize);
 void GLI_xGetCameraMatrix(struct GLI_tdstCamera_* pCam, struct MAT_tdstTransformation_* pMat);

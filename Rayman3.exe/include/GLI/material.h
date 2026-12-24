@@ -14,6 +14,9 @@ void GLI_xGetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstCol
 void GLI_xGetMaterialDiffuseCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor);
 void GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int* p_bSwitch, float* p_fUSpeed, float* p_fVSpeed);
+void GLI_xSetMaterialTextureDecalage(struct GLI_tdstMaterial_*, float, float, int, int);
+void GLI_xSetMaterialTextureScrollingCoef(struct GLI_tdstMaterial_*, int, int, float, float);
+void GLI_xSetMaterialTextureScrollingOnOff(struct GLI_tdstMaterial_*, int);
 void GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial);
 void GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial, int lTextureNumber);
 void GLI_vSetMaterialAsChromed(ACP_tdxHandleOfMaterial hMaterial, int bChromed);
@@ -22,7 +25,6 @@ void GLI_xSetMaterialAmbientCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_t
 void GLI_xSetMaterialColor(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetMaterialDiffuseCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int lSpecularExponent, struct GEO_tdstColor_* p_stColor);
-void GLI_xSetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, int lUnused, int bSwitch, float fUSpeed, float fVSpeed);
 void GLI_xCreateMaterial(struct GLI_tdstMaterial_** hMaterial);
 void GLI_xSetMaterialType(ACP_tdxHandleOfMaterial hMaterial, unsigned int xMType);
 int GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, int _lIndex, int _lTextureOp);

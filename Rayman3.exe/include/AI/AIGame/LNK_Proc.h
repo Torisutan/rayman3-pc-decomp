@@ -40,11 +40,11 @@ typedef struct {
     unsigned int xZ;
 } tdstRawVector;
 
-extern int g_hSuperObjectHit;
 extern struct MTH3D_tdstVector_ g_stCollideParameterPoint;
 extern struct MTH3D_tdstVector_ g_stCollideParameterVector;
 extern unsigned int g_ulCollideTimeCounter;
 extern unsigned int g_ulMode;
+extern struct HIE_tdstSuperObject_* g_hSuperObjectHit;
 extern volatile int agoType;
 extern float agoXParam;
 extern int bSendData;

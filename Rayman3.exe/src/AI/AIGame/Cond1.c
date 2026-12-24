@@ -1,0 +1,267 @@
+#include "AI.h"
+#include "MTH.h"
+#include "GAM.h"
+#include "GMT.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "SCT.h"
+#include "INO.h"
+#include "AI/AIBase/AIMacros.h"
+#include "AI/AIGame/Specif/AITools.h"
+
+unsigned char IPT_fn_bIsJoystickControlAvailable(void);
+
+__inline int MTH_bIsNull(float xValue)
+{
+    int bResult = 1;
+    if (!(MTH_M_xAbs(xValue) < 0.00001f))
+        bResult = 0;
+    return bResult;
+}
+
+__inline int TestStateCustomBits(struct tdstState_* hState, unsigned int ulMask)
+{
+    int bResult;
+    if (hState) {
+        if (!(ulMask & fn_ucGetStateCustomBits(hState)))
+            bResult = 0;
+        else
+            bResult = 1;
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+__inline unsigned char TestCollidedMaterial(struct GMT_tdstGameMaterial_* hMaterial, unsigned short xTestMask)
+{
+    struct GMT_tdstCollideMaterial_* hCollideMaterial;
+    unsigned short xIdentifier;
+    if (!GMT_fn_b_ulIsValid(hMaterial))
+        return 0;
+    hCollideMaterial = GMT_fn_hGetCollideMaterial(hMaterial);
+    if (hCollideMaterial == (struct GMT_tdstCollideMaterial_*)-1)
+        return 0;
+    xIdentifier = GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial);
+    return xTestMask == (xTestMask & xIdentifier);
+}
+
+struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stParam;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case eCond_CheckAnimEnd:
+        *p_lValue = PLA_fn_bTestIfEndOfAnim(hNewSuperObjPerso);
+        return p_stTree;
+    case eCond_CheckActionEnd:
+        *p_lValue = PLA_fn_bTestIfEndOfAction(hNewSuperObjPerso);
+        return p_stTree;
+    case eCond_IsInAction:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = PLA_fn_bTestCurrentAction(hNewSuperObjPerso, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(43, 0);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_* fn_p_stCheckAnimSmooth(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeCondId_ eCondId;
+    eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case eCond_CheckAnimSmooth:
+        *p_lValue = PLA_fn_bTestIfActorIsInSmoothAnim(hNewSuperObjPerso);
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(43, 0);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics* pstDynamic;
+    struct HIE_tdstSuperObject_* hChild;
+    struct HIE_tdstSuperObject_* hFather;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stParam;
+    enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    *p_lValue = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hFather = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
+    h_Dynam = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+    if (h_Dynam) {
+        pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+        if (pstDynamic) {
+            if (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4 ? 1 : 0) {
+                if (pstDynamic->m_tdstDynamicsComplexBlock.m_hPlatform == hFather) {
+                    *p_lValue = 1;
+                }
+                return p_stTree;
+            }
+        }
+    }
+    hChild = hFather->hFirstElementDyn;
+    if (hChild) {
+        do {
+            if (hChild == hNewSuperObjPerso) {
+                *p_lValue = 1;
+                return p_stTree;
+            }
+            hChild = hChild->hNextBrotherDyn;
+        } while (hChild);
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stIsPersoActive(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    if ((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame)
+        *p_lValue = GAM_fn_bIsCharacterActive(fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame));
+    else
+        *p_lValue = 0;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stIsCollisionFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstCollSet_* hCollSet;
+    enum tdeCondId_ eCondId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    eCondId = p_stTree[-1].uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hCollSet = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_CollSet;
+    switch (eCondId) {
+    case eCond_NEstPasEnCollisionAvecMap:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMap(hCollSet);
+        break;
+    case eCond_NEstPasEnCollisionAvecProjectile:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithProjectile(hCollSet);
+        break;
+    case eCond_NEstPasEnCollisionAvecSecondCharact:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(hCollSet);
+        break;
+    case eCond_NEstPasEnCollisionAvecMainCharact:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMainCharacter(hCollSet);
+        break;
+    case eCond_NEstPasEnCollisionAvecAutresSecteurs:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithOtherSectors(hCollSet);
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAJoypadIsConnected(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    *p_lValue = IPT_fn_bIsJoystickControlAvailable();
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAKeyJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    *p_lValue = IPT_fn_bAKeyJustPressed();
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAButtonPadJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    *p_lValue = IPT_fn_bAButtonPadJustPressed();
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stDemoCondition(void* p_unknown, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    *p_lValue = g_stEngineStructure.xDemoMode;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct tdstStandardGame_* param0;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    if (hNewSuperObjPerso == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))
+        *p_lValue = 0;
+    else {
+        param0 = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame;
+        if (param0) {
+            if (param0->ulCustomBits & 0x4c0000)
+                *p_lValue = (unsigned char)((param0->ucMiscFlags & 0x80) ? 1 : 0);
+            else
+                *p_lValue = 0;
+        }
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stParam;
+    unsigned int ulSubAnimNumber;
+    eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case eCond_TestCBSubAnim:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulSubAnimNumber = stParam.uDummy.uParam.ulValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = fn_bTestCustomBitSubAnim(hNewSuperObjPerso, ulSubAnimNumber, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(43, 0);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_* fn_p_stLoadInProgress(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    *p_lValue = fn_bIsLoadInProgress();
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCheckSAV2LastError(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
+    switch (eCondId) {
+    case eCond_SAV2LastError:
+        *p_lValue = SAV2_LastError();
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(43, 0);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_ *fn_p_stCheckMCStatus(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
+{
+	struct tdstGetSetParam_ stParam;
+
+	switch (M_eCondIdInterpret(p_stTree-1))
+	{
+	case eCond_CheckMCStatus:
+		M_EvalNextParameter(&stParam);
+		return p_stTree;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidCondition);
+		return p_stTree;
+	}
+}

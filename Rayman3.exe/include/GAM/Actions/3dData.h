@@ -118,14 +118,16 @@ void fn_v3dDataSetNextEvent(struct tdst3dData_* h_3dData,unsigned char ucNextEve
 	h_3dData->ucNextEvent = ucNextEvent;
 }
 
-static __inline void fn_v3dDataSetShadowScaleXInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleX)
+static __inline
+void fn_v3dDataSetShadowScaleX(struct tdst3dData_* _h3dData, float _xScaleX)
 {
-    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX = _xScaleX;
+	_h3dData->xShadowScaleX=_xScaleX;
 }
 
-static __inline void fn_v3dDataSetShadowScaleYInSO(struct HIE_tdstSuperObject_* _hSO, float _xScaleY)
+static __inline
+void fn_v3dDataSetShadowScaleY(struct tdst3dData_* _h3dData, float _xScaleY)
 {
-    _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY = _xScaleY;
+	_h3dData->xShadowScaleY=_xScaleY;
 }
 
 static __inline
@@ -134,9 +136,16 @@ void fn_v3dDataSetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData,unsigned shor
 	h_3dData->wSizeOfArrayOfElts3d = _wSize;
 }
 
-static __inline float fn_x3dDataGetShadowScaleYFromSO(struct HIE_tdstSuperObject_* _hSO)
+static __inline
+float fn_x3dDataGetShadowScaleX(struct tdst3dData_* _h3dData)
 {
-    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleY;
+	return _h3dData->xShadowScaleX;
+}
+
+static __inline
+float fn_x3dDataGetShadowScaleY(struct tdst3dData_* _h3dData)
+{
+	return _h3dData->xShadowScaleY;
 }
 
 #endif

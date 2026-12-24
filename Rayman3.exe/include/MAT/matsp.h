@@ -40,6 +40,11 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_* _p_stResul
                                             struct MTH4D_tdstVector_* _p_stVector);
 void MTH4D_fn_vSetIdentityMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix);
 
+#define MAT_M_bTransformHasScale(_hTransform) \
+	((_hTransform)->eType == MAT_eTransform_Scale || (_hTransform)->eType == MAT_eTransform_Zoom || \
+	 (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || \
+	 (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
+
 __inline float MTH_xMulSubMul(float _a, float _b, float _c, float _d)
 {
     float _r;

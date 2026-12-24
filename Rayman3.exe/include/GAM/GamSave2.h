@@ -90,7 +90,7 @@ extern int g_RevisitIndEnvironementFromWhereWeCome;
 extern unsigned int g_UserWarnedAboutAutoSave;
 extern unsigned int g_aForKeyAlgo[4];
 
-int strcasecmp(const char* s1, const char* s2);
+int strcasecmp(const char*, const char*);
 char* Strchr(char* p_cString, int cChar);
 void GAM_vAllocateSaveBloc(void);
 void* PS2MC_fn_pGetLoadGameBuffer(void);

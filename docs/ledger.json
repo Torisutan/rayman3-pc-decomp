@@ -7631,6 +7631,12 @@
   "len": 24,
   "status": "EXACT"
  },
+ "0043e6f0": {
+  "name": "IPO_fn_hGetPhysicalObject",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "0043e700": {
   "name": "MC_fn_hGetCharacterInMainCharacterNode",
   "src": "Rayman3.exe/src/GAM/MainChar.c",
@@ -10267,13 +10273,13 @@
  },
  "0045d5a0": {
   "name": "fn_vSuperObjectSetLastCollidedCharacter",
-  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "src": "Rayman3.exe/src/GAM/ia_dnm1.c",
   "len": 59,
   "status": "EXACT"
  },
  "0045d5e0": {
   "name": "fn_hSuperObjectGetLastCollidedCharacter",
-  "src": "Rayman3.exe/src/GAM/ia_dnm.c",
+  "src": "Rayman3.exe/src/GAM/ia_dnm1.c",
   "len": 85,
   "status": "EXACT"
  },
@@ -16015,182 +16021,422 @@
  },
  "004bc670": {
   "name": "fn_p_stCustomValuesProc",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 284,
   "status": "EXACT"
  },
  "004bc790": {
   "name": "fn_p_stChangeTextDefaultColor",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 119,
+  "status": "EXACT"
+ },
+ "004bcb70": {
+  "name": "fn_p_stIntToText",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 102,
+  "status": "EXACT"
+ },
+ "004bcbe0": {
+  "name": "fn_p_stRealToText",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 175,
+  "status": "EXACT"
+ },
+ "004bcc90": {
+  "name": "fn_p_stCollideCommunicationProc",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 420,
   "status": "EXACT"
  },
  "004bce40": {
   "name": "fn_p_stCollideReinitCommunicationProc",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 170,
   "status": "EXACT"
  },
  "004be100": {
   "name": "fn_p_stBatchSetPersoAtModulePosition",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 248,
   "status": "EXACT"
  },
  "004be200": {
   "name": "fn_p_stBatchSetPersoOrientation",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 224,
   "status": "EXACT"
  },
  "004be2e0": {
   "name": "fn_p_stBatchSynchroPersoWithPerso",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 148,
   "status": "EXACT"
  },
  "004be380": {
   "name": "AI_vBatchProccessOrder",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 95,
+  "status": "EXACT"
+ },
+ "004be6b0": {
+  "name": "AI_vProcessSetPersoWithPerso",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 162,
+  "status": "EXACT"
+ },
+ "004bfb00": {
+  "name": "fn_p_stOptionChangerProc",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 344,
+  "status": "EXACT"
+ },
+ "004bfc60": {
+  "name": "fn_p_stChangeScreen",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 560,
   "status": "EXACT"
  },
  "004bff70": {
   "name": "fn_p_stChangeGameMaterialZDx",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 133,
+  "status": "EXACT"
+ },
+ "004c01f0": {
+  "name": "fn_p_SetMechanicOption",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 1136,
+  "status": "EXACT"
+ },
+ "004c0660": {
+  "name": "fn_p_stChangeLigthIntensity",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 194,
+  "status": "EXACT"
+ },
+ "004c09c0": {
+  "name": "fn_p_SetMechanic3RealParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 177,
+  "status": "EXACT"
+ },
+ "004c0c40": {
+  "name": "fn_p_SetMechanicSpeedVector",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 571,
+  "status": "EXACT"
+ },
+ "004c0e80": {
+  "name": "fn_p_SetMechanicSpeedReal",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 2668,
   "status": "EXACT"
  },
  "004c18f0": {
   "name": "fn_SPO_p_stChangeFlag",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 177,
+  "status": "EXACT"
+ },
+ "004c1a30": {
+  "name": "fn_p_PlatformLink",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 158,
   "status": "EXACT"
  },
  "004c1d70": {
   "name": "fn_p_stResetLastCollisionActor",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 107,
+  "status": "EXACT"
+ },
+ "004c2330": {
+  "name": "fn_p_stSetComputationFrequency",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 187,
+  "status": "EXACT"
+ },
+ "004c23f0": {
+  "name": "fn_p_stActivationZDR",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 89,
+  "status": "EXACT"
+ },
+ "004c2450": {
+  "name": "fn_p_LinkControl",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 135,
   "status": "EXACT"
  },
  "004c4050": {
   "name": "fn_p_stInitKeyBoardDirections",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 187,
   "status": "EXACT"
  },
  "004c4110": {
   "name": "fn_p_stInitKeyBoardPadButton",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 183,
+  "status": "EXACT"
+ },
+ "004c41d0": {
+  "name": "fn_p_stSetCenterPosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 285,
   "status": "EXACT"
  },
  "004c4410": {
   "name": "fn_p_st_InputProcedure",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 74,
+  "status": "EXACT"
+ },
+ "004c4460": {
+  "name": "fn_p_st_PAD2_Procedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 456,
+  "status": "EXACT"
+ },
+ "004c47b0": {
+  "name": "fn_p_stChangeBrightness",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 46,
   "status": "EXACT"
  },
  "004c4ce0": {
   "name": "fn_p_stSHWSetShadowMode",
-  "src": "Rayman3.exe/src/AI/Procedu1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 151,
+  "status": "EXACT"
+ },
+ "004c4e60": {
+  "name": "fn_p_stTextIntegerParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 88,
+  "status": "EXACT"
+ },
+ "004c4ec0": {
+  "name": "fn_p_stTextRealParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 71,
   "status": "EXACT"
  },
  "004c54e0": {
   "name": "fn_p_stCode4MagicPointsProcedures",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 280,
+  "status": "EXACT"
+ },
+ "004c5600": {
+  "name": "fn_p_stSetLocalLight",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 300,
   "status": "EXACT"
  },
  "004c5730": {
   "name": "fn_p_stSetLocalLightOnOff",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 104,
+  "status": "EXACT"
+ },
+ "004c5920": {
+  "name": "fn_p_stCapabilityProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 220,
+  "status": "EXACT"
+ },
+ "004c5a00": {
+  "name": "fn_p_stReinitGraphProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "004c5ba0": {
+  "name": "fn_p_stRLIProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 241,
+  "status": "EXACT"
+ },
+ "004c61b0": {
+  "name": "fn_p_stSetRadiusWP",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 63,
+  "status": "EXACT"
+ },
+ "004c6310": {
+  "name": "fn_p_stWPSetRangeValue",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 72,
+  "status": "EXACT"
+ },
+ "004c6360": {
+  "name": "fn_p_stMiscProcOnTypeOfWP",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 268,
+  "status": "EXACT"
+ },
+ "004c6470": {
+  "name": "fn_p_stTractionFactorProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 99,
   "status": "EXACT"
  },
  "004c6740": {
   "name": "fn_p_stFreezeAnim",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 101,
+  "status": "EXACT"
+ },
+ "004c67b0": {
+  "name": "fn_p_stFixePositionFade",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 271,
   "status": "EXACT"
  },
  "004c68c0": {
   "name": "fni_CompareIntegerLess",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 30,
   "status": "EXACT"
  },
  "004c68e0": {
   "name": "fni_CompareIntegerGreater",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 30,
   "status": "EXACT"
  },
  "004c6900": {
   "name": "fni_CompareFloatGreater",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 45,
   "status": "EXACT"
  },
  "004c6930": {
   "name": "fni_CompareFloatLess",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 43,
+  "status": "EXACT"
+ },
+ "004c6960": {
+  "name": "fn_p_stSortArray",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 171,
   "status": "EXACT"
  },
  "004c6a10": {
   "name": "fn_p_stActiveJoystickAnal",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 57,
   "status": "EXACT"
  },
  "004c6a50": {
   "name": "fn_p_stSetZDxSize",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 221,
+  "status": "EXACT"
+ },
+ "004c6b30": {
+  "name": "fn_p_stPlayAutoDemo",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 169,
+  "status": "EXACT"
+ },
+ "004c6be0": {
+  "name": "fn_p_stPlayDemo",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 648,
+  "status": "EXACT"
+ },
+ "004c6e70": {
+  "name": "fn_p_stSetTooFarLimit",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 97,
+  "status": "EXACT"
+ },
+ "004c6ee0": {
+  "name": "fn_p_stSetTransparencyZone",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 119,
+  "status": "EXACT"
+ },
+ "004c6f60": {
+  "name": "fn_p_stBaseFrequenceForMenu",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 46,
   "status": "EXACT"
  },
  "004c6f90": {
   "name": "fn_p_stSaveSinusEffectContext",
-  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 32,
   "status": "EXACT"
  },
  "004c8830": {
   "name": "fn_p_stSetSOLCoordinates_SPOParam",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 84,
   "status": "EXACT"
  },
  "004c8890": {
   "name": "fn_p_stSetSOLCoordinates_SOLParam",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 78,
   "status": "EXACT"
  },
  "004c8d10": {
   "name": "fn_p_stSetCharacterMaskedForResearch",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 55,
   "status": "EXACT"
  },
  "004c8d50": {
   "name": "fn_p_stSetOutlineMode",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 211,
+  "status": "EXACT"
+ },
+ "004c8f20": {
+  "name": "fn_p_stPS2SetLanguageProc",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 60,
   "status": "EXACT"
  },
  "004c8f60": {
   "name": "fn_p_stSetDiscreetSpeed",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 114,
   "status": "EXACT"
  },
  "004c90b0": {
   "name": "fn_p_stCode4InternalLights",
-  "src": "Rayman3.exe/src/AI/ProcRay2.c",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 261,
+  "status": "EXACT"
+ },
+ "004c91c0": {
+  "name": "fn_p_stToggleCinemascope",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 48,
+  "status": "EXACT"
+ },
+ "004c91f0": {
+  "name": "fn_p_stSetCinemascopeRatio",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 74,
+  "status": "EXACT"
+ },
+ "004c92d0": {
+  "name": "lCreateCheapCharacterList",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcOptim.c",
+  "len": 51,
+  "status": "EXACT"
+ },
+ "004c9c50": {
+  "name": "fn_p_stSetCheapCharacterListAura",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcOptim.c",
+  "len": 202,
   "status": "EXACT"
  },
  "004ca160": {
@@ -16763,46 +17009,166 @@
   "len": 164,
   "status": "EXACT"
  },
+ "004d0930": {
+  "name": "fn_p_stCode4LitCentreZDx",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 503,
+  "status": "EXACT"
+ },
+ "004d0cf0": {
+  "name": "fn_p_stCode4LitAxeZDx",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 495,
+  "status": "EXACT"
+ },
+ "004d1380": {
+  "name": "fn_p_stCode4LitPositionZDx",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 289,
+  "status": "EXACT"
+ },
  "004d14b0": {
   "name": "fn_p_stCode4VitesseHorizontaleDuPerso",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 102,
+  "status": "EXACT"
+ },
+ "004d1520": {
+  "name": "fn_vInitDistanceAct",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "004d2270": {
+  "name": "fn_vInitRecherchePerso",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 11,
+  "status": "EXACT"
+ },
+ "004d2280": {
+  "name": "fn_vSetCharacterMaskedForResearch",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004d2ff0": {
+  "name": "fn_p_stGraphFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 428,
+  "status": "EXACT"
+ },
+ "004d31a0": {
+  "name": "fn_p_stGraphToWayFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 612,
+  "status": "EXACT"
+ },
+ "004d3700": {
+  "name": "fn_p_stGetCloserNetwork",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 116,
+  "status": "EXACT"
+ },
+ "004d45e0": {
+  "name": "fn_p_stMiscFuncOnTypeOfWP",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 83,
   "status": "EXACT"
  },
  "004d47d0": {
   "name": "fn_p_stPersoCapabilityFunction",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 78,
+  "status": "EXACT"
+ },
+ "004d4820": {
+  "name": "fn_p_stCapabilityFunction",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 44,
+  "status": "EXACT"
+ },
+ "004d4850": {
+  "name": "fn_p_stGetScrollSpeed",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 149,
+  "status": "EXACT"
+ },
+ "004d48f0": {
+  "name": "fn_p_stMTGetScrollSpeed",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 132,
+  "status": "EXACT"
+ },
+ "004d4980": {
+  "name": "fn_p_stGetNbFrame",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 102,
   "status": "EXACT"
  },
  "004d4c80": {
   "name": "fn_p_stGetNbActivePerso",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 52,
   "status": "EXACT"
  },
  "004d4d50": {
   "name": "fn_p_stTractionFactorFunction",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 89,
+  "status": "EXACT"
+ },
+ "004d4db0": {
+  "name": "fn_p_stGetZDxCenter",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 172,
   "status": "EXACT"
  },
  "004d4e60": {
   "name": "fn_vInternGetZDxCenter",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 544,
   "status": "EXACT"
  },
  "004d5080": {
   "name": "fn_vGetZoneCenter",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 215,
+  "status": "EXACT"
+ },
+ "004d5370": {
+  "name": "fn_p_stDotProduct",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 97,
+  "status": "EXACT"
+ },
+ "004d5cd0": {
+  "name": "fn_p_stSAV2_DoVarsNeedToBeSet",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 45,
+  "status": "EXACT"
+ },
+ "004d5d00": {
+  "name": "fn_p_stTextComparison",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 87,
+  "status": "EXACT"
+ },
+ "004d5d60": {
+  "name": "fn_p_stEmptyText",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 31,
   "status": "EXACT"
  },
  "004d5d80": {
   "name": "fn_p_stGetDTFunction",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 45,
+  "status": "EXACT"
+ },
+ "004d6370": {
+  "name": "fn_p_stCollideCommunicationFunc",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 488,
   "status": "EXACT"
  },
  "004d6ba0": {
@@ -16811,22 +17177,46 @@
   "len": 58,
   "status": "EXACT"
  },
+ "004d71a0": {
+  "name": "fn_p_stGetLastCollisionActor",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 150,
+  "status": "EXACT"
+ },
  "004d7910": {
   "name": "fn_p_stComputeRebondVector",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 309,
   "status": "EXACT"
  },
  "004d8370": {
   "name": "fn_p_GetCollidedSPO",
-  "src": "Rayman3.exe/src/AI/Functio1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 179,
+  "status": "EXACT"
+ },
+ "004d8430": {
+  "name": "fn_p_GetHierarchyLink",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 159,
   "status": "EXACT"
  },
  "004d85e0": {
   "name": "fn_p_GetComputationFrequency",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 200,
+  "status": "EXACT"
+ },
+ "004d86b0": {
+  "name": "fn_p_GetCustomValuesFunc",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 240,
+  "status": "EXACT"
+ },
+ "004d8c20": {
+  "name": "fn_p_stGetButtonName",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 59,
   "status": "EXACT"
  },
  "004d8c60": {
@@ -16835,21 +17225,51 @@
   "len": 22,
   "status": "EXACT"
  },
- "004d8ca0": {
-  "name": "FUN_004d8ca0",
-  "src": "Rayman3.exe/src/AI/Functio1.c",
+ "004d8c80": {
+  "name": "fn_p_stGetCurrentLanguageId",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "004d8ca0": {
+  "name": "fn_p_stGetNbLanguages",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "004d8cc0": {
+  "name": "fn_p_stGetLanguageText",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 57,
+  "status": "EXACT"
+ },
+ "004d8d00": {
+  "name": "fn_p_stTextToInt",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "004d8e30": {
+  "name": "fn_p_stGetVideoOptions",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 22,
   "status": "EXACT"
  },
  "004d8e50": {
   "name": "fn_p_stGetMSSoundValues",
-  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 136,
+  "status": "EXACT"
+ },
+ "004d8ee0": {
+  "name": "fn_p_stGetStdGameLimit",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 157,
   "status": "EXACT"
  },
  "004d8f80": {
   "name": "fn_p_stGetCurrentFrame",
-  "src": "Rayman3.exe/src/AI/Functio1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 127,
   "status": "EXACT"
  },
@@ -16867,13 +17287,13 @@
  },
  "004d9260": {
   "name": "fn_p_stComputeXor",
-  "src": "Rayman3.exe/src/AI/Functio1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 220,
   "status": "EXACT"
  },
  "004d9340": {
   "name": "fn_p_stComputeNot",
-  "src": "Rayman3.exe/src/AI/Functio1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 46,
   "status": "EXACT"
  },
@@ -17211,6 +17631,30 @@
   "name": "fn_vInitDistanceWaypoint",
   "src": "Rayman3.exe/src/AI/AIGame/ActMain.c",
   "len": 21,
+  "status": "EXACT"
+ },
+ "004de620": {
+  "name": "fn_vSetDistanceActMin",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004de630": {
+  "name": "fn_vSetDistanceActMax",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "004de640": {
+  "name": "fn_xGetDistanceWaypointMin",
+  "src": "Rayman3.exe/src/AI/AIBase/WPWayPt.c",
+  "len": 7,
+  "status": "EXACT"
+ },
+ "004de650": {
+  "name": "fn_xGetDistanceWaypointMax",
+  "src": "Rayman3.exe/src/AI/AIBase/WPWayPt.c",
+  "len": 7,
   "status": "EXACT"
  },
  "004de6a0": {
@@ -19319,33 +19763,87 @@
   "len": 116,
   "status": "EXACT"
  },
+ "004f7ac0": {
+  "name": "fn_p_stCheckAnimEnd",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 180,
+  "status": "EXACT"
+ },
+ "004f7b80": {
+  "name": "fn_p_stCheckAnimSmooth",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 83,
+  "status": "EXACT"
+ },
+ "004f7be0": {
+  "name": "fn_p_stHierarchySon",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 167,
+  "status": "EXACT"
+ },
+ "004f7e10": {
+  "name": "fn_p_stIsPersoActive",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 90,
+  "status": "EXACT"
+ },
  "004f7e70": {
   "name": "fn_p_stIsCollisionFlag",
-  "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
   "len": 208,
   "status": "EXACT"
  },
  "004f8000": {
   "name": "fn_p_stAJoypadIsConnected",
-  "src": "Rayman3.exe/src/AI/Cond1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
   "len": 52,
+  "status": "EXACT"
+ },
+ "004f8040": {
+  "name": "fn_p_stAKeyJustPressed",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "004f8060": {
+  "name": "fn_p_stAButtonPadJustPressed",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "004f8080": {
+  "name": "fn_p_stDemoCondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "004f80a0": {
+  "name": "fn_p_stTooFarCondition",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 120,
   "status": "EXACT"
  },
  "004f8200": {
   "name": "fn_p_stCheckCustomBitSubAnim",
-  "src": "Rayman3.exe/src/AI/Cond1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
   "len": 134,
+  "status": "EXACT"
+ },
+ "004f8290": {
+  "name": "fn_p_stLoadInProgress",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 21,
   "status": "EXACT"
  },
  "004f82b0": {
   "name": "fn_p_stCheckSAV2LastError",
-  "src": "Rayman3.exe/src/AI/Cond1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
   "len": 45,
   "status": "EXACT"
  },
  "004f82e0": {
   "name": "fn_p_stCheckMCStatus",
-  "src": "Rayman3.exe/src/AI/Cond1.c",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
   "len": 60,
   "status": "EXACT"
  },

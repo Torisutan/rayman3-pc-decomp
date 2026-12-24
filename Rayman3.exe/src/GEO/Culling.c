@@ -26,13 +26,6 @@ static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneLeft;
 
 #define M_Max(a, b) (((a) > (b)) ? (a) : (b))
 
-__inline unsigned char MAT_M_bTransformHasScale(struct MAT_tdstTransformation_* _hTransform)
-{
-    return _hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom
-        || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom
-        || _hTransform->eType == MAT_eTransform_ComplexRotationScale;
-}
-
 void FUN_004fb4a0(void)
 {
     GLI_xCreateMaterial(&DAT_0083bf04);

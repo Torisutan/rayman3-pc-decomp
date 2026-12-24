@@ -32,23 +32,6 @@
 typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
 
-struct AI_tdstBatchOrder_ {
-    struct {
-        struct HIE_tdstSuperObject_* hPersoToMove;
-        struct HIE_tdstSuperObject_* hRefPerso;
-        unsigned char ucRefChannel;
-        struct MTH3D_tdstVector_ stShift;
-    } SetPersoAtModPos;
-    struct {
-        struct HIE_tdstSuperObject_* hPerso;
-        struct MTH3D_tdstVector_ stImposedAxis;
-        struct MTH3D_tdstVector_ stProposedAxis;
-        unsigned short uwMode;
-        unsigned char bGlobalVectors;
-    } SetPersoOrientation;
-    unsigned char ucBatchOrderType;
-};
-
 struct _stMenuPause {
     int pauseEnabled;
     int lIAmInTheInventory;
@@ -76,10 +59,6 @@ struct _stMenuPause {
     int pszDemoString;
     char szDemoStringToDraw[256];
 };
-
-static unsigned short AI_gs_uwNbrBatchOrder;
-
-static struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 struct _stMenuPause myMenuPause;
 
@@ -961,127 +940,6 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
         }
     }
 
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_ *__cdecl fn_p_stResetLastCollisionActor(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
-{
-    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
-    struct DNM_stReport       *p_stReport;
-
-    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-
-    switch (eProcedureId)
-    {
-    case eProc_ResetLastCollisionActor:
-        if (M_GetMSHandle(hNewSuperObjPerso,StandardGame) != NULL)
-            fn_vSuperObjectSetLastCollidedCharacter(hNewSuperObjPerso, NULL);
-        break;
-    case eProc_ClearCollisionReport:
-        p_stReport = fn_pstGetDNMReport(hNewSuperObjPerso);
-        if (p_stReport != NULL)
-            DNM_M_ulReportSetSurfaceState(p_stReport, C_WOT_ulNoObstacle);
-        break;
-    default:
-        break;
-    }
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_ *__cdecl fn_p_stFreezeAnim(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
-{
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
-    enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
-
-    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
-
-    switch (eProcId)
-    {
-
-    case eProc_FreezeAnim:
-        ANI_fn_vFreeze(hNewSuperObjPerso);
-        return p_stTree;
-
-    case eProc_UnFreezeAnim:
-        ANI_fn_vUnFreeze(hNewSuperObjPerso);
-        return p_stTree;
-    default:
-        break;
-    }
-    M_AIFatalError(E_uwAIFatalNotValidFunction);
-    return p_stTree;
-}
-
-int fni_CompareIntegerLess(const void *_pv_Elem1, const void *_pv_Elem2)
-{
-    long *p_lElement1 = (long *)_pv_Elem1;
-    long *p_lElement2 = (long *)_pv_Elem2;
-
-    return (*p_lElement2 < *p_lElement1) ? -1 : (*p_lElement2 == *p_lElement1) ? 0 : 1;
-}
-
-int fni_CompareIntegerGreater(const void *_pv_Elem1, const void *_pv_Elem2)
-{
-    long *p_lElement1 = (long *)_pv_Elem1;
-    long *p_lElement2 = (long *)_pv_Elem2;
-
-    return (*p_lElement2 > *p_lElement1) ? -1 : (*p_lElement2 == *p_lElement1) ? 0 : 1;
-}
-
-int fni_CompareFloatGreater(const void *_pv_Elem1, const void *_pv_Elem2)
-{
-    MTH_tdxReal *p_xElement1 = (MTH_tdxReal *)_pv_Elem1;
-    MTH_tdxReal *p_xElement2 = (MTH_tdxReal *)_pv_Elem2;
-
-    return (MTH_M_bGreater(*p_xElement2, *p_xElement1)) ? -1 : (MTH_M_bEqual(*p_xElement2, *p_xElement1)) ? 0 : 1;
-}
-
-int fni_CompareFloatLess(const void *_pv_Elem1, const void *_pv_Elem2)
-{
-    MTH_tdxReal *p_xElement1 = (MTH_tdxReal *)_pv_Elem1;
-    MTH_tdxReal *p_xElement2 = (MTH_tdxReal *)_pv_Elem2;
-
-    return (MTH_M_bLess(*p_xElement2, *p_xElement1)) ? -1 : (MTH_M_bEqual(*p_xElement2, *p_xElement1)) ? 0 : 1;
-}
-
-struct tdstNodeInterpret_ *__cdecl fn_p_stActiveJoystickAnal(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
-{
-    enum tdeProcedureId_ eProcId = M_eProcedureIdInterpret(p_stTree-1);
-    (void)p_SuperObjPerso;
-
-    switch (eProcId)
-    {
-
-    case eProc_ActiveJoystickAnal:
-        IPT_fn_vDesactiveJoystickAndPadControl();
-        IPT_fn_vActiveJoystickControl();
-        return p_stTree;
-
-    case eProc_UnActiveJoystickAnal:
-        IPT_fn_vDesactiveJoystickAndPadControl();
-        return p_stTree;
-    default:
-        break;
-    }
-
-    M_AIFatalError(E_uwAIFatalNotValidFunction);
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_ *__cdecl fn_p_stSaveSinusEffectContext(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
-{
-    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    (void)p_SuperObjPerso;
-
-    if (eProcedureId == eProc_SaveSinusContext)
-        GLI_vSaveSinusContext();
-    else
-        GLI_vRestoreSinusContext();
     return p_stTree;
 }
 

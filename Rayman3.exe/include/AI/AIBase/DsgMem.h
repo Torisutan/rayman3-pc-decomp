@@ -27,6 +27,9 @@ struct tdstDsgVar_ {
     unsigned char ucNbDsgVar;
 };
 
+#define DSG_VAR_INFO_FIELD(mind, id, field, type) \
+    (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))
+
 unsigned char fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex, struct AI_tdstMind_* p_stPerso, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucGetDsgVar0To255(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucGetDsgVar0To65535(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam);

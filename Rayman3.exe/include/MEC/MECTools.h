@@ -182,6 +182,8 @@ __inline float MTH_xAbs(float xValue)
 
 __inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
+__inline float MTH_xSqr2(float _x, float _y) { float _r; _r = _x * _x + _y * _y; return _r; }
+
 __inline float MTH_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2) { float _r; _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2; return _r; }
 
 __inline unsigned char MEC_fn_bMaterialHasType(struct GMT_tdstGameMaterial_* hMaterial, unsigned short uwType)
@@ -189,8 +191,6 @@ __inline unsigned char MEC_fn_bMaterialHasType(struct GMT_tdstGameMaterial_* hMa
     struct GMT_tdstCollideMaterial_* hCollideMaterial = hMaterial->hCollideMaterial;
     return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & uwType) == uwType);
 }
-
-__inline float MTH_xSqr2(float _x, float _y) { float _r; _r = _x * _x + _y * _y; return _r; }
 
 __inline unsigned char MEC_fn_bIsEntity7or8(short xEntity)
 {

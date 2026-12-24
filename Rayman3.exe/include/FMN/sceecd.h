@@ -29,6 +29,6 @@ extern int sceCdGetError(void);
 extern int sceCdSync(int mode);
 void CD_SetCallBack(void* FunctionPointer);
 int ReadDirInCache(struct stFile_* pLevel);
-int SearchSectorCache();
+int SearchSectorCache(unsigned long sectornumber, char* pBuffer);
 
 #endif

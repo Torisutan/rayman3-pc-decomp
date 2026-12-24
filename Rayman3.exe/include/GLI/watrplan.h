@@ -5,6 +5,9 @@ struct MTH3D_tdstVector_;
 
 extern char g_cSinusEffectState;
 
+void GLI_vRestoreSinusContext(void);
+void GLI_vSaveSinusContext(void);
+void GLI_vSetSinEffetBase(float);
 char GLI_fn_SinusEffect_vGetFlag(void);
 void GLI_fn_SinusEffect_vSetAmplitude(struct MTH3D_tdstVector_* _p_stAmpVector);
 void GLI_fn_SinusEffect_vSetFlag(char _cFlag);

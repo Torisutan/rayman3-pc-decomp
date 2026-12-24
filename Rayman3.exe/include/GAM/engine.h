@@ -10,7 +10,6 @@ extern int p_fn_vDisplayAll;
 extern int p_fn_vEngine;
 extern int p_fn_vReadInput;
 
-void AI_vBatchProccessOrder(void);
 void DEMO_fn_vCloseFirstInit(void);
 void ENG_vClearCop0Register24(void);
 void GAM_fn_vLoadTextures(void);

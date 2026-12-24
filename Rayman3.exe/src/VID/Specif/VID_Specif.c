@@ -5,9 +5,6 @@
 #include "GAM.h"
 #include "RM3.h"
 
-void FUN_00441e70(void);
-
-void FUN_00441e70(void);
 struct tdstVideoQuality_
 {
 	unsigned char ucBPP;
@@ -36,6 +33,8 @@ struct BINK_
 	unsigned long Frames;
 	unsigned long FrameNum;
 };
+
+void VIDSPE_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality);
 
 void FUN_00441e70(void)
 {

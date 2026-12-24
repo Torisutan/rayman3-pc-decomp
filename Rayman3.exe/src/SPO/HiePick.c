@@ -16,7 +16,6 @@
 float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
-unsigned char fn_bDetectIntersectSegmentWithBoundingSphere(struct MAT_tdstTransformation_ *_p_stCurrentMatrix, struct MTH3D_tdstVector_ *_p_stVertexA, struct MTH3D_tdstVector_ *_p_stVectAB, void *_hBoundingSphere);
 __inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_* hSuperObj);
 
 #define MTH3D_M_vNormalizeVector(p_stVector) \
@@ -25,6 +24,8 @@ __inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(stru
         if (xNorm != 0.0f) \
             MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector); \
     }
+
+short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, short* p_xNbPickInfo);
 
 __inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_* hSuperObj)
 {

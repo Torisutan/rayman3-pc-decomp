@@ -28,8 +28,6 @@ typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
 	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
 }
 typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
-char CAM_fn_cCameraCantGo ( struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stSourcePos, struct MTH3D_tdstVector_ *_p_stTargetPos );
-char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_* _hFirstSector, struct HIE_tdstSuperObject_* _hTestSector);
 
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \

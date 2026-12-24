@@ -14,6 +14,8 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 #define MTH3D_M_xNormVector( VectA )                                            \
                         MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
@@ -72,34 +74,29 @@ unsigned char fn_ucGetFieldPrevComportReflex(struct HIE_tdstSuperObject_* hSuper
     return 1;
 }
 
-static __inline float fn_x3dDataGetShadowScaleXFromSO(struct HIE_tdstSuperObject_* _hSO)
-{
-    return _hSO->hLinkedObject.p_stCharacter->h_3dData->xShadowScaleX;
-}
-
 unsigned char fn_ucGetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleXFromSO(hSuperObjPerso);
+    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleX(M_GetMSHandle(hSuperObjPerso,3dData));
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
 unsigned char fn_ucSetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    fn_v3dDataSetShadowScaleXInSO(hSuperObjPerso, p_stGetSetParam->uDummy.uParam.xValue);
+    fn_v3dDataSetShadowScaleX(M_GetMSHandle(hSuperObjPerso,3dData), p_stGetSetParam->uDummy.uParam.xValue);
     return 1;
 }
 
 unsigned char fn_ucGetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleYFromSO(hSuperObjPerso);
+    p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleY(M_GetMSHandle(hSuperObjPerso,3dData));
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
 unsigned char fn_ucSetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    fn_v3dDataSetShadowScaleYInSO(hSuperObjPerso, p_stGetSetParam->uDummy.uParam.xValue);
+    fn_v3dDataSetShadowScaleY(M_GetMSHandle(hSuperObjPerso,3dData), p_stGetSetParam->uDummy.uParam.xValue);
     return 1;
 }
 

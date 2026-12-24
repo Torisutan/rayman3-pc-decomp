@@ -15,6 +15,7 @@ struct tdstGameOptions_ {
 
 extern struct tdstGameOptions_ g_stGameOptions;
 
+void fn_vChangeDetailsValue(unsigned int);
 void fn_vValidateAllOption(void);
 
 #endif

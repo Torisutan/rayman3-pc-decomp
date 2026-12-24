@@ -78,6 +78,7 @@
 #include "GAM/ia_dnm.h"
 #include "GAM/locale/FonPub.h"
 #include "GAM/locale/fontext.h"
+#include "GAM/specif/GameDisp.h"
 #include "GAM/specif/PC/DspFix.h"
 #include "GAM/specif/PC/SubMapPs.h"
 
@@ -86,7 +87,6 @@
 
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
-struct WP_tdstWayPoint_;
 struct tdstEvent_;
 struct tdstNodeMainCharacter_;
 
@@ -215,9 +215,6 @@ extern unsigned char g_ucEngineState;
 
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
-unsigned char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex);
-void GAM_fn_vWriteStringInUbiIniFile(void);
 void MAT_vApplyOnVertexOnVU0(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
-void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct MAT_tdstTransformation_* p_Transformation);
 
 #endif

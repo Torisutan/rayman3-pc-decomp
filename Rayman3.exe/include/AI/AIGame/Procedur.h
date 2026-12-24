@@ -49,11 +49,11 @@ struct _tdstCheapCharacterList {
 
 extern int iNumLoop;
 extern unsigned int g_ulOverRideRayTraceSpoMask;
+extern signed char INO_aJoyUsedByAI[16];
 extern int GLI_g_PerformAutosaveAfterVideo;
 extern int GlobalLoopCpt[50];
 extern int GlobalLoopInit[50];
 extern int GlobalLoopTree[50];
-extern signed char INO_aJoyUsedByAI[16];
 extern unsigned char g_DoAutoSaveWhenChangeMap;
 extern int g_GameHasNotStartedTheFirstBootCheck;
 extern int g_PauseStringNumber;

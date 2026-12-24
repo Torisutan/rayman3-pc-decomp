@@ -1,0 +1,919 @@
+#include <stddef.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "AI.h"
+#include "MTH.h"
+#include "MAT.h"
+#include "COL.h"
+#include "FMN.h"
+#include "GAM.h"
+#include "GEO.h"
+#include "IPT.h"
+#include "MEC.h"
+#include "GLI/Specif/light_st.h"
+#include "GLI/Specif/mater_st.h"
+#include "SCT.h"
+#include "GLI.h"
+#include "SPO.h"
+#include "SVG.h"
+#include "ago.h"
+#include "AI/AIBase/AIMacros.h"
+#include "DataRay2.h"
+#include "AI/AIGame/Specif/AITools.h"
+#include "LDR/Specif/u_script.h"
+#include "LDR/Specif/u_string.h"
+
+struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+
+__inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
+{
+    float _xResult;
+    _xResult = _xA * _xB - _xC * _xD;
+    return _xResult;
+}
+
+__inline float AI_xSqr2(float _xA, float _xB)
+{
+    float _xResult;
+    _xResult = _xA * _xA + _xB * _xB;
+    return _xResult;
+}
+
+__inline float AI_xNorm3(float _xX, float _xY, float _xZ)
+{
+    float _xResult;
+    MTH_SQR3_TO(_xResult, _xX, _xY, _xZ);
+    MTH_SQRT_TO(_xResult, _xResult);
+    return _xResult;
+}
+
+__inline float AI_xDot3(float _xAX, float _xBX, float _xAY, float _xBY, float _xAZ, float _xBZ)
+{
+    float _xResult;
+    _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
+    return _xResult;
+}
+
+struct tdstNodeInterpret_* fn_p_stTextIntegerParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int l_ValInt;
+    int l_NumInt;
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    l_NumInt = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    l_ValInt = stParam.uDummy.uParam.lValue;
+    if (l_NumInt >= 10)
+        l_NumInt = 9;
+    TEXT_gai_IntParameters[l_NumInt] = l_ValInt;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stTextRealParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    float x_ValInt;
+    int l_NumInt;
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    l_NumInt = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    x_ValInt = stParam.uDummy.uParam.xValue;
+    if (l_NumInt >= 10)
+        l_NumInt = 9;
+    TEXT_gaf_FloatParameters[l_NumInt] = x_ValInt;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCode4MagicPointsProcedures(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    unsigned char iMagicPoints;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    iMagicPoints = (unsigned char)stParam.uDummy.uParam.ulValue;
+    switch (eProcedureId) {
+    case eProc_FixePointsDeMagie:
+    case eProc_InitPointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray = iMagicPoints;
+        return p_stTree;
+    case eProc_FixePointsDeMagieMax:
+    case eProc_InitPointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray = iMagicPoints;
+        return p_stTree;
+    case eProc_AjoutePointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray += iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray > stExtendDatas4Ray.iMagicPointsMax4Ray)
+            stExtendDatas4Ray.iMagicPoints4Ray = stExtendDatas4Ray.iMagicPointsMax4Ray;
+        return p_stTree;
+    case eProc_EnlevePointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray < 0)
+            stExtendDatas4Ray.iMagicPoints4Ray = 0;
+        return p_stTree;
+    case eProc_AjoutePointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray += iMagicPoints;
+        return p_stTree;
+    case eProc_EnlevePointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPointsMax4Ray < 0)
+            stExtendDatas4Ray.iMagicPointsMax4Ray = 0;
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetLocalLight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstMSLight_* hMSLight;
+    struct HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+    unsigned char bLocalLight;
+    unsigned char bOnlyLocalLight;
+    struct HIE_tdstSuperObject_* hSector;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    if (eProcedureId == eProc_FixeLumierePersoLocal) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        bLocalLight = (unsigned char)stParam.uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        bOnlyLocalLight = (unsigned char)stParam.uDummy.uParam.lValue;
+        hMSLight = p_SuperObjPersoTreated->hLinkedObject.p_stCharacter->h_MSLight;
+        if (!hMSLight)
+            return p_stTree;
+        if (bLocalLight) {
+            SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+            if (bOnlyLocalLight)
+                p_SuperObjPersoTreated->ulFlags |= 0x20000;
+            else
+                p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+            fn_vMSLightSetLocalLight(hMSLight, 1);
+            fn_vMSLightSetOnlyLocalLight(hMSLight, bOnlyLocalLight);
+        } else {
+        hSector = GAM_fn_hGetCurrentSector(p_SuperObjPersoTreated);
+        if (bOnlyLocalLight)
+            p_SuperObjPersoTreated->ulFlags |= 0x20000;
+        else
+            p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+        if (hSector) {
+            SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
+            SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
+        }
+        fn_vMSLightSetLocalLight(hMSLight, 0);
+        fn_vMSLightSetOnlyLocalLight(hMSLight, bOnlyLocalLight);
+        }
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetLocalLightOnOff(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    unsigned char bOnOff;
+    struct HIE_tdstSuperObject_* p_SuperObjPersoTreated;
+    struct tdstMSLight_* hMSLight;
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    if (eProcedureId == eProc_FixeLumierePersoOnOff) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        bOnOff = (unsigned char)stParam.uDummy.uParam.lValue;
+        hMSLight = p_SuperObjPersoTreated->hLinkedObject.p_stCharacter->h_MSLight;
+        if (!hMSLight)
+            return p_stTree;
+        fn_vMSLightSetOnOff(hMSLight, bOnOff);
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCapabilityProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    unsigned int ubf32Capabilities;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstEngineObject_* hCharacter;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ubf32Capabilities = stParam.uDummy.uParam.ulValue;
+    switch (eProcedureId) {
+    case eProc_SetCapabilities:
+        fn_vSetCapabilities(hCharacter, ubf32Capabilities);
+        return p_stTree;
+    case eProc_AddCapabilities:
+        fn_vAddCapabilities(hCharacter, ubf32Capabilities);
+        return p_stTree;
+    case eProc_SubCapabilities:
+        fn_vSubCapabilities(hCharacter, ubf32Capabilities);
+        return p_stTree;
+    case eProc_ChangeCapabilities:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        fn_vChangeCapabilities(hCharacter, ubf32Capabilities, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stReinitGraphProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    WPG_fn_vReinitGraph(stParam.uDummy.uParam.hGraph);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stRLIProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstMSLight_* hMSLight;
+    struct tdstGetSetParam_ stParam;
+    int lIndex1;
+    int lIndex2;
+    int lNbRLI;
+    int lPercent;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    lIndex1 = -1;
+    lIndex2 = lIndex1;
+    lNbRLI = lIndex1;
+    lPercent = lIndex1;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hMSLight = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_MSLight;
+    switch (eProcedureId) {
+    case eProc_NoRLI:
+        lNbRLI = 0;
+        lIndex1 = 0;
+        lIndex2 = 0;
+        lPercent = 0;
+        break;
+    case eProc_FixeRLI:
+        lNbRLI = 1;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lIndex1 = stParam.uDummy.uParam.lValue;
+        lIndex2 = 0;
+        lPercent = 0;
+        break;
+    case eProc_BlendRLI:
+        lNbRLI = 2;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lIndex1 = stParam.uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lIndex2 = stParam.uDummy.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lPercent = stParam.uDummy.uParam.lValue;
+        break;
+    }
+    fn_vMSLightSetRLIParameter(hMSLight, lNbRLI, lIndex1, lIndex2, lPercent);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetRadiusWP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam1;
+    struct tdstGetSetParam_ stParam2;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    WP_fnv_WayPoint_SetRadius(stParam1.uDummy.uParam.m_hWayPoint, stParam2.uDummy.uParam.xValue);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stACTSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceActMin(stParam.uDummy.uParam.xValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceActMax(stParam.uDummy.uParam.xValue);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stWPSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceWaypointMin(stParam.uDummy.uParam.xValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceWaypointMax(stParam.uDummy.uParam.xValue);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMiscProcOnTypeOfWP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    int lTypeOfWP;
+    struct WP_tdstGraph_* hGraph;
+    struct WP_tdstWayPoint_* hWayPoint;
+    struct WP_tdstGraphNode_* param0;
+    struct WP_tdstGraphNode_* hTheNode;
+    int lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hGraph = stParam.uDummy.uParam.hGraph;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hWayPoint = stParam.uDummy.uParam.m_hWayPoint;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lTypeOfWP = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValue = stParam.uDummy.uParam.ucValue;
+
+    hTheNode = NULL;
+    for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0 != NULL; param0 = param0->hNextBrotherDyn)
+    {
+        if (param0->m_hWayPoint == hWayPoint)
+        {
+            hTheNode = param0;
+            break;
+        }
+    }
+    if (lValue == 2)
+    {
+        for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0 != NULL; param0 = param0->hNextBrotherDyn)
+            param0->m_lTypeOfWP &= ~lTypeOfWP;
+    }
+    if (lValue == 3)
+    {
+        for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0 != NULL; param0 = param0->hNextBrotherDyn)
+            param0->m_lTypeOfWP = 0;
+    }
+    if (hTheNode == NULL)
+        return p_stTree;
+    switch (lValue)
+    {
+        case 0:
+        case 2:
+            hTheNode->m_lTypeOfWP |= lTypeOfWP;
+            break;
+        case 1:
+        case 3:
+            hTheNode->m_lTypeOfWP = lTypeOfWP;
+            break;
+        case 4:
+            hTheNode->m_lTypeOfWP &= ~lTypeOfWP;
+            break;
+        case 5:
+            hTheNode->m_lTypeOfWP = 0;
+            break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stTractionFactorProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucTractionFactor;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstEngineObject_* hCharacter;
+    enum tdeProcedureId_ eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    if (!hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject)
+    {
+    }
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucTractionFactor = (unsigned char)stParam.uDummy.uParam.ulValue;
+    switch (eProcedureId) {
+    case eProc_SetTractionFactor:
+        hCharacter->h_StandardGame->ucTractionFactor = ucTractionFactor;
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stFreezeAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcId;
+    eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eProcId) {
+    case eProc_FreezeAnim:
+        ANI_fn_vFreeze(hNewSuperObjPerso);
+        return p_stTree;
+    case eProc_UnFreezeAnim:
+        ANI_fn_vUnFreeze(hNewSuperObjPerso);
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_* fn_p_stFixePositionFade(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    int lX;
+    int lY;
+    float xX;
+    float xY;
+    struct MTH3D_tdstVector_ stVertex;
+    struct MTH3D_tdstVector_ stScale;
+    struct HIE_tdstSuperObject_* hSpo;
+    struct tdstGetSetParam_ stParam;
+    struct MAT_tdstTransformation_* hMatrix;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSpo = stParam.uDummy.uParam.hSuperObject;
+
+    HIE_fn_SO_vSetSuperimposedFlag(stParam.uDummy.uParam.hSuperObject);
+    fn_vRemoveObjectInSectorList(hSpo);
+    hMatrix = hSpo->hLocalMatrix;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lX = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lY = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xX = (float)lX / 100.0f;
+    xY = (float)lY / 100.0f;
+    GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[0], &stVertex, xX, xY, (float)stParam.uDummy.uParam.lValue / 1000.0f);
+    if (hMatrix->eType == MAT_eTransform_Identity)
+        hMatrix->eType = MAT_eTransform_Translation;
+
+    MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
+    hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    xX = (float)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth / 640.0f;
+    stScale.xX = xX;
+    stScale.xY = 1.0f;
+    stScale.xZ = xX;
+    MAT_fn_vScale(hMatrix, &stScale);
+    return p_stTree;
+}
+
+int fni_CompareIntegerLess(void* _pv_Elem1, void* _pv_Elem2)
+{
+    return *(int*)_pv_Elem2 < *(int*)_pv_Elem1 ? -1 : (*(int*)_pv_Elem2 == *(int*)_pv_Elem1 ? 0 : 1);
+}
+
+int fni_CompareIntegerGreater(void* _pv_Elem1, void* _pv_Elem2)
+{
+    return *(int*)_pv_Elem2 > *(int*)_pv_Elem1 ? -1 : (*(int*)_pv_Elem2 == *(int*)_pv_Elem1 ? 0 : 1);
+}
+
+int fni_CompareFloatGreater(void* _pv_Elem1, void* _pv_Elem2)
+{
+    return *(float*)_pv_Elem2 > *(float*)_pv_Elem1 ? -1 : (*(float*)_pv_Elem2 == *(float*)_pv_Elem1 ? 0 : 1);
+}
+
+int fni_CompareFloatLess(void* _pv_Elem1, void* _pv_Elem2)
+{
+    return *(float*)_pv_Elem2 < *(float*)_pv_Elem1 ? -1 : (*(float*)_pv_Elem2 == *(float*)_pv_Elem1 ? 0 : 1);
+}
+
+struct tdstNodeInterpret_* fn_p_stSortArray(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    struct tdstArray_* p_stArray;
+    int lNbElements;
+    int lType;
+    struct tdstDsgMem_* p_stDsgMem;
+    int (*p_fnCompare)(void*, void*);
+    p_stDsgMem = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem;
+    p_stArray = (struct tdstArray_*)((char*)p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stParam);
+    lNbElements = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lType = stParam.uDummy.uParam.lValue;
+    if (lNbElements > p_stArray->ucMaxSize)
+        lNbElements = p_stArray->ucMaxSize;
+    switch (p_stArray->eType) {
+    case 5:
+        if (lType)
+            p_fnCompare = fni_CompareIntegerGreater;
+        else
+            p_fnCompare = fni_CompareIntegerLess;
+        break;
+    case 7:
+        if (lType)
+            p_fnCompare = fni_CompareFloatGreater;
+        else
+            p_fnCompare = fni_CompareFloatLess;
+        break;
+    default:
+        return p_stTree;
+    }
+    qsort(p_stArray->d_ArrayElement, lNbElements, sizeof(union tduGetSetParamForNode_), p_fnCompare);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stActiveJoystickAnal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcId;
+    eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    switch (eProcId) {
+    case eProc_ActiveJoystickAnal:
+        IPT_fn_vDesactiveJoystickAndPadControl();
+        IPT_fn_vActiveJoystickControl();
+        break;
+    case eProc_UnActiveJoystickAnal:
+        IPT_fn_vDesactiveJoystickAndPadControl();
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetZDxSize(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    int lZoneNumber;
+    float xRadius;
+    struct COL_tdstCollideObject_* hGeoObj;
+    enum tdeProcedureId_ eProcedureId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lZoneNumber = M_GetSetParam_lValue(&stParam);
+    switch (eProcedureId) {
+    case eProc_SetZDMSizeSphere:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        break;
+    case eProc_SetZDDSizeCone:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        break;
+    default:
+        M_AIFatalError(E_uwAIFatalNotValidProcedure);
+        return p_stTree;
+    }
+    if (hGeoObj) {
+        switch (eProcedureId) {
+        case eProc_SetZDMSizeSphere:
+            if (*hGeoObj->d_xListOfElementsTypes == 7) {
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                xRadius = M_GetSetParam_xValue(&stParam);
+                COL_vSetRadiusOfIndexedSphere(hGeoObj, 0, 0, xRadius);
+            }
+            return p_stTree;
+        case eProc_SetZDDSizeCone:
+            M_AIFatalError(E_uwAIFatalNotValidFunction);
+            return p_stTree;
+        default:
+            break;
+        }
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stPlayAutoDemo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    char* p_cMapName;
+    char* p_cDemoName;
+    char* p_cNextMapName;
+    p_cDemoName = p_cMapName = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    DEMO_fn_vSetTestInputDuringDemo((unsigned char)stParam.uDummy.uParam.ulValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_cNextMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+    if (*p_cNextMapName == '*') {
+        DEMO_fn_vSetMapToLoadWhenDemoFinished(fn_p_szGetLevelName());
+    } else {
+        DEMO_fn_vSetMapToLoadWhenDemoFinished(p_cNextMapName);
+    }
+    GAM_fn_vGetRandomMapAndDemoName(&p_cMapName, &p_cDemoName);
+    if (!p_cMapName)
+        return p_stTree;
+    GAM_fn_vAskToChangeLevel(p_cMapName, 1);
+    DEMO_fn_vAskToLoadDemo(p_cDemoName);
+    DEMO_fn_vPrepareForRead(2);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stPlayDemo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    char szMapName[40];
+    char* szDemoFileName;
+    int bTestInput;
+    char szNextMapName[40];
+    char szDemoCompleteFileName[40];
+    char* p_cDelimiter;
+    char* p_cNextMapName;
+    int lSubMapNumber;
+    char* p_cMapName;
+    int lCurrentSubMapNumber;
+    char szName[40];
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_cMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+    lCurrentSubMapNumber = fn_lGetSubMapNumber();
+    if (*p_cMapName == '*')
+    {
+        strcpy(szMapName, fn_p_szGetLevelName());
+        p_cDelimiter = Strchr(p_cMapName, '$');
+        if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
+            lSubMapNumber = lCurrentSubMapNumber;
+        else
+            lSubMapNumber = (int)atol(p_cDelimiter + 1);
+    }
+    else
+    {
+        strcpy(szMapName, p_cMapName);
+        p_cDelimiter = Strchr(szMapName, '$');
+        if (p_cDelimiter == NULL)
+            lSubMapNumber = 0;
+        else
+        {
+            *p_cDelimiter = 0;
+            if (p_cDelimiter[1] == '*')
+                lSubMapNumber = lCurrentSubMapNumber;
+            else
+                lSubMapNumber = (int)atol(p_cDelimiter + 1);
+        }
+    }
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    szDemoFileName = fn_szGetStringFromTextOrStringParam(&stParam);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    bTestInput = stParam.uDummy.uParam.ucValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_cNextMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+    if (*p_cNextMapName == '*')
+    {
+        p_cDelimiter = Strchr(p_cNextMapName, '$');
+        if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
+        {
+            if (lCurrentSubMapNumber != 0)
+                sprintf(szNextMapName, "%s$%02d", fn_p_szGetLevelName(), lCurrentSubMapNumber);
+            else
+                strcpy(szNextMapName, fn_p_szGetLevelName());
+        }
+        else
+            sprintf(szNextMapName, "%s%s", fn_p_szGetLevelName(), p_cDelimiter);
+    }
+    else
+    {
+        strcpy(szNextMapName, p_cNextMapName);
+        p_cDelimiter = Strchr(szNextMapName, '$');
+        if ((p_cDelimiter != NULL) && (p_cDelimiter[1] == '*'))
+        {
+            if (lCurrentSubMapNumber != 0)
+                sprintf(p_cDelimiter + 1, "%02d", lCurrentSubMapNumber);
+            else
+                *p_cDelimiter = 0;
+        }
+    }
+    if ((strcasecmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
+    {
+        if (lSubMapNumber != 0)
+            sprintf(szName, "%s$%02d", szMapName, lSubMapNumber);
+        else
+            strcpy(szName, szMapName);
+        GAM_fn_vAskToChangeLevel(szName, 1);
+    }
+    if (lSubMapNumber == 0)
+        sprintf(szDemoCompleteFileName, "Demos\\%s\\%s", szMapName, szDemoFileName);
+    else
+        sprintf(szDemoCompleteFileName, "Demos\\%s\\%02d\\%s", szMapName, lSubMapNumber, szDemoFileName);
+    DEMO_fn_vAllocateMemory();
+    DEMO_fn_vLoadFromFile(szDemoCompleteFileName);
+    DEMO_fn_vSetTestInputDuringDemo(bTestInput);
+    DEMO_fn_vSetMapToLoadWhenDemoFinished(szNextMapName);
+    DEMO_fn_vPrepareForRead(2);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetTooFarLimit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    int lValue;
+    struct tdstGetSetParam_ stParam;
+    struct tdstEngineObject_* hCharacter;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValue = stParam.uDummy.uParam.lValue;
+    if (hCharacter && hCharacter->h_StandardGame)
+        hCharacter->h_StandardGame->ucTooFarLimit = (unsigned char)lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetTransparencyZone(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    int lValueMax;
+    int lValueMin;
+    struct tdstGetSetParam_ stParam;
+    struct tdstEngineObject_* hCharacter;
+    enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValueMin = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValueMax = stParam.uDummy.uParam.lValue;
+    if (hCharacter && hCharacter->h_StandardGame) {
+        hCharacter->h_StandardGame->ucTransparencyZoneMin = (unsigned char)lValueMin;
+        hCharacter->h_StandardGame->ucTransparencyZoneMax = (unsigned char)lValueMax;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stBaseFrequenceForMenu(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    GLI_vSetSinEffetBase(stParam.uDummy.uParam.xValue);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSaveSinusEffectContext(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    if (eProcedureId == eProc_SaveSinusContext) {
+        GLI_vSaveSinusContext();
+    } else {
+        GLI_vRestoreSinusContext();
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SPOParam(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcId;
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hSpo;
+    struct tdstSuperObjectLinks_* hSOL;
+    struct MTH3D_tdstVector_* p_stCoordinatesAfter;
+    eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSpo = stParam.uDummy.uParam.hSuperObject;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stCoordinatesAfter = &stParam.uDummy.uParam.stVectorValue;
+    hSOL = SOL_SearchSOLFromSPO(hSpo);
+    if (!hSOL)
+        return p_stTree;
+    fn_v_TranslateSOL_FromWhere(hSOL, p_stCoordinatesAfter, eProcId);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SOLParam(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcId;
+    struct tdstGetSetParam_ stParam;
+    struct tdstSuperObjectLinks_* hSOL;
+    struct MTH3D_tdstVector_* p_stCoordinatesAfter;
+    eProcId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSOL = stParam.uDummy.uParam.hSOLinks;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stCoordinatesAfter = &stParam.uDummy.uParam.stVectorValue;
+    if (!hSOL)
+        return p_stTree;
+    fn_v_TranslateSOL_FromWhere(hSOL, p_stCoordinatesAfter, eProcId);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetCharacterMaskedForResearch(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct HIE_tdstSuperObject_* hCharacter;
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hCharacter = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
+    fn_vSetCharacterMaskedForResearch(hCharacter);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetOutlineMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hSuperObj;
+    unsigned int ulRed;
+    unsigned int ulGreen;
+    unsigned char bMode;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_SetOutlineMode:
+        fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
+        break;
+    case eProc_SetOutlineModeSPO:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj = stParam.uDummy.uParam.hSuperObject;
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        return p_stTree;
+    }
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    bMode = (unsigned char)stParam.uDummy.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulRed = stParam.uDummy.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulGreen = stParam.uDummy.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    HIE_fn_SO_vSetOutLineMode(hSuperObj, bMode, stParam.uDummy.uParam.ulValue | ((ulRed << 16) | (ulGreen << 8)));
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stPS2SetLanguageProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_SetCurrentLanguage:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetDiscreetSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hSuperObj;
+    struct tdst3dData_* h_3dData;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
+    h_3dData = hSuperObj->hLinkedObject.p_stCharacter->h_3dData;
+    switch (eProcedureId) {
+    case eProc_SetDiscreetSpeed:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        h_3dData->bDiscreetSpeed = (unsigned char)stParam.uDummy.uParam.ulValue;
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCode4InternalLights(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hSuperObj;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
+    switch (eProcedureId) {
+    case eProc_ActivateInternalLight:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj->lIL_Status = (unsigned char)stParam.uDummy.uParam.ulValue;
+        break;
+    case eProc_SetInternalLightParams:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj->stIL_AmbientColor.xX = stParam.uDummy.uParam.stVectorValue.xX;
+        hSuperObj->stIL_AmbientColor.xY = stParam.uDummy.uParam.stVectorValue.xY;
+        hSuperObj->stIL_AmbientColor.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj->stIL_ParallelDirection.xX = stParam.uDummy.uParam.stVectorValue.xX;
+        hSuperObj->stIL_ParallelDirection.xY = stParam.uDummy.uParam.stVectorValue.xY;
+        hSuperObj->stIL_ParallelDirection.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj->stIL_ParallelColor.xX = stParam.uDummy.uParam.stVectorValue.xX;
+        hSuperObj->stIL_ParallelColor.xY = stParam.uDummy.uParam.stVectorValue.xY;
+        hSuperObj->stIL_ParallelColor.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stToggleCinemascope(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_ToggleCinemascopeOn:
+        fn_vToggleCinemascope(1);
+        break;
+    case eProc_ToggleCinemascopeOff:
+        fn_vToggleCinemascope(0);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSetCinemascopeRatio(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    enum tdeProcedureId_ eProcedureId;
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    switch (eProcedureId) {
+    case eProc_SetCinemascopeRatio:
+        fn_vSetCinemascopeRatio(stParam.uDummy.uParam.lValue);
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+    }
+    return p_stTree;
+}

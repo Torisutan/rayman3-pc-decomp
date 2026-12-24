@@ -7,9 +7,9 @@
 
 void* memmove(void*, const void*, size_t);
 int rand(void);
-char* strncat(char*, const char*, size_t);
+char* strcpy(char*, const char*);
+char* strncat(char*, const char*, unsigned int);
 char* strncpy(char*, const char*, size_t);
-extern char* strcpy(char*, const char*);
 int strcmp(const char* s1, const char* s2);
 
 #endif

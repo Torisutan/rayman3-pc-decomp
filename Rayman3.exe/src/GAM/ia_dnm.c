@@ -78,60 +78,6 @@ static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_
     return uwCounter;
 }
 
-void __cdecl fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_ *hCharacter,
-                                                     struct HIE_tdstSuperObject_ *_h_LastCollidedCharacter)
-{
-    struct DNM_stReport   *p_stDynamReport;
-    struct tdstDynam_* h_Dynam;
-    struct DNM_stDynamics *p_stDynamics;
-
-    if ((h_Dynam = M_GetMSHandle(hCharacter,Dynam)) == NULL )
-        return;
-
-    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
-        return;
-
-    p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
-    if (!p_stDynamReport)
-        return;
-
-    DNM_M_p_stObstacleSetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport),_h_LastCollidedCharacter);
-
-    if (!_h_LastCollidedCharacter)
-        DNM_M_ulReportSetSurfaceState (p_stDynamReport, (DNM_M_ulReportGetSurfaceState(p_stDynamReport) & ~C_WOT_ulMobile));
-}
-
-struct HIE_tdstSuperObject_ *fn_hSuperObjectGetLastCollidedCharacter(struct HIE_tdstSuperObject_ *hCharacter) {
-	struct DNM_stReport * p_stDynamReport;
-	struct tdstDynam_* h_Dynam;
-	struct DNM_stDynamics *p_stDynamics;
-	struct HIE_tdstSuperObject_ *p_stObjectCollided;
-
-	if((h_Dynam = M_GetMSHandle(hCharacter,Dynam)) == NULL )
-		return NULL;
-
-	if((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
-		return NULL;
-
-	p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
-	if (!p_stDynamReport)
-		return NULL;
-
-	p_stObjectCollided=DNM_M_p_stObstacleGetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport));
-
-	while (p_stObjectCollided && (HIE_fn_ulGetSuperObjectType(p_stObjectCollided) != HIE_C_ulActor)) {
-
-		p_stObjectCollided = HIE_fn_hGetSuperObjectFather(p_stObjectCollided);
-	}
-
-	if (p_stObjectCollided && !M_GetMSHandle(p_stObjectCollided,StandardGame)) {
-		p_stObjectCollided = NULL;
-		DNM_M_p_stObstacleSetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport),NULL);
-	}
-
-	return p_stObjectCollided;
-}
-
 void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float))
 {
     p_fnDynamicFunction[0] = DNM_p_stDynamicsCameraMechanics;

@@ -4,6 +4,7 @@
 #include "AI/AIGame/EnumProc.h"
 #include "MTH/MTH3d.h"
 
+struct GMT_tdstCollideMaterial_;
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct tdstCineinfo_;
@@ -24,7 +25,6 @@ struct tdstNodeInterpret_;
 #define MTH_SQRT_TO(_result, _value) \
     _result = (float)sqrt((double)(_value));
 
-extern int g_hColMatHit;
 extern struct MTH3D_tdstVector_ vVectorZ;
 extern int bGCubeVersion;
 extern int bMovedCameraX;
@@ -40,6 +40,7 @@ extern int lInputAxisY;
 extern int lInputAxisZ;
 extern float xCameraDelayAlign;
 extern float xMouseSensitivityFactor[4];
+extern struct GMT_tdstCollideMaterial_* g_hColMatHit;
 
 float fabsf(float x);
 unsigned char fn_BackMode(struct CAM_Shooter_* pcs);
