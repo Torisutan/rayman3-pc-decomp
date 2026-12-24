@@ -21,6 +21,10 @@ const CClassInfo &usnd::CWavResData::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+usnd::CWavResData::~CWavResData()
+{
+}
+
 void usnd::CWavResData::FUN_00427e10(unsigned int uiFlag, bool bValue)
 {
     m_ucUnknown3C = (m_ucUnknown3C & ~uiFlag) | (bValue ? uiFlag : 0);

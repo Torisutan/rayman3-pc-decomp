@@ -28,7 +28,7 @@ bool usnd::CTimer::f_bSet(unsigned int uiDelay, unsigned int uiResolution, CNoti
     m_poTarget = po_Target;
     m_bRepeat = bRepeat;
     m_uiDelay = uiDelay;
-    m_uiStartTime = FUN_004143b0();
+    m_uiStartTime = usnd_uiGetTime();
     m_p_stTimer = usnd_uiSetTimer(m_uiDelay, uiResolution, fs_vLowLevelCallBack, this);
     return m_poTarget != 0;
 }
@@ -59,7 +59,7 @@ void usnd::CTimer::f_vPause(void)
     {
         if (!m_bRepeat)
         {
-            unsigned int uiTime = FUN_004143b0() - m_uiStartTime;
+            unsigned int uiTime = usnd_uiGetTime() - m_uiStartTime;
 
             if (uiTime >= m_uiDelay)
                 m_uiDelay = 1;

@@ -6,6 +6,12 @@ usnd::CActorModifiers::CActorModifiers(CActorResObj *po_Actor, float fValue) : m
 {
 }
 
+usnd::CActorModifiers::~CActorModifiers()
+{
+    for (CModifierMap::iterator it = m_oVariables.begin(); it != m_oVariables.end(); it++)
+        (*it).second.m_poVar->FUN_00415a20(*this);
+}
+
 void usnd::CActorModifiers::fv_vAddModifier(TTypedVar<float> &ro_Var, float fCoeff)
 {
     ro_Var.f_vAddNotifTarget(*this);

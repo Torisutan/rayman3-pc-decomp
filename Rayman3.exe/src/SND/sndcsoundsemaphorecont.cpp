@@ -11,6 +11,14 @@ CSoundSemaphoreCont::CSoundSemaphoreCont()
 {
 }
 
+CSoundSemaphoreCont::~CSoundSemaphoreCont()
+{
+    iterator it;
+
+    for (it = begin(); it != end(); it++)
+        delete (*it).second;
+}
+
 void CSoundSemaphoreCont::mfn_vDelete(void)
 {
     int i;

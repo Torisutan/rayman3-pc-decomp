@@ -36,6 +36,8 @@ public:
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     CEdiWaveFile *f_poGetEdiWaveFile(void);
+    void f_vSetFlag(unsigned int uiFlag, bool bValue) { m_ucUnknown2C = (m_ucUnknown2C & ~uiFlag) | (bValue ? uiFlag : 0); }
+    bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucUnknown2C & uiFlag) != 0; }
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
@@ -651,11 +653,60 @@ public:
     CNotifTarget *m_poUnknown48;
 };
 
-class CPCStreamWavResObj : public CResObj
+struct tdstWaitMarkerName
+{
+    sstring      *m_poName;
+    CNotifTarget *m_poTarget;
+};
+
+struct sUnknownWav17
+{
+    void *operator new(size_t ui_Size) { return fs_pvAlloc(); }
+    void operator delete(void *pv_Ptr) { fs_vFree(pv_Ptr); }
+    sUnknownWav17(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
+        : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poName(po_Name), m_poTarget(po_Target) { m_poTarget->fv_vAddRef(); }
+    static void *fs_pvAlloc(void);
+    static void fs_vFree(void *pv_Ptr);
+    sUnknownWav17 *m_poPrev;
+    sUnknownWav17 *m_poNext;
+    unsigned char  m_ucFlags;
+    int            m_iPos;
+    sstring       *m_poName;
+    CNotifTarget  *m_poTarget;
+    static CUnknownMutex  ms_oMutex;
+    static sUnknownWav17 *ms_poFree;
+};
+
+class CPCStreamWavResObj : public CWavResObj, public CNotifTarget
 {
 public:
     CPCStreamWavResObj(CPCWavResData &ro_ResData);
-    char a108_cUnknown[108];
+    virtual ~CPCStreamWavResObj();
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
+    virtual void fv_vPlay(void);
+    virtual bool fv_bIsPlaying(void);
+    virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
+    static void FUN_00412af0(unsigned int uiTime);
+    static void FUN_00412b00(unsigned int uiTime);
+    void FUN_00413100(CPCStreamWavResObj *po_Other);
+    void FUN_004133b0(void);
+    void FUN_004135a0(unsigned int uiPos);
+    void FUN_004135d0(int iPos);
+    void FUN_00413680(sUnknownWav17 *po_Wait);
+    sUnknownWav17 *FUN_004136c0(int iPos);
+    void FUN_004136e0(sUnknownWav17 *po_Wait);
+    void FUN_00413760(void);
+    typedef smultimap<unsigned int, sstring, less<unsigned int> > tdoMarkers;
+    typedef sset<CTimer *, less<CTimer *> > tdoTimers;
+    tdoTimers      m_oTimers;
+    tdoMarkers    *m_poMarkers;
+    unsigned int   m_uiPos;
+    CNotifTarget  *m_poEndTarget;
+    sUnknownWav17 *m_poFirstWait;
+    CUnknownSmp10 *m_poMarkerSource;
+    CUnknownSmp11 *m_poAhead;
+    CUnknownMutex  m_oMutex;
+    CUnknownSmp12 *m_poSource;
 };
 }
 

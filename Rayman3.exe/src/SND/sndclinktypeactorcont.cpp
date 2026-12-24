@@ -87,3 +87,7 @@ CLinkTypeActorCont &CLinkTypeActorCont::mfn_roGetInstance(void)
 
     return o_LinkTypeActorCont;
 }
+
+CLinkTypeActorCont::~CLinkTypeActorCont()
+{
+}

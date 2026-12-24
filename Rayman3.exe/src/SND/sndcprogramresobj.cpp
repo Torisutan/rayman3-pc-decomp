@@ -7,6 +7,10 @@ usnd::CTimers::CTimers(void) : m_uiNextId(1)
 {
 }
 
+usnd::CTimers::~CTimers()
+{
+}
+
 unsigned int usnd::CTimers::FUN_0042a140(unsigned int uiDelay, CNotifTarget *po_Target)
 {
     unsigned int uiId = m_uiNextId;

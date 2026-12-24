@@ -6,7 +6,7 @@
 
 using namespace usnd;
 
-int usnd::FUN_00410c20(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize)
+int usnd::usnd_uiComputeRelativePath(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize)
 {
     char cz_Path[MAX_PATH];
 
@@ -16,7 +16,7 @@ int usnd::FUN_00410c20(const char *czFrom, const char *czTo, char *czResult, uns
     return 1;
 }
 
-int usnd::FUN_00410c80(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize)
+int usnd::usnd_uiComputeAbsolutePath(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize)
 {
     char cz_Path[MAX_PATH];
     char cz_Copy[MAX_PATH];

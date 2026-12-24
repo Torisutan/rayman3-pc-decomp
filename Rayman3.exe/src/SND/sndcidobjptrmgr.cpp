@@ -57,6 +57,12 @@ usnd::CIdObjPtrMgr::CIdObjPtrMgr(void) : m_bUnknown18(true)
 {
 }
 
+usnd::CIdObjPtrMgr::~CIdObjPtrMgr()
+{
+    for (tdoTables::iterator o_It = m_oTables.begin(); o_It != m_oTables.end(); o_It++)
+        delete *o_It;
+}
+
 CIdObjPtrMgr &usnd::CIdObjPtrMgr::fs_roGetInst(void)
 {
     static CIdObjPtrMgr o_Inst;

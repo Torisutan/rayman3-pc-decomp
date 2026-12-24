@@ -3,6 +3,10 @@
 
 using namespace usnd;
 
+usnd::CStdCmdInterfaces::~CStdCmdInterfaces()
+{
+}
+
 CStdCmdInterfaces &usnd::CStdCmdInterfaces::fs_roGetInst(void)
 {
     static CStdCmdInterfaces s_oInst;

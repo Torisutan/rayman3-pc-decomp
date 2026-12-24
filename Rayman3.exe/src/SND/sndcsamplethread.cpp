@@ -40,6 +40,11 @@ usnd::CUnknownSmp9::~CUnknownSmp9()
     usnd_vDeleteCritSect(m_uiCritSect);
 }
 
+void usnd::CUnknownSmp9::FUN_0041a350(void)
+{
+    m_bToDelete = true;
+}
+
 void usnd::CUnknownSmp9::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiPart = m_uiNbBytes;
@@ -73,6 +78,11 @@ unsigned int usnd::CUnknownSmp9::fv_uiSetPos(unsigned int uiPos)
     m_bEnd = false;
     usnd_vLeaveCritSect(ms_uiCritSect);
     return uiPos;
+}
+
+const sUnknownWav0 &usnd::CUnknownSmp9::FUN_0041a450(void)
+{
+    return m_oFormat;
 }
 
 DWORD WINAPI FUN_0041a460(void *pv_Param)

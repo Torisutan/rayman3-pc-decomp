@@ -6,6 +6,7 @@
 
 namespace usnd
 {
+class CNotifTarget;
 
 struct sUnknownWav0
 {
@@ -233,6 +234,7 @@ public:
     virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown);
     virtual void fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End);
     static void FUN_00419e30(void);
+    static void FUN_0041a1a0(void);
     static void FUN_0041a1b0(void);
     void FUN_00419ee0(void);
     void FUN_00419fc0(void);
@@ -264,6 +266,8 @@ public:
     virtual void fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual ~CUnknownSmp9();
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
+    void FUN_0041a350(void);
+    const sUnknownWav0 &FUN_0041a450(void);
     bool FUN_0041a520(void);
     void FUN_0041a550(unsigned char *p_ucDest, unsigned int uiSize);
     void FUN_0041a5b0(unsigned int uiSize);
@@ -283,6 +287,51 @@ public:
     static CUnknownSmp9 *ms_poNew;
     static CUnknownSmp9 *ms_poFirst;
     static bool          ms_bThread;
+};
+
+class CUnknownSmp10 : public CUnknownSmp1, public CUnknownSmp0
+{
+public:
+    SND_M_UsndNewDelete
+    CUnknownSmp10(void);
+    ~CUnknownSmp10();
+    virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual void fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End);
+    void FUN_0041c660(unsigned int uiPos);
+    unsigned int FUN_0041c670(void);
+    void FUN_0041c690(CNotifTarget *po_Target, void *pv_Param);
+    void FUN_0041c6b0(unsigned int uiPos, CNotifTarget *po_Target, void *pv_Param);
+    CNotifTarget *m_poEndTarget;
+    CNotifTarget *m_poMarkerTarget;
+    CUnknownSmp0 *m_poSource;
+    unsigned int  m_uiPos;
+    unsigned int  m_uiNbGiven;
+    unsigned int  m_uiUnknown;
+    unsigned int  m_uiMarkerPos;
+    void         *m_pvMarkerParam;
+    void         *m_pvEndParam;
+};
+
+class CUnknownSmp11 : public CUnknownSmp1, public CUnknownSmp0
+{
+public:
+    SND_M_UsndNewDelete
+    CUnknownSmp11(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
+    ~CUnknownSmp11() { m_poBuffer->FUN_00419ee0(); }
+    virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown) { m_poBuffer->fv_vUnknown0(po_Source, uiUnknown, iUnknown); }
+    virtual void fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vGetData(ro_Data, uiUnknown, pi_End); }
+    CUnknownSmp8 *m_poBuffer;
+};
+
+class CUnknownSmp12 : public CUnknownSmp4
+{
+public:
+    CUnknownSmp12(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, CUnknownSmp4 *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
+    virtual ~CUnknownSmp12() { m_poBuffer->FUN_0041a350(); }
+    virtual void fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vGetData(ro_Data, uiUnknown, pi_End); }
+    virtual unsigned int fv_uiSetPos(unsigned int uiPos) { return m_poBuffer->fv_uiSetPos(uiPos); }
+    const sUnknownWav0 &f_roGetFormat(void) { return m_poBuffer->FUN_0041a450(); }
+    CUnknownSmp9 *m_poBuffer;
 };
 
 void FUN_00433320(short *p_wDest, const float *p_fSource, unsigned int uiNb);

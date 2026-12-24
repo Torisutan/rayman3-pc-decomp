@@ -165,6 +165,11 @@ void usnd::CUnknownSmp8::FUN_0041a0c0(unsigned int uiSize)
     }
 }
 
+void usnd::CUnknownSmp8::FUN_0041a1a0(void)
+{
+    ms_uiCritSect = usnd_uiCreateCritSect();
+}
+
 void usnd::CUnknownSmp8::FUN_0041a1b0(void)
 {
     if (ms_uiCritSect)

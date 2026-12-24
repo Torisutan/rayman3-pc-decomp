@@ -3,10 +3,11 @@
 
 #include <new.h>
 #include <yvals.h>
+#include "SND/slock.hpp"
 
 extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
-extern "C" void usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
 extern "C" int usnd_memcmp(const void *pv_A, const void *pv_B, unsigned int uiSize);
 
@@ -43,14 +44,6 @@ template <class T1, class T2> struct spair
     T1 first;
     T2 second;
 };
-
-template <class T> inline void sswap(T &_roA, T &_roB)
-{
-    T _oTmp = _roA;
-
-    _roA = _roB;
-    _roB = _oTmp;
-}
 
 struct streebase
 {
@@ -161,6 +154,7 @@ struct streebase
         _Parent(_X) = _Y;
     }
 
+    void _Clear(void) { _HeadLink = 0, _Size = 0; }
     void base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z);
     sTreeLink *base_erase(sTreeLink *_pLink);
 
@@ -228,10 +222,10 @@ inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
     _Color(_Root()) = _Black;
 }
 
-inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
+inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Y)
 {
     sTreeLink *_X;
-    sTreeLink *_Y = _Z;
+    sTreeLink *_Z = _Y;
 
     if (_Left(_Y) == &_NilElmt)
         _X = _Right(_Y);
@@ -240,6 +234,8 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
     else
         _Y = _Min(_Right(_Y)), _X = _Right(_Y);
     {
+        _Lockit _Lk;
+
         if (_Y != _Z)
         {
             _Parent(_Left(_Z)) = _Y;
@@ -260,7 +256,9 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
             else
                 _Right(_Parent(_Z)) = _Y;
             _Parent(_Y) = _Parent(_Z);
-            sswap(_Color(_Y), _Color(_Z));
+            _Redbl _Tmp = _Color(_Y);
+            _Color(_Y) = _Color(_Z);
+            _Color(_Z) = _Tmp;
             _Y = _Z;
         }
         else
@@ -402,7 +400,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
     {
         erase(begin(), end());
         _Freenode(_GetHead());
-        _HeadLink = 0, _Size = 0;
+        _Clear();
     }
     iterator begin(void) { return iterator(_Lmost()); }
     iterator end(void) { return iterator(_HeadLink); }
@@ -670,6 +668,8 @@ template <class K, class T, class CMP> struct smultimap
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
+    iterator lower_bound(const K &ro_Key) { return _Tr.lower_bound(ro_Key); }
+    iterator upper_bound(const K &ro_Key) { return _Tr.upper_bound(ro_Key); }
     void clear(void) { _Tr.clear(); }
     iterator insert(const V &ro_Value) { return _Tr.insert(ro_Value).first; }
     iterator erase(iterator o_It) { return _Tr.erase(o_It); }
@@ -697,6 +697,7 @@ template <class K, class CMP> struct sset
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
+    void clear(void) { _Tr.clear(); }
     _Imp _Tr;
 };
 }

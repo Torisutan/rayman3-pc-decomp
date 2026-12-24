@@ -9,6 +9,11 @@ const CClassInfo &usnd::CPCWavResData::fs_roGetPrivateClassInfo(void)
     return ms_oClassInfo;
 }
 
+CRTTIClass *usnd::CPCWavResData::fs_poCreateObj(void)
+{
+    return new CPCWavResData;
+}
+
 usnd::CPCWavResData::CPCWavResData(void) : m_iUnknown44(0), m_iUnknown48(0)
 {
 }

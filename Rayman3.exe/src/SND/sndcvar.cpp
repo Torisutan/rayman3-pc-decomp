@@ -23,6 +23,12 @@ usnd::CVar::CVar(const char *sz_Name) : m_oName(sz_Name)
 {
 }
 
+usnd::CVar::~CVar()
+{
+    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)
+        (*it)->fv_vVarDestroyed(*this);
+}
+
 void usnd::CVar::FUN_00415a20(CVarNotifTarget &ro_Target)
 {
     m_oTargets.erase(&ro_Target);

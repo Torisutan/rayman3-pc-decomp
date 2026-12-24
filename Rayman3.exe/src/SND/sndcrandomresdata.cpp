@@ -14,6 +14,10 @@ usnd::CRandomResData::CRandomElement::CRandomElement(float fProbability, const C
 {
 }
 
+usnd::CRandomResData::CRandomResData(void) : m_fVolume(0), m_poElements(0), m_poLast(0)
+{
+}
+
 const CClassInfo &usnd::CRandomResData::fv_roGetClassInfo(void) const
 {
     return fs_roGetPrivateClassInfo();

@@ -16,9 +16,12 @@ struct tdstTimer;
 typedef void (*tdpfn_vTimer)(tdstTimer *p_stTimer, void *pv_Param);
 tdstTimer *usnd_uiSetTimer(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param);
 void usnd_vKillTimer(tdstTimer *p_stTimer);
+int usnd_uiInitTimers(void);
 int usnd_uiDesinitTimers(void);
 void usnd_vUpdateTimers(void);
-unsigned int FUN_004143b0(void);
+unsigned int usnd_uiGetTime(void);
+
+void FUN_004142a0(void);
 }
 
 namespace usnd
@@ -36,8 +39,18 @@ public:
 class CUnknownMutex
 {
 public:
+    CUnknownMutex(void);
+    ~CUnknownMutex();
     void f_vEnter(void);
     void f_vLeave(void);
+};
+
+class CUnknownMutexUser
+{
+public:
+    CUnknownMutexUser(CUnknownMutex &ro_Mutex) : m_roMutex(ro_Mutex) { m_roMutex.f_vEnter(); }
+    ~CUnknownMutexUser() { m_roMutex.f_vLeave(); }
+    CUnknownMutex &m_roMutex;
 };
 
 class CCritSectUser

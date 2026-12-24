@@ -7,7 +7,7 @@
 #include "SND/sndthread.hpp"
 
 extern "C" long g_lSoundObjectTypeMusic;
-extern "C" void FUN_0040b4b0(void);
+#include "SND/sndsystem.hpp"
 extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
 extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId);
@@ -17,8 +17,13 @@ static SND_tduRefEvt g_oLastTheme;
 static SND_tduRefEvt g_oLastSavedTheme;
 static unsigned int gs_uiCritSect;
 static char g_szMarker[2] = "*";
+static int  g_bInStereo = 1;
+static int  gs_bNearestMicro = 1;
+static char gs_czTargetLabel[] = "SNDHARMONX";
 
-void __stdcall SND_fn_vCheckTheme(SND_tduRefEvt u_RefEvt)
+void FUN_0040df30(const char *czMessage, const char *czFile, int iLine);
+
+extern "C" void __stdcall SND_fn_vStoreCurrentTheme(SND_tduRefEvt u_RefEvt)
 {
     CEventResData *po_EventResData = (CEventResData *)u_RefEvt.pstPtr;
 
@@ -184,7 +189,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestJingle(long s32_ObjectId, long s3
     return s32_Answer;
 }
 
-extern "C" void __stdcall FUN_0040bac0(long s32_Percent)
+extern "C" void __stdcall SND_fn_vSetJingleReduction(long s32_Percent)
 {
     if (s32_Percent > 100)
         s32_Percent = 100;
@@ -204,7 +209,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
         if (ro_EventResData != (CEventResData *)-1 && ro_EventResData != NULL)
         {
             if (s32_TypeId == g_lSoundObjectTypeMusic)
-                SND_fn_vCheckTheme(u_RefEvt);
+                SND_fn_vStoreCurrentTheme(u_RefEvt);
             switch (ro_EventResData->m_eEventType)
             {
             case EPLAYEVENT:
@@ -429,9 +434,44 @@ extern "C" void SND_fn_vSynchroSound(void)
     }
 }
 
+extern "C" SndReal SND_fn_rGetPosSound(void)
+{
+    return -1;
+}
+
+extern "C" void SND_fn_vSetPan(int b_pan)
+{
+    CMicroManager::fs_roGetInst().fs_vSetPanOn(b_pan == 1);
+}
+
+extern "C" long SND_fn_bGetStereoSound(void)
+{
+    return g_bInStereo;
+}
+
 extern "C" long SND_fn_bIsTypePlayingSound(long s32_TypeId)
 {
     CLinkTypeActor *po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
 
     return po_TypeActor->mfn_bSoundPlaying() ? 1 : 0;
+}
+
+extern "C" void __stdcall SND_fn_vSetNearestMicro(long bNearest)
+{
+    gs_bNearestMicro = bNearest;
+}
+
+extern "C" long __stdcall SND_fn_bGetNearestMicro(void)
+{
+    return gs_bNearestMicro;
+}
+
+extern "C" void SND_fn_vGetTargetLabelSound(char *czLabel, int iSize)
+{
+    strncpy(czLabel, gs_czTargetLabel, iSize);
+}
+
+extern "C" void __stdcall SND_fn_vDisplayError(long lError, const char *czMessage)
+{
+    FUN_0040df30(czMessage, "..\\..\\..\\src\\snd3d.cpp", 1085);
 }

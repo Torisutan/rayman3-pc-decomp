@@ -316,9 +316,11 @@ public:
     CMicroManager(void);
     ~CMicroManager();
     static CMicroManager &fs_roGetInst(void);
+    static void fs_vSetPanOn(bool bOn) { ms_bPanOn = bOn; }
     virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
     virtual unsigned int fv_uiGetNbMicrophones(void);
     CMicrophoneCont m_oMicrophones;
+    static bool     ms_bPanOn;
 };
 
 class CLinkMicro

@@ -10,6 +10,11 @@ const CClassInfo &usnd::CProgramResData::fs_roGetPrivateClassInfo(void)
     return ms_oClassInfo;
 }
 
+CRTTIClass *usnd::CProgramResData::fs_poCreateObj(void)
+{
+    return new CProgramResData;
+}
+
 const CClassInfo &usnd::CProgramResData::fv_roGetClassInfo(void) const
 {
     return fs_roGetPrivateClassInfo();

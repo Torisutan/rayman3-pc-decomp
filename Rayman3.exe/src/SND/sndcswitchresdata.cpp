@@ -14,6 +14,10 @@ usnd::CSwitchResData::CSwitchElement::CSwitchElement(unsigned int uiValue, const
 {
 }
 
+usnd::CSwitchResData::CSwitchResData(void) : m_uiDefault(0), m_fVolume(0), m_poElements(0)
+{
+}
+
 const CClassInfo &usnd::CSwitchResData::fv_roGetClassInfo(void) const
 {
     return fs_roGetPrivateClassInfo();

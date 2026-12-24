@@ -64,6 +64,7 @@ struct sstring
         if (pcOld != ms_szEmpty)
             usnd_free(pcOld);
     }
+    bool FUN_00413000(const sstring &roString) const;
     bool operator<(const sstring &roString) const
     {
         if (m_pcData == ms_szEmpty)

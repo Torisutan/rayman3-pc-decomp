@@ -33,6 +33,16 @@ public:
     const CClassInfo        *m_poBase;
 };
 
+class CUnknownReg0
+{
+public:
+    CUnknownReg0(void);
+    ~CUnknownReg0(void) {}
+    static CUnknownReg0 &fs_roGetInst(void);
+    bool FUN_00413af0(void);
+    bool m_bUnknown0;
+};
+
 class CClassFactory
 {
 public:

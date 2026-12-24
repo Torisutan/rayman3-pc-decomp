@@ -1,14 +1,84 @@
+#include <stdio.h>
+#include <string.h>
 #include "SND/sndclink.hpp"
 
 #include "SND/sndpostponedplay.hpp"
 
-extern void FUN_0040b4a0(void);
+#include "SND/sndcclassinfo.hpp"
+#include "SND/sndsystem.hpp"
+
+struct SND_tdstInitStruct
+{
+    HINSTANCE hProcessInstance;
+    HWND      hMainWindow;
+    HANDLE    hMutexDX;
+};
+
+extern "C" int __stdcall FUN_004112f0(const char *czName, char *czPath);
 extern "C" long SND_fn_iTestInitSound(void);
-extern "C" void FUN_0040b4b0(void);
+#include "SND/sndcwavresdata.hpp"
 extern "C" void SND_fn_vSynchroSound(void);
 extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 
+static char gs_czIni[] = "dll\\SND_CPA.INI";
+static char gs_czNone[] = "None";
+static char gs_czOptions[] = "Options";
+static char gs_czSatur[] = "SXD_DIST_SATUR";
+static char gs_czBack[] = "SXD_DIST_BACK";
 int g_pauseCnt;
+bool DAT_005cfd08;
+
+extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
+{
+    usnd::CUnknownReg0::fs_roGetInst().FUN_00413af0();
+    if (!DAT_005cfd08)
+    {
+        sUnknownDS1 st_Params(pInitStruct->hMainWindow);
+
+        st_Params.m_iFormat = usnd::sUnknownWav0::ms_iUnknown1;
+        st_Params.m_uiNbChannels = 2;
+        st_Params.m_uiFrequency = 44100;
+        st_Params.m_ucNbBits = 16;
+        st_Params.m_uwNbBlockBytes = 4;
+        st_Params.m_uiBufferTime = 150;
+        st_Params.m_uiReadAheadTime = 600;
+        FUN_0040b430(&st_Params);
+
+        RollOffParam st_RollOff = { 8 << 16, 64 << 16, 0 };
+        char cz_Path[1024];
+
+        if (FUN_004112f0(gs_czIni, cz_Path))
+        {
+            char  cz_Value[1024];
+            float f_Value;
+
+            GetPrivateProfileString(gs_czOptions, gs_czSatur, gs_czNone, cz_Value, sizeof(cz_Value) - 1, cz_Path);
+            if (strcmp(cz_Value, gs_czNone))
+            {
+                sscanf(cz_Value, "%f", &f_Value);
+                st_RollOff.rDistSatur = (SndReal)(f_Value * 65536.0f);
+            }
+            GetPrivateProfileString(gs_czOptions, gs_czBack, gs_czNone, cz_Value, sizeof(cz_Value) - 1, cz_Path);
+            if (strcmp(cz_Value, gs_czNone))
+            {
+                sscanf(cz_Value, "%f", &f_Value);
+                st_RollOff.rDistBackGround = (SndReal)(f_Value * 65536.0f);
+            }
+        }
+
+        CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
+
+        ro_Cont.mfn_vSetDefaultRolloff(&st_RollOff);
+        CLinkTypeActorCont::mfn_roGetInstance().mfn_bInitActorResData();
+        DAT_005cfd08 = true;
+    }
+    return 3;
+}
+
+extern "C" long SND_fn_iTestInitSound(void)
+{
+    return DAT_005cfd08 ? 3 : -1;
+}
 
 extern "C" long SND_fn_iDesInitSound(void)
 {

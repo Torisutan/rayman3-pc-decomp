@@ -6,6 +6,12 @@ usnd::CGlobalVarAccess::CGlobalVarAccess(void)
 {
 }
 
+usnd::CGlobalVarAccess::~CGlobalVarAccess()
+{
+    for (CGlobalVarMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
+        delete (*it).second;
+}
+
 CVar *usnd::CGlobalVarAccess::fv_poCreateVar(const char *sz_Name, const CSndVarType &ro_Type, const CVarData *po_Data)
 {
     CVar *po_Var = ro_Type.fv_poCreateVar(sz_Name, po_Data);

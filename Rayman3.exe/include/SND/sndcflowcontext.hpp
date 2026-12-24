@@ -14,7 +14,7 @@ class CFlow;
 class CFlowContext
 {
 public:
-    CFlowContext(bool bUnknown, const sstring &ro_Name, CFlow &ro_Flow, unsigned int uiUnknown);
+    CFlowContext(bool bUnknown, const char *cz_Name, CFlow &ro_Flow, unsigned int uiUnknown);
     ~CFlowContext();
     static CFlowContext *fs_poGetFlowContext(CFlow &ro_Flow);
     bool f_bInEditor(void);

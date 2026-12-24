@@ -17,6 +17,10 @@ usnd::CFlowContextManager::CFlowContextManager(void)
 {
 }
 
+usnd::CFlowContextManager::~CFlowContextManager()
+{
+}
+
 CFlowContext *usnd::CFlowContextManager::fv_poGetFlowContext(CFlow &ro_Flow)
 {
     smap<CFlow *, CFlowContext *, less<CFlow *> >::iterator o_It = m_oContexts.find(&ro_Flow);

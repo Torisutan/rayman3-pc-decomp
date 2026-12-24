@@ -103,3 +103,7 @@ CLinkMicroCont &CLinkMicroCont::mfn_roGetInstance(void)
 
     return o_LinkMicroCont;
 }
+
+CLinkMicroCont::~CLinkMicroCont()
+{
+}

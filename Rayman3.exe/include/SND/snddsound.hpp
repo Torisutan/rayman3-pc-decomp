@@ -30,6 +30,7 @@ long FUN_00424ca0(float f_Pan);
 struct sUnknownDS0
 {
     sUnknownDS0(void);
+    ~sUnknownDS0(void);
     HWND           m_hWnd;
     int            m_iFormat;
     unsigned int   m_uiNbChannels;
@@ -39,6 +40,22 @@ struct sUnknownDS0
     unsigned int   m_uiBufferFlags;
 };
 bool FUN_00419c30(sUnknownDS0 *p_stParams);
+
+struct sUnknownDS2
+{
+    sUnknownDS2(HWND hWnd);
+    HWND           m_hWnd;
+    int            m_iFormat;
+    unsigned int   m_uiNbChannels;
+    unsigned int   m_uiFrequency;
+    unsigned char  m_ucNbBits;
+    unsigned short m_uwNbBlockBytes;
+};
+
+bool FUN_00412470(sUnknownDS2 *p_stParams);
+void FUN_004124e0(void);
+void FUN_00412500(void);
+void FUN_00419cb0(void);
 
 void FUN_00425040(unsigned int uiBufferFlags);
 void FUN_004250a0(void);

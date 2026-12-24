@@ -93,6 +93,7 @@ public:
 class CTimer
 {
 public:
+    SND_M_UsndNewDelete
     CTimer(void) : m_pvParam(0), m_p_stTimer(0), m_bRepeat(true), m_uiDelay(0), m_uiStartTime(0), m_poTarget(0) {}
     ~CTimer() { f_vKill(); }
     bool f_bIsSet(void) const { return m_poTarget != 0; }
