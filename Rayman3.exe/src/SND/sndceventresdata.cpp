@@ -37,6 +37,22 @@ CResType &usnd::CEventResData::fv_roGetResType(void)
     return CEventResType::fs_roGetInst();
 }
 
+void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
+{
+    CResData::fv_vWriteToFlow(ro_Flow);
+
+    const CClassInfo &ro_Info = fv_roGetClassInfo();
+
+    if (ro_Info.m_uiVersion > 1)
+        WriteToFlow(ro_Flow, m_oUnknown14);
+    WriteToFlow(ro_Flow, (unsigned int)m_eEventType);
+    m_oTargetRes.f_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_fCoeffA);
+    WriteToFlow(ro_Flow, m_fCoeffB);
+    WriteToFlow(ro_Flow, m_fCoeffC);
+    WriteToFlow(ro_Flow, m_fCoeffD);
+}
+
 void usnd::CEventResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
 {
     if (DAT_005d07fc == m_oTargetRes.f_roGetId())

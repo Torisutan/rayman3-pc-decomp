@@ -33,6 +33,13 @@ public:
     unsigned int m_uiCritSect;
 };
 
+class CUnknownMutex
+{
+public:
+    void f_vEnter(void);
+    void f_vLeave(void);
+};
+
 class CCritSectUser
 {
 public:

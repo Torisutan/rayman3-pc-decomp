@@ -62,3 +62,26 @@ void usnd::CActorResData::FUN_0041eb50(void)
         delete (*it).second;
     m_oVars.clear();
 }
+
+void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
+{
+    CResData::fv_vWriteToFlow(ro_Flow);
+    if (fv_roGetClassInfo().m_uiVersion > 1)
+        WriteToFlow(ro_Flow, m_oUnknown14);
+    WriteToFlow(ro_Flow, m_oPrograms.size());
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+        (*it).f_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_oVars.size());
+    for (CVarDataMap::iterator itVar = m_oVars.begin(); itVar != m_oVars.end(); itVar++)
+    {
+        CVarData *po_Data = (*itVar).second;
+        unsigned int uiSize = (*itVar).first.size();
+
+        WriteToFlow(ro_Flow, uiSize);
+        if (uiSize)
+            ro_Flow.fv_uiWrite((*itVar).first.c_str(), uiSize, 1);
+        po_Data->f_vWriteToFlow(ro_Flow);
+    }
+    m_oRolloff.f_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_b3D);
+}

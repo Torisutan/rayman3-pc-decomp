@@ -9,6 +9,10 @@ namespace usnd
 
 struct sUnknownWav0
 {
+    sUnknownWav0(void) : m_iUnknown0(0), m_uiNbChannels(0), m_uiFrequency(0), m_ucNbBits(0), m_uwNbBlockBytes(0) {}
+    sUnknownWav0(int iFormat, unsigned char ucNbChannels, unsigned int uiFrequency, unsigned char ucNbBits, unsigned short uwNbBlockBytes)
+        : m_iUnknown0(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
+    static const int ms_iUnknown1;
     int            m_iUnknown0;
     unsigned int   m_uiNbChannels;
     unsigned int   m_uiFrequency;
@@ -20,6 +24,10 @@ struct sUnknownSmp0
 {
     void                   *m_pvData;
     unsigned int            m_uiNbSamples;
+    unsigned int f_uiGet(void) { return m_uiNbSamples; }
+    sUnknownSmp0(void) {}
+    sUnknownSmp0(void *pv_Data, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples)
+        : m_pvData(pv_Data), m_uiNbSamples(uiNbSamples), m_p_stFormat(&ro_Format) {}
     const sUnknownWav0 *m_p_stFormat;
 };
 

@@ -288,11 +288,17 @@ SND_R3 = {"%s.cpp" % n for n in """snd3d sndactor sndcJingle sndcextraeventactor
     sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume""".split()}
 
 
+# the one file of the sound library that retail has without optimisation (inline functions expanded all the same)
+SND_NO_OPT = {"sndcpcstaticsample.cpp"}
+
+
 def compile_c(src, outdir, extra=(), include=()):
     """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error.
     The result comes from build/cache when nothing the compile reads has changed."""
     if src.lower().endswith(".cpp"):
         extra = list(extra) + (["-GX"] if os.path.basename(src) in SND_R3 else ["-MT"])
+        if os.path.basename(src) in SND_NO_OPT:
+            extra += ["-Od", "-Ob1", "-Oi"]
     dirs = [os.path.abspath(d) for d in list(include) + [os.path.join(VC6, "VC98", "Include")]]
     key = None if os.environ.get("R3_NO_CACHE") else _compile_key(src, CC_FLAGS + list(extra), dirs)
     if key is None:

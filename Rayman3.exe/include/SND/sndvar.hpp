@@ -67,11 +67,14 @@ inline void WriteToFlow(CDestFlow &ro_Flow, bool bValue)
 
 inline void WriteToFlow(CDestFlow &ro_Flow, const sstring &ro_String)
 {
-    unsigned int uiSize = ro_String.size();
+    const char *czString = ro_String.c_str();
+    unsigned int uiSize = 0;
 
+    if (czString)
+        uiSize = strlen(czString);
     WriteToFlow(ro_Flow, uiSize);
     if (uiSize)
-        ro_Flow.fv_uiWrite(ro_String.c_str(), ro_String.size(), 1);
+        ro_Flow.fv_uiWrite(czString, uiSize, 1);
 }
 
 class CSrcFlowHelper
