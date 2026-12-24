@@ -159,6 +159,8 @@ public:
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
+    void FUN_0041e8a0(const CUUID &ro_Id);
+    void FUN_0041e7f0(CVarAccess *po_VarAccess);
     bool          m_b3D;
     CProgramSet   m_oPrograms;
     CVarDataMap   m_oVars;
@@ -180,6 +182,7 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
+    unsigned int            m_auiUnknown18[2];
     CProgramHdr             m_oHdr;
     slist< CIdObjPtr<CResData> > m_oUnknownEC;
     bool                    m_bUnknownF0;

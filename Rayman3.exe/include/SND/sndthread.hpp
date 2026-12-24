@@ -4,10 +4,11 @@
 extern "C"
 {
 
-struct tdstLock;
-tdstLock *FUN_00414200(void);
-void FUN_00414240(tdstLock *p_stLock);
-void FUN_00414390(tdstLock *p_stLock);
+unsigned int usnd_uiCreateCritSect(void);
+void usnd_vDeleteCritSect(unsigned int uiCritSect);
+void usnd_vEnterCritSect(unsigned int uiCritSect);
+unsigned int usnd_uiTryToEnterCritSect(unsigned int uiCritSect);
+void usnd_vLeaveCritSect(unsigned int uiCritSect);
 
 typedef void (*tdpfn_vTimer)(unsigned int uiId, void *pv_Param);
 struct tdstTimer;
@@ -22,7 +23,7 @@ public:
     ~CCritSect();
     void f_vEnter(void);
     void f_vLeave(void);
-    tdstLock *m_p_stLock;
+    unsigned int m_uiCritSect;
 };
 
 class CCritSectUser

@@ -49,7 +49,7 @@ extern unsigned int gs_uiMaxSize;
 class CProgExecContext
 {
 public:
-    ~CProgExecContext();
+    ~CProgExecContext() { f_vRelease(); }
     bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgGlobals &ro_Globals, unsigned char *p_ucParams);
     bool f_bSetForHdlr(CProgHdlr &ro_Handler);
     bool f_bSetForMain(CProgramHdr &ro_Hdr);
@@ -57,7 +57,13 @@ public:
     bool f_bSetForDestr(CProgramHdr &ro_Hdr);
     void f_vRelease(void);
     void FUN_004332d0(CProgExecContext &ro_Context);
-    CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
+    bool FUN_004331d0(CProgExecContext &ro_Context, unsigned int uiFn);
+    CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn, CVarAccess *poVarAccess4C = NULL, CVarAccess *poVarAccess50 = NULL)
+        : m_ro_pfnGetFn(ro_pfnGetFn), m_poHdlrMgr(0), m_uiStackPos(0), m_uiCodePos(0), m_uiCallerBasePos(0), m_p_ucStack(0), m_czStrings(0),
+          m_p_ucGlobals(0), m_p_ucCode(0), m_p_ucProgram(0), m_uiCodeSize(0), m_uiStackSize(0), m_poContext(0), m_poResObj(&ro_ResObj),
+          m_p_ucParams(0), m_uiBasePos(0), m_p_ucUnknown44(0), m_poCaller(0), m_poVarAccess4C(poVarAccess4C), m_poVarAccess50(poVarAccess50)
+    {
+    }
 
     int f_iGetOperand(void) { return *(int *)&m_p_ucCode[m_uiCodePos + 2]; }
     unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
@@ -87,7 +93,7 @@ public:
 class CUnknownPtr
 {
 public:
-    CUnknownPtr(CProgExecContext &ro_Context);
+    CUnknownPtr(CProgExecContext &ro_Context) : m_bIsVar(false), m_roContext(ro_Context) {}
     bool              m_bIsVar;
     CProgExecContext &m_roContext;
 };
@@ -95,7 +101,7 @@ public:
 class CIntPtr : public CUnknownPtr
 {
 public:
-    CIntPtr(CProgExecContext &ro_Context);
+    CIntPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_iValue(NULL) {}
     bool f_bWriteAccess(void);
     bool f_bReadWriteAccess(int &ri_Value);
     void f_vWrite(int iValue);
@@ -106,7 +112,7 @@ public:
 class CFloatPtr : public CUnknownPtr
 {
 public:
-    CFloatPtr(CProgExecContext &ro_Context);
+    CFloatPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_fValue(NULL) {}
     bool f_bWriteAccess(void);
     bool f_bReadWriteAccess(float &rf_Value);
     void f_vWrite(float fValue);
@@ -117,7 +123,7 @@ public:
 class CCharPtr : public CUnknownPtr
 {
 public:
-    CCharPtr(CProgExecContext &ro_Context);
+    CCharPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_ucValue(NULL) {}
     bool f_bWriteAccess(void);
     bool f_bReadWriteAccess(unsigned char &ruc_Value);
     void f_vWrite(unsigned char ucValue);
@@ -128,7 +134,7 @@ public:
 class CBoolPtr : public CUnknownPtr
 {
 public:
-    CBoolPtr(CProgExecContext &ro_Context);
+    CBoolPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_bValue(NULL) {}
     bool f_bWriteAccess(void);
     void f_vWrite(bool bValue);
     TTypedVar<bool> *m_poVar;
@@ -138,7 +144,7 @@ public:
 class CEnumPtr : public CUnknownPtr
 {
 public:
-    CEnumPtr(CProgExecContext &ro_Context);
+    CEnumPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_uwValue(NULL) {}
     bool f_bWriteAccess(void);
     void f_vWrite(unsigned short uwValue);
     void           *m_poUnknown08;
@@ -148,7 +154,7 @@ public:
 class CObjPtr : public CUnknownPtr
 {
 public:
-    CObjPtr(CProgExecContext &ro_Context);
+    CObjPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_ppoValue(NULL) {}
     bool f_bWriteAccess(void);
     void f_vWrite(CResObj *poValue);
     CVar     *m_poVar;
@@ -160,10 +166,10 @@ public:
 class CStringPtr : public CUnknownPtr
 {
 public:
-    CStringPtr(CProgExecContext &ro_Context);
+    CStringPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_ppoValue(NULL) {}
     bool f_bWriteAccess(void);
-    bool f_bReadWriteAccess(sstring &ro_Value);
-    void f_vWrite(const sstring &ro_Value);
+    bool f_bReadWriteAccess(const char *&rcz_Value);
+    void f_vWrite(const char *cz_Value);
     TTypedVar<sstring> *m_poVar;
     sstring           **m_ppoValue;
 };
@@ -211,10 +217,10 @@ public:
     static void fs_vReadBool(CProgExecContext &ro_Context, bool &rb_Value);
     static void fs_vReadEnum(CProgExecContext &ro_Context, unsigned short &ruw_Value);
     static void fs_vReadObj(CProgExecContext &ro_Context, CResObj *&rpo_Value);
-    static void fs_vReadString(CProgExecContext &ro_Context, sstring &ro_Value);
+    static void fs_vReadString(CProgExecContext &ro_Context, const char *&rcz_Value);
     static void fs_vWriteString(CProgExecContext &ro_Context, unsigned char *&rp_ucBase, unsigned int &rui_Offset);
-    static void fs_vWarning(CProgExecContext &ro_Context, const sstring &ro_Message);
-    static void fs_vError(CProgExecContext &ro_Context, const sstring &ro_Message);
+    static void fs_vWarning(CProgExecContext &ro_Context, const char *cz_Message);
+    static void fs_vError(CProgExecContext &ro_Context, const char *cz_Message);
     static void fs_vErrorFn(CProgExecContext &ro_Context);
     static void fs_vReadStringRef(CProgExecContext &ro_Context, sstring *&rpo_Value);
 };
@@ -321,8 +327,11 @@ public:
     static void fs_vPushChar(CProgExecContext &ro_Context);
     static void fs_vPushEnum(CProgExecContext &ro_Context);
     static void fs_vPushFloat(CProgExecContext &ro_Context);
+    static void FUN_00434560(CProgExecContext &ro_Context);
     static void fs_vPushInt(CProgExecContext &ro_Context);
     static void fs_vPushObj(CProgExecContext &ro_Context);
+    static void FUN_00434610(CProgExecContext &ro_Context);
+    static void FUN_004347c0(CProgExecContext &ro_Context);
     static void fs_vPushString(CProgExecContext &ro_Context);
     static void fs_vRetHdlr(CProgExecContext &ro_Context);
     static void fs_vStoreBP(CProgExecContext &ro_Context);

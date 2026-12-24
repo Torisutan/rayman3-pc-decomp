@@ -61,12 +61,12 @@ class CHdlrMgr
 public:
     CHdlrMgr(void);
     ~CHdlrMgr();
-    virtual CProgHdlr *fv_poGetHdlr(const sstring &ro_Name);
+    virtual CProgHdlr *fv_poGetHdlr(const char *sz_Name);
     bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CResObj *po_ResObj);
 
     CProgHdlr *f_poGetCmdHdlr(unsigned int uiCmd)
     {
-        int iHandler = m_poHdr->m_a24_iCmdHandlers[uiCmd];
+        int iHandler = m_poHdr->m_aiStdHandlerIds[uiCmd];
 
         if (iHandler == -1)
             return 0;
@@ -140,6 +140,7 @@ public:
     bool             m_bInitialised;
     CCritSect        m_oCritSect;
     CProgramContext *m_poContext;
+    int              m_iNbObjRefs;
 };
 
 class CPrgDbgInterf

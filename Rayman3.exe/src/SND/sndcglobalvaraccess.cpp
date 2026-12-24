@@ -6,6 +6,14 @@ usnd::CGlobalVarAccess::CGlobalVarAccess(void)
 {
 }
 
+CVar *usnd::CGlobalVarAccess::fv_poCreateVar(const char *sz_Name, const CSndVarType &ro_Type, const CVarData *po_Data)
+{
+    CVar *po_Var = ro_Type.fv_poCreateVar(sz_Name, po_Data);
+
+    m_oVars.insert(CGlobalVarMap::V(po_Var->m_oName.c_str(), po_Var));
+    return po_Var;
+}
+
 CGlobalVarAccess &usnd::CGlobalVarAccess::fs_roGetInst(void)
 {
     static CGlobalVarAccess o_Inst;

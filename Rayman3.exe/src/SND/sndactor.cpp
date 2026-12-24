@@ -10,9 +10,43 @@ extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 
 int g_pauseCnt;
 
+extern "C" long SND_fn_iDesInitSound(void)
+{
+    FUN_0040b4a0();
+    return 3;
+}
+
+extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff)
+{
+    CLinkTypeActorCont::mfn_roGetInstance();
+    rolloff->rDistSatur = CLinkTypeActorCont::moACPRolloff.rDistSatur;
+    rolloff->rDistBackGround = CLinkTypeActorCont::moACPRolloff.rDistBackGround;
+    rolloff->ucBackgroundVol = CLinkTypeActorCont::moACPRolloff.ucBackgroundVol;
+}
+
+extern "C" void __stdcall SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
+{
+    CLinkTypeActorCont::mfn_roGetInstance().mfn_vSetDefaultRolloff(rolloff);
+}
+
 extern "C" long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, long s32_VolId)
 {
     return CLinkTypeActorCont::mfn_roGetInstance().mfn_s32AddActorType(s32_VolId, pst_IActor);
+}
+
+void SND_fn_vScanActor(void)
+{
+    CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
+    CLinkTypeActorCont::iterator it_Type;
+
+    for (it_Type = ro_TypeActorCont.begin(); it_Type != ro_TypeActorCont.end(); it_Type++)
+    {
+        for (CLinkActor *poActor = (*it_Type).second->m_oActors.m_poNext; poActor; poActor = poActor->m_poNext)
+        {
+            for (CExtraEventActor *poEEActor = poActor->m_oExtraActors.m_poNext; poEEActor; poEEActor = poEEActor->m_poNext)
+                poEEActor->mpoActorObj->fv_vExecCmd(1101, NULL);
+        }
+    }
 }
 
 extern "C" void SND_fn_vKillObjectSound2(long s32_ObjectId, long s32_TypeId)
@@ -63,21 +97,19 @@ extern "C" void SND_fn_vResumeSound(void)
     }
 }
 
-extern "C" long SND_fn_iDesInitSound(void)
+extern "C" void __stdcall SND_fn_vKillAllObjectSound(void)
 {
-    FUN_0040b4a0();
-    return 3;
-}
-
-extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff)
-{
-    CLinkTypeActorCont::mfn_roGetInstance();
-    rolloff->rDistSatur = CLinkTypeActorCont::moACPRolloff.rDistSatur;
-    rolloff->rDistBackGround = CLinkTypeActorCont::moACPRolloff.rDistBackGround;
-    rolloff->ucBackgroundVol = CLinkTypeActorCont::moACPRolloff.ucBackgroundVol;
-}
-
-extern "C" void __stdcall SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
-{
-    CLinkTypeActorCont::mfn_roGetInstance().mfn_vSetDefaultRolloff(rolloff);
+    PostponedPlay::fs_vEmpty();
+    SND_fn_vSynchroSound();
+    SND_fn_vPauseSound();
+    SND_fn_vKillAllObjectTypeSound(-2);
+    for (CExtraEventActor::ss32CurrentRefreshChannel = 0; CExtraEventActor::ss32CurrentRefreshChannel < 5; CExtraEventActor::ss32CurrentRefreshChannel++)
+    {
+        SND_fn_vSynchroSound();
+        SND_fn_vSynchroSound();
+    }
+    CSoundSemaphoreCont::mfn_roGetInstance().mfn_vDelete();
+    SND_fn_vScanActor();
+    SND_fn_vClearLastTheme();
+    g_pauseCnt = 0;
 }

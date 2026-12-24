@@ -63,14 +63,12 @@ unsigned char CLinkTypeActorCont::FUN_0040a8e0(int s32_Cmd, usnd::slist<int> &ro
     return b_Answer;
 }
 
-unsigned char CLinkTypeActorCont::FUN_00415140(void)
+void CLinkTypeActorCont::mfn_vSynchroActorInstance(void)
 {
     iterator it;
-    unsigned char b_Answer = 1;
 
     for (it = begin(); it != end(); ++it)
-        b_Answer = (*it).second->FUN_00422c60() && b_Answer;
-    return b_Answer;
+        (*it).second->mfn_vSynchronizeActorInTypeActorInstance();
 }
 
 void CLinkTypeActorCont::mfn_vSetDefaultRolloff(const RollOffParam *pst_RollOff)

@@ -7,6 +7,11 @@ int usnd::CFlowContextManager::f_eGetWritingMode(void)
     return m_eWritingMode;
 }
 
+bool usnd::CFlowContextManager::FUN_00418350(void)
+{
+    return m_bUnknown1C;
+}
+
 usnd::CFlowContextManager::CFlowContextManager(void)
     : m_bInEditor(false), m_eWritingMode(0), m_bUnknown1C(false)
 {
@@ -19,6 +24,11 @@ CFlowContext *usnd::CFlowContextManager::fv_poGetFlowContext(CFlow &ro_Flow)
     if (o_It == m_oContexts.end())
         return 0;
     return (*o_It).second;
+}
+
+void usnd::CFlowContextManager::fv_vRegisterFlowContext(CFlowContext &ro_Context)
+{
+    m_oContexts.insert(spair<CFlow *const, CFlowContext *>(&ro_Context.m_roFlow, &ro_Context));
 }
 
 bool usnd::CFlowContextManager::fv_bInEditor(void)

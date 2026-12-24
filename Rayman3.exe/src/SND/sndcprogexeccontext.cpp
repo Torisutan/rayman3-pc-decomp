@@ -77,13 +77,13 @@ bool usnd::CProgExecContext::f_bSetForConstr(CProgramHdr &ro_Hdr)
     m_uiStackSize = 0;
     m_uiCodePos = 0;
     m_uiStackPos = 0;
-    if (ro_Hdr.m_uiConstrPos == -1)
-        return ro_Hdr.m_uiConstrSize == 0 ? true : false;
-    m_uiCodeSize = ro_Hdr.m_uiConstrSize;
-    m_p_ucCode = &m_p_ucProgram[ro_Hdr.m_uiConstrPos];
-    if (ro_Hdr.m_uiConstrStackSize)
+    if (ro_Hdr.m_uiInitCodePos == -1)
+        return ro_Hdr.m_uiInitCodeSize == 0 ? true : false;
+    m_uiCodeSize = ro_Hdr.m_uiInitCodeSize;
+    m_p_ucCode = &m_p_ucProgram[ro_Hdr.m_uiInitCodePos];
+    if (ro_Hdr.m_uiInitStackSize)
     {
-        m_p_ucStack = (unsigned char *)CProgExecContextAllocator::fs_roGetInst().f_pvMalloc(ro_Hdr.m_uiConstrStackSize);
+        m_p_ucStack = (unsigned char *)CProgExecContextAllocator::fs_roGetInst().f_pvMalloc(ro_Hdr.m_uiInitStackSize);
         if (!m_p_ucStack)
         {
             m_p_ucUnknown44 = 0;
@@ -91,7 +91,7 @@ bool usnd::CProgExecContext::f_bSetForConstr(CProgramHdr &ro_Hdr)
         }
     }
     m_p_ucUnknown44 = m_p_ucStack;
-    m_uiStackSize = ro_Hdr.m_uiConstrStackSize;
+    m_uiStackSize = ro_Hdr.m_uiInitStackSize;
     return true;
 }
 
@@ -103,14 +103,14 @@ bool usnd::CProgExecContext::f_bSetForDestr(CProgramHdr &ro_Hdr)
         m_p_ucStack = 0;
     }
     m_uiStackSize = 0;
-    if (ro_Hdr.m_uiDestrPos == -1)
-        return ro_Hdr.m_uiDestrSize == 0 ? true : false;
+    if (ro_Hdr.m_uiDestrCodePos == -1)
+        return ro_Hdr.m_uiDestrCodeSize == 0 ? true : false;
     if (!m_p_ucProgram)
         return false;
     m_uiCodePos = 0;
     m_uiStackPos = 0;
-    m_uiCodeSize = ro_Hdr.m_uiDestrSize;
-    m_p_ucCode = &m_p_ucProgram[ro_Hdr.m_uiDestrPos];
+    m_uiCodeSize = ro_Hdr.m_uiDestrCodeSize;
+    m_p_ucCode = &m_p_ucProgram[ro_Hdr.m_uiDestrCodePos];
     if (ro_Hdr.m_uiDestrStackSize)
     {
         m_p_ucStack = (unsigned char *)CProgExecContextAllocator::fs_roGetInst().f_pvMalloc(ro_Hdr.m_uiDestrStackSize);
@@ -151,4 +151,34 @@ void usnd::CProgExecContext::FUN_004332d0(CProgExecContext &ro_Context)
     m_czStrings = ro_Context.m_czStrings;
     m_p_stFnHdrs = ro_Context.m_p_stFnHdrs;
     m_p_ucProgram = ro_Context.m_p_ucProgram;
+}
+
+bool usnd::CProgExecContext::FUN_004331d0(CProgExecContext &ro_Context, unsigned int uiFn)
+{
+    tdstHandlerHdr *p_stHdr = &ro_Context.m_p_stFnHdrs[uiFn];
+
+    if (m_p_ucStack)
+        CProgExecContextAllocator::fs_roGetInst().f_vFree(m_p_ucStack);
+    m_p_ucStack = (unsigned char *)CProgExecContextAllocator::fs_roGetInst().f_pvMalloc(p_stHdr->m_uiStackSize);
+    m_p_ucUnknown44 = m_p_ucStack;
+    if (!m_p_ucStack)
+        return false;
+    m_poHdlrMgr = ro_Context.m_poHdlrMgr;
+    m_poContext = ro_Context.m_poContext;
+    m_uiStackSize = p_stHdr->m_uiStackSize;
+    m_uiCodePos = 0;
+    m_uiStackPos = 0;
+    m_uiCodeSize = p_stHdr->m_uiCodeSize;
+    m_p_ucCode = &ro_Context.m_p_ucProgram[p_stHdr->m_uiCodePos];
+
+    unsigned int uiBase = ro_Context.m_uiBasePos;
+
+    m_uiCallerBasePos = uiBase;
+    if (uiBase < ro_Context.m_uiStackSize)
+        m_p_ucParams = &ro_Context.m_p_ucStack[uiBase];
+    else
+        m_p_ucParams = 0;
+    m_poCaller = &ro_Context;
+    FUN_004332d0(ro_Context);
+    return true;
 }

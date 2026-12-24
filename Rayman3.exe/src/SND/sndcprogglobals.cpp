@@ -6,18 +6,18 @@ bool usnd::CProgGlobals::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram
 {
     bool bOk = true;
 
-    if (ro_Hdr.m_uiGlobalsSize)
+    if (ro_Hdr.m_uiProgVarSize)
     {
-        m_p_ucGlobals = (unsigned char *)usnd_malloc(ro_Hdr.m_uiGlobalsSize);
+        m_p_ucGlobals = (unsigned char *)usnd_malloc(ro_Hdr.m_uiProgVarSize);
         if (m_p_ucGlobals)
-            usnd_memset(m_p_ucGlobals, 0, ro_Hdr.m_uiGlobalsSize);
+            usnd_memset(m_p_ucGlobals, 0, ro_Hdr.m_uiProgVarSize);
         else
             bOk = false;
     }
     else
         m_p_ucGlobals = 0;
-    if (ro_Hdr.m_uiNbFns)
-        m_p_stFnHdrs = (tdstHandlerHdr *)&p_ucProgram[ro_Hdr.m_uiHandlersPos + ro_Hdr.m_uiNbHandlers * sizeof(tdstNamedHandlerHdr)];
+    if (ro_Hdr.m_uiLocalFnNb)
+        m_p_stFnHdrs = (tdstHandlerHdr *)&p_ucProgram[ro_Hdr.m_uiFnDescrPos + ro_Hdr.m_uiHdlrNb * sizeof(tdstNamedHandlerHdr)];
     else
         m_p_stFnHdrs = 0;
     if (bOk)

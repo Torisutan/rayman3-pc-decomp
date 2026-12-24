@@ -2,6 +2,7 @@
 #define SND_SMAP_HPP
 
 #include <new.h>
+#include <yvals.h>
 
 extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
@@ -38,21 +39,8 @@ template <class T1, class T2> struct spair
 {
     spair(void) {}
     spair(const T1 &ro_First, const T2 &ro_Second) : first(ro_First), second(ro_Second) {}
-    spair(const spair<T1, T2> &ro_Pair) : first(ro_Pair.first), second(ro_Pair.second) {}
     T1 first;
     T2 second;
-};
-
-struct _Lockit
-{
-    _Lockit(void);
-    ~_Lockit();
-};
-
-struct CUnknownLock
-{
-    CUnknownLock(void) {}
-    ~CUnknownLock() {}
 };
 
 template <class T> inline void sswap(T &_roA, T &_roB)
@@ -85,9 +73,12 @@ struct streebase
         iterator_base(sTreeLink *_pLink) : _Ptr(_pLink) {}
         bool operator==(const iterator_base &_roIt) const { return _Ptr == _roIt._Ptr; }
         bool operator!=(const iterator_base &_roIt) const { return !(*this == _roIt); }
+#ifdef _MT
+        void _Dec(void);
+#else
         void _Dec(void)
         {
-            CUnknownLock _Lk;
+            std::_Lockit _Lk;
 
             if (_Color(_Ptr) == _Red && _Parent(_Parent(_Ptr)) == _Ptr)
                 _Ptr = _Right(_Ptr);
@@ -102,9 +93,13 @@ struct streebase
                 _Ptr = _pLink;
             }
         }
+#endif
+#ifdef _MT
+        void _Inc(void);
+#else
         void _Inc(void)
         {
-            CUnknownLock _Lk;
+            std::_Lockit _Lk;
 
             if (_Right(_Ptr) != &_NilElmt)
                 _Ptr = _Min(_Right(_Ptr));
@@ -118,6 +113,7 @@ struct streebase
                     _Ptr = _pLink;
             }
         }
+#endif
         sTreeLink *_Ptr;
     };
 
@@ -189,9 +185,10 @@ struct streebase
     unsigned int _Size;
 };
 
+#ifndef _MT
 inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
 {
-    CUnknownLock _Lk;
+    std::_Lockit _Lk;
 
     for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red;)
         if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
@@ -253,7 +250,7 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
     else
         _Y = _Min(_Right(_Y)), _X = _Right(_Y);
     {
-        _Lockit _Lk;
+        std::_Lockit _Lk;
 
         if (_Y != _Z)
         {
@@ -373,6 +370,8 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Z)
     --_Size;
     return _Y;
 }
+
+#endif
 
 struct bidirectional_iterator_tag
 {
@@ -672,7 +671,12 @@ template <class K, class T, class CMP> struct smap
     iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert(o_It, ro_Value); }
     iterator erase(iterator o_It) { return _Tr.erase(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
-    spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
+    spair<iterator, bool> insert(const V &ro_Value)
+    {
+        spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);
+
+        return spair<iterator, bool>(o_Pair.first, o_Pair.second);
+    }
     _Imp _Tr;
 };
 

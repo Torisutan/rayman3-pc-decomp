@@ -27,7 +27,9 @@ struct sstring
     {
         if (m_pcData != ms_szEmpty)
             usnd_free(m_pcData);
-        m_pcData = szBuffer ? szBuffer : ms_szEmpty;
+        m_pcData = ms_szEmpty;
+        if (szBuffer)
+            m_pcData = szBuffer;
     }
     sstring &operator=(const sstring &roString)
     {
@@ -37,6 +39,21 @@ struct sstring
     sstring &operator=(const char *czData)
     {
         assign(czData, strlen(czData));
+        return *this;
+    }
+    sstring &operator+=(const char *czData)
+    {
+        unsigned int uiSize = strlen(czData);
+
+        if (uiSize)
+        {
+            unsigned int uiLength = length();
+            char        *szBuffer = (char *)usnd_malloc(uiLength + uiSize + 1);
+
+            usnd_memcpy(szBuffer, m_pcData, uiLength);
+            usnd_memcpy(szBuffer + uiLength, czData, uiSize + 1);
+            AttachBuffer(szBuffer);
+        }
         return *this;
     }
     void assign(const char *czData, unsigned int uiSize)
@@ -81,6 +98,21 @@ inline bool operator==(const sstring &roLeft, const sstring &roRight)
 inline bool operator!=(const sstring &roLeft, const sstring &roRight)
 {
     return !(roLeft == roRight);
+}
+
+inline bool operator>(const sstring &roLeft, const sstring &roRight)
+{
+    return roRight < roLeft;
+}
+
+inline bool operator<=(const sstring &roLeft, const sstring &roRight)
+{
+    return !(roRight < roLeft);
+}
+
+inline bool operator>=(const sstring &roLeft, const sstring &roRight)
+{
+    return !(roLeft < roRight);
 }
 
 inline sstring operator+(const sstring &roLeft, const sstring &roRight)

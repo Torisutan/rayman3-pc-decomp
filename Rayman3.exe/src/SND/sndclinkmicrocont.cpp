@@ -21,6 +21,30 @@ CLinkMicroCont::CLinkMicroCont()
     mstIMicro.pfnTangent = NULL;
 }
 
+int CLinkMicroCont::mfn_s32AddMicroInstance(void)
+{
+    int s32_Answer = -1;
+    CMicrophone *po_Microphone;
+
+    po_Microphone = CMicroManager::fs_roGetInst().m_oMicrophones.f_poCreateMicrophone();
+    if (po_Microphone)
+    {
+        static int s32_MicroId = 1;
+        CLinkMicro *po_LinkMicro = new CLinkMicro(&mstIMicro, ++s32_MicroId, po_Microphone);
+
+        if (po_LinkMicro)
+        {
+            usnd::spair<const int, CLinkMicro *> o_Pair(s32_MicroId, po_LinkMicro);
+
+            insert(o_Pair);
+            s32_Answer = s32_MicroId;
+        }
+        else
+            CMicroManager::fs_roGetInst().m_oMicrophones.f_bDeleteMicrophone(po_Microphone);
+    }
+    return s32_Answer;
+}
+
 unsigned char CLinkMicroCont::mfn_bRemoveMicroInstance(int s32_MicroId)
 {
     unsigned char b_Answer = 0;

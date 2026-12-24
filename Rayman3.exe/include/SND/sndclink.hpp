@@ -49,69 +49,98 @@ struct C3DParam
     C3DDirection m_oDir;
 };
 
-struct CUnknownMap1 : public CHandlerMap
-{
-};
-
-struct CUnknownMap : public CUnknownMap1
-{
-};
-
-class CActorObj : public CResObj
+class CActorResObj : public CResObj
 {
 public:
-    CActorObj(CActorResData &ro_ResData);
-    virtual ~CActorObj();
+    CActorResObj(CActorResData &ro_ResData);
+    virtual ~CActorResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
-    virtual void fv_vCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
-    virtual void f_vInternalCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
+    virtual void fv_vCallHandler(const char *sz_Name, void *pv_Data);
+    virtual void f_vInternalCallHandler(const char *sz_Name, void *pv_Data);
+    void f_vExecCmdOnObjs(unsigned int uiCmd, void *pv_Param);
     C3DParam &f_roGet3DParams(void);
+    void f_vSetVolume(float fVolume);
+    float f_fGetVolume(void);
     void f_vRefresh(void);
+    C2DParams &f_roGet2DParams(void);
     void f_vRefreshObjState(CResObjState &ro_State, bool bForce);
     unsigned char f_bExecCmd(int s32_CmdId, void *pv_Param) { fv_vExecCmd(s32_CmdId, pv_Param); return 1; }
+    void f_vKill(void);
     C3DParam             m_o3DParams;
     CPitchActorModifier  m_oPitchModifier;
     CRolloffParam        m_oRolloff;
     C2DParams            m_o2DParams;
-    bool                 m_b3DChanged;
-    bool                 m_bPositioned;
-    sstring              m_oInfo;
-    bool                 m_b2DValid;
-    CUnknownMap          m_oUnknown8C;
+    bool                 m_b3DParamsChanged;
+    bool                 m_b3DRes;
+    sstring              m_sName;
+    bool                 m_b2DParamsComputed;
     CVolumeActorModifier m_oVolModifier;
-    CActorProgramContext m_oContext;
+    CActorProgramContext m_oProgramContext;
 };
 
-class CExtraEventActor
+struct CExtraEventActor
 {
-public:
+
+    struct CResObjParams : public usnd::CInterface
+    {
+        SND_M_UsndNewDelete
+        CResObjParams(void);
+        virtual void fv_vRelease(void);
+        virtual void fv_vAddRef(void);
+        void f_vIsolate(void);
+        void f_vInsertAfter(CResObjParams *poParams);
+        void f_vSet(int s32_Handle, CResData *po_ResData, void (__stdcall *pfn_Proc)(int));
+        CResObjParams *m_poNext;
+        CResObjParams *m_poPrevious;
+        unsigned int   m_uiNbRefs;
+        int            m_s32Handle;
+        CResData      *m_poResData;
+        void (__stdcall *m_pfn_Proc)(int);
+    };
+    struct CResObjParamsPool
+    {
+        static CResObjParams ms_oPool;
+        static CResObjParams *fs_poGetParams(void);
+        static void f_vSalvage(CResObjParams *poParams);
+    };
     SND_M_UsndNewDelete
-    CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, int e_ExtraCoeff,
-        float f_CoeffA, float f_CoeffB, float f_CoeffC, float f_CoeffD);
+    CExtraEventActor(void);
+    CExtraEventActor(int s32_ACPObjectId);
     ~CExtraEventActor();
     unsigned char mfn_bIsValid(void)
     {
-        unsigned char b_Answer = ms32ACPObjectId == -1;
-
-        if (!b_Answer)
-            b_Answer = mstRollOff.rDistBackGround && mstRollOff.rDistSatur;
-        return b_Answer;
+        if (ms32ACPObjectId == -1)
+            return 1;
+        return mstRollOff.rDistBackGround != 0 && mstRollOff.rDistSatur != 0;
     }
+    unsigned char mfn_bExecute(int s32_CmdId, const CUUID &roId);
+    unsigned char mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int));
+    unsigned char fn_bIsSoundPlaying(int s32_Handle);
+    unsigned char fn_bIsSoundPlaying(CResData *po_ResData);
+    unsigned char fn_bIsResourcesAllowed(const CResData &ro_ResData);
+    unsigned char mfn_bApplyPositionAndVelocity(void);
+    unsigned char mfn_bApplyAllParams(bool bforce);
     unsigned char mfn_bApplyRollOff(void);
     unsigned char mfn_bApplySectorActivation(void);
-    unsigned char mfn_bApplyAllParams(unsigned char bForce);
-    unsigned char mfn_bApplyPositionAndVelocity(void);
-    unsigned char mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int));
-    unsigned char mfn_bExecute(int s32_CmdId, const CUUID &ro_Id);
+    unsigned int FUN_0040d270(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max);
+    void f_vDesInit(void);
+    void f_vInit(const CLinkTypeActor &ro_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, const CEventResData *poResData);
+    void f_vInitActorObj(int s32_ACPObjectId);
+    void f_vInsertAfter(CExtraEventActor *pParam);
+    void f_vIsolate(void);
+    static int ss32RefreshChannelCount[8];
     static int ss32CurrentRefreshChannel;
-    CActorObj        *mpoActorObj;
+    CExtraEventActor *m_poNext;
+    CExtraEventActor *m_poPrevious;
+    CVar             *m_poIntSwitchVar;
+    CActorResObj     *mpoActorObj;
     TTypedVar<float> *mpoVolumeModifier;
     TTypedVar<float> *mpoPitchModifier;
     CLinkTypeActor   *mpoActorType;
     int               ms32ACPObjectId;
     int               ms32ACPChannelId;
-    int               meExtraCoeff;
+    tdeEventType      meExtraCoeff;
     float             mfCoeffA;
     float             mfCoeffB;
     float             mfCoeffC;
@@ -120,35 +149,56 @@ public:
     RollOffParam      mstRollOff;
     unsigned char     mbWaitForKill;
     unsigned char     mbAllSoundPaused;
+    CResObjParams     m_oResObjParams;
 };
 
-class CLinkActor : public usnd::slist<CExtraEventActor *>
+struct CExtraEventActorPool
 {
-public:
-    SND_M_UsndNewDelete
-    CLinkActor(int s32_ObjectId, CLinkTypeActor *po_Type) : ms32ACPObjectId(s32_ObjectId), mpoType(po_Type)
-    {
-        mfn_poAddExtraEventActorInstance(-1, NULL);
-    }
-    virtual ~CLinkActor();
-    CExtraEventActor *mfn_poGetExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
-    CExtraEventActor *mfn_poAddExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
-    unsigned char mfn_bExecuteActorInstance(int s32_CmdId, int s32_ChannelId);
-    unsigned char mfn_bSynchroniseActorInstance(void);
-    int             ms32ACPObjectId;
-    CLinkTypeActor *mpoType;
+    static CExtraEventActor ms_oPosPool;
+    static CExtraEventActor ms_oNoPosPool;
+    static void f_vSalvageActor(CExtraEventActor *poActor);
+    static CExtraEventActor *fs_poGetAnActor(int s32_ObjectId);
 };
 
-class CLinkTypeActor : public usnd::smap<int, CLinkActor *, usnd::less<int> >
+struct CLinkActor
+{
+    SND_M_UsndNewDelete
+    CLinkActor(void);
+    virtual ~CLinkActor();
+    unsigned char mfn_bSynchroniseActorInstance(void);
+    unsigned char mfn_bExecuteActorInstance(int s32_CmdId, int s32_ChannelId);
+    CExtraEventActor *mfn_poAddExtraEventActorInstance(int s32_ChannelId, const CEventResData *poResData);
+    CExtraEventActor *mfn_poGetExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
+    void f_vInsertAfter(CLinkActor *pParam);
+    void f_vIsolate(void);
+    void f_vDesInit(void);
+    void f_vInit(CLinkTypeActor &ro_Type, int s32_ObjectId);
+    CLinkTypeActor  *mpoType;
+    int              ms32ACPObjectId;
+    CExtraEventActor m_oExtraActors;
+    CLinkActor      *m_poNext;
+    CLinkActor      *m_poPrevious;
+};
+
+struct CLinkActorPool
+{
+    static CLinkActor ms_oPool;
+    static void f_vSalvageActor(CLinkActor *poActor);
+    static CLinkActor *fs_poGetAnActor(void);
+};
+
+class CLinkTypeActor
 {
 public:
     SND_M_UsndNewDelete
     CLinkTypeActor(TTypedVar<float> &ro_VolumeModifier, int s32_TypeId, int s32_LineId, const tdstAllRetObjectSound *pst_IActor);
     virtual ~CLinkTypeActor();
-    CLinkActor *mfn_poGetActorFromIdInTypeActorInstance(int s32_ObjectId);
-    CLinkActor *mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_ChannelId);
-    unsigned char FUN_00422c60(void);
+    unsigned char mfn_bSoundPlaying(void);
     unsigned char mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId);
+    void mfn_vSynchronizeActorInTypeActorInstance(void);
+    CLinkActor *mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_Unused);
+    CLinkActor *mfn_poGetActorFromIdInTypeActorInstance(int s32_ActorId);
+    CLinkActor             m_oActors;
     TTypedVar<float>      &mroVolumeModifier;
     int                    ms32TypeId;
     int                    ms32LineId;
@@ -170,10 +220,11 @@ public:
     static CLinkTypeActorCont &mfn_roGetInstance(void);
     CLinkTypeActor *mfn_poGetActorTypeFromId(int s32_TypeId);
     int mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjectSound *pst_IActor);
+    unsigned char mfn_bInitActorResData(void);
     unsigned char mfn_bExecuteActorType(int s32_Cmd, int s32_TypeId);
     void mfn_vSetDefaultRolloff(const RollOffParam *pst_RollOff);
+    void mfn_vSynchroActorInstance(void);
     unsigned char FUN_0040a8e0(int s32_Cmd, usnd::slist<int> &ro_Types);
-    unsigned char FUN_00415140(void);
     static RollOffParam moACPRolloff;
     static CRolloffParam moRolloff;
     CActorResData *m_poStandardActorResData;
@@ -199,6 +250,8 @@ public:
     CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_ChannelSize);
     ~CSoundSemaphore();
     unsigned char mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
+    void f_vSynchro(void);
+    unsigned char FUN_00414980(int s32_HandleId);
     unsigned int mu32ChannelId;
     unsigned int mu32ChannelSize;
 };
@@ -213,24 +266,20 @@ public:
     unsigned char mfn_bRemoveSoundSemaphore(int s32_ChannelId);
     unsigned char mfn_bSynchroSoundSemaphore(void);
     void mfn_vDelete(void);
-    static CSoundSemaphoreCont &mfn_roGetInstance(void)
-    {
-        static CSoundSemaphoreCont oSingleton;
-        return oSingleton;
-    }
+    static CSoundSemaphoreCont &mfn_roGetInstance(void);
 };
 
 class CLinkCallbackResObj
 {
 public:
     SND_M_UsndNewDelete
-    CLinkCallbackResObj(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
+    CLinkCallbackResObj(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
     ~CLinkCallbackResObj();
     unsigned char mfn_bSynchroCallbackResObj(void);
-    CActorObj &mroActorObj;
-    CResObj   &mroResObj;
-    void     (__stdcall *mpfnProc)(int);
-    int        ms32Param;
+    CActorResObj &mroActorObj;
+    CResObj      &mroResObj;
+    void        (__stdcall *mpfnProc)(int);
+    int           ms32Param;
 };
 
 class CLinkCallbackResObjCont : public usnd::slist<CLinkCallbackResObj *>

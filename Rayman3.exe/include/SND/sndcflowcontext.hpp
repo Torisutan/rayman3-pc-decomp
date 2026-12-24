@@ -36,6 +36,7 @@ public:
     virtual bool fv_bInEditor(void);
     virtual void fv_vSetEditorMode(bool bInEditor);
     int f_eGetWritingMode(void);
+    bool FUN_00418350(void);
     smap<CFlow *, CFlowContext *, less<CFlow *> > m_oContexts;
     bool m_bInEditor;
     int  m_eWritingMode;

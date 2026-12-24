@@ -44,6 +44,18 @@ unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume)
     return b_Answer;
 }
 
+int fn_s32GetVolumeModifier(const char *sz_Name)
+{
+    CGlobalVarAccess &ro_GlobVar = CGlobalVarAccess::fs_roGetInst();
+    TTypedVar<float> *po_FloatVar;
+    int s32_Answer = -1;
+
+    po_FloatVar = (TTypedVar<float> *)ro_GlobVar.fv_poGetVar(sz_Name);
+    if (po_FloatVar)
+        s32_Answer = s32FindIndexOfDbValue(po_FloatVar->f_oGetValue());
+    return s32_Answer;
+}
+
 unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value)
 {
     CGlobalVarAccess &ro_GlobVar = CGlobalVarAccess::fs_roGetInst();

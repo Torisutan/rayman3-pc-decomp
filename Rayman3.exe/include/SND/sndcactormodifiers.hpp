@@ -3,7 +3,7 @@
 
 #include "SND/sndvar.hpp"
 
-class CActorObj;
+class CActorResObj;
 
 namespace usnd
 {
@@ -20,7 +20,7 @@ public:
     struct CModifierMap : public smap<TTypedVar<float> *, CVarModifier, less<TTypedVar<float> *> >
     {
     };
-    CActorModifiers(CActorObj *po_Actor, float fValue);
+    CActorModifiers(CActorResObj *po_Actor, float fValue);
     ~CActorModifiers();
     virtual void fv_vVarChanged(CVar &ro_Var);
     virtual void fv_vVarDestroyed(CVar &ro_Var);
@@ -30,26 +30,26 @@ public:
     virtual void fv_vRecomputeResult(void) = 0;
     void f_vSetDirectValue(float fValue);
 
-    float f_fGetValue(void) const { return m_fValue; }
-    float f_fTakeValue(void) { m_bChanged = false; return m_fValue; }
-    CActorObj   *m_poActor;
-    CModifierMap m_oModifiers;
+    float f_fGetValue(void) const { return m_fResultValue; }
+    float f_fTakeValue(void) { m_bResultChanged = false; return m_fResultValue; }
+    CActorResObj   *m_pActor;
+    CModifierMap m_oVariables;
     float        m_fDirectValue;
-    float        m_fValue;
-    bool         m_bChanged;
+    float        m_fResultValue;
+    bool         m_bResultChanged;
 };
 
 class CVolumeActorModifier : public CActorModifiers
 {
 public:
-    CVolumeActorModifier(CActorObj *po_Actor);
+    CVolumeActorModifier(CActorResObj *po_Actor);
     virtual void fv_vRecomputeResult(void);
 };
 
 class CPitchActorModifier : public CActorModifiers
 {
 public:
-    CPitchActorModifier(CActorObj *po_Actor);
+    CPitchActorModifier(CActorResObj *po_Actor);
     virtual void fv_vRecomputeResult(void);
 };
 }

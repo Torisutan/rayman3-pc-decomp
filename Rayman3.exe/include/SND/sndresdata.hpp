@@ -56,6 +56,14 @@ public:
     bool m_bUnknownC;
 };
 
+class CInterface
+{
+public:
+    CInterface(void) {}
+    virtual void fv_vRelease(void) = 0;
+    virtual void fv_vAddRef(void) = 0;
+};
+
 class CResObj;
 class CResType;
 
@@ -198,6 +206,17 @@ public:
     CLookupElement *m_poElement;
 };
 
+enum tdeEventType
+{
+    EPLAYEVENT = 0,
+    ESTOPEVENT = 1,
+    EPITCHEVENT = 2,
+    EVOLUMEEVENT = 3,
+    EEXTRAEVENT = 4,
+    ESTOPALLEVENT = 5,
+    ESTOPANDGO = 6
+};
+
 class CEventResData : public CResData
 {
 public:
@@ -214,7 +233,7 @@ public:
     float        m_fCoeffB;
     float        m_fCoeffC;
     float        m_fCoeffD;
-    unsigned int m_eEventType;
+    tdeEventType m_eEventType;
     CIdObjPtr<CResData> m_oTargetRes;
 };
 }

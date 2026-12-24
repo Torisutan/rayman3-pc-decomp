@@ -281,10 +281,18 @@ def sym_name(sym):
     return sym if sym.startswith("?") else sym.lstrip("_@").split("@", 1)[0]
 
 
+# The C++ behaves like two projects (inferred from the code, no build file survives): the engine's own sound files,
+# listed here, have exception frames, -GX; the sound library usnd has none and calls the tree helpers out of line, -MT.
+SND_R3 = {"%s.cpp" % n for n in """snd3d sndactor sndcJingle sndcextraeventactor sndclinkactor sndclinkcallbackresobj
+    sndclinkcallbackresobjcont sndclinkmicro sndclinkmicrocont sndclinktypeactor sndclinktypeactorcont
+    sndcsoundsemaphore sndcsoundsemaphorecont sndmicro sndpostponedplay sndslider sndswitch sndvolume""".split()}
+
+
 def compile_c(src, outdir, extra=(), include=()):
     """Compile `src` with Rayman 3's compiler; return (obj_path, stderr+stdout tail) - obj None on error.
     The result comes from build/cache when nothing the compile reads has changed."""
-    extra = list(extra) + (["-GX"] if src.lower().endswith(".cpp") else [])  # the C++ TUs catch exceptions
+    if src.lower().endswith(".cpp"):
+        extra = list(extra) + (["-GX"] if os.path.basename(src) in SND_R3 else ["-MT"])
     dirs = [os.path.abspath(d) for d in list(include) + [os.path.join(VC6, "VC98", "Include")]]
     key = None if os.environ.get("R3_NO_CACHE") else _compile_key(src, CC_FLAGS + list(extra), dirs)
     if key is None:

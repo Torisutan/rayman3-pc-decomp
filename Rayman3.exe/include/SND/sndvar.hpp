@@ -2,7 +2,6 @@
 #define SND_SNDVAR_HPP
 
 #include <string.h>
-#include <string.h>
 #include "SND/sstring.hpp"
 #include "SND/sndcflowcontext.hpp"
 #include "SND/sndflow.hpp"
@@ -81,17 +80,33 @@ public:
     static void fs_vRead(CSrcFlow &ro_Flow, sstring &ro_String);
 };
 
+inline void SwapBytes(void *pv_Value)
+{
+    unsigned int *p_uiValue = (unsigned int *)pv_Value;
+
+    *p_uiValue = ((*p_uiValue & 0xFF) << 24) + ((*p_uiValue & 0xFF00) << 8) + ((*p_uiValue >> 8) & 0xFF00) + (*p_uiValue >> 24);
+}
+
 template <class T> inline void ReadFromFlow(CSrcFlow &ro_Flow, T &ro_Value)
 {
-    ro_Flow.fv_uiRead(&ro_Value, sizeof(T), 1);
+    ro_Flow.fv_uiRead(&ro_Value, 4, 1);
+    if (CFlowContextManager::fs_roGetInst().FUN_00418350())
+        SwapBytes(&ro_Value);
+}
+
+inline void ReadFromFlow(CSrcFlow &ro_Flow, char &rc_Value)
+{
+    ro_Flow.fv_uiRead(&rc_Value, 1, 1);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, bool &rb_Value)
 {
     unsigned int uiValue;
 
-    ro_Flow.fv_uiRead(&uiValue, 4, 1);
+    ReadFromFlow(ro_Flow, uiValue);
     rb_Value = uiValue != 0;
+    if (CFlowContextManager::fs_roGetInst().FUN_00418350())
+        SwapBytes(&rb_Value);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, sstring &ro_String)
@@ -151,7 +166,7 @@ template <class T> class TTypedVar : public CVar
 public:
     TTypedVar(const char *sz_Name) : CVar(sz_Name) {}
     void f_vSetValue(T oValue) { m_oValue = oValue; f_vValueChanged(); }
-    T f_oGetValue(void) { f_vValueAccessed(); return m_oValue; }
+    const T &f_oGetValue(void) { f_vValueAccessed(); return m_oValue; }
     T m_oValue;
 };
 
@@ -171,7 +186,8 @@ class CSndVarType
 public:
     enum tdeType
     {
-        eBaseType = 0
+        eBaseType = 0,
+        eObjVar = 3
     };
     CSndVarType(tdeType eType, const char *sz_Name);
     tdeType f_eGetType(void) const;
@@ -197,7 +213,7 @@ public:
         eChar = 4
     };
     CBaseVarType(tdeBaseType eBaseType, const char *sz_Name) : CSndVarType(CSndVarType::eBaseType, sz_Name), m_eBaseType(eBaseType) {}
-    tdeBaseType f_eGetBaseType(void) const;
+    tdeBaseType f_eGetBaseType(void) const { return m_eBaseType; }
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const;
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow) const;
     tdeBaseType m_eBaseType;

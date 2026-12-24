@@ -19,6 +19,25 @@ struct tdstHandlerCall
     void          *m_pvParams;
 };
 
+struct tdstNamedHandlerCall
+{
+    const char *m_szName;
+    void       *m_pvParams;
+};
+
+struct tdstProgHandlerCall
+{
+    const char *m_szName;
+    void       *m_pvParams;
+    bool        m_bUnknown08;
+};
+
+struct tdstValueCmd
+{
+    int   m_iSource;
+    float m_fValue;
+};
+
 class CResObjState
 {
 public:
@@ -26,24 +45,35 @@ public:
     CResObjState(void);
     ~CResObjState();
     void f_vScanAvailableCommands(void);
+    char f_bIsPlaying(void);
     void f_vInvalidate(void);
-    void f_vSetValue(CResObj &ro_Obj, const sstring &ro_Name, CResObj *po_Parent);
+    void f_vSetValue(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, bool bResident, CResObj *po_Owner);
     void f_vIsolate(void);
     void f_vExecCmd(unsigned int uiCmd, void *pv_Param);
+    bool f_bHasUserData(const void *pv_UserData, int i_UserDataSize) const
+    {
+        if (m_iUserDataSize != i_UserDataSize)
+            return false;
+        if (m_iUserDataSize <= 0)
+            return m_pvUserData == pv_UserData;
+        return memcmp(m_pvUserData, pv_UserData, m_iUserDataSize) == 0;
+    }
     static unsigned int ms_uiNextInstanceId;
-    CResObj      *m_poObj;
-    sstring       m_oName;
-    unsigned int  m_uiInstanceId;
+    CResObj      *m_poResObj;
+    unsigned int  m_uiInstance;
     bool          m_bPlayable;
-    bool          m_bRes2D;
-    bool          m_bUnknown16;
-    bool          m_bRes3D;
-    bool          m_bUnknown18;
-    bool          m_bParentCmds;
+    bool          m_b2DRes;
+    bool          m_b3DRes;
+    bool          m_bHasPosition;
+    bool          m_bAcceptsSet2DParamsCmd;
+    bool          m_bOwnerIsAProgram;
+    bool          m_bResident;
+    void         *m_pvUserData;
+    int           m_iUserDataSize;
     CResObjState *m_poNext;
-    CResObjState *m_poPrev;
-    CResObj      *m_poParent;
-    int           m_iNbRefs;
+    CResObjState *m_poPrevious;
+    CResObj      *m_poOwner;
+    unsigned int  m_uiLockCount;
 };
 
 class CResObjStatePool
@@ -59,18 +89,18 @@ public:
 
 inline void CResObjState::f_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {
-    if (m_poParent && m_bParentCmds)
+    if (m_poOwner && m_bOwnerIsAProgram)
     {
         CBoolRefParam oDone;
         tdstParentCmd stCmd;
 
         stCmd.m_p_uiCmd = &uiCmd;
         stCmd.m_pvParam = &oDone;
-        m_poParent->fv_vExecCmd(0x3EA, &stCmd);
+        m_poOwner->fv_vExecCmd(1000, &stCmd);
         if (oDone.f_bGetValue() == true)
             return;
     }
-    m_poObj->fv_vExecCmd(uiCmd, pv_Param);
+    m_poResObj->fv_vExecCmd(uiCmd, pv_Param);
 }
 }
 

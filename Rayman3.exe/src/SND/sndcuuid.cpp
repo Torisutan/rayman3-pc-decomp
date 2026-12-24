@@ -14,8 +14,8 @@ usnd::CUUID::CUUID(const CUUID &ro_Id) : m_uiHighWord(ro_Id.m_uiHighWord), m_uiL
 
 void usnd::CUUID::f_vReadFromFlow(CSrcFlow &ro_Flow)
 {
-    ReadFromFlow(ro_Flow, m_uiHighWord);
-    ReadFromFlow(ro_Flow, m_uiLowWord);
+    ro_Flow.fv_uiRead(&m_uiHighWord, 4, 1);
+    ro_Flow.fv_uiRead(&m_uiLowWord, 4, 1);
 }
 
 void usnd::CUUID::f_vWriteToFlow(CDestFlow &ro_Flow) const
