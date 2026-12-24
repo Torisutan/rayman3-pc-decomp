@@ -82,7 +82,14 @@ class CProgGlobals
 {
 public:
     CProgGlobals(void) : m_p_ucGlobals(0) {}
-    ~CProgGlobals();
+    ~CProgGlobals()
+    {
+        if (m_p_ucGlobals)
+        {
+            usnd_free(m_p_ucGlobals);
+            m_p_ucGlobals = 0;
+        }
+    }
     bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgramResObj *po_ResObj);
     CHdlrMgr &f_roGetHdlrMgr(void);
     unsigned char  *m_p_ucGlobals;
@@ -152,7 +159,7 @@ public:
     bool FUN_0042add0(CProgExecContext &ro_Context);
     CProgGlobals &FUN_0042ae00(void);
     CTimers          m_oTimers;
-    CCritSect        m_oCritSect;
+    CUnknownMutex    m_oMutex;
     CProgGlobals     m_oGlobals;
     tdpfn_poGetFn    m_pfnGetFn;
     bool             m_bInitialised;

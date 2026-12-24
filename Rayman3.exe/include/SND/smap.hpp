@@ -20,16 +20,17 @@ struct salloc
     static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
 };
 
+template <class T1, class T2> inline void _Construct(T1 *_P, const T2 &_V) { new ((void *)_P) T1(_V); }
+template <class T> inline void _Destroy(T *_P) { _P->~T(); }
+
 template <class T> struct sallocator
 {
     sallocator(void) {}
     static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
-    static void deallocate(T *poPtr, unsigned int uiCount)
-    {
-        if (uiCount != 0)
-            salloc::deallocate(poPtr, uiCount * sizeof(T));
-    }
-    static void destroy(T *poPtr) { poPtr->~T(); }
+    static void *_Charalloc(unsigned int uiSize) { return usnd_malloc(uiSize); }
+    static void deallocate(void *pvPtr, unsigned int uiCount) { salloc::_S_dealloc(pvPtr, uiCount); }
+    static void construct(T *poPtr, const T &roValue) { _Construct(poPtr, roValue); }
+    static void destroy(T *poPtr) { _Destroy(poPtr); }
 };
 
 template <class T> struct less
@@ -366,7 +367,7 @@ template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &r
         ++ro_uiCount;
 }
 
-template <class K, class V, class KFN, class CMP> struct stree : public streebase
+template <class K, class V, class KFN, class CMP, class A> struct stree : public streebase
 {
     struct sTreeNode : public streebase::sTreeLink
     {
@@ -385,12 +386,12 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
         sTreeNode *_Mynode(void) const { return (sTreeNode *)_Ptr; }
     };
 
-    explicit stree(const CMP &_roPred, bool _bMulti, const sallocator<V> &_roAlloc)
+    explicit stree(const CMP &_roPred, bool _bMulti, const A &_roAlloc)
         : streebase(_bMulti), allocator(_roAlloc), key_compare(_roPred)
     {
         _Init();
     }
-    stree(const stree<K, V, KFN, CMP> &_roTree)
+    stree(const stree<K, V, KFN, CMP, A> &_roTree)
         : streebase(_roTree._Multi), allocator(_roTree.allocator), key_compare(_roTree.key_compare)
     {
         _Init();
@@ -462,7 +463,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
     {
         sTreeNode *_pNode = (sTreeNode *)base_erase((_oPos++)._Mynode());
 
-        sallocator<V>::destroy(&_pNode->m_oValue);
+        _Destval(&_pNode->m_oValue);
         _Freenode(_pNode);
         return _oPos;
     }
@@ -502,7 +503,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
     iterator upper_bound(const K &_roKey) { return iterator(_Ubound(_roKey)); }
     spair<iterator, iterator> equal_range(const K &_roKey) { return spair<iterator, iterator>(lower_bound(_roKey), upper_bound(_roKey)); }
 
-    void _Copy(const stree<K, V, KFN, CMP> &_roTree)
+    void _Copy(const stree<K, V, KFN, CMP, A> &_roTree)
     {
         _Root() = _Copy(_roTree._Root(), _GetHead());
         _Size = _roTree.size();
@@ -538,7 +539,7 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
         {
             _Erase((sTreeNode *)_Right(_pNode2));
             _pNode2 = (sTreeNode *)_Left(_pNode2);
-            sallocator<V>::destroy(&_pNode->m_oValue);
+            _Destval(&_pNode->m_oValue);
             _Freenode(_pNode);
         }
     }
@@ -608,32 +609,34 @@ template <class K, class V, class KFN, class CMP> struct stree : public streebas
     sTreeNode *&_Rmost(void) const { return (sTreeNode *&)_Right(_HeadLink); }
     sTreeNode *_Buynode(sTreeNode *_pParent, _Redbl _eColor)
     {
-        sTreeNode *_pNode = (sTreeNode *)salloc::allocate(sizeof(sTreeNode));
+        sTreeNode *_pNode = (sTreeNode *)allocator._Charalloc(sizeof(sTreeNode));
 
         _Parent(_pNode) = _pParent;
         _Color(_pNode) = _eColor;
         return _pNode;
     }
-    static void _Consval(V *_pValue, const V &_roValue) { new (_pValue) V(_roValue); }
-    void _Freenode(sTreeNode *_pNode) { salloc::deallocate(_pNode, 1); }
+    static void _Consval(V *_pValue, const V &_roValue) { _Construct(_pValue, _roValue); }
+    static void _Destval(V *_pValue) { _Destroy(_pValue); }
+    void _Freenode(sTreeNode *_pNode) { allocator.deallocate(_pNode, 1); }
     sTreeNode *_GetHead(void) const { return (sTreeNode *)_HeadLink; }
 
-    sallocator<V> allocator;
-    CMP           key_compare;
+    A   allocator;
+    CMP key_compare;
 };
-template <class K, class T, class CMP> struct smap
+template <class K, class T, class CMP = less<K>, class A = sallocator<T> > struct smap
 {
     typedef spair<const K, T> V;
     struct _Kfn
     {
         static const K &_Get(const V &ro_Value) { return ro_Value.first; }
     };
-    typedef stree<K, V, _Kfn, CMP> _Imp;
+    typedef stree<K, V, _Kfn, CMP, A> _Imp;
     typedef typename _Imp::iterator iterator;
-    explicit smap(const CMP &ro_Pred = CMP(), const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    explicit smap(const CMP &ro_Pred = CMP(), const A &ro_Alloc = A()) : _Tr(ro_Pred, false, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
+    A &get_allocator(void) { return _Tr.allocator; }
     void clear(void) { _Tr.clear(); }
     iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
     iterator lower_bound(const K &ro_Key) { return _Tr.lower_bound(ro_Key); }
@@ -655,16 +658,16 @@ template <class K, class T, class CMP> struct smap
     _Imp _Tr;
 };
 
-template <class K, class T, class CMP> struct smultimap
+template <class K, class T, class CMP = less<K>, class A = sallocator<T> > struct smultimap
 {
     typedef spair<const K, T> V;
     struct _Kfn
     {
         static const K &_Get(const V &ro_Value) { return ro_Value.first; }
     };
-    typedef stree<K, V, _Kfn, CMP> _Imp;
+    typedef stree<K, V, _Kfn, CMP, A> _Imp;
     typedef typename _Imp::iterator iterator;
-    explicit smultimap(const CMP &ro_Pred = CMP(), const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, true, ro_Alloc) {}
+    explicit smultimap(const CMP &ro_Pred = CMP(), const A &ro_Alloc = A()) : _Tr(ro_Pred, true, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -678,15 +681,15 @@ template <class K, class T, class CMP> struct smultimap
     _Imp _Tr;
 };
 
-template <class K, class CMP> struct sset
+template <class K, class CMP = less<K>, class A = sallocator<K> > struct sset
 {
     struct _Kfn
     {
         static const K &_Get(const K &ro_Value) { return ro_Value; }
     };
-    typedef stree<K, K, _Kfn, CMP> _Imp;
+    typedef stree<K, K, _Kfn, CMP, A> _Imp;
     typedef typename _Imp::iterator iterator;
-    explicit sset(const CMP &ro_Pred = CMP(), const sallocator<K> &ro_Alloc = sallocator<K>()) : _Tr(ro_Pred, false, ro_Alloc) {}
+    explicit sset(const CMP &ro_Pred = CMP(), const A &ro_Alloc = A()) : _Tr(ro_Pred, false, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }

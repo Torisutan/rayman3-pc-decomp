@@ -306,19 +306,19 @@
   "status": "EXACT"
  },
  "0040aab0": {
-  "name": "?begin@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE?AUiterator@12@XZ",
+  "name": "?begin@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE?AUiterator@12@XZ",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 13,
   "status": "EXACT"
  },
  "0040aac0": {
-  "name": "?find@?$stree@HU?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@U_Kfn@?$smap@HPAVCLinkTypeActor@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAE?AUiterator@12@ABH@Z",
+  "name": "?find@?$stree@HU?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@U_Kfn@?$smap@HPAVCLinkTypeActor@@U?$less@H@usnd@@U?$sallocator@PAVCLinkTypeActor@@@3@@2@U?$less@H@2@U?$sallocator@PAVCLinkTypeActor@@@2@@usnd@@QAE?AUiterator@12@ABH@Z",
   "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
   "len": 101,
   "status": "EXACT"
  },
  "0040ab30": {
-  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@U_Kfn@?$smap@HPAVCLinkTypeActor@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@U_Kfn@?$smap@HPAVCLinkTypeActor@@U?$less@H@usnd@@U?$sallocator@PAVCLinkTypeActor@@@3@@2@U?$less@H@2@U?$sallocator@PAVCLinkTypeActor@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
   "len": 57,
   "status": "EXACT"
@@ -642,7 +642,7 @@
   "status": "EXACT"
  },
  "0040c140": {
-  "name": "?find@?$stree@PBDU?$spair@QBDI@usnd@@U_Kfn@?$smap@PBDIUCStringIsLess@usnd@@@2@UCStringIsLess@2@@usnd@@QAE?AUiterator@12@ABQBD@Z",
+  "name": "?find@?$stree@PBDU?$spair@QBDI@usnd@@U_Kfn@?$smap@PBDIUCStringIsLess@usnd@@U?$sallocator@I@2@@2@UCStringIsLess@2@U?$sallocator@I@2@@usnd@@QAE?AUiterator@12@ABQBD@Z",
   "src": "Rayman3.exe/src/SND/snd3d.cpp",
   "len": 207,
   "status": "EXACT"
@@ -666,7 +666,7 @@
   "status": "EXACT"
  },
  "0040c3c0": {
-  "name": "??1?$smap@HPAVCSoundSemaphore@@U?$less@H@usnd@@@usnd@@QAE@XZ",
+  "name": "??1?$smap@HPAVCSoundSemaphore@@U?$less@H@usnd@@U?$sallocator@PAVCSoundSemaphore@@@3@@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcsoundsemaphorecont.cpp",
   "len": 152,
   "status": "EXACT"
@@ -702,7 +702,7 @@
   "status": "EXACT"
  },
  "0040c730": {
-  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCSoundSemaphore@@@usnd@@U_Kfn@?$smap@HPAVCSoundSemaphore@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCSoundSemaphore@@@usnd@@U_Kfn@?$smap@HPAVCSoundSemaphore@@U?$less@H@usnd@@U?$sallocator@PAVCSoundSemaphore@@@3@@2@U?$less@H@2@U?$sallocator@PAVCSoundSemaphore@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcsoundsemaphorecont.cpp",
   "len": 57,
   "status": "EXACT"
@@ -989,6 +989,144 @@
   "len": 12,
   "status": "EXACT"
  },
+ "0040e040": {
+  "name": "??0CIdObjLoader@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 122,
+  "status": "EXACT"
+ },
+ "0040e210": {
+  "name": "?f_poLoadIdObj@CIdObjLoader@usnd@@UAEPAVCIdObj@2@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 395,
+  "status": "EXACT"
+ },
+ "0040e780": {
+  "name": "?assign@sstring@usnd@@QAEXPBDI@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 73,
+  "status": "EXACT"
+ },
+ "0040e7d0": {
+  "name": "?SwapBytes@usnd@@YAXPAI@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "0040e840": {
+  "name": "?fv_FlushCache@CIdObjLoader@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 191,
+  "status": "EXACT"
+ },
+ "0040e900": {
+  "name": "??MCUUID@usnd@@QBE_NABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0040e920": {
+  "name": "?f_vClearIndex@CIdObjLoader@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 199,
+  "status": "EXACT"
+ },
+ "0040ed80": {
+  "name": "??Eiterator@?$slist@VCIdObjInfo@usnd@@U?$sallocator@VCIdObjInfo@usnd@@@2@@usnd@@QAE?AU012@H@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "0040f010": {
+  "name": "?insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 469,
+  "status": "EXACT"
+ },
+ "0040f1f0": {
+  "name": "?find@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAE?AUiterator@12@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "0040f280": {
+  "name": "?insert@?$slist@VCIdObjInfo@usnd@@U?$sallocator@VCIdObjInfo@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@ABVCIdObjInfo@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 81,
+  "status": "EXACT"
+ },
+ "0040f2e0": {
+  "name": "?_Buynode@?$slist@VCIdObjInfo@usnd@@U?$sallocator@VCIdObjInfo@usnd@@@2@@usnd@@QAEPAU_Node@12@PAU312@0@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0040f6e0": {
+  "name": "?_Insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@U_Kfn@?$smap@UCUUID@usnd@@VCIdObjInfo@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 174,
+  "status": "EXACT"
+ },
+ "0040f790": {
+  "name": "?_Erase@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 57,
+  "status": "EXACT"
+ },
+ "0040f7d0": {
+  "name": "?_Insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 174,
+  "status": "EXACT"
+ },
+ "0040faa0": {
+  "name": "?_Buynode@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@U_Kfn@?$smap@UCUUID@usnd@@VCIdObjInfo@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 52,
+  "status": "EXACT"
+ },
+ "0040fb00": {
+  "name": "?_Charalloc@?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@usnd@@QAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 46,
+  "status": "EXACT"
+ },
+ "0040fb30": {
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@1@ABU21@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 37,
+  "status": "EXACT"
+ },
+ "0040fb60": {
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@1@ABU21@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0040fba0": {
+  "name": "??_GCAllocBlock@?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@usnd@@QAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 50,
+  "status": "EXACT"
+ },
+ "0040fbe0": {
+  "name": "??0?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@usnd@@QAE@ABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "0040fc10": {
+  "name": "??0?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@usnd@@QAE@ABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "0040fc50": {
+  "name": "??0CAllocBlock@?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@usnd@@QAE@IPAV012@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 47,
+  "status": "EXACT"
+ },
  "0040fcb0": {
   "name": "SND_fn_s32AddVolumeLineSound",
   "src": "Rayman3.exe/src/SND/sndslider.cpp",
@@ -1044,7 +1182,7 @@
   "status": "EXACT"
  },
  "004101a0": {
-  "name": "?_Lbound@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QBEPAUsTreeNode@12@ABQBD@Z",
+  "name": "?_Lbound@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQBD@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
   "len": 97,
   "status": "EXACT"
@@ -1085,6 +1223,12 @@
   "len": 179,
   "status": "EXACT"
  },
+ "00411090": {
+  "name": "??1sstring@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 20,
+  "status": "EXACT"
+ },
  "00411760": {
   "name": "??1CLinkCallbackResObjCont@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/snd3d.cpp",
@@ -1122,31 +1266,31 @@
   "status": "EXACT"
  },
  "00411c80": {
-  "name": "??0iterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE@ABU012@@Z",
+  "name": "??0iterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE@ABU012@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 13,
   "status": "EXACT"
  },
  "00411c90": {
-  "name": "?_Erase@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcglobalvaraccess.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "00411cd0": {
-  "name": "?_Insert@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QBDPAVCVar@usnd@@@2@@Z",
+  "name": "?_Insert@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QBDPAVCVar@usnd@@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
   "len": 199,
   "status": "EXACT"
  },
  "00411da0": {
-  "name": "??0?$spair@Uiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@U123@@usnd@@QAE@ABUiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@1@0@Z",
+  "name": "??0?$spair@Uiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@U123@@usnd@@QAE@ABUiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@1@0@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 22,
   "status": "EXACT"
  },
  "00411dc0": {
-  "name": "?_Ubound@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QBEPAUsTreeNode@12@ABQBD@Z",
+  "name": "?_Ubound@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$smap@PBDPAVCVar@usnd@@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PAVCVar@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQBD@Z",
   "src": "Rayman3.exe/src/SND/sndcglobalvaraccess.cpp",
   "len": 97,
   "status": "EXACT"
@@ -1458,19 +1602,19 @@
   "status": "EXACT"
  },
  "00413940": {
-  "name": "?erase@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
+  "name": "?erase@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 179,
   "status": "EXACT"
  },
  "00413a00": {
-  "name": "?_Erase@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "00413a40": {
-  "name": "?_Init@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@@usnd@@QAEXXZ",
+  "name": "?_Init@?$stree@PAVCTimer@usnd@@PAV12@U_Kfn@?$sset@PAVCTimer@usnd@@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@2@U?$less@PAVCTimer@usnd@@@2@U?$sallocator@PAVCTimer@usnd@@@2@@usnd@@QAEXXZ",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 39,
   "status": "EXACT"
@@ -1506,25 +1650,25 @@
   "status": "EXACT"
  },
  "00413e10": {
-  "name": "?erase@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
+  "name": "?erase@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 179,
   "status": "EXACT"
  },
  "00413ed0": {
-  "name": "?erase@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
+  "name": "?erase@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 179,
   "status": "EXACT"
  },
  "00413f90": {
-  "name": "?_Erase@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "00413fd0": {
-  "name": "?_Erase@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 57,
   "status": "EXACT"
@@ -1632,19 +1776,19 @@
   "status": "EXACT"
  },
  "00414a10": {
-  "name": "??Eiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE?AU012@H@Z",
+  "name": "??Eiterator@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE?AU012@H@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 91,
   "status": "EXACT"
  },
  "00414a70": {
-  "name": "?lower_bound@?$stree@HU?$spair@$$CBHPAVCSoundSemaphoreInfo@@@usnd@@U_Kfn@?$smap@HPAVCSoundSemaphoreInfo@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAE?AUiterator@12@ABH@Z",
+  "name": "?lower_bound@?$stree@HU?$spair@$$CBHPAVCSoundSemaphoreInfo@@@usnd@@U_Kfn@?$smap@HPAVCSoundSemaphoreInfo@@U?$less@H@usnd@@U?$sallocator@PAVCSoundSemaphoreInfo@@@3@@2@U?$less@H@2@U?$sallocator@PAVCSoundSemaphoreInfo@@@2@@usnd@@QAE?AUiterator@12@ABH@Z",
   "src": "Rayman3.exe/src/SND/sndcsoundsemaphore.cpp",
   "len": 48,
   "status": "EXACT"
  },
  "00414ae0": {
-  "name": "?_Insert@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBHPAVCLinkMicro@@@2@@Z",
+  "name": "?_Insert@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@U?$sallocator@PAVCLinkMicro@@@3@@2@U?$less@H@2@U?$sallocator@PAVCLinkMicro@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBHPAVCLinkMicro@@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndclinkmicrocont.cpp",
   "len": 160,
   "status": "EXACT"
@@ -1722,13 +1866,13 @@
   "status": "EXACT"
  },
  "00415280": {
-  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@U?$sallocator@PAVCLinkMicro@@@3@@2@U?$less@H@2@U?$sallocator@PAVCLinkMicro@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndclinkmicrocont.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "004152c0": {
-  "name": "?_Lbound@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QBEPAUsTreeNode@12@ABH@Z",
+  "name": "?_Lbound@?$stree@HU?$spair@$$CBHPAVCLinkMicro@@@usnd@@U_Kfn@?$smap@HPAVCLinkMicro@@U?$less@H@usnd@@U?$sallocator@PAVCLinkMicro@@@3@@2@U?$less@H@2@U?$sallocator@PAVCLinkMicro@@@2@@usnd@@QBEPAUsTreeNode@12@ABH@Z",
   "src": "Rayman3.exe/src/SND/sndclinkmicrocont.cpp",
   "len": 44,
   "status": "EXACT"
@@ -1788,7 +1932,7 @@
   "status": "EXACT"
  },
  "00415b60": {
-  "name": "?_Erase@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcvar.cpp",
   "len": 57,
   "status": "EXACT"
@@ -2003,6 +2147,12 @@
   "len": 297,
   "status": "EXACT"
  },
+ "00416ba0": {
+  "name": "?f_poGetIdObj@CIdObjPtrMgr@usnd@@QAEPAVCIdObj@2@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 85,
+  "status": "EXACT"
+ },
  "00416f70": {
   "name": "?f_roAddIdObjReference@CIdObjPtrMgr@usnd@@QAEAAVCLookupElement@2@ABUCUUID@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
@@ -2010,31 +2160,43 @@
   "status": "EXACT"
  },
  "00416fa0": {
-  "name": "?erase@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AUiterator@12@U312@0@Z",
+  "name": "?erase@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AUiterator@12@U312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 179,
   "status": "EXACT"
  },
  "00417060": {
-  "name": "?equal_range@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AU?$spair@Uiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@U123@@2@ABQAVCLookupTable@CIdObjPtrMgr@2@@Z",
+  "name": "?equal_range@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE?AU?$spair@Uiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@U123@@2@ABQAVCLookupTable@CIdObjPtrMgr@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 93,
   "status": "EXACT"
  },
  "004170c0": {
-  "name": "?_Erase@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 57,
+  "status": "EXACT"
+ },
+ "00417100": {
+  "name": "?lower_bound@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@U_Kfn@?$smap@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@usnd@@QAE?AUiterator@12@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 73,
   "status": "EXACT"
  },
  "00417150": {
-  "name": "?_Erase@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@U_Kfn@?$smap@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@U_Kfn@?$smap@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 57,
   "status": "EXACT"
  },
+ "00417260": {
+  "name": "?_Lbound@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@@2@U_Kfn@?$smap@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
+  "len": 67,
+  "status": "EXACT"
+ },
  "004172b0": {
-  "name": "?_Distance@usnd@@YAXUiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@1@0AAI@Z",
+  "name": "?_Distance@usnd@@YAXUiterator@?$stree@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAV123@U_Kfn@?$sset@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@3@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@U?$sallocator@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@1@0AAI@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjptrmgr.cpp",
   "len": 92,
   "status": "EXACT"
@@ -2178,13 +2340,13 @@
   "status": "EXACT"
  },
  "00418390": {
-  "name": "?_Erase@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@U?$sallocator@PAVCFlowContext@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@U?$sallocator@PAVCFlowContext@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcflowcontextmanager.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "004183d0": {
-  "name": "?_Insert@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@@Z",
+  "name": "?_Insert@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@U?$sallocator@PAVCFlowContext@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@U?$sallocator@PAVCFlowContext@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcflowcontextmanager.cpp",
   "len": 160,
   "status": "EXACT"
@@ -2211,6 +2373,12 @@
   "name": "?f_bInEditor@CFlowContext@usnd@@QAE_NXZ",
   "src": "Rayman3.exe/src/SND/sndcflowcontext.cpp",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00418530": {
+  "name": "?fs_vRead@CSrcFlowHelper@usnd@@SAXAAVCSrcFlow@2@AAUsstring@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcsrcflowhelper.cpp",
+  "len": 169,
   "status": "EXACT"
  },
  "004185e0": {
@@ -2355,6 +2523,48 @@
   "name": "?fv_uiRead@CStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AEIPAXII@Z",
   "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00418ad0": {
+  "name": "??0CUnknownRef0@usnd@@QAE@ABV01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 140,
+  "status": "EXACT"
+ },
+ "00418b60": {
+  "name": "??0CUnknownRef0@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "00418b80": {
+  "name": "?f_vReadFromFlow@CUnknownRef0@usnd@@QAEXAAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 1129,
+  "status": "EXACT"
+ },
+ "00419000": {
+  "name": "?FUN_00419000@CUnknownRef0@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 52,
+  "status": "EXACT"
+ },
+ "00419040": {
+  "name": "??0CIdObjInfo@usnd@@QAE@ABV01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 197,
+  "status": "EXACT"
+ },
+ "00419110": {
+  "name": "??0CIdObjInfo@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 56,
+  "status": "EXACT"
+ },
+ "00419150": {
+  "name": "?f_vReadFromFlow@CIdObjInfo@usnd@@QAEXAAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjinfo.cpp",
+  "len": 332,
   "status": "EXACT"
  },
  "00419310": {
@@ -3408,27 +3618,39 @@
   "status": "EXACT"
  },
  "0041f1c0": {
-  "name": "?erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "name": "?erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 105,
   "status": "EXACT"
  },
  "0041f410": {
-  "name": "?erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "name": "?erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 73,
   "status": "EXACT"
  },
  "0041f460": {
-  "name": "?_Erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 111,
   "status": "EXACT"
  },
+ "0041f4d0": {
+  "name": "?_Insert@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABV?$CIdObjPtr@VCProgramResData@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 159,
+  "status": "EXACT"
+ },
  "0041f570": {
-  "name": "?_Erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 79,
+  "status": "EXACT"
+ },
+ "0041f780": {
+  "name": "??0?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@QAE@ABV01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 41,
   "status": "EXACT"
  },
  "0041f820": {
@@ -3509,15 +3731,21 @@
   "len": 123,
   "status": "EXACT"
  },
+ "00420fa0": {
+  "name": "?_Insert@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIVCCmdDescr@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
+  "len": 159,
+  "status": "EXACT"
+ },
  "004212e0": {
-  "name": "?_Copy@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEPAUsTreeNode@12@PAU312@0@Z",
+  "name": "?_Copy@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 148,
   "status": "EXACT"
  },
  "00421380": {
   "name": "??0?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@QAE@ABU01@@Z",
-  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "src": "Rayman3.exe/src/SND/sndccmdinterface.cpp",
   "len": 29,
   "status": "EXACT"
  },
@@ -3545,32 +3773,44 @@
   "len": 237,
   "status": "EXACT"
  },
+ "00421cf0": {
+  "name": "?insert@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@_N@2@ABU?$spair@QBDVCCmdInterface@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 658,
+  "status": "EXACT"
+ },
+ "00422140": {
+  "name": "?_Insert@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QBDVCCmdInterface@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 199,
+  "status": "EXACT"
+ },
  "00422210": {
-  "name": "?_Copy@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEPAUsTreeNode@12@PAU312@0@Z",
+  "name": "?_Copy@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@0@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 154,
   "status": "EXACT"
  },
  "004222b0": {
-  "name": "?_Buynode@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "name": "?_Buynode@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCCmdDescr@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 27,
   "status": "EXACT"
  },
  "004222d0": {
-  "name": "?_Buynode@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "name": "?_Buynode@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@VCCmdInterface@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 27,
   "status": "EXACT"
  },
  "004222f0": {
-  "name": "?_Consval@?$stree@PBDU?$spair@QBDVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@SAXPAU?$spair@QBDVCCmdInterface@usnd@@@2@ABU32@@Z",
+  "name": "?_Construct@usnd@@YAXPAU?$spair@QBDVCCmdInterface@usnd@@@1@ABU21@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 226,
   "status": "EXACT"
  },
  "004225c0": {
-  "name": "?_Consval@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$smap@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@SAXPAU?$spair@$$CBIVCCmdDescr@usnd@@@2@ABU32@@Z",
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBIVCCmdDescr@usnd@@@1@ABU21@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 29,
   "status": "EXACT"
@@ -3588,7 +3828,7 @@
   "status": "EXACT"
  },
  "00422bc0": {
-  "name": "?_Insert@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABQAVCVarNotifTarget@2@@Z",
+  "name": "?_Insert@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@U?$sallocator@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABQAVCVarNotifTarget@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcvar.cpp",
   "len": 154,
   "status": "EXACT"
@@ -3671,6 +3911,12 @@
   "len": 314,
   "status": "EXACT"
  },
+ "00423620": {
+  "name": "?f_vUpdateRunningObjs@CActorProgramContext@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 349,
+  "status": "EXACT"
+ },
  "00423780": {
   "name": "?fv_vRemoveRunningObj@CActorProgramContext@usnd@@UAEXAAVCResObj@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
@@ -3735,6 +3981,12 @@
   "name": "?f_poFindState@CActorProgramContext@usnd@@QAEPAVCResObjState@2@AAVCResObj@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
   "len": 25,
+  "status": "EXACT"
+ },
+ "00423b60": {
+  "name": "?f_vKill@CActorProgramContext@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcactorprogramcontext.cpp",
+  "len": 289,
   "status": "EXACT"
  },
  "00423c90": {
@@ -3840,13 +4092,13 @@
   "status": "EXACT"
  },
  "00424630": {
-  "name": "?_Erase@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 57,
   "status": "EXACT"
  },
  "00424670": {
-  "name": "?_Insert@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@@Z",
+  "name": "?_Insert@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 170,
   "status": "EXACT"
@@ -4230,15 +4482,21 @@
   "status": "EXACT"
  },
  "00428330": {
-  "name": "?erase@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "name": "?erase@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 49,
   "status": "EXACT"
  },
  "00428370": {
-  "name": "?_Erase@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
   "len": 57,
+  "status": "EXACT"
+ },
+ "00428450": {
+  "name": "?_Buynode@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 27,
   "status": "EXACT"
  },
  "004284b0": {
@@ -4488,7 +4746,7 @@
   "status": "EXACT"
  },
  "00429ee0": {
-  "name": "?_Consval@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@SAXPAU?$spair@QBDPBVCCmdInterface@usnd@@@2@ABU32@@Z",
+  "name": "?_Construct@usnd@@YAXPAU?$spair@QBDPBVCCmdInterface@usnd@@@1@ABU21@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 23,
   "status": "EXACT"
@@ -4553,6 +4811,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "0042a3b0": {
+  "name": "??1CProgramResObj@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
+  "len": 95,
+  "status": "EXACT"
+ },
  "0042a410": {
   "name": "?FUN_0042a410@CProgramResObj@usnd@@QAEXPAVCProgramContext@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
@@ -4607,44 +4871,50 @@
   "len": 4,
   "status": "EXACT"
  },
+ "0042ae10": {
+  "name": "?insert@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBIVCTimer@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
+  "len": 419,
+  "status": "EXACT"
+ },
  "0042afc0": {
-  "name": "?erase@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "name": "?erase@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
   "len": 59,
   "status": "EXACT"
  },
  "0042b000": {
-  "name": "?_Erase@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
   "len": 65,
   "status": "EXACT"
  },
  "0042b050": {
-  "name": "?_Insert@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIVCTimer@usnd@@@2@@Z",
+  "name": "?_Insert@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIVCTimer@usnd@@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
   "len": 165,
   "status": "EXACT"
  },
  "0042b100": {
-  "name": "?_Buynode@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "name": "?_Buynode@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@2@U?$less@I@2@U?$sallocator@VCTimer@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
   "len": 27,
   "status": "EXACT"
  },
  "0042b120": {
-  "name": "?_Lbound@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQAV?$TTypedVar@M@2@@Z",
+  "name": "?_Lbound@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQAV?$TTypedVar@M@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 44,
   "status": "EXACT"
  },
  "0042b150": {
-  "name": "?_Ubound@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQAV?$TTypedVar@M@2@@Z",
+  "name": "?_Ubound@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QBEPAUsTreeNode@12@ABQAV?$TTypedVar@M@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
   "len": 44,
   "status": "EXACT"
  },
  "0042b180": {
-  "name": "?_Consval@?$stree@IU?$spair@$$CBIVCTimer@usnd@@@usnd@@U_Kfn@?$smap@IVCTimer@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@SAXPAU?$spair@$$CBIVCTimer@usnd@@@2@ABU32@@Z",
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBIVCTimer@usnd@@@1@ABU21@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresobj.cpp",
   "len": 24,
   "status": "EXACT"
@@ -4920,13 +5190,13 @@
   "status": "EXACT"
  },
  "0042e880": {
-  "name": "?erase@?$stree@IU?$spair@$$CBIUsstring@usnd@@@usnd@@U_Kfn@?$smultimap@IUsstring@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "name": "?erase@?$stree@IU?$spair@$$CBIUsstring@usnd@@@usnd@@U_Kfn@?$smultimap@IUsstring@usnd@@U?$less@I@2@U?$sallocator@Usstring@usnd@@@2@@2@U?$less@I@2@U?$sallocator@Usstring@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcediwavefile.cpp",
   "len": 73,
   "status": "EXACT"
  },
  "0042e8d0": {
-  "name": "?_Erase@?$stree@IU?$spair@$$CBIUsstring@usnd@@@usnd@@U_Kfn@?$smultimap@IUsstring@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
+  "name": "?_Erase@?$stree@IU?$spair@$$CBIUsstring@usnd@@@usnd@@U_Kfn@?$smultimap@IUsstring@usnd@@U?$less@I@2@U?$sallocator@Usstring@usnd@@@2@@2@U?$less@I@2@U?$sallocator@Usstring@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
   "src": "Rayman3.exe/src/SND/sndcediwavefile.cpp",
   "len": 79,
   "status": "EXACT"
@@ -4944,7 +5214,7 @@
   "status": "EXACT"
  },
  "0042f330": {
-  "name": "??0?$spair@Uiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@_N@usnd@@QAE@ABUiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@1@AB_N@Z",
+  "name": "??0?$spair@Uiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@_N@usnd@@QAE@ABUiterator@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@1@AB_N@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 22,
   "status": "EXACT"
@@ -5055,6 +5325,12 @@
   "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@H@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcintvartype.cpp",
   "len": 101,
+  "status": "EXACT"
+ },
+ "0042ff40": {
+  "name": "??1CHdlrMgr@usnd@@QAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndchdlrmgr.cpp",
+  "len": 68,
   "status": "EXACT"
  },
  "0042ff90": {
@@ -19602,7 +19878,7 @@
   "status": "EXACT"
  },
  "00553ee0": {
-  "name": "?_Buynode@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
+  "name": "?_Buynode@?$stree@PBDU?$spair@QBDPBVCCmdInterface@usnd@@@usnd@@U_Kfn@?$smap@PBDPBVCCmdInterface@usnd@@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@2@UCStringIsLess@2@U?$sallocator@PBVCCmdInterface@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 27,
   "status": "EXACT"

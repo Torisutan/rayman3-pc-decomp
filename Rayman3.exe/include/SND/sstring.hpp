@@ -27,8 +27,9 @@ struct sstring
     {
         if (m_pcData != ms_szEmpty)
             usnd_free(m_pcData);
-        m_pcData = ms_szEmpty;
-        if (szBuffer)
+        if (!szBuffer)
+            m_pcData = ms_szEmpty;
+        else
             m_pcData = szBuffer;
     }
     sstring &operator=(const sstring &roString)

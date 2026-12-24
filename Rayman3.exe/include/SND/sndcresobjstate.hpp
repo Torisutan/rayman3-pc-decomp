@@ -104,6 +104,17 @@ inline void CResObjState::f_vExecCmd(unsigned int uiCmd, void *pv_Param)
     }
     m_poResObj->fv_vExecCmd(uiCmd, pv_Param);
 }
+
+inline char CResObjState::f_bIsPlaying(void)
+{
+    if (!m_bPlayable)
+        return true;
+
+    CBoolRefParam oPlaying;
+
+    f_vExecCmd(4, &oPlaying);
+    return oPlaying.f_bGetValue();
+}
 }
 
 #endif

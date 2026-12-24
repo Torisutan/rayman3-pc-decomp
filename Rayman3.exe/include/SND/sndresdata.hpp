@@ -14,7 +14,12 @@ struct CUUID
     CUUID(const CUUID &ro_Id);
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
     int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
-    bool operator<(const CUUID &ro_Id) const;
+    bool operator<(const CUUID &ro_Id) const
+    {
+        if (ro_Id.m_uiHighWord == m_uiHighWord)
+            return m_uiLowWord < ro_Id.m_uiLowWord;
+        return m_uiHighWord < ro_Id.m_uiHighWord;
+    }
     void f_vGenerate(void);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
     void f_vWriteToFlow(CDestFlow &ro_Flow) const;

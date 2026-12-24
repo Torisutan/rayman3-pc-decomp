@@ -101,6 +101,15 @@ void usnd::CIdObjPtrMgr::f_vRemoveIdObj(CIdObj &ro_Obj)
     }
 }
 
+CIdObj *usnd::CIdObjPtrMgr::f_poGetIdObj(const CUUID &ro_Id)
+{
+    tdoElements::iterator o_It = m_oElements.find(ro_Id);
+
+    if (o_It == m_oElements.end())
+        return NULL;
+    return (*o_It).second.second->m_poObj;
+}
+
 CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
 {
     CLookupElement &ro_Element = f_roFindOrCreateLUTElement(ro_Id);

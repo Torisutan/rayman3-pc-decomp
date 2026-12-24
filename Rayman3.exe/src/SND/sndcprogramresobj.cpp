@@ -80,6 +80,17 @@ usnd::CProgramResObj::CProgramResObj(CProgramResData &ro_ResData)
     }
 }
 
+usnd::CProgramResObj::~CProgramResObj()
+{
+    if (m_bInitialised)
+    {
+        CProgramResData *po_Data = (CProgramResData *)&f_roGetResData();
+
+        if (po_Data)
+            f_bInterpretDestr(m_poContext, po_Data->m_oHdr);
+    }
+}
+
 void usnd::CProgramResObj::FUN_0042a410(CProgramContext *po_Context)
 {
     m_poContext = po_Context;
@@ -168,9 +179,9 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         }
         break;
     case 5:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         FUN_0042a440(((tdstHandlerCall *)pv_Param)->m_poName->c_str(), ((tdstHandlerCall *)pv_Param)->m_pvParams);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     case 0:
     case 1:
@@ -183,10 +194,10 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             m_bPlayed = true;
         break;
     case 0x20:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         FUN_0042a410((CProgramContext *)pv_Param);
         FUN_0042aad0(m_poContext, ro_Data.m_oHdr);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     case 22:
         po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(22);
@@ -217,28 +228,28 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         }
         break;
     case 0x3EA:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         m_poContext->fv_vAddRunningObjRef(*this);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     case 0x3EB:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         m_poContext->fv_vReleaseRunningObjRef(*this);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     case 0x3E9:
     case 0x3EF:
         FUN_0042a440(((tdstNamedHandlerCall *)pv_Param)->m_szName, ((tdstNamedHandlerCall *)pv_Param)->m_pvParams);
         break;
     case 0x3EE:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         m_oTimers.FUN_0042a220();
         f_bInterpretDestr(m_poContext, ro_Data.m_oHdr);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     case 0x3EC:
         {
-            m_oCritSect.f_vEnter();
+            m_oMutex.f_vEnter();
 
             tdstStartTimer *p_stStart = (tdstStartTimer *)pv_Param;
             unsigned int *p_uiId = p_stStart->m_p_uiId;
@@ -251,13 +262,13 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
                 return;
             }
             *p_uiId = m_oTimers.FUN_0042a140(uiDelay, po_Target);
-            m_oCritSect.f_vLeave();
+            m_oMutex.f_vLeave();
         }
         break;
     case 0x3ED:
-        m_oCritSect.f_vEnter();
+        m_oMutex.f_vEnter();
         m_oTimers.FUN_00429ff0(*(unsigned int *)pv_Param);
-        m_oCritSect.f_vLeave();
+        m_oMutex.f_vLeave();
         break;
     }
 }

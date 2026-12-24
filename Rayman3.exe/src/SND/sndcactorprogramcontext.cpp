@@ -2,6 +2,7 @@
 #include "SND/sndcwavresdata.hpp"
 
 static CResObjState *gs_d_poFinished[100];
+static const char *gs_czProgramResData = "CProgramResData";
 
 usnd::CActorProgramContext::CActorProgramContext(CActorResObj *po_Actor) : m_pActor(po_Actor)
 {
@@ -97,6 +98,44 @@ unsigned int usnd::CActorProgramContext::fv_uiGetRunningObjsWithUserData(const v
     }
     m_oMutex.f_vLeave();
     return uiNb;
+}
+
+void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
+{
+    unsigned int uiNb = 0;
+    unsigned int ui;
+    CResObjState *po_State;
+
+    for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
+    {
+        if (po_State->m_uiLockCount == 0 && !po_State->f_bIsPlaying())
+            gs_d_poFinished[uiNb++] = po_State;
+    }
+    m_oMutex.f_vEnter();
+
+    CResObjState *po_Last = 0;
+
+    for (ui = 0; ui < uiNb; ui++)
+    {
+        po_State = gs_d_poFinished[ui];
+        po_State->f_vIsolate();
+        po_State->m_poNext = po_Last;
+        po_Last = po_State;
+        for (CResObjState *po_Child = m_oObjStates.m_poNext; po_Child; po_Child = po_Child->m_poNext)
+        {
+            if (po_Child->m_poOwner == po_State->m_poResObj)
+                po_Child->m_poOwner = 0;
+        }
+        if (ms_poNotifTarget)
+            ms_poNotifTarget->fv_vUnknown1(m_pActor, po_State->m_poResObj);
+    }
+    m_oMutex.f_vLeave();
+    for (ui = 0; ui < uiNb; ui++)
+    {
+        po_State = gs_d_poFinished[ui];
+        po_State->f_vInvalidate();
+        CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
+    }
 }
 
 void usnd::CActorProgramContext::fv_vRemoveRunningObj(CResObj &ro_Obj)
@@ -196,6 +235,53 @@ CResObjState *usnd::CActorProgramContext::f_poFindState(CResObj &ro_Obj)
     while (po_State && po_State->m_poResObj != &ro_Obj)
         po_State = po_State->m_poNext;
     return po_State;
+}
+
+void usnd::CActorProgramContext::f_vKill(void)
+{
+    CUnknownMutexUser o_User(m_oMutex);
+    CResObjState     *po_State;
+
+    for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
+    {
+        CResObj *po_Obj = po_State->m_poResObj;
+
+        if (!strcmp(po_Obj->m_roResType.m_czResDataClassName, gs_czProgramResData))
+            po_Obj->fv_vExecCmd(1006, NULL);
+    }
+
+    unsigned int uiNbLeft = 10000;
+
+    while (m_oObjStates.m_poNext && !m_oObjStates.m_poNext->m_bResident)
+    {
+        unsigned int  uiNb = 0;
+        CResObjState *po_Next = m_oObjStates.m_poNext;
+
+        while (po_Next && !po_Next->m_bResident)
+        {
+            po_State = po_Next;
+            po_Next = po_State->m_poNext;
+            if (po_State->m_uiLockCount == 0)
+            {
+                po_State->f_vIsolate();
+                po_State->f_vInvalidate();
+                CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
+            }
+            else
+                uiNb++;
+        }
+        if (uiNb == uiNbLeft)
+        {
+            for (po_State = m_oObjStates.m_poNext; po_State && !po_State->m_bResident; po_State = po_State->m_poNext)
+            {
+                while (po_State->m_uiLockCount)
+                    po_State->m_uiLockCount--;
+            }
+        }
+        uiNbLeft = uiNb;
+    }
+    for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
+        po_State->m_poResObj->fv_vExecCmd(0x20, this);
 }
 
 void usnd::CActorProgramContext::f_vSetRunningObjResident(CResObj *po_Obj)

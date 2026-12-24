@@ -6,9 +6,9 @@ void usnd::CProgHdlr::fv_vNotify(void *pv_Sender, void *pv_Param)
 {
     CProgramResObj *po_ResObj = m_poResObj;
 
-    po_ResObj->m_oCritSect.f_vEnter();
+    po_ResObj->m_oMutex.f_vEnter();
     po_ResObj->f_vInterpretHdlr(*this, pv_Param, m_szName);
-    po_ResObj->m_oCritSect.f_vLeave();
+    po_ResObj->m_oMutex.f_vLeave();
 }
 
 void usnd::CProgHdlr::fv_vRelease(void)

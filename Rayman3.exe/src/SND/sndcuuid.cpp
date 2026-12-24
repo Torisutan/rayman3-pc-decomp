@@ -23,8 +23,3 @@ void usnd::CUUID::f_vWriteToFlow(CDestFlow &ro_Flow) const
     WriteToFlow(ro_Flow, m_uiHighWord);
     WriteToFlow(ro_Flow, m_uiLowWord);
 }
-
-bool usnd::CUUID::operator<(const CUUID &ro_Id) const
-{
-    return m_uiHighWord == ro_Id.m_uiHighWord ? m_uiLowWord < ro_Id.m_uiLowWord : m_uiHighWord < ro_Id.m_uiHighWord;
-}

@@ -66,7 +66,7 @@ template <class T, class A = sallocator<T> > struct slist
         _S->_Prev = _Buynode(_S, _S->_Prev);
         _S = _S->_Prev;
         _S->_Prev->_Next = _S;
-        new (&_S->_Value) T(_X);
+        allocator.construct(&_S->_Value, _X);
         ++_Size;
         return iterator(_S);
     }
@@ -76,7 +76,7 @@ template <class T, class A = sallocator<T> > struct slist
 
         _S->_Prev->_Next = _S->_Next;
         _S->_Next->_Prev = _S->_Prev;
-        A::destroy(&_S->_Value);
+        allocator.destroy(&_S->_Value);
         _Freenode(_S);
         --_Size;
         return _P;

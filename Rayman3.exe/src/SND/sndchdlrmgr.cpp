@@ -2,6 +2,17 @@
 
 using namespace usnd;
 
+usnd::CHdlrMgr::~CHdlrMgr()
+{
+    unsigned int uiNb = m_poHdr->m_oHandlerIds.size();
+
+    for (unsigned int ui = 0; ui < uiNb; ui++)
+        m_d_oHdlrs[ui].~CProgHdlr();
+    if (m_d_oHdlrs)
+        usnd_free(m_d_oHdlrs);
+    m_d_oHdlrs = 0;
+}
+
 CProgHdlr *usnd::CHdlrMgr::fv_poGetHdlr(const char *sz_Name)
 {
     unsigned int uiHandler = m_poHdr->f_uiGetHandlerId(sz_Name);
