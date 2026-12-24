@@ -104,6 +104,7 @@ for																		\
 	(i)++,(hElement)=(hNextElement),(hNextElement)=(hElement)?LST2_M_DoubleLinkGetNextElement(n, (hElement)):LST2_C_DoubleLinkInvalid			\
 )
 #define LST2_M_DynamicForEachMovingElementOf(hAnchor, hElement, hNextElement, i)	LST2_M_DoubleLinkForEachMovingElementOf(Dyn, hAnchor, hElement, hNextElement, i)
+#define LST2_M_DynamicGetFather(hElement)						  LST2_M_DoubleLinkGetFather(Dyn, hElement)
 #define LST2_M_DynamicGetFirstElement(hAnchor)				LST2_M_DoubleLinkGetFirstElement(Dyn, hAnchor)
 #define LST2_M_DynamicGetNextElement(hElement)				LST2_M_DoubleLinkGetNextElement(Dyn, hElement)
 #define LST2_M_DynamicGetNumberOfElements(hAnchor)		LST2_M_DoubleLinkGetNumberOfElements(Dyn, hAnchor)

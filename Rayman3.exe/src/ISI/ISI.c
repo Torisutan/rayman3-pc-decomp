@@ -11,6 +11,49 @@ struct ISI_tdstISILOD_ {
     int d_fLightMapU;
 };
 
+unsigned char IPT_fn_ucGetFirstValidJoystick(void)
+{
+    unsigned char ucReturn;
+    unsigned int i;
+
+    ucReturn = 0xFF;
+    for (i = 2; i <= 17 && ucReturn == 0xFF; i++)
+    {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2)
+            ucReturn = (unsigned char)(i - 2);
+    }
+    return ucReturn;
+}
+
+float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+{
+    short xI;
+    float* d_fLightMapU;
+
+    d_fLightMapU = (float*)HMU_fn_p_vMalloc(_xNbVertexRLI * sizeof(float), 0);
+    ((struct ISI_tdstISI_*)_hISI)->d_stISILOD[_xNumISILOD].d_fLightMapU = (long)d_fLightMapU;
+    for (xI = 0; xI < _xNbVertexRLI; xI++)
+        d_fLightMapU[xI] = 0.5f;
+    return d_fLightMapU;
+}
+
+void* ISI_fn_hCreateISI(short _xNbISILOD)
+{
+    short xI;
+    struct ISI_tdstISI_* hISI;
+
+    hISI = (struct ISI_tdstISI_*)HMU_fn_p_vMalloc(sizeof(struct ISI_tdstISI_), 0);
+    hISI->xNbISILOD = _xNbISILOD;
+    hISI->d_stISILOD = (struct ISI_tdstISILOD_*)HMU_fn_p_vMalloc(_xNbISILOD * sizeof(struct ISI_tdstISILOD_), 0);
+    for (xI = 0; xI < _xNbISILOD; xI++)
+    {
+        hISI->d_stISILOD[xI].xNbVertexRLI = 0;
+        hISI->d_stISILOD[xI].d_stVertexRLI = 0;
+        hISI->d_stISILOD[xI].d_fLightMapU = 0;
+    }
+    return hISI;
+}
+
 void ISI_fn_vFreeISI(void* _hISI)
 {
     short xI;
@@ -59,18 +102,4 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
 {
     return ((struct ISI_tdstISI_*)_hISI)->d_stISILOD->d_stVertexRLI;
-}
-
-unsigned char IPT_fn_ucGetFirstValidJoystick(void)
-{
-    unsigned char ucReturn;
-    unsigned int i;
-
-    ucReturn = 0xFF;
-    for (i = 2; i <= 17 && ucReturn == 0xFF; i++)
-    {
-        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2)
-            ucReturn = (unsigned char)(i - 2);
-    }
-    return ucReturn;
 }

@@ -27,6 +27,102 @@
 #include "ERM.h"
 #include "GLI.h"
 
+#define MMG_PC_C_lTamperDsgMemShift        0x78
+#define MMG_PC_C_lTamperIntelligenceShift  0x60
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
+#define __FATAL_ERR_AI__
+#define __WARNING_ERR_AI__
+typedef enum e_uwAIErrNumber_{
+	E_uwAIFatalErr = 0,
+#ifdef __FATAL_ERR_AI__
+		E_uwAIFatalNotAFatalError,
+		E_uwAIFatalTooMuchCond,
+		E_uwAIFatalTooMuchAction,
+		E_uwAIFatalTooMuchParamCond,
+		E_uwAIFatalTooMuchParamAction,
+		E_uwAIFatalNoEltInStackCond,
+		E_uwAIFatalTooMuchEltInStackCond,
+		E_uwAIFatalWrongParamCond,
+		E_uwAIFatalWrongParamAction,
+		E_uwAIFatalNotValidField,
+		E_uwAIFatalInvalidAction,
+		E_uwAIFatalFailedAllocationMem,
+		E_uwAIFatalWrongTypeVar,
+		E_uwAIFatalPersoListFull,
+		E_uwAIFatalPbPersoListInsert,
+		E_uwAIFatalPbDeleteInPersoList,
+		E_uwAIFatalUnknownFieldName,
+		E_uwAIFatalUnknownFunc,
+		E_uwAIFatalUnknownProcedure,
+		E_uwAIFatalUnknownCond,
+		E_uwAIFatalNotValidPriority,
+		E_uwAIFatalUnknownKeyWord,
+		E_uwAIFatalTooMuchNode,
+		E_uwAIActionTableTooSmall,
+		E_uwAIBadLeftInAffectation,
+		E_uwAIFatalBadComportNumber,
+		E_uwAIFatalBadNodeNumber,
+		E_uwAIFatalBadRuleNumber,
+		E_uwAIFatalNodeNotInRule,
+		E_uwAIFatalRuleNotInComport,
+		E_uwAIFatalComportNotInIntelligence,
+		E_uwAIFatalCantFindPerso,
+		E_uwAIFatalUnknownNode,
+		E_uwAIFatalInvalidAccessToField,
+		E_uwAIFatalInvalidAccessToDsgVar,
+		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
+		E_uwAIFatalNotAGoodAction,
+		E_uwAIFatalWrongTypeParamAction,
+		E_uwAIFatalNotValidFunction,
+		E_uwAIFatalNotValidProcedure,
+		E_uwAIFatalNotValidDsgVarId,
+		E_uwAIFatalNotValidOperator,
+		E_uwAIFatalNotValidCondition,
+		E_uwAIFatalUnknownOperator,
+		E_uwAIFatalInvalidParameter,
+		E_uwAIFatalInvalidWPValue,
+		E_uwAIFatalArrayAlreadyFull,
+		E_uwAIFatalArrayEmpty,
+		E_uwAIFatalAssertionFailure,
+		E_uwAIFatalTypeLinkInvalid,
+		E_uwAIFatalDynTypeLinkInvalid,
+		E_uwAIFatalWayPositionInvalid,
+		E_uwAIFatalWayFirstLinkMustBeLine,
+		E_uwAIFatalNullVectorNotAllowed,
+		E_uwAIFatalBadEntryAIModel,
+		E_uwAIWrongOperatorInLeftAffect,
+		E_uwAIDivisionByZero,
+		E_uwAIFatalUnknown_42,
+		E_uwAIFatalNoDynamics,
+		E_uwAIFatalUnknownButton,
+		E_uwAIFatalReferenceNotLoaded,
+		E_uwAIFatalScriptError,
+		E_uwAIFatalNotMSCamera,
+		E_uwAIFatalInvalidUseOfUltraOperator,
+		E_uwAIFatalInvalidModelCast,
+		E_uwAIFatalInvalidDsgvarSaveType,
+#endif
+		E_uwAIStartOfWarning,
+#ifdef __WARNING_ERR_AI__
+		E_uwAIWarningCanNotFree,
+		E_uwAIWarningTruncateAffectation,
+		E_uwAIWarningBadType,
+		E_uwAIWarningChangeToCurrentComport,
+        E_uwAIWarningCycleComport,
+		E_uwAIWarningArrayCyclingComportTooSmall,
+		E_uwAIWarningExecuteActionInt,
+		E_uwAIWarningComportOfAnotherPerso,
+	    E_uwAIDebugDynamicAllocation,
+		E_uwAIWarningScriptError,
+		E_uwAIWarningEngineGoto,
+		E_uwAIWarningChannelNotControlled,
+#endif
+		E_uwAIErrNumber
+} e_uwAIErrNumber;
+#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
+#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
+
 struct AI_tdstBatchOrder_ {
     struct {
         struct HIE_tdstSuperObject_* hPersoToMove;
@@ -97,6 +193,48 @@ __inline void fn_vResetCheapCharacterList(unsigned int ulInd)
         pCheapList->List[i].cActivity = 0;
     pCheapList->hAuraVisualMaterial = NULL;
     pCheapList->bAurasNeedToBeDrawn = 0;
+}
+
+void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
+{
+    struct HIE_tdstSuperObject_ *p_stNode;
+    struct HIE_tdstSuperObject_ *p_stRoot;
+    struct tdstEngineObject_ *p_stObj;
+    struct tdstStandardGame_* hStdGame;
+    struct tdstBrain_* hBrain;
+    struct AI_tdstMind_ *p_stMind;
+    int iLeft;
+
+    iLeft = rand();
+    p_stRoot = gp_stDynamicWorld;
+    for (;;)
+    {
+        for (p_stNode = p_stRoot->hFirstElementDyn; p_stNode != NULL; p_stNode = p_stNode->hNextBrotherDyn)
+        {
+            p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stNode);
+            hStdGame = p_stObj->h_StandardGame;
+            if (hStdGame != NULL && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitNoAI) == 0)
+            {
+                hBrain = p_stObj->h_Brain;
+                if (hBrain != NULL)
+                {
+                    p_stMind = hBrain->p_stMind;
+                    if (p_stMind != NULL)
+                    {
+                        if (iLeft == 0)
+                        {
+                            p_stMind->p_stIntelligence = (struct tdstIntelligence_ *)
+                                ((char *)p_stMind->p_stIntelligence + MMG_PC_C_lTamperIntelligenceShift);
+                            p_stMind->p_stDsgMem = (struct tdstDsgMem_ *)
+                                ((char *)p_stMind->p_stDsgMem + MMG_PC_C_lTamperDsgMemShift);
+                            return;
+                        }
+                        iLeft--;
+                    }
+                }
+            }
+        }
+    }
 }
 
 struct tdstNodeInterpret_* fn_p_stR3SetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -914,6 +1052,127 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
         }
     }
 
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stResetLastCollisionActor(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    struct DNM_stReport       *p_stReport;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    switch (eProcedureId)
+    {
+    case eProc_ResetLastCollisionActor:
+        if (M_GetMSHandle(hNewSuperObjPerso,StandardGame) != NULL)
+            fn_vSuperObjectSetLastCollidedCharacter(hNewSuperObjPerso, NULL);
+        break;
+    case eProc_ClearCollisionReport:
+        p_stReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+        if (p_stReport != NULL)
+            DNM_M_ulReportSetSurfaceState(p_stReport, C_WOT_ulNoObstacle);
+        break;
+    default:
+        break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stFreezeAnim(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    switch (eProcId)
+    {
+
+    case eProc_FreezeAnim:
+        ANI_fn_vFreeze(hNewSuperObjPerso);
+        return p_stTree;
+
+    case eProc_UnFreezeAnim:
+        ANI_fn_vUnFreeze(hNewSuperObjPerso);
+        return p_stTree;
+    default:
+        break;
+    }
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return p_stTree;
+}
+
+int fni_CompareIntegerLess(const void *_pv_Elem1, const void *_pv_Elem2)
+{
+    long *p_lElement1 = (long *)_pv_Elem1;
+    long *p_lElement2 = (long *)_pv_Elem2;
+
+    return (*p_lElement2 < *p_lElement1) ? -1 : (*p_lElement2 == *p_lElement1) ? 0 : 1;
+}
+
+int fni_CompareIntegerGreater(const void *_pv_Elem1, const void *_pv_Elem2)
+{
+    long *p_lElement1 = (long *)_pv_Elem1;
+    long *p_lElement2 = (long *)_pv_Elem2;
+
+    return (*p_lElement2 > *p_lElement1) ? -1 : (*p_lElement2 == *p_lElement1) ? 0 : 1;
+}
+
+int fni_CompareFloatGreater(const void *_pv_Elem1, const void *_pv_Elem2)
+{
+    MTH_tdxReal *p_xElement1 = (MTH_tdxReal *)_pv_Elem1;
+    MTH_tdxReal *p_xElement2 = (MTH_tdxReal *)_pv_Elem2;
+
+    return (MTH_M_bGreater(*p_xElement2, *p_xElement1)) ? -1 : (MTH_M_bEqual(*p_xElement2, *p_xElement1)) ? 0 : 1;
+}
+
+int fni_CompareFloatLess(const void *_pv_Elem1, const void *_pv_Elem2)
+{
+    MTH_tdxReal *p_xElement1 = (MTH_tdxReal *)_pv_Elem1;
+    MTH_tdxReal *p_xElement2 = (MTH_tdxReal *)_pv_Elem2;
+
+    return (MTH_M_bLess(*p_xElement2, *p_xElement1)) ? -1 : (MTH_M_bEqual(*p_xElement2, *p_xElement1)) ? 0 : 1;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stActiveJoystickAnal(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    enum tdeProcedureId_ eProcId = M_eProcedureIdInterpret(p_stTree-1);
+    (void)p_SuperObjPerso;
+
+    switch (eProcId)
+    {
+
+    case eProc_ActiveJoystickAnal:
+        IPT_fn_vDesactiveJoystickAndPadControl();
+        IPT_fn_vActiveJoystickControl();
+        return p_stTree;
+
+    case eProc_UnActiveJoystickAnal:
+        IPT_fn_vDesactiveJoystickAndPadControl();
+        return p_stTree;
+    default:
+        break;
+    }
+
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stSaveSinusEffectContext(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    (void)p_SuperObjPerso;
+
+    if (eProcedureId == eProc_SaveSinusContext)
+        GLI_vSaveSinusContext();
+    else
+        GLI_vRestoreSinusContext();
     return p_stTree;
 }
 
@@ -2071,6 +2330,16 @@ struct tdstNodeInterpret_* fn_p_stTobySetMaterial(struct HIE_tdstSuperObject_* p
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
     Toby_SetMaterial((void*)lValue, stParam.uDummy.uParam.hVisualMaterial);
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAddMemoryCardString(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_szGetStringFromTextOrStringParam(&stParam);
     return p_stTree;
 }
 

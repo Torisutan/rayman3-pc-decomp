@@ -16,6 +16,8 @@
 #include "SPO.h"
 #include "PLD.h"
 
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 typedef struct tdstDynam_* MS_tdxHandleToDynam;
 
 #define MAKE_CHARACTER_REACT_DYNAMICS()  \
@@ -51,8 +53,6 @@ if (h_Dynam != NULL) \
 } \
 }
 
-typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 INLINE
 tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
     { return(h_StdGame->otObjectFamilyType); }
@@ -76,6 +76,60 @@ static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_
     unsigned short uwCounter = 0;
     if (p_stObject->h_3dData != NULL) uwCounter = p_stObject->h_3dData->uwBrainMainCounter;
     return uwCounter;
+}
+
+void __cdecl fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_ *hCharacter,
+                                                     struct HIE_tdstSuperObject_ *_h_LastCollidedCharacter)
+{
+    struct DNM_stReport   *p_stDynamReport;
+    struct tdstDynam_* h_Dynam;
+    struct DNM_stDynamics *p_stDynamics;
+
+    if ((h_Dynam = M_GetMSHandle(hCharacter,Dynam)) == NULL )
+        return;
+
+    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return;
+
+    p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+    if (!p_stDynamReport)
+        return;
+
+    DNM_M_p_stObstacleSetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport),_h_LastCollidedCharacter);
+
+    if (!_h_LastCollidedCharacter)
+        DNM_M_ulReportSetSurfaceState (p_stDynamReport, (DNM_M_ulReportGetSurfaceState(p_stDynamReport) & ~C_WOT_ulMobile));
+}
+
+struct HIE_tdstSuperObject_ *fn_hSuperObjectGetLastCollidedCharacter(struct HIE_tdstSuperObject_ *hCharacter) {
+	struct DNM_stReport * p_stDynamReport;
+	struct tdstDynam_* h_Dynam;
+	struct DNM_stDynamics *p_stDynamics;
+	struct HIE_tdstSuperObject_ *p_stObjectCollided;
+
+	if((h_Dynam = M_GetMSHandle(hCharacter,Dynam)) == NULL )
+		return NULL;
+
+	if((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+		return NULL;
+
+	p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+	if (!p_stDynamReport)
+		return NULL;
+
+	p_stObjectCollided=DNM_M_p_stObstacleGetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport));
+
+	while (p_stObjectCollided && (HIE_fn_ulGetSuperObjectType(p_stObjectCollided) != HIE_C_ulActor)) {
+
+		p_stObjectCollided = HIE_fn_hGetSuperObjectFather(p_stObjectCollided);
+	}
+
+	if (p_stObjectCollided && !M_GetMSHandle(p_stObjectCollided,StandardGame)) {
+		p_stObjectCollided = NULL;
+		DNM_M_p_stObstacleSetObject(DNM_M_p_stReportGetCharacter(p_stDynamReport),NULL);
+	}
+
+	return p_stObjectCollided;
 }
 
 void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float))

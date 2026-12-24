@@ -4,6 +4,9 @@
 #include "GEO.h"
 #include "ago.h"
 
+char GLI_g_a50_szTextureName[50][255];
+unsigned long GLI_g_ulNbTextureNames;
+
 unsigned long gs_lActualRefreshNumberForScolledTextures;
 
 void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
@@ -153,6 +156,26 @@ void __cdecl GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMater
     }
 }
 
+void __cdecl GLI_xSetMaterialTextureScrollingOnOff( ACP_tdxHandleOfMaterial hMaterial,long bSwitch)
+{
+	if (bSwitch
+	    && MTH_M_bEqual(hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0], MTH_C_ZERO)
+	    && MTH_M_bEqual(hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1], MTH_C_ZERO))
+		return;
+	switch (bSwitch)
+	{
+	case 0:
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~0x16;
+		break;
+	case 1:
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~0x10;
+		break;
+	case 2:
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~6;
+		break;
+	}
+}
+
 long __cdecl GLI_lGetMaterialNumberOfAnimatedTexture( ACP_tdxHandleOfMaterial hMaterial )
 {
 	return hMaterial->uwNumberOfDisplayNode;
@@ -173,6 +196,23 @@ long __cdecl GLI_lGetCurrentAnimatedTextureNumber( ACP_tdxHandleOfMaterial hMate
         return lNumber;
     else
         return 0;
+}
+
+void __cdecl GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial, long lTextureNumber)
+{
+    struct GLI_tdstAnimatedTextureNode_ *p_Node;
+    long lNumber = 1;
+
+    p_Node = hMaterial->p_stFistAnimatedTExtureNode;
+    while (p_Node && lNumber != lTextureNumber)
+    {
+        lNumber++;
+        p_Node = p_Node->p_stNextDisplayNode;
+    }
+    hMaterial->p_stActualAnimatedTExtureNode = p_Node ? p_Node : hMaterial->p_stFistAnimatedTExtureNode;
+    GLI_xGetMaterialType(hMaterial, &lNumber);
+    GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
+    GLI_xSetMaterialType(hMaterial, lNumber);
 }
 
 void __cdecl GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
@@ -278,4 +318,25 @@ long __cdecl FUN_004863a0(ACP_tdxHandleOfMaterial _hMaterial)
 	if (_hMaterial && (FUN_00485e10(_hMaterial) & 4))
 		return 1;
 	return 0;
+}
+
+void FUN_004865b0(struct GLI_tdstMaterial_ *p_stMaterial)
+{
+    long i;
+    unsigned long j;
+    long bFound;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && GLI_g_ulNbTextureNames < 50)
+        {
+            for (j = 0, bFound = 0; j < GLI_g_ulNbTextureNames && !bFound; j++)
+            {
+                if (strcmp(GLI_g_a50_szTextureName[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
+                    bFound = 1;
+            }
+            if (!bFound)
+                strcpy(GLI_g_a50_szTextureName[GLI_g_ulNbTextureNames++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
+        }
+    }
 }

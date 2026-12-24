@@ -42,7 +42,6 @@ typedef void (*td_pfn_vRetSoundExtraCoef)(long obj, SND_tduRefEvt evt, SndReal *
 typedef long (*td_pfn_lRetSoundLong)(long obj);
 typedef long (*td_pfn_lRetSoundSwitch)(long obj, long type_switch);
 typedef SndBool (*td_pfn_bRetSoundLink)(long obj, long micro);
-typedef SndBool (*td_pfn_bRetSoundVector)(long obj, SndVector *p_stVector);
 
 struct _tdstAllRetObjectSound
 {
@@ -63,7 +62,10 @@ struct _tdstAllRetMicroSound
     td_pfn_rRetSoundCoord X, Y, Z, VX, VY, VZ;
     td_pfn_rRetSoundCoord DNX, DNY, DNZ, DTX, DTY, DTZ;
     td_pfn_lRetSoundLong Filtre;
-    td_pfn_bRetSoundVector pfnPosition, pfnVelocity, pfnNormal, pfnTangent;
+    int (*pfnPosition)(int, struct _stVector *);
+    int (*pfnVelocity)(int, struct _stVector *);
+    int (*pfnNormal)(int, struct _stVector *);
+    int (*pfnTangent)(int, struct _stVector *);
 };
 
 #endif

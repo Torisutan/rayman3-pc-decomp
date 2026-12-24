@@ -1,6 +1,7 @@
 #ifndef SND_SNDCLINK_HPP
 #define SND_SNDCLINK_HPP
 
+#include <math.h>
 #include "SND/sndtype.h"
 
 #include "SND/slist.hpp"
@@ -33,6 +34,12 @@ struct V3Ds
     V3Ds(float f_X, float f_Y, float f_Z) : fX(f_X), fY(f_Y), fZ(f_Z) {}
     V3Ds(const V3Ds &ro_V) : fX(ro_V.fX), fY(ro_V.fY), fZ(ro_V.fZ) {}
 
+    float f_fNorm(void) const { return sqrt(fX * fX + fY * fY + fZ * fZ); }
+    float f_fDot(const V3Ds &ro_V) const { return fX * ro_V.fX + fY * ro_V.fY + fZ * ro_V.fZ; }
+    V3Ds &operator-=(const V3Ds &ro_V) { fX -= ro_V.fX; fY -= ro_V.fY; fZ -= ro_V.fZ; return *this; }
+    V3Ds operator-(const V3Ds &ro_V) const { V3Ds o_V = *this; o_V -= ro_V; return o_V; }
+    float f_fDistance(const V3Ds &ro_V) const { V3Ds o_Dir = *this; o_Dir -= ro_V; float f = o_Dir.f_fNorm(); return f; }
+    V3Ds f_oCross(const V3Ds &ro_V) const { return V3Ds(fY * ro_V.fZ - fZ * ro_V.fY, fZ * ro_V.fX - fX * ro_V.fZ, fX * ro_V.fY - fY * ro_V.fX); }
     void f_vSet(float f_X, float f_Y, float f_Z)
     {
         fX = f_X;
@@ -57,6 +64,9 @@ struct C3DParam
 {
     C3DParam(void) : m_oPos(0.0f, 0.0f, 0.0f), m_oSpeed(0.0f, 0.0f, 0.0f) {}
     void f_vSetDir(const V3Ds &ro_Front, const V3Ds &ro_Top) { m_oDir = C3DDirection(ro_Front, ro_Top); }
+    float f_fGetObjectPan(const V3Ds &ro_Pos) const;
+    float f_fGetObjectSpace(const V3Ds &ro_Pos) const;
+    static float ms_fPanWidth;
     V3Ds         m_oPos;
     V3Ds         m_oSpeed;
     C3DDirection m_oDir;
@@ -320,7 +330,7 @@ public:
     virtual void fv_vOrientationChanged(CMicrophone &ro_Microphone) = 0;
 };
 
-class CMicrophone
+class CMicrophone : public C3DParam
 {
 public:
     SND_M_UsndNewDelete
@@ -329,7 +339,6 @@ public:
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
     virtual void fv_vSetSpeed(float f_X, float f_Y, float f_Z);
     virtual void fv_vSetOrientation(float f_FrontX, float f_FrontY, float f_FrontZ, float f_TopX, float f_TopY, float f_TopZ);
-    C3DParam                       m_o3DParams;
     sset<CMicrophoneNotifTarget *> m_oNotifTargets;
 };
 
@@ -343,6 +352,7 @@ public:
 class CMicroFactory
 {
 public:
+    ~CMicroFactory();
     CMicrophone *f_poCreateMicrophone(void);
     bool f_bDeleteMicrophone(CMicrophone *po_Microphone);
     sset<CMicroFactoryNotifTarget *> m_oNotifTargets;
@@ -358,8 +368,13 @@ public:
     static void fs_vSetPanOn(bool bOn) { ms_bPanOn = bOn; }
     virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
     virtual unsigned int fv_uiGetNbMicrophones(void);
+    void f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff, CMicrophone &ro_Micro);
+    float FUN_004156f0(const C3DParam *po_Micro, const C3DParam &ro_Object);
     CMicroFactory m_oMicrophones;
     static bool   ms_bPanOn;
+    static bool   ms_bDopplerOn;
+    static bool   ms_bVolOn;
+    static float  ms_fSoundSpeed;
 };
 }
 

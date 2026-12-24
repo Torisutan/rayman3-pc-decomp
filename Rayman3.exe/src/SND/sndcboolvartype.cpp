@@ -12,3 +12,11 @@ CBoolVarType &usnd::CBoolVarType::fs_roGetInst(void)
 
     return o_BoolVarType;
 }
+
+CVarData *usnd::CBoolVarType::fv_poCreateVarData(void) const
+{
+    TTypedVarData<bool> *po_Data = new TTypedVarData<bool>(this);
+
+    po_Data->f_vSetValue(false);
+    return po_Data;
+}

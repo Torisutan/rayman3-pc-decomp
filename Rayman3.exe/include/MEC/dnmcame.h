@@ -27,6 +27,7 @@ float CAM_fn_xComputeHorizontalAngle(struct MTH3D_tdstVector_* _p_stOrgVector, s
 #define DNM_CAM_C_FixedOrientation				0x0080
 #define DNM_CAM_C_NoAngularInertia				0x0008
 #define DNM_CAM_C_NoAngularParsing				0x0004
+#define DNM_CAM_C_NoCollisionWhenNotMoving		0x0100
 #define DNM_CAM_C_NoLinearInertia				0x0002
 #define DNM_CAM_C_NoLinearParsing				0x0001
 #define DNM_CAM_C_NoObstacle					0x0040

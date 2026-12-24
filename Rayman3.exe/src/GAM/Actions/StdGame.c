@@ -18,9 +18,17 @@
 #include "SPO.h"
 #include "SAI.h"
 
+struct tdstStandardGame_* __cdecl fn_h_StdGameRealAlloc(void);
 void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame);
 void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
 void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
+
+#define C_TOOFARLIMIT_INIT          70
+#define C_TRANSPARENCY_ZONE_MAX     80
+#define C_TRANSPARENCY_ZONE_MIN     70
+INLINE
+void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
+    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 __inline void fn_vStandardGameSetActive(struct tdstStandardGame_* h_StdGame, unsigned char bActive)
 {
@@ -45,6 +53,24 @@ void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
 
     p_stObject->h_StandardGame = fn_h_StdGameRealAlloc();
     fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
+}
+
+struct tdstStandardGame_* __cdecl fn_h_StdGameRealAlloc(void)
+{
+    struct tdstStandardGame_* h_StdGame;
+
+    h_StdGame = (struct tdstStandardGame_*)M_p_GameMallocInHLM(fn_ulStdGameSizeOf());
+    fn_vStandardGameSetAICustomBits(h_StdGame,0);
+    fn_vStandardGameSetTransparencyZoneMin(h_StdGame,C_TRANSPARENCY_ZONE_MIN);
+    fn_vStandardGameSetTransparencyZoneMax(h_StdGame,C_TRANSPARENCY_ZONE_MAX);
+    fn_vStandardGameSetIsDesactivateAtAll(h_StdGame,0);
+    fn_vStandardGameSetIsActivable(h_StdGame,1);
+    fn_vStandardGameSetHitPoints(h_StdGame,0);
+    fn_vStandardGameSetHitPointsMax(h_StdGame,0);
+    fn_vStandardGameSetTooFarLimit(h_StdGame,C_TOOFARLIMIT_INIT);
+    fn_vStandardGameSetInitFlagWhenOutOfZone(h_StdGame,5);
+    fn_vStandardGameSetInitFlagWhenDeadOrTaken(h_StdGame,2);
+    return(h_StdGame);
 }
 
 void fn_vStdGameFree(struct tdstEngineObject_* p_stObject)

@@ -60,6 +60,7 @@ ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, AC
 void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox);
 void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 
+#define C_lMaxVertexPerObject 5000
 #define GEO_C_xNoParallelBox	((ACP_tdxIndex)-1)
 
 #endif

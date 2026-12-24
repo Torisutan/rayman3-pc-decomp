@@ -19,6 +19,37 @@
 #include "ago.h"
 #include "SPO/HieDrw.h"
 
+#define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
+void FUN_0049ac70(long a, unsigned long b, float c);
+#define HIE_C_InheritableFlags  \
+	(GLI_C_lIsNotVisibleInRealWorld|\
+	 GLI_C_lIsNotVisibleInSymetricWorld|\
+	 GLI_C_lIsNotDrawingSuperObjectBoundingVolume|\
+	 GLI_C_lIsNotDrawingInMirror|\
+	 GLI_C_lNotInvertBackfaces|\
+	 GLI_C_lNotHideWhatIsUnderWater|\
+	 GLI_C_lIsNotWired)
+#define SPO_M_UpdateLightsAfterSending(_hSO,_hLight,_hVpt)  \
+{                                                           \
+    if(_hLight)                                             \
+    {                                                       \
+        GLI_vPopLightsInViewport(_hVpt , 1);                \
+    }                                                       \
+    if (HIE_fn_bGetSuperObjectExcluLight(_hSO))             \
+        GLI_xSetViewportLightsOnOff(1);                     \
+}
+#define SPO_M_UpdateLightsBeforeSending(_hSO,_hLight,_hVpt) \
+{                                                           \
+    if (HIE_fn_bGetSuperObjectExcluLight(_hSO))             \
+        GLI_xSetViewportLightsOnOff(0);                     \
+    _hLight=HIE_fn_hGetSuperObjectLight(_hSO);              \
+    if(_hLight)                                             \
+        GLI_vAddLightToViewport(_hVpt,_hLight);             \
+}
+long GEO_lCullingSphereNoMMM ( struct GLD_tdstViewportAttributes_ *p_stVpt , struct MTH3D_tdstVector_ *p_stShereCenter , MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult );
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
+
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
    ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
@@ -132,6 +163,68 @@ void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
 
     HMU_fn_vSetActualNormalMemoryBlock(ucOldHMUNormalBloc);
     HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
+}
+
+void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
+                                        struct HIE_tdstSuperObject_ *_hSprObj,
+                                        long _DrawMask,
+                                        long _lCullingResult)
+{
+    ACP_tdxIndex i;
+    struct HIE_tdstSuperObject_ *hChild;
+    long lCullingResult;
+    void * hParallelBox;
+    struct MTH3D_tdstVector_ *p_stBdvMinPoint, *p_stBdvMaxPoint;
+    struct MTH3D_tdstVector_ stMinPoint, stMaxPoint;
+    _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+    HIE_fn_vPushMatrix(_hSprObj);
+    HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
+
+    if (_hSprObj->ulFlags & 0x80000)
+        FUN_0049ac70(1, _hSprObj->ulOutlineColor, 0.5f);
+    if (_lCullingResult != GEO_C_lCullingOut)
+    {
+        if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ))
+        {
+            fn_vSendOneModuleToViewPort(_hVpt, _hSprObj, _DrawMask);
+        }
+    }
+
+    HIE_M_ForEachChildOf(_hSprObj, hChild, i)
+    {
+        hParallelBox = hChild->hVisualBoundingVolume;
+        if ( hParallelBox )
+        {
+            struct MAT_tdstTransformation_ *hMatrix;
+            p_stBdvMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
+            p_stBdvMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
+            hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hChild);
+            if(hMatrix->eType != MAT_eTransform_Identity)
+            {
+                MTH3D_M_vAddVector(&stMinPoint, ((struct MTH3D_tdstVector_ *)&hMatrix->stTransformMatrix.stCol_3), p_stBdvMinPoint);
+                MTH3D_M_vAddVector(&stMaxPoint, ((struct MTH3D_tdstVector_ *)&hMatrix->stTransformMatrix.stCol_3), p_stBdvMaxPoint);
+                p_stBdvMinPoint = &stMinPoint;
+                p_stBdvMaxPoint = &stMaxPoint;
+            }
+
+            lCullingResult = GEO_lCullingBox(_hVpt, p_stBdvMinPoint, p_stBdvMaxPoint, _lCullingResult);
+        }
+        else
+        {
+            lCullingResult = GEO_C_lCullingIntersect;
+        }
+        if ( (lCullingResult != GEO_C_lCullingOut) || (unsigned char)((hChild->ulFlags & HIE_C_Flag_ulCheckVisibleChildren) >> 10) )
+        {
+            HIE_fn_vSendStaticWorldToViewport(_hVpt,
+                hChild,
+                _DrawMask,
+                lCullingResult);
+        }
+    }
+    if (_hSprObj->ulFlags & 0x80000)
+        FUN_0049ac70(0, _hSprObj->ulOutlineColor, 0.5f);
+    HIE_fn_vPopMatrix();
+    HIE_fn_vPopOnCameraMatrixStack();
 }
 
 void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
@@ -272,6 +365,110 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, s
                                                p_shNbOfMirrors, shNbMaxOfMirrors);
         }
     }
+}
+
+void HIE_fn_vSendSPOToFixViewport
+(
+    GLD_tdxHandleToViewportAttributes   _hVpt,
+    struct HIE_tdstSuperObject_                 *_hSprObj,
+    long                                _DrawMask,
+    long                                _lCullingResult
+)
+{
+    ACP_tdxIndex                        i;
+    struct HIE_tdstSuperObject_                 *hChild;
+    GLI_tdxHandleToLight                hLight;
+    void *       hBoundingSphere = NULL;
+    ACP_tdxBool                         bDisplayed;
+    struct MTH3D_tdstVector_                    stSphereCenter;
+    MTH_tdxReal                         xSphereRadius = 0.0f;
+    unsigned long                       ulCustomBit;
+    unsigned char                       ucIndex1, ucIndex2, ucNbRLIUse ;
+    MTH_tdxReal                         xPercent ;
+
+    if (_hSprObj->ucSuperImposedOnWhichViewport != g_ucCurrentViewport)
+        return;
+    HIE_fn_vPushMatrix (_hSprObj);
+
+    HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
+
+    if ( HIE_fn_ulGetSuperObjectType(_hSprObj) == HIE_C_ulActor )
+    {
+        if( HIE_M_lGetNumberOfChildren(_hSprObj) > 0)
+        {
+            struct tdstStandardGame_* hStdGame = M_GetMSHandle(_hSprObj,StandardGame);
+
+            hBoundingSphere = _hSprObj->hVisualBoundingVolume;
+            if ( hBoundingSphere )
+            {
+                MTH3D_M_vCopyVector(&stSphereCenter, COL_fn_pGetMinPointOfParallelBox(hBoundingSphere));
+                xSphereRadius = COL_fn_xGetRadiusOfBoundingSphere(hBoundingSphere);
+            }
+
+            if( (_lCullingResult != GEO_C_lCullingIn) && hBoundingSphere )
+                _lCullingResult = GEO_lCullingSphereNoMMM(_hVpt, &stSphereCenter, xSphereRadius, HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj), _lCullingResult);
+            else
+                _lCullingResult = GEO_C_lCullingIn;
+
+            _DrawMask |= ~HIE_C_InheritableFlags;
+            _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+            ulCustomBit = fn_ulStandardGameGetCustomBitsSO(_hSprObj);
+            if ( HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ) && (_lCullingResult != GEO_C_lCullingOut))
+            {
+                ulCustomBit &= ~GAM_C_CustBitOutOfVisibility;
+                bDisplayed = TRUE;
+                fn_vStandardGameSetUselessCulling(hStdGame,TRUE);
+            }
+            else
+            {
+                if (g_ucCurrentViewport == 0)
+                    ulCustomBit |= GAM_C_CustBitOutOfVisibility;
+                bDisplayed = FALSE;
+                fn_vStandardGameSetUselessCulling(hStdGame,FALSE);
+            }
+            fn_vStandardGameSetCustomBits(hStdGame,ulCustomBit);
+
+            if(bDisplayed)
+            {
+
+                SPO_M_UpdateLightsBeforeSending(_hSprObj , hLight , _hVpt);
+                ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter (_hSprObj, &ucIndex1, &ucIndex2, &xPercent) ;
+                HIE_vSetCharactereRLI ( ucNbRLIUse, ucIndex1, ucIndex2, xPercent ) ;
+
+                HIE_M_ForEachChildOf(_hSprObj, hChild, i)
+                if (HIE_fn_ulGetSuperObjectType(hChild)!=HIE_C_ulActor)
+                {
+                    {
+            hChild->ucSuperImposedOnWhichViewport = _hSprObj->ucSuperImposedOnWhichViewport;
+            HIE_fn_vSendSPOToFixViewport(_hVpt, hChild, _DrawMask , _lCullingResult);
+        }
+                }
+
+                SPO_M_UpdateLightsAfterSending(_hSprObj , hLight , _hVpt);
+                HIE_vSetCharactereRLI(0, 0, 0, 0) ;
+            }
+        }
+        else
+        {
+        }
+    }
+    else
+    {
+
+        _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+        if ( HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ) )
+            fn_vSendOneModuleToViewPort(_hVpt ,_hSprObj, _DrawMask);
+
+        HIE_M_ForEachChildOf(_hSprObj, hChild, i)
+        if ( HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor )
+            {
+            hChild->ucSuperImposedOnWhichViewport = _hSprObj->ucSuperImposedOnWhichViewport;
+            HIE_fn_vSendSPOToFixViewport(_hVpt, hChild, _DrawMask, _lCullingResult);
+        }
+    }
+
+    HIE_fn_vPopMatrix ();
+    HIE_fn_vPopOnCameraMatrixStack();
 }
 
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask)

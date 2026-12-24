@@ -64,7 +64,7 @@ char* MNC_fn_pcGetCurrentDirectory(void)
 {
     static char str[256];
 
-    sprintf(str, "%s%s", bUseMultiPath ? g_stDataPath.szGameData : "DATA", "BIN");
+    sprintf(str, "%s%s", bUseMultiPath ? g_stDataPath.szGameData : "GAMEDATA", "BIN");
 
     return str;
 }
@@ -77,4 +77,16 @@ char* PLD_szPrependGamedataName(char* szName)
     sprintf(PLD_g_szAreaFileName, "%s\\%s", MNC_fn_pcGetCurrentDirectory(), szTmpCopy);
 
     return PLD_g_szAreaFileName;
+}
+
+char *FUN_0049d620(char *szName)
+{
+    if (GAM_fn_vGetLoadingLevel(2))
+        strcat(szName, "MP");
+    return szName;
+}
+
+char *PLD_szLocationFromAreaId(long lType, char *szName)
+{
+    return PLD_szPrependGamedataName(FUN_0049d620(FUN_0049d570(lType, szName)));
 }

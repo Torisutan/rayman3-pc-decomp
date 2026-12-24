@@ -6,37 +6,28 @@ using namespace usnd;
 
 const tdpfn_vProgInstr usnd::CProgInstrs::m_saFnLUT[151] =
 {
-    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vJmp, fs_vJmpTrue,
-    fs_vJmpFalse, fs_vNegInt, fs_vNegFloat, fs_vNegChar, fs_vNotInt,
-    fs_vNotChar, fs_vLogNotBool, fs_vLogNotInt, fs_vLogNotFloat, fs_vLogNotChar,
-    fs_vErrorFn, fs_vAssignInt, fs_vAssignChar, fs_vAssignFloat, fs_vAssignString,
-    fs_vAddInt, fs_vAddFloat, fs_vAddChar, fs_vAddString, fs_vMulInt,
-    fs_vMulFloat, fs_vMulChar, fs_vSubInt, fs_vSubFloat, fs_vSubChar,
-    fs_vDivInt, fs_vDivFloat, fs_vDivChar, fs_vEqInt, fs_vEqEnum,
-    fs_vEqFloat, fs_vEqChar, fs_vEqString, fs_vNeInt, fs_vNeEnum,
-    fs_vNeFloat, fs_vNeChar, fs_vNeString, fs_vLtInt, fs_vLtEnum,
-    fs_vLtFloat, fs_vLtChar, fs_vLtString, fs_vLeInt, fs_vLeEnum,
-    fs_vLeFloat, fs_vLeChar, fs_vLeString, fs_vGtInt, fs_vGtEnum,
-    fs_vGtFloat, fs_vGtChar, fs_vGtString, fs_vGeInt, fs_vGeEnum,
-    fs_vGeFloat, fs_vGeChar, fs_vGeString, fs_vErrorFn, fs_vErrorFn,
-    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
-    FUN_0048DA10, fs_vPushInt, fs_vPushEnum, fs_vPushFloat, fs_vPushChar,
-    fs_vPushBool, fs_vPushString, FUN_00434560, fs_vPushObj, fs_vErrorFn,
-    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
-    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vOrInt, fs_vOrChar,
-    fs_vAndInt, fs_vAndChar, fs_vXorInt, fs_vXorChar, fs_vAssignEnum,
-    fs_vAssignObj, fs_vAddSP, fs_vSubSP, fs_vAssignBool, fs_vProgHandlerCall,
-    fs_vAssignNullObj, fs_vConstrString, fs_vDestrString, fs_vErrorFn, fs_vErrorFn,
-    fs_vErrorFn, fs_vErrorFn, fs_vProcCall, fs_vProcCall, fs_vHandlerCall,
-    fs_vMethodCall, fs_vStoreBP, fs_vInt2Float, fs_vInt2String, fs_vChar2String,
-    fs_vChar2Int, fs_vChar2Float, fs_vFloat2String, fs_vLibFnCall, fs_vLibProcCall,
-    fs_vIncChar, fs_vIncInt, fs_vIncFloat, fs_vIncString, fs_vDecChar,
-    fs_vDecInt, fs_vDecFloat, fs_vAllHandlerCall, fs_vRetHdlr, fs_vErrorFn,
-    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
-    fs_vRetHdlr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
-    fs_vAssignHdlrPtr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vBool2String,
-    fs_vEqBool, fs_vNeBool, fs_vEqNULLObj, fs_vNeNULLObj, fs_vErrorFn,
-    FUN_0048D6F0
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vJmp, fs_vJmpTrue, fs_vJmpFalse, fs_vNegInt, fs_vNegFloat, fs_vNegChar,
+    fs_vNotInt, fs_vNotChar, fs_vLogNotBool, fs_vLogNotInt, fs_vLogNotFloat, fs_vLogNotChar, fs_vErrorFn,
+    fs_vAssignInt, fs_vAssignChar, fs_vAssignFloat, fs_vAssignString, fs_vAddInt, fs_vAddFloat, fs_vAddChar,
+    fs_vAddString, fs_vMulInt, fs_vMulFloat, fs_vMulChar, fs_vSubInt, fs_vSubFloat, fs_vSubChar, fs_vDivInt,
+    fs_vDivFloat, fs_vDivChar, fs_vEqInt, fs_vEqEnum, fs_vEqFloat, fs_vEqChar, fs_vEqString, fs_vNeInt, fs_vNeEnum,
+    fs_vNeFloat, fs_vNeChar, fs_vNeString, fs_vLtInt, fs_vLtEnum, fs_vLtFloat, fs_vLtChar, fs_vLtString, fs_vLeInt,
+    fs_vLeEnum, fs_vLeFloat, fs_vLeChar, fs_vLeString, fs_vGtInt, fs_vGtEnum, fs_vGtFloat, fs_vGtChar, fs_vGtString,
+    fs_vGeInt, fs_vGeEnum, fs_vGeFloat, fs_vGeChar, fs_vGeString, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, CProgInstrs2::fs_vPushResIdImm, CProgInstrs2::fs_vPushResId, CProgInstrs2::fs_vPushInt,
+    CProgInstrs2::fs_vPushEnum, CProgInstrs2::fs_vPushFloat, CProgInstrs2::fs_vPushChar, CProgInstrs2::fs_vPushBool,
+    CProgInstrs2::fs_vPushString, CProgInstrs2::fs_vPushHdlr, CProgInstrs2::fs_vPushObj, fs_vErrorFn, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, CProgInstrs2::fs_vLogOr, CProgInstrs2::fs_vLogAnd,
+    CProgInstrs2::fs_vLogXor, CProgInstrs2::fs_vOrInt, CProgInstrs2::fs_vOrChar, CProgInstrs2::fs_vAndInt,
+    CProgInstrs2::fs_vAndChar, CProgInstrs2::fs_vXorInt, CProgInstrs2::fs_vXorChar, fs_vAssignEnum, fs_vAssignObj,
+    fs_vAddSP, fs_vSubSP, fs_vAssignBool, fs_vProgHandlerCall, fs_vAssignNullObj, fs_vConstrString, fs_vDestrString,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vProcCall, fs_vProcCall, fs_vHandlerCall, fs_vMethodCall,
+    fs_vStoreBP, fs_vInt2Float, fs_vInt2String, fs_vChar2String, fs_vChar2Int, fs_vChar2Float, fs_vFloat2String,
+    fs_vLibFnCall, fs_vLibProcCall, fs_vIncChar, fs_vIncInt, fs_vIncFloat, fs_vIncString, fs_vDecChar, fs_vDecInt,
+    fs_vDecFloat, fs_vAllHandlerCall, fs_vRetHdlr, fs_vAddSPImm, fs_vSubSPImm, fs_vStoreBPImm, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vRetHdlr, fs_vAssignIntImm, fs_vAssignFloatImm, fs_vAssignBoolImm,
+    fs_vAssignResIdImm, fs_vAssignHdlrPtr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vBool2String, fs_vEqBool,
+    fs_vNeBool, fs_vEqNULLObj, fs_vNeNULLObj, fs_vAssignResId, CProgInstrs2::fs_vPushRef
 };
 
 tdpfn_vProgInstr usnd::CProgInstrs::fs_poGetFn(unsigned short uwInstr)
@@ -115,6 +106,15 @@ void usnd::CProgInstrs::fs_vAddSP(CProgExecContext &ro_Context)
     ro_Context.m_uiStackPos += iSize;
 }
 
+void usnd::CProgInstrs::fs_vAddSPImm(CProgExecContext &ro_Context)
+{
+    int iSize = ro_Context.f_iGetOperand();
+
+    ro_Context.m_uiCodePos += 6;
+    usnd_memset(&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos], 0, iSize);
+    ro_Context.m_uiStackPos += iSize;
+}
+
 void usnd::CProgInstrs::fs_vAllHandlerCall(CProgExecContext &ro_Context)
 {
     sstring oName;
@@ -129,34 +129,6 @@ void usnd::CProgInstrs::fs_vAllHandlerCall(CProgExecContext &ro_Context)
         ro_Context.m_poContext->fv_vCallHandler(czName, pv_Params);
 }
 
-void usnd::CProgInstrs::fs_vAndChar(CProgExecContext &ro_Context)
-{
-    CCharPtr o_Dest(ro_Context);
-    unsigned char ucValue1;
-    unsigned char ucValue2;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadChar(ro_Context, ucValue1);
-    fs_vReadChar(ro_Context, ucValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(ucValue1 & ucValue2);
-}
-
-void usnd::CProgInstrs::fs_vAndInt(CProgExecContext &ro_Context)
-{
-    CIntPtr o_Dest(ro_Context);
-    int iValue1;
-    int iValue2;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadInt(ro_Context, iValue1);
-    fs_vReadInt(ro_Context, iValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(iValue1 & iValue2);
-}
-
 void usnd::CProgInstrs::fs_vAssignBool(CProgExecContext &ro_Context)
 {
     CBoolPtr o_Dest(ro_Context);
@@ -167,6 +139,18 @@ void usnd::CProgInstrs::fs_vAssignBool(CProgExecContext &ro_Context)
     fs_vReadBool(ro_Context, bValue1);
     if (bAccess)
         o_Dest.f_vWrite(bValue1);
+}
+
+void usnd::CProgInstrs::fs_vAssignBoolImm(CProgExecContext &ro_Context)
+{
+    CBoolPtr o_Dest(ro_Context);
+
+    ro_Context.m_uiCodePos += 2;
+    bool bAccess = o_Dest.f_bWriteAccess();
+    bool bValue = ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2] != 0;
+    ro_Context.m_uiCodePos += 1;
+    if (bAccess)
+        o_Dest.f_vWrite(bValue);
 }
 
 void usnd::CProgInstrs::fs_vAssignChar(CProgExecContext &ro_Context)
@@ -205,6 +189,70 @@ void usnd::CProgInstrs::fs_vAssignFloat(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(fValue1);
 }
 
+void usnd::CProgInstrs::fs_vAssignFloatImm(CProgExecContext &ro_Context)
+{
+    CFloatPtr o_Dest(ro_Context);
+
+    ro_Context.m_uiCodePos += 2;
+    bool bAccess = o_Dest.f_bWriteAccess();
+    float fValue = *(float *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+    ro_Context.m_uiCodePos += 4;
+    if (bAccess)
+        o_Dest.f_vWrite(fValue);
+}
+
+void usnd::CProgInstrs::fs_vAssignHdlrPtr(CProgExecContext &ro_Context)
+{
+    unsigned char *p_ucBase;
+    unsigned int   uiOffset;
+
+    ro_Context.m_uiCodePos += 2;
+    switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
+    {
+    case eOperandLocal:
+        uiOffset = ro_Context.m_uiStackPos - ro_Context.f_iGetOperand();
+        p_ucBase = ro_Context.m_p_ucStack;
+        break;
+    case eOperandProgGlobal:
+        uiOffset = ro_Context.f_iGetOperand();
+        p_ucBase = ro_Context.m_p_ucGlobals;
+        break;
+    default:
+        fs_vError(ro_Context, "Internal error: invalid Hdlr var pointer!");
+        ro_Context.m_uiCodePos += 12;
+        return;
+    }
+    ro_Context.m_uiCodePos += 6;
+    switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
+    {
+    case eOperandHdlr:
+    {
+        int iOffset = ro_Context.f_iGetOperand();
+
+        ro_Context.m_uiCodePos += 6;
+
+        const char *czName = ro_Context.m_czStrings + iOffset;
+
+        *(CHandler **)&p_ucBase[uiOffset] = ro_Context.m_poHdlrMgr->fv_poGetHdlr(czName);
+        break;
+    }
+    case eOperandLocal:
+    case 14:
+        *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
+        ro_Context.m_uiCodePos += 6;
+        break;
+    case eOperandProgGlobal:
+    case 8:
+        *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
+        ro_Context.m_uiCodePos += 6;
+        break;
+    default:
+        fs_vError(ro_Context, "Internal error: Hdlr pointer expected!");
+        ro_Context.m_uiCodePos += 6;
+        break;
+    }
+}
+
 void usnd::CProgInstrs::fs_vAssignInt(CProgExecContext &ro_Context)
 {
     CIntPtr o_Dest(ro_Context);
@@ -215,6 +263,18 @@ void usnd::CProgInstrs::fs_vAssignInt(CProgExecContext &ro_Context)
     fs_vReadInt(ro_Context, iValue1);
     if (bAccess)
         o_Dest.f_vWrite(iValue1);
+}
+
+void usnd::CProgInstrs::fs_vAssignIntImm(CProgExecContext &ro_Context)
+{
+    CIntPtr o_Dest(ro_Context);
+
+    ro_Context.m_uiCodePos += 2;
+    bool bAccess = o_Dest.f_bWriteAccess();
+    int iValue = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+    ro_Context.m_uiCodePos += 4;
+    if (bAccess)
+        o_Dest.f_vWrite(iValue);
 }
 
 void usnd::CProgInstrs::fs_vAssignNullObj(CProgExecContext &ro_Context)
@@ -256,6 +316,32 @@ void usnd::CProgInstrs::fs_vAssignString(CProgExecContext &ro_Context)
     fs_vReadString(ro_Context, czValue);
     if (bAccess)
         o_Dest.f_vWrite(czValue);
+}
+
+void usnd::CProgInstrs::fs_vAssignResId(CProgExecContext &ro_Context)
+{
+    CResIdPtr o_Dest(ro_Context);
+    CUUID     o_Id;
+
+    ro_Context.m_uiCodePos += 2;
+    bool bAccess = o_Dest.f_bWriteAccess();
+    fs_vReadResId(ro_Context, o_Id);
+    if (bAccess)
+        o_Dest.f_vWrite(o_Id);
+}
+
+void usnd::CProgInstrs::fs_vAssignResIdImm(CProgExecContext &ro_Context)
+{
+    CResIdPtr o_Dest(ro_Context);
+    CUUID     o_Id;
+
+    ro_Context.m_uiCodePos += 2;
+    bool bAccess = o_Dest.f_bWriteAccess();
+    o_Id.m_uiHighWord = *(unsigned int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+    o_Id.m_uiLowWord = *(unsigned int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 4];
+    ro_Context.m_uiCodePos += 8;
+    if (bAccess)
+        o_Dest.f_vWrite(o_Id);
 }
 
 void usnd::CProgInstrs::fs_vBool2String(CProgExecContext &ro_Context)
@@ -914,6 +1000,36 @@ void usnd::CProgInstrs::fs_vLeString(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(strcmp(czValue1, czValue2) <= 0);
 }
 
+void usnd::CProgInstrs::fs_vLibFnCall(CProgExecContext &ro_Context)
+{
+    int iFn;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadInt(ro_Context, iFn);
+
+    tdpfn_vLibFn pfn_vFn = CProgExecLib::fs_poGetFn(iFn);
+
+    if (!pfn_vFn)
+        fs_vError(ro_Context, "Unable to get Lib function!");
+    else
+        pfn_vFn(ro_Context, ro_Context.f_p_ucGetParams());
+}
+
+void usnd::CProgInstrs::fs_vLibProcCall(CProgExecContext &ro_Context)
+{
+    int iFn;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadInt(ro_Context, iFn);
+
+    tdpfn_vLibFn pfn_vFn = CProgExecLib::fs_poGetFn(iFn);
+
+    if (!pfn_vFn)
+        fs_vError(ro_Context, "Unable to get Lib procedure!");
+    else
+        pfn_vFn(ro_Context, ro_Context.f_p_ucGetParams());
+}
+
 void usnd::CProgInstrs::fs_vLogNotInt(CProgExecContext &ro_Context)
 {
     CBoolPtr o_Dest(ro_Context);
@@ -1243,34 +1359,6 @@ void usnd::CProgInstrs::fs_vNotInt(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(~iValue1);
 }
 
-void usnd::CProgInstrs::fs_vOrChar(CProgExecContext &ro_Context)
-{
-    CCharPtr o_Dest(ro_Context);
-    unsigned char ucValue1;
-    unsigned char ucValue2;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadChar(ro_Context, ucValue1);
-    fs_vReadChar(ro_Context, ucValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(ucValue1 | ucValue2);
-}
-
-void usnd::CProgInstrs::fs_vOrInt(CProgExecContext &ro_Context)
-{
-    CIntPtr o_Dest(ro_Context);
-    int iValue1;
-    int iValue2;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadInt(ro_Context, iValue1);
-    fs_vReadInt(ro_Context, iValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(iValue1 | iValue2);
-}
-
 void usnd::CProgInstrs::fs_vProcCall(CProgExecContext &ro_Context)
 {
     CProgExecContext oContext(*ro_Context.m_poResObj, ro_Context.m_ro_pfnGetFn, ro_Context.m_poVarAccess4C, ro_Context.m_poVarAccess50);
@@ -1317,102 +1405,6 @@ void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
     }
     else
         fs_vWarning(ro_Context, "Handler call on NULL ResObj Ptr!!!");
-}
-
-void usnd::CProgInstrs::fs_vPushBool(CProgExecContext &ro_Context)
-{
-    bool bValue1;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadBool(ro_Context, bValue1);
-    *(bool *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = bValue1;
-    ro_Context.m_uiStackPos += 1;
-}
-
-void usnd::CProgInstrs::fs_vPushChar(CProgExecContext &ro_Context)
-{
-    unsigned char ucValue1;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadChar(ro_Context, ucValue1);
-    *(unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = ucValue1;
-    ro_Context.m_uiStackPos += 1;
-}
-
-void usnd::CProgInstrs::fs_vPushEnum(CProgExecContext &ro_Context)
-{
-    unsigned short uwValue1;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadEnum(ro_Context, uwValue1);
-    *(unsigned short *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = uwValue1;
-    ro_Context.m_uiStackPos += 2;
-}
-
-void usnd::CProgInstrs::FUN_00434560(CProgExecContext &ro_Context)
-{
-    ro_Context.m_uiCodePos += 2;
-    if (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos] == eOperandHdlr)
-    {
-        int iOffset = ro_Context.f_iGetOperand();
-
-        ro_Context.m_uiCodePos += 6;
-
-        const char *szName = ro_Context.m_czStrings + iOffset;
-        CHandler *poHdlr = ro_Context.m_poHdlrMgr->fv_poGetHdlr(szName);
-
-        ro_Context.m_poContext->fv_vAddRunningObjRef(*ro_Context.m_poResObj);
-        *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poHdlr;
-        ro_Context.m_uiStackPos += 8;
-    }
-    else
-    {
-        fs_vWarning(ro_Context, "Internal error: Hdlr pointer expected!");
-        ro_Context.m_uiCodePos += 6;
-    }
-}
-
-void usnd::CProgInstrs::fs_vPushInt(CProgExecContext &ro_Context)
-{
-    int iValue1;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadInt(ro_Context, iValue1);
-    *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = iValue1;
-    ro_Context.m_uiStackPos += 4;
-}
-
-void usnd::CProgInstrs::fs_vPushFloat(CProgExecContext &ro_Context)
-{
-    float fValue1;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadFloat(ro_Context, fValue1);
-
-    float fValue = fValue1;
-
-    *(float *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = fValue;
-    ro_Context.m_uiStackPos += 4;
-}
-
-void usnd::CProgInstrs::fs_vPushObj(CProgExecContext &ro_Context)
-{
-    CResObj *poValue = 0;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadObj(ro_Context, poValue);
-    *(CResObj **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poValue;
-    ro_Context.m_uiStackPos += 4;
-}
-
-void usnd::CProgInstrs::fs_vPushString(CProgExecContext &ro_Context)
-{
-    sstring *poValue;
-
-    ro_Context.m_uiCodePos += 2;
-    fs_vReadStringRef(ro_Context, poValue);
-    *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poValue;
-    ro_Context.m_uiStackPos += 4;
 }
 
 void usnd::CProgInstrs::fs_vRetHdlr(CProgExecContext &ro_Context)
@@ -1471,6 +1463,14 @@ void usnd::CProgInstrs::fs_vSubSP(CProgExecContext &ro_Context)
     ro_Context.m_uiStackPos -= iSize;
 }
 
+void usnd::CProgInstrs::fs_vSubSPImm(CProgExecContext &ro_Context)
+{
+    int iSize = ro_Context.f_iGetOperand();
+
+    ro_Context.m_uiCodePos += 6;
+    ro_Context.m_uiStackPos -= iSize;
+}
+
 void usnd::CProgInstrs::fs_vStoreBP(CProgExecContext &ro_Context)
 {
     int iSize;
@@ -1480,30 +1480,10 @@ void usnd::CProgInstrs::fs_vStoreBP(CProgExecContext &ro_Context)
     ro_Context.m_uiBasePos = ro_Context.m_uiStackPos - iSize;
 }
 
-void usnd::CProgInstrs::fs_vXorChar(CProgExecContext &ro_Context)
+void usnd::CProgInstrs::fs_vStoreBPImm(CProgExecContext &ro_Context)
 {
-    CCharPtr o_Dest(ro_Context);
-    unsigned char ucValue1;
-    unsigned char ucValue2;
+    int iSize = ro_Context.f_iGetOperand();
 
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadChar(ro_Context, ucValue1);
-    fs_vReadChar(ro_Context, ucValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(ucValue1 ^ ucValue2);
-}
-
-void usnd::CProgInstrs::fs_vXorInt(CProgExecContext &ro_Context)
-{
-    CIntPtr o_Dest(ro_Context);
-    int iValue1;
-    int iValue2;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadInt(ro_Context, iValue1);
-    fs_vReadInt(ro_Context, iValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(iValue1 ^ iValue2);
+    ro_Context.m_uiCodePos += 6;
+    ro_Context.m_uiBasePos = ro_Context.m_uiStackPos - iSize;
 }

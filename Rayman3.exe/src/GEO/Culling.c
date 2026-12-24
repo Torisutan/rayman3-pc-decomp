@@ -7,6 +7,9 @@
 #include "GLI.h"
 #include "IPT.h"
 
+void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
+MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
+
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneNear;
 
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneDown;
@@ -60,6 +63,139 @@ float GEO_xGetZFarTransparencyLevel(void)
 void GEO_xReinitZFarTransparencyLevel(void)
 {
     GEO_g_xZFarTransparencyLevel = 1.0f;
+}
+
+long GEO_lMainCullingSphere
+(
+struct GLD_tdstViewportAttributes_	*p_stVpt ,
+struct MTH3D_tdstVector_			*p_stShereCenter ,
+MTH_tdxReal					xRadius,
+struct MAT_tdstTransformation_	*p_stMatrix,
+struct MAT_tdstTransformation_	*p_stMatrixW,
+long _lCullingResult
+)
+{
+
+    struct GLI_tdstSpecificAttributesFor3D_	*p_stSpecifAttrib3D;
+    struct MTH3D_tdstVector_				stCenter;
+    struct GLI_tdstCamera_*			hCamera;
+    MTH_tdxReal						xDotProduct = MTH_C_ZERO;
+
+    if (p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale)
+    {
+
+        xRadius = MTH_M_xMul(xRadius,POS_fn_xGetMaxScale(p_stMatrix));
+    }
+
+    p_stSpecifAttrib3D = (struct GLI_tdstSpecificAttributesFor3D_ *) p_stVpt -> p_vSpecificToXD;
+    hCamera = p_stSpecifAttrib3D->p_stCam;
+
+    POS_fn_vMulMatrixVertex (&stCenter,p_stMatrix,p_stShereCenter);
+
+    _lCullingResult |= GEO_C_lCullingIntersect;
+
+    if ( !(_lCullingResult & GEO_C_lCullingNear) )
+    {
+        if ( stCenter.xZ + xRadius < hCamera->xNear )
+        {
+            return GEO_C_lCullingOut;
+        }
+
+        xDotProduct = MTH_M_xSub(stCenter.xZ, xRadius);
+
+        if ( MTH_M_bGreater(xDotProduct, hCamera->xNear) )
+        {
+            _lCullingResult |= GEO_C_lCullingNear;
+        }
+    }
+
+    if ( !(_lCullingResult & GEO_C_lCullingFar) )
+    {
+        if ( MTH_M_bDifferentZero(GEO_g_xZFar) )
+        {
+            if ( xDotProduct > GEO_g_xZFar )
+            {
+                GEO_g_xZFarTransparencyLevel = MTH_C_ZERO;
+                return GEO_C_lCullingOut;
+            }
+
+            if ( MTH_M_bGreater(xDotProduct, MTH_M_xSub(GEO_g_xZFar, GEO_g_xZFarTransparencyZone )))
+            {
+                GEO_g_xZFarTransparencyLevel = MTH_M_xSub(MTH_C_ONE, (MTH_M_xMul(MTH_M_xAdd(MTH_M_xSub(MTH_M_xSub(stCenter.xZ, xRadius), GEO_g_xZFar), GEO_g_xZFarTransparencyZone), GEO_g_xOoZFarTransparencyZone)));
+            }
+            else
+            {
+                GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+
+                _lCullingResult |= GEO_C_lCullingFar;
+            }
+        }
+        else
+        {
+            GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+
+            _lCullingResult |= GEO_C_lCullingFar;
+        }
+    }
+    else
+    {
+        GEO_g_xZFarTransparencyLevel = MTH_C_ONE;
+    }
+
+    if ( !(_lCullingResult & GEO_C_lCullingLeft) )
+    {
+        xDotProduct = MTH3D_M_xDotProductVector(&stCenter, &hCamera->stNormPlaneRight);
+
+        if (xDotProduct > xRadius + hCamera->xDistPlaneLeft)
+        {
+            return GEO_C_lCullingOut;
+        }
+        if (xDotProduct < hCamera->xDistPlaneLeft - xRadius)
+        {
+            _lCullingResult |= GEO_C_lCullingLeft;
+        }
+    }
+
+    if ( !(_lCullingResult & GEO_C_lCullingRight) )
+    {
+        xDotProduct = MTH3D_M_xDotProductVector(&stCenter, &hCamera->stNormPlaneLeft);
+        if (xDotProduct > xRadius + hCamera->xDistPlaneRight)
+        {
+            return GEO_C_lCullingOut;
+        }
+        if (xDotProduct < hCamera->xDistPlaneRight - xRadius)
+        {
+            _lCullingResult |= GEO_C_lCullingRight;
+        }
+    }
+
+    if ( !(_lCullingResult & GEO_C_lCullingUp) )
+    {
+        xDotProduct = MTH3D_M_xDotProductVector(&stCenter, &hCamera->stNormPlaneUp);
+        if (xDotProduct > xRadius + hCamera->xDistPlaneUp)
+        {
+            return GEO_C_lCullingOut;
+        }
+        if (xDotProduct < hCamera->xDistPlaneUp - xRadius)
+        {
+            _lCullingResult |= GEO_C_lCullingUp;
+        }
+    }
+
+    if ( !(_lCullingResult & GEO_C_lCullingDown) )
+    {
+        xDotProduct = MTH3D_M_xDotProductVector(&stCenter, &hCamera->stNormPlaneDown);
+        if (xDotProduct > xRadius + hCamera->xDistPlaneDown)
+        {
+            return GEO_C_lCullingOut;
+        }
+        if (xDotProduct < hCamera->xDistPlaneDown - xRadius)
+        {
+            _lCullingResult |= GEO_C_lCullingDown;
+        }
+    }
+
+    return _lCullingResult;
 }
 
 void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, float _xZFar)

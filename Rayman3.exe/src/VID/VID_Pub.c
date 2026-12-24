@@ -1,7 +1,19 @@
 #include "VID.h"
 #include "GAM.h"
 
+#include "ERM.h"
+
+void FUN_00441e40(void);
+void FUN_00442070(void);
+
 extern int DAT_005d2680;
+
+void FUN_00442cc0(void)
+{
+    Erm_M_InitErrMsg(VID);
+    FUN_00442070();
+    FUN_00441e40();
+}
 
 void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop)
 {

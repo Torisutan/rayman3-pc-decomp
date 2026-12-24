@@ -12,3 +12,11 @@ CFloatVarType &usnd::CFloatVarType::fs_roGetInst(void)
 
     return o_FloatVarType;
 }
+
+CVarData *usnd::CFloatVarType::fv_poCreateVarData(void) const
+{
+    TTypedVarData<float> *po_Data = new TTypedVarData<float>(this);
+
+    po_Data->f_vSetValue(0.0f);
+    return po_Data;
+}

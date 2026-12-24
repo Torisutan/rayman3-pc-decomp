@@ -89,6 +89,7 @@ void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 #define M_NodeToSkip(p_Tree)               ((p_Tree)->uwNodeToSkip)
 #define M_TypeUnionInterpret(p_Tree)       (&((p_Tree)->uDummy.uId))
 #define M_VerifyTypeOfParamAction(p_stParam, eType)
+#define M_eCondIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eCondId)
 #define M_eFieldIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eFieldId)
 #define M_eFuncIdInterpret(p_Tree)				(M_TypeUnionInterpret(p_Tree)->eFuncId)
 #define M_eKeyWordIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eKeyWordId)

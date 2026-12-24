@@ -7,6 +7,8 @@
 
 #include "FIL.h"
 
+extern short DAT_00879BE8, DAT_00879BEA, DAT_00879BEC, DAT_00879BEE, DAT_005ADB48, DAT_005ADB28;
+
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char* _szFileName, unsigned long ulAttrib);
 
 unsigned long DAT_005d2c60;
@@ -698,4 +700,12 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     g_IndCurrentEnv = g_RevisitIndCurrentEnv;
     strcpy(SAV2_g_LevelNameAfterReinitToSave, SAV2_g_stList.stListHeader.szLevelNameAfterRevisit);
     FUN_0044b2b0();
+}
+
+void FUN_0045d2e0(void)
+{
+    DAT_00879BE8 = 1;
+    DAT_00879BEA = DAT_005ADB48;
+    DAT_00879BEC = 2;
+    DAT_00879BEE = DAT_005ADB28;
 }

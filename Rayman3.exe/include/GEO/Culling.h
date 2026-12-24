@@ -25,6 +25,7 @@ int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D
 
 #define GEO_C_lCullingDown			0x08
 #define GEO_C_lCullingFar				0x20
+#define GEO_C_lCullingIn				0x7f
 #define GEO_C_lCullingIntersect	0x40
 #define GEO_C_lCullingLeft			0x01
 #define GEO_C_lCullingNear			0x10

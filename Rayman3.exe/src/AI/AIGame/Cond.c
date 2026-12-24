@@ -20,6 +20,8 @@
 #include "PLD.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
+
 static __inline unsigned char fn_bZDMMaterialMatch(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask)
 {
     struct GMT_tdstCollideMaterial_* hCollideMat;
@@ -628,6 +630,45 @@ struct tdstNodeInterpret_* fn_p_stCineIsPlaying(struct HIE_tdstSuperObject_* p_S
         *p_lValue = 0;
         return p_stTree;
     }
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stIsCollisionFlag(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+{
+    struct HIE_tdstSuperObject_*	hNewSuperObjPerso;
+    enum tdeCondId_				eCondId = M_eCondIdInterpret(p_stTree-1);
+    struct tdstCollSet_* hCollSet;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    hCollSet = M_GetMSHandle(hNewSuperObjPerso,CollSet);
+    switch( eCondId )
+    {
+    case eCond_NEstPasEnCollisionAvecMap:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMap( hCollSet );
+        break;
+
+    case eCond_NEstPasEnCollisionAvecProjectile:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithProjectile( hCollSet );
+        break;
+
+    case eCond_NEstPasEnCollisionAvecSecondCharact:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter( hCollSet );
+        break;
+
+    case eCond_NEstPasEnCollisionAvecMainCharact:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithMainCharacter( hCollSet );
+        break;
+
+    case eCond_NEstPasEnCollisionAvecAutresSecteurs:
+        *p_lValue = fn_bCollSetGetCharacterNoCollisionWithOtherSectors( hCollSet );
+        break;
+
+    default:
+        break;
+    }
+
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stDummyCondition(int lUnused, struct tdstNodeInterpret_* p_stTree, int* p_lValue)

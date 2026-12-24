@@ -598,6 +598,11 @@ static
 __inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetFirstCollisionNodeInCollisionList(struct HIE_tdstSuperObject_* _hSector)
     { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInCollisionInteraction)); }
 
+static __inline struct SECT_tdstListOfSOSectorsInSoundInteraction_* SECT_fn_hGetFirstSoundNodeInSoundList(struct HIE_tdstSuperObject_ *_hSector)
+{
+  return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInSoundInteraction));
+}
+
 static
 __inline struct SECT_tdstListOfSOSectorsInActivityInteraction_* SECT_fn_hGetNextActivityNodeInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* _hActNode)
     { return(LST2_M_StaticGetNextElement( _hActNode)); }
@@ -609,5 +614,10 @@ __inline struct SECT_tdstListOfSOCharacters_* SECT_fn_hGetNextCharListInSector(s
 static
 __inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetNextCollisionNodeInCollisionList(struct SECT_tdstListOfSOSectorsInCollisionInteraction_* _hCollNode)
     { return(LST2_M_StaticGetNextElement( _hCollNode)); }
+
+static __inline struct SECT_tdstListOfSOSectorsInSoundInteraction_* SECT_fn_hGetNextSoundNodeInSoundList(struct SECT_tdstListOfSOSectorsInSoundInteraction_* _hSoundNode)
+{
+  return(LST2_M_StaticGetNextElement( _hSoundNode));
+}
 
 #endif

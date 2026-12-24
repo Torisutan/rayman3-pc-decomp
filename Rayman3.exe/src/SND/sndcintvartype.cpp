@@ -12,3 +12,11 @@ CIntVarType &usnd::CIntVarType::fs_roGetInst(void)
 
     return o_IntVarType;
 }
+
+CVarData *usnd::CIntVarType::fv_poCreateVarData(void) const
+{
+    TTypedVarData<int> *po_Data = new TTypedVarData<int>(this);
+
+    po_Data->f_vSetValue(0);
+    return po_Data;
+}

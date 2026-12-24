@@ -6,6 +6,9 @@
 
 #include "TMR.h"
 
+extern long AI_PAD_lCurXValue;
+extern long AI_PAD_lCurYValue;
+
 void fn_vLastDesinitEngine(void)
 {
     GAM_fn_vSetEngineInFixMode();
@@ -23,6 +26,22 @@ void fn_vLastDesinitEngine(void)
     FUN_0044e900();
 
     FUN_00449710();
+}
+
+void __cdecl fnInvertPad(void)
+{
+    AI_PAD_lCurXValue = -AI_PAD_lCurXValue;
+    AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
+}
+
+void __cdecl fnRandomPad(void)
+{
+    float Test;
+
+    Test = (float) (rand() *2);
+    Test /= (float) RAND_MAX;
+    AI_PAD_lCurXValue *= Test;
+    AI_PAD_lCurYValue *= Test;
 }
 
 void fnIncDeltaTime(void)

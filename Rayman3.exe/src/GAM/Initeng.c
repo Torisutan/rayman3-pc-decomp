@@ -23,6 +23,28 @@
 #include "ago.h"
 #include "cdapfn.h"
 
+#include "SND.h"
+
+void __stdcall FUN_0043a5a0(void *);
+void SND_fn_iInitSound(void *);
+char *__cdecl fn_szGetEngineDLLPath(void);
+void fn_vInitSoundStruct(void *p_vSndInit);
+extern char gs_szApplicationName[];
+enum tdeDisplayFixMode_
+{
+ DFM_DisplayAll       = 0xff,
+ DFM_DisplayHitPoints = 0x01,
+ DFM_DisplayGameSave  = 0x02,
+ DFM_DisplayNothing   = 0x00,
+ DFM_NumberOfMode
+};
+enum tdeInputMode_
+{
+ IM_Normal,
+ IM_Commands,
+ IM_NumberOfMode
+};
+
 typedef struct tdst3dData_* MS_tdxHandleTo3dData;
 
 CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
@@ -48,6 +70,9 @@ struct stDynSpoInitialPosition {
 };
 
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
+
+void fn_vInitDeadLoop(void);
+void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject);
 
 void fn_vInitGameLoop(void)
 {
@@ -81,27 +106,6 @@ void fn_vInitGameLoop(void)
     fn_vTestUnusedComport();
     TFMT_vInitTextAfficheStructure();
     GAM_MultiVP_fn_vInitMultiPlayerMode();
-}
-
-void fn_vDesInitDeadLoop(void)
-{
-    fn_vDestructAllFatherSonLinks();
-    fn_vKillAllAlways();
-    AGO_vInit();
-}
-
-void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
-{
-    struct HIE_tdstSuperObject_* hChild;
-
-    hSuperObject->lDrawModeMask |= 0xEE7FFFFF;
-    for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
-        fn_vReinitTheStaticHierarchie(hChild);
-}
-
-unsigned char EngineIsFrozen(void)
-{
-    return g_stEngineStructure.bEngineFrozen;
 }
 
 void CDAPFN0506_X_fn_vInitDeadLoop(void)
@@ -182,4 +186,71 @@ void fn_vInitDeadLoop(void)
     IPO_fn_vLevelReInitRLI();
     CAM_fn_vAssignCameraToAViewport(4, g_stEngineStructure.h_StdCamCaracter);
     CDAPFN_ENDMARK(fn_vInitDeadLoop);
+}
+
+void fn_vDesInitDeadLoop(void)
+{
+    fn_vDestructAllFatherSonLinks();
+    fn_vKillAllAlways();
+    AGO_vInit();
+}
+
+void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
+{
+    struct HIE_tdstSuperObject_* hChild;
+
+    hSuperObject->lDrawModeMask |= 0xEE7FFFFF;
+    for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        fn_vReinitTheStaticHierarchie(hChild);
+}
+
+unsigned char EngineIsFrozen(void)
+{
+    return g_stEngineStructure.bEngineFrozen;
+}
+
+void FUN_004437b0(void)
+{
+    long a3_lSndInit[3];
+
+    FUN_0043a5a0(fn_szGetEngineDLLPath());
+    fn_vInitSoundStruct(a3_lSndInit);
+    SND_fn_iInitSound(a3_lSndInit);
+    fn_vReinitEngineClock(0);
+    SND_fn_bInitDataLoadSnd(gs_szApplicationName);
+}
+
+void FUN_00443a50(void)
+{
+    g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
+    g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
+    g_stEngineStructure.eInputMode = IM_Normal;
+    g_stEngineStructure.eDisplayFixMode = DFM_DisplayAll;
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
+    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
+    g_stEngineStructure.ucPreviousLevel = 0;
+    g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
+    g_stEngineStructure.ucLevelGlobalCounter = 0;
+    g_stEngineStructure.ucNumberOfPlayersInMultiMode = 1;
+    g_stEngineStructure.ucNumberOfColumnsInMultiMode = 1;
+    g_stEngineStructure.ucMiniScreenRatioInMultiMode = 0;
+    memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
+}
+
+void FUN_00443b10(void)
+{
+    FUN_004544e0(0, 0, 1500);
+    FUN_004544e0(0, 1, 65534);
+    FUN_004544e0(0, 2, 60000);
+    FUN_004544e0(0, 3, 5000);
+    FUN_004544e0(0, 4, 40000);
+    FUN_004544e0(0, 5, 30000);
+    FUN_004544e0(0, 6, 30000);
+    FUN_004544e0(0, 7, 52000);
+    FUN_004544e0(0, 8, 230000);
+    FUN_004544e0(0, 9, 70000);
+    FUN_004544e0(0, 10, 10000);
+    FUN_004544e0(0, 11, 30000);
+    FUN_004544e0(0, 12, 3000);
 }

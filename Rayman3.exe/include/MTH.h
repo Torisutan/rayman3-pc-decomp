@@ -9,6 +9,7 @@
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_fnop.h"
 #include "MTH/MTH_fopt.h"
+#include "MTH/MTH_fx19.h"
 
 #define R3_MTH_H
 

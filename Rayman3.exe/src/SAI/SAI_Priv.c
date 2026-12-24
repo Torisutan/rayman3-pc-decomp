@@ -19,6 +19,32 @@ void SAI_fn_vFirstInit(void)
     SAI_g_stInternalStructure.p_stLastEntry = NULL;
 }
 
+void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure, unsigned char ucMemoryLevel)
+{
+    struct SAI_tdstListEntry_ *p_stPreviousListEntry = NULL;
+    struct SAI_tdstListEntry_ *p_stListEntry         = p_stInternalStructure->p_stFirstEntry;
+
+    while (p_stListEntry)
+    {
+        if (p_stListEntry->ucMemoryLevel == ucMemoryLevel)
+        {
+
+            if (p_stPreviousListEntry)
+                p_stPreviousListEntry->p_stNextEntry = p_stListEntry->p_stNextEntry;
+            else
+                p_stInternalStructure->p_stFirstEntry = p_stListEntry->p_stNextEntry;
+
+            if (p_stListEntry->p_stNextEntry == NULL)
+                p_stInternalStructure->p_stLastEntry = p_stPreviousListEntry;
+        }
+        else
+            p_stPreviousListEntry = p_stListEntry;
+
+        p_stListEntry = p_stListEntry->p_stNextEntry;
+    }
+}
+
 struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_vData, unsigned short eUserFlags)
 {
     struct SAI_tdstListEntry_* hListEntry;

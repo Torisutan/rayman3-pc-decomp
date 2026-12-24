@@ -12,3 +12,11 @@ CCharVarType &usnd::CCharVarType::fs_roGetInst(void)
 
     return o_CharVarType;
 }
+
+CVarData *usnd::CCharVarType::fv_poCreateVarData(void) const
+{
+    TTypedVarData<char> *po_Data = new TTypedVarData<char>(this);
+
+    po_Data->f_vSetValue('x');
+    return po_Data;
+}

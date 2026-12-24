@@ -61,6 +61,14 @@ for														\
 	_i>0; 									\
 	_i--,(_hCollList)=SECT_fn_hGetNextCollisionNodeInCollisionList(_hCollList)			\
 )
+#define SECT_M_ForEachSoundNodeInSoundInteractionList(_hSector,_hSoundList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInSoundInteractionList(_hSector), \
+	(_hSoundList)=SECT_fn_hGetFirstSoundNodeInSoundList(_hSector);		\
+	_i>0; 									\
+	_i--,(_hSoundList)=SECT_fn_hGetNextSoundNodeInSoundList(_hSoundList)			\
+)
 
 static
 __inline int SECT_fn_iGetNumberOfNodesInActivityInteractionList(struct HIE_tdstSuperObject_ *hSector)
@@ -78,6 +86,12 @@ static
 __inline int SECT_fn_iGetNumberOfNodesInSoundEventList(struct HIE_tdstSuperObject_* hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSoundEvent);
+}
+
+static
+__inline int SECT_fn_iGetNumberOfNodesInSoundInteractionList(struct HIE_tdstSuperObject_ *hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInSoundInteraction);
 }
 
 #endif

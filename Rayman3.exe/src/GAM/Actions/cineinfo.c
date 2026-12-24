@@ -26,6 +26,8 @@ void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera);
 void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
+void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject);
+void FUN_004602e0(struct tdstCineinfo_* _hCineinfo);
 
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
@@ -211,6 +213,20 @@ char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCinei
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
 {
     return _hIntCineinfo->bDebugCamera;
+}
+
+void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_* _hCineinfo)
+{
+	struct HIE_tdstSuperObject_ *hSave = NULL;
+
+	if (g_ucIsEdInGhostMode)
+		hSave = CAM_fn_hCineInfoGetSuperObjectTargeted(_hCineinfo->hCurrent);
+
+	memcpy(_hCineinfo->hCurrent, _hCineinfo->hInit, sizeof(struct tdstInternalStructurCineinfo_));
+	_hCineinfo->ucVolIAFlags |= 2;
+
+	if (g_ucIsEdInGhostMode)
+		CAM_fn_vCineInfoSetSuperObjectTargeted(_hCineinfo->hCurrent, hSave);
 }
 
 void CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_* _hCineinfo)
@@ -400,6 +416,23 @@ void CAM_fn_vAveragePosition(struct tdstCineinfo_* _hCineinfo,MTH_tdxReal xTimeW
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject)
 {
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
+}
+
+void FUN_004602e0(struct tdstCineinfo_* _hCineinfo)
+{
+	struct tdstTransparentSuperObjectForCamera_ *p_stElement, *p_stEnd;
+
+	p_stElement = _hCineinfo->a10_stTransparentSuperObjectForCamera;
+	p_stEnd = p_stElement + 10;
+	for (; p_stElement < p_stEnd; p_stElement++)
+	{
+		p_stElement->hSuperObject = NULL;
+		p_stElement->lInitialDrawMask = 0;
+		p_stElement->fInitialTransparenceLevel = 0.0f;
+		p_stElement->fCurrentTransparencyLevel = 255.0f;
+		p_stElement->bIncrease = FALSE;
+	}
+	_hCineinfo->xNumberOfTransparentSuperObjectForCamera = 0;
 }
 
 void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo)

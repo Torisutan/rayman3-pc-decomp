@@ -50,6 +50,32 @@ struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void)
     return(h_MSSound);
 }
 
+void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_MSSound == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    switch (eObjectInit)
+    {
+    case OTI_WhenGameStart:
+        break;
+    case OTI_ReinitTheMap:
+        break;
+    case OTI_MapLoaded:
+        fn_vMSSoundInitValueSAI(p_stObject->h_MSSound);
+        fn_vMSSoundSavedValueSAI(p_stObject->h_MSSound);
+        p_stObject->h_MSSound->hMechaCharacter = NULL;
+        break;
+    case OTI_PlayerDead:
+        break;
+    default:
+        break;
+    }
+}
+
 void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

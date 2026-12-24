@@ -3,6 +3,7 @@
 
 #include "SND/slist.hpp"
 #include "SND/sndvar.hpp"
+#include "SND/sndcobjectvartypes.hpp"
 #include "SND/sndcprogramcontext.hpp"
 #include "SND/sndcprogramresobj.hpp"
 #include "SND/sndcresobjstate.hpp"
@@ -45,6 +46,12 @@ public:
 extern unsigned int gs_uiMaxNbUsed;
 extern unsigned int gs_uiMaxUsed;
 extern unsigned int gs_uiMaxSize;
+
+struct tdstOutParam
+{
+    unsigned char m_eType;
+    void         *m_pvValue;
+};
 
 class CProgExecContext
 {
@@ -181,10 +188,14 @@ public:
     sstring           **m_ppoValue;
 };
 
-struct tdstOutParam
+class CResIdPtr : public CUnknownPtr
 {
-    unsigned char m_eType;
-    void         *m_pvValue;
+public:
+    CResIdPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_poValue(NULL) {}
+    bool f_bWriteAccess(void);
+    void f_vWrite(const CUUID &ro_Value);
+    CResIdVar *m_poVar;
+    CUUID     *m_poValue;
 };
 
 typedef void (*tdpfn_vLibFn)(CProgExecContext &ro_Context, unsigned char *p_ucParams);
@@ -213,6 +224,12 @@ public:
     static void fs_vfLog(CProgExecContext &ro_Context, unsigned char *p_ucParams);
     static void fs_vfExp(CProgExecContext &ro_Context, unsigned char *p_ucParams);
     static void fs_vroGetThis(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_vfPow(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_viGetTime(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_vatoi(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_vsLeft(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_vsRight(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+    static void fs_vsMid(CProgExecContext &ro_Context, unsigned char *p_ucParams);
 };
 
 class CBaseProgInstrs
@@ -229,7 +246,33 @@ public:
     static void fs_vWarning(CProgExecContext &ro_Context, const char *cz_Message);
     static void fs_vError(CProgExecContext &ro_Context, const char *cz_Message);
     static void fs_vErrorFn(CProgExecContext &ro_Context);
+    static void fs_vReadResId(CProgExecContext &ro_Context, CUUID &ro_Value);
     static void fs_vReadStringRef(CProgExecContext &ro_Context, sstring *&rpo_Value);
+};
+
+class CProgInstrs2 : public CBaseProgInstrs
+{
+public:
+    static void fs_vAndChar(CProgExecContext &ro_Context);
+    static void fs_vAndInt(CProgExecContext &ro_Context);
+    static void fs_vLogOr(CProgExecContext &ro_Context);
+    static void fs_vLogAnd(CProgExecContext &ro_Context);
+    static void fs_vLogXor(CProgExecContext &ro_Context);
+    static void fs_vOrChar(CProgExecContext &ro_Context);
+    static void fs_vOrInt(CProgExecContext &ro_Context);
+    static void fs_vXorInt(CProgExecContext &ro_Context);
+    static void fs_vXorChar(CProgExecContext &ro_Context);
+    static void fs_vPushBool(CProgExecContext &ro_Context);
+    static void fs_vPushChar(CProgExecContext &ro_Context);
+    static void fs_vPushEnum(CProgExecContext &ro_Context);
+    static void fs_vPushFloat(CProgExecContext &ro_Context);
+    static void fs_vPushObj(CProgExecContext &ro_Context);
+    static void fs_vPushHdlr(CProgExecContext &ro_Context);
+    static void fs_vPushInt(CProgExecContext &ro_Context);
+    static void fs_vPushRef(CProgExecContext &ro_Context);
+    static void fs_vPushResId(CProgExecContext &ro_Context);
+    static void fs_vPushResIdImm(CProgExecContext &ro_Context);
+    static void fs_vPushString(CProgExecContext &ro_Context);
 };
 
 class CProgInstrs : public CBaseProgInstrs
@@ -240,11 +283,17 @@ public:
     static void fs_vAddChar(CProgExecContext &ro_Context);
     static void fs_vAddFloat(CProgExecContext &ro_Context);
     static void fs_vAddInt(CProgExecContext &ro_Context);
+    static void fs_vAddSPImm(CProgExecContext &ro_Context);
+    static void fs_vAssignBoolImm(CProgExecContext &ro_Context);
+    static void fs_vAssignFloatImm(CProgExecContext &ro_Context);
+    static void fs_vAssignIntImm(CProgExecContext &ro_Context);
+    static void fs_vAssignResId(CProgExecContext &ro_Context);
+    static void fs_vAssignResIdImm(CProgExecContext &ro_Context);
+    static void fs_vSubSPImm(CProgExecContext &ro_Context);
+    static void fs_vStoreBPImm(CProgExecContext &ro_Context);
     static void fs_vAddSP(CProgExecContext &ro_Context);
     static void fs_vAddString(CProgExecContext &ro_Context);
     static void fs_vAllHandlerCall(CProgExecContext &ro_Context);
-    static void fs_vAndChar(CProgExecContext &ro_Context);
-    static void fs_vAndInt(CProgExecContext &ro_Context);
     static void fs_vAssignBool(CProgExecContext &ro_Context);
     static void fs_vAssignChar(CProgExecContext &ro_Context);
     static void fs_vAssignEnum(CProgExecContext &ro_Context);
@@ -326,28 +375,14 @@ public:
     static void fs_vNegInt(CProgExecContext &ro_Context);
     static void fs_vNotChar(CProgExecContext &ro_Context);
     static void fs_vNotInt(CProgExecContext &ro_Context);
-    static void fs_vOrChar(CProgExecContext &ro_Context);
-    static void fs_vOrInt(CProgExecContext &ro_Context);
     static void fs_vProcCall(CProgExecContext &ro_Context);
     static void fs_vProgHandlerCall(CProgExecContext &ro_Context);
-    static void fs_vPushBool(CProgExecContext &ro_Context);
-    static void fs_vPushChar(CProgExecContext &ro_Context);
-    static void fs_vPushEnum(CProgExecContext &ro_Context);
-    static void fs_vPushFloat(CProgExecContext &ro_Context);
-    static void FUN_00434560(CProgExecContext &ro_Context);
-    static void fs_vPushInt(CProgExecContext &ro_Context);
-    static void fs_vPushObj(CProgExecContext &ro_Context);
-    static void FUN_0048D6F0(CProgExecContext &ro_Context);
-    static void FUN_0048DA10(CProgExecContext &ro_Context);
-    static void fs_vPushString(CProgExecContext &ro_Context);
     static void fs_vRetHdlr(CProgExecContext &ro_Context);
     static void fs_vStoreBP(CProgExecContext &ro_Context);
     static void fs_vSubChar(CProgExecContext &ro_Context);
     static void fs_vSubFloat(CProgExecContext &ro_Context);
     static void fs_vSubInt(CProgExecContext &ro_Context);
     static void fs_vSubSP(CProgExecContext &ro_Context);
-    static void fs_vXorChar(CProgExecContext &ro_Context);
-    static void fs_vXorInt(CProgExecContext &ro_Context);
 };
 }
 

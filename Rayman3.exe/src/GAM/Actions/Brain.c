@@ -8,7 +8,19 @@
 #include "MEC.h"
 #include "PLD.h"
 
+#include "TEX.H"
+
+void FUN_0058eeb0(void);
+
 static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* p_stObject) { return p_stObject->h_Brain->p_stMind; }
+
+void fn_vFreeLevelAllowedMemory(void)
+{
+    GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+    FUN_0058eeb0();
+    PLD_fn_vUnLoadLevel();
+    HMU_fn_vSetMemoriesInFixMode();
+}
 
 struct tdstBrain_* __cdecl fn_h_BrainRealAlloc(void)
 {

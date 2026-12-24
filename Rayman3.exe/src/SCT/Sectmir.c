@@ -51,6 +51,23 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
     }
 }
 
+void FUN_005008c0(struct HIE_tdstSuperObject_* _hCamera, float _xX, float _xY, float _xZ)
+{
+    struct MTH3D_tdstVector_ stPosition;
+
+    fn_vReputCharacterSuperObjectAtTheWorld(_hCamera);
+    MTH3D_M_vSetVectorElements(&stPosition, _xX, _xY, _xZ);
+    {
+        struct MAT_tdstTransformation_* hMatrix = _hCamera->hLocalMatrix;
+
+        if (hMatrix->eType == 1)
+            hMatrix->eType = 2;
+        MTH3D_M_vCopyVector((struct MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3, &stPosition);
+        hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    }
+    MAT_fn_vCompose(_hCamera->hGlobalMatrix, _hCamera->hFatherDyn->hGlobalMatrix, _hCamera->hLocalMatrix);
+}
+
 int fn_iZCompare(void* arg1, void* arg2)
 {
     float x;

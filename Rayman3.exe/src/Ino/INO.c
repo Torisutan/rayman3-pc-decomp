@@ -66,9 +66,7 @@ unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvRef);
 int INO_PC_g_lDInputVersion;
 short INO_PC_g_wEnumDeviceCount = 0;
-short __cdecl INO_PC_ReadJoystick(struct stDevice *pDevice);
 short __cdecl INO_PC_ReadKeyboard(struct stDevice *pDevice);
-short __cdecl INO_PC_ReadMouse(struct stDevice *pDevice);
 short __cdecl INO_PC_wSetupJoystickDI(struct stDevice *pDevice);
 BOOL __stdcall FUN_005849d0(LPCDIEFFECTINFOA _p_stEffectInfo, LPVOID _p_vRef);
 typedef struct DIDEVCAPS_DX3 DIDEVCAPS_DX3;
@@ -99,6 +97,10 @@ unsigned char INO_PC_aucKeyboardLayoutName[0x20];
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
 extern int IPT_PC_g_bMouseEnabled;
 
+BOOL GLD_bIsDeviceHandleValid( GLD_tdhDevice ); extern void GLD_vInvalidateDeviceHandle( GLD_tdhDevice * );
+#define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)
+#define INO_PC_M_wReadJoystick(pDevice)            INO_PC_wReadJoystickDI(pDevice)
+
 short __cdecl INO_PC_bInitDirectInput(HINSTANCE hInstance, HWND hWindow);
 short __cdecl INO_PC_wAssignDeviceSlot(struct stDevice *pDevice);
 short __cdecl INO_PC_wReleaseDeviceSlot(struct stDevice *pDevice);
@@ -106,8 +108,18 @@ void __cdecl INO_PC_fn_vReleaseDirectInput(void);
 short __cdecl INO_PC_wRefreshDeviceCaps(struct stDevice *pDevice);
 void __cdecl FUN_00584c60(INO_stForceFeedBack *_p_stFFB);
 short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice);
+short __cdecl INO_PC_ReadMouse(struct stDevice *pDevice);
+short __cdecl INO_PC_wReadMouseDemo(struct stDevice *pDevice);
+short __cdecl INO_PC_wReadMouseDI(struct stDevice *hDevice);
+void __cdecl INO_PC_fn_vAccumulateMouseAxes(struct stDevice *pDevice);
+void __cdecl INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice);
 float __cdecl INO_PC_xGetMouseAxis(struct stDevice *pDevice);
 short __cdecl INO_PC_wSetupKeyboardDI(struct stDevice *pDevice);
+short __cdecl INO_PC_ReadJoystick(struct stDevice *pDevice);
+short __cdecl INO_PC_wReadJoystickDemo(struct stDevice *pDevice);
+short __cdecl INO_PC_wReadJoystickDI(struct stDevice *pDevice);
+void __cdecl INO_PC_fn_vUpdateAxisFlags(struct stDevice *pDevice);
+void __cdecl INO_PC_fn_vPushTripleRecord(struct stDevice *pDevice);
 
 void __cdecl INO_PC_vSetStoredValue(int lValue)
 {
@@ -1027,6 +1039,34 @@ struct stDevice* __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize
     return (struct stDevice*)0;
 }
 
+short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev)
+{
+    struct INO_PC_tdstMouseState_   *pstMouse;
+    struct GLD_tdstDeviceAttributes_ stDevAttrib;
+
+    pstMouse = (struct INO_PC_tdstMouseState_ *)pDevice->m_p_stState;
+    if (!GLD_bIsDeviceHandleValid(hDev))
+    {
+        INO_fn_vUpdateLastError(E_uwINO_Mouse_InvalidGLDDeviceHandle);
+        return 0;
+    }
+    if (GLD_bGetDeviceAttributes(hDev, &stDevAttrib))
+    {
+        pDevice->m_p_stState->m_ucStatus |= INO_C_ucGLDLink;
+        pstMouse->hGLDDevice = hDev;
+        pstMouse->fScale = 1.0f;
+        pstMouse->fAxis = 1.0f;
+        pstMouse->fPosX = 0.0f;
+        pstMouse->fPosY = 0.0f;
+        SetCursorPos(0, 0);
+        return 1;
+    }
+#line 119 ".\\P5\\MouseDI.c"
+    if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
+    INO_fn_vUpdateLastError(E_uwINO_Mouse_FailedGettingDeviceAttributes);
+    return 0;
+}
+
 short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice)
 {
     short                      wSlot;
@@ -1089,6 +1129,29 @@ short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice)
     }
     pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucGLDLink;
     return 1;
+}
+
+short __cdecl INO_PC_ReadMouse(struct stDevice *pDevice)
+{
+    short sRead;
+
+    if (INO_PC_lGetStoredValue() != 0 && INO_PC_lGetStoredValue() != 1) {
+        INO_PC_M_wReadMouse(pDevice);
+        if (((struct INO_PC_tdstMouseState_ *)pDevice->m_p_stState)->ulButtons != 0UL) {
+            INO_PC_vSetStoredValue(1);
+        }
+    }
+
+    if ((INO_PC_lGetStoredValue() & 0x3) == 0x3) {
+        sRead = INO_PC_wReadMouseDemo(pDevice);
+    } else {
+        sRead = INO_PC_M_wReadMouse(pDevice);
+    }
+    if (sRead != 0) {
+        INO_PC_fn_vAccumulateMouseAxes(pDevice);
+        INO_PC_fn_vPushSampleRecord(pDevice);
+    }
+    return sRead;
 }
 
 short __cdecl INO_PC_wReadMouseDemo(struct stDevice *pDevice)
@@ -1545,6 +1608,22 @@ short __cdecl INO_PC_fn_wReadKeyboardFrame(struct stDevice *pDevice)
     }
     pState->wStateHasChanged = sChanged;
     return 1;
+}
+
+short __cdecl INO_PC_ReadJoystick(struct stDevice *pDevice)
+{
+    short sRead;
+
+    if ((INO_PC_lGetStoredValue() & 0x5) == 0x5) {
+        sRead = INO_PC_wReadJoystickDemo(pDevice);
+    } else {
+        sRead = INO_PC_M_wReadJoystick(pDevice);
+    }
+    if (sRead != 0) {
+        INO_PC_fn_vUpdateAxisFlags(pDevice);
+        INO_PC_fn_vPushTripleRecord(pDevice);
+    }
+    return sRead;
 }
 
 short __cdecl INO_PC_wReadJoystickDemo(struct stDevice *pDevice)

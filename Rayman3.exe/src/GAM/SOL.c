@@ -432,6 +432,14 @@ void fn_v_TranslateOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject
         FUN_0046a310(_hPerso, _p_stTranslation);
 }
 
+void fn_v_RotateOneCharacterLinkedToOneSPO(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
+{
+    if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
+        FUN_0046a2c0(_hPerso, _p_Transformation);
+    else
+        fn_v_RotateOneSpoLinkedToOneSPO(_hPerso, _p_Transformation);
+}
+
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     unsigned long ul;

@@ -39,7 +39,7 @@ char *FUN_0055a930(void)
         strcpy(szDefaultSaveDir, "SaveGame");
     GetWindowsDirectory(szIniFile, sizeof(szIniFile));
     strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileString("RaymanM", "SaveDir", szDefaultSaveDir, szSaveDir, sizeof(szSaveDir), szIniFile);
+    GetPrivateProfileString("Rayman Arena", "SaveDir", szDefaultSaveDir, szSaveDir, sizeof(szSaveDir), szIniFile);
     return szSaveDir;
 }
 

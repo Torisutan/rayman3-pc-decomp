@@ -12,3 +12,11 @@ CStringVarType &usnd::CStringVarType::fs_roGetInst(void)
 
     return o_StringVarType;
 }
+
+CVarData *usnd::CStringVarType::fv_poCreateVarData(void) const
+{
+    TTypedVarData<sstring> *po_Data = new TTypedVarData<sstring>(this);
+
+    po_Data->f_vSetValue("");
+    return po_Data;
+}

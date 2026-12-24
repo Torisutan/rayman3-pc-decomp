@@ -1,6 +1,7 @@
 #ifndef __MTH_MTH3DOPT_H__
 #define __MTH_MTH3DOPT_H__
 
+#define MTH3D_M_vCrossProductVectorASM	  MTH3D_M_vCrossProductVectorWithoutBufferASM
 #define MTH3D_M_vDivScalarVectorASM		MTH3D_M_vDivScalarVectorC
 #define MTH3D_M_vDivScalarVectorC( VectDest, VectA, a)                          \
         {  register MTH_tdxReal xTempMTH3D_M_vDivScalarVectorC=MTH_M_xDiv(MTH_C_ONE, (a));				\

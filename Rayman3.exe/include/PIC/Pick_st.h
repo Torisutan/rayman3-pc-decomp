@@ -16,5 +16,6 @@ struct PIC_tdstPickedObject_ {
 };
 
 #define GLI_tdstDataOfElement struct GLI_tdstDataOfElement_
+#define GLI_tdstPickedObject struct PIC_tdstPickedObject_
 
 #endif

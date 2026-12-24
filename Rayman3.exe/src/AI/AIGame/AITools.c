@@ -16,6 +16,32 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+#define C_DISTANCE_X   1
+#define C_DISTANCE_XY  3
+#define C_DISTANCE_XYZ 7
+#define C_DISTANCE_XZ  5
+#define C_DISTANCE_Y   2
+#define C_DISTANCE_YZ  6
+#define C_DISTANCE_Z   4
+#define C_DISTANCE_MASK C_DISTANCE_XYZ
+#define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
+void POS_fn_vInvertIsoMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource ) ;
+void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
+
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
+}
+
 char* fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_* p_stValue)
 {
     char* pszString;
@@ -42,6 +68,83 @@ void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct M
     }
 }
 
+MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct WP_tdstWayPoint_* hWP)
+{
+    struct MTH3D_tdstVector_ stVertex1, stVertex2;
+    struct MTH3D_tdstVector_ *p_stTranslation;
+
+    p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso));
+    MTH3D_M_vCopyVector(&stVertex1, p_stTranslation);
+    WP_fnv_WayPoint_ComputeLocation(hWP, &stVertex2);
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+    return (MTH3D_M_xNormVector(&stVertex1));
+}
+
+MTH_tdxReal fn_xInternalDistance(struct MTH3D_tdstVector_ *p_stVector, unsigned char ucFlags)
+{
+    MTH_tdxReal xX, xY, xZ;
+
+    xX = MTH3D_M_xGetXofVector(p_stVector);
+    xY = MTH3D_M_xGetYofVector(p_stVector);
+    xZ = MTH3D_M_xGetZofVector(p_stVector);
+
+    switch (ucFlags)
+    {
+
+        case C_DISTANCE_X:
+            return (xX);
+        case C_DISTANCE_Y:
+            return (xY);
+        case C_DISTANCE_Z:
+            return (xZ);
+
+        case C_DISTANCE_XY:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)));
+        case C_DISTANCE_XZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_YZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xY), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_XYZ:
+            return (MTH3D_M_xNormVector(p_stVector));
+        default:
+            return 0;
+            break;
+    }
+}
+
+MTH_tdxReal fn_xExtendedDistanceBetweenPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso1, struct HIE_tdstSuperObject_ *p_SuperObjPerso2, unsigned char ucFlags)
+{
+    struct MTH3D_tdstVector_ stVertex1, stVertex2;
+    struct MAT_tdstTransformation_ stMatrix;
+
+    if (ucFlags & DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME)
+    {
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso1, &stVertex1);
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso2, &stVertex2);
+    }
+    else
+    {
+            {
+        struct MTH3D_tdstVector_ *p_stTrans = (struct MTH3D_tdstVector_ *)&p_SuperObjPerso1->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex1, p_stTrans);
+    }
+            {
+        struct MTH3D_tdstVector_ *p_stTrans = (struct MTH3D_tdstVector_ *)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex2, p_stTrans);
+    }
+    }
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+
+    ucFlags &= C_DISTANCE_MASK;
+    if (ucFlags != C_DISTANCE_MASK)
+    {
+
+        POS_fn_vInvertIsoMatrix(&stMatrix, HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso2));
+        POS_fn_vMulMatrixVector(&stVertex1, &stMatrix, &stVertex1);
+    }
+    return (fn_xInternalDistance(&stVertex1, ucFlags));
+}
+
 float fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
 {
     float xRealX, xRealY, xAngle;
@@ -60,6 +163,27 @@ float fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
     if (xAngle > 6.28318530717958647692f) xAngle = xAngle - 6.28318530717958647692f;
 
     return xAngle;
+}
+
+MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
+{
+    MTH_tdxReal xDeltaAngle = MTH_M_xSub(xAngleToFollow, xAngleFollowed);
+
+    if (MTH_M_bGreater(xDeltaAngle, MTH_C_ZERO))
+    {
+        if (MTH_M_bGreater(xDeltaAngle, MTH_C_Pi))
+        {
+            xDeltaAngle = MTH_M_xSub(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    else
+    {
+        if (MTH_M_bLess(xDeltaAngle, MTH_M_xNeg(MTH_C_Pi)))
+        {
+            xDeltaAngle = MTH_M_xAdd(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    return (xDeltaAngle);
 }
 
 struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjPerso)

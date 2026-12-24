@@ -23,13 +23,6 @@ static int bNotCreateDefaultMaterial;
 #define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
     { struct SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; struct SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }
 
-__inline float SCT_M_xAbs(float x)
-{
-    float r = x;
-    r = (float)fabs((double)(r));
-    return r;
-}
-
 #define SCT_M_lInOutMin(d) (((d) < 0.0f) ? 1 : -1)
 
 #define SCT_M_lInOutMax(d) (((d) < 0.0f) ? -1 : 1)
@@ -245,4 +238,35 @@ void SECT_fn_vAddSectorInList(struct HIE_tdstSuperObject_* _hSectorSO)
         hSector->ucInList = 1;
         SECT_g_uwActiveSectorList_NumberOfElements++;
     }
+}
+
+short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
+{
+    short xNotAdd = 0;
+    struct SECT_tdstSector_* hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    struct SECT_tdstListOfStaticLights_* hStaticLightsElement;
+    struct GLI_tdstLight_ *hStaticLight;
+    unsigned char ucLighted;
+    ACP_tdxIndex xI;
+
+    LST2_M_StaticForEachElementOf(&hSectorObject->stListOfStaticLights, hStaticLightsElement, xI)
+    {
+        hStaticLight = hStaticLightsElement->hStaticLights;
+        ucLighted = GLI_ucGetObjectLighted(hStaticLight);
+        if (ucLighted & 2)
+        {
+            GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
+            xNotAdd++;
+        }
+        if (ucLighted & 4)
+            fn_vReinitEngineClock(hStaticLight);
+    }
+    return xNotAdd;
+}
+
+__inline float SCT_M_xAbs(float x)
+{
+    float r = x;
+    r = (float)fabs((double)(r));
+    return r;
 }

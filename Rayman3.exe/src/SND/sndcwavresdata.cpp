@@ -66,7 +66,7 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14);
+        WriteToFlow(ro_Flow, m_oUnknown14.c_str());
     WriteToFlow(ro_Flow, m_fUnknown18);
     WriteToFlow(ro_Flow, m_fUnknown38);
     WriteToFlow(ro_Flow, m_fUnknown1C);

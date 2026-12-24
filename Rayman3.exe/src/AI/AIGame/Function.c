@@ -24,10 +24,146 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
+typedef struct tdstMSSound_* MS_tdxHandleToMSSound;
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
+
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
+ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
+
+#include "PCS.h"
+#include "SND.h"
+#define __FATAL_ERR_AI__
+#define __WARNING_ERR_AI__
+typedef enum e_uwAIErrNumber_{
+	E_uwAIFatalErr = 0,
+#ifdef __FATAL_ERR_AI__
+		E_uwAIFatalNotAFatalError,
+		E_uwAIFatalTooMuchCond,
+		E_uwAIFatalTooMuchAction,
+		E_uwAIFatalTooMuchParamCond,
+		E_uwAIFatalTooMuchParamAction,
+		E_uwAIFatalNoEltInStackCond,
+		E_uwAIFatalTooMuchEltInStackCond,
+		E_uwAIFatalWrongParamCond,
+		E_uwAIFatalWrongParamAction,
+		E_uwAIFatalNotValidField,
+		E_uwAIFatalInvalidAction,
+		E_uwAIFatalFailedAllocationMem,
+		E_uwAIFatalWrongTypeVar,
+		E_uwAIFatalPersoListFull,
+		E_uwAIFatalPbPersoListInsert,
+		E_uwAIFatalPbDeleteInPersoList,
+		E_uwAIFatalUnknownFieldName,
+		E_uwAIFatalUnknownFunc,
+		E_uwAIFatalUnknownProcedure,
+		E_uwAIFatalUnknownCond,
+		E_uwAIFatalNotValidPriority,
+		E_uwAIFatalUnknownKeyWord,
+		E_uwAIFatalTooMuchNode,
+		E_uwAIActionTableTooSmall,
+		E_uwAIBadLeftInAffectation,
+		E_uwAIFatalBadComportNumber,
+		E_uwAIFatalBadNodeNumber,
+		E_uwAIFatalBadRuleNumber,
+		E_uwAIFatalNodeNotInRule,
+		E_uwAIFatalRuleNotInComport,
+		E_uwAIFatalComportNotInIntelligence,
+		E_uwAIFatalCantFindPerso,
+		E_uwAIFatalUnknownNode,
+		E_uwAIFatalInvalidAccessToField,
+		E_uwAIFatalInvalidAccessToDsgVar,
+		E_uwAIFatalInvalidAccessToFieldOrDsgVar,
+		E_uwAIFatalNotAGoodAction,
+		E_uwAIFatalWrongTypeParamAction,
+		E_uwAIFatalNotValidFunction,
+		E_uwAIFatalNotValidProcedure,
+		E_uwAIFatalNotValidDsgVarId,
+		E_uwAIFatalNotValidOperator,
+		E_uwAIFatalNotValidCondition,
+		E_uwAIFatalUnknownOperator,
+		E_uwAIFatalInvalidParameter,
+		E_uwAIFatalInvalidWPValue,
+		E_uwAIFatalArrayAlreadyFull,
+		E_uwAIFatalArrayEmpty,
+		E_uwAIFatalAssertionFailure,
+		E_uwAIFatalTypeLinkInvalid,
+		E_uwAIFatalDynTypeLinkInvalid,
+		E_uwAIFatalWayPositionInvalid,
+		E_uwAIFatalWayFirstLinkMustBeLine,
+		E_uwAIFatalNullVectorNotAllowed,
+		E_uwAIFatalBadEntryAIModel,
+		E_uwAIWrongOperatorInLeftAffect,
+		E_uwAIDivisionByZero,
+		E_uwAIFatalUnknown_42,
+		E_uwAIFatalNoDynamics,
+		E_uwAIFatalUnknownButton,
+		E_uwAIFatalReferenceNotLoaded,
+		E_uwAIFatalScriptError,
+		E_uwAIFatalNotMSCamera,
+		E_uwAIFatalInvalidUseOfUltraOperator,
+		E_uwAIFatalInvalidModelCast,
+		E_uwAIFatalInvalidDsgvarSaveType,
+#endif
+		E_uwAIStartOfWarning,
+#ifdef __WARNING_ERR_AI__
+		E_uwAIWarningCanNotFree,
+		E_uwAIWarningTruncateAffectation,
+		E_uwAIWarningBadType,
+		E_uwAIWarningChangeToCurrentComport,
+        E_uwAIWarningCycleComport,
+		E_uwAIWarningArrayCyclingComportTooSmall,
+		E_uwAIWarningExecuteActionInt,
+		E_uwAIWarningComportOfAnotherPerso,
+	    E_uwAIDebugDynamicAllocation,
+		E_uwAIWarningScriptError,
+		E_uwAIWarningEngineGoto,
+		E_uwAIWarningChannelNotControlled,
+#endif
+		E_uwAIErrNumber
+} e_uwAIErrNumber;
+#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
+#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
+#define MAT_M_bTransformHasScale(_hTransform)	((_hTransform)->eType == MAT_eTransform_Scale || (_hTransform)->eType == MAT_eTransform_Zoom || (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
+typedef struct tdst3dData_* MS_tdxHandleTo3dData;
+INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+{
+	__asm
+	{
+		mov eax,VectA
+		mov ebx,VectB
+		mov ecx,VectDest
+		fld  dword ptr [eax]
+		fmul dword ptr [ebx]
+		fld  dword ptr [eax+4]
+		fmul dword ptr [ebx+4]
+		fld  dword ptr [eax+8]
+		fmul dword ptr [ebx+8]
+		fxch st(2)
+		fstp dword ptr [ecx]
+		fstp dword ptr [ecx+4]
+		fstp dword ptr [ecx+8]
+	}
+}
+
+ACP_tdxHandleOfObject PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
+struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
+typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
+static __inline
+unsigned char fn_uc3dDataGetBrainComputationFrequency(struct tdst3dData_* h_3dData)
+{
+	return(unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);
+}
+
+static __inline
+unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dData)
+{
+	return(unsigned char)(h_3dData ? h_3dData->ucLightComputationFrequency : 1);
+}
 
 #define C_DISTANCE_X   1
 #define C_DISTANCE_XY  3
@@ -76,6 +212,247 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stCode4VitesseHorizontaleDuPerso(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    struct DNM_stReport      *p_stDynamReport;
+    MTH_tdxReal          xValue = 0;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    if ((p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso)) == NULL)
+        return p_stTree;
+
+    switch (eFuncId)
+    {
+    case eFunc_VitesseHorizontaleDuPerso:
+        M_Full_GetSetParam_Float(p_stValue, xValue);
+        return p_stTree;
+
+    case eFunc_VitesseVerticaleDuPerso:
+        M_Full_GetSetParam_Float(p_stValue, xValue);
+        return p_stTree;
+
+    default:
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
+        return p_stTree;
+    }
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stPersoCapabilityFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  unsigned long ubf32Capabilities = 0;
+
+  struct tdstEngineObject_ * hEngineObj;
+
+  struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+  hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+
+  ubf32Capabilities = fn_ulGetCapabilities(hEngineObj);
+
+  M_Full_GetSetParam_Caps(p_stValue, ubf32Capabilities);
+
+	return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stGetNbActivePerso(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+
+    if (eFuncId == eFunc_GetNbActivePerso)
+    {
+        M_Full_GetSetParam_Integer(p_stValue, GAM_fn_lGetNbPersoActive());
+        return (p_stTree);
+    }
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stTractionFactorFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  unsigned char ucTractionFactor = 0;
+
+  struct tdstEngineObject_ * hEngineObj;
+
+  struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+  hEngineObj = M_GetEngineObject(hNewSuperObjPerso);
+
+  switch(eFuncId)
+	{
+	  case eFunc_GetTractionFactor :
+      ucTractionFactor = fn_ucStandardGameGetTractionFactor(hEngineObj->h_StandardGame);
+			break;
+
+    default:
+			break;
+  }
+
+  M_GetSetParam_ucValue(p_stValue) = ucTractionFactor;
+  M_GetSetParam_Type(p_stValue) = E_vt_0To255;
+
+	return(p_stTree);
+}
+
+void fn_vInternGetZDxCenter(
+    struct HIE_tdstSuperObject_ *_hCharacter,
+    GMT_tdxMask _xMask,
+    unsigned char _ucZoneType,
+    ACP_tdxBool _bInGlobalCoordinates,
+    struct MTH3D_tdstVector_ *_p_stReturnVector
+)
+{
+    long lI, lMax;
+    ACP_tdxHandleOfObject hGeoObj;
+    ACP_tdxBool bFoundOne = 0;
+
+    lMax = fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter);
+    for ( lI = 0; lI < lMax; lI ++ )
+    {
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(_ucZoneType, (unsigned short)lI, _hCharacter);
+        if ( hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char) lI) )
+        {
+            if ( (bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0 )
+            {
+                if ( _bInGlobalCoordinates )
+                {
+                    MAT_fn_vApplyOnVertex(_p_stReturnVector,HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter),_p_stReturnVector);
+                }
+                else
+                {
+                    struct MTH3D_tdstVector_ stScale;
+                    struct MAT_tdstTransformation_ *hGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter);
+
+                    if ( MAT_M_bTransformHasScale(hGlobalMatrix) )
+                    {
+                        MAT_fn_vGetScale(hGlobalMatrix, &stScale);
+                        MTH3D_M_vMulVectorASM(_p_stReturnVector, &stScale, _p_stReturnVector);
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    if ( !bFoundOne )
+    {
+		struct tdstPhysicalCollSet_* hPhysicalCollideSet;
+        struct tdstAChannel_* hChannel;
+
+        struct HIE_tdstSuperObject_ *hModule;
+
+        hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(_hCharacter,3dData));
+        while (hChannel)
+        {
+            hModule = hChannel->hSupObject;
+            if
+            (
+                hModule
+                && ( (HIE_fn_ulGetSuperObjectType(hModule) & (HIE_C_ulPO | HIE_C_ulPO_Mirror)) )
+
+                && ( ! ( HIE_M_xGetSuperObjectMember(hModule, ulFlags) & HIE_C_Flag_ulHidden ) )
+            )
+            {
+				hPhysicalCollideSet = PO_fn_hGetCollideSet( (struct PO_tdstPhysicalObject_*)HIE_fn_hGetSuperObjectObject(hModule) );
+                switch ( _ucZoneType )
+                {
+                case C_ucTypeZde:
+                    hGeoObj = PCS_fn_hGetZdeGeoObjOfPhysicalCollSet(hPhysicalCollideSet);
+                    break;
+
+                case C_ucTypeZdd:
+                    hGeoObj = PCS_fn_hGetZddGeoObjOfPhysicalCollSet(hPhysicalCollideSet);
+                    break;
+
+                case C_ucTypeZdr:
+                    hGeoObj = PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hPhysicalCollideSet);
+                    break;
+
+                case C_ucTypeZdm:
+                    hGeoObj = PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(hPhysicalCollideSet);
+                    break;
+
+                default:
+                    hGeoObj = NULL;
+                    break;
+                }
+                if ( hGeoObj && fn_hIsTypeExistsInGeoObj(hGeoObj, _xMask) && ( (bFoundOne = fn_vGetZoneCenter(hGeoObj, _p_stReturnVector)) != 0) )
+                {
+                    struct MAT_tdstTransformation_ stGlobToPerso;
+
+                    MAT_fn_vApplyOnVertex(_p_stReturnVector,HIE_fn_hGetSuperObjectGlobalMatrix(hModule),_p_stReturnVector);
+                    if ( !_bInGlobalCoordinates )
+                    {
+                        MAT_fn_vInvert(&stGlobToPerso,HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter));
+                        MAT_fn_vApplyOnVertex(_p_stReturnVector,&stGlobToPerso,_p_stReturnVector);
+                    }
+
+                    break;
+                }
+            }
+            hChannel = hChannel->p_stNextActiveChannel;
+        }
+    }
+}
+
+ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter)
+{
+    ACP_tdxBool bZoneIsValid;
+    ACP_tdxIndex *p_xListOfTypes = _hGeoObj->d_xListOfElementsTypes;
+
+    switch (*p_xListOfTypes)
+    {
+
+    case GEO_C_xElementSpheres:
+        {
+            MTH_tdxReal xRadius;
+
+            COL_fn_vGetInfoFromGeometricSphere(_hZoneCenter, &xRadius, _hGeoObj);
+            bZoneIsValid = 1;
+        }
+        break;
+
+    case GEO_C_xElementAlignedBoxes:
+        {
+            ACP_tdxIndex xMin, xMax;
+            struct MTH3D_tdstVector_ stMin, stMax;
+
+            COL_vGetMinMaxPointOfIndexedAlignedBox(_hGeoObj, 0, 0, &xMin, &xMax);
+            COL_vGetPointOfObject(_hGeoObj, &stMin, xMin);
+            COL_vGetPointOfObject(_hGeoObj, &stMax, xMax);
+
+            MTH3D_M_vAddVector(_hZoneCenter, &stMin, &stMax);
+            MTH3D_M_vMulScalarVector(_hZoneCenter, MTH_C_Inv2, _hZoneCenter);
+            bZoneIsValid = 1;
+        }
+        break;
+
+    default:
+        bZoneIsValid = 0;
+        break;
+    }
+    return bZoneIsValid;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stGetDTFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+
+    M_Full_GetSetParam_Float(p_stValue, MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
+    return (p_stTree);
+}
+
 unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
 {
     if (_p_stObstacle != (void *)0)
@@ -112,11 +489,117 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSupe
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stComputeRebondVector(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct MTH3D_tdstVector_ stNormalVector;
+    struct MTH3D_tdstVector_ stInitVector;
+    MTH_tdxReal      xCoefAbsorption;
+    MTH_tdxReal      xReactionNorm;
+    struct MTH3D_tdstVector_ stReactionVector;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    stInitVector = M_GetSetParam_stVectorValue(p_stValue);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    stNormalVector = M_GetSetParam_stVectorValue(p_stValue);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    xCoefAbsorption = M_ReturnParam_xValue(p_stValue);
+
+    xReactionNorm = MTH_M_xMul(-2.0f, MTH3D_M_xDotProductVector(&stInitVector, &stNormalVector));
+
+    MTH3D_M_vMulScalarVector(&stReactionVector, xReactionNorm, &stNormalVector);
+
+    MTH3D_M_vAddVector(&stReactionVector, &stReactionVector, &stInitVector);
+
+    MTH3D_M_vMulScalarVector(&stReactionVector, xCoefAbsorption, &stReactionVector);
+
+    M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+    M_GetSetParam_stVectorValue(p_stValue) = stReactionVector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_GetComputationFrequency(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct HIE_tdstSuperObject_ *hPerso;
+    unsigned char        ucFrequency;
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
+
+    switch( eFuncId )
+    {
+    case eFunc_GetBrainFrequency:
+        ucFrequency = fn_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    case eFunc_GetCollisionFrequency:
+        ucFrequency = fn_ucCollSetGetCollComputeFrequency( M_GetMSHandle(hPerso,CollSet) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    case eFunc_GetLightFrequency:
+        ucFrequency = fn_uc3dDataGetLightComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    default:
+
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
+        return(p_stTree);
+        break;
+    }
+
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stValue->uDummy.uParam.lValue = 0;
     p_stValue->eType = 6;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stGetMSSoundValues(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct HIE_tdstSuperObject_  *hPerso;
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    struct tdstMSSound_* hMSSound;
+    unsigned long         ulValue = 0;
+    long                  xSndValue;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
+
+    hMSSound = M_GetMSHandle(hPerso, MSSound);
+
+    if (hMSSound)
+    {
+        switch (eFuncId)
+        {
+        case eFunc_GetSaturationDistance:
+            xSndValue = fn_xMSSoundGetSaturationDistance(hMSSound);
+            ulValue = M_RealToIntSnd(xSndValue);
+            break;
+        case eFunc_GetBackgroundDistance:
+            xSndValue = fn_xMSSoundGetBackGroundDistance(hMSSound);
+            ulValue = M_RealToIntSnd(xSndValue);
+            break;
+        default:
+            M_AIFatalError(E_uwAIFatalNotValidFunction);
+            break;
+        }
+    }
+
+    M_Full_GetSetParam_Integer(p_stValue, ulValue);
+
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

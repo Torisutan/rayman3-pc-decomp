@@ -74,7 +74,15 @@ inline void WriteToFlow(CDestFlow &ro_Flow, bool bValue)
 
 inline void WriteToFlow(CDestFlow &ro_Flow, const sstring &ro_String)
 {
-    const char *czString = ro_String.c_str();
+    unsigned int uiSize = ro_String.size();
+
+    WriteToFlow(ro_Flow, uiSize);
+    if (uiSize)
+        ro_Flow.fv_uiWrite(ro_String.c_str(), uiSize, 1);
+}
+
+inline void WriteToFlow(CDestFlow &ro_Flow, const char *czString)
+{
     unsigned int uiSize = 0;
 
     if (czString)
@@ -136,7 +144,7 @@ public:
 template <class T> class TTypedVarData : public CVarData
 {
 public:
-    TTypedVarData(const CSndVarType *po_Type) : CVarData(po_Type), m_oValue(0) {}
+    TTypedVarData(const CSndVarType *po_Type) : CVarData(po_Type) {}
     T f_oGetValue(void) const { return m_oValue; }
     void f_vSetValue(T oValue) { m_oValue = oValue; }
     T m_oValue;
@@ -230,11 +238,12 @@ public:
     tdeBaseType m_eBaseType;
 };
 
+template <class T> inline void SetVarData(CVarData &ro_Data, const T &ro_Value) { ((TTypedVarData<T> &)ro_Data).f_vSetValue(ro_Value); }
+
 template <class T> class TBaseVarType : public CBaseVarType
 {
 public:
     TBaseVarType(tdeBaseType eBaseType, const char *sz_Name) : CBaseVarType(eBaseType, sz_Name) {}
-    virtual CVarData *fv_poCreateVarData(void) const { return new TTypedVarData<T>(this); }
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const
     {
         CBaseVarType::fv_vWriteVarDataToFlow(ro_Data, ro_Flow);
@@ -247,7 +256,7 @@ public:
         T oValue;
 
         ReadFromFlow(ro_Flow, oValue);
-        ((TTypedVarData<T> &)ro_Data).f_vSetValue(oValue);
+        SetVarData(ro_Data, oValue);
     }
     virtual CVar *fv_poCreateVar(const char *sz_Name, const CVarData *po_Data) const
     {
@@ -303,6 +312,7 @@ class CStringVarType : public TBaseVarType<sstring>
 public:
     CStringVarType(void);
     static CStringVarType &fs_roGetInst(void);
+    virtual CVarData *fv_poCreateVarData(void) const;
 };
 
 class CVarAccess

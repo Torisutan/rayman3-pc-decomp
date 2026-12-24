@@ -65,7 +65,7 @@ void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     const CClassInfo &ro_Info = fv_roGetClassInfo();
 
     if (ro_Info.m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14);
+        WriteToFlow(ro_Flow, m_oUnknown14.c_str());
     WriteToFlow(ro_Flow, (unsigned int)m_eEventType);
     m_oTargetRes.f_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_fCoeffA);

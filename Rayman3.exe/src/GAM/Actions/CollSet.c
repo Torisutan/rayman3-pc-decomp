@@ -189,6 +189,15 @@ void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject)
     }
 }
 
+void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
+                                      struct tdstEngineObject_ * _p_stObjectSrc)
+{
+
+    memcpy(_p_stObjectDest->h_CollSet,
+           _p_stObjectSrc->h_CollSet,
+           fn_ulCollSetSizeOf() - sizeof(struct stColliderInfo_));
+}
+
 unsigned char fn_ucCollSetGetColliderPriority(struct tdstCollSet_* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderPriority;

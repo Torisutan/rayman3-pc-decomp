@@ -37,10 +37,5 @@ void usnd::CUnknownEnumVarType::fv_vWriteVarValueToFlow(const CVar &ro_Var, CDes
 void usnd::CUnknownEnumVarType::fv_vWriteToFlow(CDestFlow &ro_Flow) const
 {
     CSndVarType::fv_vWriteToFlow(ro_Flow);
-
-    unsigned int uiSize = m_oEnumName.size();
-
-    WriteToFlow(ro_Flow, uiSize);
-    if (uiSize)
-        ro_Flow.fv_uiWrite(m_oEnumName.c_str(), uiSize, 1);
+    WriteToFlow(ro_Flow, m_oEnumName);
 }

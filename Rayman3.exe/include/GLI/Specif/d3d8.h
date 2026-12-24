@@ -41,6 +41,19 @@ typedef enum _D3DFORMAT
 #define D3DFVF_XYZRHW           0x004
 #define D3DFVF_DIFFUSE          0x040
 #define D3DFVF_TEX1             0x100
+
+#define D3DVSD_TOKEN_STREAM         1
+#define D3DVSD_TOKEN_STREAMDATA     2
+#define D3DVSD_TOKENTYPESHIFT       29
+#define D3DVSD_TOKENTYPEMASK        (7 << D3DVSD_TOKENTYPESHIFT)
+#define D3DVSD_DATATYPESHIFT        16
+#define D3DVSD_MAKETOKENTYPE(tokenType) ((tokenType << D3DVSD_TOKENTYPESHIFT) & D3DVSD_TOKENTYPEMASK)
+#define D3DVSD_STREAM(_StreamNumber) (D3DVSD_MAKETOKENTYPE(D3DVSD_TOKEN_STREAM) | (_StreamNumber))
+#define D3DVSD_REG(_VertexRegister, _Type) \
+    (D3DVSD_MAKETOKENTYPE(D3DVSD_TOKEN_STREAMDATA) | ((_Type) << D3DVSD_DATATYPESHIFT) | (_VertexRegister))
+#define D3DVSD_END()                0xFFFFFFFF
+#define D3DVSDT_D3DCOLOR            0x04
+#define D3DVSDE_DIFFUSE             5
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
 #define D3DX_FILTER_POINT       2

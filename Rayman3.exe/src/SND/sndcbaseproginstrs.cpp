@@ -8,6 +8,10 @@ void usnd::CBaseProgInstrs::fs_vErrorFn(CProgExecContext &ro_Context)
     ro_Context.m_uiCodePos = ro_Context.m_uiCodeSize + 2;
 }
 
+void usnd::CBaseProgInstrs::fs_vError(CProgExecContext &ro_Context, const char *cz_Message)
+{
+}
+
 void usnd::CBaseProgInstrs::fs_vWarning(CProgExecContext &ro_Context, const char *cz_Message)
 {
 }
@@ -808,5 +812,30 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         ruw_Value = 0;
     }
         return;
+    }
+}
+
+void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstring *&rpo_Value)
+{
+    switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
+    {
+    case eOperandLocal:
+    case 14:
+        rpo_Value = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ro_Context.m_uiCodePos += 6;
+        break;
+    case eOperandProgGlobal:
+    case 8:
+        rpo_Value = *(sstring **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ro_Context.m_uiCodePos += 6;
+        break;
+    case eOperandParam:
+        rpo_Value = *(sstring **)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ro_Context.m_uiCodePos += 6;
+        break;
+    default:
+        ro_Context.m_uiCodePos += 6;
+        rpo_Value = 0;
+        break;
     }
 }

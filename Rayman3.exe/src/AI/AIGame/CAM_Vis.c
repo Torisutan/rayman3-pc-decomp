@@ -19,6 +19,18 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
+typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
+#define M_Trunc(Vector, Type)\
+{\
+	int _iTemp_;\
+	_iTemp_ = MTH_M_xRealToLong(MTH_M_xMul(MTH3D_M_xGet##Type##ofVector(&Vector), MTH_M_xLongToReal(1000)));\
+	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
+}
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+char CAM_fn_cCameraCantGo ( struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stSourcePos, struct MTH3D_tdstVector_ *_p_stTargetPos );
+char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_* _hFirstSector, struct HIE_tdstSuperObject_* _hTestSector);
+
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -49,8 +61,6 @@ void CAM_fn_vComputeCineinfoWorkForAPosition(struct CAM_tdstUpdateCamera_ *_p_st
 void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition);
 char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted);
 
-typedef struct tdstCollSet_* MS_tdxHandleToCollSet;
-typedef struct tdstStandardGame_* MS_tdxHandleToStandardGame;
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
@@ -129,6 +139,210 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	return 0;
 }
 
+char CAM_fn_cSendSegment
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stSource,
+	struct MTH3D_tdstVector_		*_p_stDest,
+	struct tdstCineinfo_*	_hCineinfo
+)
+{
+
+	struct MTH3D_tdstVector_								stTempVector;
+	int												i;
+	struct tdstSectInfo_*							hPersoCineinfo;
+	struct tdstSectInfo_*							hCamCineinfo;
+	struct SECT_tdstListOfSOSectorsInCollisionInteraction_*	hList;
+	struct MTH3D_tdstVector_								stSource, stDest;
+	struct HIE_tdstSuperObject_*						hPersoTargeted;
+	struct HIE_tdstSuperObject_*						hCamera;
+	struct HIE_tdstSuperObject_*						hCurrentSectorPerso;
+	struct HIE_tdstSuperObject_*						hCurrentSectorCamera;
+	struct HIE_tdstSuperObject_*						hSectorInCollision;
+	char											cVisibilityWithDynWorld;
+
+	if(MTH3D_M_bEqualVector(_p_stSource, _p_stDest))
+		return 0;
+
+	cVisibilityWithDynWorld = _p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibilityWithDynHie ? 0 : 1;
+
+	stSource = *_p_stSource;
+	stDest = *_p_stDest;
+	M_Trunc(stSource, X);
+	M_Trunc(stSource, Y);
+	M_Trunc(stSource, Z);
+	M_Trunc(stDest, X);
+	M_Trunc(stDest, Y);
+	M_Trunc(stDest, Z);
+
+	hCamera = _p_stStruct->hSuperObjCamera;
+	hCamCineinfo = M_GetMSHandle(hCamera, SectInfo);
+	hCurrentSectorPerso = hCurrentSectorCamera = fn_h_SectInfoGetCurrentSector(hCamCineinfo);
+
+	hPersoTargeted = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
+	if(hPersoTargeted)
+	{
+		hPersoCineinfo = M_GetMSHandle(hPersoTargeted, SectInfo);
+		hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(hPersoCineinfo);
+	}
+
+	MTH3D_M_vSubVector(&stTempVector, &stDest, &stSource);
+
+	if
+	(
+		cCanTestStatic
+	&&	HIE_bDetectIntersectSegmentWithSuperObject
+		(
+			&stSource,
+
+			&stTempVector,
+			hCurrentSectorPerso
+		)
+	)
+		return 1;
+
+	if
+	(
+		(cVisibilityWithDynWorld)
+	&&	CAM_fn_cSendSegmentInDynamicWorld
+		(
+			&stSource,
+			&stDest,
+			hCurrentSectorPerso,
+			hCamera,
+			_hCineinfo
+		)
+	)
+		return 1;
+
+	if(hCurrentSectorPerso != hCurrentSectorCamera)
+	{
+
+		if
+		(
+			cCanTestStatic
+		&&	HIE_bDetectIntersectSegmentWithSuperObject
+			(
+				&stSource,
+
+				&stTempVector,
+				hCurrentSectorCamera
+			)
+		)
+			return 1;
+
+		if
+		(
+			(cVisibilityWithDynWorld)
+		&&	CAM_fn_cSendSegmentInDynamicWorld
+			(
+				&stSource,
+				&stDest,
+				hCurrentSectorCamera,
+				hCamera,
+				_hCineinfo
+			)
+		)
+			return 1;
+	}
+
+	SECT_M_ForEachCollisionNodeInCollisionInteractionList
+	(
+		hCurrentSectorPerso,
+		hList,
+		i
+	)
+	{
+		hSectorInCollision = SECT_GetSectorInCollisionList(hList);
+
+		if(hSectorInCollision != hCurrentSectorCamera)
+		{
+
+			if
+			(
+				cCanTestStatic
+			&&	HIE_bDetectIntersectSegmentWithSuperObject
+				(
+					&stSource,
+
+					&stTempVector,
+					hSectorInCollision
+				)
+			)
+				return 1;
+
+			if
+			(
+				(cVisibilityWithDynWorld)
+			&&	CAM_fn_cSendSegmentInDynamicWorld
+				(
+					&stSource,
+					&stDest,
+					hSectorInCollision,
+					hCamera,
+					_hCineinfo
+				)
+			)
+				return 1;
+		}
+	}
+
+	if(hCurrentSectorPerso != hCurrentSectorCamera)
+	{
+		SECT_M_ForEachCollisionNodeInCollisionInteractionList
+		(
+			hCurrentSectorCamera,
+			hList,
+			i
+		)
+		{
+			hSectorInCollision = SECT_GetSectorInCollisionList(hList);
+			if
+			(
+
+				!CAM_fn_cIsSectorInCollisionList
+				(
+					hCurrentSectorPerso,
+					hSectorInCollision
+				)
+
+			&&	(hSectorInCollision != hCurrentSectorPerso)
+			)
+			{
+
+				if
+				(
+					cCanTestStatic
+				&&	HIE_bDetectIntersectSegmentWithSuperObject
+					(
+						&stSource,
+
+						&stTempVector,
+						hSectorInCollision
+					)
+				)
+					return 1;
+
+				if
+				(
+					(cVisibilityWithDynWorld)
+				&&	CAM_fn_cSendSegmentInDynamicWorld
+					(
+						&stSource,
+						&stDest,
+						hSectorInCollision,
+						hCamera,
+						_hCineinfo
+					)
+				)
+					return 1;
+			}
+		}
+	}
+
+	return 0;
+}
+
 char CAM_fn_cSendMultiSegment
 (
 struct CAM_tdstUpdateCamera_	*_p_stStruct,
@@ -200,6 +414,25 @@ struct tdstCineinfo_*	_hCineinfo
         MTH_p_stRotationMulVector(&stRotation, &stVector, &stVector);
     }
     return 0;
+}
+
+char CAM_fn_cCameraCantGo
+(
+	struct CAM_tdstUpdateCamera_	*_p_stStruct,
+	struct MTH3D_tdstVector_		*_p_stSourcePos,
+	struct MTH3D_tdstVector_		*_p_stTargetPos
+)
+{
+	return CAM_fn_cSendMultiSegment
+	(
+		_p_stStruct,
+		_p_stSourcePos,
+		_p_stTargetPos,
+		CAM_C_xRayCameraSphereToGo1,
+		CAM_C_xRayCameraSphereToGo2,
+		CAM_C_xNumRayCameraCanGo,
+		FALSE
+	);
 }
 
 char CAM_fn_cCameraCantGoFailure

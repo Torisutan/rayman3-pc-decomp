@@ -47,6 +47,16 @@
 #include "LDR/Specif/u_string.h"
 #include "SAI/Sai_str.h"
 
+extern char DAT_006152F8[];
+extern char DAT_005AF33C[];
+#define PLD_M_vReadBank(_a_lTable, _iStack) \
+    if (g_tdstStackInfos[i][_iStack].ulMaxPos > 0) \
+    { \
+        _a_lTable[i] = *(long *)*_ppcCMBAddress; \
+        *_ppcCMBAddress += 4; \
+    }
+void FUN_0051a900(GLD_tdhDevice hDevice);
+
 struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt {
     struct tdstDemoSOList_* hFirstElementSLk;
     struct tdstDemoSOList_* hLastElementSLk;
@@ -149,12 +159,12 @@ struct stCharSettings g_a_SettingsOfPerso[30];
 
 #define M_READ_STRUCT(dst, id) { volatile struct stStructDef_* p_stDef = &g_stStructArray[id]; if (dst) memcpy((dst), pcCMBAddress, p_stDef->u32ActualSize); { unsigned int uS = p_stDef->u32ActualSize; pcCMBAddress += uS; } }
 
-__inline struct tdstEngineObject_* PLD_fn_pstGetPerso(struct HIE_tdstSuperObject_* h)
-{ struct tdstEngineObject_* p; if (h->ulTypeOfLinkedObject != 2) p = NULL; else p = h->hLinkedObject.p_stCharacter; return p; }
-
 #define M_READ_STRUCTSP(dst, n) { if (dst) { unsigned int uN = p_stDef->u32ActualSize; memcpy((dst), pcCMBAddress, uN * (n)); } { unsigned int uS = p_stDef->u32ActualSize * (n); pcCMBAddress += uS; } }
 
 #define M_READ_STRUCTS(dst, id, n) { volatile struct stStructDef_* p_stDef = &g_stStructArray[id]; if (dst) { unsigned int uN = p_stDef->u32ActualSize; memcpy((dst), pcCMBAddress, uN * (n)); } { unsigned int uS = p_stDef->u32ActualSize * (n); pcCMBAddress += uS; } }
+
+__inline struct tdstEngineObject_* PLD_fn_pstGetPerso(struct HIE_tdstSuperObject_* h)
+{ struct tdstEngineObject_* p; if (h->ulTypeOfLinkedObject != 2) p = NULL; else p = h->hLinkedObject.p_stCharacter; return p; }
 
 unsigned char PLD_fn_bIsInFix(void* Ptr)
 {
@@ -169,6 +179,110 @@ unsigned char PLD_fn_bIsInFix(void* Ptr)
             return 1;
     }
     return 0;
+}
+
+void FUN_0049b980(unsigned long *p_ulValue, unsigned long ulAlign)
+{
+    if (*p_ulValue % ulAlign)
+        *p_ulValue = *p_ulValue - *p_ulValue % ulAlign + ulAlign;
+}
+
+char *FUN_0049baa0(unsigned char ucId)
+{
+    sprintf(DAT_006152F8, "%d", ucId);
+    return DAT_006152F8;
+}
+
+char *FUN_0049bad0(unsigned char ucId)
+{
+    sprintf(&DAT_005AF33C[1], "%d", ucId);
+    return DAT_005AF33C;
+}
+
+void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNumberOfBanks)
+{
+    int i;
+
+    FUN_0049b9a0(0xB9, iNumberOfBanks * 13, _ppcCMBAddress, g_tdstStackInfos[iStartBank]);
+    for (i = iStartBank; i < iStartBank + iNumberOfBanks; i++)
+    {
+        PLD_M_vReadBank(g_ax_pA3dGENERAL, 0)
+        PLD_M_vReadBank(g_ax_pVectors, 1)
+        PLD_M_vReadBank(g_ax_pQuaternions, 2)
+        PLD_M_vReadBank(g_ax_pHierarchies, 3)
+        PLD_M_vReadBank(g_ax_pNTTO, 4)
+        PLD_M_vReadBank(g_ax_pOnlyFrames, 5)
+        PLD_M_vReadBank(g_ax_pChannels, 6)
+        PLD_M_vReadBank(g_ax_pFramesNumOfNTTO, 7)
+        PLD_M_vReadBank(g_ax_pFramesKFIndex, 8)
+        PLD_M_vReadBank(g_ax_pKeyFrames, 9)
+        PLD_M_vReadBank(g_ax_pEvents, 10)
+        PLD_M_vReadBank(g_ax_pMorphData, 11)
+        PLD_M_vReadBank(g_ax_pDeformations, 12)
+    }
+}
+
+void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
+{
+    int iEndBank;
+    int i;
+
+    iEndBank = iStartBank + iNumberOfBanks;
+    for (i = iStartBank; i < iEndBank; i++)
+    {
+        g_tdstStackInfos[i][0].ulMaxPos = 0;
+        g_ax_pA3dGENERAL[i] = 0;
+        g_tdstStackInfos[i][1].ulMaxPos = 0;
+        g_ax_pVectors[i] = 0;
+        g_tdstStackInfos[i][2].ulMaxPos = 0;
+        g_ax_pQuaternions[i] = 0;
+        g_tdstStackInfos[i][3].ulMaxPos = 0;
+        g_ax_pHierarchies[i] = 0;
+        g_tdstStackInfos[i][4].ulMaxPos = 0;
+        g_ax_pNTTO[i] = 0;
+        g_tdstStackInfos[i][5].ulMaxPos = 0;
+        g_ax_pOnlyFrames[i] = 0;
+        g_tdstStackInfos[i][6].ulMaxPos = 0;
+        g_ax_pChannels[i] = 0;
+        g_tdstStackInfos[i][7].ulMaxPos = 0;
+        g_ax_pFramesNumOfNTTO[i] = 0;
+        g_tdstStackInfos[i][8].ulMaxPos = 0;
+        g_ax_pFramesKFIndex[i] = 0;
+        g_tdstStackInfos[i][9].ulMaxPos = 0;
+        g_ax_pKeyFrames[i] = 0;
+        g_tdstStackInfos[i][10].ulMaxPos = 0;
+        g_ax_pEvents[i] = 0;
+        g_tdstStackInfos[i][11].ulMaxPos = 0;
+        g_ax_pMorphData[i] = 0;
+        g_tdstStackInfos[i][12].ulMaxPos = 0;
+        g_ax_pDeformations[i] = 0;
+    }
+}
+
+void FUN_0049d1a0(void)
+{
+    struct HIE_tdstSuperObject_ *hSprObj;
+    unsigned char ucId;
+
+    for (hSprObj = gp_stDynamicWorld->hFirstElementDyn; hSprObj; hSprObj = hSprObj->hNextBrotherDyn)
+    {
+        if (hSprObj->ulTypeOfLinkedObject == 2 && (hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->ucOptional & 2))
+        {
+            ucId = fn_ucFindPersonalIdOfPersonalType(hSprObj->hLinkedObject.p_stCharacter->h_StandardGame->otObjectPersonalType);
+            if (GAM_fn_bIsActorToLoad(ucId))
+                SND_fn_bUnloadBank(FUN_0049bad0(ucId));
+        }
+    }
+}
+
+void PLD_fn_vUnLoadFix(void)
+{
+    MNC_fn_pcUnLoadArea(0);
+    FUN_0051a900(g_stEngineStructure.hGLDDevice);
+    SND_fn_bUnloadBank("fixe");
+    strcpy(g_stEngineStructure.szLevelName, g_stEngineStructure.szNextLevelName);
+    if (g_a_LinksOfSuperObjectInFix)
+        HMU_fn_vFree(&g_a_LinksOfSuperObjectInFix, 1);
 }
 
 void PLD_fn_vReinitPositionOfFixCharacters(void)

@@ -8,6 +8,11 @@
 #include "AI/AIBase/AIMacros.h"
 #include "SPO.h"
 
+#include "GLI.h"
+
+void GLI_xSerialLinearOp(long lNbPoints, struct MTH3D_tdstVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest, void* p_stMatrix);
+void GLI_xSerialProjection(void* p_stCamera, long lNbPoints, struct GLI_tdstAligned3DVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest);
+
 typedef struct tdstCineinfo_* MS_tdxHandleToCineinfo;
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
@@ -42,6 +47,40 @@ MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
     }
 
     return xValue;
+}
+
+struct MTH3D_tdstVector_ *__cdecl CAM_fn_p_stGetAVectorParameter
+(
+    struct tdstCineinfo_       *_hCineInfo,
+    struct MTH3D_tdstVector_           *_p_stInitialValue,
+    struct MTH3D_tdstVector_           *_p_stCurrentValue,
+    struct MTH3D_tdstVector_           *_p_stWorkValue,
+    struct MTH3D_tdstVector_           *_p_stVisValue,
+    long                        _lCurrentValue
+)
+{
+    struct MTH3D_tdstVector_ *p_stValue = NULL;
+
+    if (_lCurrentValue == 1)
+    {
+        if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
+            p_stValue = _p_stWorkValue;
+        else
+            p_stValue = _p_stCurrentValue;
+    }
+    else if (_lCurrentValue == -1)
+    {
+        p_stValue = _p_stInitialValue;
+    }
+    else
+    {
+        if (_hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
+            p_stValue = _p_stVisValue;
+        else
+            p_stValue = _p_stCurrentValue;
+    }
+
+    return p_stValue;
 }
 
 struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -301,4 +340,34 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObjec
     }
 
     return p_stTree;
+}
+
+void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct MTH3D_tdstVector_* pWorldPoint, struct GLD_tdstViewportAttributes_* _p_stViewport)
+{
+    struct GLI_tdstAligned3DVector_ stRotated;
+    struct GLI_tdstAligned3DVector_ stProjected;
+    struct GLI_tdstCamera_* p_stCamera;
+    float xRatioX;
+    float xRatioY;
+
+    p_stCamera = ((struct GLI_tdstSpecificAttributesFor3D_*)_p_stViewport->p_vSpecificToXD)->p_stCam;
+    GLI_xSerialLinearOp(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);
+    GLI_xSerialProjection(p_stCamera, 1, &stRotated, &stProjected);
+    if (_p_stViewport->dwHeightInPercent != 0 && _p_stViewport->dwWidthInPercent != 0)
+    {
+        xRatioY = (float)(_p_stViewport->dwHeightInPercent / _p_stViewport->dwWidthInPercent);
+        xRatioX = 1.0f / xRatioY;
+        if (xRatioY < 1.0f)
+            xRatioY = 1.0f;
+        if (xRatioX < 1.0f)
+            xRatioX = 1.0f;
+    }
+    else
+    {
+        xRatioY = 1.0f;
+        xRatioX = 1.0f;
+    }
+    pDestination2D->xX = (stProjected.xX - _p_stViewport->dwLeftInPixForClip) / _p_stViewport->dwWidth * xRatioX * 100.0f;
+    pDestination2D->xY = (stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
+    pDestination2D->xZ = stProjected.xZ;
 }

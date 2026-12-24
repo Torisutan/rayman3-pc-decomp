@@ -360,6 +360,43 @@ def obj_functions(obj):
 _REAL = re.compile(r"__real@(?:4@)?([0-9a-f]{8}|[0-9a-f]{16})$")
 
 
+_STRING = re.compile(r"_?\?\?_C@_0(\d|[A-P]+@)[A-P]+@(.*)$", re.S)
+_STRING_CHAR = re.compile(r"\?\$([A-P])([A-P])|\?(\d)|\?([A-Za-z])|(.)", re.S)
+
+
+@functools.lru_cache(maxsize=None)
+def _string_of(sym):
+    """(length, first characters) of the string literal VC6 named `sym` (??_C@_0<length><hash>@<text>), or None."""
+    m = _STRING.match(sym)
+    if not m:
+        return None
+    size = m.group(1)
+    size = int(size) + 1 if size.isdigit() else functools.reduce(lambda n, c: n * 16 + ord(c) - 65, size[:-1], 0)
+    text = bytearray()
+    for hi, lo, digit, high, char in _STRING_CHAR.findall(re.sub(r"@.*$", "", m.group(2), flags=re.S)):
+        if hi:
+            text.append((ord(hi) - 65) * 16 + ord(lo) - 65)
+        elif digit:
+            text += b",/\\:. \n\t'-"[int(digit):int(digit) + 1]
+        else:
+            text.append(ord(high) + 128 if high else ord(char))
+    return size, bytes(text[:size])
+
+
+def _string_differs(pe, code, exe, off, sym):
+    """The exe's operand does not address the text of the string literal `sym`."""
+    want = _string_of(sym)
+    if not want:
+        return False
+    size, text = want
+    at = int.from_bytes(exe[off:off + 4], "little") - int.from_bytes(code[off:off + 4], "little")
+    try:
+        held = pe.read(at, size)
+    except Exception:  # no address of the image
+        return True
+    return held[:len(text)] != text or held[-1:] != b"\0" or (b"\0" not in text[:-1] and held.find(b"\0") != size - 1)
+
+
 def _real_differs(pe, exe, off, sym):
     """A `__real@` float/double constant operand: does the exe's operand at `off` point to another value?"""
     m = _REAL.match(sym)
@@ -399,7 +436,7 @@ def _global_differs(code, exe, off, sym, bases):
 
 def masked_diff(code, relocs, pe, va, targets=(), bases=None):
     """Count differing bytes between obj code (relocation fields masked) and the exe at `va`.
-    `targets` ((offset, symbol) of the relocations): a float constant the exe operand does not hold, or a
+    `targets` ((offset, symbol) of the relocations): a float constant or string the exe operand does not hold, or a
     global (`bases`, default docs/globals.json) the operand does not address at our member offset, counts its
     4 bytes as differing, so swapped constants, globals and struct members are not EXACT."""
     exe = pe.read(va, len(code))
@@ -410,7 +447,8 @@ def masked_diff(code, relocs, pe, va, targets=(), bases=None):
     d = sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
     return d + _base_split(code, exe, targets) + sum(
         4 for off, sym in targets if off + 4 <= len(exe) and
-        (_real_differs(pe, exe, off, str(sym)) or _global_differs(code, exe, off, str(sym), bases)))
+        (_real_differs(pe, exe, off, str(sym)) or _string_differs(pe, code, exe, off, str(sym))
+         or _global_differs(code, exe, off, str(sym), bases)))
 
 
 def _base_split(code, exe, targets):

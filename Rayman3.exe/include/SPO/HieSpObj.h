@@ -75,6 +75,11 @@ static __inline unsigned long HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ 
 	return _hSO->ulFlags;
 }
 
+static __inline unsigned char HIE_fn_bGetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return (unsigned char)((_hSprObj->ulFlags & HIE_C_Flag_ExcluLight) >> 16);
+}
+
 static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	long lFrame;
@@ -96,6 +101,11 @@ static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tds
 static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 		return (HIE_M_xGetSuperObjectMember(_hSprObj, hCollideBoundingVolume));
+}
+
+static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFather(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	return HIE_M_hGetSuperObjectFather(_hSprObj);
 }
 
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(struct HIE_tdstSuperObject_ *_hSprObj)

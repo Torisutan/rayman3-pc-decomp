@@ -2,6 +2,12 @@
 
 using namespace usnd;
 
+usnd::CMicroFactory::~CMicroFactory()
+{
+    for (sset<CMicrophone *>::iterator it = m_oMicrophones.begin(); it != m_oMicrophones.end(); it++)
+        delete *it;
+}
+
 CMicrophone *usnd::CMicroFactory::f_poCreateMicrophone(void)
 {
     CMicrophone *po_Microphone = new CMicrophone;

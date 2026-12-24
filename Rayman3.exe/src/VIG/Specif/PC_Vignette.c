@@ -2,6 +2,9 @@
 #include <stddef.h>
 #include "GAM.h"
 
+#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
+#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
+
 struct FIL_tdstConcatFile_
 {
     FILE *p_stFile;
@@ -47,6 +50,15 @@ struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
+
+void __cdecl VIG_fn_vInitVignette(void)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+
+    GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+}
 
 void FUN_004fa610(void)
 {

@@ -18,6 +18,10 @@
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 
+#include "SPO.h"
+
+typedef struct tdstSectInfo_* MS_tdxHandleToSectInfo;
+
 struct _tdstAllRetObjectSound {
     int (*X)(int);
     int (*Y)(int);
@@ -103,6 +107,48 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
         }
     }
     return h_Answer;
+}
+
+int fn_bObjectTypeAnimationLink(int objet, int micro)
+{
+    struct HIE_tdstSuperObject_ *hMicroSector;
+    struct HIE_tdstSuperObject_ *hMainActor;
+    struct HIE_tdstSuperObject_ *hObjectSector;
+    struct tdstNodeMainCharacter_* hMCN;
+    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hSoundList;
+    unsigned long ulI;
+
+    if (((struct HIE_tdstSuperObject_ *)objet)->ulTypeOfLinkedObject != HIE_C_ulActor)
+    {
+        struct HIE_tdstSuperObject_ *hFather = ((struct HIE_tdstSuperObject_ *)objet)->hFatherDyn;
+
+        while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
+            hFather = hFather->hFatherDyn;
+        objet = (int)hFather;
+        if (!objet)
+            return 1;
+    }
+    if (M_GetMSHandle(((struct HIE_tdstSuperObject_ *)objet), SectInfo))
+    {
+        hMicroSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(((struct HIE_tdstSuperObject_ *)objet), SectInfo));
+        hMainActor = fn_h_StandardGameGetSuperObject(fn_hReturnHandleMicroFromIndex(micro)->h_StandardGame);
+        hMCN = MC_fn_hGetFirstMainCharNode();
+        while (hMCN)
+        {
+            if (((struct HIE_tdstSuperObject_ *)objet) == MC_fn_hGetCharacterInMainCharacterNode(hMCN))
+                return 1;
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+        }
+        hObjectSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMainActor, SectInfo));
+        if (hMicroSector == hObjectSector)
+            return 1;
+        SECT_M_ForEachSoundNodeInSoundInteractionList(hObjectSector, hSoundList, ulI)
+        {
+            if (hSoundList->hPointerOfSectorSO == hMicroSector)
+                return hSoundList->lVolume != 0;
+        }
+    }
+    return 1;
 }
 
 int GAM_fn_bInitSoundTypes(void)

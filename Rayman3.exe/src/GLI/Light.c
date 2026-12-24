@@ -3,6 +3,16 @@
 #include "SCT.h"
 #include "HMU.h"
 
+#include "MTH.h"
+
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+
 extern unsigned char g_ucTableOfActiveLightsForChar[];
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
@@ -15,6 +25,45 @@ void GLI_vResetTableOfActiveLightsForChar(char _cValue)
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 {
     g_ucTableOfActiveLightsForChar[iNum] = ucState;
+}
+
+unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius)
+{
+    switch (p_stLight->lTypeOfLight)
+    {
+    case GLI_C_lParallelLight:
+    case GLI_C_lAmbientLight:
+        return TRUE;
+
+    case GLI_C_lSphericalLight:
+    case GLI_C_lHotSpotLight:
+    case 7:
+        {
+            struct MTH3D_tdstVector_ stDist;
+            struct MTH3D_tdstVector_ *p_stPos;
+            MTH_tdxReal xReach;
+
+            p_stPos = ((struct MTH3D_tdstVector_ *)&p_stLight->stMatrix.stTransformMatrix.stCol_3);
+            xReach = MTH_M_xAdd(p_stLight->xFar, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
+        }
+
+    case GLI_C_lParallelLight_With_Limit:
+        {
+            struct MTH3D_tdstVector_ stDist;
+            struct MTH3D_tdstVector_ *p_stPos;
+            MTH_tdxReal xReach;
+
+            p_stPos = ((struct MTH3D_tdstVector_ *)&p_stLight->stMatrix.stTransformMatrix.stCol_3);
+            xReach = MTH_M_xAdd(p_stLight->xRadius, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
+        }
+
+    default:
+        return TRUE;
+    }
 }
 
 void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstLight_ *p_stLight)

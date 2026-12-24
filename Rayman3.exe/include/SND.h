@@ -3,6 +3,7 @@
 
 #include "SND/snddef.h"
 #include "SND/sndldbin.h"
+#include "SND/sndreal.h"
 #include "SND/sound3D.h"
 
 #endif

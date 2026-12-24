@@ -314,3 +314,52 @@ unsigned short fn_uwGetFrameInNextAnimForIntermAnim(struct tdstAnim3d_* p_stTemp
     p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(p_stTempoAnim->uwNumOfA3dGENERAL);
     return p_stA3dGENERAL->uwNextFrame;
 }
+
+void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, unsigned char _ucAnimLevel)
+{
+    struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
+    struct tdstChannel_* p_stCurrentChannel;
+    unsigned short uwT_NTTO;
+    unsigned short uwCnt1;
+    unsigned short uwCnt2;
+    struct tdstElement3d_* p_stCurrentElement3d;
+    unsigned short* p_CurrentFrameNumOfNTTO;
+
+    uwCnt1 = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(uwCnt1, _uwFrame);
+    p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+    uwT_NTTO = gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame].uwNumOfSavedFrame;
+
+    for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; p_stCurrentChannel++, uwCnt1++)
+    {
+        p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO];
+        p_stCurrentElement3d = _p_stFrame->p_stArrayOfElts3d;
+        for (uwCnt2 = 0; uwCnt2 < _p_stFrame->p_stAnim->ucMaxNumberOfElements; uwCnt2++)
+        {
+            if (p_stCurrentElement3d[uwCnt2].ucChannelNumber == p_stCurrentChannel->uwChannelNumber)
+            {
+                if (*p_CurrentFrameNumOfNTTO != 0xFFFF)
+                {
+                    p_stCurrentElement3d = &p_stCurrentElement3d[uwCnt2];
+                    p_stCurrentElement3d->wElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable;
+                    p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
+                    p_stCurrentElement3d->bf1ActiveStatus = 1;
+                    p_stCurrentElement3d->eTypeOfElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject;
+                    p_stCurrentElement3d->ucTransparency = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucTransparency;
+                    p_stCurrentElement3d->ucAnimLevel = _ucAnimLevel;
+                }
+                else
+                {
+                    p_stCurrentElement3d = &p_stCurrentElement3d[uwCnt2];
+                    p_stCurrentElement3d->wElement = 0xFFFF;
+                    p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
+                    p_stCurrentElement3d->bf1ActiveStatus = 1;
+                    p_stCurrentElement3d->eTypeOfElement = 2;
+                    p_stCurrentElement3d->ucTransparency = 0;
+                    p_stCurrentElement3d->ucAnimLevel = 0xFF;
+                }
+                break;
+            }
+        }
+    }
+}

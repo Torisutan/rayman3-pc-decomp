@@ -208,6 +208,7 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
 #define C_IAFlags_NoDynamicTarget                0x0001
 #define C_IAFlags_NoShiftUntilPosReached         0x0040
 #define C_IAFlags_NoVisibility                   0x0008
+#define C_IAFlags_NoVisibilityWithDynHie         0x0010
 #define C_IAFlags_PositionIsAlreadyComputed      0x2000
 #define C_IAFlags_TargetIsAlreadyComputed        0x1000
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08

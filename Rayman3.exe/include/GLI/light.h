@@ -53,4 +53,10 @@ void GLI_vSetFog2(float xBlendNear, float xNear, float xBlendFar, float xFar, fl
 void GLI_xGetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 
+#define GLI_C_lAmbientLight					4
+#define GLI_C_lHotSpotLight					3
+#define GLI_C_lParallelLight				1
+#define GLI_C_lParallelLight_With_Limit		5
+#define GLI_C_lSphericalLight				2
+
 #endif

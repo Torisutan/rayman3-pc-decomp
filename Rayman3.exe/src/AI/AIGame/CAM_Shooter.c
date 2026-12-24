@@ -991,6 +991,203 @@ void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProce
     CAM_fn_vChangeARealParameter(hCineInfo, p_xInitialValue, p_xCurrentValue, p_xVisibilityValue, p_xWorkValue, lTypeOfChange, lChangingMode, xValue);
 }
 
+void FUN_004eb4f0(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax)
+{
+    if (lChangingMode == 1)
+    {
+        MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisY, p_stMin);
+        MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisZ, p_stMax);
+    }
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, 0x4000);
+}
+
+void FUN_004eb5c0(struct CAM_Shooter_* pcs, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stVector)
+{
+    if (lChangingMode == 1)
+    {
+        MTH3D_M_vCopyVector(&pcs->hCineInfo->stForcePosition, p_stVector);
+    }
+    CAM_fn_vSetResetInternalFlag(pcs->hCineInfo, &pcs->hCineInfo->hCurrent->uwIAFlags, &pcs->hCineInfo->hVisibility->uwIAFlags, &pcs->hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, 0x2000);
+}
+
+int FUN_004eb630(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport)
+{
+    struct AI_tdstMind_* p_stMind = hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+
+    if (p_stMind->p_stIntelligence)
+        return p_stMind->p_stIntelligence->p_stCurrentComport == p_stComport;
+    return 0;
+}
+
+void FUN_004ebd30(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs)
+{
+    struct MTH3D_tdstVector_ vDir;
+    struct MTH3D_tdstVector_ vHorizon;
+
+    MTH3D_M_vAddVectorASM(p_vPos, pcs->pTargetActor_position, &hCineInfo->hWork->stShiftPos);
+    fn_GetPersoNegativeSighting(&vDir, pcs->pTargetActor);
+    fn_GetPersoHorizon(&vHorizon, pcs->pTargetActor);
+    MTH3D_M_vMulScalarVector(&vDir, pcs->xDistMax, &vDir);
+    fn_RotateVectorByAngle(&vDir, pcs->xTheta_Current, &vHorizon);
+    fn_RotateVectorByAngle(&vDir, pcs->xAlpha_User, &vVectorZ);
+    MTH3D_M_vAddVectorASM(p_vPos, p_vPos, &vDir);
+}
+
+void FUN_004ec260(struct CAM_Shooter_* pcs)
+{
+    float xDelta;
+
+    if (!bMovedCameraX)
+        pcs->xAlpha_User = 0.0f;
+    else
+    {
+        if (lInputAxisV < 0)
+        {
+            xDelta = (float)(lInputAxisV + 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            xDelta = -(xDelta * xDelta);
+        }
+        else
+        {
+            xDelta = (float)(lInputAxisV - 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            xDelta = xDelta * xDelta;
+        }
+        pcs->xAlpha_User -= xDelta;
+        if (pcs->xAlpha_User > 1.0f)
+            pcs->xAlpha_User = 1.0f;
+        else if (pcs->xAlpha_User < -1.0f)
+            pcs->xAlpha_User = -1.0f;
+    }
+}
+
+void FUN_004ec550(struct CAM_Shooter_* pcs)
+{
+    struct MTH3D_tdstVector_ vDir;
+    struct MTH3D_tdstVector_ vCameraDistance;
+    struct MTH3D_tdstVector_ vOrigin;
+    struct MTH3D_tdstVector_ vHorizon;
+    struct MTH3D_tdstVector_ vCollidePoint;
+    struct MTH3D_tdstVector_ vTemp;
+    float xNorm;
+    float xDist;
+
+    xNorm = pcs->xDistMax;
+    MTH3D_M_vMulScalarVector(&vCameraDistance, xNorm, &pcs->vCameraSighting);
+    vOrigin.xX = pcs->pTargetActor_position->xX;
+    vOrigin.xY = pcs->pTargetActor_position->xY;
+    vOrigin.xZ = pcs->pTargetActor_position->xZ + 1.5;
+    vCollidePoint.xX = 0.0f;
+    vCollidePoint.xY = 0.0f;
+    vCollidePoint.xZ = 0.0f;
+    fn_GetPersoHorizon(&vHorizon, pcs->pCamera);
+    MTH3D_M_vMulScalarVector(&vHorizon, 0.7f, &vHorizon);
+    MTH3D_M_vSubVectorASM(&vDir, &vHorizon, &vCameraDistance);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
+    if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+    {
+        if (pcs->hWaterGMT)
+        {
+            if (g_hColMatHit != pcs->hWaterGMT->hCollideMaterial)
+            {
+                MTH3D_M_vSubVectorASM(&vTemp, &g_stCollideResultPoint, &vHorizon);
+                MTH3D_M_vSubVectorASM(&vTemp, &vTemp, &vOrigin);
+                xDist = MTH3D_M_xNormVector(&vTemp);
+                if (xDist < xNorm)
+                {
+                    xNorm = xDist;
+                    MTH3D_M_vCopyVector(&vCollidePoint, &g_stCollideResultPoint);
+                }
+            }
+        }
+        else
+        {
+            MTH3D_M_vSubVectorASM(&vTemp, &g_stCollideResultPoint, &vHorizon);
+            MTH3D_M_vSubVectorASM(&vTemp, &vTemp, &vOrigin);
+            xDist = MTH3D_M_xNormVector(&vTemp);
+            if (xDist < xNorm)
+            {
+                xNorm = xDist;
+                MTH3D_M_vCopyVector(&vCollidePoint, &g_stCollideResultPoint);
+            }
+        }
+    }
+    MTH3D_M_vNegVector(&vHorizon, &vHorizon);
+    MTH3D_M_vSubVectorASM(&vDir, &vHorizon, &vCameraDistance);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
+    if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
+    {
+        if (pcs->hWaterGMT)
+        {
+            if (g_hColMatHit != pcs->hWaterGMT->hCollideMaterial)
+            {
+                MTH3D_M_vSubVectorASM(&vTemp, &g_stCollideResultPoint, &vHorizon);
+                MTH3D_M_vSubVectorASM(&vTemp, &vTemp, &vOrigin);
+                xDist = MTH3D_M_xNormVector(&vTemp);
+                if (xDist < xNorm)
+                {
+                    xNorm = xDist;
+                    MTH3D_M_vCopyVector(&vCollidePoint, &g_stCollideResultPoint);
+                }
+            }
+        }
+        else
+        {
+            MTH3D_M_vSubVectorASM(&vTemp, &g_stCollideResultPoint, &vHorizon);
+            MTH3D_M_vSubVectorASM(&vTemp, &vTemp, &vOrigin);
+            xDist = MTH3D_M_xNormVector(&vTemp);
+            if (xDist < xNorm)
+            {
+                xNorm = xDist;
+                MTH3D_M_vCopyVector(&vCollidePoint, &g_stCollideResultPoint);
+            }
+        }
+    }
+    if (!MTH3D_M_bIsNullVector(&vCollidePoint))
+    {
+        xNorm -= 0.6f;
+        if (xNorm < 1.3f)
+            xNorm = 1.3f;
+        MTH3D_M_vSubVectorASM(&vCollidePoint, &vCollidePoint, &vHorizon);
+        pcs->xDistMax = xNorm;
+        if (xNorm < 2.0f)
+        {
+            CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 1, 1, 4);
+            CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 1, 1, 0x20);
+        }
+    }
+}
+
+void FUN_004edb90(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode)
+{
+    struct MTH3D_tdstVector_* p_vShift;
+    struct MTH3D_tdstVector_ vCenter;
+    struct MTH3D_tdstVector_ vDiff;
+    struct MTH3D_tdstVector_ vHorizon;
+
+    if (iMode == 0)
+        p_vShift = &hCineInfo->hCurrent->stShiftPos;
+    else
+        p_vShift = &hCineInfo->hWork->stShiftPos;
+    MTH3D_M_vAddVectorASM(&vCenter, pcs->pTargetActor_position, p_vShift);
+    MTH3D_M_vMulScalarVector(&vDiff, pcs->xDistMax, &pcs->vRefAxis);
+    MTH3D_M_vCopyVector(&vHorizon, &pcs->vRefAxis);
+    fn_RotateVectorByAngle(&vHorizon, -1.5707964f, &vVectorZ);
+    fn_RotateVectorByAngle(&vDiff, pcs->xTheta_User, &vHorizon);
+    MTH3D_M_vAddVectorASM(vTPosition, &vCenter, &vDiff);
+}
+
+float FUN_004edcb0(struct CAM_Shooter_* pcs)
+{
+    float xDist;
+
+    if (pcs->xTheta_User < pcs->xTheta_Default)
+        xDist = (pcs->xTheta_User - pcs->xTheta_Min) * (pcs->xDistMax_Default - 4.5) / (pcs->xTheta_Default - pcs->xTheta_Min) + 4.5;
+    else
+        xDist = (pcs->xTheta_User - pcs->xTheta_Max) * (pcs->xDistMax_Default - 2.0f) / (pcs->xTheta_Default - pcs->xTheta_Max) + 2.0f;
+    if (xDist > pcs->xDistMax_Default)
+        xDist = pcs->xDistMax_Default;
+    return xDist;
+}
+
 void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, float xDistanceToTarget)
 {
     struct MTH3D_tdstVector_ vRayCast;
@@ -1061,5 +1258,81 @@ void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector
     {
         fn_GetPersoNegativeSighting(&vTemp, pcs->pCamera);
         MTH3D_M_vMulScalarVector(vRayCastDirection, pcs->xDistMax_Default + 0.6f, &vTemp);
+    }
+}
+
+void FUN_004eea00(struct CAM_Shooter_* pcs)
+{
+    float xDelta;
+    float xDefault;
+
+    if (!pcs->bIsDigitalInput)
+    {
+        xDefault = pcs->xTheta_Default;
+        if (!bMovedCameraY)
+        {
+            pcs->xDeltaTheta_User *= 0.5f;
+            xDelta = pcs->xDeltaTheta_User;
+            if (MTH_M_xAbs(xDelta) < 0.05)
+            {
+                pcs->xDeltaTheta_User = 0.0f;
+                pcs->xTheta_User = xDefault;
+            }
+            else
+                pcs->xTheta_User = xDelta + xDefault;
+        }
+        else
+        {
+            xDelta = (float)lInputAxisZ;
+            if (xDelta < 0.0f)
+                xDelta += 12.0f;
+            else
+                xDelta -= 12.0f;
+            xDelta = xDelta * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            pcs->xDeltaTheta_User -= xDelta * MTH_M_xAbs(xDelta);
+            pcs->xTheta_User = pcs->xDeltaTheta_User + xDefault;
+        }
+    }
+    if (pcs->xTheta_User > pcs->xTheta_Max)
+    {
+        pcs->xTheta_User = pcs->xTheta_Max;
+        pcs->xDeltaTheta_User = pcs->xTheta_Max - pcs->xTheta_Default;
+    }
+    else if (pcs->xTheta_User < pcs->xTheta_Min)
+    {
+        pcs->xTheta_User = pcs->xTheta_Min;
+        pcs->xDeltaTheta_User = pcs->xTheta_Min - pcs->xTheta_Default;
+    }
+}
+
+void FUN_004efd80(struct CAM_Shooter_* pcs)
+{
+    struct MTH3D_tdstVector_ vDiff;
+    struct MTH3D_tdstVector_ vFlat;
+
+    if (!pcs->bVerticalCollision && !pcs->bObstacleCollision)
+        pcs->xTheta_Current = pcs->xTheta_User;
+    else
+    {
+        if (pcs->xTheta_User < pcs->xTheta_Default)
+        {
+            MTH3D_M_vAddVectorASM(&vDiff, pcs->pTargetActor_position, &hCineInfo->hCurrent->stShiftPos);
+            MTH3D_M_vSubVectorASM(&vDiff, &pcs->vTheoreticalPosition, &vDiff);
+            if (MTH3D_M_xNormVector(&vDiff) < 0.5)
+            {
+                MTH3D_M_vCopyVector(&vFlat, &vDiff);
+                vFlat.xZ = 0.0f;
+                pcs->xTheta_Current = fn_xAngleVectorVertical(&vDiff, &vFlat);
+            }
+            else
+                pcs->xTheta_Current = pcs->xTheta_Imposed + pcs->xTheta_User - pcs->xTheta_Default;
+            if (pcs->xTheta_Current < 0.2f)
+                pcs->xTheta_Current = 0.2f;
+        }
+        else if (pcs->xTheta_User > pcs->xTheta_Imposed)
+            pcs->xTheta_Current = pcs->xTheta_User;
+        else
+            pcs->xTheta_Current = pcs->xTheta_Imposed;
+        pcs->xTheta_Imposed = pcs->xTheta_Current;
     }
 }

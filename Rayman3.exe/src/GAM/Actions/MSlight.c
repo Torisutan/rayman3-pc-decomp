@@ -22,6 +22,7 @@ void GEO_vSetGameMaterialOfIndexedCone( ACP_tdxHandleOfObject hObject, ACP_tdxHa
 
 struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
 void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
+void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight);
 int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
@@ -217,6 +218,21 @@ void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight)
     SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
     SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
     SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
+}
+
+void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight)
+{
+    GLI_vRemoveLightForInit(_h_MSLight->p_stLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->stOffsetVect, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->stAngle, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bPulsing, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bOnlyLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
 }
 
 void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
@@ -427,4 +443,12 @@ GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_
 unsigned int fn_ulDynamSizeOf(void)
 {
     return(sizeof(struct tdstDynam_));
+}
+
+void FUN_00516a20(struct MTH4D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stSrc)
+{
+    p_stDest->xX = p_stSrc->xX;
+    p_stDest->xY = p_stSrc->xY;
+    p_stDest->xZ = p_stSrc->xZ;
+    p_stDest->xW = 1.0f;
 }
