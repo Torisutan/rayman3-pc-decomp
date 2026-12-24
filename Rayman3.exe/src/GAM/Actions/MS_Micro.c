@@ -18,7 +18,6 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
-
 struct tdstIndexMicros_ {
     struct tdstIndexMicros_* hNextBrotherDyn;
     struct tdstIndexMicros_* hPrevBrotherDyn;

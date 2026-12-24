@@ -7985,6 +7985,18 @@
   "len": 50,
   "status": "EXACT"
  },
+ "00442e20": {
+  "name": "FUN_00442e20",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 84,
+  "status": "EXACT"
+ },
+ "00442e80": {
+  "name": "FUN_00442e80",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 36,
+  "status": "EXACT"
+ },
  "00442eb0": {
   "name": "fn_vLastDesinitEngine",
   "src": "Rayman3.exe/src/GAM/Input.c",
@@ -7995,6 +8007,12 @@
   "name": "fn_vInitGameLoop",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
   "len": 129,
+  "status": "EXACT"
+ },
+ "00443120": {
+  "name": "FUN_00443120",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 391,
   "status": "EXACT"
  },
  "004432b0": {
@@ -8015,10 +8033,22 @@
   "len": 15,
   "status": "EXACT"
  },
+ "004434b0": {
+  "name": "fn_vReinitTheMap",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 478,
+  "status": "EXACT"
+ },
  "00443690": {
   "name": "fn_vReinitTheStaticHierarchie",
   "src": "Rayman3.exe/src/GAM/Initeng.c",
   "len": 42,
+  "status": "EXACT"
+ },
+ "004436c0": {
+  "name": "fn_vVerifySomeProgramVariables",
+  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "len": 96,
   "status": "EXACT"
  },
  "00443720": {
@@ -8029,38 +8059,62 @@
  },
  "00443730": {
   "name": "FUN_00443730",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 124,
   "status": "EXACT"
  },
  "004437b0": {
   "name": "FUN_004437b0",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 58,
   "status": "EXACT"
  },
  "004437f0": {
   "name": "FUN_004437f0",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 596,
   "status": "EXACT"
  },
  "00443a50": {
   "name": "FUN_00443a50",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 155,
   "status": "EXACT"
  },
  "00443af0": {
   "name": "FUN_00443af0",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 25,
   "status": "EXACT"
  },
  "00443b10": {
   "name": "FUN_00443b10",
-  "src": "Rayman3.exe/src/GAM/Initeng.c",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
   "len": 192,
+  "status": "EXACT"
+ },
+ "00443f10": {
+  "name": "fn_vInitEngineWhenInitApplication",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
+  "len": 175,
+  "status": "EXACT"
+ },
+ "00443fc0": {
+  "name": "FUN_00443fc0",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
+  "len": 430,
+  "status": "EXACT"
+ },
+ "00444170": {
+  "name": "fn_vInitLevelLoop",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
+  "len": 691,
+  "status": "EXACT"
+ },
+ "00444430": {
+  "name": "fn_vDesInitLevelLoop",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
+  "len": 747,
   "status": "EXACT"
  },
  "004447e0": {
@@ -8091,6 +8145,18 @@
   "name": "fn_vOneTrame",
   "src": "Rayman3.exe/src/GAM/Engine.c",
   "len": 345,
+  "status": "EXACT"
+ },
+ "00444c60": {
+  "name": "GAM_fn_vCreateListOfLevel",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 284,
+  "status": "EXACT"
+ },
+ "00444d80": {
+  "name": "FUN_00444d80",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 61,
   "status": "EXACT"
  },
  "00444dc0": {
@@ -8681,10 +8747,34 @@
   "len": 158,
   "status": "EXACT"
  },
+ "00448870": {
+  "name": "fn_vRemoveCharactersFromTransitionSector",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 273,
+  "status": "EXACT"
+ },
  "00448990": {
   "name": "fn_vRemoveWorldSectInfo",
   "src": "Rayman3.exe/src/GAM/Objinit.c",
   "len": 84,
+  "status": "EXACT"
+ },
+ "004489f0": {
+  "name": "fn_vPartiallyDestroyHierarchy",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 326,
+  "status": "EXACT"
+ },
+ "00448b40": {
+  "name": "fn_p_stFreeEngineSuperObject",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 65,
+  "status": "EXACT"
+ },
+ "00448b90": {
+  "name": "FUN_00448b90",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 46,
   "status": "EXACT"
  },
  "00448bc0": {
@@ -9363,6 +9453,12 @@
   "name": "CAM_fn_vReInitCameras",
   "src": "Rayman3.exe/src/GAM/ToolCam.c",
   "len": 88,
+  "status": "EXACT"
+ },
+ "00451430": {
+  "name": "CAM_fn_vInitCameras",
+  "src": "Rayman3.exe/src/GAM/ToolCam.c",
+  "len": 150,
   "status": "EXACT"
  },
  "004514d0": {
@@ -10401,6 +10497,12 @@
   "name": "fn_wBbDeclareVariable2Monitor",
   "src": "Rayman3.exe/src/GAM/BlackBox.c",
   "len": 5,
+  "status": "EXACT"
+ },
+ "0045d2c0": {
+  "name": "FON_fn_vFirstInit",
+  "src": "Rayman3.exe/src/GAM/Fon/fontext.c",
+  "len": 20,
   "status": "EXACT"
  },
  "0045d2e0": {
@@ -13308,7 +13410,7 @@
   "status": "EXACT"
  },
  "00478800": {
-  "name": "FUN_00478800",
+  "name": "GLI_vDesinitLifeBars",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 11,
   "status": "EXACT"
@@ -13320,7 +13422,7 @@
   "status": "EXACT"
  },
  "00478870": {
-  "name": "FUN_00478870",
+  "name": "GLI_vDesinitBigBossLifeBars",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 11,
   "status": "EXACT"
@@ -15299,6 +15401,12 @@
   "len": 42,
   "status": "EXACT"
  },
+ "0049d6b0": {
+  "name": "AGO_vInit",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 127,
+  "status": "EXACT"
+ },
  "0049d7d0": {
   "name": "AGO_ulGetElderOne",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -15597,6 +15705,12 @@
   "name": "FUN_004b2990",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 37,
+  "status": "EXACT"
+ },
+ "004b29c0": {
+  "name": "AGO2_vReInit",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 20,
   "status": "EXACT"
  },
  "004b2e30": {
@@ -16713,6 +16827,12 @@
   "name": "fn_p_stSetCinemascopeRatio",
   "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
   "len": 74,
+  "status": "EXACT"
+ },
+ "004c9240": {
+  "name": "InitListOfCheapCharacterList",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcOptim.c",
+  "len": 11,
   "status": "EXACT"
  },
  "004c92d0": {
@@ -20621,6 +20741,12 @@
   "len": 101,
   "status": "EXACT"
  },
+ "004fa430": {
+  "name": "VIG_fn_vFirstInit",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "004fa450": {
   "name": "VIG_fn_vInitVignette",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
@@ -21185,6 +21311,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "00500570": {
+  "name": "FUN_00500570",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "00500590": {
   "name": "SCT_fn_vGetSymMatrixOfCameraInMirror",
   "src": "Rayman3.exe/src/SCT/Sector.c",
@@ -21207,6 +21339,18 @@
   "name": "fn_iZCompare",
   "src": "Rayman3.exe/src/SCT/Sectmir.c",
   "len": 19,
+  "status": "EXACT"
+ },
+ "00501a40": {
+  "name": "SCT_fn_vDoPreClippingForPortal",
+  "src": "Rayman3.exe/src/SCT/Sectmir.c",
+  "len": 43,
+  "status": "EXACT"
+ },
+ "00501a70": {
+  "name": "SCT_fn_vInitMirrorFlagForAllSectors",
+  "src": "Rayman3.exe/src/SCT/Sectmir.c",
+  "len": 55,
   "status": "EXACT"
  },
  "00501ab0": {
@@ -21251,6 +21395,12 @@
   "len": 13,
   "status": "EXACT"
  },
+ "00501c30": {
+  "name": "SCT_fn_vInitMaterialForGoThrough",
+  "src": "Rayman3.exe/src/SCT/Sectdraw.c",
+  "len": 11,
+  "status": "EXACT"
+ },
  "00501c40": {
   "name": "SECT_fn_vSendDynamicLightsOfASector",
   "src": "Rayman3.exe/src/SCT/Sectdraw.c",
@@ -21281,6 +21431,12 @@
   "len": 25,
   "status": "EXACT"
  },
+ "00503710": {
+  "name": "fn_vLastDeinitMorphTaskList",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 129,
+  "status": "EXACT"
+ },
  "005037a0": {
   "name": "MOR_fn_bIsChannelMorphed",
   "src": "Rayman3.exe/src/MOR/specif/morph.c",
@@ -21297,6 +21453,12 @@
   "name": "MOR_fn_xGetMorphTaskIndex",
   "src": "Rayman3.exe/src/MOR/specif/morph.c",
   "len": 71,
+  "status": "EXACT"
+ },
+ "005038e0": {
+  "name": "MOR_fn_vRemoveAllMorphedObjects",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 129,
   "status": "EXACT"
  },
  "00503970": {
@@ -23555,6 +23717,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "00554fc0": {
+  "name": "FUN_00554fc0",
+  "src": "Rayman3.exe/src/COL/CollElts.c",
+  "len": 20,
+  "status": "EXACT"
+ },
  "00554fe0": {
   "name": "COL_vGetGameMaterialOfIndexedTriangles",
   "src": "Rayman3.exe/src/COL/CollElts.c",
@@ -24777,6 +24945,12 @@
   "name": "ISI_fn_dGetVertexRLI",
   "src": "Rayman3.exe/src/ISI/ISI.c",
   "len": 11,
+  "status": "EXACT"
+ },
+ "00588120": {
+  "name": "FUN_00588120",
+  "src": "Rayman3.exe/src/Mat/matspscl.c",
+  "len": 20,
   "status": "EXACT"
  },
  "00588140": {

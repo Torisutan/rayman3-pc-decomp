@@ -10,8 +10,6 @@
 
 #include "TMP.h"
 
-struct tdstMorphChannelList_ *fn_p_stCreateMorphListElement(void);
-
 __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;

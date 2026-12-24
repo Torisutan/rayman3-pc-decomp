@@ -11,6 +11,7 @@
 
 struct CINE_Manager_;
 struct FIL_tdstFileNameList_;
+struct GLI_tdstCamera_;
 struct HIE_tdstSuperObject_;
 struct tdstGraphChainedListNode_;
 struct tdstNodeCamera_;
@@ -53,15 +54,15 @@ struct tdstEngineStructure_ {
     short hGLDDevice;
     short a_hGLDViewport[5];
     struct GLD_tdstViewportAttributes_ a_stViewportAttr[5];
-    int a_p_stGameViewportCamera[5];
+    struct GLI_tdstCamera_* a_p_stGameViewportCamera[5];
     short a_hGLDFixViewport[5];
     struct GLD_tdstViewportAttributes_ a_stFixViewportAttr[5];
     struct GLI_tdstSpecificAttributesFor3D_ a_stFixAttributes3D[5];
-    int a_p_stFixCamera[5];
+    struct GLI_tdstCamera_* a_p_stFixCamera[5];
     struct GLI_tdstSpecificAttributesFor3D_ a_stGameAttributes3D[5];
     struct tdstViewportManagement_* a_hViewportArray;
     struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn hCameraList;
-    int hDrawSem;
+    void* hDrawSem;
     struct LST2_tdstAnchorTotdxHandleToFamilyListDyn hFamilyList;
     struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn hAlwaysActiveCharactersList;
     struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn hMainCharacterList;

@@ -236,6 +236,13 @@ void FUN_004b2990(void)
     }
 }
 
+void AGO2_vReInit(void)
+{
+    g_ulNumberOfAgos2 = 0;
+    AGO2_MEM_Init();
+    FUN_004b2990();
+}
+
 struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
 {
     float *p2;

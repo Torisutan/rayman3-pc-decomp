@@ -10,7 +10,6 @@ struct tdstNodeInterpret_;
 void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, unsigned char bActivate);
 void AddCheapCharacter(unsigned int ulInd, struct MTH3D_tdstVector_* pPos);
 void AddCheapCharacterListAura(unsigned int ulInd, struct GLI_tdstMaterial_* hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam);
-void HIE_fn_CleanAllListOfFakeInstanceToViewport(void);
 void InitCheapCharacterList(unsigned int ulInd, unsigned int ulMax, struct HIE_tdstSuperObject_* pRefObj);
 void InitListOfCheapCharacterList(void);
 unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tdstSuperObject_* hCharacter);

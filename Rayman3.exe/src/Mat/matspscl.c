@@ -20,6 +20,12 @@ __inline float MTH4D_xSqr3(float xX, float yY, float zZ)
     return xResult;
 }
 
+void FUN_00588120(void)
+{
+    if (g_ucMATModuleId == 0xFF)
+        g_ucMATModuleId = Erm_fn_ucInitErrMsg();
+}
+
 void MAT_fn_vSetIdentity(struct MAT_tdstTransformation_* _hTransform)
 {
     _hTransform->eType = MAT_eTransform_Identity;

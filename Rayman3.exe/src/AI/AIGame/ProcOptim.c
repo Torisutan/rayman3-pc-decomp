@@ -11,7 +11,6 @@
 
 void InitListOfCheapCharacterList(void)
 {
-    HIE_fn_CleanAllListOfFakeInstanceToViewport();
     g_lNbListOfCheapCharacterList = 0;
 }
 

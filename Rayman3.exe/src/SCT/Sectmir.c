@@ -75,3 +75,32 @@ int fn_iZCompare(void* arg1, void* arg2)
         ((struct MTH3D_tdstVector_*)arg1)->xZ;
     return x;
 }
+
+void SCT_fn_vDoPreClippingForPortal(struct HIE_tdstSuperObject_* _hSector)
+{
+    struct HIE_tdstSuperObject_* hChild;
+    long i;
+
+    LST2_M_DynamicForEachElementOf(_hSector, hChild, i)
+    {
+        if (hChild->ulTypeOfLinkedObject & 0x40)
+            SCT_fn_vPreClippingForOnePortal(hChild);
+        else
+            SCT_fn_vDoPreClippingForPortal(hChild);
+    }
+}
+
+void SCT_fn_vInitMirrorFlagForAllSectors(struct HIE_tdstSuperObject_* _hStaticRoot)
+{
+    struct HIE_tdstSuperObject_* hSector;
+    long i;
+
+    LST2_M_DynamicForEachElementOf(_hStaticRoot, hSector, i)
+    {
+        if (HIE_fn_bFindMirrorInHierarchy(hSector))
+        {
+            hSector->lDrawModeMask &= ~0x10000000;
+            SCT_fn_vDoPreClippingForPortal(hSector);
+        }
+    }
+}

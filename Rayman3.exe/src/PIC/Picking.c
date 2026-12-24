@@ -2,6 +2,7 @@
 
 #include "MTH.h"
 #include "GLI.h"
+
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;

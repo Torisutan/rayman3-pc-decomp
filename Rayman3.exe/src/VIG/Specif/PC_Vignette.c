@@ -4,6 +4,8 @@
 
 #include "ERM.h"
 
+extern unsigned char DAT_005c4b0c;
+
 void __cdecl VIG_fn_vFreeVignette(void);
 
 extern char g_szCDRomPath[];
@@ -57,6 +59,12 @@ struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
+
+void VIG_fn_vFirstInit(void)
+{
+    if (DAT_005c4b0c == 0xFF)
+        DAT_005c4b0c = Erm_fn_ucInitErrMsg();
+}
 
 void __cdecl VIG_fn_vInitVignette(void)
 {

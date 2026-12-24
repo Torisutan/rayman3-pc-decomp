@@ -54,8 +54,6 @@ struct tdstBlockInfoPriv_{
 
 
 
-void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
-
 void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
@@ -452,6 +450,30 @@ void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned
 		}
 }
 
+void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                return (fn_p_vStaAlloc (ulSize, ucChannel));
+        else
+                return (fn_p_vDynAlloc (ulSize, ucChannel));
+}
+
+void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                fn_vStaFree (p_vMemBlock, ucChannel);
+        else
+                fn_vDynFree (p_vMemBlock, ucChannel);
+}
+
+void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
+{
+        if (Mmg_M_ucIsStaticMode(ucChannel))
+                return (fn_p_vStaRealloc (p_vMemBlock, ulSize, ucChannel));
+        else
+                return (fn_p_vDynRealloc (p_vMemBlock, ulSize, ucChannel));
+}
+
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 {
 	unsigned char ucModuleId = uwModuleBlockId>>8;
@@ -523,6 +545,17 @@ unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
 	}
 }
 
+void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
+                              unsigned char ucNewMode,
+                              unsigned char ucChannel)
+{
+    (g_d_stCurrentModeInfo[ucChannel]).ucMode = (ucNewMode);
+    (g_d_stCurrentModeInfo[ucChannel]).ucModuleId = ucModuleId;
+    if ((ucNewMode) != E_ucDynamic){
+        (g_d_stCurrentModeInfo[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo = (void *) (g_a_p_stMmgModuleBlocksInfo[ucModuleId]+ucNewMode);
+    }
+}
+
 void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 {
     unsigned char ucI;
@@ -545,39 +578,4 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 void Mmg_fn_vDisableAllocationError(void)
 {
     Mmg_g_bAllocationError = 0;
-}
-
-void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
-{
-        if (Mmg_M_ucIsStaticMode(ucChannel))
-                return (fn_p_vStaAlloc (ulSize, ucChannel));
-        else
-                return (fn_p_vDynAlloc (ulSize, ucChannel));
-}
-
-void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
-{
-        if (Mmg_M_ucIsStaticMode(ucChannel))
-                fn_vStaFree (p_vMemBlock, ucChannel);
-        else
-                fn_vDynFree (p_vMemBlock, ucChannel);
-}
-
-void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
-{
-        if (Mmg_M_ucIsStaticMode(ucChannel))
-                return (fn_p_vStaRealloc (p_vMemBlock, ulSize, ucChannel));
-        else
-                return (fn_p_vDynRealloc (p_vMemBlock, ulSize, ucChannel));
-}
-
-void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
-                              unsigned char ucNewMode,
-                              unsigned char ucChannel)
-{
-    (g_d_stCurrentModeInfo[ucChannel]).ucMode = (ucNewMode);
-    (g_d_stCurrentModeInfo[ucChannel]).ucModuleId = ucModuleId;
-    if ((ucNewMode) != E_ucDynamic){
-        (g_d_stCurrentModeInfo[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo = (void *) (g_a_p_stMmgModuleBlocksInfo[ucModuleId]+ucNewMode);
-    }
 }

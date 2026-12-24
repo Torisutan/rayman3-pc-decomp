@@ -19,12 +19,6 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 
-INLINE
-unsigned long fn_ulStandardGameGetAICustomBits(struct tdstStandardGame_* _hStdGame)
-    { return _hStdGame->ulAICustomBits; }
-INLINE
-void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
-    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 struct HIE_tdstSuperObject_ *g_hSPOChangeFlag;
 
 #define AI_M_SetOption(_ulFlags, _ulMask) \
@@ -42,6 +36,14 @@ struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 union AI_tduFloatBits_ { float f; unsigned int u; };
 
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
+
+INLINE
+unsigned long fn_ulStandardGameGetAICustomBits(struct tdstStandardGame_* _hStdGame)
+    { return _hStdGame->ulAICustomBits; }
+
+INLINE
+void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
+    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 __inline float AI_xSquareNorm(float _xX, float _xY, float _xZ)
 {

@@ -103,7 +103,7 @@ void FUN_00401180(void)
 void FUN_004011e0(void)
 {
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
-    g_stEngineStructure.hDrawSem = (int)fn_hGetDrawSemaphore();
+    g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
     FUN_00402560();
     FUN_00401180();
     if (!g_stEngineStructure.bEngineIsInPaused)

@@ -15,6 +15,8 @@
 
 #include "GLI.h"
 
+void SHW_fn_vInitShadowCounter(void);
+
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -34,10 +36,10 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct 
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
+
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
-MTH_tdxReal SHW_fn_vComputeZofShadowPoint (struct MTH3D_tdstVector_ *_p_stPickedPoint, struct MTH3D_tdstVector_ *_p_stGlobalNormalOfPickedFace, MTH_tdxReal _xInvGlobalNormalxZ, MTH_tdxReal _xOffsetX, MTH_tdxReal _xOffsetY);
 
 void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
 {

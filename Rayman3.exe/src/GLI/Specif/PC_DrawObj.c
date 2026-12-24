@@ -18,8 +18,8 @@ void FUN_00470b30(HRESULT hr);
 unsigned long            DAT_005bf810 = 1;
 unsigned long            DAT_007eafa0;
 unsigned long            DAT_005f5e00;
-unsigned long            DAT_005f5e04;
-unsigned long            DAT_005f5e08;
+unsigned long            GLI_g_LifeBarIsInit;
+unsigned long            GLI_g_BigBossLifeBarIsInit;
 float                    DAT_005f5e10;
 float                    DAT_005f5e14;
 float                    DAT_005f5e18;
@@ -626,12 +626,12 @@ void FUN_004787a0(long lValue0, long lValue1, long lValue2, long lValue3, long l
     DAT_007eb1c0[4] = lValue4;
     DAT_007eb1c0[5] = lValue5;
     DAT_007eb1c0[6] = lValue6;
-    DAT_005f5e04 = (long)(xAlpha * 255.0f) << 24;
+    GLI_g_LifeBarIsInit = (long)(xAlpha * 255.0f) << 24;
 }
 
-void FUN_00478800(void)
+void GLI_vDesinitLifeBars(void)
 {
-    DAT_005f5e04 = 0;
+    GLI_g_LifeBarIsInit = 0;
 }
 
 void FUN_00478810(long lValue0, long lValue1, long lValue2, long lValue3, long lValue4, long lValue5, float xAlpha)
@@ -642,12 +642,12 @@ void FUN_00478810(long lValue0, long lValue1, long lValue2, long lValue3, long l
     DAT_007eb1a0[3] = lValue3;
     DAT_007eb1a0[4] = lValue4;
     DAT_007eb1a0[5] = lValue5;
-    DAT_005f5e08 = (long)(xAlpha * 255.0f) << 24;
+    GLI_g_BigBossLifeBarIsInit = (long)(xAlpha * 255.0f) << 24;
 }
 
-void FUN_00478870(void)
+void GLI_vDesinitBigBossLifeBars(void)
 {
-    DAT_005f5e08 = 0;
+    GLI_g_BigBossLifeBarIsInit = 0;
 }
 
 void FUN_0047a6e0(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent)

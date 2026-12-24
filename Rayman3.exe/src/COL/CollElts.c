@@ -5,12 +5,20 @@
 #include "IPT.h"
 #include "GEO.h"
 
+extern unsigned char DAT_005caf2c;
+
 struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
 
 #define COL_ELEMENTTYPE_SPHERES 7
 
 #define COL_ELEMENTTYPE_ALIGNEDBOXES 8
+
+void FUN_00554fc0(void)
+{
+    if (DAT_005caf2c == C_ucModuleNotInitialized)
+        DAT_005caf2c = Erm_fn_ucInitErrMsg();
+}
 
 void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObject, short hElement, struct GMT_tdstGameMaterial_** p_hMaterial)
 {

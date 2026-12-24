@@ -16,6 +16,13 @@
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
 
+void __cdecl InitGauges(void);
+void __cdecl InitIcones(void);
+void FUN_0049dde0(void);
+void AGO_vTrianglesInit(void);
+void LUM_vInit(void);
+void FUN_004a7ca0(void);
+
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -220,6 +227,34 @@ __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
     p_stPos->xX = p_stTrans->xX;
     p_stPos->xY = p_stTrans->xY;
     p_stPos->xZ = p_stTrans->xZ;
+}
+
+void AGO_vInit(void)
+{
+    g_ulNumberOfAgos = 0;
+    g_bUsingMapMondeAGOs = 0;
+    g_ffLastFrameTime = 0.0f;
+    g_NumberOfZeldaAgos = 0;
+    g_AGO_MustReinitStaticVars = 1;
+    g_AGO_PloufMaterial = 0;
+    AGO_g_BigRainMaterial = 0;
+    AGO_g_WaterLightMaterial = 0;
+    g_fNextPlouf = 0.0f;
+    g_DoSmallPlouf = 0;
+    g_pHeatSFXMaterial = 0;
+    AGO_g_MainCharacterPreviousPositionIsValid = 0;
+    FUN_00401100();
+    FUN_004a7ca0();
+    InitGauges();
+    InitIcones();
+    FUN_0049dde0();
+    AGO3_vInit();
+    AGO2_vReInit();
+    AGO_vTrianglesInit();
+    LUM_vInit();
+    FUN_00401100();
+    GLI_vDesinitLifeBars();
+    GLI_vDesinitBigBossLifeBars();
 }
 
 int AGO_ulGetElderOne(void)

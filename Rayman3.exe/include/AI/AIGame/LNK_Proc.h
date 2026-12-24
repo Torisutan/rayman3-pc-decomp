@@ -54,7 +54,6 @@ extern unsigned short ui_BCPindexWrite;
 extern struct MTH3D_tdstVector_ vNullVector;
 
 void fn_vComputeCollideResult(struct HIE_tdstSuperObject_* hSender);
-void FUN_00401100(struct LinkActorType_* p_link);
 void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bSend);
 struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
@@ -86,6 +85,7 @@ void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k);
 void fn_NetReceiveEvents(struct LinkActorType_* p_link);
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV);
 void fn_StateConstructor(struct LinkActorType_* p_link);
+void fn_StateDestructor(struct LinkActorType_* p_link);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
 struct IntersectionPoint_* fn_stSegmentDistance(struct LinkActorType_* p_link, unsigned short k, unsigned short i);
 

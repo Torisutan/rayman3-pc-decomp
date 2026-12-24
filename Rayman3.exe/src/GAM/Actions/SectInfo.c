@@ -16,7 +16,6 @@
 #include "SPO.h"
 #include "PLD.h"
 
-
 struct GAM_PC_tdstMapLinkPos_
 {
     long                                 lSubMapNumber;

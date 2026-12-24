@@ -30,25 +30,16 @@
 
 #include "DPT.h"
 
-extern char DAT_005d28b8[];
-void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
-void __cdecl VIG_fn_vCloseBigFileVignette(void);
-void __cdecl VIG_fn_vOpenBigFileVignette(char *path);
-void __cdecl fn_vSetEngineDLLPath(char *szDirectory);
-void __cdecl fn_vSetLevelsDataPath(char *szDirectory);
-void __cdecl fn_vSetOptionsDataPath(char *szDirectory);
-void __cdecl fn_vSetSaveGameDataPath(char *szDirectory);
-void __cdecl fn_vSetSoundDataPath(char *szDirectory);
-void __cdecl fn_vSetVignettesDataPath(char *szDirectory);
-void __cdecl fn_vSetWorldDataPath(char *szDirectory);
+extern unsigned char DAT_007db015;
+extern void* DAT_007db020[512];
+extern void* DAT_007db820[512];
+extern struct GEO_tdstGeometricObject_* DAT_007dc020[512];
+void FUN_00486a30(struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long lNbObjects, void* pvUnknown, long lUnknown);
+long FUN_00488210(struct GEO_tdstGeometricObject_* hObject, void* hRadiosity, void* p_vUnknown2, void* p_vUnknown3);
+void FUN_004fb410(struct HIE_tdstSuperObject_* hSprObj, struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long* p_lNbObjects, long lMaxObjects);
 
-long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
+extern unsigned long DAT_005d2690;
 
-void __stdcall FUN_0043a5a0(void *);
-void SND_fn_iInitSound(void *);
-char *__cdecl fn_szGetEngineDLLPath(void);
-void fn_vInitSoundStruct(void *p_vSndInit);
-extern char gs_szApplicationName[];
 enum tdeDisplayFixMode_
 {
  DFM_DisplayAll       = 0xff,
@@ -89,7 +80,30 @@ struct stDynSpoInitialPosition {
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
 
 void fn_vInitDeadLoop(void);
+void fn_vReinitTheMap(void);
 void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject);
+
+void FUN_00442e20(struct HIE_tdstSuperObject_* _hSuperObject)
+{
+    struct HIE_tdstSuperObject_* hChild;
+    long i;
+
+    if (!(_hSuperObject->ulFlags & HIE_C_Flag_ulNoTransformationMatrix))
+    {
+        g_a50_stDynSpoInitialPos[DAT_005d2690].hDynSpo = _hSuperObject;
+        g_a50_stDynSpoInitialPos[DAT_005d2690].stMatrix = *_hSuperObject->hLocalMatrix;
+        DAT_005d2690++;
+    }
+    LST2_M_DynamicForEachElementOf(_hSuperObject, hChild, i)
+        FUN_00442e20(hChild);
+}
+
+void FUN_00442e80(void)
+{
+    memset(g_a50_stDynSpoInitialPos, 0, sizeof(g_a50_stDynSpoInitialPos));
+    DAT_005d2690 = 0;
+    FUN_00442e20(SECT_hFatherSector);
+}
 
 void fn_vInitGameLoop(void)
 {
@@ -125,6 +139,46 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
+void FUN_00443120(long _lPass)
+{
+    struct HIE_tdstSuperObject_* hChild;
+    long lNbObjects;
+    long i;
+
+    lNbObjects = 0;
+    if (SECT_hFatherSector == NULL)
+        return;
+    DAT_007db015 = 0;
+    LST2_M_DynamicForEachElementOf(SECT_hFatherSector, hChild, i)
+        FUN_004fb410(hChild, DAT_007dc020, DAT_007db820, DAT_007db020, &lNbObjects, 512);
+    if (_lPass == 0)
+    {
+        FUN_00486a30(DAT_007dc020, DAT_007db820, DAT_007db020, lNbObjects, NULL, 0);
+        for (i = 0; i < lNbObjects; i++)
+        {
+            if (DAT_007db020[i] == NULL && !DAT_007dc020[i]->ucUnknown0C && !DAT_007dc020[i]->ucUnknown0D)
+                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+        }
+        for (i = 0; i < lNbObjects; i++)
+        {
+            if (DAT_007db020[i] == NULL && (DAT_007dc020[i]->ucUnknown0C || DAT_007dc020[i]->ucUnknown0D))
+            {
+                FUN_00486a30(&DAT_007dc020[i], &DAT_007db820[i], &DAT_007db020[i], 1, NULL, 1);
+                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+            }
+        }
+    }
+    else
+    {
+        FUN_00486a30(DAT_007dc020, DAT_007db820, DAT_007db020, lNbObjects, (void*)1, 0);
+        for (i = 0; i < lNbObjects; i++)
+        {
+            if (DAT_007db020[i] != NULL)
+                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+        }
+    }
+}
+
 void CDAPFN0506_X_fn_vInitDeadLoop(void)
 {
     CDAPFN_ENDMARK_X(fn_vInitDeadLoop);
@@ -158,7 +212,7 @@ void fn_vInitDeadLoop(void)
 
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++) CAM_fn_vActualizeAViewport(uc_ViewPortIndex);
 
-    SECT_fn_vInitActivationSector((struct HIE_tdstSuperObject_*)g_hLoadedSuperObjectRoot);
+    SECT_fn_vInitActivationSector(g_hLoadedSuperObjectRoot);
 
     if (g_stEngineStructure.eEngineMode != EM_ModeEnterLevel && g_stEngineStructure.eEngineMode != EM_ModeEnterGame)
     {
@@ -212,6 +266,85 @@ void fn_vDesInitDeadLoop(void)
     AGO_vInit();
 }
 
+void fn_vReinitTheMap(void)
+{
+    unsigned char uc_ViewPortIndex;
+    int i;
+
+    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
+    InitListOfCheapCharacterList();
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
+    SND_fn_vKillAllObjectSound();
+    fn_vRemoveAllMicros();
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
+    g_stEngineStructure.bResurection = 0;
+    fn_vKillAllAlways();
+    fn_vDestructAllFatherSonLinks();
+    SAI_fn_bInitAllWhen(0x10);
+    fn_vForceReinitAllObjects();
+    fn_vReinitTheStaticHierarchie(SECT_hFatherSector);
+
+    for (i = 0; i < 300; i++)
+    {
+        if (g_a50_stDynSpoInitialPos[i].hDynSpo != NULL)
+            *g_a50_stDynSpoInitialPos[i].hDynSpo->hLocalMatrix = g_a50_stDynSpoInitialPos[i].stMatrix;
+    }
+
+    for (i = 0; i < 300; i++)
+    {
+        if (g_a50_stDynSpoInitialPos[i].hDynSpo != NULL)
+            HIE_fn_vUpdateGlobalMatrix(g_a50_stDynSpoInitialPos[i].hDynSpo);
+    }
+
+    WPG_fn_vReinitAllGraphs();
+
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        CAM_fn_vActualizeAViewport(uc_ViewPortIndex);
+
+    GLI_vInitWaterplaneModule();
+
+    if (g_bBeginMapSoundEventFlag)
+    {
+        GAM_fn_vSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.pstPtr, 0);
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, NULL, NULL);
+    }
+
+    MOR_fn_vRemoveAllMorphedObjects();
+    GLI_cGlobalFogIsOn = 0;
+    SPO_ReinitSuperimposedArray();
+    iNumLoop = 0;
+    memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
+
+    IPT_fn_vActivateAllEntryElements();
+    TFMT_vInitTextAfficheStructure();
+    AGO_vInit();
+
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], 1);
+
+    fn_vStartEngineClock();
+    if (g_bFrozenWhenStart)
+    {
+        fn_vSaveEngineClock();
+        g_stEngineStructure.bEngineFrozen = 1;
+    }
+
+    SECT_fn_vInitActivationSector(g_hLoadedSuperObjectRoot);
+
+    if (g_ucDebugCamera)
+    {
+        g_ucDebugCamera = 0;
+        CAM_fn_vAssignCameraToAViewport(0, g_stEngineStructure.h_DbgCamCharacter);
+        CAM_fn_vAssignCameraToAViewport(1, g_stEngineStructure.h_StdCamCaracter);
+        g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+    }
+
+    fn_vReInitAllDynamicAlwaysActiveState();
+    IPO_fn_vLevelReInitRLI();
+    GLI_fn_vInitInstantFadeIn(4);
+}
+
 void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
 {
     struct HIE_tdstSuperObject_* hChild;
@@ -221,107 +354,21 @@ void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
         fn_vReinitTheStaticHierarchie(hChild);
 }
 
+void fn_vVerifySomeProgramVariables(void)
+{
+    if (g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vCopyCloneMSFunction != (void*)1
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_ulSizeOfFunction != (void*)2
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vAllocFunction != (void*)3
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vFreeFunction != (void*)4
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vInitFunction != (void*)5
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vDesinitFunction != (void*)6)
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x15, -1, 0xFF, 0xFF, NULL);
+    }
+}
+
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;
-}
-
-void FUN_00443730(void)
-{
-    char szDirectory[260];
-    char szPath[260];
-
-    _getcwd(szDirectory, sizeof(szDirectory));
-    if (DAT_005d28b8[0])
-        SND_fn_bAddDataDirectory(DAT_005d28b8);
-    else
-        SND_fn_bAddDataDirectory(szDirectory);
-    sprintf(szPath, "%s%s\\World\\Sound", g_stDataPath.szGameData, "BIN");
-    strcat(szPath, "\\");
-    SND_fn_bAddDataDirectory(szPath);
-}
-
-void FUN_004437b0(void)
-{
-    long a3_lSndInit[3];
-
-    FUN_0043a5a0(fn_szGetEngineDLLPath());
-    fn_vInitSoundStruct(a3_lSndInit);
-    SND_fn_iInitSound(a3_lSndInit);
-    fn_vReinitEngineClock(0);
-    SND_fn_bInitDataLoadSnd(gs_szApplicationName);
-}
-
-void FUN_004437f0(void)
-{
-    char szPath[256];
-
-    fn_vSetEngineDLLPath("DLL");
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\World");
-    fn_vSetWorldDataPath(szPath);
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\World\\Levels");
-    fn_vSetLevelsDataPath(szPath);
-    FUN_00443730();
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\SaveGame");
-    fn_vSetSaveGameDataPath(szPath);
-    VIG_fn_vCloseBigFileVignette();
-    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445f20());
-    VIG_fn_vOpenBigFileVignette(szPath);
-    GLI_fn_vCloseBigFileTextures();
-    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445db0());
-    GLI_fn_vOpenBigFileTextures(szPath);
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\Vignette");
-    fn_vSetVignettesDataPath(szPath);
-    strcpy(szPath, "Videos");
-    FUN_0055a9e0(szPath);
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\Options");
-    fn_vSetOptionsDataPath(szPath);
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\World\\Sound");
-    fn_vSetSoundDataPath(szPath);
-}
-
-void FUN_00443a50(void)
-{
-    g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
-    g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
-    g_stEngineStructure.eInputMode = IM_Normal;
-    g_stEngineStructure.eDisplayFixMode = DFM_DisplayAll;
-    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
-    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
-    LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
-    g_stEngineStructure.ucPreviousLevel = 0;
-    g_stEngineStructure.ucExitIdToQuitPrevLevel = 0;
-    g_stEngineStructure.ucLevelGlobalCounter = 0;
-    g_stEngineStructure.ucNumberOfPlayersInMultiMode = 1;
-    g_stEngineStructure.ucNumberOfColumnsInMultiMode = 1;
-    g_stEngineStructure.ucMiniScreenRatioInMultiMode = 0;
-    memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
-}
-
-void FUN_00443af0(void)
-{
-    FUN_00442de0("Ubi.bik", 0, 0, 0, 0x4000);
-}
-
-void FUN_00443b10(void)
-{
-    FUN_004544e0(0, 0, 1500);
-    FUN_004544e0(0, 1, 65534);
-    FUN_004544e0(0, 2, 60000);
-    FUN_004544e0(0, 3, 5000);
-    FUN_004544e0(0, 4, 40000);
-    FUN_004544e0(0, 5, 30000);
-    FUN_004544e0(0, 6, 30000);
-    FUN_004544e0(0, 7, 52000);
-    FUN_004544e0(0, 8, 230000);
-    FUN_004544e0(0, 9, 70000);
-    FUN_004544e0(0, 10, 10000);
-    FUN_004544e0(0, 11, 30000);
-    FUN_004544e0(0, 12, 3000);
 }

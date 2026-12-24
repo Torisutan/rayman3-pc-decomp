@@ -27,6 +27,14 @@
 #include "GLI.h"
 #include "SND.h"
 
+#include "SVG.h"
+
+unsigned char FIL_fn_bIsFileExist(char *_szFileName);
+struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName,unsigned long ulAttrib);
+void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
+char *__cdecl fn_szGetLevelsDataPath(void);
+extern char g_szCDRomPath[];
+
 typedef unsigned char tdeEngineMode;
 
 struct stLoadingLevelProperty {
@@ -42,6 +50,57 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
+
+void GAM_fn_vCreateListOfLevel(void)
+{
+    char szPath[260];
+    struct FIL_tdstFileNameList_* hFileNameList;
+    struct FIL_tdstFileNameListElement_* hFileNameListElement;
+    struct FIL_tdstFileNameListElement_* hNextFileNameListElement;
+    long i;
+
+    sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
+    hFileNameList = FIL_fn_hSearchFile(szPath, 0x10);
+    g_stEngineStructure.hLevelNameList = hFileNameList;
+    if (LST2_M_DynamicGetNumberOfElements(&hFileNameList->hFileNameListAnchor) != 0)
+    {
+        LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
+        {
+            sprintf(szPath, "%s/%s/%s.%s", fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, "dsc");
+            if (!FIL_fn_bIsFileExist(szPath))
+                FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
+        }
+    }
+    else
+    {
+        sprintf(szPath, "%s\\%s/*", g_szCDRomPath, fn_szGetLevelsDataPath());
+        hFileNameList = FIL_fn_hSearchFile(szPath, 0x10);
+        g_stEngineStructure.hLevelNameList = hFileNameList;
+        LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
+        {
+            sprintf(szPath, "%s\\%s/%s/%s.%s", g_szCDRomPath, fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, "dsc");
+            if (!FIL_fn_bIsFileExist(szPath))
+                FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
+        }
+    }
+    g_stEngineStructure.lSubMapNumber = GAM_M_MakeSubMapNumber(0xFF, 0xFF);
+}
+
+void FUN_00444d80(void)
+{
+    char szPath[9];
+
+    szPath[0] = 'G';
+    szPath[1] = 'a';
+    szPath[2] = 'm';
+    szPath[3] = 'e';
+    szPath[4] = 'D';
+    szPath[5] = 'a';
+    szPath[6] = 't';
+    szPath[7] = 'a';
+    szPath[8] = 0;
+    fn_vSetGameDataPath(szPath);
+}
 
 long __cdecl fn_lAToI(char *szString)
 {

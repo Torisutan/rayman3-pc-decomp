@@ -25,6 +25,8 @@
 #include "ago.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 
+void FUN_00401100(unsigned char);
+
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 __inline unsigned char ENG_bIsModeDeadLoop(void)

@@ -92,6 +92,31 @@ void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
 	mp->bInUse = FALSE;
 }
 
+void fn_vLastDeinitMorphTaskList(void)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (fn_bDoTransition())
+        {
+            if (mp->bInUse && fn_bIsInFix(M_GetEngineObject(mp->hActorSuperObject)))
+                continue;
+            if (mp->pMorphedPhysicalObject)
+                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+            memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
+        }
+        else
+        {
+            if (mp->pMorphedPhysicalObject)
+                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+            memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
+        }
+    }
+}
+
 ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;
@@ -144,6 +169,27 @@ short MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject,
             return i;
     }
     return -1;
+}
+
+void MOR_fn_vRemoveAllMorphedObjects(void)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (mp->bInUse)
+        {
+            MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, mp->pOriginalPhysicalObject);
+            fn_vPushAllocModeAccordingToObject(mp->hActorSuperObject);
+            if (mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_StandardGame)
+                fn_vRemoveChannelFromMorphList(mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, mp->xChannelIndex);
+            GAM_fn_vPopAllocMode();
+            MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+            MOR_fn_vCleanMorph(mp);
+        }
+    }
 }
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(

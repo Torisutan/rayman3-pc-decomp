@@ -599,7 +599,7 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
-void FUN_00401100(struct LinkActorType_* p_link)
+void fn_StateDestructor(struct LinkActorType_* p_link)
 {
     switch (p_link->State)
     {
@@ -668,7 +668,7 @@ void fn_StateConstructor(struct LinkActorType_* p_link)
 void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit)
 {
     if (bInit)
-        FUN_00401100(p_link);
+        fn_StateDestructor(p_link);
     p_link->State = eState;
     fn_StateConstructor(p_link);
 }

@@ -254,6 +254,12 @@ struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector
     return &_hSector->stMinMaxPoints[1];
 }
 
+void FUN_00500570(void)
+{
+    if (g_ucSCTModuleId == 0xFF)
+        g_ucSCTModuleId = Erm_fn_ucInitErrMsg();
+}
+
 void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_ *_p_stSourceMatrix,                                            struct MAT_tdstTransformation_ *_p_stMirrorMatrix,
                                             struct MTH3D_tdstVector_         *_p_stReflectedPoint,
                                             struct MTH3D_tdstVector_         *_p_stPlaneNormal,

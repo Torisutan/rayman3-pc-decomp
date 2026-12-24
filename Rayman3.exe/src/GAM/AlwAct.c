@@ -20,6 +20,8 @@
 #include "SVG.h"
 #include "ago.h"
 
+struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
+struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive);
 
 
 static __inline unsigned char fn_bStandardGameIsAlwaysActive(struct tdstStandardGame_* h_StdGame)

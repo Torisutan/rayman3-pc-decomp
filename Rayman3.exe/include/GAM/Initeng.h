@@ -11,7 +11,7 @@ extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
 extern int gp_lBeginMapSoundEventID;
 extern short hDevice;
 extern unsigned char g_bBeginMapSoundEventFlag;
-extern int g_hLoadedSuperObjectRoot;
+extern struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot;
 
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);

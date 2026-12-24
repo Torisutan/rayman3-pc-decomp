@@ -15,7 +15,6 @@
 
 #define M_GameFreeInTempHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 1)
 
-
 struct tdst3dData_* fn_h_3dDataRealAlloc(void);
 unsigned int fn_ul3dDataSizeOf(void);
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);

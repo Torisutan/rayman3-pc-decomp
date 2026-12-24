@@ -64,6 +64,11 @@ void SECT_fn_vAddSectorInList(struct HIE_tdstSuperObject_* _hSectorSO)
     }
 }
 
+void SCT_fn_vInitMaterialForGoThrough(void)
+{
+    bNotCreateDefaultMaterial = 1;
+}
+
 void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct SECT_tdstSector_* _hSectorObject, long _lCullingResult)
 {
     struct SECT_tdstListOfDNMLights_* hElement;

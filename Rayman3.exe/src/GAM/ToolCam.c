@@ -68,6 +68,34 @@ void CAM_fn_vReInitCameras(void)
     }
 }
 
+void CAM_fn_vInitCameras(void)
+{
+    int i;
+    struct tdstViewportManagement_* p_stViewport;
+
+    CAM_fn_vReInitCameras();
+    if (fn_bLevelHasTransitionMemory())
+    {
+        if (fn_lGetTransitionBloc() == 1)
+            HMU_fn_vSetMemoriesInTransition2Mode();
+        else
+            HMU_fn_vSetMemoriesInTransition1Mode();
+    }
+    for (i = 0; i <= 4; i++)
+    {
+        p_stViewport = CAM_fn_p_stGetViewPortManagement(i);
+        GLI_xCreateCamera(&p_stViewport->p_stCamera, 0x67);
+        GLI_xSetCameraAspectAndRatio(p_stViewport->p_stCamera, 1.5f, 0.75f);
+        g_stEngineStructure.a_p_stGameViewportCamera[i] = p_stViewport->p_stCamera;
+        GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[i], p_stViewport->p_stCamera);
+    }
+    HMU_fn_vSetMemoriesInLevelMode();
+    CAM_fn_vLoadCameraConstants();
+    CAM_fn_vReInitCameras();
+    if (fn_bLevelHasTransitionMemory())
+        GAM_fn_vSetEngineInLevelMode();
+}
+
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
 {
     struct tdstCineinfo_* h_Cineinfo;
