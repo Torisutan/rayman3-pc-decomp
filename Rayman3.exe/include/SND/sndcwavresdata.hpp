@@ -4,6 +4,7 @@
 #include <string.h>
 #include <windows.h>
 #include <mmsystem.h>
+#include "SND/sndcediwavefile.hpp"
 #include "SND/smap.hpp"
 #include "SND/sndcobjectvartypes.hpp"
 #include "SND/sndthread.hpp"
@@ -15,20 +16,15 @@
 namespace usnd
 {
 
-class CEdiWaveFile
-{
-public:
-    SND_M_UsndNewDelete
-    CEdiWaveFile(void);
-    virtual ~CEdiWaveFile();
-    char a48_cUnknown[48];
-};
-
 class CUnknownWav9 : public CEdiWaveFile
 {
 public:
     CUnknownWav9(void);
     virtual ~CUnknownWav9();
+    virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
+    virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
+    virtual bool fv_bUnknown10(CSrcFlow &ro_Flow);
+    virtual void fv_vUnknown14(void);
 };
 
 class CWaveFileIdObj : public CRefIdObj
@@ -82,7 +78,7 @@ public:
     struct sNode
     {
         SND_M_UsndNewDelete
-        sNode(void) : m_poNext(NULL), m_pvData(usnd_malloc(sizeof(T))) {}
+        sNode(unsigned int uiSize) : m_poNext(NULL), m_pvData(usnd_malloc(uiSize)) {}
         sNode *m_poNext;
         void  *m_pvData;
     };
@@ -97,7 +93,7 @@ public:
             m_poFree = m_poFree->m_poNext;
         }
         else
-            po_Node = new sNode;
+            po_Node = new sNode(sizeof(T));
         po_Node->m_poNext = m_poUsed;
         m_poUsed = po_Node;
         m_oMutex.f_vLeave();
@@ -241,6 +237,7 @@ public:
         return o_Format;
     }
     unsigned int f_uiGetNbSamples(void) { return m_uiNbSamples; }
+    unsigned int f_uiGetSize(void) { return m_uiNbSamples * m_stFormat.nBlockAlign; }
     void f_vSetLoop(bool bLoop) { m_bLoop = bLoop; }
     long           m_lNbUsers;
     unsigned char *m_p_ucData;
@@ -256,12 +253,12 @@ class CUnknownWav12
 {
 public:
     SND_M_PoolNewDelete(CUnknownWav12)
-    CUnknownWav12(void (*pfn_vProc)(void *), void *pv_User) : m_iUnknown0(0), m_pfn_vProc(pfn_vProc), m_pvUser(pv_User) {}
+    CUnknownWav12(void (*pfn_vProc)(void *), void *pv_User) : m_poNext(NULL), m_pfn_vProc(pfn_vProc), m_pvUser(pv_User) {}
     ~CUnknownWav12() {}
     void f_vCall(void) { m_pfn_vProc(m_pvUser); }
-    int    m_iUnknown0;
-    void (*m_pfn_vProc)(void *);
-    void  *m_pvUser;
+    CUnknownWav12 *m_poNext;
+    void         (*m_pfn_vProc)(void *);
+    void          *m_pvUser;
 };
 
 class CUnknownWav13
@@ -275,7 +272,7 @@ public:
     static const int ms_iUnknown20;
     CUnknownWav13(CUnknownWav11 *po_Samples)
         : m_lState(ms_iUnknown20), m_p_stBuffer(NULL), m_uiPos(0), m_bUnknown10(false), m_fVolume(1.0f), m_fPitch(1.0f), m_fUnknown1C(1.0f),
-          m_poSamples(po_Samples->f_poAddUser()), m_poProc(NULL), m_iUnknown2C(0)
+          m_poSamples(po_Samples->f_poAddUser()), m_poProc(NULL), m_poNextWork(NULL)
     {
         EnterCriticalSection(&ms_stCritSect);
         m_poNextSound = ms_poFirst;
@@ -292,11 +289,12 @@ public:
     virtual void fv_vDelete(void) = 0;
     virtual bool fv_bUnknown8(void);
     virtual bool fv_bUnknownC(bool bUnknown);
-    virtual unsigned int fv_uiGetFlags(void) { return DAT_005d2230 | 0xA0; }
+    virtual unsigned int fv_uiGetFlags(void) { return DAT_005d2230 | (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY); }
     bool f_bChangeState(int iFrom, int iTo)
     {
         return InterlockedCompareExchange((void **)&m_lState, (void *)iTo, (void *)iFrom) == (void *)iFrom ? true : false;
     }
+    void f_vSetState(int iState) { InterlockedExchange(&m_lState, iState); }
     void f_vStop(void)
     {
         if (f_bChangeState(ms_iUnknown20, ms_iUnknown20) || f_bChangeState(ms_iUnknown2, ms_iUnknown10) || f_bChangeState(ms_iUnknown4, ms_iUnknown10))
@@ -313,6 +311,36 @@ public:
             return true;
         return false;
     }
+
+    void f_vReleaseBuffer(void)
+    {
+        m_p_stBuffer->Stop();
+        m_uiPos = fn_uiGetPos(m_p_stBuffer);
+        m_poSamples->f_vAddBuffer(m_p_stBuffer, fv_uiGetFlags());
+        m_p_stBuffer = NULL;
+    }
+    void f_vFadeOut(void)
+    {
+        m_fUnknown1C -= 0.1f;
+        if (m_fUnknown1C < 0.0f)
+            m_fUnknown1C = 0.0f;
+    }
+    void f_vFadeIn(void)
+    {
+        if (m_fUnknown1C < 1.0f)
+        {
+            m_fUnknown1C = m_fUnknown1C + 0.1f <= 1.0f ? m_fUnknown1C + 0.1f : 1.0f;
+        }
+    }
+    void f_vReleaseProc(void)
+    {
+        if (m_poProc)
+        {
+            m_poProc->m_poNext = ms_poOldProcs;
+            ms_poOldProcs = m_poProc;
+            m_poProc = NULL;
+        }
+    }
     float f_fGetVolume(void) { return m_fVolume; }
     float f_fGetPitch(void) { return m_fPitch; }
     long                m_lState;
@@ -325,11 +353,41 @@ public:
     CUnknownWav11      *m_poSamples;
     CUnknownWav12      *m_poProc;
     CUnknownWav13      *m_poNextSound;
-    int                 m_iUnknown2C;
+    CUnknownWav13      *m_poNextWork;
     static CUnknownWav13   *ms_poFirst;
+    static CUnknownWav13   *ms_poToDelete;
+    static CUnknownWav12   *ms_poProcsToDelete;
+    static CUnknownWav12   *ms_poOldProcs;
     static CRITICAL_SECTION ms_stCritSect;
     static unsigned int     DAT_005d2230;
 };
+
+inline void fn_vDeleteOldSounds(void)
+{
+    EnterCriticalSection(&CUnknownWav13::ms_stCritSect);
+
+    CUnknownWav13 *po_Sound = CUnknownWav13::ms_poToDelete;
+    CUnknownWav12 *po_Proc = CUnknownWav13::ms_poProcsToDelete;
+
+    CUnknownWav13::ms_poToDelete = NULL;
+    CUnknownWav13::ms_poProcsToDelete = NULL;
+    LeaveCriticalSection(&CUnknownWav13::ms_stCritSect);
+    while (po_Proc)
+    {
+        CUnknownWav12 *po_Old = po_Proc;
+
+        po_Proc = po_Proc->m_poNext;
+        delete po_Old;
+    }
+    while (po_Sound)
+    {
+        CUnknownWav13 *po_Old = po_Sound;
+
+        po_Sound = po_Sound->m_poNextSound;
+        po_Old->fv_vDelete();
+    }
+    Sleep(0);
+}
 
 class CUnknownWav3 : public CUnknownWav13
 {
@@ -339,11 +397,114 @@ public:
     virtual ~CUnknownWav3() {}
     virtual void fv_vDelete(void) { delete this; }
     virtual bool fv_bUnknownC(bool bUnknown);
-    virtual unsigned int fv_uiGetFlags(void) { return DAT_005d2230 | 0xE2; }
+    virtual unsigned int fv_uiGetFlags(void) { return DAT_005d2230 | (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPAN | DSBCAPS_CTRLFREQUENCY | DSBCAPS_STATIC); }
     float f_fGetPan(void) { return m_fPan; }
     CUnknownWav3 *m_poNext;
     CUnknownWav3 *m_poPrev;
     float         m_fPan;
+};
+
+class CUnknownWav15;
+
+class CUnknownWav14 : public CUnknownWav13
+{
+public:
+    SND_M_PoolNewDelete(CUnknownWav14)
+    CUnknownWav14(CUnknownWav11 *po_Samples)
+        : CUnknownWav13(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_hEvent(NULL), m_iNbBytes(0), m_bSecondHalf(true), m_bSilent(false)
+    {
+        InitializeCriticalSection(&m_stCritSect);
+        m_hEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
+    }
+    virtual ~CUnknownWav14()
+    {
+        DeleteCriticalSection(&m_stCritSect);
+        CloseHandle(m_hEvent);
+    }
+    virtual void fv_vDelete(void) { delete this; }
+    virtual bool fv_bUnknown8(void);
+    virtual bool fv_bUnknownC(bool bUnknown);
+    virtual unsigned int fv_uiGetFlags(void)
+    {
+        return DAT_005d2230 | (DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLPOSITIONNOTIFY | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPAN | DSBCAPS_CTRLFREQUENCY | DSBCAPS_LOCSOFTWARE);
+    }
+    static bool fs_bSetNotify(IDirectSoundBuffer *p_stBuffer, DSBPOSITIONNOTIFY *a_stNotify, unsigned int uiNb)
+    {
+        bool bOk = true;
+        IDirectSoundNotify *p_stNotify = NULL;
+
+        if (p_stBuffer->QueryInterface(IID_IDirectSoundNotify, (void **)&p_stNotify) < 0 || p_stNotify->SetNotificationPositions(uiNb, a_stNotify) < 0)
+            bOk = false;
+        if (p_stNotify)
+            p_stNotify->Release();
+        return bOk;
+    }
+    bool f_bStart(CUnknownWav15 *po_Stream)
+    {
+        EnterCriticalSection(&m_stCritSect);
+        m_poStream = po_Stream;
+        m_bSecondHalf = true;
+        LeaveCriticalSection(&m_stCritSect);
+        return f_bChangeState(ms_iUnknown20, ms_iUnknown1);
+    }
+    void f_vSetStream(CUnknownWav15 *po_Stream)
+    {
+        EnterCriticalSection(&m_stCritSect);
+        m_poStream = po_Stream;
+        LeaveCriticalSection(&m_stCritSect);
+    }
+    void f_vStop(void)
+    {
+        if (f_bChangeState(ms_iUnknown1, ms_iUnknown20))
+        {
+            if (m_poProc)
+                m_poProc->f_vCall();
+        }
+        else if (f_bChangeState(ms_iUnknown8, ms_iUnknown20))
+        {
+            if (m_poProc)
+                m_poProc->f_vCall();
+        }
+    }
+    void FUN_00427260(void);
+    bool FUN_00427580(void);
+    bool FUN_00427640(void *pv_Data, unsigned int uiSize);
+    CRITICAL_SECTION m_stCritSect;
+    float            m_fPan;
+    CUnknownWav15 *volatile m_poStream;
+    HANDLE           m_hEvent;
+    int              m_iNbBytes;
+    bool             m_bSecondHalf;
+    volatile bool    m_bSilent;
+};
+
+class CUnknownWav15 : public CUnknownWav2
+{
+public:
+    CUnknownWav15(const sUnknownWav0 &ro_Format, unsigned int uiMilliSeconds);
+    virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual ~CUnknownWav15();
+    virtual void *fv_pvUnknown8(void);
+    virtual void fv_vUnknownC(void *pv_Handle);
+    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bUnknown14(void *pv_Handle);
+    virtual void fv_vUnknown18(void *pv_Handle);
+    virtual void fv_vUnknown1C(void *pv_Handle);
+    virtual void fv_vUnknown20(void *pv_Handle);
+    virtual bool fv_bUnknown24(void *pv_Handle);
+    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
+    virtual float fv_fUnknown2C(void *pv_Handle);
+    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
+    virtual float fv_fUnknown34(void *pv_Handle);
+    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
+    virtual float fv_fUnknown3C(void *pv_Handle);
+    unsigned int FUN_0041c940(void *pv_Data);
+    sUnknownWav0   m_oFormat;
+    unsigned int   m_uiUnknown14;
+    unsigned int   m_uiNbSamples;
+    CUnknownWav14 *m_poSound;
+    CUnknownSmp0  *m_poSource;
+    CUnknownWav11 *m_poSamples;
 };
 
 class CUnknownWav4 : public CUnknownWav2

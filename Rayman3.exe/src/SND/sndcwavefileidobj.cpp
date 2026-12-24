@@ -24,3 +24,8 @@ usnd::CWaveFileIdObj::~CWaveFileIdObj()
     delete m_poEdiWaveFile;
     m_poEdiWaveFile = NULL;
 }
+
+CEdiWaveFile *usnd::CWaveFileIdObj::f_poGetEdiWaveFile(void)
+{
+    return m_poEdiWaveFile;
+}

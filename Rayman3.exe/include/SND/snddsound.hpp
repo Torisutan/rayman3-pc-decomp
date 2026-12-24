@@ -26,6 +26,23 @@ void fn_vDSoundError(const char *cz_Function, long lResult);
 
 long FUN_00424c80(float f_Volume);
 long FUN_00424ca0(float f_Pan);
+
+struct sUnknownDS0
+{
+    sUnknownDS0(void);
+    HWND           m_hWnd;
+    int            m_iFormat;
+    unsigned int   m_uiNbChannels;
+    unsigned int   m_uiFrequency;
+    unsigned char  m_ucNbBits;
+    unsigned short m_uwNbBlockBytes;
+    unsigned int   m_uiBufferFlags;
+};
+bool FUN_00419c30(sUnknownDS0 *p_stParams);
+
+void FUN_00425040(unsigned int uiBufferFlags);
+void FUN_004250a0(void);
+void FUN_00419cc0(void);
 bool FUN_00424cc0(HWND hWnd, WAVEFORMATEX *p_stFormat);
 void FUN_00424d70(void);
 IDirectSoundBuffer *FUN_00424d90(WAVEFORMATEX *p_stFormat, unsigned int uiFlags);

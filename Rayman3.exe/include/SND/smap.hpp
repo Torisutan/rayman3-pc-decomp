@@ -657,6 +657,27 @@ template <class K, class T, class CMP> struct smap
     _Imp _Tr;
 };
 
+template <class K, class T, class CMP> struct smultimap
+{
+    typedef spair<const K, T> V;
+    struct _Kfn
+    {
+        static const K &_Get(const V &ro_Value) { return ro_Value.first; }
+    };
+    typedef stree<K, V, _Kfn, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    explicit smultimap(const CMP &ro_Pred = CMP(), const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, true, ro_Alloc) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
+    void clear(void) { _Tr.clear(); }
+    iterator insert(const V &ro_Value) { return _Tr.insert(ro_Value).first; }
+    iterator erase(iterator o_It) { return _Tr.erase(o_It); }
+    iterator erase(iterator o_First, iterator o_Last) { return _Tr.erase(o_First, o_Last); }
+    unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
+    _Imp _Tr;
+};
+
 template <class K, class CMP> struct sset
 {
     struct _Kfn
