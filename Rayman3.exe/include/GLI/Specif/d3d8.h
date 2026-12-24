@@ -36,6 +36,8 @@ typedef enum _D3DFORMAT
 #define D3DLOCK_NOOVERWRITE     0x00001000L
 #define D3DLOCK_DISCARD         0x00002000L
 #define D3DFVF_XYZ              0x002
+#define D3DFVF_DIFFUSE          0x040
+#define D3DFVF_TEX1             0x100
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
 #define D3DX_FILTER_POINT       2
@@ -128,6 +130,11 @@ typedef struct _D3DRECT
     LONG y2;
 } D3DRECT;
 
+typedef struct _D3DMATRIX
+{
+    float m[4][4];
+} D3DMATRIX;
+
 typedef struct _D3DVIEWPORT8
 {
     DWORD X;
@@ -142,6 +149,34 @@ typedef struct _D3DVIEWPORT8
 #define D3DCLEAR_ZBUFFER        0x00000002L
 #define D3DCLEAR_STENCIL        0x00000004L
 #define D3DRS_ZENABLE           7
+#define D3DRS_SHADEMODE         9
+#define D3DRS_ZWRITEENABLE      14
+#define D3DRS_SRCBLEND          19
+#define D3DRS_DESTBLEND         20
+#define D3DRS_CULLMODE          22
+#define D3DRS_ALPHABLENDENABLE  27
+#define D3DRS_STENCILENABLE     52
+#define D3DRS_STENCILFAIL       53
+#define D3DRS_STENCILZFAIL      54
+#define D3DRS_STENCILPASS       55
+#define D3DRS_STENCILFUNC       56
+#define D3DRS_STENCILREF        57
+#define D3DRS_STENCILMASK       58
+#define D3DRS_STENCILWRITEMASK  59
+#define D3DSHADE_FLAT           1
+#define D3DSHADE_GOURAUD        2
+#define D3DBLEND_ZERO           1
+#define D3DBLEND_ONE            2
+#define D3DCULL_CW              2
+#define D3DCULL_CCW             3
+#define D3DCMP_GREATEREQUAL     7
+#define D3DCMP_ALWAYS           8
+#define D3DSTENCILOP_KEEP       1
+#define D3DSTENCILOP_REPLACE    3
+#define D3DSTENCILOP_INCR       7
+#define D3DSTENCILOP_DECR       8
+#define D3DTS_WORLD             256
+#define D3DPT_TRIANGLELIST      4
 #define D3DBACKBUFFER_TYPE_MONO 0
 #define D3DTSS_MIPFILTER        18
 #define D3DTEXF_NONE            0
@@ -155,68 +190,175 @@ typedef struct IDirect3DDevice8  IDirect3DDevice8;
 typedef struct IDirect3DSurface8 IDirect3DSurface8;
 typedef struct IDirect3DTexture8 IDirect3DTexture8;
 
-#define D3D_SLOT(n) void *p_vSlot##n
+typedef DWORD D3DBACKBUFFER_TYPE;
+typedef DWORD D3DDEVTYPE;
+typedef DWORD D3DRESOURCETYPE;
+typedef DWORD D3DMULTISAMPLE_TYPE;
+typedef DWORD D3DPOOL;
+typedef DWORD D3DPRIMITIVETYPE;
+typedef DWORD D3DRENDERSTATETYPE;
+typedef DWORD D3DSTATEBLOCKTYPE;
+typedef DWORD D3DTEXTURESTAGESTATETYPE;
+typedef DWORD D3DTRANSFORMSTATETYPE;
+
+typedef struct _D3DADAPTER_IDENTIFIER8 D3DADAPTER_IDENTIFIER8;
+typedef struct _D3DCLIPSTATUS8 D3DCLIPSTATUS8;
+typedef struct _D3DINDEXBUFFER_DESC D3DINDEXBUFFER_DESC;
+typedef struct _D3DVERTEXBUFFER_DESC D3DVERTEXBUFFER_DESC;
+typedef struct _D3DDEVICE_CREATION_PARAMETERS D3DDEVICE_CREATION_PARAMETERS;
+typedef struct _D3DDISPLAYMODE
+{
+    UINT      Width;
+    UINT      Height;
+    UINT      RefreshRate;
+    D3DFORMAT Format;
+} D3DDISPLAYMODE;
+typedef struct _D3DGAMMARAMP D3DGAMMARAMP;
+typedef struct _D3DLIGHT8 D3DLIGHT8;
+typedef struct _D3DMATERIAL8 D3DMATERIAL8;
+typedef struct _D3DPRESENT_PARAMETERS D3DPRESENT_PARAMETERS;
+typedef struct _D3DRASTER_STATUS D3DRASTER_STATUS;
+typedef struct _D3DRECTPATCH_INFO D3DRECTPATCH_INFO;
+typedef struct _D3DTRIPATCH_INFO D3DTRIPATCH_INFO;
+typedef struct IDirect3DCubeTexture8 IDirect3DCubeTexture8;
+typedef struct IDirect3DSwapChain8 IDirect3DSwapChain8;
+typedef struct IDirect3DVolumeTexture8 IDirect3DVolumeTexture8;
+
 #define D3D_METHOD(ret, name) ret (STDMETHODCALLTYPE *name)
 
 struct IDirect3D8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3D8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3D8 *);
     D3D_METHOD(ULONG, Release)(IDirect3D8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9);
-    D3D_METHOD(HRESULT, CheckDeviceFormat)(IDirect3D8 *, UINT, DWORD, D3DFORMAT, DWORD, DWORD, D3DFORMAT);
+    D3D_METHOD(HRESULT, RegisterSoftwareDevice)(IDirect3D8 *, void *);
+    D3D_METHOD(UINT, GetAdapterCount)(IDirect3D8 *);
+    D3D_METHOD(HRESULT, GetAdapterIdentifier)(IDirect3D8 *, UINT, DWORD, D3DADAPTER_IDENTIFIER8 *);
+    D3D_METHOD(UINT, GetAdapterModeCount)(IDirect3D8 *, UINT);
+    D3D_METHOD(HRESULT, EnumAdapterModes)(IDirect3D8 *, UINT, UINT, D3DDISPLAYMODE *);
+    D3D_METHOD(HRESULT, GetAdapterDisplayMode)(IDirect3D8 *, UINT, D3DDISPLAYMODE *);
+    D3D_METHOD(HRESULT, CheckDeviceType)(IDirect3D8 *, UINT, D3DDEVTYPE, D3DFORMAT, D3DFORMAT, BOOL);
+    D3D_METHOD(HRESULT, CheckDeviceFormat)(IDirect3D8 *, UINT, D3DDEVTYPE, D3DFORMAT, DWORD, D3DRESOURCETYPE, D3DFORMAT);
+    D3D_METHOD(HRESULT, CheckDeviceMultiSampleType)(IDirect3D8 *, UINT, D3DDEVTYPE, D3DFORMAT, BOOL, D3DMULTISAMPLE_TYPE);
+    D3D_METHOD(HRESULT, CheckDepthStencilMatch)(IDirect3D8 *, UINT, D3DDEVTYPE, D3DFORMAT, D3DFORMAT, D3DFORMAT);
+    D3D_METHOD(HRESULT, GetDeviceCaps)(IDirect3D8 *, UINT, D3DDEVTYPE, D3DCAPS8 *);
+    D3D_METHOD(HANDLE, GetAdapterMonitor)(IDirect3D8 *, UINT);
+    D3D_METHOD(HRESULT, CreateDevice)(IDirect3D8 *, UINT, D3DDEVTYPE, HWND, DWORD, D3DPRESENT_PARAMETERS *, IDirect3DDevice8 **);
 };
 struct IDirect3D8 { struct IDirect3D8Vtbl *lpVtbl; };
 
 struct IDirect3DDevice8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3DDevice8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3DDevice8 *);
     D3D_METHOD(ULONG, Release)(IDirect3DDevice8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9);
-    D3D_SLOT(10); D3D_SLOT(11); D3D_SLOT(12); D3D_SLOT(13); D3D_SLOT(14);
+    D3D_METHOD(HRESULT, TestCooperativeLevel)(IDirect3DDevice8 *);
+    D3D_METHOD(UINT, GetAvailableTextureMem)(IDirect3DDevice8 *);
+    D3D_METHOD(HRESULT, ResourceManagerDiscardBytes)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, GetDirect3D)(IDirect3DDevice8 *, IDirect3D8 **);
+    D3D_METHOD(HRESULT, GetDeviceCaps)(IDirect3DDevice8 *, D3DCAPS8 *);
+    D3D_METHOD(HRESULT, GetDisplayMode)(IDirect3DDevice8 *, D3DDISPLAYMODE *);
+    D3D_METHOD(HRESULT, GetCreationParameters)(IDirect3DDevice8 *, D3DDEVICE_CREATION_PARAMETERS *);
+    D3D_METHOD(HRESULT, SetCursorProperties)(IDirect3DDevice8 *, UINT, UINT, IDirect3DSurface8 *);
+    D3D_METHOD(void, SetCursorPosition)(IDirect3DDevice8 *, UINT, UINT, DWORD);
+    D3D_METHOD(BOOL, ShowCursor)(IDirect3DDevice8 *, BOOL);
+    D3D_METHOD(HRESULT, CreateAdditionalSwapChain)(IDirect3DDevice8 *, D3DPRESENT_PARAMETERS *, IDirect3DSwapChain8 **);
+    D3D_METHOD(HRESULT, Reset)(IDirect3DDevice8 *, D3DPRESENT_PARAMETERS *);
     D3D_METHOD(HRESULT, Present)(IDirect3DDevice8 *, const RECT *, const RECT *, HWND, const RGNDATA *);
-
-    D3D_METHOD(HRESULT, GetBackBuffer)(IDirect3DDevice8 *, UINT, DWORD, IDirect3DSurface8 **);
-
-    D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19);
-    D3D_METHOD(HRESULT, CreateTexture)(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
-    D3D_SLOT(21); D3D_SLOT(22);
-    D3D_METHOD(HRESULT, CreateVertexBuffer)(IDirect3DDevice8 *, UINT, DWORD, DWORD, DWORD, IDirect3DVertexBuffer8 **);
-    D3D_METHOD(HRESULT, CreateIndexBuffer)(IDirect3DDevice8 *, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DIndexBuffer8 **);
-    D3D_SLOT(25);
-    D3D_METHOD(HRESULT, CreateDepthStencilSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, DWORD, IDirect3DSurface8 **);
+    D3D_METHOD(HRESULT, GetBackBuffer)(IDirect3DDevice8 *, UINT, D3DBACKBUFFER_TYPE, IDirect3DSurface8 **);
+    D3D_METHOD(HRESULT, GetRasterStatus)(IDirect3DDevice8 *, D3DRASTER_STATUS *);
+    D3D_METHOD(void, SetGammaRamp)(IDirect3DDevice8 *, DWORD, const D3DGAMMARAMP *);
+    D3D_METHOD(void, GetGammaRamp)(IDirect3DDevice8 *, D3DGAMMARAMP *);
+    D3D_METHOD(HRESULT, CreateTexture)(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, D3DPOOL, IDirect3DTexture8 **);
+    D3D_METHOD(HRESULT, CreateVolumeTexture)(IDirect3DDevice8 *, UINT, UINT, UINT, UINT, DWORD, D3DFORMAT, D3DPOOL, IDirect3DVolumeTexture8 **);
+    D3D_METHOD(HRESULT, CreateCubeTexture)(IDirect3DDevice8 *, UINT, UINT, DWORD, D3DFORMAT, D3DPOOL, IDirect3DCubeTexture8 **);
+    D3D_METHOD(HRESULT, CreateVertexBuffer)(IDirect3DDevice8 *, UINT, DWORD, DWORD, D3DPOOL, IDirect3DVertexBuffer8 **);
+    D3D_METHOD(HRESULT, CreateIndexBuffer)(IDirect3DDevice8 *, UINT, DWORD, D3DFORMAT, D3DPOOL, IDirect3DIndexBuffer8 **);
+    D3D_METHOD(HRESULT, CreateRenderTarget)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, D3DMULTISAMPLE_TYPE, BOOL, IDirect3DSurface8 **);
+    D3D_METHOD(HRESULT, CreateDepthStencilSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, D3DMULTISAMPLE_TYPE, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, CreateImageSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, IDirect3DSurface8 **);
-    D3D_SLOT(28); D3D_SLOT(29); D3D_SLOT(30);
+    D3D_METHOD(HRESULT, CopyRects)(IDirect3DDevice8 *, IDirect3DSurface8 *, const RECT *, UINT, IDirect3DSurface8 *, const POINT *);
+    D3D_METHOD(HRESULT, UpdateTexture)(IDirect3DDevice8 *, IDirect3DTexture8 *, IDirect3DTexture8 *);
+    D3D_METHOD(HRESULT, GetFrontBuffer)(IDirect3DDevice8 *, IDirect3DSurface8 *);
     D3D_METHOD(HRESULT, SetRenderTarget)(IDirect3DDevice8 *, IDirect3DSurface8 *, IDirect3DSurface8 *);
-    D3D_SLOT(32);
+    D3D_METHOD(HRESULT, GetRenderTarget)(IDirect3DDevice8 *, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, GetDepthStencilSurface)(IDirect3DDevice8 *, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, BeginScene)(IDirect3DDevice8 *);
     D3D_METHOD(HRESULT, EndScene)(IDirect3DDevice8 *);
     D3D_METHOD(HRESULT, Clear)(IDirect3DDevice8 *, DWORD, const D3DRECT *, DWORD, D3DCOLOR, float, DWORD);
-    D3D_SLOT(37); D3D_SLOT(38); D3D_SLOT(39);
+    D3D_METHOD(HRESULT, SetTransform)(IDirect3DDevice8 *, D3DTRANSFORMSTATETYPE, const D3DMATRIX *);
+    D3D_METHOD(HRESULT, GetTransform)(IDirect3DDevice8 *, D3DTRANSFORMSTATETYPE, D3DMATRIX *);
+    D3D_METHOD(HRESULT, MultiplyTransform)(IDirect3DDevice8 *, D3DTRANSFORMSTATETYPE, const D3DMATRIX *);
     D3D_METHOD(HRESULT, SetViewport)(IDirect3DDevice8 *, const D3DVIEWPORT8 *);
-    D3D_SLOT(41); D3D_SLOT(42); D3D_SLOT(43); D3D_SLOT(44); D3D_SLOT(45); D3D_SLOT(46); D3D_SLOT(47); D3D_SLOT(48); D3D_SLOT(49);
-    D3D_METHOD(HRESULT, SetRenderState)(IDirect3DDevice8 *, DWORD, DWORD);
-    D3D_METHOD(HRESULT, GetRenderState)(IDirect3DDevice8 *, DWORD, DWORD *);
-    D3D_SLOT(52); D3D_SLOT(53); D3D_SLOT(54); D3D_SLOT(55); D3D_SLOT(56); D3D_SLOT(57); D3D_SLOT(58); D3D_SLOT(59); D3D_SLOT(60);
+    D3D_METHOD(HRESULT, GetViewport)(IDirect3DDevice8 *, D3DVIEWPORT8 *);
+    D3D_METHOD(HRESULT, SetMaterial)(IDirect3DDevice8 *, const D3DMATERIAL8 *);
+    D3D_METHOD(HRESULT, GetMaterial)(IDirect3DDevice8 *, D3DMATERIAL8 *);
+    D3D_METHOD(HRESULT, SetLight)(IDirect3DDevice8 *, DWORD, const D3DLIGHT8 *);
+    D3D_METHOD(HRESULT, GetLight)(IDirect3DDevice8 *, DWORD, D3DLIGHT8 *);
+    D3D_METHOD(HRESULT, LightEnable)(IDirect3DDevice8 *, DWORD, BOOL);
+    D3D_METHOD(HRESULT, GetLightEnable)(IDirect3DDevice8 *, DWORD, BOOL *);
+    D3D_METHOD(HRESULT, SetClipPlane)(IDirect3DDevice8 *, DWORD, const float *);
+    D3D_METHOD(HRESULT, GetClipPlane)(IDirect3DDevice8 *, DWORD, float *);
+    D3D_METHOD(HRESULT, SetRenderState)(IDirect3DDevice8 *, D3DRENDERSTATETYPE, DWORD);
+    D3D_METHOD(HRESULT, GetRenderState)(IDirect3DDevice8 *, D3DRENDERSTATETYPE, DWORD *);
+    D3D_METHOD(HRESULT, BeginStateBlock)(IDirect3DDevice8 *);
+    D3D_METHOD(HRESULT, EndStateBlock)(IDirect3DDevice8 *, DWORD *);
+    D3D_METHOD(HRESULT, ApplyStateBlock)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, CaptureStateBlock)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, DeleteStateBlock)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, CreateStateBlock)(IDirect3DDevice8 *, D3DSTATEBLOCKTYPE, DWORD *);
+    D3D_METHOD(HRESULT, SetClipStatus)(IDirect3DDevice8 *, const D3DCLIPSTATUS8 *);
+    D3D_METHOD(HRESULT, GetClipStatus)(IDirect3DDevice8 *, D3DCLIPSTATUS8 *);
+    D3D_METHOD(HRESULT, GetTexture)(IDirect3DDevice8 *, DWORD, IDirect3DTexture8 **);
     D3D_METHOD(HRESULT, SetTexture)(IDirect3DDevice8 *, DWORD, IDirect3DTexture8 *);
-    D3D_SLOT(62);
-    D3D_METHOD(HRESULT, SetTextureStageState)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);
-    D3D_SLOT(64); D3D_SLOT(65);
+    D3D_METHOD(HRESULT, GetTextureStageState)(IDirect3DDevice8 *, DWORD, D3DTEXTURESTAGESTATETYPE, DWORD *);
+    D3D_METHOD(HRESULT, SetTextureStageState)(IDirect3DDevice8 *, DWORD, D3DTEXTURESTAGESTATETYPE, DWORD);
+    D3D_METHOD(HRESULT, ValidateDevice)(IDirect3DDevice8 *, DWORD *);
+    D3D_METHOD(HRESULT, GetInfo)(IDirect3DDevice8 *, DWORD, void *, DWORD);
     D3D_METHOD(HRESULT, SetPaletteEntries)(IDirect3DDevice8 *, UINT, const PALETTEENTRY *);
-    D3D_SLOT(67);
+    D3D_METHOD(HRESULT, GetPaletteEntries)(IDirect3DDevice8 *, UINT, PALETTEENTRY *);
     D3D_METHOD(HRESULT, SetCurrentTexturePalette)(IDirect3DDevice8 *, UINT);
-    D3D_SLOT(69); D3D_SLOT(70); D3D_SLOT(71); D3D_SLOT(72); D3D_SLOT(73); D3D_SLOT(74); D3D_SLOT(75); D3D_SLOT(76); D3D_SLOT(77);
+    D3D_METHOD(HRESULT, GetCurrentTexturePalette)(IDirect3DDevice8 *, UINT *);
+    D3D_METHOD(HRESULT, DrawPrimitive)(IDirect3DDevice8 *, D3DPRIMITIVETYPE, UINT, UINT);
+    D3D_METHOD(HRESULT, DrawIndexedPrimitive)(IDirect3DDevice8 *, D3DPRIMITIVETYPE, UINT, UINT, UINT, UINT);
+    D3D_METHOD(HRESULT, DrawPrimitiveUP)(IDirect3DDevice8 *, D3DPRIMITIVETYPE, UINT, const void *, UINT);
+    D3D_METHOD(HRESULT, DrawIndexedPrimitiveUP)(IDirect3DDevice8 *, D3DPRIMITIVETYPE, UINT, UINT, UINT, const void *, D3DFORMAT, const void *, UINT);
+    D3D_METHOD(HRESULT, ProcessVertices)(IDirect3DDevice8 *, UINT, UINT, UINT, IDirect3DVertexBuffer8 *, DWORD);
+    D3D_METHOD(HRESULT, CreateVertexShader)(IDirect3DDevice8 *, const DWORD *, const DWORD *, DWORD *, DWORD);
+    D3D_METHOD(HRESULT, SetVertexShader)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, GetVertexShader)(IDirect3DDevice8 *, DWORD *);
     D3D_METHOD(HRESULT, DeleteVertexShader)(IDirect3DDevice8 *, DWORD);
-    D3D_SLOT(79); D3D_SLOT(80); D3D_SLOT(81); D3D_SLOT(82);
+    D3D_METHOD(HRESULT, SetVertexShaderConstant)(IDirect3DDevice8 *, DWORD, const void *, DWORD);
+    D3D_METHOD(HRESULT, GetVertexShaderConstant)(IDirect3DDevice8 *, DWORD, void *, DWORD);
+    D3D_METHOD(HRESULT, GetVertexShaderDeclaration)(IDirect3DDevice8 *, DWORD, void *, DWORD *);
+    D3D_METHOD(HRESULT, GetVertexShaderFunction)(IDirect3DDevice8 *, DWORD, void *, DWORD *);
     D3D_METHOD(HRESULT, SetStreamSource)(IDirect3DDevice8 *, UINT, IDirect3DVertexBuffer8 *, UINT);
+    D3D_METHOD(HRESULT, GetStreamSource)(IDirect3DDevice8 *, UINT, IDirect3DVertexBuffer8 **, UINT *);
+    D3D_METHOD(HRESULT, SetIndices)(IDirect3DDevice8 *, IDirect3DIndexBuffer8 *, UINT);
+    D3D_METHOD(HRESULT, GetIndices)(IDirect3DDevice8 *, IDirect3DIndexBuffer8 **, UINT *);
+    D3D_METHOD(HRESULT, CreatePixelShader)(IDirect3DDevice8 *, const DWORD *, DWORD *);
+    D3D_METHOD(HRESULT, SetPixelShader)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, GetPixelShader)(IDirect3DDevice8 *, DWORD *);
+    D3D_METHOD(HRESULT, DeletePixelShader)(IDirect3DDevice8 *, DWORD);
+    D3D_METHOD(HRESULT, SetPixelShaderConstant)(IDirect3DDevice8 *, DWORD, const void *, DWORD);
+    D3D_METHOD(HRESULT, GetPixelShaderConstant)(IDirect3DDevice8 *, DWORD, void *, DWORD);
+    D3D_METHOD(HRESULT, GetPixelShaderFunction)(IDirect3DDevice8 *, DWORD, void *, DWORD *);
+    D3D_METHOD(HRESULT, DrawRectPatch)(IDirect3DDevice8 *, UINT, const float *, const D3DRECTPATCH_INFO *);
+    D3D_METHOD(HRESULT, DrawTriPatch)(IDirect3DDevice8 *, UINT, const float *, const D3DTRIPATCH_INFO *);
+    D3D_METHOD(HRESULT, DeletePatch)(IDirect3DDevice8 *, UINT);
 };
 struct IDirect3DDevice8 { struct IDirect3DDevice8Vtbl *lpVtbl; };
 
 struct IDirect3DSurface8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3DSurface8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3DSurface8 *);
     D3D_METHOD(ULONG, Release)(IDirect3DSurface8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7);
+    D3D_METHOD(HRESULT, GetDevice)(IDirect3DSurface8 *, IDirect3DDevice8 **);
+    D3D_METHOD(HRESULT, SetPrivateData)(IDirect3DSurface8 *, const void *, const void *, DWORD, DWORD);
+    D3D_METHOD(HRESULT, GetPrivateData)(IDirect3DSurface8 *, const void *, void *, DWORD *);
+    D3D_METHOD(HRESULT, FreePrivateData)(IDirect3DSurface8 *, const void *);
+    D3D_METHOD(HRESULT, GetContainer)(IDirect3DSurface8 *, const void *, void **);
     D3D_METHOD(HRESULT, GetDesc)(IDirect3DSurface8 *, D3DSURFACE_DESC *);
     D3D_METHOD(HRESULT, LockRect)(IDirect3DSurface8 *, D3DLOCKED_RECT *, const RECT *, DWORD);
     D3D_METHOD(HRESULT, UnlockRect)(IDirect3DSurface8 *);
@@ -225,38 +367,66 @@ struct IDirect3DSurface8 { struct IDirect3DSurface8Vtbl *lpVtbl; };
 
 struct IDirect3DTexture8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3DTexture8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3DTexture8 *);
     D3D_METHOD(ULONG, Release)(IDirect3DTexture8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9);
-    D3D_SLOT(10); D3D_SLOT(11); D3D_SLOT(12); D3D_SLOT(13);
+    D3D_METHOD(HRESULT, GetDevice)(IDirect3DTexture8 *, IDirect3DDevice8 **);
+    D3D_METHOD(HRESULT, SetPrivateData)(IDirect3DTexture8 *, const void *, const void *, DWORD, DWORD);
+    D3D_METHOD(HRESULT, GetPrivateData)(IDirect3DTexture8 *, const void *, void *, DWORD *);
+    D3D_METHOD(HRESULT, FreePrivateData)(IDirect3DTexture8 *, const void *);
+    D3D_METHOD(DWORD, SetPriority)(IDirect3DTexture8 *, DWORD);
+    D3D_METHOD(DWORD, GetPriority)(IDirect3DTexture8 *);
+    D3D_METHOD(void, PreLoad)(IDirect3DTexture8 *);
+    D3D_METHOD(D3DRESOURCETYPE, GetType)(IDirect3DTexture8 *);
+    D3D_METHOD(DWORD, SetLOD)(IDirect3DTexture8 *, DWORD);
+    D3D_METHOD(DWORD, GetLOD)(IDirect3DTexture8 *);
+    D3D_METHOD(DWORD, GetLevelCount)(IDirect3DTexture8 *);
     D3D_METHOD(HRESULT, GetLevelDesc)(IDirect3DTexture8 *, UINT, D3DSURFACE_DESC *);
     D3D_METHOD(HRESULT, GetSurfaceLevel)(IDirect3DTexture8 *, UINT, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, LockRect)(IDirect3DTexture8 *, UINT, D3DLOCKED_RECT *, const RECT *, DWORD);
     D3D_METHOD(HRESULT, UnlockRect)(IDirect3DTexture8 *, UINT);
+    D3D_METHOD(HRESULT, AddDirtyRect)(IDirect3DTexture8 *, const RECT *);
 };
 struct IDirect3DTexture8 { struct IDirect3DTexture8Vtbl *lpVtbl; };
 
 struct IDirect3DVertexBuffer8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3DVertexBuffer8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3DVertexBuffer8 *);
     D3D_METHOD(ULONG, Release)(IDirect3DVertexBuffer8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9); D3D_SLOT(10);
+    D3D_METHOD(HRESULT, GetDevice)(IDirect3DVertexBuffer8 *, IDirect3DDevice8 **);
+    D3D_METHOD(HRESULT, SetPrivateData)(IDirect3DVertexBuffer8 *, const void *, const void *, DWORD, DWORD);
+    D3D_METHOD(HRESULT, GetPrivateData)(IDirect3DVertexBuffer8 *, const void *, void *, DWORD *);
+    D3D_METHOD(HRESULT, FreePrivateData)(IDirect3DVertexBuffer8 *, const void *);
+    D3D_METHOD(DWORD, SetPriority)(IDirect3DVertexBuffer8 *, DWORD);
+    D3D_METHOD(DWORD, GetPriority)(IDirect3DVertexBuffer8 *);
+    D3D_METHOD(void, PreLoad)(IDirect3DVertexBuffer8 *);
+    D3D_METHOD(D3DRESOURCETYPE, GetType)(IDirect3DVertexBuffer8 *);
     D3D_METHOD(HRESULT, Lock)(IDirect3DVertexBuffer8 *, UINT, UINT, BYTE **, DWORD);
     D3D_METHOD(HRESULT, Unlock)(IDirect3DVertexBuffer8 *);
+    D3D_METHOD(HRESULT, GetDesc)(IDirect3DVertexBuffer8 *, D3DVERTEXBUFFER_DESC *);
 };
 struct IDirect3DVertexBuffer8 { struct IDirect3DVertexBuffer8Vtbl *lpVtbl; };
 
 struct IDirect3DIndexBuffer8Vtbl
 {
-    D3D_SLOT(0); D3D_SLOT(1);
+    D3D_METHOD(HRESULT, QueryInterface)(IDirect3DIndexBuffer8 *, const void *, void **);
+    D3D_METHOD(ULONG, AddRef)(IDirect3DIndexBuffer8 *);
     D3D_METHOD(ULONG, Release)(IDirect3DIndexBuffer8 *);
-    D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9); D3D_SLOT(10);
+    D3D_METHOD(HRESULT, GetDevice)(IDirect3DIndexBuffer8 *, IDirect3DDevice8 **);
+    D3D_METHOD(HRESULT, SetPrivateData)(IDirect3DIndexBuffer8 *, const void *, const void *, DWORD, DWORD);
+    D3D_METHOD(HRESULT, GetPrivateData)(IDirect3DIndexBuffer8 *, const void *, void *, DWORD *);
+    D3D_METHOD(HRESULT, FreePrivateData)(IDirect3DIndexBuffer8 *, const void *);
+    D3D_METHOD(DWORD, SetPriority)(IDirect3DIndexBuffer8 *, DWORD);
+    D3D_METHOD(DWORD, GetPriority)(IDirect3DIndexBuffer8 *);
+    D3D_METHOD(void, PreLoad)(IDirect3DIndexBuffer8 *);
+    D3D_METHOD(D3DRESOURCETYPE, GetType)(IDirect3DIndexBuffer8 *);
     D3D_METHOD(HRESULT, Lock)(IDirect3DIndexBuffer8 *, UINT, UINT, BYTE **, DWORD);
     D3D_METHOD(HRESULT, Unlock)(IDirect3DIndexBuffer8 *);
+    D3D_METHOD(HRESULT, GetDesc)(IDirect3DIndexBuffer8 *, D3DINDEXBUFFER_DESC *);
 };
 struct IDirect3DIndexBuffer8 { struct IDirect3DIndexBuffer8Vtbl *lpVtbl; };
 
-#undef D3D_SLOT
 #undef D3D_METHOD
 
 HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, const void *, D3DFORMAT, UINT,

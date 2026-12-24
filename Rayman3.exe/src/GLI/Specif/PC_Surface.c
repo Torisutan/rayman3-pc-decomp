@@ -2,6 +2,7 @@
 #include "TEX.H"
 #include "GAM.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/PixFmt.h"
 #include "GLI/Specif/cache.h"
 
 #include "ago.h"
@@ -16,26 +17,6 @@ struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
 void TEX_vSetTextureCyclingMode (struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode );
 void TEX_vSetTextureTilingMode (struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX , BOOL bTilingY );
 
-struct GLD_stPixelFormat
-{
-    ACP_tdxIndex  xFormatNumber;
-    ACP_tdxBool   bAlpha;
-    long          lPixelNbBits;
-    unsigned long ulPixelMask;
-    long          lPixelNbBytes;
-    long          lRedNbBits;
-    long          lRedShift;
-    unsigned long ulRedMask;
-    long          lGreenNbBits;
-    long          lGreenShift;
-    unsigned long ulGreenMask;
-    long          lBlueNbBits;
-    long          lBlueShift;
-    unsigned long ulBlueMask;
-    long          lAlphaNbBits;
-    long          lAlphaShift;
-    unsigned long ulAlphaMask;
-};
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;

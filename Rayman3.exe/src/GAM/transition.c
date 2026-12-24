@@ -32,9 +32,19 @@ __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE
     LST2_M_DynamicAddTail(hFather, hChild);
 }
 
+unsigned char FUN_00447580(void)
+{
+    return g_bDoTransition;
+}
+
 void fn_vSetDoTransition(unsigned char bValue)
 {
     g_bDoTransition = bValue;
+}
+
+unsigned char FUN_004475a0(void)
+{
+    return g_bTransitionIsRunning;
 }
 
 void fn_vStopTransition(void)

@@ -4,6 +4,7 @@
 #include "FIL.h"
 #include "HMU.h"
 #include "FIL/Specif/PC_Pict.h"
+#include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/d3d8.h"
 
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
@@ -15,15 +16,7 @@ extern unsigned char GLI_g_bTrilinear;
 extern unsigned long GLI_g_ulAdapter;
 extern unsigned char DAT_007edd65;
 
-typedef struct GLI_tdstDisplayMode_ {
-    unsigned char bFullScreen;
-    long lWidth;
-    long lHeight;
-    long lBitsPerPixel;
-} GLI_tdstDisplayMode;
-
 float                DAT_007edd80;
-GLI_tdstDisplayMode  GLI_g_stDisplayMode;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
@@ -175,24 +168,4 @@ void FUN_00470db0(void)
         FUN_0046fd60();
         DAT_005e6c50 = 0;
     }
-}
-
-long FUN_0047bae0(void)
-{
-    return GLI_g_stDisplayMode.bFullScreen;
-}
-
-long FUN_0047baf0(void)
-{
-    return GLI_g_stDisplayMode.lWidth;
-}
-
-long FUN_0047bb00(void)
-{
-    return GLI_g_stDisplayMode.lHeight;
-}
-
-long FUN_0047bb10(void)
-{
-    return GLI_g_stDisplayMode.lBitsPerPixel;
 }

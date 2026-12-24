@@ -4,31 +4,12 @@
 #include "ENG.h"
 #include <stddef.h>
 #include "GLD.h"
+#include "GLI/PixFmt.h"
 
 struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
 extern struct tdstGliCaps_ GLI_g_stCaps;
 
 #define GLI_PC_C_lMaxDefinedPixelFormat 16
-struct GLD_stPixelFormat
-{
-    ACP_tdxIndex  xFormatNumber;
-    ACP_tdxBool   bAlpha;
-    long          lPixelNbBits;
-    unsigned long ulPixelMask;
-    long          lPixelNbBytes;
-    long          lRedNbBits;
-    long          lRedShift;
-    unsigned long ulRedMask;
-    long          lGreenNbBits;
-    long          lGreenShift;
-    unsigned long ulGreenMask;
-    long          lBlueNbBits;
-    long          lBlueShift;
-    unsigned long ulBlueMask;
-    long          lAlphaNbBits;
-    long          lAlphaShift;
-    unsigned long ulAlphaMask;
-};
 static struct GLD_stPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedPixelFormat] = {
 
     { 0x0, 0, 0x00, 0x00000000, 0, 0, 0x0, 0x00, 0, 0, 0x000, 0, 0x00, 0x0000, 0, 0x0, 0x00000000 },

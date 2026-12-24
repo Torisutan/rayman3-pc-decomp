@@ -797,10 +797,22 @@
   "len": 22,
   "status": "EXACT"
  },
+ "00447580": {
+  "name": "FUN_00447580",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
+  "status": "EXACT"
+ },
  "00447590": {
   "name": "fn_vSetDoTransition",
   "src": "Rayman3.exe/src/GAM/transition.c",
   "len": 10,
+  "status": "EXACT"
+ },
+ "004475a0": {
+  "name": "FUN_004475a0",
+  "src": "Rayman3.exe/src/GAM/transition.c",
+  "len": 6,
   "status": "EXACT"
  },
  "004475b0": {
@@ -5207,6 +5219,12 @@
   "len": 11,
   "status": "EXACT"
  },
+ "004725a0": {
+  "name": "FUN_004725a0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 145,
+  "status": "EXACT"
+ },
  "00472640": {
   "name": "FUN_00472640",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -5223,6 +5241,12 @@
   "name": "FUN_00473090",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
   "len": 215,
+  "status": "EXACT"
+ },
+ "00473170": {
+  "name": "FUN_00473170",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 307,
   "status": "EXACT"
  },
  "004787a0": {
@@ -5255,6 +5279,12 @@
   "len": 102,
   "status": "EXACT"
  },
+ "0047a6e0": {
+  "name": "FUN_0047a6e0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 232,
+  "status": "EXACT"
+ },
  "0047b550": {
   "name": "FUN_0047b550",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -5262,27 +5292,63 @@
   "status": "EXACT"
  },
  "0047bae0": {
-  "name": "FUN_0047bae0",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "name": "GLI_fn_lIsFullScreenMode",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
   "len": 11,
   "status": "EXACT"
  },
  "0047baf0": {
-  "name": "FUN_0047baf0",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "name": "GLI_fn_lDisplayModeWidth",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
   "len": 6,
   "status": "EXACT"
  },
  "0047bb00": {
-  "name": "FUN_0047bb00",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "name": "GLI_fn_lDisplayModeHeight",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
   "len": 6,
   "status": "EXACT"
  },
  "0047bb10": {
-  "name": "FUN_0047bb10",
-  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "name": "GLI_fn_lDisplayModeBPP",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
   "len": 6,
+  "status": "EXACT"
+ },
+ "0047bb20": {
+  "name": "GLI_fn_vDoCompleteFadeOut",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 435,
+  "status": "EXACT"
+ },
+ "0047bce0": {
+  "name": "FUN_0047bce0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "0047bd00": {
+  "name": "FUN_0047bd00",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 314,
+  "status": "EXACT"
+ },
+ "0047be40": {
+  "name": "GLI_fn_vDoCompleteFadeIn",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 401,
+  "status": "EXACT"
+ },
+ "0047bfe0": {
+  "name": "GLI_fn_vInitInstantFadeIn",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 20,
+  "status": "EXACT"
+ },
+ "0047c000": {
+  "name": "FUN_0047c000",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DisplayMode.c",
+  "len": 194,
   "status": "EXACT"
  },
  "0047c150": {
@@ -5627,6 +5693,12 @@
   "len": 72,
   "status": "EXACT"
  },
+ "00486270": {
+  "name": "FUN_00486270",
+  "src": "Rayman3.exe/src/GLI/Material.c",
+  "len": 133,
+  "status": "EXACT"
+ },
  "00486300": {
   "name": "FUN_00486300",
   "src": "Rayman3.exe/src/GLI/Material.c",
@@ -5813,6 +5885,18 @@
   "len": 92,
   "status": "EXACT"
  },
+ "0048ca60": {
+  "name": "FUN_0048ca60",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 49,
+  "status": "EXACT"
+ },
+ "0048caa0": {
+  "name": "FUN_0048caa0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 185,
+  "status": "EXACT"
+ },
  "004912a0": {
   "name": "GLD_vSetDefinedPixelFormat",
   "src": "Rayman3.exe/src/GLI/PixFmt.c",
@@ -5997,6 +6081,48 @@
   "name": "FUN_00496b90",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Surface.c",
   "len": 82,
+  "status": "EXACT"
+ },
+ "00496bf0": {
+  "name": "FUN_00496bf0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "00496c10": {
+  "name": "FUN_00496c10",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 113,
+  "status": "EXACT"
+ },
+ "00496c90": {
+  "name": "FUN_00496c90",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "00496cb0": {
+  "name": "FUN_00496cb0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 158,
+  "status": "EXACT"
+ },
+ "00496d50": {
+  "name": "FUN_00496d50",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 386,
+  "status": "EXACT"
+ },
+ "00496ee0": {
+  "name": "FUN_00496ee0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 66,
+  "status": "EXACT"
+ },
+ "00496f30": {
+  "name": "FUN_00496f30",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Stencil.c",
+  "len": 198,
   "status": "EXACT"
  },
  "004975e0": {

@@ -219,6 +219,31 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
 	}
 }
 
+long __cdecl FUN_00486270(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture)
+{
+	long i;
+
+	if (_lIndex >= 0 && _lIndex < 4)
+	{
+		if (_lIndex + 1 > (long)_hVisualMat->ulNbTextureStages)
+		{
+			_hVisualMat->ulNbTextureStages = _lIndex + 1;
+			_hVisualMat->a_stMultiMaterial[_lIndex].c_Flags = 0;
+			for (i = 0; i < _lIndex; i++)
+				_hVisualMat->a_stMultiMaterial[i].c_Flags |= 0x40;
+		}
+		else if (_lIndex + 1 == (long)_hVisualMat->ulNbTextureStages && _p_stTexture == NULL)
+		{
+			_hVisualMat->ulNbTextureStages--;
+			if (_lIndex > 0)
+				_hVisualMat->a_stMultiMaterial[_lIndex - 1].c_Flags &= ~0x40;
+		}
+		_hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture = _p_stTexture;
+		return 1;
+	}
+	return 0;
+}
+
 struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
