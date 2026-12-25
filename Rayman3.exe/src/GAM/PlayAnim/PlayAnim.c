@@ -79,18 +79,13 @@ static struct HIE_tdstSuperObject_* PLA_g_d_stSupObjHeap;
       (_VDst)->xY = MTH3D_M_xDotRow((_M)->stCol_0.xY, (_VSrc)->xX, (_M)->stCol_1.xY, (_VSrc)->xY, (_M)->stCol_2.xY, (_VSrc)->xZ); \
       (_VDst)->xZ = MTH3D_M_xDotRow((_M)->stCol_0.xZ, (_VSrc)->xX, (_M)->stCol_1.xZ, (_VSrc)->xY, (_M)->stCol_2.xZ, (_VSrc)->xZ); }
 
-#define MTH3D_M_vCopyMatrix(_MDst, _MSrc) \
-    { MTH3D_M_vCopyVector(&(_MDst)->stCol_0, &(_MSrc)->stCol_0); \
-      MTH3D_M_vCopyVector(&(_MDst)->stCol_1, &(_MSrc)->stCol_1); \
-      MTH3D_M_vCopyVector(&(_MDst)->stCol_2, &(_MSrc)->stCol_2); }
-
-#define MTH3D_M_vMulMatrixMatrix(_MDst, _MA, _MB) \
-    { MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_0, _MA, &(_MB)->stCol_0); \
-      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_1, _MA, &(_MB)->stCol_1); \
-      MTH3D_M_vMulMatrixVectorWithoutBuffer(&Mtemp.stCol_2, _MA, &(_MB)->stCol_2); \
-      MTH3D_M_vCopyMatrix(_MDst, &Mtemp); }
-
 struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
+
+#define PLA_M_hGetChannelMatrix(_uwChannel) \
+    (gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject ? gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject->hGlobalMatrix : gh_st3dData->hArrayOfChannels[_uwChannel].hSupObject->hGlobalMatrix)
+void FUN_0058ab20(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotation, struct MTH3D_tdstVector_* _p_stTranslation);
+
+static struct stDeformationMatricesInfo_ DAT_005d2ce0[256];
 
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement);
 void PLA_fn_vCreateAndInitHeaps(void);
@@ -734,6 +729,196 @@ unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject)
     return 0;
 }
 
+__inline MTH_tdxReal MTH3D_M_xSqrVector(struct MTH3D_tdstVector_* VectA)
+{
+    MTH_tdxReal xX, xY, xZ;
+
+    xX = VectA->xX;
+    xY = VectA->xY;
+    xZ = VectA->xZ;
+    return MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
+}
+
+void FUN_00457c60(struct GEO_tdstGeometricObject_* p_stGeoObj, char* a_cModifiedPoint)
+{
+    char a_cComputedNormal[5000];
+    struct MTH3D_tdstVector_* p_stNormal;
+    struct MTH3D_tdstVector_* p_stEndNormal;
+    struct MTH3D_tdstVector_* d_stNormals = p_stGeoObj->d_stListOfPointsNormals;
+    struct GEO_tdstElementIndexedTriangles_* p_stElement;
+    struct GEO_tdstTripledIndex_* p_stFace;
+    struct GEO_tdstTripledIndex_* p_stEndFace;
+    struct MTH3D_tdstVector_ stNormal;
+    short xElement;
+    int i;
+    int a, b, c;
+
+    if (p_stGeoObj->xNbPoints == 0)
+        return;
+
+    memset(a_cComputedNormal, 0, p_stGeoObj->xNbPoints);
+
+    for (xElement = 0; xElement < p_stGeoObj->xNbElements; xElement++)
+    {
+        if (p_stGeoObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            p_stElement = (struct GEO_tdstElementIndexedTriangles_*)p_stGeoObj->d_stListOfElements[xElement];
+            p_stFace = p_stElement->d_stListOfFacesTripled;
+            p_stEndFace = p_stFace + p_stElement->xNbFaces;
+            for (; p_stFace < p_stEndFace; p_stFace++)
+            {
+                if (a_cModifiedPoint[p_stFace->a3_xIndex[0]] || a_cModifiedPoint[p_stFace->a3_xIndex[1]] || a_cModifiedPoint[p_stFace->a3_xIndex[2]])
+                {
+                    if (!a_cComputedNormal[p_stFace->a3_xIndex[0]])
+                    {
+                        MTH3D_M_vFillVector(&d_stNormals[p_stFace->a3_xIndex[0]], MTH_C_ZERO);
+                        a_cComputedNormal[p_stFace->a3_xIndex[0]] = 1;
+                    }
+                    if (!a_cComputedNormal[p_stFace->a3_xIndex[1]])
+                    {
+                        MTH3D_M_vFillVector(&d_stNormals[p_stFace->a3_xIndex[1]], MTH_C_ZERO);
+                        a_cComputedNormal[p_stFace->a3_xIndex[1]] = 1;
+                    }
+                    if (!a_cComputedNormal[p_stFace->a3_xIndex[2]])
+                    {
+                        MTH3D_M_vFillVector(&d_stNormals[p_stFace->a3_xIndex[2]], MTH_C_ZERO);
+                        a_cComputedNormal[p_stFace->a3_xIndex[2]] = 1;
+                    }
+                }
+            }
+        }
+    }
+
+    for (xElement = 0; xElement < p_stGeoObj->xNbElements; xElement++)
+    {
+        if (p_stGeoObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            p_stElement = (struct GEO_tdstElementIndexedTriangles_*)p_stGeoObj->d_stListOfElements[xElement];
+            p_stFace = p_stElement->d_stListOfFacesTripled;
+            p_stEndFace = p_stFace + p_stElement->xNbFaces;
+            for (; p_stFace < p_stEndFace; p_stFace++)
+            {
+                a = p_stFace->a3_xIndex[0];
+                b = p_stFace->a3_xIndex[1];
+                c = p_stFace->a3_xIndex[2];
+                if (a_cModifiedPoint[a] || a_cModifiedPoint[b] || a_cModifiedPoint[c])
+                {
+                    GEO_xComputeNormalWeightedBySurf(&stNormal, &p_stGeoObj->d_stListOfPoints[a], &p_stGeoObj->d_stListOfPoints[b], &p_stGeoObj->d_stListOfPoints[c]);
+                    if (!MTH3D_M_bIsNullVector(&stNormal))
+                    {
+                        MTH3D_M_vAddVector(&d_stNormals[a], &d_stNormals[a], &stNormal);
+                        MTH3D_M_vAddVector(&d_stNormals[b], &d_stNormals[b], &stNormal);
+                        MTH3D_M_vAddVector(&d_stNormals[c], &d_stNormals[c], &stNormal);
+                    }
+                }
+            }
+        }
+    }
+
+    p_stNormal = p_stGeoObj->d_stListOfPointsNormals;
+    p_stEndNormal = p_stNormal + p_stGeoObj->xNbPoints;
+    for (i = 0; p_stNormal < p_stEndNormal; p_stNormal++, i++)
+    {
+        if (a_cComputedNormal[i])
+        {
+            if (MTH3D_M_bIsNullVector(p_stNormal))
+            {
+                p_stNormal->xX = MTH_C_ZERO;
+                p_stNormal->xY = MTH_C_ZERO;
+                p_stNormal->xZ = MTH_C_ONE;
+            }
+            else
+            {
+                MTH3D_M_vQuickNormalizeVector(p_stNormal, p_stNormal);
+            }
+        }
+    }
+}
+
+void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned short uwChannel, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo, int bWithShadow)
+{
+    char a_cModifiedPoint[5000];
+    struct MAT_tdstTransformation_ stInvMatrix;
+    struct MAT_tdstTransformation_ stNeutralMatrix;
+    struct MTH3D_tdstVector_ stSum;
+    struct MTH3D_tdstVector_ stPoint;
+    struct MTH3D_tdstVector_* p_stTemp = &stPoint;
+    struct MTH3D_tdstVector_* p_stSum = &stSum;
+    unsigned int ulMatrix;
+    struct MTH3D_tdstVector_* p_stPoint;
+    struct GEO_tdstDeformationVertex_* p_stVertex;
+    struct GEO_tdstDeformationInfluence_* p_stInfluence;
+    unsigned int i, j;
+    unsigned int ulLink;
+    int lRemainingInfluence;
+    MTH_tdxReal xInfluence;
+
+    memset(a_cModifiedPoint, 0, p_stGeoObj->xNbPoints);
+
+    MAT_fn_vFastInvert(&stInvMatrix, PLA_M_hGetChannelMatrix(uwChannel));
+
+    ulLink = 0;
+    for (i = 0; i < p_stDeformationSetInfo->ucNumberOfLinks; i++)
+    {
+        MAT_fn_vSetIdentity(&DAT_005d2ce0[i].stMatrix);
+        if (p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 < i)
+        {
+            DAT_005d2ce0[i].bUsed = 0;
+        }
+        else if (p_stDeformation->d_stDeformationLinks[ulLink].wBorder1 != i)
+        {
+            DAT_005d2ce0[i].bUsed = 0;
+        }
+        else
+        {
+            MAT_fn_vCompose(&DAT_005d2ce0[i].stMatrixForNormals, &stInvMatrix, PLA_M_hGetChannelMatrix(p_stDeformation->d_stDeformationLinks[ulLink].wChannel2));
+            if (p_stDeformationSetInfo->p_stBorderTable[i].uwNumberOfVertices > 0)
+                MAT_fn_vFastInvert(&DAT_005d2ce0[i].stMatrixForNormalsInverted, &DAT_005d2ce0[i].stMatrixForNormals);
+            FUN_0058ab20(&stNeutralMatrix, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralOrientation, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralPosition);
+            MAT_fn_vCompose(&DAT_005d2ce0[i].stMatrix, &DAT_005d2ce0[i].stMatrixForNormals, &stNeutralMatrix);
+            DAT_005d2ce0[i].bUsed = 1;
+            ulLink++;
+        }
+    }
+
+    for (i = 0; i < (unsigned int)p_stDeformationSetInfo->xNumberOfDeformationVertex; i++)
+    {
+        p_stVertex = &p_stDeformationSetInfo->p_stDeformationVertexTable[i];
+        if ((unsigned int)p_stVertex->xVertexIndex >= ulNbVertices)
+            break;
+        a_cModifiedPoint[p_stVertex->xVertexIndex] = 1;
+        p_stPoint = &p_stGeoObj->d_stListOfPoints[p_stVertex->xVertexIndex];
+        if (p_stVertex->ucNumberOfInfluences == 1 && p_stVertex->p_stInfluenceTable->uwInfluence == 0xFFFF)
+        {
+            ulMatrix = p_stVertex->p_stInfluenceTable->ucLinkNumber - 1;
+            if (DAT_005d2ce0[ulMatrix].bUsed)
+                MAT_fn_vApplyOnVertex(p_stPoint, &DAT_005d2ce0[ulMatrix].stMatrix, p_stPoint);
+        }
+        else
+        {
+            MTH3D_M_vFillVector(p_stSum, MTH_C_ZERO);
+            lRemainingInfluence = 0xFFFF;
+            for (j = 0; j < p_stVertex->ucNumberOfInfluences; j++)
+            {
+                p_stInfluence = &p_stVertex->p_stInfluenceTable[j];
+                ulMatrix = p_stInfluence->ucLinkNumber - 1;
+                if (DAT_005d2ce0[ulMatrix].bUsed)
+                {
+                    lRemainingInfluence -= p_stInfluence->uwInfluence;
+                    MAT_fn_vApplyOnVertex(&stPoint, &DAT_005d2ce0[ulMatrix].stMatrix, p_stPoint);
+                    xInfluence = MTH_M_xLongToReal(p_stInfluence->uwInfluence) / 65535.0f;
+                    MTH3D_M_vMulAddVector(p_stSum, xInfluence, p_stTemp, p_stSum);
+                }
+            }
+            xInfluence = MTH_M_xLongToReal(lRemainingInfluence) / 65535.0f;
+            MTH3D_M_vMulAddVector(p_stPoint, xInfluence, p_stPoint, p_stSum);
+        }
+    }
+
+    if (bWithShadow)
+        FUN_00457c60(p_stGeoObj, a_cModifiedPoint);
+}
+
 void FUN_00458090(struct stSwapInfo_* p_stSwapInfo, struct PO_tdstPhysicalObject_** pp_stPhysicalObject, struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     p_stSwapInfo->pp_stPhysicalObject = pp_stPhysicalObject;
@@ -943,4 +1128,262 @@ void ANI_fn_vFreeze(struct HIE_tdstSuperObject_* hSuperObjPerso)
     if (h_Current3dData->ucFrameRate != 0) {
         fn_v3dDataSetFrameRate(h_Current3dData, 0);
     }
+}
+
+__inline float fn_x3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->xCurrentFrame);
+}
+
+void PLA_fn_vComputeNextFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
+{
+    struct tdst3dData_* h_Current3dData;
+    struct tdstAnim3d_* p_stCurrentAnim;
+    float xNextFrameNumber;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    {
+
+        struct tdstState_* h_CurrentState = h_Current3dData->h_CurrentState;
+
+        if (!h_CurrentState)
+            return;
+        p_stCurrentAnim = h_CurrentState->p_stAnim;
+        if (!p_stCurrentAnim)
+            return;
+
+        h_Current3dData->xLastFrame = fn_x3dDataGetCurrentFrame(h_Current3dData);
+
+        if (g_bAnimConstantSpeed)
+            xNextFrameNumber = h_Current3dData->xCurrentFrame + 1.0f;
+        else
+            xNextFrameNumber = (float)(h_Current3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime)) / 1000.0f;
+
+        if (xNextFrameNumber >= (float)p_stCurrentAnim->uwNumberOfFrames)
+        {
+            if (!h_Current3dData->ucFlagEndOfAnim)
+            {
+                h_Current3dData->ulTimeDelay = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (float)h_Current3dData->ulStartTime - 1000.0f * (float)p_stCurrentAnim->uwNumberOfFrames / (float)h_Current3dData->ucFrameRate);
+                xNextFrameNumber = (float)p_stCurrentAnim->uwNumberOfFrames;
+            }
+            else
+            {
+                h_Current3dData->ulTimeDelay = 0;
+                h_Current3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+                xNextFrameNumber = 0.0f;
+            }
+        }
+        else
+        {
+            h_Current3dData->ulTimeDelay = 0;
+        }
+
+        if (p_stCurrentAnim->uwNumberOfFrames == 1 && !h_Current3dData->bStateJustModified && fn_hGetNextStateInState(h_CurrentState) == h_CurrentState)
+        {
+            h_Current3dData->bSkipCurrentFrame = 1;
+            h_Current3dData->xCurrentFrame = 0.0f;
+        }
+        else
+        {
+            h_Current3dData->xCurrentFrame = xNextFrameNumber;
+        }
+
+        h_Current3dData->ucFlagEndOfAnim = (unsigned char)(xNextFrameNumber >= (float)p_stCurrentAnim->uwNumberOfFrames);
+
+        if (!h_Current3dData->ucRepeatAnimation && (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames && !fn_hGetNextStateInState(h_CurrentState))
+            h_Current3dData->ucFlagEndState = 1;
+
+        h_Current3dData->bStateJustModified = 0;
+        h_Current3dData->ulTimePreviousFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    }
+}
+
+void PLA_fn_vDesInitAllChildOfCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstEngineObject_* p_stObject)
+{
+    struct tdst3dData_* h_Current3dData;
+    struct tdstAChannel_* p_stChannel;
+    struct tdstAnim3d_* p_stCurrentAnim = NULL;
+    struct tdstAChannel_* hArray;
+
+    if (p_stObject == NULL)
+        return;
+
+    h_Current3dData = p_stObject->h_3dData;
+
+    if (fn_h3dDataGetCurrentState(h_Current3dData))
+        p_stCurrentAnim = fn_h3dDataGetCurrentState(h_Current3dData)->p_stAnim;
+
+    p_stChannel = h_Current3dData->hFirstActiveChannel;
+    hArray = h_Current3dData->hArrayOfChannels;
+    if (hArray)
+    {
+        while (p_stChannel)
+        {
+
+            if (p_stSuperObject && p_stCurrentAnim && p_stCurrentAnim->d_stMorphDataArray)
+                MOR_fn_xStopMorph(p_stSuperObject, (short)(p_stChannel - hArray));
+
+
+            if (p_stChannel->hZoomSupObject)
+            {
+                LST2_M_DynamicIsolate(p_stChannel->hZoomSupObject);
+                PLA_fn_vReleaseSuperObjectInHeap(p_stChannel->hZoomSupObject);
+                p_stChannel->hZoomSupObject = NULL;
+            }
+
+            if (p_stChannel->hSupObject)
+            {
+                LST2_M_DynamicIsolate(p_stChannel->hSupObject);
+                PLA_fn_vReleaseSuperObjectInHeap(p_stChannel->hSupObject);
+                p_stChannel->hSupObject = NULL;
+            }
+            p_stChannel = p_stChannel->p_stNextActiveChannel;
+        }
+    }
+    h_Current3dData->bSkipCurrentFrame = FALSE;
+
+    if (p_stSuperObject)
+        fn_vDesInitAllEvents(p_stSuperObject, NULL, TRUE);
+
+
+    fn_vFreeCSOList(&hArray);
+    h_Current3dData->hArrayOfChannels = NULL;
+    h_Current3dData->hFirstActiveChannel = NULL;
+
+    fn_vFreeArrayOfElts3d(h_Current3dData);
+
+    h_Current3dData->stFrame3d.p_stAnim = NULL;
+    if (h_Current3dData->stFrame3d.p_stAngularSpeedMatrix)
+    {
+        HMU_fn_vFree((void**)&h_Current3dData->stFrame3d.p_stAngularSpeedMatrix, 1);
+        h_Current3dData->stFrame3d.p_stAngularSpeedMatrix = NULL;
+    }
+    h_Current3dData->p_stCurrentHieCouples = NULL;
+    h_Current3dData->wCurrentHieNbCouples = 0;
+    h_Current3dData->ucFlagModifState = TRUE;
+    h_Current3dData->bSkipCurrentFrame = FALSE;
+    if (p_stSuperObject)
+        fn_vRemoveAllSubAnimations(p_stSuperObject);
+}
+
+struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObject_* p_stSuperObject, float xLastFrame)
+{
+    int i;
+    struct tdst3dData_* h_Current3dData;
+    struct tdstAnim3d_* p_stCurrentAnim;
+    short wLastFrame;
+    int iFramePassed;
+    static struct MTH3D_tdstVector_ stSpeedVector;
+    struct MTH3D_tdstVector_* p_stVector;
+    float xRatio;
+    float xInvFramePassed;
+
+    wLastFrame = (short)xLastFrame;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+
+    p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+
+    if (p_stCurrentAnim != NULL)
+    {
+        if (h_Current3dData->bDiscreetSpeed)
+        {
+            MTH3D_M_vFillVector(&stSpeedVector, MTH_C_ZERO);
+
+            for (i = wLastFrame + 2; i <= fn_uw3dDataGetCurrentFrame(h_Current3dData); i++)
+            {
+                p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)i);
+                if (p_stVector != NULL)
+                {
+                    MTH3D_M_vAddVector(&stSpeedVector, &stSpeedVector, p_stVector);
+                }
+            }
+
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)(wLastFrame + 1));
+            xRatio = 1.0 - (xLastFrame - (float)wLastFrame);
+            if (p_stVector != NULL && xRatio > 0.0)
+            {
+                struct MTH3D_tdstVector_ stCopy;
+                MTH3D_M_vCopyVector(&stCopy, p_stVector);
+                MTH3D_M_vMulScalarVector(&stCopy, xRatio, &stCopy);
+                MTH3D_M_vAddVector(&stSpeedVector, &stSpeedVector, &stCopy);
+            }
+
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)(fn_uw3dDataGetCurrentFrame(h_Current3dData) + 1));
+            xRatio = fn_x3dDataGetCurrentFrame(h_Current3dData) - (float)fn_uw3dDataGetCurrentFrame(h_Current3dData);
+            if (p_stVector != NULL && xRatio > 0.0)
+            {
+                struct MTH3D_tdstVector_ stCopy;
+                MTH3D_M_vCopyVector(&stCopy, p_stVector);
+                MTH3D_M_vMulScalarVector(&stCopy, xRatio, &stCopy);
+                MTH3D_M_vAddVector(&stSpeedVector, &stSpeedVector, &stCopy);
+            }
+
+            xInvFramePassed = 1.0f / ((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 1000.0f);
+            MTH3D_M_vMulScalarVector(&stSpeedVector, xInvFramePassed, &stSpeedVector);
+        }
+        else
+        {
+            iFramePassed = 1;
+            p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, fn_uw3dDataGetCurrentFrame(h_Current3dData));
+            if (p_stVector != NULL)
+            {
+                MTH3D_M_vCopyVector(&stSpeedVector, p_stVector);
+            }
+            else
+            {
+                MTH3D_M_vFillVector(&stSpeedVector, MTH_C_ZERO);
+            }
+
+            for (i = wLastFrame + 1; i < fn_uw3dDataGetCurrentFrame(h_Current3dData); i++, iFramePassed++)
+            {
+                p_stVector = fn_p_stGetLinearSpeedVector(p_stCurrentAnim, (unsigned short)i);
+                if (p_stVector != NULL)
+                {
+                    MTH3D_M_vAddVector(&stSpeedVector, &stSpeedVector, p_stVector);
+                }
+            }
+
+            xInvFramePassed = 1.0f / (float)iFramePassed;
+            MTH3D_M_vMulScalarVector(&stSpeedVector, xInvFramePassed, &stSpeedVector);
+
+            MTH3D_M_vMulScalarVector(&stSpeedVector, (float)h_Current3dData->ucFrameRate, &stSpeedVector);
+        }
+        return &stSpeedVector;
+    }
+
+    return NULL;
+}
+
+struct MTH3D_tdstMatrix_* PLA_fn_stGetAngularSpeedMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, float xLastFrame)
+{
+    static struct MTH3D_tdstMatrix_ stSpeedMatrix;
+    struct tdst3dData_* h_Current3dData;
+    struct tdstAnim3d_* p_stCurrentAnim;
+    int i;
+    unsigned char bSpeedMatrix;
+    unsigned short uwLastFrame;
+    struct MTH3D_tdstMatrix_ stMatrix;
+
+    bSpeedMatrix = 0;
+    uwLastFrame = (unsigned short)xLastFrame;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+
+    p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+
+    if (p_stCurrentAnim != NULL && uwLastFrame != 0xFFFF)
+    {
+        MTH3D_M_vSetIdentityMatrix(&stSpeedMatrix);
+        for (i = uwLastFrame + 1; i <= fn_uw3dDataGetCurrentFrame(h_Current3dData); i++)
+        {
+            if (fn_p_stGetAngularSpeedMatrix(p_stCurrentAnim, (unsigned short)i, &stMatrix))
+            {
+                MTH3D_M_vMulMatrixMatrix(&stSpeedMatrix, &stSpeedMatrix, &stMatrix);
+                bSpeedMatrix = 1;
+            }
+        }
+    }
+
+    return bSpeedMatrix ? &stSpeedMatrix : NULL;
 }

@@ -47,9 +47,14 @@
         _result = _mthAX * _mthBY - _mthAY * _mthBX; \
     } while (0)
 
-int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
+__inline MTH_tdxReal MTH3D_M_xSqrVector(struct MTH3D_tdstVector_* VectA)
 {
-    return pPerso != 0;
+    MTH_tdxReal xX, xY, xZ;
+
+    xX = VectA->xX;
+    xY = VectA->xY;
+    xZ = VectA->xZ;
+    return MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
 }
 
 void fn_GetPersoSighting(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
@@ -107,6 +112,35 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
     return (p_stDynamReport->m_ulCurrSurfaceState & 1) == 1;
 }
 
+float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
+{
+    struct MTH3D_tdstVector_ vUtemp;
+    struct MTH3D_tdstVector_ vUtemp2;
+    float xAngle;
+    float xCos;
+
+    vUtemp.xX = stVectorU->xX;
+    vUtemp.xY = stVectorU->xY;
+    vUtemp2.xX = stVectorV->xX;
+    vUtemp2.xY = stVectorV->xY;
+    vUtemp.xZ = vUtemp2.xZ = 0.0f;
+    if (MTH3D_M_bIsNullVector(&vUtemp) || MTH3D_M_bIsNullVector(&vUtemp2))
+        return 0.0f;
+
+    MTH3D_M_vQuickNormalizeVector(&vUtemp, &vUtemp);
+    MTH3D_M_vQuickNormalizeVector(&vUtemp2, &vUtemp2);
+
+    xCos = MTH3D_M_xDotProductVector(&vUtemp2, &vUtemp);
+    if (xCos > 1.0f)
+        xCos = 1.0f;
+    else if (xCos < -1.0f)
+        xCos = -1.0f;
+    xAngle = MTH_M_xACos(xCos);
+    if (MTH_M_bLessZero(vUtemp.xX * vUtemp2.xY - vUtemp.xY * vUtemp2.xX))
+        xAngle = MTH_M_xNeg(xAngle);
+    return xAngle;
+}
+
 void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
@@ -116,4 +150,9 @@ void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdst
     g_hSuperObjectHit = 0;
     g_hColMatHit = 0;
     fn_vComputeCollideResult(hSender);
+}
+
+int fn_bIsValidObject(struct HIE_tdstSuperObject_* pPerso)
+{
+    return pPerso != 0;
 }

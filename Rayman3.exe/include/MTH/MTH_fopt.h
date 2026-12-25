@@ -51,6 +51,33 @@ __inline float MTH_fn_fInverseOpt(float f)
     return (res_inv);
 }
 
+extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
+
+#define MTH_M_xInvSqrtLow( A )          \
+ ( MTH_fn_fInvSquareRootOpt( A ) )
+#define MTH_M_xQuickInvSqrt MTH_M_xInvSqrtLow
+
+__inline float MTH_fn_fInvSquareRootOpt(float f)
+{
+    float res_invsqrt;
+
+    _asm
+    {
+        mov  ecx,f
+        mov  eax,f
+        and  ecx,0x7F800000
+        mov  ebx,0xBD800000
+        and  eax,0x00FFE000
+        sub  ebx,ecx
+        shr  ebx,1
+        shr  eax,11
+        and  ebx,0x7F800000
+        add  ebx,dword ptr[MTH_g_a2048_fInvSquareRootTable + eax]
+        mov  dword ptr[res_invsqrt],ebx
+    }
+    return (res_invsqrt);
+}
+
 #define MTH_M_xDivOpt MTH_M_xDivLow
 
 #endif

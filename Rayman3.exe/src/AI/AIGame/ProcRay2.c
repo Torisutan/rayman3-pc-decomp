@@ -875,6 +875,107 @@ struct tdstNodeInterpret_* fn_p_stSaveSinusEffectContext(struct HIE_tdstSuperObj
     return p_stTree;
 }
 
+void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, struct MAT_tdstTransformation_* hRotationMatrix)
+{
+    float xCos;
+    float xSin;
+    struct MTH3D_tdstVector_ stV1;
+    struct MTH3D_tdstVector_ stV2;
+    struct MTH3D_tdstVector_ stV3;
+    float a;
+    float b;
+    float c;
+    struct MTH3D_tdstVector_ stAxis2;
+    struct MTH3D_tdstVector_ stAxis3;
+    struct MAT_tdstTransformation_ stLocalToAxisMatrix;
+    struct MAT_tdstTransformation_ stAxisToLocalMatrix;
+    struct MAT_tdstTransformation_ stAxisRotationMatrix;
+
+    xCos = MTH_M_xCos(xRelativeAngle);
+    xSin = MTH_M_xSin(xRelativeAngle);
+    switch (iProcId)
+    {
+    case eProc_RotateSPOAroundX:
+    case eProc_RotateSPOAroundXType1:
+    case eProc_RotateSPOAroundXType2:
+    case eProc_RotateSPOAroundXType3:
+    case eProc_RotateSPOAroundXType4:
+        MTH3D_M_vSetVectorElements(&stV1, MTH_C_ONE, MTH_C_ZERO, MTH_C_ZERO);
+        MTH3D_M_vSetVectorElements(&stV2, MTH_C_ZERO, xCos, xSin);
+        MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_M_xNeg(xSin), xCos);
+        MAT_fn_vSetIdentity(hRotationMatrix);
+        MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
+        break;
+    case eProc_RotateSPOAroundY:
+    case eProc_RotateSPOAroundYType1:
+    case eProc_RotateSPOAroundYType2:
+    case eProc_RotateSPOAroundYType3:
+    case eProc_RotateSPOAroundYType4:
+        MTH3D_M_vSetVectorElements(&stV1, xCos, MTH_C_ZERO, MTH_M_xNeg(xSin));
+        MTH3D_M_vSetVectorElements(&stV2, MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO);
+        MTH3D_M_vSetVectorElements(&stV3, xSin, MTH_C_ZERO, xCos);
+        MAT_fn_vSetIdentity(hRotationMatrix);
+        MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
+        break;
+    case eProc_RotateSPOAroundZ:
+    case eProc_RotateSPOAroundZType1:
+    case eProc_RotateSPOAroundZType2:
+    case eProc_RotateSPOAroundZType3:
+    case eProc_RotateSPOAroundZType4:
+        MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, MTH_C_ZERO);
+        MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+        MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+        MAT_fn_vSetIdentity(hRotationMatrix);
+        MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
+        break;
+    case eProc_RotateSPOAroundAxis:
+    case eProc_RotateSPOAroundAxisType1:
+    case eProc_RotateSPOAroundAxisType2:
+    case eProc_RotateSPOAroundAxisType3:
+    case eProc_RotateSPOAroundAxisType4:
+        a = pstAxis->xX;
+        b = pstAxis->xY;
+        c = pstAxis->xZ;
+        if (MTH_M_bIsNullWithEpsilon(a, 0.001f) && MTH_M_bIsNullWithEpsilon(b, 0.001f))
+        {
+            if (c > MTH_C_ZERO)
+            {
+                MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, MTH_C_ZERO);
+                MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+                MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+            }
+            else
+            {
+                MTH3D_M_vSetVectorElements(&stV1, xCos, MTH_M_xNeg(xSin), MTH_C_ZERO);
+                MTH3D_M_vSetVectorElements(&stV2, xSin, xCos, MTH_C_ZERO);
+                MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+            }
+            MAT_fn_vSetIdentity(hRotationMatrix);
+            MAT_fn_vSetRotationVectors(hRotationMatrix, &stV1, &stV2, &stV3);
+        }
+        else
+        {
+            MTH3D_M_vSetVectorElements(&stAxis2, b, MTH_M_xNeg(a), MTH_C_ZERO);
+            MTH3D_M_vSetVectorElements(&stAxis3, MTH_M_xMul(a, c), MTH_M_xMul(b, c), MTH_M_xNeg(MTH_M_xAdd(MTH_M_xMul(a, a), MTH_M_xMul(b, b))));
+            MAT_fn_vSetIdentity(&stAxisToLocalMatrix);
+            MAT_fn_vSetRotationVectors(&stAxisToLocalMatrix, &stAxis2, &stAxis3, pstAxis);
+            MAT_fn_vNormalize(&stAxisToLocalMatrix);
+            MAT_fn_vSetIdentity(&stLocalToAxisMatrix);
+            MAT_fn_vInvert(&stLocalToAxisMatrix, &stAxisToLocalMatrix);
+            MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, MTH_C_ZERO);
+            MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+            MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+            MAT_fn_vSetIdentity(&stAxisRotationMatrix);
+            MAT_fn_vSetRotationVectors(&stAxisRotationMatrix, &stV1, &stV2, &stV3);
+            MAT_fn_vSetIdentity(hRotationMatrix);
+            MAT_fn_vCompose(hRotationMatrix, &stAxisRotationMatrix, &stLocalToAxisMatrix);
+            MAT_fn_vCompose(hRotationMatrix, &stAxisToLocalMatrix, hRotationMatrix);
+            MAT_fn_vNormalize(hRotationMatrix);
+        }
+        break;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SPOParam(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcId;

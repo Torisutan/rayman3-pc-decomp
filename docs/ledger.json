@@ -10253,6 +10253,12 @@
   "len": 352,
   "status": "EXACT"
  },
+ "00456150": {
+  "name": "PLA_fn_vComputeNextFrame",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 428,
+  "status": "EXACT"
+ },
  "00456300": {
   "name": "PLA_fn_vInitMatrixHeap",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -10307,6 +10313,12 @@
   "len": 82,
   "status": "EXACT"
  },
+ "00456b80": {
+  "name": "PLA_fn_vDesInitAllChildOfCharacter",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 502,
+  "status": "EXACT"
+ },
  "00456d80": {
   "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -10349,6 +10361,18 @@
   "len": 26,
   "status": "EXACT"
  },
+ "004575c0": {
+  "name": "PLA_fn_stGetLinearSpeedVector",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 943,
+  "status": "EXACT"
+ },
+ "00457970": {
+  "name": "PLA_fn_stGetAngularSpeedMatrix",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 593,
+  "status": "EXACT"
+ },
  "00457bd0": {
   "name": "PLA_fn_bTestIfEndOfAction",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -10371,6 +10395,12 @@
   "name": "FUN_00457c40",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 29,
+  "status": "EXACT"
+ },
+ "00457c60": {
+  "name": "FUN_00457c60",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 1061,
   "status": "EXACT"
  },
  "00458090": {
@@ -10425,6 +10455,12 @@
   "name": "fn_vGetDeformationInfoForChannel",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 122,
+  "status": "EXACT"
+ },
+ "00458360": {
+  "name": "FUN_00458360",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 925,
   "status": "EXACT"
  },
  "00458920": {
@@ -18233,6 +18269,12 @@
   "len": 32,
   "status": "EXACT"
  },
+ "004c75d0": {
+  "name": "fn_vComputeRotationMatrix",
+  "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
+  "len": 1184,
+  "status": "EXACT"
+ },
  "004c8830": {
   "name": "fn_p_stSetSOLCoordinates_SPOParam",
   "src": "Rayman3.exe/src/AI/AIGame/ProcRay2.c",
@@ -19131,6 +19173,12 @@
   "name": "fn_p_stComputeRebondVector",
   "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 309,
+  "status": "EXACT"
+ },
+ "004d7a50": {
+  "name": "fn_p_stVectorAndAngle",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 1632,
   "status": "EXACT"
  },
  "004d8370": {
@@ -21041,16 +21089,40 @@
   "len": 176,
   "status": "EXACT"
  },
+ "004e9e10": {
+  "name": "fn_p_InitCamShooter",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 510,
+  "status": "EXACT"
+ },
+ "004ea010": {
+  "name": "fn_p_InitBackMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 667,
+  "status": "EXACT"
+ },
  "004ea2b0": {
   "name": "fn_p_BackMode",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 72,
   "status": "EXACT"
  },
+ "004ea300": {
+  "name": "fn_p_InitMarioMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 777,
+  "status": "EXACT"
+ },
  "004ea610": {
   "name": "fn_p_MarioMode",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 72,
+  "status": "EXACT"
+ },
+ "004ea660": {
+  "name": "fn_p_InitStrafeLockMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 1074,
   "status": "EXACT"
  },
  "004eaaa0": {
@@ -21131,6 +21203,12 @@
   "len": 99,
   "status": "EXACT"
  },
+ "004eb560": {
+  "name": "FUN_004eb560",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 91,
+  "status": "EXACT"
+ },
  "004eb5c0": {
   "name": "FUN_004eb5c0",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
@@ -21143,10 +21221,40 @@
   "len": 39,
   "status": "EXACT"
  },
+ "004eb660": {
+  "name": "FUN_004eb660",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 34,
+  "status": "EXACT"
+ },
+ "004eb690": {
+  "name": "FUN_004eb690",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "004eb6d0": {
+  "name": "fn_BackMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 1632,
+  "status": "EXACT"
+ },
  "004ebd30": {
   "name": "FUN_004ebd30",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 237,
+  "status": "EXACT"
+ },
+ "004ebe20": {
+  "name": "fn_InitBackMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 627,
+  "status": "EXACT"
+ },
+ "004ec0a0": {
+  "name": "FUN_004ec0a0",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 443,
   "status": "EXACT"
  },
  "004ec260": {
@@ -21155,10 +21263,58 @@
   "len": 192,
   "status": "EXACT"
  },
+ "004ec320": {
+  "name": "CSH_fn_vCheckFastAlign",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 157,
+  "status": "EXACT"
+ },
+ "004ec3c0": {
+  "name": "CSH_fn_vFastAlign",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 386,
+  "status": "EXACT"
+ },
  "004ec550": {
   "name": "FUN_004ec550",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 1727,
+  "status": "EXACT"
+ },
+ "004ecc10": {
+  "name": "FUN_004ecc10",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 141,
+  "status": "EXACT"
+ },
+ "004ecca0": {
+  "name": "FUN_004ecca0",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 778,
+  "status": "EXACT"
+ },
+ "004ecfb0": {
+  "name": "FUN_004ecfb0",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 1574,
+  "status": "EXACT"
+ },
+ "004ed5e0": {
+  "name": "FUN_004ed5e0",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 127,
+  "status": "EXACT"
+ },
+ "004ed660": {
+  "name": "fn_InitMarioMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 737,
+  "status": "EXACT"
+ },
+ "004ed950": {
+  "name": "fn_GetTheoreticalPosition_UsingRealPosition",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 564,
   "status": "EXACT"
  },
  "004edb90": {
@@ -21185,16 +21341,64 @@
   "len": 190,
   "status": "EXACT"
  },
+ "004ee120": {
+  "name": "fn_MarioMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 1459,
+  "status": "EXACT"
+ },
+ "004ee6e0": {
+  "name": "FUN_004ee6e0",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 799,
+  "status": "EXACT"
+ },
  "004eea00": {
   "name": "FUN_004eea00",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 312,
   "status": "EXACT"
  },
+ "004eed30": {
+  "name": "FUN_004eed30",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 579,
+  "status": "EXACT"
+ },
+ "004efb90": {
+  "name": "FUN_004efb90",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 490,
+  "status": "EXACT"
+ },
  "004efd80": {
   "name": "FUN_004efd80",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 438,
+  "status": "EXACT"
+ },
+ "004eff40": {
+  "name": "FUN_004eff40",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 301,
+  "status": "EXACT"
+ },
+ "004f0070": {
+  "name": "FUN_004f0070",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 942,
+  "status": "EXACT"
+ },
+ "004f0420": {
+  "name": "fn_InitStrafeLockMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 1037,
+  "status": "EXACT"
+ },
+ "004f0830": {
+  "name": "fn_StrafeLockMode",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 3303,
   "status": "EXACT"
  },
  "004f16d0": {
@@ -22035,6 +22239,12 @@
   "name": "fn_bCollideWithGround",
   "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
   "len": 32,
+  "status": "EXACT"
+ },
+ "004f96a0": {
+  "name": "fn_xAngleVectorXOY",
+  "src": "Rayman3.exe/src/AI/AIGame/AICommonTools.c",
+  "len": 594,
   "status": "EXACT"
  },
  "004f9dc0": {
