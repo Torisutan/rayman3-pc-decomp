@@ -7,6 +7,8 @@
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
 
+#define M_ActionTableCurrentEntry(p_stInt)    (M_ActionTable(p_stInt)->ucCurrentEntry)
+
 typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
 
 #define M_ActionTableNbEntries(p_stInt)       (M_TableNbEntries(M_ActionTable(p_stInt)))
@@ -19,6 +21,7 @@ struct tdstTypeEntry_ {
 
 struct tdstTypeEntry_ a_stTypeTable[44];
 
+static unsigned char fn_ucComputeActionNextPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso, enum tdeMetaActionId_ eMetaActionId);
 struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstIntelligence_ *p_stIntelligence);
 unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
@@ -417,6 +420,78 @@ struct tdstNodeInterpret_* fn_p_stSkipThisArgument(struct tdstNodeInterpret_* p_
         p_stTree++;
     }
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stComputeActionStartPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
+                                                     struct tdstNodeInterpret_ *p_stTree,
+                                                     enum tdeMetaActionId_ eMetaActionId,
+                                                     struct tdstGetSetParam_ *p_stValue)
+{
+    tdfn_MetaActionInitFunction_ p_fn_ucMetaActionInitFunctionPtr = fn_p_fn_pGetMetaActionInitFunctionPtr(eMetaActionId);
+    p_stTree = p_fn_ucMetaActionInitFunctionPtr(p_SuperObjPerso, p_stTree);
+
+    M_Full_GetSetParam_ActionReturn(p_stValue, (long) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId));
+    return p_stTree;
+}
+
+static unsigned char fn_ucComputeActionNextPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso, enum tdeMetaActionId_ eMetaActionId)
+{
+    tdfn_MetaActionFunction_ p_fn_ucMetaActionFunctionPtr = fn_p_fn_pGetMetaActionFunctionPtr(eMetaActionId);
+    return(p_fn_ucMetaActionFunctionPtr(p_SuperObjPerso));
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalMetaAction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct tdstNodeInterpret_ *p_stTreeForActionTable = (g_ucIsInMacro != 0)?g_p_stTreeMacro:p_stTree;
+    enum tdeMetaActionId_ eMetaActionId;
+
+    if ((M_ActionTableCurrentEntry(g_p_stIntelligence)
+        =
+        fn_ucIsRuleAndNodeInActionTable(g_p_stIntelligence, g_ucNRule, p_stTreeForActionTable))<M_ActionTableNbEntries(g_p_stIntelligence))
+    {
+        eMetaActionId = M_eMetaActionIdInterpret(p_stTree);
+
+     	if(M_NodeToSkip(p_stTree))
+		{
+		  p_stTree+=M_NodeToSkip(p_stTree);
+		}
+		else
+		{
+		  struct tdstNodeInterpret_ *p_stTreeInit=p_stTree;
+		  p_stTree = fn_p_stSwapNextParameter2(p_stTree+1);
+   		  M_NodeToSkip(p_stTreeInit)=(unsigned short) (p_stTree-p_stTreeInit);
+		}
+
+        M_Full_GetSetParam_ActionReturn(p_stValue, (long) fn_ucComputeActionNextPerso(p_SuperObjPerso, eMetaActionId) );
+        bSomethingDone = TRUE;
+        return p_stTree;
+    }
+    else
+    {
+
+        fn_vUnuseAllRulesWhichHaveGreaterNumRule(g_p_stIntelligence, g_ucNRule);
+
+        if ((M_ActionTableCurrentEntry(g_p_stIntelligence)
+            =fn_ucFindPlaceInActionTable(g_p_stIntelligence))<M_ActionTableNbEntries(g_p_stIntelligence))
+        {
+
+            fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, p_stTree);
+
+            eMetaActionId = M_eMetaActionIdInterpret(p_stTree);
+            p_stTree++;
+
+            bSomethingDone = TRUE;
+            return(fn_p_stComputeActionStartPerso(p_SuperObjPerso, p_stTree, eMetaActionId, p_stValue));
+        }
+        else
+        {
+
+            M_AIFatalError(E_uwAIActionTableTooSmall);
+            M_Full_GetSetParam_ActionReturn(p_stValue, 0);
+            return 0;
+        }
+    }
 }
 
 struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

@@ -21,13 +21,6 @@
 #define C_ucPlanxOy 0
 #define C_ucPlanyOz 1
 #define C_ucPlanzOx 2
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 
 typedef unsigned char tdeCollSetPrivilegedActivation;
 

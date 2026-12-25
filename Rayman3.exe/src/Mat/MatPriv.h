@@ -8,14 +8,6 @@
 void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
 void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
 
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
 {
     _p_stDest->xX = _xX;

@@ -66,6 +66,11 @@ struct tdstFrame3d_ {
     unsigned char ucCacheEntry;
 };
 
+#define C_ucEvent_User0		6
+#define C_ucEvent_User7		13
+#define C_ucGENERATE_EVENT		2
+#define C_ucGENERIC_EVENT		3
 #define C_ucNeverPlay     		255
+#define C_ucSOUND_EVENT			0
 
 #endif

@@ -23,13 +23,6 @@
 #define M_EvalNextTwoParameter() \
 	    M_EvalNextParameter(&stParam1); \
 		M_EvalNextParameter(&stParam2);
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
 unsigned char IPT_fn_bIsValidJoystick(long lJoystick);

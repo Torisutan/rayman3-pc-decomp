@@ -20,15 +20,6 @@
 
 #include "SPO.h"
 
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 unsigned char FUN_004475a0(void);
 
 struct _tdstAllRetObjectSound {

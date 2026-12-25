@@ -5,20 +5,44 @@
 #include "MTH.h"
 #include <stddef.h>
 
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
+#include "TMP.h"
 
 ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
 void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00492940(void *p_vValue);
 void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, int lDrawModeMask, unsigned int ulSuperObjectFlag);
+
+struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
+{
+    struct GEO_tdstVisualSet_ *p_stLocalVS;
+    ACP_tdxIndex xLodCounter;
+
+    p_stLocalVS = (struct GEO_tdstVisualSet_ *)TMP_M_p_Malloc(sizeof(struct GEO_tdstVisualSet_));
+    if (p_stLocalVS == NULL) return(NULL);
+
+    p_stLocalVS->lNumberOfRLI = 0;
+    p_stLocalVS->d_hRLI = NULL;
+
+    p_stLocalVS->d_xThresholdsTable = (MTH_tdxReal *)TMP_M_p_Malloc(sizeof(MTH_tdxReal) * lNbLOD);
+    if (p_stLocalVS->d_xThresholdsTable == NULL) return(NULL);
+
+    p_stLocalVS->d_p_stLodDefinitions = (union GEO_tduVSObject_ *)TMP_M_p_Malloc(sizeof(union GEO_tduVSObject_) * lNbLOD);
+    if (p_stLocalVS->d_p_stLodDefinitions == NULL) return(NULL);
+
+    p_stLocalVS->xNbLodDefinitions = lNbLOD;
+
+    for (xLodCounter = 0;
+    xLodCounter < lNbLOD;
+    xLodCounter ++)
+    {
+      p_stLocalVS->d_xThresholdsTable[xLodCounter] = 0.0;
+      p_stLocalVS->d_p_stLodDefinitions[xLodCounter].p_stGeometricObject = NULL;
+    }
+
+    p_stLocalVS->xType = 0;
+
+    return (p_stLocalVS);
+}
 
 void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumberOfLodToGet, float* p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject)
 {

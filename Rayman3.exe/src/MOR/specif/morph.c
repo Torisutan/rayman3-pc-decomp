@@ -80,6 +80,39 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
 }
 
+short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+{
+    short xMorphListIndex;
+    short j;
+    struct MOR_stMorphStruct_* mp = NULL;
+
+    xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
+    if (xMorphListIndex == -1 || g_MorphTasksList[xMorphListIndex].bInUse == FALSE)
+        return -1;
+    for (j = 0; j < 50; j++)
+    {
+        mp = &g_MorphTasksList[j];
+
+        if (mp->bInUse && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == _xChannelIndex)
+            break;
+        else
+            mp = NULL;
+    }
+
+    if (mp == NULL)
+        return -1;
+
+    MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject,
+        mp->pMorphedPhysicalObject,
+        fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(mp->hActorSuperObject, 3dData))->d_stObjectsTable[mp->axEndIndexInObjectTable[0]].h_Target);
+    mp->bInUse = FALSE;
+    fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+    fn_vRemoveChannelFromMorphList(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
+    GAM_fn_vPopAllocMode();
+
+    return 0;
+}
+
 void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
 {
 	if (mp->bInUse == FALSE)

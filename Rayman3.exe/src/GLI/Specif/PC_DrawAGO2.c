@@ -12,21 +12,6 @@
 #include "MAT.h"
 #include "AGO.h"
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-
 struct AGO2_RainParticle_
 {
     struct AGO_V4D_ Position;

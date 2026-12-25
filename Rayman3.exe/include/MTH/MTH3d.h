@@ -384,6 +384,11 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
             *Vz = (VectA)->xZ; }
 #define MTH3D_M_vMulAddVector( VectDest, x,VectA, VectB )		MTH3D_M_vMulAddVectorASM( VectDest, x,VectA, VectB)
 #define MTH3D_M_vNegVector( VectDest, VectA)		MTH3D_M_vNegVectorASM( VectDest, VectA)
+#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
+         { \
+            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);              \
+            MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                     \
+         }
 #define MTH3D_M_vSetBaseIVector( VectDest )     { (VectDest)->xX = MTH_C_ONE; (VectDest)->xZ = (VectDest)->xY = MTH_C_ZERO; }
 #define MTH3D_M_vSetBaseJVector( VectDest )     { (VectDest)->xX = MTH_C_ZERO; (VectDest)->xY = MTH_C_ONE; (VectDest)->xZ = MTH_C_ZERO; }
 #define MTH3D_M_vSetBaseKVector( VectDest )     { (VectDest)->xY = (VectDest)->xX = MTH_C_ZERO; (VectDest)->xZ = MTH_C_ONE; }
@@ -396,9 +401,20 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
 #define MTH3D_M_xDetXYVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xX, (VectB)->xY, (VectA)->xY, (VectB)->xX)
 #define MTH3D_M_xDetYZVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xY, (VectB)->xZ, (VectA)->xZ, (VectB)->xY)
 #define MTH3D_M_xDetZXVector( VectA, VectB )    MTH_M_xMulSubMul( (VectA)->xZ, (VectB)->xX, (VectA)->xX, (VectB)->xZ)
+#define MTH3D_M_xInvNormVector( VectA )                                         \
+                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_xNorm1Vector( VectA )     MTH_M_xAdd3( MTH_M_xAbs((VectA)->xX) , MTH_M_xAbs((VectA)->xY) , MTH_M_xAbs((VectA)->xZ) )
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_xQuickNormVector( VectA )                                            \
                         MTH_M_xSqrtLow( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+                        MTH_M_xSqr((VectA)->xY)                                 \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
 #define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
                         (MTH_M_xSqrAddSqrAddSqr(                                \
              MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \

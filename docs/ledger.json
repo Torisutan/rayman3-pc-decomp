@@ -7769,6 +7769,24 @@
   "len": 211,
   "status": "EXACT"
  },
+ "0043ec30": {
+  "name": "fn_p_vStaAlloc",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 626,
+  "status": "EXACT"
+ },
+ "0043eeb0": {
+  "name": "fn_vStaFree",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 251,
+  "status": "EXACT"
+ },
+ "0043efb0": {
+  "name": "fn_p_vStaRealloc",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 1470,
+  "status": "EXACT"
+ },
  "0043f570": {
   "name": "fn_p_vGenAlloc",
   "src": "Rayman3.exe/src/MMG/cpammg.c",
@@ -7785,6 +7803,12 @@
   "name": "fn_p_vGenRealloc",
   "src": "Rayman3.exe/src/MMG/cpammg.c",
   "len": 43,
+  "status": "EXACT"
+ },
+ "0043f600": {
+  "name": "Mmg_fn_vWhereIs",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 274,
   "status": "EXACT"
  },
  "0043f720": {
@@ -7811,8 +7835,20 @@
   "len": 86,
   "status": "EXACT"
  },
+ "0043f890": {
+  "name": "Mmg_fn_v_InitMmg",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 74,
+  "status": "EXACT"
+ },
  "0043f8e0": {
   "name": "Mmg_fn_vDisableAllocationError",
+  "src": "Rayman3.exe/src/MMG/cpammg.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "0043f8f0": {
+  "name": "Mmg_fn_vEnableAllocationError",
   "src": "Rayman3.exe/src/MMG/cpammg.c",
   "len": 8,
   "status": "EXACT"
@@ -7901,6 +7937,12 @@
   "len": 66,
   "status": "EXACT"
  },
+ "0043ffb0": {
+  "name": "TXT_fn_fGetKerning",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 197,
+  "status": "EXACT"
+ },
  "00440590": {
   "name": "TXT_fn_fComputePixelLengthOfString",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -7949,10 +7991,34 @@
   "len": 94,
   "status": "EXACT"
  },
+ "00441d30": {
+  "name": "TXT_vAfficheSimpleWithColor",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 57,
+  "status": "EXACT"
+ },
+ "00441d70": {
+  "name": "FUN_00441d70",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 56,
+  "status": "EXACT"
+ },
+ "00441db0": {
+  "name": "TXT_vAfficheSimpleWithShadow",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 88,
+  "status": "EXACT"
+ },
  "00441e10": {
   "name": "fn_vInitFont",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
   "len": 40,
+  "status": "EXACT"
+ },
+ "00441e40": {
+  "name": "FUN_00441e40",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 36,
   "status": "EXACT"
  },
  "00441e70": {
@@ -7979,10 +8045,52 @@
   "len": 96,
   "status": "EXACT"
  },
+ "004420f0": {
+  "name": "FUN_004420f0",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 27,
+  "status": "EXACT"
+ },
  "00442110": {
   "name": "VIDSPE_fn_vSetVideoSoundVolume",
   "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "00442130": {
+  "name": "FUN_00442130",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 272,
+  "status": "EXACT"
+ },
+ "00442240": {
+  "name": "FUN_00442240",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 128,
+  "status": "EXACT"
+ },
+ "004422c0": {
+  "name": "FUN_004422c0",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "004427a0": {
+  "name": "FUN_004427a0",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 339,
+  "status": "EXACT"
+ },
+ "00442900": {
+  "name": "FUN_00442900",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 605,
+  "status": "EXACT"
+ },
+ "00442b60": {
+  "name": "FUN_00442b60",
+  "src": "Rayman3.exe/src/VID/Specif/VID_Specif.c",
+  "len": 178,
   "status": "EXACT"
  },
  "00442c20": {
@@ -8003,16 +8111,40 @@
   "len": 29,
   "status": "EXACT"
  },
+ "00442ce0": {
+  "name": "VID_fn_vSetVideoQuality",
+  "src": "Rayman3.exe/src/VID/VID_Pub.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "00442d00": {
+  "name": "VID_fn_vSetVideoSoundVolume",
+  "src": "Rayman3.exe/src/VID/VID_Pub.c",
+  "len": 5,
+  "status": "EXACT"
+ },
  "00442d10": {
   "name": "VID_fn_vNextVideoToPlay",
   "src": "Rayman3.exe/src/VID/VID_Pub.c",
   "len": 84,
   "status": "EXACT"
  },
+ "00442d70": {
+  "name": "VID_fn_vPlayVideoAfterLevel",
+  "src": "Rayman3.exe/src/VID/VID_Pub.c",
+  "len": 8,
+  "status": "EXACT"
+ },
  "00442d80": {
   "name": "VID_fn_vPlayVideoIfAskedAfterLevel",
   "src": "Rayman3.exe/src/VID/VID_Pub.c",
   "len": 51,
+  "status": "EXACT"
+ },
+ "00442dc0": {
+  "name": "VID_fn_vPlayVideoNow",
+  "src": "Rayman3.exe/src/VID/VID_Pub.c",
+  "len": 22,
   "status": "EXACT"
  },
  "00442de0": {
@@ -10919,6 +11051,12 @@
   "len": 34,
   "status": "EXACT"
  },
+ "0045bb10": {
+  "name": "fn_vUpdateCurrentActivationForCharacter",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 297,
+  "status": "EXACT"
+ },
  "0045bc40": {
   "name": "fn_bHadToCorrectActivationList",
   "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
@@ -10959,6 +11097,12 @@
   "name": "fn_bIsThisZdeInClashWithCharacterZdeOfTypes",
   "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
   "len": 718,
+  "status": "EXACT"
+ },
+ "0045c430": {
+  "name": "ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos",
+  "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
+  "len": 208,
   "status": "EXACT"
  },
  "0045c500": {
@@ -13739,6 +13883,12 @@
   "len": 392,
   "status": "EXACT"
  },
+ "0046e1c0": {
+  "name": "fn_vPlayEvent",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 468,
+  "status": "EXACT"
+ },
  "0046e3a0": {
   "name": "fn_uwGetNbEngineFrameSinceLastMechEvent",
   "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
@@ -13771,6 +13921,12 @@
  },
  "0046e400": {
   "name": "FUN_0046e400",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "0046e410": {
+  "name": "GAM_fn_ulGetBinaryEventIdOfEvent",
   "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
   "len": 10,
   "status": "EXACT"
@@ -14838,15 +14994,27 @@
   "status": "EXACT"
  },
  "00485890": {
-  "name": "FUN_00485890",
+  "name": "TEX_fn_lGetTextureRealHeight",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 11,
   "status": "EXACT"
  },
  "004858a0": {
-  "name": "FUN_004858a0",
+  "name": "TEX_fn_lGetTextureRealWidth",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 11,
+  "status": "EXACT"
+ },
+ "004858b0": {
+  "name": "TEX_fn_lGetTextureCaps",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
+  "len": 8,
+  "status": "EXACT"
+ },
+ "004858c0": {
+  "name": "TEX_fn_vSetTextureCaps",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
+  "len": 12,
   "status": "EXACT"
  },
  "004858d0": {
@@ -15147,6 +15315,12 @@
   "name": "FUN_00489f70",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
   "len": 85,
+  "status": "EXACT"
+ },
+ "0048a000": {
+  "name": "GLI_p_stCreateTMPVisualSet",
+  "src": "Rayman3.exe/src/GLI/VisuaSet.c",
+  "len": 146,
   "status": "EXACT"
  },
  "0048a0a0": {
@@ -16115,6 +16289,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "0049ac90": {
+  "name": "FUN_0049ac90",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_HatchLines.c",
+  "len": 80,
+  "status": "EXACT"
+ },
  "0049ad70": {
   "name": "HMU_fn_p_vMalloc",
   "src": "Rayman3.exe/src/HMU/Scr/HMU_Public.c",
@@ -16721,6 +16901,12 @@
   "len": 239,
   "status": "EXACT"
  },
+ "004a79b0": {
+  "name": "AGO_vDisplayTriangles",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 257,
+  "status": "EXACT"
+ },
  "004a7ac0": {
   "name": "AGO_vClearUnwanted110AGOsForDemos",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -17301,6 +17487,12 @@
   "name": "??0AGO3_CustomRipple@@QAE@XZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 113,
+  "status": "EXACT"
+ },
+ "004afad0": {
+  "name": "?Init@AGO3_CustomRipple@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 816,
   "status": "EXACT"
  },
  "004afe00": {
@@ -18083,6 +18275,12 @@
   "len": 170,
   "status": "EXACT"
  },
+ "004bd340": {
+  "name": "AI_vComputeNewRotationMatrix",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 2768,
+  "status": "EXACT"
+ },
  "004be100": {
   "name": "fn_p_stBatchSetPersoAtModulePosition",
   "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
@@ -18105,6 +18303,18 @@
   "name": "AI_vBatchProccessOrder",
   "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 95,
+  "status": "EXACT"
+ },
+ "004be3e0": {
+  "name": "AI_vProcessSetPersoAtModulePosition",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 438,
+  "status": "EXACT"
+ },
+ "004be5a0": {
+  "name": "AI_vProcessSetPersoOrientation",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 266,
   "status": "EXACT"
  },
  "004be6b0": {
@@ -20207,6 +20417,24 @@
   "len": 40,
   "status": "EXACT"
  },
+ "004df010": {
+  "name": "fn_p_stComputeActionStartPerso",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 64,
+  "status": "EXACT"
+ },
+ "004df050": {
+  "name": "fn_ucComputeActionNextPerso",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "004df070": {
+  "name": "fn_p_stEvalMetaAction",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 310,
+  "status": "EXACT"
+ },
  "004df1b0": {
   "name": "fn_p_stEvalTree",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
@@ -21267,6 +21495,18 @@
   "name": "fn_Mechanics",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
   "len": 76,
+  "status": "EXACT"
+ },
+ "004e8860": {
+  "name": "fn_stSegmentDistance",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 982,
+  "status": "EXACT"
+ },
+ "004e8c40": {
+  "name": "fn_DeleteLoops",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 597,
   "status": "EXACT"
  },
  "004e8ea0": {
@@ -22709,6 +22949,12 @@
   "len": 18,
   "status": "EXACT"
  },
+ "004fa670": {
+  "name": "VIG_fn_vDisplayVignette",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 212,
+  "status": "EXACT"
+ },
  "004fa750": {
   "name": "VIG_fn_vDisplayBarToVignette",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
@@ -22721,10 +22967,28 @@
   "len": 83,
   "status": "EXACT"
  },
+ "004faa90": {
+  "name": "VIG_fn_vAddBarToVignette",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 285,
+  "status": "EXACT"
+ },
  "004fae10": {
   "name": "VIG_fn_vAddToProgressBar",
   "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
   "len": 156,
+  "status": "EXACT"
+ },
+ "004faeb0": {
+  "name": "VIG_fn_vLoadBMPVignette",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 982,
+  "status": "EXACT"
+ },
+ "004fb290": {
+  "name": "FUN_004fb290",
+  "src": "Rayman3.exe/src/VIG/Specif/PC_Vignette.c",
+  "len": 96,
   "status": "EXACT"
  },
  "004fb2f0": {
@@ -23345,6 +23609,12 @@
   "len": 83,
   "status": "EXACT"
  },
+ "00501ca0": {
+  "name": "SECT_fn_vSendDynamicLightsFromWhereIAmToViewport",
+  "src": "Rayman3.exe/src/SCT/Sectdraw.c",
+  "len": 78,
+  "status": "EXACT"
+ },
  "00501cf0": {
   "name": "SECT_fn_xSendStaticLightsToViewportForChar",
   "src": "Rayman3.exe/src/SCT/Sectdraw.c",
@@ -23361,6 +23631,24 @@
   "name": "SCT_fn_lSendSectorToViewportStatic",
   "src": "Rayman3.exe/src/SCT/Sectdraw.c",
   "len": 743,
+  "status": "EXACT"
+ },
+ "005020d0": {
+  "name": "SCT_fn_vSendSectorToViewportDynamic",
+  "src": "Rayman3.exe/src/SCT/Sectdraw.c",
+  "len": 303,
+  "status": "EXACT"
+ },
+ "00502200": {
+  "name": "SCT_fn_vSendSectorWhereIAmToViewport",
+  "src": "Rayman3.exe/src/SCT/Sectdraw.c",
+  "len": 338,
+  "status": "EXACT"
+ },
+ "005026e0": {
+  "name": "MOR_fn_xStopMorph",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 206,
   "status": "EXACT"
  },
  "00503500": {
@@ -23457,6 +23745,18 @@
   "name": "IPO_fn_vInternalComputeRLI_Add",
   "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
   "len": 380,
+  "status": "EXACT"
+ },
+ "00504bc0": {
+  "name": "IPO_fn_vSetRadiosityFromIndex",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 522,
+  "status": "EXACT"
+ },
+ "00504dd0": {
+  "name": "FUN_00504dd0",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 280,
   "status": "EXACT"
  },
  "00504ef0": {
@@ -25121,8 +25421,14 @@
   "len": 37,
   "status": "EXACT"
  },
- "0051ab20": {
+ "0051aaa0": {
   "name": "SHW_fn_vDrawShadow",
+  "src": "Rayman3.exe/src/SHW/ShadDraw.c",
+  "len": 121,
+  "status": "EXACT"
+ },
+ "0051ab20": {
+  "name": "shw_fn_vInternalDrawShadow",
   "src": "Rayman3.exe/src/SHW/ShadDraw.c",
   "len": 2183,
   "status": "EXACT"
@@ -25391,6 +25697,12 @@
   "len": 43,
   "status": "EXACT"
  },
+ "0051d190": {
+  "name": "FUN_0051d190",
+  "src": "Rayman3.exe/src/SPO/HieDraw.c",
+  "len": 85,
+  "status": "EXACT"
+ },
  "0051d590": {
   "name": "fn_bDetectIntersectSegmentWithBoundingSphere",
   "src": "Rayman3.exe/src/SPO/HiePick.c",
@@ -25407,6 +25719,12 @@
   "name": "fn_xIntersectSegmentWithRepositioningSuperObject",
   "src": "Rayman3.exe/src/SPO/HiePick.c",
   "len": 953,
+  "status": "EXACT"
+ },
+ "0051d9f0": {
+  "name": "HIE_bIntersectSegmentWithFirstSuperObject",
+  "src": "Rayman3.exe/src/SPO/HiePick.c",
+  "len": 485,
   "status": "EXACT"
  },
  "0051e050": {
@@ -26471,6 +26789,12 @@
   "len": 317,
   "status": "EXACT"
  },
+ "0055e130": {
+  "name": "FIL_fn_vSearchInFile",
+  "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
+  "len": 139,
+  "status": "EXACT"
+ },
  "0055e1c0": {
   "name": "FUN_0055e1c0",
   "src": "Rayman3.exe/src/FIL/Specif/PC_Directory.c",
@@ -27197,6 +27521,12 @@
   "len": 8,
   "status": "EXACT"
  },
+ "0058e570": {
+  "name": "PCS_fn_hGetGeoObjOfPhysicalCollSet",
+  "src": "Rayman3.exe/src/PCS/PhysColl.c",
+  "len": 72,
+  "status": "EXACT"
+ },
  "0058e5c0": {
   "name": "PIC_bIntersectSegmentWithGeometricObject",
   "src": "Rayman3.exe/src/PIC/Picking.c",
@@ -27591,6 +27921,24 @@
   "name": "GLI_vPrepareDisplayingAGOs",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Particle.c",
   "len": 115,
+  "status": "EXACT"
+ },
+ "00592010": {
+  "name": "TestAddAGOLight",
+  "src": "Rayman3.exe/src/GLI/AgoLight.c",
+  "len": 247,
+  "status": "EXACT"
+ },
+ "00592110": {
+  "name": "FUN_00592110",
+  "src": "Rayman3.exe/src/GLI/AgoLight.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "00592150": {
+  "name": "FUN_00592150",
+  "src": "Rayman3.exe/src/GLI/AgoLight.c",
+  "len": 298,
   "status": "EXACT"
  },
  "00592280": {

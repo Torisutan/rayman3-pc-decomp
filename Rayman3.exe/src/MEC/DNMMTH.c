@@ -1,21 +1,6 @@
 #include "MEC.h"
 #include "MTH.h"
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-
 void __cdecl MTH_fn_vVectorPlaneProjection (struct MTH3D_tdstVector_ *_p_stResult, struct MTH3D_tdstVector_ *_p_stSource, struct MTH3D_tdstVector_ *_p_stPlaneNorm, struct MTH3D_tdstVector_ *_p_stProjDirection)
 {
 	struct MTH3D_tdstVector_ a_stVector[1];

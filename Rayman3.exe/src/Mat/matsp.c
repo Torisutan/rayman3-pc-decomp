@@ -9,13 +9,6 @@
     (_p_stDest)->xZ = _xZ; \
     (_p_stDest)->xY = _xY; \
     (_p_stDest)->xW = _xW; }
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 static __inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
     return MTH3D_M_xSqrVector(_p_stVector);

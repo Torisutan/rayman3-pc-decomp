@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <malloc.h>
 #include <math.h>
 #include "AI.h"
 #include "MAT.h"
@@ -83,6 +84,29 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
         if (ucLighted & 4)
             fn_vReinitEngineClock(hElement->hDNMLights);
     }
+}
+
+void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
+{
+	struct SECT_tdstSector_*									hSectorObject;
+	struct SECT_tdstListOfSOSectorsInGraphicInteraction_*	hGraphicInteractionChild;
+	ACP_tdxIndex												xI;
+
+	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+
+	SECT_fn_vSendDynamicLightsOfASector(_p_stVpt, hSectorObject, GEO_C_lCullingOut);
+
+	if (!fn_bIsTransitionInProgress())
+	{
+
+		LST2_M_StaticForEachElementOf(&hSectorObject->stListOfSectorsInGraphicInteraction, hGraphicInteractionChild, xI)
+		{
+			SECT_fn_vSendDynamicLightsOfASector(_p_stVpt,
+				(struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hGraphicInteractionChild->hPointerOfSectorSO),
+				GEO_C_lCullingOut);
+		}
+		FUN_00592110(_p_stVpt);
+	}
 }
 
 short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
@@ -209,4 +233,113 @@ long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsoluteP
 		}
 	}
 	return lCullingResult;
+}
+
+void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask, long _lCullingResult)
+{
+	ACP_tdxIndex xI, xNbLights;
+	struct SECT_tdstSector_* hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+	struct SECT_tdstListOfSOCharacters_* hCharacter;
+	struct HIE_tdstSuperObject_* hCharacterSO;
+	long lDrawmaskOfCharacter;
+	unsigned long ulCustomBits;
+
+	if (!fn_bIsTransitionInProgress() || _hSprObjSector->xTransition)
+	{
+		if ((_lCullingResult != GEO_C_lCullingOut) || g_bInGameMenu)
+		{
+			GLI_vResetTableOfActiveLightsForChar(1);
+			xNbLights = 0;
+
+			SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
+
+			if ((_lDrawMask & GLI_C_lIsUseStaticLights) && (HIE_fn_lGetSuperObjectDrawMask(_hSprObjSector) & GLI_C_lIsUseStaticLights))
+				xNbLights = SECT_fn_xSendStaticLightsToViewportForChar(_p_stVpt, _hSprObjSector, _lCullingResult);
+
+			GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
+			GEO_vSetZFarTransparencyZone(MTH_C_ZERO);
+
+			LST2_M_DynamicForEachElementOf(&(hSectorObject->stListOfCharacters), hCharacter, xI)
+			{
+				hCharacterSO = hCharacter->hPointerOfCharacter;
+				lDrawmaskOfCharacter = HIE_fn_lGetSuperObjectDrawMask(hCharacterSO);
+				ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO);
+				GEO_xReinitZFarTransparencyLevel();
+
+				if ((!g_bInGameMenu) || (ulCustomBits & GAM_C_CustBitUnfreezable))
+				{
+					if (lDrawmaskOfCharacter & GLI_C_lDrawNothing)
+					{
+						unsigned char bWasDrawingShadow = SHW_g_bCurrentlyDrawingShadow;
+
+						HIE_fn_vSendCharacterToViewport(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
+						SHW_g_bCurrentlyDrawingShadow = bWasDrawingShadow;
+						SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
+					}
+				}
+			}
+
+			if (xNbLights)
+				GLI_vPopLightsInViewport(_p_stVpt, (unsigned long)xNbLights);
+		}
+	}
+}
+
+void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask)
+{
+	ACP_tdxIndex												xI;
+	struct SECT_tdstSector_*									hSectorObject;
+	struct SECT_tdstListOfSOSectorsInGraphicInteraction_*	hGraphicInteractionChild;
+	long														*a_lCullingResultArray;
+
+	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+
+	FUN_0048b130(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
+
+	a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
+
+	SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
+	HIE_fn_bInitCameraMatrixStack(_p_stVpt);
+
+	if (!g_bInGameMenu)
+	{
+
+		a_lCullingResultArray[0] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask);
+
+	}
+
+	if (!g_bInGameMenu && !fn_bIsTransitionInProgress())
+	{
+
+		LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
+		{
+
+			if ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) )
+			{
+
+				a_lCullingResultArray[xI+1] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,hGraphicInteractionChild->hPointerOfSectorSO,_lDrawMask);
+			}
+		}
+	}
+
+	SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask,a_lCullingResultArray[0]);
+
+	if (!fn_bIsTransitionInProgress())
+	{
+
+		LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
+		{
+
+			if ((g_bInGameMenu) || ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) ))
+			{
+				SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera,
+													_p_stVpt,
+													hGraphicInteractionChild->hPointerOfSectorSO,
+													_lDrawMask,
+													a_lCullingResultArray[xI+1]);
+			}
+		}
+	}
+
+	GLI_vClearListOfLightInViewport(_p_stVpt);
 }

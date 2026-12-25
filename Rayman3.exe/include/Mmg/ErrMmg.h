@@ -32,6 +32,7 @@ typedef enum e_uwMmgErrNumber_{
 	E_uwMmgPbInFirstInitMmgModule,
 	E_uwMmgPbInInitMmg,
 	E_uwMmgPbInInitBlock,
+	E_uwMmgUnknown_17,
 #endif
 #ifdef __FATAL_DEBUG_ERR_MMG__
 	E_uwMmgPbCanNotInitMmg,
@@ -41,7 +42,6 @@ typedef enum e_uwMmgErrNumber_{
 #ifdef D_CheckSystemForBlockWithoutFree
 	E_uwMmgPbAlignmentAllocationRequested,
 	E_uwMmgPbOverFlowBeforeOnTheRemainTag,
-	E_uwMmgPbNoAvailableFunctionForBlockWithoutFree,
 #endif
 	E_uwMmgStartOfWarning,
 #ifdef __WARNING1_ERR_MMG__
@@ -63,6 +63,9 @@ typedef enum e_uwMmgErrNumber_{
 	E_uwMmgPbDftChannelCannotBeFree,
 	E_uwMmgPbInvalChannel,
 	E_uwMmgInvalidGroup,
+#endif
+#ifdef D_CheckSystemForBlockWithoutFree
+	E_uwMmgPbNoAvailableFunctionForBlockWithoutFree,
 #endif
 	E_uwMmgErrNumber
 } e_uwMmgErrNumber;

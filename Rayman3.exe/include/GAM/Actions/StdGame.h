@@ -42,6 +42,7 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_AllSecondPassDone		0x08
 #define GAM_C_CustBitActorHasShadow				0x00000100
 #define GAM_C_CustBitCameraHit					0x02000000
+#define GAM_C_CustBitNeedModuleMatrices			0x00000002
 #define GAM_C_CustBitNoAI						0x00010000
 #define GAM_C_CustBitNoAIWhenTooFar				0x00080000
 #define GAM_C_CustBitNoAnimPlayerWhenTooFar		0x00040000

@@ -12,23 +12,6 @@
 
 static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o);
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-
 #undef MTH_DOT3_TO
 #define MTH_DOT3_TO(_result, _x1, _x2, _y1, _y2, _z1, _z2) \
     _result = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;

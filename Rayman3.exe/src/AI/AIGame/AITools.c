@@ -28,15 +28,6 @@
 void POS_fn_vInvertIsoMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource ) ;
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 char* fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_* p_stValue)
 {
     char* pszString;

@@ -24,17 +24,6 @@
 
 #define CSH_M_hCineInfo(hPerso)	((hPerso)->hLinkedObject.p_stCharacter->h_Cineinfo)
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                       \
-         {                                                                              \
-            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);              \
-            MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                     \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)  CSH_fn_xSqrVector(&(VectA)->xX, &(VectA)->xY, &(VectA)->xZ)
-
 struct CAM_Shooter_ {
     int* aiExternDsgVarInt[5];
     float* axExternDsgVarFloat[5];
@@ -204,16 +193,6 @@ void FUN_004efd80(struct CAM_Shooter_* pcs);
 void FUN_004eff40(struct CAM_Shooter_* pcs);
 void FUN_004f0070(struct CAM_Shooter_* pcs);
 unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs);
-
-__inline float CSH_fn_xSqrVector(float* p_xX, float* p_xY, float* p_xZ)
-{
-    float xX, xY, xZ;
-
-    xX = *p_xX;
-    xY = *p_xY;
-    xZ = *p_xZ;
-    return MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
-}
 
 __inline float CSH_MTH_xSign(float _xValue)
 {

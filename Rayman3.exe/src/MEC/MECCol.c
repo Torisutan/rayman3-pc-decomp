@@ -19,20 +19,6 @@
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
 

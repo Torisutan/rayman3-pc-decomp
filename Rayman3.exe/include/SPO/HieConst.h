@@ -8,6 +8,7 @@
 #define HIE_C_Flag_ulNoShadowOnMe			    0x00000080
 #define HIE_C_Flag_ulNoTransformationMatrix		0x00000004
 #define HIE_C_Flag_ulNotPickable				0x00000001
+#define HIE_C_Flag_ulRenderOnNearPlane			0x00000400
 #define HIE_C_Flag_ulSuperimposed				0x00000020
 #define HIE_C_Flag_ulTypeOfBoundingVolume		0x00000010
 #define HIE_C_Flag_ulZoomInsteadOfScale			0x00000008

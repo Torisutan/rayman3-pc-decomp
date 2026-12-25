@@ -6,6 +6,8 @@
 #include "SVG.h"
 #include "FIL/Specif/PC_Pict.h"
 
+#define FIL_g_szSearchPathPrefix ("")
+
 void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFileNameList,
                                                 char *szBase,
                                                 struct _finddata_t *p_stFindData,
@@ -28,6 +30,25 @@ void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFi
             sprintf(p_stElem->szFileName, "%s", p_stFindData->name);
         }
         LST2_M_DynamicAddTail(&hFileNameList->hFileNameListAnchor, p_stElem);
+    }
+}
+
+void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList,
+                                            char *szPattern,
+                                            unsigned long ulAttrib)
+{
+    long               _FindHandle;
+    struct _finddata_t finddata;
+
+    _FindHandle = _findfirst(szPattern, &finddata);
+    if (_FindHandle != -1) {
+        FIL_PC_fn_vAddMatchToFileNameList(hFileNameList, FIL_g_szSearchPathPrefix,
+                                    &finddata, ulAttrib);
+        while (_findnext(_FindHandle, &finddata) != -1) {
+            FIL_PC_fn_vAddMatchToFileNameList(hFileNameList, FIL_g_szSearchPathPrefix,
+                                        &finddata, ulAttrib);
+        }
+        _findclose(_FindHandle);
     }
 }
 

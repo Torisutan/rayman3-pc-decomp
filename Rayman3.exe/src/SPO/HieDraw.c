@@ -521,3 +521,25 @@ struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject(st
     }
     return p_stObject;
 }
+
+void FUN_0051d190(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+    struct HIE_tdstSuperObject_ *hChild;
+    long i;
+    struct GEO_tdstVisualSet_ *p_stVisualSet;
+
+    if (HIE_fn_ulGetSuperObjectType(_hSprObj) == HIE_C_ulPO)
+    {
+        p_stVisualSet = (struct GEO_tdstVisualSet_ *)((struct PO_tdstPhysicalObject_ *)HIE_fn_hGetSuperObjectObject(_hSprObj))->_hVisualSet;
+        if (p_stVisualSet->xType == 0)
+        {
+            if (p_stVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->xNbPoints > 52)
+                _hSprObj->ulFlags &= ~HIE_C_Flag_ulRenderOnNearPlane;
+            else
+                _hSprObj->ulFlags |= HIE_C_Flag_ulRenderOnNearPlane;
+        }
+    }
+    _hSprObj->ulFlags |= HIE_C_Flag_ulRenderOnNearPlane;
+    HIE_M_ForEachChildOf(_hSprObj, hChild, i)
+        FUN_0051d190(hChild);
+}

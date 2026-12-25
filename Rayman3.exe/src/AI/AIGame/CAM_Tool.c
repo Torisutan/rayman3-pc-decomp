@@ -15,26 +15,8 @@ void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , stru
 
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-
-#define MTH3D_M_xSqrVector( VectA) \
-                MTH_M_xAdd( \
-                 MTH_M_xAdd( \
-                        MTH_M_xSqr((VectA)->xX), \
-                        MTH_M_xSqr((VectA)->xY) \
-                           ), \
-                MTH_M_xSqr((VectA)->xZ) )
 
 #define MTH_M_xDiv( A, B) ((A) / (B))
-
-#define MTH3D_M_xInvNormVector( VectA ) \
-                ( MTH_C_ONE / MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) ) )
-#define MTH3D_M_vNormalizeVector(VectDest, VectA) \
-         { \
-            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA); \
-            MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA ); \
-         }
 
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
 

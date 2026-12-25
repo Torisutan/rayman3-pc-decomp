@@ -26,22 +26,6 @@
 	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
 }
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
 #define C_mode_MUSTGO					2
 #define CONSTANT_NODISTVIS		(CAM_g_stCameraConstants.wFlags & 0x0040)
 

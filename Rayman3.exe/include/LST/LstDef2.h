@@ -214,6 +214,14 @@ LST2_M_SingleLinkGetMember(n, hAnchor, lNumberOfElements)
         LST2_M_SingleLinkGetNextElement(n, (hPrevElement)) = (hElement);                \
     LST2_M_SingleLinkGetNumberOfElements(n, (hAnchor))++;                               \
 }
+#define LST3_M_SingleLinkWhatElementNumber(n, hElement0,hAnchor, hElement, i)   \
+{for                                                                            \
+(                                                                               \
+    (hElement)=LST2_M_SingleLinkGetFirstElement(n, (hAnchor)),(i)=0;            \
+    (hElement)!=(hElement0) && hElement!=LST2_C_SingleLinkInvalid;              \
+    (i)++,(hElement)=LST2_M_SingleLinkGetNextElement(n,(hElement))              \
+);}
 #define LST3_M_StaticInsertBetween(hAnchor,hElement,hPrevElement,hNextElement)  LST3_M_SingleLinkInsertBetween(SLk, hAnchor,hElement,hPrevElement,hNextElement)
+#define LST3_M_StaticWhatElementNumber(_hElement0,_hAnchor, _hIterator, _i)     LST3_M_SingleLinkWhatElementNumber(SLk, _hElement0,_hAnchor, _hIterator, _i)
 
 #endif

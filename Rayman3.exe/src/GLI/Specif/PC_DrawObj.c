@@ -150,15 +150,6 @@ struct GLI_tdstDrawSprite_
     struct { unsigned long a5_ulUnknown[5]; struct GLI_tdstMaterial_ **p_hMaterial; } *p_stElement;
     unsigned long a10_ulUnknown[10];
 };
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
 
 void GLI_vEndWorldSprites(void);
 void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);

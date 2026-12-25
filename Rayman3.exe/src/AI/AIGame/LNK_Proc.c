@@ -22,23 +22,6 @@
 #include "ago.h"
 #include "LDR/Specif/u_string.h"
 
-#define MTH3D_M_xNormVector( VectA )                                            \
-                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-
 struct LNK_CutPoint_ {
     struct MTH3D_tdstVector_ Position;
     struct MTH3D_tdstVector_ Speed;
@@ -1007,6 +990,109 @@ void fn_Mechanics(struct LinkActorType_ * p_link)
             fn_NetSendEvent(p_link, (enum LinkNetEventType_)0x6b, 0, &vNullVector, 0.0f);
         }
     }
+}
+
+struct IntersectionPoint_* fn_stSegmentDistance(struct LinkActorType_* p_link, unsigned short k, unsigned short i)
+{
+    static struct IntersectionPoint_ DP;
+    struct MTH3D_tdstVector_* p0;
+    struct MTH3D_tdstVector_* p1;
+    struct MTH3D_tdstVector_* p2;
+    struct MTH3D_tdstVector_* p3;
+    struct MTH3D_tdstVector_ u, v, w;
+    float a, b, c, d, e, f;
+    float s, t, det;
+
+    p0 = &p_link->a_Cutpoint[k].Position;
+    p1 = &p_link->a_Cutpoint[k + 1].Position;
+    p2 = &p_link->a_Cutpoint[i].Position;
+    p3 = &p_link->a_Cutpoint[i + 1].Position;
+    MTH3D_M_vSubVector(&u, p1, p0);
+    MTH3D_M_vSubVector(&v, p3, p2);
+    MTH3D_M_vSubVector(&w, p0, p2);
+    a = MTH3D_M_xDotProductVector(&u, &u);
+    b = -MTH3D_M_xDotProductVector(&u, &v);
+    c = MTH3D_M_xDotProductVector(&v, &v);
+    d = MTH3D_M_xDotProductVector(&u, &w);
+    e = -MTH3D_M_xDotProductVector(&v, &w);
+    f = MTH3D_M_xDotProductVector(&w, &w);
+    det = a * c - b * b;
+    if (det > 0.0f)
+    {
+        det = 1.0f / det;
+        s = (b * e - c * d) * det;
+        t = (b * d - a * e) * det;
+        if (s >= 0.0f && s <= 1.0f && t >= 0.0f && t <= 1.0f)
+        {
+            DP.xDist = a * s * s + 2.0f * (b * s * t + d * s + e * t) + c * t * t + f;
+            MTH3D_M_vMulScalarVector(&u, s, &u);
+            MTH3D_M_vMulScalarVector(&v, t, &v);
+            MTH3D_M_vAddVector(&u, p0, &u);
+            MTH3D_M_vAddVector(&v, p2, &v);
+            MTH3D_M_vAddVector(&DP.Point, &u, &v);
+            MTH3D_M_vMulScalarVector(&DP.Point, 0.5f, &DP.Point);
+        }
+        else
+            DP.xDist = -1.0f;
+    }
+    else
+        DP.xDist = -1.0f;
+    return &DP;
+}
+
+int fn_DeleteLoops(struct LinkActorType_* p_link)
+{
+    static struct MTH3D_tdstVector_ stLastSegment;
+    static struct MTH3D_tdstVector_ stFirstSegment;
+    unsigned short nb;
+    int bLoop;
+    unsigned short i;
+    short temp16;
+    short k;
+    struct IntersectionPoint_* Ipoint;
+
+    i = 0;
+    bLoop = 0;
+    Ipoint = NULL;
+    nb = p_link->ui_CutPointNb;
+    if (nb > 3)
+    {
+        k = -1;
+        while (!bLoop && k < nb - 2)
+        {
+            k++;
+            for (i = 0; i < nb - 2; i++)
+            {
+                if (k != i && k != i - 1 && k != i + 1)
+                {
+                    Ipoint = fn_stSegmentDistance(p_link, k, i);
+                    if (Ipoint->xDist >= 0.0f && Ipoint->xDist < p_link->xRay)
+                    {
+                        bLoop = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        if (bLoop)
+        {
+            if (i < k)
+            {
+                temp16 = i;
+                i = k;
+                k = temp16;
+            }
+            MTH3D_M_vSubVector(&stFirstSegment, &p_link->a_Cutpoint[k + 1].Position, &p_link->a_Cutpoint[k].Position);
+            MTH3D_M_vSubVector(&stLastSegment, &p_link->a_Cutpoint[i].Position, &p_link->a_Cutpoint[i + 1].Position);
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[k + 1].Position, &Ipoint->Point);
+            MTH3D_M_vAddVector(&p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[k + 1].Normal, &p_link->a_Cutpoint[i].Normal);
+            MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Normal, 0.5f, &p_link->a_Cutpoint[k + 1].Normal);
+            MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Speed, 0.3f, &p_link->a_Cutpoint[k + 1].Normal);
+            fn_DeleteCutPoint(p_link, k + 2, i);
+            AGO_vAddParticle(45, &Ipoint->Point, &Ipoint->Point, hVisualMaterial[p_link->ui_Material], 4.0f);
+        }
+    }
+    return bLoop;
 }
 
 void FUN_004e8ea0(struct LinkActorType_* p_link)

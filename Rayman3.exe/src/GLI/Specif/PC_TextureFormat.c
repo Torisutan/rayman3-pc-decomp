@@ -7,14 +7,24 @@
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
-long __cdecl FUN_00485890(struct GLI_tdstTexture_ *p_stTexture)
+long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->uwRealHeight;
 }
 
-long __cdecl FUN_004858a0(struct GLI_tdstTexture_ *p_stTexture)
+long __cdecl TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->uwRealWidth;
+}
+
+long __cdecl TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture)
+{
+    return p_stTexture->ulTextureCaps;
+}
+
+void __cdecl TEX_fn_vSetTextureCaps(struct GLI_tdstTexture_ *p_stTexture, long _lTextureCaps)
+{
+    p_stTexture->ulTextureCaps = _lTextureCaps;
 }
 
 void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX, BOOL bTilingY)

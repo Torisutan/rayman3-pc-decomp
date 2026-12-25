@@ -16,13 +16,6 @@
 float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
-#define MTH3D_M_vNormalizeVector(p_stVector) \
-    { \
-        float xNorm = MTH3D_M_xNorm3((p_stVector)->xX, (p_stVector)->xY, (p_stVector)->xZ); \
-        if (xNorm != 0.0f) \
-            MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector); \
-    }
-
 short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, short* p_xNbPickInfo);
 
 struct MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
@@ -175,6 +168,50 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
 
     HIE_fn_bPopMatrix();
     return *p_xNbPickInfo;
+}
+
+unsigned char HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *_p_stVertexA, struct MTH3D_tdstVector_ *_p_stVectAB, struct HIE_tdstSuperObject_ *hSprObj, struct MTH3D_tdstVector_ *_p_stHit, struct MTH3D_tdstVector_ *_p_stNormal, struct HIE_tdstSuperObject_ **_p_hSprObjHit, struct GMT_tdstCollideMaterial_ **_p_hColMat)
+{
+    struct HIE_tdstPickInfo_ aDEF_stIntersInfo[HIE_C_DepthPickingObjects];
+    struct COL_tdstCollideObject_ *p_stCollObject;
+    struct GLI_tdstDataOfElement_ *p_stDataOfElement;
+    struct MTH3D_tdstVector_ stNormal;
+
+    if (HIE_bIntersectSegmentWithSuperObject(_p_stVertexA, _p_stVectAB, hSprObj, aDEF_stIntersInfo) > 0)
+    {
+        p_stCollObject = aDEF_stIntersInfo[0].hCollideObject;
+        p_stDataOfElement = &aDEF_stIntersInfo[0].stPickedObject.aDEF_stDataOfElement[0];
+        if (HIE_fn_ulGetSuperObjectType(aDEF_stIntersInfo[0].hSprObject) & 0x67A)
+            *_p_hSprObjHit = aDEF_stIntersInfo[0].hSprObject;
+        else
+            *_p_hSprObjHit = NULL;
+        MTH3D_M_vCopyVector(_p_stHit, &p_stDataOfElement->stHit);
+        if (p_stCollObject->d_xListOfElementsTypes[p_stDataOfElement->xElements] == 7)
+        {
+            struct MTH3D_tdstVector_ stSphereCenter;
+            struct COL_tdstElementSpheres_ *p_stElementSpheres = (struct COL_tdstElementSpheres_ *)p_stCollObject->d_stListOfElements[p_stDataOfElement->xElements];
+
+            MAT_fn_vApplyOnVertex(&stSphereCenter, HIE_fn_hGetSuperObjectGlobalMatrix(*_p_hSprObjHit), &p_stCollObject->d_stListOfPoints[p_stElementSpheres->d_stListOfSpheres[p_stDataOfElement->xIndexOfFace].xCenterPoint]);
+            MTH3D_M_vSubVector(_p_stNormal, _p_stHit, &stSphereCenter);
+            MTH3D_M_vNormalizeVector(_p_stNormal, _p_stNormal);
+        }
+        else
+        {
+            COL_vGetNormalOfGeometricObjectElement(p_stCollObject, p_stDataOfElement->xElements, p_stDataOfElement->xIndexOfFace, &stNormal);
+            MAT_fn_vApplyOnVector(_p_stNormal, HIE_fn_hGetSuperObjectGlobalMatrix(*_p_hSprObjHit), &stNormal);
+            MTH3D_M_vNormalizeVector(_p_stNormal, _p_stNormal);
+        }
+        if (_p_hColMat)
+        {
+            struct GMT_tdstGameMaterial_ *hMaterial = NULL;
+
+            COL_vGetGameMaterialOfIndexedTriangles(p_stCollObject, p_stDataOfElement->xElements, &hMaterial);
+            if (hMaterial)
+                *_p_hColMat = GMT_fn_hGetCollideMaterial(hMaterial);
+        }
+        return 1;
+    }
+    return 0;
 }
 
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj)

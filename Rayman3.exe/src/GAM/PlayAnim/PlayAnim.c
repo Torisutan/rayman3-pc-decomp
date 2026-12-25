@@ -1940,16 +1940,6 @@ unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject)
     return 0;
 }
 
-__inline MTH_tdxReal MTH3D_M_xSqrVector(struct MTH3D_tdstVector_* VectA)
-{
-    MTH_tdxReal xX, xY, xZ;
-
-    xX = VectA->xX;
-    xY = VectA->xY;
-    xZ = VectA->xZ;
-    return MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
-}
-
 void FUN_00457c60(struct GEO_tdstGeometricObject_* p_stGeoObj, char* a_cModifiedPoint)
 {
     char a_cComputedNormal[5000];

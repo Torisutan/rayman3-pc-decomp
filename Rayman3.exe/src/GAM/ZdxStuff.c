@@ -21,6 +21,8 @@
 #include "HMU.h"
 #include "POS.h"
 
+static __inline struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData);
+
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
@@ -128,6 +130,70 @@ struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneTyp
    if( M_GetMSHandle(hSuperObj,CollSet) )
       return( fn_hGetCurrentZoneSetOfType(ucZoneType,M_GetMSHandle(hSuperObj,CollSet)) );
    return NULL;
+}
+
+void __cdecl fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_ *_hCharacter)
+{
+   ACP_tdxIndex xIndex,xI;
+   struct tdstZoneSetEncapsulation_ * p_stZSE;
+   struct tdstCsaList_* hCsaList = NULL;
+   struct tdstState_ *hStateTmp, *hFirstState;
+   MS_tdxHandleToCollSet hCollSet;
+   struct LST2_tdstAnchorTotdxHandleToStateOpt *hAnchor;
+
+   hCollSet = M_GetMSHandle(_hCharacter,CollSet);
+   if( !hCollSet )
+      return;
+
+   hFirstState = fn_h3dDataGetCurrentState(M_GetMSHandle(_hCharacter,3dData));
+   if( hFirstState->p_stAnim && hFirstState->p_stAnim->ucFlagMergeAnim == 1 )
+      return;
+   hAnchor=& fn_h3dDataGetFamily(M_GetMSHandle(_hCharacter,3dData))->hForStateArray;
+   LST3_M_StaticWhatElementNumber(hFirstState,hAnchor,hStateTmp,xIndex);
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdd,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdd,hCollSet,(struct tdstZoneSetList_*)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdd,hCollSet,(struct tdstZoneSetList_*)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZde,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZde,hCollSet,(struct tdstZoneSetList_*)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZde,hCollSet,(struct tdstZoneSetList_*)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdr,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdr,hCollSet,(struct tdstZoneSetList_*)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdr,hCollSet,(struct tdstZoneSetList_*)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdm,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdm,hCollSet,(struct tdstZoneSetList_*)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdm,hCollSet,(struct tdstZoneSetList_*)NULL);
+   }
 }
 
 long fn_bHadToCorrectActivationList(struct tdstCsaList_ *_p_stCsaList, long _lNumberOfState)
@@ -320,6 +386,58 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
             }
         }
     }
+}
+
+struct COL_tdstCollideObject_ * ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
+            struct HIE_tdstSuperObject_* _hCharacter,
+            unsigned char _ucZoneType,
+            unsigned char _ucModuleOrCharacter,
+            unsigned char _ucChannelNumber,
+            struct MAT_tdstTransformation_ **_p_hMatrix)
+{
+    struct COL_tdstCollideObject_ * hGeoObj;
+    struct HIE_tdstSuperObject_  *hModule, *hModuleIfZoom;
+    long                  lType;
+    void                 *hPhysical;
+    void                 *hPhyCollSet;
+
+    if (_ucModuleOrCharacter)
+    {
+        hModuleIfZoom = hModule = fn_hGetSuperObjectInChannel(
+            fn_h3dDataGetChannelSOList(M_GetMSHandle(_hCharacter, 3dData)), _ucChannelNumber);
+        if (!hModule)
+            return NULL;
+        lType = HIE_fn_ulGetSuperObjectType(hModule);
+        if ((lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror)) == 0)
+        {
+            hModuleIfZoom = fn_hGetSuperObjectInChannel(
+                fn_h3dDataGetChannelSOList(M_GetMSHandle(_hCharacter, 3dData)),
+                (unsigned short)(_ucChannelNumber + C_wMaskForZoom));
+            if (!hModuleIfZoom)
+                return NULL;
+        }
+        hPhysical   = HIE_fn_hGetSuperObjectObject(hModuleIfZoom);
+        hPhyCollSet = PO_fn_hGetCollideSet(hPhysical);
+        if (!hPhyCollSet)
+            return NULL;
+        hGeoObj = PCS_fn_hGetGeoObjOfPhysicalCollSet(_ucZoneType, hPhyCollSet);
+        if (!hGeoObj)
+            return NULL;
+
+        *_p_hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hModule);
+        return hGeoObj;
+    }
+    else
+    {
+
+        hGeoObj = fn_hIsThisZoneActive(_hCharacter, _ucZoneType, (unsigned char)(_ucChannelNumber - 1));
+        if (hGeoObj)
+        {
+            *_p_hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter);
+            return hGeoObj;
+        }
+    }
+    return NULL;
 }
 
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(

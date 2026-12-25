@@ -23,21 +23,6 @@ void AGO_vTrianglesInit(void);
 void LUM_vInit(void);
 void FUN_004a7ca0(void);
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-
 #define MAX_GAUGES 40
 #define MAX_ICONES 200
 
@@ -1223,6 +1208,8 @@ void AGO_vTrianglesInit(void)
     g_NbAGO_Triangles = 0;
 }
 
+#define AGO_TRI_FADE 0x00002
+
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)
 {
     struct AGO_Triangles_* p;
@@ -1267,8 +1254,62 @@ void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float
     p->DelayTime = (unsigned int)DelayTime;
 
     p->type = 0;
-    if (Parameter & 2)
-        p->type |= 2;
+    if (Parameter & 0x02)
+        p->type |= AGO_TRI_FADE;
+}
+
+void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_ *p_stVpt)
+{
+    struct AGO_Triangles_ *p;
+    int i;
+
+    g_AGO_NbEngineFramesSinceStart++;
+
+    for (i = 0; i < g_NbAGO_Triangles; i++)
+    {
+        p = &(g_pAGO_Triangles[i]);
+
+        if (p->type & AGO_TRI_FADE)
+        {
+            p->fTransparency=255.0f-255.0f*((float)(g_AGO_NbEngineFramesSinceStart-p->CreationTime-1))/((float)(p->DelayTime));
+        }
+
+        GLI_vSetGlobalAlpha(p->fTransparency);
+
+        GLI_vDisplayWorldTriangle(
+            p_stVpt,
+            p->c,
+            p->uv,
+            p->VisualMaterial);
+
+        if (g_AGO_NbEngineFramesSinceStart-p->CreationTime>=p->DelayTime)
+        {
+            p->type|=0x80000000;
+        }
+    }
+
+    i = 0;
+    while (i < g_NbAGO_Triangles)
+    {
+        p = &(g_pAGO_Triangles[i]);
+
+        if (p->type & 0x80000000)
+        {
+            int j;
+            struct AGO_Triangles_ *p1;
+            struct AGO_Triangles_ *p2;
+
+            for (j = i + 1; j < g_NbAGO_Triangles; j++)
+            {
+                p1 = &(g_pAGO_Triangles[j - 1]);
+                p2 = &(g_pAGO_Triangles[j]);
+                memcpy(p1, p2, sizeof(struct AGO_Triangles_));
+            }
+
+            g_NbAGO_Triangles--;
+        }
+        else i++;
+    }
 }
 
 void AGO_vClearUnwanted110AGOsForDemos(void)

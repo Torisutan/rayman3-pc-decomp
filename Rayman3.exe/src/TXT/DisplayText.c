@@ -54,8 +54,6 @@ struct _JFFTXT_ g_JFFTXT[200];
         }                                                    \
     }
 
-#define RAND_MAX 0x7fffffff
-
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 
 static __inline unsigned int TXT_strlen(const char* s)
@@ -81,23 +79,6 @@ __inline int TXT_atoi(char* s)
     int n = 0;
     while (*s) n = n * 10 + (*s++ - '0');
     return n;
-}
-
-__inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond, struct _tdstDefCharacter* p_stDefC)
-{
-    unsigned short i;
-    struct _tdstFont* p_stFont = &g_ListOfFonts[g_ucCurrentNumFont];
-
-    for (i = 0; i < p_stFont->uwNbKerning; i++)
-    {
-        if (p_stFont->TabOfKerningPairsNotNull[i].wFirst == ucFirst && p_stFont->TabOfKerningPairsNotNull[i].wSecond == ucSecond)
-        {
-            if (p_stDefC->uwXBlackBox == 0)
-                return 0.0f;
-            return (float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox * (float)p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
-        }
-    }
-    return 0.0f;
 }
 
 void FUN_0043f900(int _iStringNumber)
@@ -355,6 +336,23 @@ void TXT_ChangeDefaultColor(float xR, float xG, float xB)
     TXT_g_ulDefaultColor = (int)(xR * 255.0f) << 16;
     TXT_g_ulDefaultColor |= (int)(xG * 255.0f) << 8;
     TXT_g_ulDefaultColor |= (int)(xB * 255.0f);
+}
+
+float TXT_fn_fGetKerning(unsigned char ucFont, unsigned char ucFirst, unsigned char ucSecond, struct _tdstDefCharacter* p_stDefC)
+{
+    unsigned short i;
+    struct _tdstFont* p_stFont = &g_ListOfFonts[ucFont];
+
+    for (i = 0; i < p_stFont->uwNbKerning; i++)
+    {
+        if (p_stFont->TabOfKerningPairsNotNull[i].wFirst == ucFirst && p_stFont->TabOfKerningPairsNotNull[i].wSecond == ucSecond)
+        {
+            if (p_stDefC->uwXBlackBox == 0)
+                return 0.0f;
+            return ((float)p_stDefC->uwW / (float)p_stDefC->uwXBlackBox) * p_stFont->TabOfKerningPairsNotNull[i].wKernAmount;
+        }
+    }
+    return 0.0f;
 }
 
 void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)
@@ -733,6 +731,31 @@ void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String,
         TXT_g_GettingExtents = 0;
         TXT_vDrawString(stVpt, p);
     }
+}
+
+void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor)
+{
+    unsigned int ulOldDefaultColor = TXT_g_ulDefaultColor;
+
+    TXT_g_ulDefaultColor = ulTextColor;
+    TXT_vAfficheSimple(stVpt, String, x, y, z);
+    TXT_g_ulDefaultColor = ulOldDefaultColor;
+}
+
+int FUN_00441d70(char* String, float x, float y, float z, unsigned int ulTextColor)
+{
+    if (g_hMaterialForText)
+    {
+        TXT_vAfficheSimpleWithColor(&g_stEngineStructure.a_stViewportAttr[0], String, x, y, z, ulTextColor);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void TXT_vAfficheSimpleWithShadow(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor)
+{
+    TXT_vAfficheSimpleWithColor(stVpt, String, x + 2.0f, y + 2.0f, z, 0xFF010101);
+    TXT_vAfficheSimpleWithColor(stVpt, String, x, y, z, ulTextColor);
 }
 
 void fn_vInitFont(void)

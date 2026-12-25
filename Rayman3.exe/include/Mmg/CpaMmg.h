@@ -39,6 +39,8 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 
 #define C_BlockWithFreeFlag 0
 #define C_BlockWithoutFreeFlag 1
+#define C_Check_AlignementFlag 4
+#define C_Check_OverflowFlag 8
 #define C_FillTheBlockWithCleanKeyFlag 2
 #define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
 #define C_ucFalse (0)
@@ -64,6 +66,8 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
                 }
 #define Mmg_M_InitMmg(ModuleName) Mmg_M_InitMmgV5_1_0(ModuleName, C_ulDefaultMaxNbDynamicMalloc)
 #define Mmg_M_InitMmgV5_1_0(ModuleName, ulMaxNbDynamicMalloc) Mmg_fn_v_InitMmg(g_uc##ModuleName##ModuleId, E_uc##ModuleName##MaxBlocksNb, ulMaxNbDynamicMalloc)
+#define Mmg_M_PrintBlockStatisticWithModuleId(ucModuleId, ucBlockId) \
+	Mmg_fn_vPrintBlockStatistic (ucModuleId, g_a_p_stMmgModuleBlocksInfo[ucModuleId], ucBlockId);
 #define Mmg_M_SetModeAlloc4Ch(ModuleAbreviation, ucNewMode, C_ucMmgDefaultChannel) Mmg_fn_v_SetModeAlloc(g_uc##ModuleAbreviation##ModuleId, ucNewMode, C_ucMmgDefaultChannel)
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 #define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);

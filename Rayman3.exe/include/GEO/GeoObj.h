@@ -29,7 +29,8 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_ xBoudingSphereCenter;
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
     short xNbEdgesDI;
-    short xUnknown42;
+    unsigned char ucUnknown42;
+    unsigned char ucUnknown43;
     unsigned long ulUnknown44;
     int bUsedForShadowDrawing;
     int bUsedForShadowCreating;

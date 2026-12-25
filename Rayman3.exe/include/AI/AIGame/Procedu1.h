@@ -5,7 +5,6 @@
 
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
-struct MTH3D_tdstVector_;
 struct tdstNodeInterpret_;
 
 struct AI_tdstBatchOrder_ {
@@ -33,7 +32,7 @@ extern float MEC_g_xWalkCoeff;
 
 float tanf(float);
 void AI_vBatchProccessOrder(void);
-void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_* p_stImposedAxis, struct MTH3D_tdstVector_* p_stProposedAxis, unsigned short uwMode);
+void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);

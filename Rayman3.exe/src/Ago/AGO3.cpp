@@ -51,13 +51,6 @@ extern "C" int GLI_vDrawWorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* param0, G
 
 extern "C" float* p_fCosTable;
 
-inline float MTH3D_M_xSqrVector(MTH3D_tdstVector_* VectA)
-{
-    float xX = VectA->xX, xY = VectA->xY, xZ = VectA->xZ;
-    return (xX * xX + xY * xY) + (xZ * xZ);
-}
-#define MTH3D_M_xNormVector(VectA) MTH_M_xSqrt(MTH3D_M_xSqrVector(VectA))
-
 inline float AGO3_xFastCos(float xAngle)
 {
     return p_fCosTable[((int)(xAngle * 81.48733f) + 0x80) & 0x1ff];
@@ -2705,6 +2698,90 @@ AGO3_CustomRipple::AGO3_CustomRipple(void)
     m_fInvRippleFadeInDistance = 1.0f;
     m_fTotalDuration = m_fStartEndRippleTime = 0.0f;
     m_dwAutoStartStop = 0;
+}
+
+void AGO3_CustomRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fStartStop)
+{
+    unsigned int ulSprite;
+    AGO3_CR2_SpriteData* pSpriteData;
+    float xNorm;
+    float fInvNumRipples;
+
+    m_Finished = 0;
+    m_Position = *p_stStartingPosition;
+    m_pMat1 = pMat1;
+    m_fCreationTime = g_ffFrameTime;
+
+    if (fStartStop == 0.0f)
+    {
+        m_bRegeneration = 0;
+        m_fTime2 = m_fTime;
+    }
+    else if (fStartStop == 1.0f)
+    {
+        m_bRegeneration = 1;
+    }
+
+    if (!m_bFirstTime)
+        return;
+
+    if (AGO_bPrevAGOWasExtraParam)
+    {
+        m_fSpaceBetweenTwoSprites = AGO_gExtraParameter1[0];
+        m_fMainSize = AGO_gExtraParameter1[1];
+        if (m_fMainSize == 0.0f)
+            m_fMainSize = 0.001f;
+        m_fMaxSizePercentage = AGO_gExtraParameter1[2];
+        if (m_fMaxSizePercentage == 0.0f)
+            m_fMaxSizePercentage = 0.001f;
+        m_fMaxSizePercentage = m_fMaxSizePercentage / m_fMainSize;
+        m_fRippleFadeInDistance = AGO_gExtraParameter2[0];
+        m_fTotalDuration = AGO_gExtraParameter2[2];
+        m_dwAutoStartStop = (unsigned int)AGO_gExtraFloatParameter;
+    }
+
+    m_fRippleLength = p_stDirection->xX * p_stDirection->xX + p_stDirection->xY * p_stDirection->xY + p_stDirection->xZ * p_stDirection->xZ;
+    if (m_fRippleLength > 0.0f)
+        m_fRippleLength = MTH_M_xSqrt(m_fRippleLength);
+
+    m_dwNumRipples = (unsigned int)(0.5f + m_fRippleLength / m_fSpaceBetweenTwoSprites);
+    if (m_dwNumRipples > 64)
+        m_dwNumRipples = 64;
+    fInvNumRipples = m_dwNumRipples ? 1.0f / (float)(m_dwNumRipples - 1) : 1.0f;
+
+    m_fSpaceBetweenTwoSprites = m_fRippleLength * fInvNumRipples;
+    m_fIntermediatePercentage = m_fMaxSizePercentage * fInvNumRipples;
+    m_fRippleFadeOutDistance = m_fRippleLength - m_fRippleFadeInDistance;
+    if (m_fRippleFadeInDistance)
+        m_fInvRippleFadeInDistance = 1.0f / m_fRippleFadeInDistance;
+
+    if (AGO_bPrevAGOWasExtraParam)
+        m_fTimeToReachNextLevel = m_fRippleLength * fInvNumRipples / AGO_gExtraParameter2[1];
+
+    if (m_fTotalDuration != 0.0f && !(m_dwAutoStartStop & 2))
+        m_fStartEndRippleTime = m_fTotalDuration - m_fTimeToReachNextLevel * (float)m_dwNumRipples;
+
+    if (p_stDirection->xX != 0.0f && p_stDirection->xX != 0.0f && p_stDirection->xX != 0.0f)
+    {
+        xNorm = 1.0f / MTH3D_M_xNormVector(p_stDirection);
+        MTH3D_M_vMulScalarVector(&m_stDirection, xNorm, p_stDirection);
+        AGO_Define_OrthogonalVectors(&m_stDirection, &m_stInitialPosition, &m_stAdditionnalVector);
+    }
+    else
+    {
+        m_Finished = 1;
+        return;
+    }
+
+    if (fStartStop == 2.0f)
+    {
+        pSpriteData = &m_a_stSprite[m_ulFirstSprite];
+        for (ulSprite = 0; ulSprite < m_dwNumRipples; ulSprite++)
+        {
+            pSpriteData->ulType = ulSprite == 0 ? 0 : 2;
+            pSpriteData++;
+        }
+    }
 }
 
 void AGO3_CustomRipple::Process(void)

@@ -35,7 +35,31 @@ struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 union AI_tduFloatBits_ { float f; unsigned int u; };
 
+void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
+void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
+static __inline
+void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
+	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+static __inline
+struct tdstAChannel_* fn_h3dDataGetChannelSOList(MS_tdxHandleTo3dData h_3dData)
+{
+	return (h_3dData->hArrayOfChannels);
+}
 
 INLINE
 unsigned long fn_ulStandardGameGetAICustomBits(struct tdstStandardGame_* _hStdGame)
@@ -357,6 +381,106 @@ struct tdstNodeInterpret_* fn_p_stCollideReinitCommunicationProc(struct HIE_tdst
     return p_stTree;
 }
 
+void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode)
+{
+    struct MTH3D_tdstVector_ stI;
+    struct MTH3D_tdstVector_ stJ;
+    struct MTH3D_tdstVector_ stK;
+    struct MTH3D_tdstVector_ stTmp;
+
+    MAT_fn_vGetRotationVectors(hMatrix, &stI, &stJ, &stK);
+    if (MTH3D_M_bIsNullVector(&stImposedAxis)) {
+        switch (uwMode) {
+        case 0:
+        case 1:
+            MTH3D_M_vCopyVector(&stImposedAxis, &stJ);
+            break;
+        case 2:
+        case 3:
+            MTH3D_M_vCopyVector(&stImposedAxis, &stK);
+            break;
+        case 4:
+        case 5:
+            MTH3D_M_vCopyVector(&stImposedAxis, &stI);
+            break;
+        }
+    } else {
+        MTH3D_M_vNormalizeVector(&stImposedAxis, &stImposedAxis);
+        if (uwMode == 0 || uwMode == 1) {
+            MTH3D_M_vNegVector(&stImposedAxis, &stImposedAxis);
+        }
+    }
+    if (MTH3D_M_bIsNullVector(&stProposedAxis)) {
+        switch (uwMode) {
+        case 0:
+        case 4:
+            MTH3D_M_vCopyVector(&stProposedAxis, &stK);
+            break;
+        case 1:
+        case 3:
+            MTH3D_M_vCopyVector(&stProposedAxis, &stI);
+            break;
+        case 2:
+        case 5:
+            MTH3D_M_vCopyVector(&stProposedAxis, &stJ);
+            break;
+        }
+    } else {
+        MTH3D_M_vNormalizeVector(&stProposedAxis, &stProposedAxis);
+        if (uwMode == 2 || uwMode == 5) {
+            MTH3D_M_vNegVector(&stProposedAxis, &stProposedAxis);
+        }
+    }
+
+    switch (uwMode) {
+    case 5:
+    default:
+        MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stK, &stTmp);
+        MTH3D_M_vCrossProductVector(&stJ, &stK, &stImposedAxis);
+        break;
+    case 4:
+        MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stJ, &stTmp);
+        MTH3D_M_vCrossProductVector(&stK, &stImposedAxis, &stJ);
+        break;
+    case 3:
+        MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stJ, &stTmp);
+        MTH3D_M_vCrossProductVector(&stI, &stJ, &stImposedAxis);
+        break;
+    case 2:
+        MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stI, &stTmp);
+        MTH3D_M_vCrossProductVector(&stJ, &stImposedAxis, &stI);
+        break;
+    case 1:
+        MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stK, &stTmp);
+        MTH3D_M_vCrossProductVector(&stI, &stImposedAxis, &stK);
+        break;
+    case 0:
+        MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
+        if (!MTH3D_M_bIsNullVector(&stTmp))
+            MTH3D_M_vNormalizeVector(&stI, &stTmp);
+        MTH3D_M_vCrossProductVector(&stK, &stI, &stImposedAxis);
+        break;
+    }
+
+    if (uwMode < 2) {
+        MAT_fn_vSetRotationVectors(hMatrix, &stI, &stImposedAxis, &stK);
+    } else if (uwMode < 4) {
+        MAT_fn_vSetRotationVectors(hMatrix, &stI, &stJ, &stImposedAxis);
+    } else {
+        MAT_fn_vSetRotationVectors(hMatrix, &stImposedAxis, &stJ, &stK);
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stBatchSetPersoAtModulePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
@@ -445,6 +569,81 @@ void AI_vBatchProccessOrder(void)
         }
     }
     AI_gs_uwNbrBatchOrder = 0;
+}
+
+void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder)
+{
+    struct HIE_tdstSuperObject_* hPersoToMove;
+    struct HIE_tdstSuperObject_* hChannelSO;
+    struct HIE_tdstSuperObject_* hChild;
+    struct tdstDynam_* hDynam;
+    struct MAT_tdstTransformation_* hRefMatrix;
+    struct MAT_tdstTransformation_* hMatrix;
+    struct MTH3D_tdstVector_ stTempVector1;
+    struct MTH3D_tdstVector_ stTempVector2;
+
+    hChannelSO = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stBatchOrder->u.SetPersoAtModPos.hRefPerso, 3dData)), p_stBatchOrder->u.SetPersoAtModPos.ucRefChannel);
+    if (hChannelSO)
+    {
+        hPersoToMove = p_stBatchOrder->u.SetPersoAtModPos.hPersoToMove;
+        HIE_fn_vUpdateGlobalMatrix(hChannelSO);
+        HIE_fn_vUpdateGlobalMatrix(hPersoToMove->hFatherDyn);
+        hRefMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hChannelSO);
+        hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hPersoToMove);
+        hDynam = M_GetMSHandle(hPersoToMove, Dynam);
+        MAT_fn_vApplyOnVector(&stTempVector1, hRefMatrix, &p_stBatchOrder->u.SetPersoAtModPos.stShift);
+        POS_fn_vGetTranslationVector(hRefMatrix, &stTempVector2);
+        MTH3D_M_vAddVector(&stTempVector1, &stTempVector1, &stTempVector2);
+        if (hDynam && fn_p_stDynamGetDynamics(hDynam))
+        {
+            MEC_vInitTranslation(fn_p_stDynamGetDynamics(hDynam), hPersoToMove, &stTempVector1);
+            *hMatrix = *hRefMatrix;
+            POS_fn_vSetTranslationVectorInlined(hMatrix, &stTempVector1);
+            MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
+            HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
+        }
+        else
+        {
+            *hMatrix = *hRefMatrix;
+            POS_fn_vSetTranslationVectorInlined(hMatrix, &stTempVector1);
+            HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
+        }
+        for (hChild = hPersoToMove->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+            HIE_fn_vInvalidateHierarchy(hChild);
+        HIE_fn_vRefreshHierarchy(hPersoToMove);
+    }
+}
+
+void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder)
+{
+    struct HIE_tdstSuperObject_* hPerso;
+    struct HIE_tdstSuperObject_* hChild;
+    struct MTH3D_tdstVector_ stImposedAxis;
+    struct MTH3D_tdstVector_ stProposedAxis;
+    struct tdstDynam_* hDynam;
+    struct MAT_tdstTransformation_* hMatrix;
+
+    hPerso = p_stBatchOrder->u.SetPersoOrientation.hPerso;
+    HIE_fn_vUpdateGlobalMatrix(hPerso);
+    hDynam = M_GetMSHandle(hPerso, Dynam);
+    hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hPerso);
+    if (!p_stBatchOrder->u.SetPersoOrientation.bGlobalVectors)
+    {
+        MAT_fn_vApplyOnVector(&stImposedAxis, hMatrix, &p_stBatchOrder->u.SetPersoOrientation.stImposedAxis);
+        MAT_fn_vApplyOnVector(&stProposedAxis, hMatrix, &p_stBatchOrder->u.SetPersoOrientation.stProposedAxis);
+    }
+    else
+    {
+        stImposedAxis = p_stBatchOrder->u.SetPersoOrientation.stImposedAxis;
+        stProposedAxis = p_stBatchOrder->u.SetPersoOrientation.stProposedAxis;
+    }
+    AI_vComputeNewRotationMatrix(hMatrix, stImposedAxis, stProposedAxis, p_stBatchOrder->u.SetPersoOrientation.uwMode);
+    HIE_fn_vComputeNewRelativeMatrix(hPerso);
+    for (hChild = hPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        HIE_fn_vInvalidateHierarchy(hChild);
+    HIE_fn_vRefreshHierarchy(hPerso);
+    if (hDynam && fn_p_stDynamGetDynamics(hDynam))
+        MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
 }
 
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder)

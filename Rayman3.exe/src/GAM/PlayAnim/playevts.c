@@ -16,8 +16,20 @@
 #include "PLD.h"
 #include "TMP.h"
 
+void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HIE_tdstSuperObject_* p_stSuperObject);
+unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent);
+void *GAM_fn_p_xGetEventOfEvent(struct tdstEvent_ *_p_stEvent);
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
+unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent);
+unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
+
+unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
+static __inline
+struct tdstAChannel_* fn_h3dDataGetChannelSOList(MS_tdxHandleTo3dData h_3dData)
+{
+	return (h_3dData->hArrayOfChannels);
+}
 
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned short uwFirstFrame)
 {
@@ -143,6 +155,98 @@ void fn_vPlayEventsSinceLastOneNoLoop( struct HIE_tdstSuperObject_ *p_stSuperObj
 	}
 }
 
+void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HIE_tdstSuperObject_* p_stSuperObject)
+{
+	union _SND_tduRefEvt SoundEvt;
+
+	switch( GAM_fn_ucGetTypeOfEvent(p_stEvent) )
+	{
+	case C_ucSOUND_EVENT :
+		{
+			int lChannel, lType, lSemaphore;
+
+			if (p_stEvent->uwIsLocalized)
+			{
+				lChannel = (int)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				if (!lChannel)
+					lChannel = -1;
+			}
+			else
+				lChannel = -1;
+			SoundEvt.Id=GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			switch( FUN_0046e400(p_stEvent) )
+			{
+			case 1 :
+				lType = g_lSoundObjectTypeAmbiance;
+				break;
+			case 2 :
+				lType = g_lSoundObjectTypeVoice;
+				break;
+			case 3 :
+				lType = g_lSoundObjectTypeMusic;
+				break;
+			case 4 :
+				lType = g_lSoundObjectTypeMenu;
+				break;
+			default :
+				lType = g_lSoundObjectTypeAnim;
+				break;
+			}
+			lSemaphore = GAM_fn_ulGetBinaryEventIdOfEvent(p_stEvent);
+			if (lSemaphore != -3)
+				lType = g_lSoundObjectTypeVoice;
+			if (!g_DEMO_AutoPlay)
+				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(int)p_stSuperObject,lChannel,lType,SoundEvt,0,NULL);
+		}
+		break;
+	case C_ucGENERATE_EVENT :
+		{
+			struct tdst3dData_* h3dData = M_GetMSHandle(p_stSuperObject,3dData);
+
+			if (h3dData->h_CurrentCineActor && h3dData->h_CurrentCineActor->pCine)
+				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = GAM_fn_p_xGetEventOfEvent(p_stEvent);
+		}
+		break;
+	case C_ucGENERIC_EVENT :
+		{
+			int lEvent;
+			unsigned char ucTypeOfEvent;
+			struct HIE_tdstSuperObject_ *hSupObjTakenObject;
+
+			lEvent=GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
+
+			if ( (ucTypeOfEvent >= C_ucEvent_User0) && (ucTypeOfEvent <= C_ucEvent_User7) )
+			{
+
+				hSupObjTakenObject = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				if ( hSupObjTakenObject )
+				{
+					unsigned int ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
+
+					if(!(ulCustomBits & GAM_C_CustBitNeedModuleMatrices))
+					{
+						fn_vStandardGameSetCustomBitsSO(p_stSuperObject,ulCustomBits|GAM_C_CustBitNeedModuleMatrices);
+						PLA_fn_vRefreshGlobalMatrixUnderCharacter(p_stSuperObject);
+						fn_vStandardGameSetCustomBitsSO(p_stSuperObject,ulCustomBits);
+					}
+
+					fn_v3dDataSetUserEventFlag
+						(
+						M_GetMSHandle(p_stSuperObject,3dData),
+						(unsigned char) (ucTypeOfEvent - C_ucEvent_User0),
+						TRUE,
+						HIE_fn_hGetSuperObjectGlobalMatrix(hSupObjTakenObject)
+						);
+				}
+			}
+		}
+		break;
+	default :
+		break;
+	}
+}
+
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     return p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->uwNbEngineFrameSinceLastMechEvent;
@@ -171,6 +275,11 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent)
 unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucPriority;
+}
+
+unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent)
+{
+	return _p_stEvent->p_stfEventInTBL->u32SemaphoreId;
 }
 
 void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)

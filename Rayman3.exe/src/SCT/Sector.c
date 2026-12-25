@@ -41,14 +41,6 @@ void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, str
 	p_stColumn->xW = 1.0f;
 }
 
-__inline float MTH3D_M_xNormVector(struct MTH3D_tdstVector_* _p_stV)
-{
-    float xX, xY, xZ, xResult;
-    xX = _p_stV->xX; xY = _p_stV->xY; xZ = _p_stV->xZ;
-    xResult = xX * xX + xY * xY + xZ * xZ; xResult = (float)sqrt((double)(xResult));
-    return xResult;
-}
-
 __inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector)
 {
     struct MTH3D_tdstVector_ stMin;

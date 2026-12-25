@@ -47,16 +47,6 @@
         _result = _mthAX * _mthBY - _mthAY * _mthBX; \
     } while (0)
 
-__inline MTH_tdxReal MTH3D_M_xSqrVector(struct MTH3D_tdstVector_* VectA)
-{
-    MTH_tdxReal xX, xY, xZ;
-
-    xX = VectA->xX;
-    xY = VectA->xY;
-    xZ = VectA->xZ;
-    return MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
-}
-
 void fn_GetPersoSighting(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);

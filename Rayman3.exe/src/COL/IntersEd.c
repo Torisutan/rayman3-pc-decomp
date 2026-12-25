@@ -2,14 +2,6 @@
 
 #include "MTH.h"
 
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
-
 ACP_tdxBool INT_fn_bFastRejectIntersectSemiaxeWithSphere(struct MTH3D_tdstVector_ *p_stVertex1, struct MTH3D_tdstVector_ *p_stVect12, struct MTH3D_tdstVector_ *p_stSphereCenter, MTH_tdxReal xSphereRadius)
 {
 	struct MTH3D_tdstVector_ stVertex2;

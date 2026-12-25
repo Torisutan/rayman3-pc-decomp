@@ -15,22 +15,11 @@
 
 #include "GLI.h"
 
-void SHW_fn_vInitShadowCounter(void);
+extern unsigned char DAT_0063be50;
 
-#define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
-         {																		   \
-			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
-			MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                \
-         }
-#define MTH3D_M_xInvNormVector( VectA )                                         \
-                        MTH_M_xInvSqrt( MTH3D_M_xSqrVector( VectA ) )
-#define MTH3D_M_xSqrVector( VectA)                                              \
-                MTH_M_xAdd(                                                     \
-                 MTH_M_xAdd(                                                    \
-                        MTH_M_xSqr((VectA)->xX),                                \
-            MTH_M_xSqr((VectA)->xY)                                             \
-                           ),                                                   \
-                MTH_M_xSqr((VectA)->xZ) )
+void SHW_fn_vInitShadowCounter(void);
+void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
+
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
@@ -132,7 +121,27 @@ unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_*
     return 0;
 }
 
-void SHW_fn_vDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
+void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
+{
+    short xLevelOfQualityOfShadows;
+    int bTransitionInProgress;
+    unsigned long ulCustomBits;
+
+    ulCustomBits = fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter);
+    bTransitionInProgress = fn_bIsTransitionInProgress();
+    if ((ulCustomBits & GAM_C_CustBitActorHasShadow) && !bTransitionInProgress)
+    {
+        xLevelOfQualityOfShadows = M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality;
+        if (DAT_0063be50 && xLevelOfQualityOfShadows > 2)
+            return;
+        if (xLevelOfQualityOfShadows == 3)
+            M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = 2;
+        shw_fn_vInternalDrawShadow(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask);
+        M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = xLevelOfQualityOfShadows;
+    }
+}
+
+void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 							struct HIE_tdstSuperObject_*			_hHandleOfCharacter,
 							struct HIE_tdstSuperObject_*			_hSprObjSector,
 							long								_lSectorDrawmask)

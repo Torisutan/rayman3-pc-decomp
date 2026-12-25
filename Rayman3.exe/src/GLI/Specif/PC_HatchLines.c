@@ -6,6 +6,8 @@
 #include "HMU.h"
 #include "MTH.h"
 
+extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
+
 typedef struct tdstHatchTriangle_
 {
     float a3_xPoint[3][4];
@@ -169,4 +171,23 @@ void FUN_0049ac70(unsigned char ucActive, unsigned long ulColor, float xWidth)
     DAT_0063bebc = ucActive;
     DAT_005c0518 = ulColor;
     DAT_005c051c = xWidth;
+}
+
+void FUN_0049ac90(void)
+{
+    if (!DAT_0063bebc)
+    {
+        if (GLI_BIG_GLOBALS->p_stObj->ucUnknown42)
+        {
+            GLI_BIG_GLOBALS->p_stObj->ucUnknown42 = 0;
+            if (DAT_00841670)
+                GLI_vResetVertexColorsForIPO(DAT_00841670);
+        }
+    }
+    else
+    {
+        GLI_BIG_GLOBALS->p_stObj->ucUnknown42 = 1;
+        if (!GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI)
+            FUN_0048c5a0();
+    }
 }
