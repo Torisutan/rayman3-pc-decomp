@@ -20,24 +20,6 @@ void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tds
     (a)->xZ = (b)->xZ + (c)->xZ; \
 }
 
-static __inline
-void POS_fn_vSetZTranslationInlined( struct MAT_tdstTransformation_* _hMatrix, MTH_tdxReal _xZ )
-{
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	_hMatrix->stTransformMatrix.stCol_3.xZ = _xZ;
-}
-
-static __inline
-void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH4D_tdstVector_ *p_stColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector( _hMatrix );
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector( (struct MTH3D_tdstVector_ *)p_stColumn, _p_stTrs );
-	p_stColumn->xW = 1.0f;
-}
-
 __inline unsigned char MEC_fn_bMaterialIsSolid(struct GMT_tdstGameMaterial_* hMaterial)
 {
     struct GMT_tdstCollideMaterial_* hCollideMaterial = hMaterial->hCollideMaterial;

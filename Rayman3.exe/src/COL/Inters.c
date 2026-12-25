@@ -11,9 +11,6 @@
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 
-#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
-                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
-
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 

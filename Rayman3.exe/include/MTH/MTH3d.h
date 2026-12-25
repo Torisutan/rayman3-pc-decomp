@@ -415,6 +415,8 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
                         MTH_M_xSqr((VectA)->xY)                                 \
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
+#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
+                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 #define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
                         (MTH_M_xSqrAddSqrAddSqr(                                \
              MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \

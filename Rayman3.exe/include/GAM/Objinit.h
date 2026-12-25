@@ -2,8 +2,6 @@
 #define __GAM_OBJINIT_H__
 
 #include "GAM/STRUCTUR/Objects.h"
-#include "MAT/matsprot.h"
-#include "MTH/MTH3d.h"
 
 struct HIE_tdstSuperObject_;
 struct tdstEngineObject_;
@@ -38,10 +36,5 @@ void fn_vRemoveCharactersFromTransitionSector(struct HIE_tdstSuperObject_* _hSpr
 void fn_vRemoveWorldSectInfo(void);
 void fn_vSnifThePlayerIsDead(void);
 void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo);
-
-__inline struct MTH3D_tdstVector_* POS_fn_p_stGetTranslationVector(struct MAT_tdstTransformation_* hMatrix)
-{
-    return (struct MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3;
-}
 
 #endif

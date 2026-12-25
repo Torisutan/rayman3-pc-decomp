@@ -19,16 +19,7 @@
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
-static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
-{ return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
 #define DNM_C_OnSlideGround				0x08000000
-static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
-{ return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
-
-static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
-{ return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
 __inline unsigned char MEC_fn_bIsEdgeEntity(short xEntity)
 {
     return xEntity == 7 || xEntity == 8;

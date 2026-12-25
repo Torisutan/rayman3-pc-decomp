@@ -589,6 +589,10 @@ __inline struct _SND_tdstBlockEvent* SCT_fn_uGetSoundEventInSoundEventList(struc
     { return(hSoundEventList->uSoundEvent.pstPtr); }
 
 static
+__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
+    { return(hCharacterList->hPointerOfCharacter); }
+
+static
 __inline struct HIE_tdstSuperObject_ *SECT_GetSectorInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList)
     { return(hActivityList->hPointerOfSectorSO); }
 

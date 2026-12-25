@@ -21,8 +21,6 @@
 #include "HMU.h"
 #include "POS.h"
 
-static __inline struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData);
-
 struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_* hSuperObj);
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
 void fn_vGetAllCharacterInContactWithThisGeoObj( struct HIE_tdstSuperObject_ *_hSuperObj, struct COL_tdstCollideObject_ *_hGeoObj, struct MAT_tdstTransformation_ *_hMatrix, struct HIE_tdstSuperObject_ **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
@@ -35,10 +33,6 @@ unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneTyp
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
 int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
-
-static
-__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
-    { return(hCharacterList->hPointerOfCharacter); }
 
 __inline struct tdstZoneSetList_* ZDX_hGetZoneSet(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucType)
 {
@@ -1220,12 +1214,6 @@ int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, struct HIE_tdstSupe
 }
 
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
-static __inline
-struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
-{
-	return (h_3dData->hArrayOfChannels);
-}
-
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void)
 {
     struct tdstZoneSetEncapsulation_* p_stZSE;

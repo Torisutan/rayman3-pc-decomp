@@ -13,6 +13,7 @@ int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tds
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
 struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP);
+void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
 int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue);
 struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
@@ -85,6 +86,25 @@ __inline void WPG_fn_vDestroyGraphNode(struct WP_tdstGraphNode_* hNode)
 void WPG_fn_vClearAllocMode(void)
 {
     GAM_fn_vPopAllocMode();
+}
+
+void WPG_fn_vDestroy(struct WP_tdstGraph_* hGraph)
+{
+    struct WP_tdstGraphNode_ *hElement, *hNextElement;
+    int i;
+
+    if (!fn_bScriptTransitionDeallocationCondition())
+        return;
+
+    WPG_fn_vSetAllocMode();
+    LST2_M_DynamicForEachMovingElementOf(&hGraph->m_hListOfNode, hElement, hNextElement, i)
+    {
+        LST2_M_DynamicIsolate(hElement);
+        WPG_fn_vDestroyNode(hElement);
+    }
+    HMU_fn_vFree((void **)&hGraph, 1);
+    hGraph = NULL;
+    WPG_fn_vClearAllocMode();
 }
 
 long __cdecl WPG_fn_lAddWayPoint(struct WP_tdstGraph_* _hGraph, struct WP_tdstWayPoint_* _hWayPoint, long _lTypeOfWP)

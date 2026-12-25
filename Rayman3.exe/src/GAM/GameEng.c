@@ -31,10 +31,6 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 
-static
-__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
-    { return(hCharacterList->hPointerOfCharacter); }
-
 __inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;

@@ -18,6 +18,7 @@
 #include "SPO.h"
 #include "SAI.h"
 #include "PLD.h"
+#include "POS.h"
 
 struct tdstStandardGame_* __cdecl fn_h_StdGameRealAlloc(void);
 void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame);
@@ -29,17 +30,6 @@ void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGa
 #define C_TOOFARLIMIT_INIT          70
 #define C_TRANSPARENCY_ZONE_MAX     80
 #define C_TRANSPARENCY_ZONE_MIN     70
-INLINE
-void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
-    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-    struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-    MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
 unsigned int fn_ulSectInfoSizeOf(void)
 {
     return(sizeof(struct tdstSectInfo_));

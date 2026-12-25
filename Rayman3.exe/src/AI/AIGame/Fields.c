@@ -13,6 +13,7 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "POS.h"
 
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 
@@ -25,13 +26,6 @@ struct SYSTEMTIME_ {
     unsigned short wSecond;
     unsigned short wMilliseconds;
 };
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 unsigned char fn_ucSetFieldDefaultFunction(void)
 {

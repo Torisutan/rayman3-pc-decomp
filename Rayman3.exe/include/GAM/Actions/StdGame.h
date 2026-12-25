@@ -112,6 +112,10 @@ INLINE
 unsigned char fn_ucStandardGameGetTractionFactor(struct tdstStandardGame_* h_StdGame)
     { return ( h_StdGame->ucTractionFactor ); }
 
+static __inline
+unsigned long fn_ulStandardGameGetAICustomBits(struct tdstStandardGame_* _hStdGame)
+    { return _hStdGame->ulAICustomBits; }
+
 INLINE
 unsigned long fn_ulStandardGameGetCustomBits(struct tdstStandardGame_* _hStdGame)
     { return _hStdGame->ulCustomBits; }
@@ -119,6 +123,10 @@ unsigned long fn_ulStandardGameGetCustomBits(struct tdstStandardGame_* _hStdGame
 INLINE
 unsigned long fn_ulStandardGameGetLastTrame(struct tdstStandardGame_* h_StdGame)
     { return(h_StdGame->ulLastTrame); }
+
+static __inline
+void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
+    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 INLINE
 void fn_vStandardGameSetCustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulCustomBits)

@@ -10,22 +10,13 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_memory.h"
 #include "SPO.h"
+#include "POS.h"
 
 void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
-
-#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
-                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 
 #define MTH_M_xDiv( A, B) ((A) / (B))
 
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {

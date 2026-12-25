@@ -31,24 +31,6 @@ struct SECT_tdstCharElement_ {
 };
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
-static __inline
-struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
-{
-	return (h_3dData->hArrayOfChannels);
-}
-
-static __inline
-unsigned char fn_uc3dDataGetBrainComputationFrequency(struct tdst3dData_* h_3dData)
-{
-	return(unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);
-}
-
-static __inline
-unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dData)
-{
-	return(unsigned char)(h_3dData ? h_3dData->ucLightComputationFrequency : 1);
-}
-
 __inline void MTH3D_M_vAbsSubVector(struct MTH3D_tdstVector_* R, struct MTH3D_tdstVector_* A, struct MTH3D_tdstVector_* B)
 {
     R->xX = MTH_M_xAbs(A->xX - B->xX);

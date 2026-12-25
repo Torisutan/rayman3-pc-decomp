@@ -50,6 +50,12 @@ typedef struct tdst3dData_ *MS_tdxHandleTo3dData;
 #define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
 
 static __inline
+struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
+{
+	return (h_3dData->hArrayOfChannels);
+}
+
+static __inline
 struct tdstObjectsTablesList_* fn_h3dDataGetCurrentObjectsTable(struct tdst3dData_* h_3dData)
 {
 	return(h_3dData->h_CurrentObjectsTable);
@@ -116,9 +122,21 @@ MTH_tdxReal	*fn_p_x3dDataGetSHWHeightFromSO(struct HIE_tdstSuperObject_* _hSO)
 }
 
 static __inline
+unsigned char fn_uc3dDataGetBrainComputationFrequency(struct tdst3dData_* h_3dData)
+{
+	return(unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);
+}
+
+static __inline
 unsigned char fn_uc3dDataGetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex)
 {
 	return(h_3dData->d_ucEventActivation[ulIndex]);
+}
+
+static __inline
+unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dData)
+{
+	return(unsigned char)(h_3dData ? h_3dData->ucLightComputationFrequency : 1);
 }
 
 static __inline

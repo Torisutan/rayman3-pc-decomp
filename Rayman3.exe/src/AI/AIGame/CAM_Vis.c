@@ -40,10 +40,6 @@ void CAM_fn_vComputeCineinfoWorkForAPosition(struct CAM_tdstUpdateCamera_ *_p_st
 void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition);
 char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted);
 
-static
-__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
-    { return(hCharacterList->hPointerOfCharacter); }
-
 __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xX, xY, xZ, xResult;

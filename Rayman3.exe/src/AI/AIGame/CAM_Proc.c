@@ -17,6 +17,7 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
+#include "POS.h"
 
 #define CAM_PROC_FP_HELPERS
 
@@ -31,16 +32,7 @@
         ((int*)(_d))[1] = _iY; \
     }
 
-#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
-                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
 __inline float CAM_xAbs(float _xValue)
 {
     float _xResult;

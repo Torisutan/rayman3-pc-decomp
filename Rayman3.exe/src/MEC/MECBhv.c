@@ -9,6 +9,7 @@
 #include "GMT.h"
 #include "MEC.h"
 #include "SCT.h"
+#include "POS.h"
 
 static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o);
 
@@ -31,33 +32,6 @@ union MEC_tduFloatBits
 };
 
 #define MEC_M_vNormalizeVector(_d, _s) { float _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
-
-static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
-{ return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
-static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
-{ return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
-
-static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
-{ return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
-
-static __inline
-void POS_fn_vCopyMatrix (struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
-{
-	M_CheckPointer(_hDst);
-	M_CheckPointer(_hSrc);
-	memcpy (_hDst , _hSrc , sizeof (struct MAT_tdstTransformation_));
-}
-
-static __inline
-void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH4D_tdstVector_ *p_stColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector( _hMatrix );
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector( (struct MTH3D_tdstVector_ *)p_stColumn, _p_stTrs );
-	p_stColumn->xW = 1.0f;
-}
 
 __inline unsigned char MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, float xEps)
 {

@@ -15,6 +15,7 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "POS.h"
 
 struct GAM_PC_tdstMapLinkPos_
 {
@@ -28,13 +29,6 @@ void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,
 void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 unsigned int fn_ulMicroSizeOf(void)
 {

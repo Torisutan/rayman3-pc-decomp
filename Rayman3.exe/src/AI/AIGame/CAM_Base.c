@@ -18,6 +18,7 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
+#include "POS.h"
 
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
 #define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & 0x0008)
@@ -84,20 +85,7 @@
 
 void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct);
 
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
 void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
-static __inline
-struct tdstAChannel_* fn_h3dDataGetChannelSOList(struct tdst3dData_* h_3dData)
-{
-	return (h_3dData->hArrayOfChannels);
-}
-
 __inline float CAM_xSqr3(float _x, float _y, float _z)
 {
     float _s;

@@ -9785,6 +9785,18 @@
   "len": 300,
   "status": "EXACT"
  },
+ "004502e0": {
+  "name": "TEXT_vComputeLengthOgString",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 324,
+  "status": "EXACT"
+ },
+ "00450430": {
+  "name": "TFMT_pszReadNextChar2",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 1089,
+  "status": "EXACT"
+ },
  "00450c90": {
   "name": "TFMT_vChangeLetter",
   "src": "Rayman3.exe/src/GAM/TextFrmt.c",
@@ -10337,6 +10349,12 @@
   "len": 54,
   "status": "EXACT"
  },
+ "00454040": {
+  "name": "fn_bGetMicroNormal",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 245,
+  "status": "EXACT"
+ },
  "00454140": {
   "name": "fn_rGetMicroNormalX",
   "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
@@ -10353,6 +10371,12 @@
   "name": "fn_rGetMicroNormalZ",
   "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
   "len": 54,
+  "status": "EXACT"
+ },
+ "00454200": {
+  "name": "fn_bGetMicroTangent",
+  "src": "Rayman3.exe/src/GAM/Actions/MS_Micro.c",
+  "len": 245,
   "status": "EXACT"
  },
  "00454300": {
@@ -11685,6 +11709,12 @@
   "name": "CAM_fn_vCineinfoFree",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 302,
+  "status": "EXACT"
+ },
+ "0045f990": {
+  "name": "CAM_fn_vInitCompleteCineinfo",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 131,
   "status": "EXACT"
  },
  "0045fa20": {
@@ -19199,6 +19229,12 @@
   "len": 440,
   "status": "EXACT"
  },
+ "004c9f80": {
+  "name": "fn_p_stChangeActionProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 480,
+  "status": "EXACT"
+ },
  "004ca160": {
   "name": "fn_p_stChangeActionRandomProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
@@ -19311,6 +19347,12 @@
   "name": "fn_p_stBreakKeyword",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 93,
+  "status": "EXACT"
+ },
+ "004caee0": {
+  "name": "fn_p_stAGOProcedure",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
+  "len": 2040,
   "status": "EXACT"
  },
  "004cb6e0": {
@@ -19551,6 +19593,12 @@
   "name": "WPG_fn_vClearAllocMode",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
   "len": 5,
+  "status": "EXACT"
+ },
+ "004cdcc0": {
+  "name": "WPG_fn_vDestroy",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 150,
   "status": "EXACT"
  },
  "004cdd60": {
@@ -19859,6 +19907,18 @@
   "len": 21,
   "status": "EXACT"
  },
+ "004d1560": {
+  "name": "FUN_004d1560",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 7,
+  "status": "EXACT"
+ },
+ "004d1570": {
+  "name": "FUN_004d1570",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 7,
+  "status": "EXACT"
+ },
  "004d1ee0": {
   "name": "fn_p_stCode4PointsDair",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
@@ -19881,6 +19941,12 @@
   "name": "fn_vSetCharacterMaskedForResearch",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 10,
+  "status": "EXACT"
+ },
+ "004d2290": {
+  "name": "FUN_004d2290",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 18,
   "status": "EXACT"
  },
  "004d2ff0": {
@@ -19913,6 +19979,12 @@
   "len": 520,
   "status": "EXACT"
  },
+ "004d3990": {
+  "name": "fn_p_stCloserWPInGraph",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 2312,
+  "status": "EXACT"
+ },
  "004d42a0": {
   "name": "fn_p_stTravelOnAGraph",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
@@ -19923,6 +19995,12 @@
   "name": "fn_p_stMiscFuncOnTypeOfWP",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 83,
+  "status": "EXACT"
+ },
+ "004d4640": {
+  "name": "fn_p_stGetSituationOnRail",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 395,
   "status": "EXACT"
  },
  "004d47d0": {
@@ -20003,6 +20081,12 @@
   "len": 215,
   "status": "EXACT"
  },
+ "004d5160": {
+  "name": "fn_hGetNearestActorInSectorWithAnyCustombit",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 368,
+  "status": "EXACT"
+ },
  "004d52d0": {
   "name": "fn_p_stGetNearestActorInCurrentSector",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
@@ -20013,6 +20097,12 @@
   "name": "fn_p_stDotProduct",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 97,
+  "status": "EXACT"
+ },
+ "004d5400": {
+  "name": "fn_p_stFunctTurnToPosition",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 937,
   "status": "EXACT"
  },
  "004d5cd0": {
@@ -20877,6 +20967,18 @@
   "name": "fn_vSetProcedureActionReturn",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
   "len": 10,
+  "status": "EXACT"
+ },
+ "004def20": {
+  "name": "fn_ucGetProcedureActionReturn",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "004def30": {
+  "name": "fn_p_stEvalProcedure",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 68,
   "status": "EXACT"
  },
  "004def80": {
@@ -28005,6 +28107,18 @@
   "name": "MAT_fn_v_MatrixToQuat",
   "src": "Rayman3.exe/src/Mat/matutils.c",
   "len": 412,
+  "status": "EXACT"
+ },
+ "0058b500": {
+  "name": "MAT_fn_vQuatToMatrix",
+  "src": "Rayman3.exe/src/Mat/matutils.c",
+  "len": 316,
+  "status": "EXACT"
+ },
+ "0058b640": {
+  "name": "MAT_fn_vNormQuatToMatrix",
+  "src": "Rayman3.exe/src/Mat/matutils.c",
+  "len": 242,
   "status": "EXACT"
  },
  "0058ba40": {

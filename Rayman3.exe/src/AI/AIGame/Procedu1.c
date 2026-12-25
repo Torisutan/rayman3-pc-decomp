@@ -19,6 +19,7 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 #include "PCS.h"
+#include "POS.h"
 
 struct HIE_tdstSuperObject_ *g_hSPOChangeFlag;
 
@@ -39,36 +40,6 @@ union AI_tduFloatBits_ { float f; unsigned int u; };
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
-static __inline
-void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
-	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
-static __inline
-struct tdstAChannel_* fn_h3dDataGetChannelSOList(MS_tdxHandleTo3dData h_3dData)
-{
-	return (h_3dData->hArrayOfChannels);
-}
-
-INLINE
-unsigned long fn_ulStandardGameGetAICustomBits(struct tdstStandardGame_* _hStdGame)
-    { return _hStdGame->ulAICustomBits; }
-
-INLINE
-void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
-    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 __inline float AI_xSquareNorm(float _xX, float _xY, float _xZ)
 {

@@ -390,6 +390,31 @@ void fn_vSetProcedureActionReturn(unsigned char ucActionReturn)
     ucProcedureActionReturn = ucActionReturn;
 }
 
+unsigned char fn_ucGetProcedureActionReturn(void)
+{
+    return ucProcedureActionReturn;
+}
+
+struct tdstNodeInterpret_ *fn_p_stEvalProcedure(
+    struct HIE_tdstSuperObject_  *p_SuperObjPerso,
+    struct tdstNodeInterpret_ *p_stTree,
+    struct tdstGetSetParam_   *p_stValue)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree);
+    tdstProcedureFunction_ p_fn_p_stProcedureFunctionPtr;
+
+    p_fn_p_stProcedureFunctionPtr = fn_p_fn_pGetProcedureFunctionPtr(eProcedureId);
+
+    fn_vSetProcedureActionReturn(C_ACTION_ENGINE_CONTINUE);
+
+    p_stTree = p_fn_p_stProcedureFunctionPtr(p_SuperObjPerso, ++p_stTree);
+
+    M_Full_GetSetParam_ActionReturn(p_stValue,
+        fn_ucGetProcedureActionReturn() & ~C_ACTION_FINISHED);
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSwapNextParameter(struct tdstNodeInterpret_* p_stTree)
 {
     unsigned char ucDepth;

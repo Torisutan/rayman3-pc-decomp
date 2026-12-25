@@ -22,6 +22,8 @@
     *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
 } while (0)
 
+void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);
+void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_* _hCineinfo);
 void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera);
 void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
@@ -116,6 +118,44 @@ void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)
     if (!_p_stObject->h_Cineinfo->hWork) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
+}
+
+void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
+{
+    if (g_ucIsEdInGhostMode)
+        return;
+
+    MTH3D_M_vNullVector(&hCineinfo->stLastFailedOrigin);
+    MTH3D_M_vNullVector(&hCineinfo->stLastFailedWanted);
+
+    MTH3D_M_vNullVector(&hCineinfo->stForceTarget);
+    MTH3D_M_vNullVector(&hCineinfo->stForcePosition);
+    MTH3D_M_vNullVector(&hCineinfo->stForceRefAxisY);
+    MTH3D_M_vNullVector(&hCineinfo->stForceRefAxisZ);
+
+    hCineinfo->xApexRatio = MTH_C_ZERO;
+    hCineinfo->xLastDeltaCut = MTH_C_ZERO;
+
+    hCineinfo->eState = CAM_e_State_GoToOptimal;
+
+    hCineinfo->xCounter1 = MTH_C_ZERO;
+    hCineinfo->xCounter2 = MTH_C_ZERO;
+    hCineinfo->xCounter3 = MTH_C_ZERO;
+    hCineinfo->xCounter4 = MTH_C_ZERO;
+
+    hCineinfo->ucVolIAFlags = 0;
+    hCineinfo->ucPerIAFlags = 0;
+
+    hCineinfo->cLastCutAngleSens = 0;
+
+    hCineinfo->bCanDoBestPos = TRUE;
+
+    CAM_fn_vUpdateTargetPosition(hCineinfo);
+
+    FUN_004602e0(hCineinfo);
+
+
+    CAM_fn_vSetCineinfoCurrentFromInit(hCineinfo);
 }
 
 void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)

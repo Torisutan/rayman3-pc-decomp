@@ -17,6 +17,7 @@
 #include "SPO.h"
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
+#include "POS.h"
 
 struct tdstIndexMicros_ {
     struct tdstIndexMicros_* hNextBrotherDyn;
@@ -70,20 +71,15 @@ int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector);
 int fn_rGetMicroVelocityX(int s32_ObjectId);
 int fn_rGetMicroVelocityY(int s32_ObjectId);
 int fn_rGetMicroVelocityZ(int s32_ObjectId);
+int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector);
 int fn_rGetMicroNormalX(int s32_ObjectId);
 int fn_rGetMicroNormalY(int s32_ObjectId);
 int fn_rGetMicroNormalZ(int s32_ObjectId);
+int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector);
 int fn_rGetMicroTangentX(int s32_ObjectId);
 int fn_rGetMicroTangentY(int s32_ObjectId);
 int fn_rGetMicroTangentZ(int s32_ObjectId);
 int RetMicroSonoreFILTRE(void);
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 static __inline struct MTH3D_tdstVector_ fn_stClampVector(struct MTH3D_tdstVector_* p_stVector)
 {
@@ -438,6 +434,52 @@ int fn_rGetMicroVelocityZ(int s32_ObjectId)
     return r_Answer;
 }
 
+int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector)
+{
+    struct MTH3D_tdstVector_ stV1;
+    struct MTH3D_tdstVector_ stV2;
+    struct MTH3D_tdstVector_ stV3;
+    struct MTH3D_tdstVector_ stW1;
+    struct MTH3D_tdstVector_ stW2;
+    struct MTH3D_tdstVector_ stW3;
+    struct MAT_tdstTransformation_* pMatrix2;
+    struct tdstMicro_* h_MSMicro;
+    struct HIE_tdstSuperObject_* h_SuperObj;
+    int b_Answer;
+    b_Answer = 0;
+    if (pst_Vector != NULL)
+    {
+
+        h_SuperObj = (struct HIE_tdstSuperObject_*)fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (h_SuperObj != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(((struct tdstEngineObject_*)h_SuperObj)->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                h_MSMicro = h_SuperObj->hLinkedObject.p_stCharacter->h_Micro;
+                if (h_MSMicro != NULL)
+                {
+                    pMatrix2 = h_MSMicro->hMicroMatrix;
+                    MAT_fn_vGetRotationVectors(h_SuperObj->hGlobalMatrix, &stV1, &stV2, &stV3);
+                    MAT_fn_vGetRotationVectors(pMatrix2, &stW1, &stW2, &stW3);
+                    {
+                        struct MTH3D_tdstVector_ stTemp;
+
+                        stTemp.xX = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xX, stW1.xX), MTH_M_xMul(stV2.xX, stW1.xY)), MTH_M_xMul(stV3.xX, stW1.xZ));
+                        stTemp.xY = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xY, stW1.xX), MTH_M_xMul(stV2.xY, stW1.xY)), MTH_M_xMul(stV3.xY, stW1.xZ));
+                        stTemp.xZ = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stW1.xX), MTH_M_xMul(stV2.xZ, stW1.xY)), MTH_M_xMul(stV3.xZ, stW1.xZ));
+                        pst_Vector->f32x = stTemp.xX;
+                        pst_Vector->f32y = stTemp.xY;
+                        pst_Vector->f32z = stTemp.xZ;
+                    }
+                    b_Answer = 1;
+                }
+            }
+        }
+    }
+    return b_Answer;
+}
+
 int fn_rGetMicroNormalX(int s32_ObjectId)
 {
     struct _stVector st_Vector;
@@ -469,6 +511,52 @@ int fn_rGetMicroNormalZ(int s32_ObjectId)
         r_Answer = (int)(st_Vector.f32z * 65536.0f);
     }
     return r_Answer;
+}
+
+int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector)
+{
+    struct MTH3D_tdstVector_ stV1;
+    struct MTH3D_tdstVector_ stV2;
+    struct MTH3D_tdstVector_ stV3;
+    struct MTH3D_tdstVector_ stW1;
+    struct MTH3D_tdstVector_ stW2;
+    struct MTH3D_tdstVector_ stW3;
+    struct MAT_tdstTransformation_* pMatrix2;
+    struct tdstMicro_* h_MSMicro;
+    struct HIE_tdstSuperObject_* h_SuperObj;
+    int b_Answer;
+    b_Answer = 0;
+    if (pst_Vector != NULL)
+    {
+
+        h_SuperObj = (struct HIE_tdstSuperObject_*)fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (h_SuperObj != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(((struct tdstEngineObject_*)h_SuperObj)->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                h_MSMicro = h_SuperObj->hLinkedObject.p_stCharacter->h_Micro;
+                if (h_MSMicro != NULL)
+                {
+                    pMatrix2 = h_MSMicro->hMicroMatrix;
+                    MAT_fn_vGetRotationVectors(h_SuperObj->hGlobalMatrix, &stV1, &stV2, &stV3);
+                    MAT_fn_vGetRotationVectors(pMatrix2, &stW1, &stW2, &stW3);
+                    {
+                        struct MTH3D_tdstVector_ stTemp;
+
+                        stTemp.xX = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xX, stW2.xX), MTH_M_xMul(stV2.xX, stW2.xY)), MTH_M_xMul(stV3.xX, stW2.xZ));
+                        stTemp.xY = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xY, stW2.xX), MTH_M_xMul(stV2.xY, stW2.xY)), MTH_M_xMul(stV3.xY, stW2.xZ));
+                        stTemp.xZ = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stW2.xX), MTH_M_xMul(stV2.xZ, stW2.xY)), MTH_M_xMul(stV3.xZ, stW2.xZ));
+                        pst_Vector->f32x = stTemp.xX;
+                        pst_Vector->f32y = stTemp.xY;
+                        pst_Vector->f32z = stTemp.xZ;
+                    }
+                    b_Answer = 1;
+                }
+            }
+        }
+    }
+    return b_Answer;
 }
 
 int fn_rGetMicroTangentX(int s32_ObjectId)

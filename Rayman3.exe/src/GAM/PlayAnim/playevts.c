@@ -25,12 +25,6 @@ unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent);
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
 
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
-static __inline
-struct tdstAChannel_* fn_h3dDataGetChannelSOList(MS_tdxHandleTo3dData h_3dData)
-{
-	return (h_3dData->hArrayOfChannels);
-}
-
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned short uwFirstFrame)
 {
     struct tdst3dData_ *h_3dData;

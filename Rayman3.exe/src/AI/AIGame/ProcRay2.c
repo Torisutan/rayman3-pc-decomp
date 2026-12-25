@@ -23,28 +23,13 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
+#include "POS.h"
 
 #define M_EvalNextTwoParameter() \
 	    M_EvalNextParameter(&stParam1); \
 		M_EvalNextParameter(&stParam2);
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
-
-static __inline
-void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	if (_hMatrix->eType == MAT_eTransform_Identity)
-		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
-	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 __inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
 {

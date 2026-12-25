@@ -26,6 +26,7 @@
 #include "LDR/Specif/u_string.h"
 #include "ERM.h"
 #include "GLI.h"
+#include "POS.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -76,13 +77,6 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPoints( struct HIE_tdstSuperObje
 struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
-
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
 
 void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
 {
@@ -1523,6 +1517,88 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stTurnPersoProcedure(
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    struct tdstState_ *h_WantedState;
+    ACP_tdxBool bHandleSkippedEventsIfRelevant ;
+    unsigned long ulNbFramesForMerging = 0;
+    MTH_tdxReal xNLParameter = 0.0f;
+    unsigned char bProportional = 0;
+
+        enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+        struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+        fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+    h_WantedState=M_GetSetParam_ActionValue(&stParam);
+
+    switch (eProcedureId)
+    {
+    case eProc_ChangeActionSmoothNoSpeed:
+        g_bNoSpeedForIntermAnim = TRUE;
+    case eProc_ChangeActionSmooth:
+    case eProc_ChangeActionForceSmooth:
+    case eProc_ChangeActionRandomSmooth:
+    case eProc_ChangeActionWithEventsSmooth:
+        M_EvalNextParameter ( & stParam ) ;
+        ulNbFramesForMerging = M_GetSetParam_lValue ( & stParam ) ;
+        break;
+    case eProc_ChangeActionSmoothNL:
+    case eProc_ChangeActionForceSmoothNL:
+    case eProc_ChangeActionRandomSmoothNL:
+    case eProc_ChangeActionWithEventsSmoothNL:
+        M_EvalNextParameter ( & stParam ) ;
+        ulNbFramesForMerging = M_GetSetParam_lValue ( & stParam ) ;
+        M_EvalNextParameter ( & stParam ) ;
+        xNLParameter = M_GetSetParam_xValue ( & stParam ) ;
+        break;
+    case eProc_ChangeActionSmoothProportional:
+        M_EvalNextParameter ( & stParam ) ;
+        ulNbFramesForMerging = M_GetSetParam_lValue ( & stParam ) ;
+        bProportional = 1;
+        break;
+    case eProc_ChangeActionSmoothSymetric:
+        M_EvalNextParameter ( & stParam ) ;
+        ulNbFramesForMerging = M_GetSetParam_lValue ( & stParam ) ;
+        bProportional = 2;
+        break;
+    }
+    if ( eProcedureId == eProc_ChangeActionWithEvents )
+    {
+        M_EvalNextParameter ( & stParam ) ;
+        bHandleSkippedEventsIfRelevant = M_GetSetParam_lValue ( & stParam ) ;
+    }
+    else
+        bHandleSkippedEventsIfRelevant = FALSE ;
+
+    if ( PLA_fn_bSetNewState ( hNewSuperObjPerso , h_WantedState , ( ACP_tdxBool ) ( eProcedureId == eProc_ChangeActionForce ) , bHandleSkippedEventsIfRelevant , FALSE , ulNbFramesForMerging , xNLParameter , bProportional ) )
+    {
+        struct tdstDynam_* h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
+
+    if ( h_Dynam )
+    {
+        struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+        if ( p_stDynamics )
+        {
+            DNM_tdxHandleToMecIdentityCard hIdCard = fn_hGetStateMechanicsIdCard (h_WantedState);
+            if ( DNM_M_pDynamicsGetCurrentIdCard(p_stDynamics) != hIdCard )
+            {
+                DNM_fn_vChangeIdCard(p_stDynamics, hIdCard);
+            }
+        }
+    }
+}
+else
+{
+    fn_vSetProcedureActionReturn(C_ACTION_ENGINE_STOP_RULE);
+}
+
+    g_bNoSpeedForIntermAnim = FALSE;
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stChangeActionRandomProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     void* hIdCard;
@@ -2125,6 +2201,190 @@ struct tdstNodeInterpret_* fn_p_stBreakKeyword(struct HIE_tdstSuperObject_* p_Su
     iNumLoop -= lValue + 1;
 
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	struct tdstGetSetParam_ stParam;
+	struct MTH3D_tdstVector_ stPosition;
+	struct MTH3D_tdstVector_ stDirection;
+
+	switch (eProcedureId)
+	{
+	case eProc_MultiPlayer_LanceIcone:
+	{
+		long NumeroVp;
+		long NumeroIcone;
+		struct MTH3D_tdstVector_ stV1, stV2;
+		float xTransparency;
+
+		M_EvalNextParameter(&stParam);
+		NumeroVp = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		NumeroIcone = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stV1 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		stV2 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		xTransparency = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		AGO_vSetIcon(NumeroVp, NumeroIcone, (float*)&stV1, (float*)&stV2, xTransparency, stParam.uDummy.uParam.hVisualMaterial);
+		return p_stTree;
+	}
+
+	case eProc_MultiPlayer_LanceGauge:
+	{
+		long NumeroVp;
+		long NumeroGauge;
+		struct GLI_tdstMaterial_ *hVisualMaterial1;
+		struct MTH3D_tdstVector_ stV1, stV2;
+		float xNiveau, xTransparency;
+
+		M_EvalNextParameter(&stParam);
+		NumeroVp = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		NumeroGauge = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stV1 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		stV2 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		xNiveau = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		xTransparency = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		hVisualMaterial1 = stParam.uDummy.uParam.hVisualMaterial;
+		M_EvalNextParameter(&stParam);
+		AGO_vSetGauge(NumeroVp, NumeroGauge, (float*)&stV1, (float*)&stV2, xNiveau, xTransparency, hVisualMaterial1, stParam.uDummy.uParam.hVisualMaterial);
+		return p_stTree;
+	}
+
+	case eProc_MultiPlayer_LanceBitmapFile:
+	case eProc_MultiPlayer_LanceBitmapMemory:
+	{
+		long NumeroVp;
+		long NumeroBitmap;
+		char *p_ucFilenameOrMemoryAddress;
+		struct MTH3D_tdstVector_ stVect1, stVect2;
+
+		p_ucFilenameOrMemoryAddress = NULL;
+		M_EvalNextParameter(&stParam);
+		NumeroVp = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		NumeroBitmap = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stVect1 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		stVect2 = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		if (eProcedureId == eProc_MultiPlayer_LanceBitmapFile)
+			p_ucFilenameOrMemoryAddress = fn_szGetStringFromTextOrStringParam(&stParam);
+		else if (eProcedureId == eProc_MultiPlayer_LanceBitmapMemory)
+			p_ucFilenameOrMemoryAddress = (char*)M_GetSetParam_lValue(&stParam);
+
+		if (p_ucFilenameOrMemoryAddress == NULL || *p_ucFilenameOrMemoryAddress == 0)
+			GAM_fn_bLoadBitmapForAGO(NumeroBitmap, NULL, 2, NumeroVp, &stVect1, &stVect2);
+		else if (eProcedureId == eProc_MultiPlayer_LanceBitmapFile)
+			GAM_fn_bLoadBitmapForAGO(NumeroBitmap, p_ucFilenameOrMemoryAddress, 0, NumeroVp, &stVect1, &stVect2);
+		else if (eProcedureId == eProc_MultiPlayer_LanceBitmapMemory)
+			GAM_fn_bLoadBitmapForAGO(NumeroBitmap, p_ucFilenameOrMemoryAddress, 1, NumeroVp, &stVect1, &stVect2);
+		return p_stTree;
+	}
+
+	case eProc_LaunchAGO:
+	{
+		struct GLI_tdstMaterial_ *hVisualMaterial;
+		unsigned long PartType;
+		float fRate;
+
+		M_EvalNextParameter(&stParam);
+		PartType = M_GetSetParam_ulValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stPosition = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		stDirection = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
+		M_EvalNextParameter(&stParam);
+		fRate = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
+		AGO_g_SuperObjectForAGOs = p_SuperObjPerso;
+		AGO_vAddParticle(PartType, &stPosition, &stDirection, hVisualMaterial, fRate);
+		return p_stTree;
+	}
+
+	case eProc_SetAGOClipping:
+	{
+		long NumeroVp, lTop, lLeft, lBottom, lRight;
+		float fRate;
+
+		M_EvalNextParameter(&stParam);
+		NumeroVp = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		lTop = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		lLeft = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		lBottom = M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		fRate = lTop * 0.001f;
+		lTop = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
+		fRate = lBottom * 0.001f;
+		lBottom = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
+		fRate = lLeft * 0.001f;
+		lLeft = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth  *fRate);
+		fRate = M_GetSetParam_lValue(&stParam) * 0.001f;
+		lRight = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * fRate);
+		AGO_g_iIndexOfClippedSprite = NumeroVp;
+		GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, lRight);
+		return p_stTree;
+	}
+	case eProc_MultiPlayer_LanceMask:
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		return p_stTree;
+	case eProc_MultiPlayer_LanceBlur:
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		return p_stTree;
+	case eProc_MultiPlayer_Prepare2DSprite:
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		M_EvalNextParameter(&stParam);
+		return p_stTree;
+	case eProc_AGO_Kill:
+	{
+		struct tdstGetSetParam_ stParam;
+		M_EvalNextParameter(&stParam);
+		AGO3_vKill((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam));
+		return p_stTree;
+	}
+	case eProc_AGO_ReInit:
+	{
+		unsigned int dwHandle;
+		unsigned int dwPartNumber;
+		struct MTH3D_tdstVector_ stPosition;
+		struct MTH3D_tdstVector_ stDirection;
+		struct GLI_tdstMaterial_ *hVisualMaterial;
+		M_EvalNextParameter(&stParam);
+		dwHandle = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		dwPartNumber = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stPosition = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		stDirection = stParam.uDummy.uParam.stVectorValue;
+		M_EvalNextParameter(&stParam);
+		hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
+		M_EvalNextParameter(&stParam);
+		AGO3_ReInit(dwHandle, dwPartNumber, &stPosition, &stDirection, hVisualMaterial, (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+		return p_stTree;
+	}
+	}
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stTakePictureProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

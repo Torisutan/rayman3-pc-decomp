@@ -4,18 +4,12 @@
 #include <stddef.h>
 #include <math.h>
 
-#include "AI/AIGame/CAM_Base.h"
 #include "AI/AIGame/ConvFild.h"
 #include "COL/CollGOCo.h"
-#include "COL/IntersGO.h"
-#include "GAM/Objinit.h"
 #include "HDL/GmtHandl.h"
 #include "MEC/MECDef.h"
-#include "MEC/MecBhv.h"
 #include "MEC/hIdCard.h"
-#include "MTH/MTH_dble.h"
 #include "MTH/MTH_fnop.h"
-#include "MTH/MTH_fopt.h"
 #include "POS/PosProto.h"
 #include "SCT/Sector.h"
 
@@ -97,6 +91,9 @@ __inline float MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
     return MTH_M_xNeg(MEC_fn_xGroundLimit(p_stDynamic));
 }
 
+static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
+{ return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
+
 static __inline ACP_tdxBool MEC_fn_bIsBaseMechanic (struct DNM_stDynamics *p_stDynamic)
 {
 	void *hIdCard = DNM_M_pDynamicsGetCurrentIdCard (p_stDynamic);
@@ -108,6 +105,9 @@ static __inline ACP_tdxBool MEC_fn_bIsCollide (struct DNM_stMecObstacle *o)
 
 static __inline ACP_tdxBool MEC_fn_bIsDoubleEdge (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)((DNM_M_eObstacleGetType(o) & DNM_ObsType_DoubleEdge) == DNM_ObsType_DoubleEdge); }
+
+static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
+{ return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
 
 static __inline ACP_tdxBool MEC_fn_bIsHighEdge (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)(DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity); }
@@ -143,6 +143,9 @@ static __inline ACP_tdxBool MEC_fn_bIsWater (struct DNM_stMecObstacle *o)
            MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL)
         && MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL));
 }
+
+static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
+{ return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
 
 static __inline
 void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)

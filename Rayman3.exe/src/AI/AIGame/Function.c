@@ -25,6 +25,7 @@
 #include "LDR/Specif/u_script.h"
 #include "PCS.h"
 #include "SND.h"
+#include "POS.h"
 
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
@@ -55,18 +56,6 @@ INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
-static __inline
-unsigned char fn_uc3dDataGetBrainComputationFrequency(struct tdst3dData_* h_3dData)
-{
-	return(unsigned char)(h_3dData ? h_3dData->ucBrainComputationFrequency : 1);
-}
-
-static __inline
-unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dData)
-{
-	return(unsigned char)(h_3dData ? h_3dData->ucLightComputationFrequency : 1);
-}
-
 #define C_DISTANCE_X   1
 #define C_DISTANCE_XY  3
 #define C_DISTANCE_XZ  5
@@ -75,13 +64,6 @@ unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dDa
 #define C_DISTANCE_Z   4
 #define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
 #define DISTANCE_TO_ORIGIN                    0x00
-static __inline
-void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
-{
-	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
-	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
 __inline struct tdstNodeInterpret_* fn_p_stEvalRGB(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int lBlue;

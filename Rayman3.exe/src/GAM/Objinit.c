@@ -38,10 +38,6 @@ void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTr
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
 
-static
-__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
-    { return(hCharacterList->hPointerOfCharacter); }
-
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {
     return h_StdGame->eInitFlagWhenDeadOrTaken;

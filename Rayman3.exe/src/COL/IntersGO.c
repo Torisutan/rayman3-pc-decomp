@@ -18,9 +18,6 @@ MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
 void GEO_vGetGameMaterialOfIndexedTriangles( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GMT_tdstGameMaterial_* *p_hMaterial);
 
-#define MTH3D_M_xVectorGap(VectA, VectB)                                                \
-                        (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
-
 void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,
                                            ACP_tdxIndex *p_xNbElements,
                                            GLI_tdstDataOfElement *d_stDataOfElement,
