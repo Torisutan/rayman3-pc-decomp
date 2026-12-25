@@ -12,6 +12,7 @@
 #include "SAI/Sai_str.h"
 #include "SAI/SAI_Priv.h"
 
+void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel( struct SAI_tdstInternalStructure_ *p_stInternalStructure, unsigned char ucMemoryLevel);
 unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask);
 
 void SAI_fn_vFirstInit(void)
@@ -20,6 +21,11 @@ void SAI_fn_vFirstInit(void)
         g_ucSAIModuleId = Erm_fn_ucInitErrMsg();
     SAI_g_stInternalStructure.p_stFirstEntry = NULL;
     SAI_g_stInternalStructure.p_stLastEntry = NULL;
+}
+
+void FUN_0058eeb0(void)
+{
+    SAI_fn_vIsolateAllListEntryByMemoryLevel(&SAI_g_stInternalStructure, HMU_fn_ucGetLevelNormalMemoryBlock());
 }
 
 struct SAI_tdstListEntry_ * __cdecl SAI_fn_hCreateAListEntry(void)

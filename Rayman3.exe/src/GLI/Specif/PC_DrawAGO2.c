@@ -297,6 +297,150 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
     }
 }
 
+void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, struct GLI_tdstMaterial_ *hMaterial, float xSize)
+{
+    D3DMATRIX stMatrix;
+    struct MAT_tdstTransformation_ InvertedCam;
+    struct MTH3D_tdstVector_ Pos2, Direction, Direction2, Pos1, DirectionStep, PosCurrent, Pos3;
+    unsigned long ulColor, ulBranchColor;
+    float xAlpha, xLength, Length;
+    long i;
+
+    stMatrix.m[0][1] = stMatrix.m[0][2] = stMatrix.m[0][3] = stMatrix.m[1][0] = stMatrix.m[1][2] = stMatrix.m[1][3] = 0.0f;
+    stMatrix.m[2][0] = stMatrix.m[2][1] = stMatrix.m[2][3] = stMatrix.m[3][0] = stMatrix.m[3][1] = stMatrix.m[3][2] = 0.0f;
+    stMatrix.m[0][0] = stMatrix.m[1][1] = stMatrix.m[2][2] = stMatrix.m[3][3] = 1.0f;
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &stMatrix)))
+        return;
+    GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
+    FUN_0047fe10();
+    if (DAT_00637dc0 == NULL)
+        DAT_00637dc0 = FUN_0048efc0(C_Quads);
+    if (DAT_00637dc4 == NULL)
+        DAT_00637dc4 = FUN_0048f020(C_Quads);
+    if (DAT_00637dc8 == NULL)
+        GLI_xCreateMaterial(&DAT_00637dc8);
+    if (DAT_00637dc0 != NULL && SUCCEEDED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+        DAT_007e6410 = DAT_007e6414;
+    else
+    {
+        DAT_007e6414 = NULL;
+        return;
+    }
+    MTH3D_M_vSubVector(&Direction, pDestination, pSource);
+    MTH3D_M_vCopyVector(&DirectionStep, &Direction);
+    DirectionStep.xX /= 7.0f;
+    DirectionStep.xY /= 7.0f;
+    DirectionStep.xZ /= 7.0f;
+    xLength = MTH_M_xSqrt(MTH3D_M_xSqrVector(&Direction));
+    Length = xLength * (1.0f / 14.0f);
+    MTH3D_M_vDivScalarVector(&Direction, &Direction, xLength);
+    GLI_v_CalculateInverseCamMat(&InvertedCam, pViewport);
+    MTH3D_M_vCopyVector(&Pos1, pSource);
+    MTH3D_M_vCopyVector(&PosCurrent, pSource);
+    xAlpha = FLOAT_RANGED_RANDOM(0.0f, 255.0f);
+    GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha / 255.0f;
+    ulColor = ((unsigned char)xAlpha << 24) | 0xffffff;
+    ulBranchColor = ((unsigned char)(xAlpha * 0.1f) << 24) | 0xffffff;
+    for (i = 0; i < 7; i++)
+    {
+        MTH3D_M_vAddVector(&Pos2, &PosCurrent, &DirectionStep);
+        MTH3D_M_vCopyVector(&PosCurrent, &Pos2);
+        if (i != 6)
+        {
+            Pos2.xX += FLOAT_RANGED_RANDOM(-Length, Length);
+            Pos2.xY += FLOAT_RANGED_RANDOM(-Length, Length);
+        }
+        MTH3D_M_vSubVector(&Direction2, &Pos2, &Pos1);
+        MTH3D_M_vNormalizeVector(&Direction2, &Direction2);
+        GLI_v_CalculateVectorsFor3DRain(&InvertedCam, &Direction2, xSize, 1.0f);
+        DAT_007e6410[0].stPosition.xX = Pos1.xX - GLI_g_stXVect.xX;
+        DAT_007e6410[0].stPosition.xY = Pos1.xY - GLI_g_stXVect.xY;
+        DAT_007e6410[0].stPosition.xZ = Pos1.xZ - GLI_g_stXVect.xZ;
+        DAT_007e6414[0].ulColor = ulColor;
+        DAT_007e6410[0].xU = 0.0f;
+        DAT_007e6410[0].xV = 0.0f;
+        DAT_007e6410[1].stPosition.xX = Pos1.xX + GLI_g_stXVect.xX;
+        DAT_007e6410[1].stPosition.xY = Pos1.xY + GLI_g_stXVect.xY;
+        DAT_007e6410[1].stPosition.xZ = Pos1.xZ + GLI_g_stXVect.xZ;
+        DAT_007e6414[1].ulColor = ulColor;
+        DAT_007e6410[1].xU = 1.0f;
+        DAT_007e6410[1].xV = 0.0f;
+        DAT_007e6410[2].stPosition.xX = Pos2.xX + GLI_g_stXVect.xX;
+        DAT_007e6410[2].stPosition.xY = Pos2.xY + GLI_g_stXVect.xY;
+        DAT_007e6410[2].stPosition.xZ = Pos2.xZ + GLI_g_stXVect.xZ;
+        DAT_007e6414[2].ulColor = ulColor;
+        DAT_007e6410[2].xU = 1.0f;
+        DAT_007e6410[2].xV = 1.0f;
+        DAT_007e6410[3].stPosition.xX = Pos2.xX - GLI_g_stXVect.xX;
+        DAT_007e6410[3].stPosition.xY = Pos2.xY - GLI_g_stXVect.xY;
+        DAT_007e6410[3].stPosition.xZ = Pos2.xZ - GLI_g_stXVect.xZ;
+        DAT_007e6414[3].ulColor = ulColor;
+        DAT_007e6410[3].xU = 0.0f;
+        DAT_007e6410[3].xV = 1.0f;
+        DAT_007e6410 += 4;
+        DAT_007e6414 += 4;
+        DAT_00637dbc += 4;
+        if (i != 6)
+        {
+            MTH3D_M_vCopyVector(&Pos3, &Pos2);
+            Pos3.xX += FLOAT_RANGED_RANDOM(-2.0f * Length, 2.0f * Length);
+            Pos3.xY += FLOAT_RANGED_RANDOM(-2.0f * Length, 2.0f * Length);
+            Pos3.xZ += FLOAT_RANGED_RANDOM(-2.0f * Length, -Length);
+            DAT_007e6410[0].stPosition.xX = Pos2.xX - GLI_g_stXVect.xX;
+            DAT_007e6410[0].stPosition.xY = Pos2.xY - GLI_g_stXVect.xY;
+            DAT_007e6410[0].stPosition.xZ = Pos2.xZ - GLI_g_stXVect.xZ;
+            DAT_007e6414[0].ulColor = ulColor;
+            DAT_007e6410[0].xU = 0.0f;
+            DAT_007e6410[0].xV = 0.0f;
+            DAT_007e6410[1].stPosition.xX = Pos2.xX + GLI_g_stXVect.xX;
+            DAT_007e6410[1].stPosition.xY = Pos2.xY + GLI_g_stXVect.xY;
+            DAT_007e6410[1].stPosition.xZ = Pos2.xZ + GLI_g_stXVect.xZ;
+            DAT_007e6414[1].ulColor = ulColor;
+            DAT_007e6410[1].xU = 1.0f;
+            DAT_007e6410[1].xV = 0.0f;
+            DAT_007e6410[2].stPosition.xX = Pos3.xX + GLI_g_stXVect.xX;
+            DAT_007e6410[2].stPosition.xY = Pos3.xY + GLI_g_stXVect.xY;
+            DAT_007e6410[2].stPosition.xZ = Pos3.xZ + GLI_g_stXVect.xZ;
+            DAT_007e6414[2].ulColor = ulBranchColor;
+            DAT_007e6410[2].xU = 1.0f;
+            DAT_007e6410[2].xV = 1.0f;
+            DAT_007e6410[3].stPosition.xX = Pos3.xX - GLI_g_stXVect.xX;
+            DAT_007e6410[3].stPosition.xY = Pos3.xY - GLI_g_stXVect.xY;
+            DAT_007e6410[3].stPosition.xZ = Pos3.xZ - GLI_g_stXVect.xZ;
+            DAT_007e6414[3].ulColor = ulBranchColor;
+            DAT_007e6410[3].xU = 0.0f;
+            DAT_007e6410[3].xV = 1.0f;
+            DAT_007e6410 += 4;
+            DAT_007e6414 += 4;
+            DAT_00637dbc += 4;
+        }
+        MTH3D_M_vCopyVector(&Pos1, &Pos2);
+        if (DAT_00637dbc >= C_Quads - 8)
+        {
+            DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
+            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
+            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+            GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+            GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
+            if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+                DAT_007e6414 = NULL;
+            DAT_007e6410 = DAT_007e6414;
+            DAT_00637dbc = 0;
+        }
+    }
+    if (DAT_00637dbc > 0)
+    {
+        DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
+        DAT_00637dbc = 0;
+    }
+    else
+        DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
+}
+
 void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, struct AGO2_LeavesParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {
     float xV1X, xV1Y, xV1Z;

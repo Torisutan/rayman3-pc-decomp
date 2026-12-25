@@ -24,8 +24,6 @@ float                    DAT_005f5e14;
 float                    DAT_005f5e18;
 float                    DAT_005f5e1c;
 unsigned long            DAT_007eb198;
-long                     DAT_007eb1a0[6];
-long                     DAT_007eb1c0[7];
 float                    DAT_007eaf50;
 unsigned char            DAT_005f5e5c;
 unsigned char            DAT_005f5e5d;
@@ -149,6 +147,26 @@ struct GLI_tdstDrawSprite_
     struct { unsigned long a5_ulUnknown[5]; struct GLI_tdstMaterial_ **p_hMaterial; } *p_stElement;
     unsigned long a10_ulUnknown[10];
 };
+
+typedef struct LifeBarStruct_ {
+    float PosRightX;
+    float PosBottomY;
+    float CirclePerCent;
+    float CurrentLife;
+    float MaxLife;
+    float CenterIcon;
+    struct GLI_tdstMaterial_ *pMat;
+} LifeBarStruct;
+typedef struct BigBossLifeBarStruct_ {
+    float PosRightX;
+    float PosBottomY;
+    float CurrentLife;
+    float MaxLife;
+    float CenterIcon;
+    struct GLI_tdstMaterial_ *pMat;
+} BigBossLifeBarStruct;
+BigBossLifeBarStruct GLI_g_BigBossLifeBar;
+LifeBarStruct GLI_g_TheLifeBar;
 
 void GLI_vEndWorldSprites(void);
 void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
@@ -607,16 +625,16 @@ void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_s
     GLI_M_vDrawSpriteQuad();
 }
 
-void FUN_004787a0(long lValue0, long lValue1, long lValue2, long lValue3, long lValue4, long lValue5, long lValue6, float xAlpha)
+void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha)
 {
-    DAT_007eb1c0[0] = lValue0;
-    DAT_007eb1c0[1] = lValue1;
-    DAT_007eb1c0[2] = lValue2;
-    DAT_007eb1c0[3] = lValue3;
-    DAT_007eb1c0[4] = lValue4;
-    DAT_007eb1c0[5] = lValue5;
-    DAT_007eb1c0[6] = lValue6;
-    GLI_g_LifeBarIsInit = (long)(xAlpha * 255.0f) << 24;
+    GLI_g_TheLifeBar.PosRightX = PosRightX;
+    GLI_g_TheLifeBar.PosBottomY = PosBottomY;
+    GLI_g_TheLifeBar.CirclePerCent = CirclePerCent;
+    GLI_g_TheLifeBar.CurrentLife = CurrentLife;
+    GLI_g_TheLifeBar.MaxLife = MaxLife;
+    GLI_g_TheLifeBar.CenterIcon = CenterIcon;
+    GLI_g_TheLifeBar.pMat = pMat;
+    GLI_g_LifeBarIsInit = (long)(fAlpha * 255.0f) << 24;
 }
 
 void GLI_vDesinitLifeBars(void)
@@ -624,15 +642,15 @@ void GLI_vDesinitLifeBars(void)
     GLI_g_LifeBarIsInit = 0;
 }
 
-void FUN_00478810(long lValue0, long lValue1, long lValue2, long lValue3, long lValue4, long lValue5, float xAlpha)
+void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha)
 {
-    DAT_007eb1a0[0] = lValue0;
-    DAT_007eb1a0[1] = lValue1;
-    DAT_007eb1a0[2] = lValue2;
-    DAT_007eb1a0[3] = lValue3;
-    DAT_007eb1a0[4] = lValue4;
-    DAT_007eb1a0[5] = lValue5;
-    GLI_g_BigBossLifeBarIsInit = (long)(xAlpha * 255.0f) << 24;
+    GLI_g_BigBossLifeBar.PosRightX = PosRightX;
+    GLI_g_BigBossLifeBar.PosBottomY = PosBottomY;
+    GLI_g_BigBossLifeBar.CurrentLife = CurrentLife;
+    GLI_g_BigBossLifeBar.MaxLife = MaxLife;
+    GLI_g_BigBossLifeBar.CenterIcon = CenterIcon;
+    GLI_g_BigBossLifeBar.pMat = pMat;
+    GLI_g_BigBossLifeBarIsInit = (long)(fAlpha * 255.0f) << 24;
 }
 
 void GLI_vDesinitBigBossLifeBars(void)

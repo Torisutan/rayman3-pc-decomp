@@ -101,6 +101,6 @@ void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 #define M_eOperatorIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eOperatorId)
 #define M_eProcedureIdInterpret(p_Tree)			(M_TypeUnionInterpret(p_Tree)->eProcedureId)
 #define M_lValueInterpret(p_Tree)				(M_GetSetParam_lValue(p_Tree))
-#define M_ucVarIdInterpret(p_Tree)				(M_GetSetParam_lValue(p_Tree))
+#define M_ucVarIdInterpret(p_Tree)				(M_GetSetParam_ucValue(p_Tree))
 
 #endif

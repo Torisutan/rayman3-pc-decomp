@@ -158,9 +158,13 @@ void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_
 
 #define GEO_C_xElementAlignedBoxes        8
 #define GEO_C_xElementCones								9
+#define GEO_C_xElementFaceMapDescriptors  2
 #define GEO_C_xElementIndexedTriangles		1
+#define GEO_C_xElementLines								6
 #define GEO_C_xElementNULL								0
+#define GEO_C_xElementPoints							5
 #define GEO_C_xElementSpheres             7
 #define GEO_C_xElementSprites							3
+#define GEO_C_xElementTMeshes							4
 
 #endif

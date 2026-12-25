@@ -120,6 +120,26 @@ void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
     }
 }
 
+void __cdecl FUN_004ba310(unsigned long *_p_ulTable)
+{
+    _p_ulTable[6] = (unsigned long)strchr;
+    _p_ulTable[13] = 0;
+    _p_ulTable[2] = 0;
+    _p_ulTable[7] = 0;
+    _p_ulTable[0] = 0;
+    _p_ulTable[4] = 0;
+    _p_ulTable[10] = 0;
+    _p_ulTable[3] = 0;
+    _p_ulTable[14] = 0;
+    _p_ulTable[5] = 0;
+    _p_ulTable[15] = 0;
+    _p_ulTable[9] = 0;
+    _p_ulTable[8] = 0;
+    _p_ulTable[11] = 0;
+    _p_ulTable[12] = 0;
+    _p_ulTable[1] = (unsigned long)MMG_PC_fn_vTamperRandomEntry;
+}
+
 struct tdstNodeInterpret_* fn_p_stR3SetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
@@ -1424,6 +1444,64 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
         }
     }
 
+    return p_stTree;
+}
+
+void __cdecl fn_vUpdateSuperObjectAfter3DChanges(
+    struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix,
+    struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor)
+{
+
+    HIE_fn_vComputeNewRelativeMatrix(_p_SuperObj);
+
+    if (_bIsAnActor)
+    {
+
+        if ( _hGLobalMovedMatrix && M_GetMSHandle(_p_SuperObj, Dynam)
+             && fn_p_stDynamGetDynamics(M_GetMSHandle(_p_SuperObj, Dynam)) )
+        {
+            MEC_vImposeRotationMatrix(
+                fn_p_stDynamGetDynamics(M_GetMSHandle(_p_SuperObj, Dynam)),
+                _hGLobalMovedMatrix
+            );
+        }
+    }
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stMiscProtectProcedure(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    unsigned long         ulModule;
+    struct AI_tdstMind_          *p_stMind;
+    unsigned char         ucVarId;
+    struct tdstGetSetParam_    stParam;
+    struct MTH3D_tdstVector_ stVector;
+    unsigned __int64 ulValue;
+
+    ulModule = (unsigned long)GetModuleHandleA(NULL);
+
+    if (eProcedureId != eProc_UpdateChecksum)
+    {
+        M_AIFatalError(E_uwAIFatalNotValidProcedure);
+        return p_stTree;
+    }
+
+    M_vEvalNextVarId(p_stMind, ucVarId);
+
+    if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) != 1)
+        return p_stTree;
+
+    {
+        stVector = M_GetSetParam_stVectorValue(&stParam);
+
+        M_EvalNextParameter(&stParam);
+        ulValue = *(unsigned long *)(ulModule + M_GetSetParam_lValue(&stParam));
+        *(unsigned __int64 *)&stVector += ulValue * ulValue;
+        M_GetSetParam_stVectorValue(&stParam) = stVector;
+        M_GetSetParam_Type(&stParam) = E_vt_Vector;
+        fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+    }
     return p_stTree;
 }
 

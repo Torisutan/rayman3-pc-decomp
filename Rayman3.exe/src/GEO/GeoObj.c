@@ -248,3 +248,22 @@ void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_
     *p_hElement = xElementToBuild;
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementIndexedTriangles(xNbFaces, xNbElementUV, xNbUVStages);
 }
+
+ACP_tdxHandleOfMaterial FUN_004fdaf0(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
+{
+    ACP_tdxHandleOfMaterial hMaterial;
+
+    switch (hObject->d_xListOfElementsTypes[xElement])
+    {
+    case GEO_C_xElementIndexedTriangles:
+        return ((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement])->hVisualMaterial;
+    case GEO_C_xElementFaceMapDescriptors:
+        GEO_xGetFaceMapDescriptorMaterial(((struct GEO_tdstElementFaceMapDescriptors_ *)hObject->d_stListOfElements[xElement])->d_stListOfFacesQuadrupled[xIndex].hFaceMapDescriptor, &hMaterial);
+        return hMaterial;
+    case GEO_C_xElementSpheres:
+        return ((struct GEO_tdstElementSpheres_ *)hObject->d_stListOfElements[xElement])->d_stListOfSpheres[xIndex].hVisualMaterial;
+    case GEO_C_xElementAlignedBoxes:
+        return ((struct GEO_tdstElementAlignedBoxes_ *)hObject->d_stListOfElements[xElement])->d_stListOfAlignedBoxes[xIndex].hVisualMaterial;
+    }
+    return NULL;
+}

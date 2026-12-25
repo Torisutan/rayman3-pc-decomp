@@ -325,6 +325,11 @@ long __cdecl FUN_004863a0(ACP_tdxHandleOfMaterial _hMaterial)
 	return 0;
 }
 
+unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+{
+	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
+}
+
 void FUN_004865b0(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;

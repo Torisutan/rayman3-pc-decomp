@@ -128,6 +128,9 @@ union tduGetSetParamForNode_ {
 #define M_Full_GetSetParam_Caps(p_stValue, CapsValue) \
    M_GetSetParam_CapsValue(p_stValue)=(CapsValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Caps;
+#define M_Full_GetSetParam_ColorValue(p_stValue,ColorValue) \
+   M_GetSetParam_ColorValue(p_stValue)=(long) (ColorValue); \
+   M_GetSetParam_Type(p_stValue)=E_vt_Color;
 #define M_Full_GetSetParam_Float(p_stValue,xValue) \
    M_GetSetParam_xValue(p_stValue)=(xValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Float;
@@ -152,6 +155,7 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_BlueValue(n)          M_tduGetSetParam_BlueValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_CapsValue(n)          M_tduGetSetParam_ubf32Caps(M_GetSetParam_Param(n))
 #define M_GetSetParam_Clear(n)    M_tduGetSetParam_Clear(M_GetSetParam_Param(n));M_GetSetParam_Type(n)=E_vt_None;
+#define M_GetSetParam_ColorValue(n)         M_tduGetSetParam_ColorValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_Dsg_List(n)              M_GetSetParam_lValue(n)
 #define M_GetSetParam_GraphValue(n)         M_tduGetSetParam_hGraph(M_GetSetParam_Param(n))
 #define M_GetSetParam_GreenValue(n)         M_tduGetSetParam_GreenValue(M_GetSetParam_Param(n))
@@ -198,6 +202,7 @@ union tduGetSetParamForNode_ {
 #define M_tduGetSetParam_BlueValue(n)			RGBA_Blue(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_Clear(n)              memset((void*)(n),0,sizeof(*(n)));
 #define M_tduGetSetParam_Color(n)         ((n)->ColorValue)
+#define M_tduGetSetParam_ColorValue(n)    RGBA_Color(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_GreenValue(n)    RGBA_Green(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_HandleToState(n)      ((n)->tdxstHandleToState)
 #define M_tduGetSetParam_RedValue(n)			RGBA_Red(M_tduGetSetParam_Color(n))
@@ -224,6 +229,7 @@ union tduGetSetParamForNode_ {
 #define M_tduGetSetParam_xValue(n)				     ((n)->xValue)
 #define RGBA_Alpha(n) (RGBA_Component(n).Alpha)
 #define RGBA_Blue(n)  (RGBA_Component(n).Blue)
+#define RGBA_Color(n) ((n).Color)
 #define RGBA_Component(n) ((n).Component)
 #define RGBA_Green(n) (RGBA_Component(n).Green)
 #define RGBA_Red(n)   (RGBA_Component(n).Red)

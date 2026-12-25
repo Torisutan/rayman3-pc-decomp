@@ -41,6 +41,8 @@
                 (( (A)>(B) ) ? (A) : (B))
 #define MTH_M_xMin( A, B)                       \
                 (( (A)<(B) ) ? (A) : (B))
+#define MTH_M_xMul3(a, b, c)    \
+                ((a)*(b)*(c))
 #define MTH_M_xMulAddMulAddMul(a, b, c, d, e, f)        \
                 ((a)*(b) + (c)*(d) + (e)*(f))
 #define MTH_M_xMulSubMul(a, b, c, d)    \

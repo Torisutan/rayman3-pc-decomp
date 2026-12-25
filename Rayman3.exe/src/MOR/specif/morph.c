@@ -54,9 +54,15 @@ struct MOR_DEntry_ {
 
 struct MOR_DEntry_ D_7D5384[50];
 
-#define MOR_M_CopyElement(size) ((void**)hObject2->d_stListOfElements)[hElement] = HMU_fn_p_vMalloc(size, 1); if (((void**)hObject2->d_stListOfElements)[hElement] == NULL) return NULL; ((short*)hObject2->d_xListOfElementsTypes)[hElement] = ((short*)hObject1->d_xListOfElementsTypes)[hElement]; memcpy(((void**)hObject2->d_stListOfElements)[hElement], ((void**)hObject1->d_stListOfElements)[hElement], size); break;
+#define MOR_M_CopyElement(_type) \
+        pNew->d_stListOfElements[i] = HMU_fn_p_vMalloc(sizeof(_type), 1); \
+        if (pNew->d_stListOfElements[i] == NULL) \
+            return NULL; \
+        pNew->d_xListOfElementsTypes[i] = _pGeometricObjectToCopy->d_xListOfElementsTypes[i]; \
+        *(_type *)pNew->d_stListOfElements[i] = *(_type *)_pGeometricObjectToCopy->d_stListOfElements[i]
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
+ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate)
 {
@@ -94,6 +100,165 @@ short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, short _
     GAM_fn_vPopAllocMode();
 
     return 0;
+}
+
+short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _xStartIndexInObjectTable, short *_xEndIndexInObjectTable, unsigned char _ucNbTargets, float *_xRatio, short _xChannelIndex, unsigned char _ucMorphType)
+{
+    short xMorphListIndex;
+    short j;
+    unsigned char uc;
+    ACP_tdxBool bCreateObject;
+    ACP_tdxBool bNewMorph;
+    struct MOR_stMorphStruct_ *mp;
+    struct PO_tdstPhysicalObject_ *pStartPhysicalObject;
+    struct PO_tdstPhysicalObject_ *pEndPhysicalObject;
+    struct PO_tdstPhysicalObject_ *pNewPhysicalObject;
+
+    pStartPhysicalObject = _hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xStartIndexInObjectTable].h_Target;
+    xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
+
+    if (xMorphListIndex == -1 || g_MorphTasksList[xMorphListIndex].bInUse == FALSE || g_MorphTasksList[xMorphListIndex].pOriginalPhysicalObject != pStartPhysicalObject)
+    {
+        xMorphListIndex = -1;
+        bNewMorph = TRUE;
+        for (j = 0; j < 50; j++)
+        {
+            if (g_MorphTasksList[j].bInUse == FALSE && g_MorphTasksList[j].pOriginalPhysicalObject == pStartPhysicalObject)
+            {
+                xMorphListIndex = j;
+                bCreateObject = FALSE;
+                break;
+            }
+        }
+        if (xMorphListIndex == -1)
+        {
+            for (j = 0; j < 50; j++)
+            {
+                if (g_MorphTasksList[j].bInUse == FALSE)
+                {
+                    xMorphListIndex = j;
+                    bCreateObject = TRUE;
+                    if (g_MorphTasksList[j].pMorphedPhysicalObject != NULL)
+                        MOR_fn_vDeletePhysicalObject(g_MorphTasksList[j].pMorphedPhysicalObject);
+                    memset(&g_MorphTasksList[j], 0, sizeof(struct MOR_stMorphStruct_));
+                    break;
+                }
+            }
+        }
+        if (xMorphListIndex == -1)
+            return -1;
+    }
+    else
+    {
+        bNewMorph = FALSE;
+        bCreateObject = FALSE;
+    }
+
+    mp = &g_MorphTasksList[xMorphListIndex];
+    mp->bInUse = TRUE;
+    mp->xChannelIndex = _xChannelIndex;
+    mp->hActorSuperObject = _hActorSuperObject;
+    mp->xStartIndexInObjectTable = _xStartIndexInObjectTable;
+    mp->iNbMillisecond = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+    mp->ucNbTarget = _ucNbTargets;
+    for (uc = 0; uc < _ucNbTargets; uc++)
+    {
+        mp->axEndIndexInObjectTable[uc] = _xEndIndexInObjectTable[uc];
+        if (_xRatio[uc] <= 1.0f)
+        {
+            mp->axCurrent[uc] = mp->axStart[uc] = mp->axEnd[uc] = _xRatio[uc];
+        }
+        else
+        {
+            mp->axCurrent[uc] = mp->axStart[uc] = mp->axEnd[uc] = 1.0f;
+        }
+    }
+    mp->ucMorphType = _ucMorphType;
+    mp->pOriginalPhysicalObject = pStartPhysicalObject;
+
+    if (bCreateObject)
+    {
+        fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+        pNewPhysicalObject = (struct PO_tdstPhysicalObject_ *)HMU_fn_p_vMalloc(sizeof(struct PO_tdstPhysicalObject_), 1);
+        mp->pMorphedPhysicalObject = pNewPhysicalObject;
+        pNewPhysicalObject->_hVisualSet = GLI_p_stCreateTMPVisualSet(GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet));
+        pNewPhysicalObject->_hVisualSet->xLastDistance = pStartPhysicalObject->_hVisualSet->xLastDistance;
+        pNewPhysicalObject->_hVisualSet->xNbLodDefinitions = GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet);
+        GAM_fn_vPopAllocMode();
+        pNewPhysicalObject->_hCollideSet = pStartPhysicalObject->_hCollideSet;
+        for (uc = 0; uc < _ucNbTargets; uc++)
+        {
+            pEndPhysicalObject = _hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xEndIndexInObjectTable[uc]].h_Target;
+            if (pEndPhysicalObject->_hCollideBoundingVolume != NULL && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
+            {
+                if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
+                    pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
+                else
+                    pNewPhysicalObject->_hCollideBoundingVolume = pEndPhysicalObject->_hCollideBoundingVolume;
+            }
+            else
+                pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
+
+            if (pEndPhysicalObject->_hVisualBoundingVolume != NULL && pStartPhysicalObject->_hVisualBoundingVolume != NULL)
+            {
+                if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
+                    pNewPhysicalObject->_hVisualBoundingVolume = pStartPhysicalObject->_hVisualBoundingVolume;
+                else
+                    pNewPhysicalObject->_hVisualBoundingVolume = pEndPhysicalObject->_hVisualBoundingVolume;
+            }
+            else
+                pNewPhysicalObject->_hVisualBoundingVolume = pStartPhysicalObject->_hVisualBoundingVolume;
+        }
+
+        fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+        for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pNewPhysicalObject->_hVisualSet); j++)
+        {
+            pNewPhysicalObject->_hVisualSet->d_xThresholdsTable[j] = mp->pOriginalPhysicalObject->_hVisualSet->d_xThresholdsTable[j];
+            pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject);
+        }
+        GAM_fn_vPopAllocMode();
+    }
+
+    if (bNewMorph)
+    {
+        fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+        fn_vPutMorphElementInChannel(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex, xMorphListIndex);
+        GAM_fn_vPopAllocMode();
+    }
+    return xMorphListIndex;
+}
+
+void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_ *mp)
+{
+    MTH_tdxReal xMorphRatio;
+    short i;
+    short k;
+    unsigned long j;
+    struct PO_tdstPhysicalObject_ *phy1;
+    struct PO_tdstPhysicalObject_ *hMorphedPO;
+    struct GEO_tdstGeometricObject_ *geo1;
+    struct GEO_tdstGeometricObject_ *geo3;
+    struct MOR_stMorphObject_ *param0;
+
+    hMorphedPO = mp->pMorphedPhysicalObject;
+    phy1 = mp->pOriginalPhysicalObject;
+    for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(phy1->_hVisualSet); i++)
+    {
+        geo1 = phy1->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
+        geo3 = hMorphedPO->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject;
+        memcpy(geo3->d_stListOfPoints, geo1->d_stListOfPoints, geo3->xNbPoints * sizeof(struct MTH3D_tdstVector_));
+        geo3->xBoudingSphereRadius = geo1->xBoudingSphereRadius;
+        MTH3D_M_vCopyVector(&geo3->xBoudingSphereCenter, &geo1->xBoudingSphereCenter);
+        for (k = 0; k < mp->ucNbTarget; k++)
+        {
+            param0 = mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[mp->axEndIndexInObjectTable[k]].h_Target->_hVisualSet->d_p_stLodDefinitions[i].p_stMorphObject;
+            xMorphRatio = mp->axCurrent[k];
+            for (j = 0; j < param0->ulNbVectors; j++)
+            {
+                MTH3D_M_vMulAddVector(&geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex], xMorphRatio, &param0->d_stMorphVector[j].stDeformationVector, &geo3->d_stListOfPoints[param0->d_stMorphVector[j].xVertexIndex]);
+            }
+        }
+    }
 }
 
 void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
@@ -264,4 +429,84 @@ void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject)
             MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, ((struct tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[mp->xStartIndexInObjectTable].h_Target);
         }
     }
+}
+
+ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy)
+{
+    struct GEO_tdstGeometricObject_ *pNew;
+    short xNbPoints = _pGeometricObjectToCopy->xNbPoints;
+    short xNbElements = _pGeometricObjectToCopy->xNbElements;
+    short xNbEdges = _pGeometricObjectToCopy->xNbEdges;
+    short i;
+
+    if (xNbEdges == 0)
+        GEO_vCreateTMPGeometricObject((ACP_tdxHandleOfObject *)&pNew, xNbPoints, xNbElements);
+    else
+        GEO_vCreateTMPGeometricObjectWithEdges((ACP_tdxHandleOfObject *)&pNew, xNbPoints, xNbElements, xNbEdges);
+    if (pNew == NULL)
+        return NULL;
+
+    pNew->xBoudingSphereRadius = _pGeometricObjectToCopy->xBoudingSphereRadius;
+    pNew->xBoudingSphereCenter = _pGeometricObjectToCopy->xBoudingSphereCenter;
+    memcpy(pNew->d_stListOfPoints, _pGeometricObjectToCopy->d_stListOfPoints, xNbPoints * sizeof(struct MTH3D_tdstVector_));
+    memcpy(pNew->d_stListOfPointsNormals, _pGeometricObjectToCopy->d_stListOfPointsNormals, xNbPoints * sizeof(struct MTH3D_tdstVector_));
+    memcpy(pNew->d_xListOfElementsTypes, _pGeometricObjectToCopy->d_xListOfElementsTypes, xNbElements * sizeof(ACP_tdxIndex));
+    pNew->d_stListOfEdgesDI = _pGeometricObjectToCopy->d_stListOfEdgesDI;
+    pNew->xNbEdgesDI = _pGeometricObjectToCopy->xNbEdgesDI;
+    if (xNbEdges != 0)
+        memcpy(pNew->d_stListOfEdges, _pGeometricObjectToCopy->d_stListOfEdges, xNbEdges * sizeof(struct GEO_tdstEdge_));
+
+    for (i = 0; i < xNbElements; i++)
+    {
+        switch (_pGeometricObjectToCopy->d_xListOfElementsTypes[i])
+        {
+        case GEO_C_xElementNULL:
+            break;
+        case GEO_C_xElementPoints:
+            MOR_M_CopyElement(struct GEO_tdstElementPoints_);
+            break;
+        case GEO_C_xElementLines:
+            MOR_M_CopyElement(struct GEO_tdstElementLines_);
+            break;
+        case GEO_C_xElementFaceMapDescriptors:
+            MOR_M_CopyElement(struct GEO_tdstElementFaceMapDescriptors_);
+            break;
+        case GEO_C_xElementSprites:
+            MOR_M_CopyElement(struct GEO_tdstElementSprite_);
+            break;
+        case GEO_C_xElementSpheres:
+            MOR_M_CopyElement(struct GEO_tdstElementSpheres_);
+            break;
+        case GEO_C_xElementAlignedBoxes:
+            MOR_M_CopyElement(struct GEO_tdstElementAlignedBoxes_);
+            break;
+        case GEO_C_xElementCones:
+            MOR_M_CopyElement(struct GEO_tdstIndexedCone_);
+            break;
+        case GEO_C_xElementTMeshes:
+            MOR_M_CopyElement(struct GEO_tdstElementTMeshes_);
+            break;
+        case GEO_C_xElementIndexedTriangles:
+            MOR_M_CopyElement(struct GEO_tdstElementIndexedTriangles_);
+            break;
+        case 12:
+            MOR_M_CopyElement(struct GEO_tdstElementTMeshes_);
+            break;
+        case 13:
+            MOR_M_CopyElement(struct GEO_tdstIndexedCone_);
+            break;
+        default:
+            pNew->d_stListOfElements[i] = NULL;
+            break;
+        }
+        if (_pGeometricObjectToCopy->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
+        {
+            ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->p_xSpecialValue = 0;
+            ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->d_stListOfFacesEdges = ((struct GEO_tdstElementIndexedTriangles_ *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesEdges;
+            ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->d_stListOfFacesAdjacent = ((struct GEO_tdstElementIndexedTriangles_ *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesAdjacent;
+        }
+    }
+    FUN_00489280(pNew, _pGeometricObjectToCopy);
+
+    return pNew;
 }

@@ -15,22 +15,6 @@ extern int IPT_PC_g_bMouseEnabled;
 unsigned char IPT_fn_bIsValidated(struct IPT_tdstEntryElement_* _hEntryElement);
 unsigned char IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement);
 
-__inline unsigned char IPT_fn_bIsKeyWordValid(struct IPT_tdstKeyWordElement_* _hKeyWordElement)
-{
-    unsigned char ucReturn = 0;
-    unsigned char (*p_fn_bFunction)(struct IPT_tdstKeyWordElement_*);
-
-    if ((p_fn_bFunction = (unsigned char (*)(struct IPT_tdstKeyWordElement_*))IPT_p_fn_bIsKeyWordValid[(_hKeyWordElement->u_ElementUnion.swKeyWord) & 0x00ff]) != NULL)
-        ucReturn = p_fn_bFunction(_hKeyWordElement);
-    else
-    {
-        Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(14, g_ucIPTModuleId, 0, 12, -1, 255, 255, NULL);
-    }
-
-    return ucReturn;
-}
-
 void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
     unsigned long          i;

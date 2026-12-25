@@ -27,11 +27,31 @@
 #include "SND.h"
 #include "POS.h"
 
+extern char g_cCDROM;
+
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
 
+struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
+#define C_DISTANCE_X   1
+#define C_DISTANCE_XY  3
+#define C_DISTANCE_XZ  5
+#define C_DISTANCE_Y   2
+#define C_DISTANCE_YZ  6
+#define C_DISTANCE_Z   4
+#define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
+#define DISTANCE_TO_ORIGIN                    0x00
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGB( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalGreen( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGBA( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalAlpha( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+int fn_lAddColor(int color1, int color2);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
@@ -52,43 +72,6 @@ INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3
 		fstp dword ptr [ecx+4]
 		fstp dword ptr [ecx+8]
 	}
-}
-
-struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
-ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
-#define C_DISTANCE_X   1
-#define C_DISTANCE_XY  3
-#define C_DISTANCE_XZ  5
-#define C_DISTANCE_Y   2
-#define C_DISTANCE_YZ  6
-#define C_DISTANCE_Z   4
-#define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
-#define DISTANCE_TO_ORIGIN                    0x00
-__inline struct tdstNodeInterpret_* fn_p_stEvalRGB(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    int lBlue;
-    int lGreen;
-    int lRed;
-
-    ((union RGBAStruct_*)&p_stValue->uDummy.uParam.ColorValue)->Component.Alpha = 0;
-    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lRed);
-    ((union RGBAStruct_*)&p_stValue->uDummy.uParam.ColorValue)->Component.Red = (char)lRed;
-    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lGreen);
-    ((union RGBAStruct_*)&p_stValue->uDummy.uParam.ColorValue)->Component.Green = (char)lGreen;
-    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lBlue);
-    ((union RGBAStruct_*)&p_stValue->uDummy.uParam.ColorValue)->Component.Blue = (char)lBlue;
-    p_stValue->eType = E_vt_Color;
-    return p_stTree;
-}
-
-__inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    int lAlpha;
-
-    p_stTree = fn_p_stEvalRGB(p_SuperObjPerso, p_stTree, p_stValue);
-    p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lAlpha);
-    *((char*)&p_stValue->uDummy.uParam.ColorValue.Color + 3) = (char)lAlpha;
-    return p_stTree;
 }
 
 void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
@@ -268,6 +251,49 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstS
     p_stValue->eType = 6;
     return p_stTree;
 }
+
+typedef unsigned long (*tdfn_ulExecVar)(unsigned char *p_ucData, unsigned long *p_ulTable);
+
+#pragma optimize("", off)
+struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct AI_tdstMind_ *p_stMind;
+    enum tdeFuncId_ eFuncId;
+    unsigned long ulVarId1;
+    unsigned long lResult = 0;
+    tdfn_ulExecVar pfnCode;
+    unsigned long a_ulTable[16];
+    unsigned char *p_ucDatas;
+    unsigned long ulDataVarId;
+
+    eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    if (eFuncId == eFunc_ExecuteVariable)
+    {
+        M_vEvalNextVarId(p_stMind, ulVarId1);
+        pfnCode = (tdfn_ulExecVar)((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ulVarId1))->d_ArrayElement;
+        if (*(unsigned char *)pfnCode != 0)
+        {
+            M_vEvalNextVarId(p_stMind, ulDataVarId);
+            p_ucDatas = (unsigned char *)((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ulDataVarId))->d_ArrayElement;
+            FUN_004ba310(a_ulTable);
+            M_EvalNextParameter(p_stValue);
+            if (M_ReturnParam_lValue(p_stValue) != 0)
+            {
+                *p_ucDatas = g_cCDROM;
+            }
+            lResult = pfnCode(p_ucDatas, a_ulTable);
+        }
+        else
+        {
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+        }
+    }
+    M_Full_GetSetParam_Integer(p_stValue, lResult);
+    return p_stTree;
+}
+#pragma optimize("", on)
 
 struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
@@ -961,6 +987,113 @@ struct tdstNodeInterpret_* fn_p_stListFunction(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	struct IPT_tdstEntryElement_ *hJoystickAxeX;
+	struct IPT_tdstEntryElement_ *hJoystickAxeY;
+	enum tdeFuncId_ eFuncId;
+
+	eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+	switch (eFuncId)
+	{
+	case eFunc_PAD2_GetLongDescValue:
+	{
+		struct IPT_tdstEntryElement_ *hEntryElement;
+
+		M_EvalNextParameter(p_stValue);
+		hEntryElement = (struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue);
+		M_GetSetParam_ulValue(p_stValue) = IPT_fn_ulGetUniqueValueForHandle(hEntryElement);
+		M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		break;
+	}
+	case eFunc_InputAnalogicValueV:
+	case eFunc_InputRealAnalogicValueV:
+		M_EvalNextParameter(p_stValue);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		if (eFuncId == eFunc_InputAnalogicValueV)
+		{
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
+			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		}
+		else if (eFuncId == eFunc_InputRealAnalogicValueV)
+		{
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1);
+			M_GetSetParam_Type(p_stValue) = E_vt_Float;
+		}
+		break;
+	case eFunc_InputAnalogicValueZ:
+	case eFunc_InputRealAnalogicValueZ:
+		M_EvalNextParameter(p_stValue);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		if (eFuncId == eFunc_InputAnalogicValueZ)
+		{
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
+			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		}
+		else if (eFuncId == eFunc_InputRealAnalogicValueZ)
+		{
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1);
+			M_GetSetParam_Type(p_stValue) = E_vt_Float;
+		}
+		break;
+	case eFunc_InputAnalogicValue2:
+		M_EvalNextParameter(p_stValue);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		break;
+	case eFunc_InputAnalogicValueX:
+	case eFunc_InputRealAnalogicValueX:
+		M_EvalNextParameter(p_stValue);
+		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		if (eFuncId == eFunc_InputAnalogicValueX)
+		{
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
+			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		}
+		else if (eFuncId == eFunc_InputRealAnalogicValueX)
+		{
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeX), 1);
+			M_GetSetParam_Type(p_stValue) = E_vt_Float;
+		}
+		break;
+	case eFunc_InputAnalogicValueY:
+	case eFunc_InputRealAnalogicValueY:
+		M_EvalNextParameter(p_stValue);
+		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		if (eFuncId == eFunc_InputAnalogicValueY)
+		{
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
+			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		}
+		else if (eFuncId == eFunc_InputRealAnalogicValueY)
+		{
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue(hJoystickAxeY), 1);
+			M_GetSetParam_Type(p_stValue) = E_vt_Float;
+		}
+		break;
+	case eFunc_InputAnalogicValue:
+	case eFunc_InputRealAnalogicValue:
+		M_EvalNextParameter(p_stValue);
+		if (eFuncId == eFunc_InputAnalogicValue)
+		{
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue)));
+			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		}
+		else if (eFuncId == eFunc_InputRealAnalogicValue)
+		{
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue((struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue)), 1);
+			M_GetSetParam_Type(p_stValue) = E_vt_Float;
+		}
+		break;
+	case eFunc_GetFirstActivePad:
+		M_GetSetParam_lValue(p_stValue) = IPT_fn_ucGetFirstValidJoystick();
+		M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+		break;
+	}
+
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stMiscFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct MAT_tdstTransformation_ stMatrix;
@@ -1062,6 +1195,109 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_stColorFunction(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+	long lValue=0;
+	long color1=0,color2=0;
+	union RGBAStruct_ rgba;
+
+	RGBA_Color(rgba)=0;
+
+	switch(eFuncId)
+	{
+	case eFunc_ColorRedGreenBlueAlpha:
+		M_GetSetParam_lValue(p_stValue)=0;
+		return(fn_p_stEvalRGBA(p_SuperObjPerso,p_stTree,p_stValue));
+		break;
+
+	case eFunc_ColorRedGreenBlue:
+		M_GetSetParam_lValue(p_stValue)=0;
+		return(fn_p_stEvalRGB(p_SuperObjPerso,p_stTree,p_stValue));
+		break;
+
+	case eFunc_AddColor:
+		M_EvalNextParameter(p_stValue);	color1=M_GetSetParam_ColorValue(p_stValue);
+		M_EvalNextParameter(p_stValue);	color2=M_GetSetParam_ColorValue(p_stValue);
+		M_Full_GetSetParam_ColorValue(p_stValue,fn_lAddColor(color1,color2));
+		return(p_stTree);
+		break;
+
+	case eFunc_AddRed:
+		M_EvalNextParameter(p_stValue);	color1=M_GetSetParam_ColorValue(p_stValue);
+		M_EvalNextParameter(p_stValue);
+		RGBA_Red(rgba)=M_ReturnParam_lValue(p_stValue);	color2=RGBA_Color(rgba);
+		M_Full_GetSetParam_ColorValue(p_stValue,fn_lAddColor(color1,color2));
+		return(p_stTree);
+		break;
+
+	case eFunc_AddGreen:
+		M_EvalNextParameter(p_stValue); color1=M_GetSetParam_ColorValue(p_stValue);
+		M_EvalNextParameter(p_stValue);
+		RGBA_Green(rgba)=M_ReturnParam_lValue(p_stValue); color2=RGBA_Color(rgba);
+		M_Full_GetSetParam_ColorValue(p_stValue,fn_lAddColor(color1,color2));
+		return(p_stTree);
+		break;
+
+	case eFunc_AddBlue:
+		M_EvalNextParameter(p_stValue);	color1=M_GetSetParam_ColorValue(p_stValue);
+		M_EvalNextParameter(p_stValue);
+		RGBA_Blue(rgba)=M_ReturnParam_lValue(p_stValue); color2=RGBA_Color(rgba);
+		M_Full_GetSetParam_ColorValue(p_stValue,fn_lAddColor(color1,color2));
+		return(p_stTree);
+		break;
+
+	case eFunc_AddAlpha:
+		M_EvalNextParameter(p_stValue);	color1=M_GetSetParam_ColorValue(p_stValue);
+		M_EvalNextParameter(p_stValue);
+		RGBA_Alpha(rgba)=M_ReturnParam_lValue(p_stValue); color2=RGBA_Color(rgba);
+		M_Full_GetSetParam_ColorValue(p_stValue,fn_lAddColor(color1,color2));
+		return(p_stTree);
+		break;
+
+	case eFunc_ColorRed:
+		M_EvalNextParameter(p_stValue);
+		lValue=M_GetSetParam_RedValue(p_stValue);
+		break;
+
+	case eFunc_ColorGreen:
+		M_EvalNextParameter(p_stValue);
+		lValue=M_GetSetParam_GreenValue(p_stValue);
+		break;
+
+	case eFunc_ColorBlue:
+		M_EvalNextParameter(p_stValue);
+		lValue=M_GetSetParam_BlueValue(p_stValue);
+		break;
+
+	case eFunc_ColorAlpha:
+		M_EvalNextParameter(p_stValue);
+		lValue=M_GetSetParam_AlphaValue(p_stValue);
+		break;
+
+	default:
+		break;
+	}
+
+	if (lValue<0) lValue=0; else if (lValue>100) lValue=100;
+	M_Full_GetSetParam_Integer(p_stValue,lValue);
+	return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGB(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    M_GetSetParam_AlphaValue(p_stValue)=0;
+
+    p_stTree = fn_p_stEvalRed(p_SuperObjPerso, p_stTree, p_stValue);
+    p_stTree = fn_p_stEvalGreen(p_SuperObjPerso, p_stTree, p_stValue);
+    p_stTree = fn_p_stEvalBlue(p_SuperObjPerso, p_stTree, p_stValue);
+
+    M_GetSetParam_Type(p_stValue)=E_vt_Color;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
@@ -1101,6 +1337,14 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue(
 
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
     M_GetSetParam_BlueValue(p_stValue)=lValue;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGBA(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    p_stTree = fn_p_stEvalRGB(p_SuperObjPerso, p_stTree, p_stValue);
+    p_stTree = fn_p_stEvalAlpha(p_SuperObjPerso, p_stTree, p_stValue);
     return p_stTree;
 }
 

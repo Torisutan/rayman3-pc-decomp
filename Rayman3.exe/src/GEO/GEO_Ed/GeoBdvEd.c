@@ -5,11 +5,6 @@
 #include "HDL.h"
 #include "MAT.h"
 
-struct GEO_tdstBoundingSphere_ {
-    struct MTH4D_tdstVector_ stCenterPoint;
-    float xRadius;
-};
-
 void GEO_vSetFaceOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfFace, ACP_tdxIndex xPoint1, ACP_tdxIndex xPoint2, ACP_tdxIndex xPoint3)
 {
     struct GEO_tdstElementIndexedTriangles_* param0;

@@ -1,7 +1,7 @@
 #ifndef __COL_COLLGO_H__
 #define __COL_COLLGO_H__
 
-#include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
 #include "acp_base.h"
 
 struct COL_tdstCollideObject_;
@@ -9,7 +9,7 @@ struct COL_tdstGVForCollision_;
 struct MAT_tdstTransformation_;
 
 struct COL_tdstBoundingSphere_ {
-    struct MTH4D_tdstVector_ stCenterPoint;
+    struct MTH3D_tdstVector_ stCenterPoint;
     float xRadius;
 };
 

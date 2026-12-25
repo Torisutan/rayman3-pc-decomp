@@ -20,6 +20,10 @@
 #include "PLD.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+#include "Safe.h"
+
+#define M_AI_DEBUG_ASSERT(bCond,ErrorRaised)
+
 #define M_EvalNextTwoParameter() \
 	    M_EvalNextParameter(&stParam1); \
 		M_EvalNextParameter(&stParam2);
@@ -248,6 +252,82 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
         *p_lValue = 0;
         return p_stTree;
     }
+}
+
+struct tdstNodeInterpret_* fn_p_stButtonCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    unsigned char ucButtonNumber;
+    unsigned char ucPadNumber;
+    enum tdeCondId_ eCondId;
+    struct tdstGetSetParam_ stParam;
+
+    eCondId = M_eCondIdInterpret(p_stTree - 1);
+    switch (eCondId) {
+    case eCond_PressedBut:
+        M_EvalNextParameter(&stParam);
+        *p_lValue = IPT_fn_bIsValidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        return p_stTree;
+    case eCond_JustPressedBut:
+        M_EvalNextParameter(&stParam);
+        *p_lValue = IPT_fn_bIsJustValidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        return p_stTree;
+    case eCond_ReleasedBut:
+        M_EvalNextParameter(&stParam);
+        *p_lValue = IPT_fn_bIsInvalidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        return p_stTree;
+    case eCond_JustReleasedBut:
+        M_EvalNextParameter(&stParam);
+        *p_lValue = IPT_fn_bIsJustInvalidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        return p_stTree;
+    case eCond_PressedPadBut:
+        M_EvalNextParameter(&stParam);
+        ucPadNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        M_EvalNextParameter(&stParam);
+        ucButtonNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsValidatedPadButton(ucPadNumber, ucButtonNumber);
+        return p_stTree;
+    case eCond_JustPressedPadBut:
+        M_EvalNextParameter(&stParam);
+        ucPadNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        M_EvalNextParameter(&stParam);
+        ucButtonNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsJustValidatedPadButton(ucPadNumber, ucButtonNumber);
+        return p_stTree;
+    case eCond_ReleasedPadBut:
+        M_EvalNextParameter(&stParam);
+        ucPadNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        M_EvalNextParameter(&stParam);
+        ucButtonNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsInvalidatedPadButton(ucPadNumber, ucButtonNumber);
+        return p_stTree;
+    case eCond_JustReleasedPadBut:
+        M_EvalNextParameter(&stParam);
+        ucPadNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        M_EvalNextParameter(&stParam);
+        ucButtonNumber = M_GetSetParam_ucValue(&stParam);
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsJustInvalidatedPadButton(ucPadNumber, ucButtonNumber);
+        return p_stTree;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
@@ -688,6 +768,141 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stValidityCondition(struct HIE_tdstSuper
     }
     *p_lValue=(long) FALSE;
     return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stMiscCondition(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+{
+	struct tdstGetSetParam_ stParam;
+	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+	switch ( eCondId )
+	{
+	case eCond_EngineReinitRequested :
+
+		*p_lValue = (long) ( g_stEngineStructure . eEngineMode != EM_ModePlaying ) ;
+		return p_stTree;
+		break;
+
+	case eCond_CmtIdentifierContainsMask:
+		{
+			GMT_tdxMask xTestedMask, xBits;
+
+			M_EvalNextParameter(&stParam);
+			xTestedMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
+
+			M_EvalNextParameter(&stParam);
+			xBits = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
+
+			*p_lValue = (long) (( xTestedMask & xBits ) ? TRUE : FALSE);
+
+		}
+		return p_stTree;
+		break;
+
+	case eCond_HitByCollider:
+		{
+			MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(p_SuperObjPerso,CollSet);
+			if ( (*p_lValue = ((hCollSet && fn_ucCollSetGetColliderPriority(hCollSet)) ? TRUE : FALSE)) )
+
+				fn_vCollSetSetColliderPriority(hCollSet, 0);
+		}
+		return p_stTree;
+		break;
+
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eCond_IsTypeOfGMTCollide:
+		{
+			GMT_tdxMask xTestMask;
+			unsigned long ulSurfState;
+			struct DNM_stReport *p_stDynamReport;
+
+			M_EvalNextParameter(&stParam);
+
+			if ((p_stDynamReport=fn_pstGetDNMReport(p_SuperObjPerso))==NULL)
+			{
+				*p_lValue = (long)FALSE;
+				return p_stTree;
+				break;
+			}
+
+			ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+			if (ulSurfState != C_WOT_ulNoObstacle)
+			{
+				xTestMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
+
+				*p_lValue = fn_bIsTypeOfGMT(p_SuperObjPerso, xTestMask);
+			}
+			else
+				*p_lValue = FALSE;
+		}
+		return(p_stTree);
+		break;
+#endif
+
+	case eCond_IsInReflexComport:
+	case eCond_IsInComport:
+		{
+			struct HIE_tdstSuperObject_ *hTempPerso;
+			struct tdstIntelligence_ *p_stIntelligence;
+
+			M_EvalNextParameter(&stParam);
+			hTempPerso=M_GetSetParam_p_stSupObjValue(&stParam);
+
+			SAF_M_AssertWithMsg(hTempPerso, "l'acteur spécifié est nul");
+
+			M_EvalNextParameter(&stParam);
+			p_stIntelligence = (eCondId == eCond_IsInComport) ? AI_M_p_stGetIntelligence(AI_M_stGetMindOfSuperObj(hTempPerso))
+															  : AI_M_p_stGetReflex(AI_M_stGetMindOfSuperObj(hTempPerso));
+
+			if (p_stIntelligence!=NULL)
+				*p_lValue = (long) (M_GetCurrentComport(p_stIntelligence) == M_GetSetParam_pComport(&stParam) );
+			else
+				*p_lValue =(long) FALSE;
+		}
+		return(p_stTree);
+		break;
+
+	case eCond_ChangeActionEnable:
+		M_EvalNextParameter(&stParam);
+		*p_lValue = (unsigned long)PLA_fn_bTestNewState(p_SuperObjPerso, M_GetSetParam_ActionValue(&stParam));
+		return(p_stTree);
+		break;
+
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+	case eCond_IsThereMechEvent:
+		{
+			unsigned char ucVarId;
+			unsigned short uwNbFrame;
+#if defined(__DEBUG_AI__)
+			M_AI_DEBUG_ASSERT((M_GetTypeInterpret(p_stTree) == E_ti_DsgVarRef), E_uwAIBadLeftInAffectation);
+#endif
+			ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+			p_stTree++;
+			uwNbFrame = fn_uwGetNbEngineFrameSinceLastMechEvent(p_SuperObjPerso);
+			if (uwNbFrame != LME_INVALID)
+			{
+				M_Full_GetSetParam_Integer(&stParam, uwNbFrame);
+				if (fn_ucSetDsgVar(ucVarId, 0,AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam) == C_INVALID_SET)
+				{
+
+					*p_lValue = (long) FALSE;
+				}
+				else
+					*p_lValue = (long) TRUE;
+			}
+			else
+				*p_lValue = (long) FALSE;
+		}
+		return(p_stTree);
+		break;
+#endif
+
+	default:
+		break;
+  }
+  *p_lValue=(long) FALSE;
+  return(p_stTree);
 }
 
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2)

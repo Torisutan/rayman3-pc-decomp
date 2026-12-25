@@ -970,6 +970,99 @@ AGO3_TurningFistSmoke::AGO3_TurningFistSmoke(void)
     m_fMainSize = 0.4f / 27.0f;
 }
 
+void AGO3_TurningFistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fForwardSpeed)
+{
+    unsigned int i;
+    float fInterval;
+    float fMultiplier;
+    float fX;
+    float fY;
+    C_Vector cvRandomDirection;
+    C_Vector cvDirection;
+    C_Vector a_cvDirection[2];
+    unsigned int ulFist;
+    unsigned int ulFirstEntry;
+    AGO3_TFS_SpriteData* pSpriteData;
+    MTH3D_tdstVector_* pPrevious;
+
+    ulFist = fForwardSpeed < 0.0f ? 1 : 0;
+    if (m_a_ulNbAGOs[ulFist] == 0)
+    {
+        m_Finished = 0;
+        m_Position = *pPosition;
+        m_pMat1 = pMat1;
+        m_fCreationTime = g_ffFrameTime;
+        m_bInProgress[ulFist] = 1;
+        m_a_stInitialSpritePosition[ulFist] = m_Position;
+        m_a_stInitialSpriteDirection[ulFist].Vector[0] = pDirection->xX;
+        m_a_stInitialSpriteDirection[ulFist].Vector[1] = pDirection->xY;
+        m_a_stInitialSpriteDirection[ulFist].Vector[2] = pDirection->xZ;
+    }
+    else
+    {
+        pPosition->xX = m_a_stInitialSpritePosition[ulFist].Vector[0];
+        pPosition->xY = m_a_stInitialSpritePosition[ulFist].Vector[1];
+        pPosition->xZ = m_a_stInitialSpritePosition[ulFist].Vector[2];
+        pDirection->xX = m_a_stInitialSpriteDirection[ulFist].Vector[0];
+        pDirection->xY = m_a_stInitialSpriteDirection[ulFist].Vector[1];
+        pDirection->xZ = m_a_stInitialSpriteDirection[ulFist].Vector[2];
+    }
+    ulFirstEntry = m_a_ulFirstFree[ulFist];
+    pSpriteData = &m_stSprite[ulFist][ulFirstEntry];
+    pSpriteData->fSize = m_fMainSize;
+    pSpriteData->fTransparency = 300.0f;
+    MTH3D_M_vCopyVector(&pSpriteData->stPosition, pPosition);
+    if (m_a_ulNbAGOs[ulFist])
+    {
+        pPrevious = &m_stSprite[ulFist][(ulFirstEntry + 63) & 63].stPosition;
+        pSpriteData->ulNbIntermediates = (int)(0.5f + g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength) - 1;
+        if (pSpriteData->ulNbIntermediates > 5)
+            pSpriteData->ulNbIntermediates = 5;
+        fInterval = 1.0f / (float)(pSpriteData->ulNbIntermediates + 1);
+        fMultiplier = fInterval;
+        for (i = 0; i < pSpriteData->ulNbIntermediates; i++)
+        {
+            pSpriteData->a_stIntermediatePosition[i].xX = pPosition->xX + fMultiplier * (pPrevious->xX - pPosition->xX);
+            pSpriteData->a_stIntermediatePosition[i].xY = pPosition->xY + fMultiplier * (pPrevious->xY - pPosition->xY);
+            pSpriteData->a_stIntermediatePosition[i].xZ = pPosition->xZ + fMultiplier * (pPrevious->xZ - pPosition->xZ);
+            fMultiplier += fInterval;
+        }
+    }
+    cvDirection = *pDirection;
+    cvDirection.Normalize();
+    cvDirection.Vector[0] = cvDirection.Vector[0];
+    cvDirection.Vector[1] = cvDirection.Vector[1];
+    cvDirection.Vector[2] = cvDirection.Vector[2];
+    fX = 0.02f * cvDirection.Vector[0];
+    fY = 0.02f * cvDirection.Vector[1];
+    a_cvDirection[0].Vector[0] = fY;
+    a_cvDirection[0].Vector[1] = -fX;
+    a_cvDirection[0].Vector[2] = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+    a_cvDirection[1].Vector[0] = -fY;
+    a_cvDirection[1].Vector[1] = fX;
+    a_cvDirection[1].Vector[2] = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+    fX = 0.1f * cvDirection.Vector[0];
+    fY = 0.1f * cvDirection.Vector[1];
+    pSpriteData->a_stSpriteDirection[0].Vector[0] = fX;
+    pSpriteData->a_stSpriteDirection[0].Vector[1] = fY;
+    pSpriteData->a_stSpriteDirection[0].Vector[2] = FLOAT_RANGED_RANDOM(0.01f, 0.05f);
+    pSpriteData->a_stSpriteDirection[1].Vector[0] = fX;
+    pSpriteData->a_stSpriteDirection[1].Vector[1] = fY;
+    pSpriteData->a_stSpriteDirection[1].Vector[2] = pSpriteData->a_stSpriteDirection[0].Vector[2];
+    for (i = 0; i < 6; i++)
+    {
+        cvRandomDirection = cvDirection;
+        cvRandomDirection *= -0.5f + (float)rand() / RAND_MAX;
+        cvRandomDirection += (i & 1) == 0 ? a_cvDirection[0] : a_cvDirection[1];
+        pSpriteData->a_stSpritePosition[0][i].xX = pPosition->xX + cvRandomDirection.Vector[0];
+        pSpriteData->a_stSpritePosition[0][i].xY = pPosition->xY + cvRandomDirection.Vector[1];
+        pSpriteData->a_ulType[i] = cvRandomDirection.Vector[2] >= 0.0f ? 0 : 1;
+        pSpriteData->a_stSpritePosition[0][i].xZ = pPosition->xZ + cvRandomDirection.Vector[2];
+    }
+    m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) & 63;
+    m_a_ulNbAGOs[ulFist]++;
+}
+
 AGO3_FistSmoke::AGO3_FistSmoke(void)
 {
     m_hHandle = 0;
@@ -2552,6 +2645,45 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
     else
     {
         m_dwEffectID = (unsigned int)fParameter;
+    }
+}
+
+void AGO3_Snowboard_SnowEffect::GeneratePartsOnGround(void)
+{
+    AGO3_SBS_tdstSnowPart_* pPart;
+    unsigned int iPart;
+    unsigned int iNumPartsPerCall;
+    float fNumPartsPerCall;
+    m_bOnAir = 0;
+    fNumPartsPerCall = 32.0f;
+    iNumPartsPerCall = (unsigned int)fNumPartsPerCall;
+    for (iPart = 0; iPart < iNumPartsPerCall; iPart++)
+    {
+        pPart = &m_a_stSnowParticle[m_dwFirstFreePart];
+        pPart->stPartPos.xX = m_Position.Vector[0] + m_stDistanceVect.xX * FLOAT_RANGED_RANDOM(-1.25f, 0.15f);
+        pPart->stPartPos.xY = m_Position.Vector[1] + m_stDistanceVect.xY * FLOAT_RANGED_RANDOM(-1.25f, 0.15f);
+        pPart->stPartPos.xZ = m_Position.Vector[2] + m_stDistanceVect.xZ * FLOAT_RANGED_RANDOM(-1.25f, 0.15f);
+        pPart->stPartDir.xX = 0.5f * m_stDistanceVect.xX;
+        pPart->stPartDir.xY = 0.5f * m_stDistanceVect.xY;
+        pPart->stPartDir.xZ = 0.5f * m_stDistanceVect.xZ;
+        pPart->fSize = 5.0f * FLOAT_RANGED_RANDOM(0.02f, 0.07f);
+        pPart->fAngle = FLOAT_RANGED_RANDOM(0.0f, 6.2831855f);
+        pPart->fAlpha = 128.0f;
+        m_dwFirstFreePart = (m_dwFirstFreePart + 1) & 63;
+        m_dwNumSnowParts++;
+        if (m_dwNumSnowParts == 64)
+            break;
+    }
+    if (m_dwNumSnowParts > 64)
+        m_dwNumSnowParts = 64;
+    pPart = &m_a_stSnowParticle[m_dwFirstUsedPart];
+    for (iPart = 0; iPart < m_dwNumSnowParts; iPart++)
+    {
+        pPart->stPartPos.xX += FLOAT_RANGED_RANDOM(-0.2f, 0.2f) + pPart->stPartDir.xX;
+        pPart->stPartPos.xY += FLOAT_RANGED_RANDOM(-0.2f, 0.2f) + pPart->stPartDir.xY;
+        pPart->stPartPos.xZ += pPart->stPartDir.xZ;
+        pPart->fAngle += 0.1f * m_fParameter;
+        pPart++;
     }
 }
 

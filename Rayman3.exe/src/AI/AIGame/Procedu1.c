@@ -2703,6 +2703,85 @@ struct tdstNodeInterpret_* fn_p_stSetVideoOptions(struct HIE_tdstSuperObject_* p
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
+struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+	struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+	struct MTH3D_tdstVector_ stVect;
+	struct MTH3D_tdstVector_ stXvect;
+	struct MTH3D_tdstVector_ stYvect;
+	struct MTH3D_tdstVector_ stZvect;
+	struct MTH3D_tdstVector_ stTmpV1;
+	MTH_tdxReal xValue;
+	MTH_tdxReal xScalar;
+	MTH_tdxReal xTmp;
+	MS_tdxHandleToDynam hDynam;
+	unsigned long ulCurrentBits;
+	struct MAT_tdstTransformation_* hMatrix;
+	struct MTH3D_tdstVector_ stTmpV0;
+	struct MTH3D_tdstVector_ stT;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+	hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+	hDynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	stVect = M_GetSetParam_stVectorValue(&stParam);
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	xValue = M_GetSetParam_xValue(&stParam);
+	MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stTmpV1);
+	MTH3D_M_vNegVector(&stTmpV0, &stTmpV1);
+	MTH3D_M_vSetBaseKVector(&stZvect);
+	xValue = 1.0f - xValue;
+	if (MTH_M_bEqualZero(xValue))
+		xScalar = xValue;
+	else
+	{
+		switch (MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f))
+		{
+		case 1:
+			xScalar = xValue;
+			break;
+		case 2:
+			xScalar = xValue * xValue;
+			break;
+		case 3:
+			xScalar = xValue * xValue * xValue;
+			break;
+		case 4:
+			xTmp = xValue * xValue;
+			xScalar = xTmp * xTmp;
+			break;
+		case 5:
+			xTmp = xValue * xValue;
+			xScalar = xTmp * xTmp * xValue;
+			break;
+		default:
+			xTmp = xValue * xValue * xValue;
+			xScalar = xTmp * xTmp;
+			break;
+		}
+	}
+	MTH3D_M_vSubVector(&stT, &stTmpV0, &stVect);
+	MTH3D_M_vMulScalarVector(&stT, xScalar, &stT);
+	MTH3D_M_vAddVector(&stYvect, &stT, &stVect);
+	stYvect.xZ = 0.0f;
+	MTH3D_M_vQuickNormalizeVector(&stYvect, &stYvect);
+	stXvect.xZ = 0.0f;
+	stXvect.xY = stYvect.xX;
+	stYvect.xX = MTH_M_xNeg(stYvect.xX);
+	stYvect.xY = MTH_M_xNeg(stYvect.xY);
+	stXvect.xX = stYvect.xY;
+	MAT_fn_vSetRotationVectors(hMatrix, &stXvect, &stYvect, &stZvect);
+	HIE_fn_vValidateGlobalMatrix(hNewSuperObjPerso);
+	HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+	if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2 || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & GAM_C_CustBitNeedModuleMatrices) && (!hDynam || (ulCurrentBits & GAM_C_CustBitNoMechanic))))
+		HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
+	if (hDynam && fn_p_stDynamGetDynamics(hDynam))
+		MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSHWSetShadowMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;

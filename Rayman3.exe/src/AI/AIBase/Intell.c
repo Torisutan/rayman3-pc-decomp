@@ -24,6 +24,7 @@ struct tdstTypeEntry_ a_stTypeTable[44];
 
 static unsigned char fn_ucComputeActionNextPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso, enum tdeMetaActionId_ eMetaActionId);
 struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+unsigned char __cdecl fn_ucGetActionReturn(struct tdstGetSetParam_ *p_stValue, struct tdstNodeInterpret_ *p_stTree, unsigned char ucDepth);
 unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstIntelligence_ *p_stIntelligence);
 unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
 void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence);
@@ -38,26 +39,6 @@ static __inline void fn_vSetScheduleFromActionTable(struct tdstIntelligence_* p_
         p_stIntelligence->p_stCurrentSchedule = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
         fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
     }
-}
-
-static __inline unsigned char fn_ucGetActionReturn(unsigned char ucActionReturn, struct tdstNodeInterpret_* p_stTree, unsigned char ucDepthInit)
-{
-    if ((g_ucNewActionReturn & 0x20) != 0x20)
-    {
-        if (!g_ucUseDefaultActionReturn)
-        {
-            if (!((ucActionReturn & 4) == 4 && (unsigned char)(p_stTree->ucDepth == ucDepthInit)))
-            {
-                ucActionReturn &= 0x1c;
-                ucActionReturn |= g_ucNewActionReturn;
-            }
-            g_ucNewActionReturn = 0x20;
-            g_ucUseDefaultActionReturn = 1;
-        }
-        else
-            g_ucUseDefaultActionReturn = 0;
-    }
-    return ucActionReturn;
 }
 
 static __inline struct tdstNodeInterpret_* fn_p_stSkipArgumentInline(struct tdstNodeInterpret_* p_stTree)
@@ -538,6 +519,74 @@ struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperO
 unsigned char fn_ucIsThereAnotherCommand(struct tdstNodeInterpret_ *p_stTree, unsigned char ucDepth)
 {
 	return (M_DepthInterpret(p_stTree) == ucDepth);
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stIntelligenceEvalTreeEngine(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree,
+    struct tdstGetSetParam_ *p_stValue)
+{
+    unsigned char ucActionReturn;
+    unsigned char ucDepthInit;
+
+ComputeActionReturn:
+    ucDepthInit = p_stTree->ucDepth;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    ucActionReturn = fn_ucGetActionReturn(p_stValue, p_stTree, ucDepthInit);
+
+    if (M_TestActionReturn(ucActionReturn, C_TREE_FINISHED)
+        || M_TestActionReturn(ucActionReturn, C_ACTION_CHANGE_COMPORT))
+    {
+        M_Full_GetSetParam_ActionReturn(p_stValue, ucActionReturn);
+        return p_stTree;
+    }
+
+    if (M_TestActionReturn(ucActionReturn, C_ACTION_FINISHED))
+        fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
+
+    if (M_TestActionReturn(ucActionReturn, C_ACTION_ENGINE_STOP))
+    {
+        fn_vUnuseAllRulesWhichHaveGreaterNumRule(g_p_stIntelligence, g_ucNRule);
+    }
+    else
+    {
+
+        if (M_IsTheEndOfTree(p_stTree))
+            ucActionReturn = C_TREE_FINISHED;
+        else if (!M_TestActionReturn(ucActionReturn, C_ACTION_ENGINE_STOP_RULE))
+        {
+            if (ucIsInSchedule)
+                M_GetCurrentSchedule(g_p_stIntelligence) = p_stTree;
+            goto ComputeActionReturn;
+        }
+    }
+
+    M_Full_GetSetParam_ActionReturn(p_stValue, ucActionReturn);
+    return p_stTree;
+}
+
+unsigned char __cdecl fn_ucGetActionReturn(struct tdstGetSetParam_ *p_stValue,
+                                           struct tdstNodeInterpret_ *p_stTree, unsigned char ucDepth)
+{
+    unsigned char ucActionReturn = (unsigned char)M_GetSetParam_ActionReturnValue(p_stValue);
+
+    if (!M_TestActionReturn(g_ucNewActionReturn, C_ACTION_ENGINE_NOTDEFINED))
+    {
+        if (!g_ucUseDefaultActionReturn)
+        {
+
+            if (!(M_TestActionReturn(ucActionReturn, C_ACTION_FINISHED)
+                  && fn_ucIsThereAnotherCommand(p_stTree, ucDepth)))
+            {
+                ucActionReturn &= (C_ACTION_CHANGE_COMPORT | C_TREE_FINISHED | C_ACTION_FINISHED);
+                ucActionReturn |= g_ucNewActionReturn;
+            }
+            g_ucNewActionReturn = C_ACTION_ENGINE_NOTDEFINED;
+            g_ucUseDefaultActionReturn = TRUE;
+        }
+        else
+            g_ucUseDefaultActionReturn = FALSE;
+    }
+    return ucActionReturn;
 }
 
 ACP_tdxBool __cdecl fn_bIntelligenceEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso,

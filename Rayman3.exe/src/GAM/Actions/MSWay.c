@@ -26,6 +26,7 @@
         }                                                                      \
     }
 
+struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void);
 void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay);
 
 unsigned int fn_ulMSSoundSizeOf(void)
@@ -42,6 +43,16 @@ void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
     M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
 
   MSWAY_M_hGetMSWayFromEngineObject(p_stObject) = fn_h_MSWayRealAlloc();
+}
+
+struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void)
+{
+    struct tdstMSWay_* h_MSWay;
+
+    h_MSWay = (struct tdstMSWay_*)M_p_GameMallocInHLM(fn_ulMSWaySizeOf());
+    fn_vFirstInitMSWay(h_MSWay);
+
+    return(h_MSWay);
 }
 
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)

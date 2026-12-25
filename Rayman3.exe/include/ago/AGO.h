@@ -1,14 +1,14 @@
 #ifndef __AGO_AGO_H__
 #define __AGO_AGO_H__
 
+#include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
-struct MTH4D_tdstVector_;
 
-#define FLOAT_RANGED_RANDOM(x, y) ((x) + (((y) - (x)) * (float)rand()) / RAND_MAX)
+#define FLOAT_RANGED_RANDOM(x, y) ((x) + ((((float)rand()) * ((y) - (x))) / (float)RAND_MAX))
 
 extern struct GLI_tdstMaterial_* hVisualMaterial[3];
 extern unsigned char g_bInGameMenu;
@@ -78,7 +78,7 @@ int AGO_ulGetElderOne(void);
 void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void AGO_vClearCop0Register24(void);
 void AGO_vClearUnwanted110AGOsForDemos(void);
-void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_* p_stNormal, void* hVisualMaterial);
+void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ stNormal, void* hVisualMaterial);
 struct AGO_Part_* AGO_vCreatePart(unsigned int parm_ulType, float* parm_a3_fPosition, float* parm_a3_fDirection, float TimeLimit, float fScaleX, float fScaleY, void* pVisualMaterial);
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter);
 void AGO_vDestroyAllParts(void);
@@ -93,10 +93,10 @@ void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparen
 void AddIcone(float* V1, float* V2, float Num, void* Mat);
 void AddIconeWithUVs(float* V1, float* V2, float Num, void* Mat, float* UV1, float* UV2);
 extern void ChangeClippingMode(void);
-void CreateType104AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);
-void CreateType1202AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);
-void CreateType1203AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);
-void CreateType1204AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);
+void CreateType104AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
+void CreateType1202AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
+void CreateType1203AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
+void CreateType1204AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType13AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType15AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType17AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
@@ -117,7 +117,7 @@ void CreateType67AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
 void CreateType6AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType72AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType83AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-void CreateType8AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial);
+void CreateType8AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 extern void GLI_fn_vBlitSurfaceForBlitInBackBuffer(int p_vSurface, long lWidth, long lHeight, long lX0, long lY0, long lX1, long lY1, long lFlags);
 extern void GLI_fn_vFreeSurfaceForBlit(int* p_vSurface);
 extern void GLI_vDesinitBigBossLifeBars(void);

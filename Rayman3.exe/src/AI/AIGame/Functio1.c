@@ -1213,6 +1213,179 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stVectorAndAngle(
 	#undef VectorNul
 }
 
+struct tdstNodeInterpret_ *__cdecl fn_p_GetMechanicParameter(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct DNM_stDynamics     *pstDynamic;
+    MS_tdxHandleToDynam   h_Dynam;
+    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    MTH_tdxReal           xNulValue = MTH_C_ZERO;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
+    if (!h_Dynam || !fn_p_stDynamGetDynamics(h_Dynam))
+    {
+        M_Full_GetSetParam_Float ( p_stValue, xNulValue );
+        return (p_stTree);
+    }
+
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+
+    switch (eFuncId)
+    {
+    case eFunc_GetMechanicGravityFactor:
+        {
+            MTH_tdxReal xGravity = DNM_M_xDynamicsGetGravityFactor (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xGravity );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicSlide:
+        {
+            MTH_tdxReal xSlide = DNM_M_xDynamicsGetSlide (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xSlide );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicRebound:
+        {
+            MTH_tdxReal xRebound = DNM_M_xDynamicsGetRebound (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xRebound );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicSlopeLimit:
+        {
+            MTH_tdxReal xSlopeLimit = MTH_M_xTan (MTH_M_xDegToRad (DNM_M_xDynamicsGetSlopeLimit (pstDynamic)));
+            M_Full_GetSetParam_Float ( p_stValue, xSlopeLimit );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicInertiaX:
+        {
+            MTH_tdxReal xInertiaX = DNM_M_xDynamicsGetInertiaFactorX (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xInertiaX );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicInertiaY:
+        {
+            MTH_tdxReal xInertiaY = DNM_M_xDynamicsGetInertiaFactorY (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xInertiaY );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicInertiaZ:
+        {
+            MTH_tdxReal xInertiaZ = DNM_M_xDynamicsGetInertiaFactorZ (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xInertiaZ );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicTiltIntensity:
+        {
+            MTH_tdxReal xTiltIntensity = DNM_M_xDynamicsGetTiltIntensity (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xTiltIntensity );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicTiltInertia:
+        {
+            MTH_tdxReal xTiltInertia = DNM_M_xDynamicsGetTiltInertia (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xTiltInertia );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicTiltOrigin:
+        {
+            MTH_tdxReal xTiltOrigin = DNM_M_xDynamicsGetTiltOrigin (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xTiltOrigin );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicMaxSpeed:
+        {
+            struct MTH3D_tdstVector_ stSpeedLimit;
+            MTH3D_M_vCopyVector ( &stSpeedLimit, DNM_M_pDynamicsGetMaxSpeed (pstDynamic) );
+            M_Full_GetSetParam_p_stVertex (p_stValue,&stSpeedLimit);
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicStreamPriority:
+        {
+            MTH_tdxReal xStreamPriority = DNM_M_xDynamicsGetStreamPriority (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xStreamPriority );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicStreamSpeed:
+        {
+            struct MTH3D_tdstVector_ stStreamSpeed;
+            MTH3D_M_vCopyVector ( &stStreamSpeed, DNM_M_pDynamicsGetStreamSpeed (pstDynamic) );
+            M_Full_GetSetParam_p_stVertex (p_stValue,&stStreamSpeed);
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetMechanicStreamFactor:
+        {
+            MTH_tdxReal xStreamFactor = DNM_M_xDynamicsGetStreamFactor (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xStreamFactor );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetSlideFactorX:
+        {
+            MTH_tdxReal xSlideFactorX = DNM_M_xDynamicsGetSlideFactorX (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xSlideFactorX );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetSlideFactorY:
+        {
+            MTH_tdxReal xSlideFactorY = DNM_M_xDynamicsGetSlideFactorY (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xSlideFactorY );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetSlideFactorZ:
+        {
+            MTH_tdxReal xSlideFactorZ = DNM_M_xDynamicsGetSlideFactorZ (pstDynamic);
+            M_Full_GetSetParam_Float ( p_stValue, xSlideFactorZ );
+        }
+        return (p_stTree);
+        break;
+
+    case eFunc_GetSpeedAnim:
+        M_Full_GetSetParam_p_stVertex (p_stValue,DNM_M_p_stDynamicsGetSpeedAnim (pstDynamic));
+        return (p_stTree);
+        break;
+
+    default:
+        break;
+    }
+
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_GetCollidedSPO(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct DNM_stReport* p_stDynamReport;

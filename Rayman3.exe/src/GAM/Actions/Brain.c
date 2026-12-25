@@ -12,6 +12,8 @@
 
 void FUN_0058eeb0(void);
 
+void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
+
 static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* p_stObject) { return p_stObject->h_Brain->p_stMind; }
 
 void fn_vFreeLevelAllowedMemory(void)
@@ -41,6 +43,14 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
         M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
 
     p_stObject->h_Brain = fn_h_BrainRealAlloc();
+}
+
+void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
+{
+    struct AI_tdstMind_ *p_stMind = fn_pstAllocMind();
+    h_Brain->p_stMind = p_stMind;
+    h_Brain->hLastCollidedGoThroughMaterial = GMT_C_ulInvalidHandle;
+    h_Brain->bWarnMechanicsFlag = 0;
 }
 
 void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)

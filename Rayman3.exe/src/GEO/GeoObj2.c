@@ -147,3 +147,8 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
         }
     }
 }
+
+void GEO_xGetFaceMapDescriptorMaterial(struct GEO_tdstFaceMapDescriptor_ *hFmd, ACP_tdxHandleOfMaterial *p_hMaterial)
+{
+    *p_hMaterial = hFmd->hVisualMaterial;
+}

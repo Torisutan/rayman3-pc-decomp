@@ -60,6 +60,11 @@ char* PLD_szLanguageName(char* szName)
     return PLD_g_szAreaFileName;
 }
 
+char *FUN_0049d570(long lType, char *szName)
+{
+    return a_p_fn_szNameFunction[lType](szName);
+}
+
 char* MNC_fn_pcGetCurrentDirectory(void)
 {
     static char str[256];

@@ -78,6 +78,42 @@ __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float 
     _p_stDest->xW = 1.0f;
 }
 
+short fn_sCompressNumber(float xValue)
+{
+    char szBuffer[80];
+    unsigned int ulValue;
+    unsigned int sign_bit;
+    int expf;
+    unsigned int mantissa;
+
+    ulValue = *(unsigned int *)&xValue;
+    sign_bit = ulValue & 0x80000000;
+    mantissa = ulValue & 0x7FFFFF;
+    expf = (ulValue >> 23) & 0xFF;
+    if (expf != 0)
+    {
+        expf -= 0x7F;
+        if (expf < -15)
+        {
+            sprintf(szBuffer, "float abs val too small to be compressed %f -> 0\n", xValue);
+            OutputDebugString(szBuffer);
+            expf = -15;
+            mantissa = 1;
+        }
+        else if (expf > 16)
+        {
+            expf = 16;
+            mantissa = 0x3FF;
+        }
+        expf += 15;
+        expf <<= 10;
+    }
+    ulValue = (mantissa >> 13);
+    ulValue |= (sign_bit >> 16);
+    ulValue |= expf;
+    return (short)ulValue;
+}
+
 float FUN_0044b800(short sValue)
 {
     unsigned int ulValue;

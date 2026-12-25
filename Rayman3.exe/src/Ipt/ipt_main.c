@@ -106,6 +106,75 @@ void __cdecl IPT_fn_vInitInput(short sHistoricSize, HINSTANCE hInstance, HWND hW
     }
 }
 
+struct stDevice* __cdecl FUN_005050c0(long i, long bKeepMapping)
+{
+    struct stDevice* hDevice;
+    long          j;
+
+    hDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
+    if (hDevice != NULL)
+    {
+        if (INO_M_bIsConnected(hDevice))
+        {
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle = hDevice;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = IPT_C_ActivateDevice;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -50;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = 50;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -50;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = 50;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXcenter = 0;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYcenter = 0;
+            if (!bKeepMapping)
+            {
+                IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeX = NULL;
+                IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeY = NULL;
+            }
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyUp = NULL;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyDown = NULL;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyLeft = NULL;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyRight = NULL;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeySpeedUp = NULL;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].bCancelKeyboardInertia = 0;
+            if (!bKeepMapping)
+            {
+                for (j = 0; j < 16; j++)
+                {
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickButtons[j] = 0;
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyButtons[j] = 0;
+                }
+            }
+            IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ActivateDevice;
+        }
+        else
+            INO_fn_wReleaseDevice(hDevice);
+    }
+    return hDevice;
+}
+
+void __cdecl FUN_005051a0(HINSTANCE hInstance, HWND hWindow, long lParam)
+{
+    struct stDevice* hDevice;
+    long          i;
+
+    if (INO_fn_wInit(hInstance, hWindow))
+    {
+        hDevice = INO_fn_hCreateDevice(INO_C_uwKeyboard, 2);
+        if (hDevice != NULL)
+        {
+            IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle = hDevice;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice = IPT_C_ActivateDevice;
+            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
+        }
+        IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
+        for (i = 0; i < IPT_E_MouseDeviceEvent; i++)
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = 0;
+        for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
+            FUN_005050c0(i, FALSE);
+        IPT_PC_g_bMouseEnabled = 1;
+        IPT_fn_vCreateMouseDevice(lParam);
+    }
+}
+
 void __cdecl IPT_fn_vCreateMouseDevice(long _lParam)
 {
     struct stDevice* hDevice;
