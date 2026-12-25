@@ -109,6 +109,23 @@ typedef struct GLI_tdstDrawList_
 #define GLI_C_lNbDrawLists	3
 #define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->pvUnknown_5A668)
 
+#define GLI_M_ulColorOfBytes(_A, _R, _G, _B) \
+    ((((((((unsigned long)(_A) << 8) | (unsigned char)(_R)) << 8) | (unsigned char)(_G)) << 8) | (unsigned char)(_B)))
+
+#define GLI_M_vSetRenderState( _ulCurrent, _eState, _ulValue ) \
+    if ((_ulCurrent) != (_ulValue)) \
+    { \
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, (_eState), (_ulValue)); \
+        (_ulCurrent) = (_ulValue); \
+    }
+
+#define GLI_M_vSetTextureStageState( _ulCurrent, _ulStage, _eState, _ulValue ) \
+    if ((_ulCurrent) != (_ulValue)) \
+    { \
+        GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, (_ulStage), (_eState), (_ulValue)); \
+        (_ulCurrent) = (_ulValue); \
+    }
+
 typedef struct GLI_tdstSpriteVertex_ {
     struct MTH3D_tdstVector_ stPosition;
     unsigned long ulColor;

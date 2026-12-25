@@ -3,9 +3,20 @@
 #include "SCT.h"
 #include "HMU.h"
 
+#include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DrawList.h"
 #include "MTH.h"
 
+__inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
+
 extern unsigned char g_ucTableOfActiveLightsForChar[];
+extern unsigned char DAT_0063bebc;
+
+unsigned char FUN_00492730(void);
+void FUN_00494e50(void);
+void FUN_00494f60(struct GLI_tdstLight_ *p_stLight);
+void FUN_00494f90(unsigned long ulColor);
+MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
 
@@ -259,4 +270,239 @@ float GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight)
 MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
 {
     return p_stLight->xIntensity_Min;
+}
+
+__inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
+{
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    struct MTH3D_tdstVector_ stVector;
+
+    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f)
+        return 1;
+    MTH3D_M_vSubVector(&stVector, &p_stLight->stMatrix.stTransformMatrix.stCol_3, &p_stGlobals->stCenterOfCurrentBoundingSphere);
+    if (MTH3D_M_xNormVector(&stVector) - p_stGlobals->stRadiusOfCurrentBoundingSphere > p_stLight->xFar)
+        return 0;
+    return 1;
+}
+
+long __fastcall FUN_00496930(struct GLI_tdstLight_ *p_stLight)
+{
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    struct MTH3D_tdstVector_ stVector;
+
+    if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f)
+        return 1;
+    MTH3D_M_vCopyVector(&stVector, &p_stLight->stMatrix.stTransformMatrix.stCol_3);
+    MTH3D_M_vSubVector(&stVector, &stVector, &p_stGlobals->stCenterOfCurrentBoundingSphere);
+    if (MTH3D_M_xNormVector(&stVector) < p_stLight->xFar + p_stGlobals->stRadiusOfCurrentBoundingSphere)
+        return 1;
+    return 0;
+}
+
+void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO_tdstColor_ *p_stColor)
+{
+    switch (p_stLight->ucIsAlpha)
+    {
+    case 1:
+        p_stColor->xA += p_stLight->stColor.xA;
+        return;
+    case 0:
+        p_stColor->xA += p_stLight->stColor.xA;
+    case 2:
+        if (FUN_00492730())
+        {
+            p_stColor->xR += p_stLight->stColor.xR * 0.5f;
+            p_stColor->xG += p_stLight->stColor.xG * 0.5f;
+            p_stColor->xB += p_stLight->stColor.xB * 0.5f;
+        }
+        else
+        {
+            p_stColor->xR += p_stLight->stColor.xR;
+            p_stColor->xG += p_stLight->stColor.xG;
+            p_stColor->xB += p_stLight->stColor.xB;
+        }
+    }
+}
+
+MTH_tdxReal FUN_00496120(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstGeometricObject_ *p_stObj)
+{
+    struct MTH3D_tdstVector_ stPos, stDist;
+    MTH_tdxReal xNear, xFar, xCoef, xScale, xDist;
+    MTH_tdxReal xResult;
+
+    MTH3D_M_vCopyVector(&stPos, &p_stLight->stMatrix.stTransformMatrix.stCol_3);
+    MTH3D_M_vSubVector(&stDist, &GLI_BIG_GLOBALS->stCenterOfCurrentBoundingSphere, &stPos);
+    xNear = MTH_M_xSqr(p_stLight->xNear);
+    xFar = MTH_M_xSqr(p_stLight->xFar);
+    if (xNear != xFar)
+        xCoef = 1.0f / (xFar - xNear);
+    else
+        xCoef = 1.0f;
+    xScale = MAT_fn_xGetMaxScale(GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
+    xResult = 0.0f;
+    if ((xDist = stDist.xX * stDist.xX) < xFar)
+    {
+        if ((xDist += stDist.xY * stDist.xY) < xFar)
+        {
+            xDist += stDist.xZ * stDist.xZ;
+            if (xDist < xNear)
+                xResult = xDist != 0.0f ? xScale : 1.0f;
+            else if (xDist < xFar)
+                xResult = (xFar - xDist) * xCoef * xScale;
+        }
+    }
+    return xResult;
+}
+
+void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown)
+{
+    long i;
+    long bAmbient = 0;
+    unsigned long ulNbNotAmbient = 0;
+    struct GLI_tdstLight_ **p_p_stLight;
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    struct GEO_tdstColor_ *p_stColor = &p_stGlobals->GLI_aDEF_stColorsRLIA;
+    long a50_bNotAmbient[50];
+    long bAllLights = (p_stObj->ulUnknown58 & 0x40) == 0x40;
+
+    MAT_fn_vApplyOnVertex(&p_stGlobals->stCenterOfCurrentBoundingSphere, p_stGlobals->gs_st_CurrentMatrix, &p_stGlobals->p_stObj->xBoudingSphereCenter);
+    p_stGlobals->stRadiusOfCurrentBoundingSphere = MAT_fn_xGetMaxScale(p_stGlobals->gs_st_CurrentMatrix) * p_stGlobals->p_stObj->xBoudingSphereRadius;
+    p_stGlobals->lClippingModeMask = 0;
+    p_stColor->xR = 0.0f;
+    p_stColor->xG = 0.0f;
+    p_stColor->xB = 0.0f;
+    p_stColor->xA = 1.0f;
+    for (p_p_stLight = d_p_stLights, i = 0; i < lNbLights; i++, p_p_stLight++)
+    {
+        a50_bNotAmbient[i] = 0;
+        if ((*p_p_stLight)->b_lOnOff && (*p_p_stLight)->bValid && g_ucTableOfActiveLightsForChar[i] && ((*p_p_stLight)->ucObjectLighted & 2) == 2)
+        {
+            if ((*p_p_stLight)->lTypeOfLight == GLI_C_lSphericalLight)
+            {
+                struct MTH3D_tdstVector_ stPos, stDist;
+                MTH_tdxReal xNear, xFar, xCoef, xScale, xDist, xIntensity;
+
+                MTH3D_M_vCopyVector(&stPos, &(*p_p_stLight)->stMatrix.stTransformMatrix.stCol_3);
+                MTH3D_M_vSubVector(&stDist, &p_stGlobals->stCenterOfCurrentBoundingSphere, &stPos);
+                xNear = MTH_M_xSqr((*p_p_stLight)->xNear);
+                xFar = MTH_M_xSqr((*p_p_stLight)->xFar);
+                if (xNear != xFar)
+                    xCoef = 1.0f / (xFar - xNear);
+                else
+                    xCoef = 1.0f;
+                xScale = MAT_fn_xGetMaxScale(p_stGlobals->gs_st_CurrentMatrix);
+                if ((xDist = stDist.xX * stDist.xX) < xFar)
+                {
+                    if ((xDist += stDist.xY * stDist.xY) < xFar)
+                    {
+                        xDist += stDist.xZ * stDist.xZ;
+                        if (xDist < xNear)
+                            xIntensity = xDist != 0.0f ? xScale : 1.0f;
+                        else if (xDist < xFar)
+                            xIntensity = (xFar - xDist) * xCoef * xScale;
+                        else
+                            continue;
+                        (*p_p_stLight)->stColor.xR *= xIntensity;
+                        (*p_p_stLight)->stColor.xG *= xIntensity;
+                        (*p_p_stLight)->stColor.xB *= xIntensity;
+                        if ((*p_p_stLight)->ucIsAlpha != 2)
+                            (*p_p_stLight)->stColor.xA *= xIntensity;
+                        if ((*p_p_stLight)->bIsPainting)
+                        {
+                            (*p_p_stLight)->lTypeOfLight = GLI_C_lAmbientLight;
+                            (*p_p_stLight)->bIsPainting = 0;
+                            a50_bNotAmbient[i] = 0;
+                        }
+                        else
+                        {
+                            (*p_p_stLight)->lTypeOfLight = GLI_C_lParallelLight;
+                            (*p_p_stLight)->stMatrix.stTransformMatrix.stCol_2.xX = stDist.xX;
+                            (*p_p_stLight)->stMatrix.stTransformMatrix.stCol_2.xY = stDist.xY;
+                            (*p_p_stLight)->stMatrix.stTransformMatrix.stCol_2.xZ = stDist.xZ;
+                            ulNbNotAmbient++;
+                            a50_bNotAmbient[i] = 1;
+                        }
+                    }
+                }
+            }
+            else if ((*p_p_stLight)->lTypeOfLight != GLI_C_lAmbientLight)
+            {
+                a50_bNotAmbient[i] = 1;
+                ulNbNotAmbient++;
+            }
+        }
+    }
+    FUN_00494e50();
+    for (p_p_stLight = d_p_stLights, i = 0; i < lNbLights; i++, p_p_stLight++)
+    {
+        if ((*p_p_stLight)->b_lOnOff && (*p_p_stLight)->bValid && (g_ucTableOfActiveLightsForChar[i] || bAllLights))
+        {
+            switch ((*p_p_stLight)->lTypeOfLight)
+            {
+            case GLI_C_lAmbientLight:
+                bAmbient = 1;
+                FUN_004969f0(*p_p_stLight, p_stObj, p_stColor);
+                break;
+            case 8:
+                if (FUN_00492730())
+                    break;
+            case GLI_C_lSphericalLight:
+                if (GLI_fn_bLightTouchesObject(*p_p_stLight))
+                    FUN_00494f60(*p_p_stLight);
+                break;
+            case 7:
+            {
+                MTH_tdxReal xIntensity;
+
+                xIntensity = FUN_00496120(*p_p_stLight, p_stObj);
+                if (xIntensity != 0.0f)
+                {
+                    (*p_p_stLight)->stBackgroundColor.xR = (*p_p_stLight)->stColor.xR * xIntensity;
+                    (*p_p_stLight)->stBackgroundColor.xG = (*p_p_stLight)->stColor.xG * xIntensity;
+                    (*p_p_stLight)->stBackgroundColor.xB = (*p_p_stLight)->stColor.xB * xIntensity;
+                    (*p_p_stLight)->stBackgroundColor.xA = (*p_p_stLight)->stColor.xA * xIntensity;
+                    FUN_00494f60(*p_p_stLight);
+                }
+                break;
+            }
+            case GLI_C_lParallelLight:
+                FUN_00494f60(*p_p_stLight);
+                break;
+            case GLI_C_lHotSpotLight:
+                if (FUN_00496930(*p_p_stLight))
+                    FUN_00494f60(*p_p_stLight);
+                break;
+            }
+        }
+    }
+    if (DAT_0063bebc)
+        FUN_00494f90(0xffffffff);
+    else if (bAmbient)
+    {
+        if (ulNbNotAmbient && (p_stColor->xR < 0.0f || p_stColor->xG < 0.0f || p_stColor->xB < 0.0f))
+        {
+            struct GEO_tdstColor_ stShare;
+            MTH_tdxReal xInv = 1.0f / ulNbNotAmbient;
+
+            stShare.xR = xInv * p_stColor->xR;
+            stShare.xG = xInv * p_stColor->xG;
+            stShare.xB = xInv * p_stColor->xB;
+            stShare.xA = xInv * p_stColor->xA;
+            p_stColor->xR = 0.0f;
+            p_stColor->xG = 0.0f;
+            p_stColor->xB = 0.0f;
+            p_stColor->xA = 1.0f;
+            for (p_p_stLight = d_p_stLights, i = 0; i < lNbLights; i++, p_p_stLight++)
+            {
+                if ((*p_p_stLight)->b_lOnOff && (*p_p_stLight)->bValid && g_ucTableOfActiveLightsForChar[i] && a50_bNotAmbient[i])
+                {
+                    (*p_p_stLight)->stColor.xR += stShare.xR;
+                    (*p_p_stLight)->stColor.xG += stShare.xG;
+                    (*p_p_stLight)->stColor.xB += stShare.xB;
+                    (*p_p_stLight)->stColor.xA += stShare.xA;
+                }
+            }
+        }
+        FUN_00494f90(GLI_M_ulColorOfBytes(0xFF, (p_stColor->xR < 1.0f ? p_stColor->xR : 1.0f) * 255.0f, (p_stColor->xG < 1.0f ? p_stColor->xG : 1.0f) * 255.0f, (p_stColor->xB < 1.0f ? p_stColor->xB : 1.0f) * 255.0f));
+    }
 }

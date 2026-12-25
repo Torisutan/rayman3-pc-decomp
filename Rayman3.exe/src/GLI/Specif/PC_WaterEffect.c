@@ -1,37 +1,52 @@
+#include <float.h>
 #include <string.h>
 #include "GLI.h"
 #include "GEO.h"
 #include "HMU.h"
 #include "GAM.h"
+#include "ago.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/cache.h"
 #include "GLI/Specif/mater_st.h"
+#include "GLI/Specif/PC_DrawList.h"
 #include <stdlib.h>
 
 extern struct MTH3D_tdstVector_ DAT_007e63c0;
 extern struct MTH3D_tdstVector_ DAT_007e63d8;
-BOOL FUN_00491550(void);
 #define GLI_M_fRandom() (rand() * (1.0f / RAND_MAX))
 
 BOOL                      DAT_0063bdf0;
+extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
+
 BOOL                      DAT_0063bdf4;
 BOOL                      DAT_0063bdf8;
 BOOL                      DAT_0063bdfc;
-signed char              *DAT_0063be00;
-signed char              *DAT_0063be04;
+PALETTEENTRY             *DAT_0063be00;
+PALETTEENTRY             *DAT_0063be04;
 IDirect3DTexture8        *DAT_0063be0c[2];
-IDirect3DTexture8        *DAT_0063be14;
+IDirect3DVertexBuffer8   *DAT_0063be14;
+unsigned long             DAT_0063be18;
 unsigned long             DAT_0063be1c;
 unsigned long             DAT_0063be20;
 unsigned long             DAT_007e639c;
 IDirect3DTexture8        *DAT_007e63a0;
 IDirect3DTexture8        *DAT_007e63a4;
+unsigned long             DAT_007e63a8;
+unsigned long             DAT_007e63ac;
+unsigned long             DAT_007e63b0;
 long                      DAT_007e63fc;
 void                     *DAT_007e6400;
 void                     *DAT_007e6404;
+signed char              *DAT_007e6408;
+signed char              *DAT_007e640c;
 unsigned long             DAT_005c031c = 256;
 unsigned long             DAT_005c0320 = 127;
+unsigned long             DAT_005c0324 = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
+static const unsigned long DAT_005aa0d4[4] = { D3DFVF_TEX1, D3DFVF_TEX2, D3DFVF_TEX3, D3DFVF_TEX4 };
 
+unsigned char FUN_00470670(void);
+
+void FUN_00491810(void);
 void FUN_00491da0(unsigned long ulUnknown1, unsigned long ulUnknown2);
 
 void FUN_004914f0(unsigned long ulSize)
@@ -48,6 +63,84 @@ BOOL FUN_00491510(D3DCAPS8 *p_stCaps)
         DAT_0063bdf4 = TRUE;
     }
     return DAT_0063bdf8;
+}
+
+BOOL FUN_00491550(void)
+{
+    struct _D3DLOCKED_RECT stRect1, stRect2;
+    long           i;
+    long           lColor;
+    unsigned long  ulPixel;
+
+    if (DAT_0063bdfc)
+        return TRUE;
+
+    DAT_007e63fc = 0;
+    DAT_0063be00 = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
+    DAT_0063be04 = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
+    for (i = 0; i < 127; i++)
+    {
+        lColor = i >> 1;
+        DAT_0063be04[i].peRed = 0;
+        DAT_0063be04[i].peGreen = 0;
+        DAT_0063be04[i].peBlue = 0;
+        DAT_0063be04[i].peFlags = (BYTE)(i * 2);
+        DAT_0063be00[i].peRed = (BYTE)lColor;
+        DAT_0063be00[i].peGreen = (BYTE)lColor;
+        DAT_0063be00[i].peBlue = (BYTE)lColor;
+        DAT_0063be00[i].peFlags = (BYTE)lColor;
+    }
+    for (i = 127; i < 256; i++)
+    {
+        lColor = (255 - i) * 2;
+        DAT_0063be00[i].peRed = 0;
+        DAT_0063be00[i].peGreen = 0;
+        DAT_0063be00[i].peBlue = 0;
+        DAT_0063be00[i].peFlags = (BYTE)((255 - i) >> 1);
+        DAT_0063be04[i].peRed = (BYTE)lColor;
+        DAT_0063be04[i].peGreen = (BYTE)lColor;
+        DAT_0063be04[i].peBlue = (BYTE)lColor;
+        DAT_0063be04[i].peFlags = (BYTE)lColor;
+    }
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 0, DAT_0063be04)) || FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 1, DAT_0063be00)))
+    {
+        FUN_00491810();
+        return FALSE;
+    }
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, DAT_005c031c, DAT_005c031c, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &DAT_0063be0c[0])))
+        return FALSE;
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, DAT_005c031c, DAT_005c031c, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &DAT_0063be0c[1])))
+    {
+        FUN_00491810();
+        return FALSE;
+    }
+    if (FAILED(DAT_0063be0c[0]->lpVtbl->LockRect(DAT_0063be0c[0], 0, &stRect1, NULL, 0)))
+    {
+        FUN_00491810();
+        return FALSE;
+    }
+    DAT_007e6408 = (signed char *)stRect1.pBits;
+    if (FAILED(DAT_0063be0c[1]->lpVtbl->LockRect(DAT_0063be0c[1], 0, &stRect2, NULL, 0)))
+    {
+        FUN_00491810();
+        return FALSE;
+    }
+    DAT_007e640c = (signed char *)stRect2.pBits;
+    for (ulPixel = 0; ulPixel < DAT_005c031c * DAT_005c031c; ulPixel++)
+    {
+        DAT_007e6408[ulPixel] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
+        DAT_007e640c[ulPixel] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
+    }
+    if (FAILED(DAT_0063be0c[0]->lpVtbl->UnlockRect(DAT_0063be0c[0], 0)) || FAILED(DAT_0063be0c[1]->lpVtbl->UnlockRect(DAT_0063be0c[1], 0)))
+    {
+        FUN_00491810();
+        return FALSE;
+    }
+    DAT_007e6404 = NULL;
+    DAT_007e6400 = NULL;
+    DAT_007e639c = 0;
+    DAT_0063bdfc = TRUE;
+    return TRUE;
 }
 
 void FUN_00491810(void)
@@ -80,6 +173,81 @@ void FUN_00491810(void)
     FUN_00491da0(0, 0);
     DAT_0063bdfc = FALSE;
     DAT_0063bdf0 = FALSE;
+}
+
+void FUN_004918b0(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, unsigned long ulBase)
+{
+    struct GLI_tdstSpriteVertex_ *p_stVertex;
+    unsigned long i, j;
+
+    if (DAT_0063be14 == NULL)
+    {
+        DAT_007e63b0 = ulPrimitiveType;
+        DAT_007e63a8 = ulNbVertices;
+        DAT_007e63ac = ulNbPrimitives;
+        DAT_0063be18 = ulBase;
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | (FUN_00470670() ? 0 : D3DUSAGE_SOFTWAREPROCESSING), DAT_005c0324, D3DPOOL_DEFAULT, &DAT_0063be14)))
+            return;
+        if (FAILED(DAT_0063be14->lpVtbl->Lock(DAT_0063be14, 0, ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), (BYTE **)&p_stVertex, D3DLOCK_DISCARD)))
+        {
+            DAT_0063be14->lpVtbl->Release(DAT_0063be14);
+            DAT_0063be14 = NULL;
+            return;
+        }
+        DAT_007e63c0.xX = DAT_007e63c0.xY = FLT_MAX;
+        DAT_007e63d8.xX = DAT_007e63d8.xY = -FLT_MAX;
+        for (i = 0; i < ulNbVertices; i++)
+        {
+            if (ulFVF & D3DFVF_POSITION_MASK)
+            {
+                p_stVertex->stPosition.xX = *p_xSource++;
+                p_stVertex->stPosition.xY = *p_xSource++;
+                p_stVertex->stPosition.xZ = *p_xSource++;
+                if ((ulFVF & D3DFVF_XYZRHW) == D3DFVF_XYZRHW)
+                    p_xSource++;
+                if ((ulFVF & D3DFVF_XYZB1) == D3DFVF_XYZB1)
+                    p_xSource++;
+                if ((ulFVF & D3DFVF_XYZB2) == D3DFVF_XYZB2)
+                    p_xSource += 2;
+                if ((ulFVF & D3DFVF_XYZB3) == D3DFVF_XYZB3)
+                    p_xSource += 3;
+                if ((ulFVF & D3DFVF_XYZB4) == D3DFVF_XYZB4)
+                    p_xSource += 4;
+                if ((ulFVF & D3DFVF_XYZB5) == D3DFVF_XYZB5)
+                    p_xSource += 5;
+            }
+            if ((ulFVF & D3DFVF_PSIZE) == D3DFVF_PSIZE)
+                p_xSource++;
+            if ((ulFVF & D3DFVF_NORMAL) == D3DFVF_NORMAL)
+                p_xSource += 3;
+            if ((ulFVF & D3DFVF_DIFFUSE) == D3DFVF_DIFFUSE)
+                p_xSource++;
+            if ((ulFVF & D3DFVF_SPECULAR) == D3DFVF_SPECULAR)
+                p_xSource++;
+            for (j = 0; j < 4; j++)
+            {
+                if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == DAT_005aa0d4[j])
+                {
+                    p_xSource += DAT_007e639c * 2;
+                    p_stVertex->xU = *p_xSource++;
+                    p_stVertex->xV = *p_xSource++;
+                    p_xSource += (j - DAT_007e639c) * 2;
+                }
+            }
+            p_stVertex->ulColor = 0x5F33727F;
+            if (p_stVertex->stPosition.xX < DAT_007e63c0.xX)
+                DAT_007e63c0.xX = p_stVertex->stPosition.xX;
+            if (p_stVertex->stPosition.xY < DAT_007e63c0.xY)
+                DAT_007e63c0.xY = p_stVertex->stPosition.xY;
+            if (p_stVertex->stPosition.xX > DAT_007e63d8.xX)
+                DAT_007e63d8.xX = p_stVertex->stPosition.xX;
+            if (p_stVertex->stPosition.xY > DAT_007e63d8.xY)
+                DAT_007e63d8.xY = p_stVertex->stPosition.xY;
+            p_stVertex++;
+        }
+        DAT_0063be14->lpVtbl->Unlock(DAT_0063be14);
+        DAT_0063bdf0 = TRUE;
+    }
 }
 
 void FUN_00491b60(void)

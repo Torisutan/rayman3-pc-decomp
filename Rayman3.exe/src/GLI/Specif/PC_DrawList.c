@@ -8,6 +8,8 @@
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include <stdlib.h>
+#include "AI.h"
 
 #include "MTH.h"
 #include "GEO.h"
@@ -32,6 +34,8 @@ extern unsigned long     DAT_007eb02c;
 extern unsigned long     DAT_007eb030;
 extern unsigned long     DAT_007eb034;
 extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
+extern long              DAT_00754f40;
+extern unsigned int      g_lNbListOfCheapCharacterList;
 extern long              DAT_00754fd0;
 extern long              DAT_005bf684;
 extern long              DAT_005e6c28;
@@ -41,16 +45,11 @@ unsigned char            DAT_0063be3c;
 IDirect3DVertexBuffer8  *DAT_0063be40;
 IDirect3DIndexBuffer8   *DAT_0063be44;
 
-#define GLI_M_vSetTextureStageState( _ulCurrent, _ulStage, _eState, _ulValue ) \
-    if ((_ulCurrent) != (_ulValue)) \
-    { \
-        GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, (_ulStage), (_eState), (_ulValue)); \
-        (_ulCurrent) = (_ulValue); \
-    }
-
 void FUN_00472420(void);
 void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, D3DMATRIX *p_stMatrix);
 void GLI_vEndWorldSprites(void);
+int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stVpt, char bUnknown);
+void GLI_vSetGlobalAlpha(float Alpha);
 void FUN_0047cd10(void);
 void FUN_0047cdc0(void);
 void FUN_004834a0(unsigned long ulFunction);
@@ -75,6 +74,39 @@ void FUN_00494d40(void *p_vElement, long lType, long lUnknown);
 void FUN_00494d70(D3DMATRIX *p_stMatrix);
 void FUN_00495850(void);
 void FUN_00495890(void);
+
+void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+{
+    struct _tdstCheapCharacterList *p_stList;
+    struct _tdstCheapCharacter     *p_stCharacter;
+    unsigned long                   i, j;
+    float                           fSizeX, fSizeY, fMin;
+
+    if (DAT_00754f40)
+        return;
+    for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
+    {
+        p_stList = &g_aListOfCheapCharacterList[i];
+        if (p_stList->hAuraVisualMaterial && p_stList->bAurasNeedToBeDrawn)
+        {
+            p_stList->bAurasNeedToBeDrawn = 0;
+            for (j = 0; j < p_stList->NumberOfCheapCharacter; j++)
+            {
+                p_stCharacter = &p_stList->List[j];
+                if (p_stCharacter->cActivity)
+                {
+                    fMin = -p_stList->fAuraSizeBlinkRange;
+                    fSizeX = p_stList->p_fAuraSizes[0] + (fMin + rand() * (p_stList->fAuraSizeBlinkRange - fMin) * (1.0f / RAND_MAX));
+                    fMin = -p_stList->fAuraSizeBlinkRange;
+                    fSizeY = p_stList->p_fAuraSizes[1] + (fMin + rand() * (p_stList->fAuraSizeBlinkRange - fMin) * (1.0f / RAND_MAX));
+                    fMin = -p_stList->fAuraTransparencyBlinkRange;
+                    GLI_vSetGlobalAlpha((p_stList->fAuraTransparencyMidLevel + (fMin + rand() * (p_stList->fAuraTransparencyBlinkRange - fMin) * (1.0f / RAND_MAX))) * 255.0f);
+                    GLI_vDrawWorldSpriteOpt(&p_stCharacter->stPosition, p_stList->hAuraVisualMaterial, fSizeX, fSizeY, p_stVpt, 1);
+                }
+            }
+        }
+    }
+}
 
 void FUN_00492720(unsigned char bValue)
 {

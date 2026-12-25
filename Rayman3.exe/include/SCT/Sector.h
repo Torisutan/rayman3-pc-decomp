@@ -345,7 +345,7 @@ struct SECT_tdstSector_ {
     char cCameraType;
     char cCounter;
     char cPriority;
-    int pSkyVisualMaterial;
+    void* pSkyVisualMaterial;
     unsigned char FogIntensity;
     struct HIE_tdstSuperObject_* h_PreviousSectorInList;
     struct HIE_tdstSuperObject_* h_NextSectorInList;

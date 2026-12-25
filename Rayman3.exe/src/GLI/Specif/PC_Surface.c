@@ -25,7 +25,7 @@ extern D3DFORMAT          GLI_g_eAdapterFormat;
 extern IDirect3D8        *GLI_g_p_stD3D;
 extern unsigned long      GLI_g_ulAdapter;
 
-void __cdecl FUN_00475800(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU1, float xU0, float xV1, float xV0, ACP_tdxHandleOfMaterial hMaterial);
+void __cdecl GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU1, float xU0, float xV1, float xV0, ACP_tdxHandleOfMaterial hMaterial);
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
 
 long __cdecl FUN_00484ea0(D3DFORMAT eFormat)
@@ -276,7 +276,7 @@ void __cdecl FUN_004854f0(struct IDirect3DTexture8 *p_stTexture, unsigned long u
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    FUN_00475800(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, GLI_g_hBlitMaterial);
+    GLI_vDraw2DSpriteWithUVWithOptimization(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, GLI_g_hBlitMaterial);
 }
 
 void __cdecl FUN_004855c0(void)

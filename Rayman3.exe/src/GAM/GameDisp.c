@@ -25,7 +25,7 @@
 #include "SHW.h"
 
 extern unsigned char DAT_00754de0;
-void FUN_0047a160(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
+unsigned char fn_bDisplaySky(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_0048ca60(void);
 void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt);
@@ -140,7 +140,7 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             if (DAT_00754de0)
                 FUN_00401100(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
             else
-                FUN_0047a160(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+                fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             FUN_00494a30();
             HIE_fn_vInitMatrixStack();
