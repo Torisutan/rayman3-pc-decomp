@@ -80,8 +80,6 @@ __inline unsigned char fn_ucToTableElement(int _n)
     return (unsigned char)_n;
 }
 
-__inline struct tdstFamilyList_* fn_h3dDataGetFamily(struct tdst3dData_* h_3dData) { return h_3dData->h_Family; }
-
 void __cdecl TFMT_vSetDefaultValuesCharacter(
     MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
 {

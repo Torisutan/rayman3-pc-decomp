@@ -42,11 +42,6 @@ struct SYSTEMTIME_ {
             MTH_M_xSqr((VectA)->xY)                                             \
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {

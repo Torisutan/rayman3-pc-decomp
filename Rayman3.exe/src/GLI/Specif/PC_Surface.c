@@ -376,6 +376,16 @@ void __cdecl FUN_00491400(unsigned char *p_ucDst, unsigned char *p_ucSrc, long l
     }
 }
 
+BOOL FUN_004914b0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+{
+    return FUN_00470690(ulWidth, ulHeight, p_ucBuffer);
+}
+
+BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+{
+    return FUN_00470820(ulWidth, ulHeight, p_ucBuffer);
+}
+
 BOOL __cdecl FUN_00496b60(D3DFORMAT eFormat)
 {
     return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;

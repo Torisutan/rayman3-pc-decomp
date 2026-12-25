@@ -564,6 +564,8 @@ void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, str
 void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot);
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode);
 
+#define C_SECT_ModeLookOnly	2
+
 static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLinkedObject.p_Void);

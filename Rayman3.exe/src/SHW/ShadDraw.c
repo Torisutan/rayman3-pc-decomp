@@ -32,11 +32,6 @@ void SHW_fn_vInitShadowCounter(void);
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }

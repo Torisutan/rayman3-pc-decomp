@@ -33,6 +33,14 @@
     }
 
 static __inline
+void POS_fn_vSetZTranslationInlined( struct MAT_tdstTransformation_* _hMatrix, MTH_tdxReal _xZ )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	_hMatrix->stTransformMatrix.stCol_3.xZ = _xZ;
+}
+
+static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
 	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
@@ -59,11 +67,6 @@ void POS_fn_vCopyMatrix (struct MAT_tdstTransformation_* _hDst, struct MAT_tdstT
 	M_CheckPointer(_hDst);
 	M_CheckPointer(_hSrc);
 	memcpy (_hDst , _hSrc , sizeof (struct MAT_tdstTransformation_));
-}
-
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
@@ -114,6 +117,13 @@ MTH_tdxReal xDT, MTH_tdxReal xCoef)
     }
 
     return lCall;
+}
+
+void FUN_005099c0(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
+{
+    if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))
+        POS_fn_vSetZTranslationInlined(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
+            MTH_M_xAdd(MTH_M_xMul(MTH3D_M_xGetZofVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic)), xDT), POS_fn_p_stGetTranslationVector(DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic))->xZ));
 }
 
 void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hRotationMatrix)

@@ -23,12 +23,6 @@
 void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
 
-static __inline
-struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_* h_Brain)
-{
-	return(h_Brain->p_stMind);
-}
-
 __inline float MTH_xAbsInPlace(float xValue)
 {
     xValue = (float)fabs((double)(xValue));

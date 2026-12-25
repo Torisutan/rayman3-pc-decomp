@@ -29,6 +29,13 @@ void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct H
 void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
 
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(struct tdstMicro_);
@@ -232,6 +239,69 @@ void fn_vSectInfoLaunchEventsFromS1ToS2(struct HIE_tdstSuperObject_* _hSector1,s
 			SND_fn_s32SendRequestSound(-1,-1,g_lSoundObjectTypeMusic,stEvent,0,NULL);
 		}
 	}
+}
+
+void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_ * _hCharacter)
+{
+    struct tdstSectInfo_ * p_stSectInfo;
+    struct MTH3D_tdstVector_ stCurrentPosition;
+    struct HIE_tdstSuperObject_ * hSector;
+    struct HIE_tdstSuperObject_ * hPreviousSector;
+    struct MTH3D_tdstVector_ stCurrentRaisedPosition;
+    struct MTH3D_tdstVector_ stPreviousRaisedPosition;
+    struct MTH3D_tdstVector_ stAdding;
+    struct MTH3D_tdstVector_ a2_stColons[2];
+
+    p_stSectInfo = _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo;
+
+    if (p_stSectInfo->hSectorSynchroCharacter)
+    {
+        hSector = p_stSectInfo->hSectorSynchroCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+        hPreviousSector = p_stSectInfo->hCurrentSector;
+        POS_fn_vGetTranslationVector(_hCharacter->hGlobalMatrix, &stCurrentPosition);
+    }
+    else
+    {
+        MAT_fn_vGetRotationVectors(_hCharacter->hGlobalMatrix, a2_stColons, a2_stColons + 1, &stAdding);
+        MTH3D_M_vMulScalarVector(&stAdding, 0.2f, &stAdding);
+
+        POS_fn_vGetTranslationVector(_hCharacter->hGlobalMatrix, &stCurrentPosition);
+        hSector = p_stSectInfo->hCurrentSector;
+        hPreviousSector = p_stSectInfo->hCurrentSector;
+        MTH3D_M_vCopyVector(&stCurrentRaisedPosition, &stCurrentPosition);
+        MTH3D_M_vCopyVector(&stPreviousRaisedPosition, &p_stSectInfo->stPreviousPosition);
+        MTH3D_M_vAddVector(&stCurrentRaisedPosition, &stCurrentRaisedPosition, &stAdding);
+        MTH3D_M_vAddVector(&stPreviousRaisedPosition, &stPreviousRaisedPosition, &stAdding);
+        SCT_fn_vTestChangeSectorWithHistory(&stPreviousRaisedPosition, &stCurrentRaisedPosition, &hSector);
+    }
+
+    if (hSector != p_stSectInfo->hCurrentSector)
+    {
+        if (_hCharacter == g_hCharacterLauchingSoundEvents)
+            fn_vSectInfoLaunchEventsFromS1ToS2(p_stSectInfo->hCurrentSector, hSector);
+        p_stSectInfo->hCurrentSector = hSector;
+
+        if (!fn_ucIsAnAlwaysObject((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter)) &&
+            !fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(_hCharacter) &&
+            p_stSectInfo->hCurrentSector->hLinkedObject.p_stSector->cCurrentActivity != 1)
+        {
+            HIE_fn_vIsolate(_hCharacter);
+            if (_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+            {
+                HIE_fn_vSuperObjectAddHead(gp_stInactiveDynamicWorld, _hCharacter);
+            }
+            else
+            {
+                HIE_fn_vSuperObjectAddTail(gp_stInactiveDynamicWorld, _hCharacter);
+            }
+            _hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~0x4;
+        }
+
+        fn_vInsertObjectInSectorList(p_stSectInfo->hCurrentSector, _hCharacter);
+        if (MC_fn_ucIsCharacterInMainCharacterList(_hCharacter))
+            fn_vInitObjectsWhenPlayerChangeSector(_hCharacter, p_stSectInfo->hCurrentSector, hPreviousSector);
+    }
+    MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition, &stCurrentPosition);
 }
 
 void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter)

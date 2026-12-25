@@ -22,8 +22,6 @@
 #include "SND.h"
 #include "GLI.h"
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
-
 struct stListOfFamiliesToLoad_ {
     unsigned char a_ucId[16];
     unsigned int u32NbElements;
@@ -40,20 +38,9 @@ void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTr
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
 
-static __inline
-struct tdstFrame3d_ *fn_p_st3dDataGetCurrentFrame(MS_tdxHandleTo3dData h_3dData)
-{
-	return(&h_3dData->stFrame3d);
-}
-
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
-
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
 
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {

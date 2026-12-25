@@ -43,11 +43,6 @@ struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char uc
 void fn_vInternGetZDxCenter( struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_ *_p_stReturnVector );
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
 	__asm

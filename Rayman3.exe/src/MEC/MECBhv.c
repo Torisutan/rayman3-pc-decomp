@@ -10,6 +10,8 @@
 #include "MEC.h"
 #include "SCT.h"
 
+static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o);
+
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -46,6 +48,12 @@ union MEC_tduFloatBits
 };
 
 #define MEC_M_vNormalizeVector(_d, _s) { float _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
+
+static __inline ACP_tdxBool MEC_fn_bGroundObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
+{ return MEC_fn_bGroundNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
+
+static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
+{ return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
 
 static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
@@ -442,6 +450,355 @@ void MEC_fn_vGiObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struct H
 	POS_fn_vCopyMatrix ( hCurrentMatrix, hPreviousMatrix );
 	MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
 	if (!DNM_M_bDynamicsIsMechanicChange(p_stDynamic)) DNM_M_vDynamicsSetStop (p_stDynamic,TRUE);
+
+	if (DNM_M_bDynamicsIsCollisionReport(p_stDynamic))
+		DNM_M_ulReportSetSurfaceState(DNM_M_p_stDynamicsGetReport(p_stDynamic),DNM_M_ulReportGetPrevSurfaceState (DNM_M_p_stDynamicsGetReport(p_stDynamic)) );
+
+	return;
+}
+
+void MEC_fn_vClimbObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT )
+{
+	long lObstacle;
+	long lCounter=0;
+	long lCounter1=0;
+	long lCounter2=0;
+
+	ACP_tdxBool bStop = FALSE;
+
+	MTH_tdxReal xNormalMove;
+	MTH_tdxReal	xSlope;
+	MTH_tdxReal	xDotProd;
+	MTH_tdxReal	xDotProdMin = MTH_C_ZERO;
+
+	struct MTH3D_tdstVector_ stY;
+	struct MTH3D_tdstVector_ *p_stCurrentTranslation;
+	struct MTH3D_tdstVector_ *p_stPreviousTranslation;
+	struct MTH3D_tdstVector_ *p_stFrontTranslation;
+	struct MTH3D_tdstVector_ *p_stNormal;
+
+	struct MTH3D_tdstVector_ stVector;
+	struct MTH3D_tdstVector_ stAdjustVector;
+	struct MTH3D_tdstVector_ stTmpVector;
+	struct MTH3D_tdstVector_ stMove, stNormalMove, stTangentMove, stSlideMove;
+	struct MTH3D_tdstVector_ stSafeTranslation;
+	struct MTH3D_tdstVector_ stNormTangentMove;
+
+	struct DNM_stMecObstacle *p_stTmpObstacle, *p_stCurrentObstacle;
+	struct DNM_stMecObstacle *p_stClimbObstacle, *p_stSlideObstacle;
+	struct DNM_stMecObstacle *p_stGroundObstacle;
+
+	struct MAT_tdstTransformation_ a2_stPosition[2];
+	struct MAT_tdstTransformation_ *p_stPOS_BackPosition = a2_stPosition;
+	struct MAT_tdstTransformation_ *p_stPOS_FrontPosition = a2_stPosition+1;
+ 	struct MAT_tdstTransformation_ *hCurrentMatrix, *hPreviousMatrix;
+
+	xSlope = C_xDNM_CLIMB_SLOPE_LIMIT;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+
+	if (DNM_M_bDynamicsIsMechanicChange	(p_stDynamic))
+	{
+		p_stNormal = DNM_M_pDynamicsGetWallNormal (p_stDynamic);
+		if (!MTH3D_M_bIsNullVector(p_stNormal))
+			MEC_fn_vOrient ( p_stDynamic, p_stNormal );
+	}
+
+	POS_fn_vCopyMatrix(p_stPOS_FrontPosition, hCurrentMatrix);
+	POS_fn_vCopyMatrix(p_stPOS_BackPosition, hCurrentMatrix);
+
+	p_stCurrentTranslation = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	p_stPreviousTranslation = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
+	MTH3D_M_vSubVector (&stMove,p_stCurrentTranslation,p_stPreviousTranslation);
+
+	g_lCallCounter++;
+	if (g_lCallCounter>3)
+	{
+
+		POS_fn_vSetTranslationVector (hCurrentMatrix,p_stPreviousTranslation);
+		MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+		return;
+	}
+
+	MAT_fn_vGetRotationVectorBaseJ(hCurrentMatrix, &stY);
+	MTH3D_M_vMulScalarVector ( &stNormalMove, MTH3D_M_xDotProductVector( &stMove, DNM_M_pDynamicsGetWallNormal (p_stDynamic)), DNM_M_pDynamicsGetWallNormal (p_stDynamic));
+	MTH3D_M_vSubVector ( &stTangentMove, &stMove, &stNormalMove );
+
+	if (g_lCallCounter==1)
+		MTH3D_M_vCopyVector ( &g_stFirstMove, &stTangentMove );
+
+	if (!MEC_fn_bIsNullVector(&stTangentMove))
+	{	MTH3D_M_vNormalizeVector(&stNormTangentMove,&stTangentMove);	}
+	else
+		MTH3D_M_vNullVector(&stNormTangentMove);
+
+	if (DNM_M_bDynamicsIsMechanicChange	(p_stDynamic)) xNormalMove = C_xDNM_CLIMB_FIRST_NORMAL_MOVE;
+	else xNormalMove = MTH_M_xMul ( xSlope, MTH3D_M_xNormVector(&stTangentMove) );
+
+	if (MTH_M_bLess (xNormalMove,C_xDNM_CLIMB_DEFAULT_NORMAL_MOVE)) xNormalMove = C_xDNM_CLIMB_DEFAULT_NORMAL_MOVE;
+
+	MTH3D_M_vAddVector ( &stTmpVector, p_stPreviousTranslation, &stTangentMove );
+	MTH3D_M_vMulScalarVector (&stVector, xNormalMove, DNM_M_pDynamicsGetWallNormal (p_stDynamic));
+	MTH3D_M_vAddVector ( &stTmpVector, &stTmpVector, &stVector );
+	POS_fn_vSetTranslationVector ( p_stPOS_BackPosition, &stTmpVector );
+
+	p_stFrontTranslation = POS_fn_p_stGetTranslationVector ( p_stPOS_FrontPosition );
+	MTH3D_M_vAddVector ( &stTmpVector, p_stPreviousTranslation, &stTangentMove );
+	MTH3D_M_vSubVector ( &stTmpVector, &stTmpVector, &stVector );
+	POS_fn_vSetTranslationVector ( p_stPOS_FrontPosition, &stTmpVector );
+
+	p_stClimbObstacle = NULL;
+	p_stSlideObstacle = NULL;
+	p_stGroundObstacle = NULL;
+
+	if(MEC_fn_bCollision(&lObstacle,g_a_stObstacle,p_stDynamic,hSupObj,p_stPOS_BackPosition,p_stPOS_FrontPosition,TRUE))
+	{
+
+		MEC_fn_vDeleteClimbBackFace (lObstacle,g_a_stObstacle,p_stDynamic,&stNormTangentMove);
+
+		for (lCounter=0; lCounter<lObstacle && !p_stClimbObstacle; lCounter++)
+		{
+			p_stCurrentObstacle = g_a_stObstacle + lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stCurrentObstacle))
+			{
+				if ( (MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stCurrentObstacle), C_xDNM_CLIMB_TYPE_GAME_MATERIAL)) && !(MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stCurrentObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)) && (MEC_fn_bWallObstacle (p_stDynamic,p_stCurrentObstacle)) )
+					p_stClimbObstacle = p_stCurrentObstacle;
+			}
+		}
+
+		for (lCounter=0; lCounter<lObstacle && !p_stGroundObstacle; lCounter++)
+		{
+			p_stTmpObstacle = g_a_stObstacle + lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				if (MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle))
+				{
+					p_stGroundObstacle = p_stTmpObstacle;
+					MEC_fn_vReportCollision (p_stDynamic,hSupObj,1,p_stGroundObstacle,0);
+				}
+			}
+		}
+
+		if (p_stClimbObstacle)
+		{
+			bStop = FALSE;
+			for ( lCounter1=0; lCounter1<lObstacle && !bStop; lCounter1++)
+			{
+				p_stTmpObstacle = g_a_stObstacle + lCounter1;
+				if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+				{
+					xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stTmpObstacle), DNM_M_p_stObstacleGetNorm(p_stClimbObstacle) );
+					if (MTH_M_bLess(xDotProd,MTH_M_xConstFloatToReal(0.707f)))
+					{
+						MTH3D_M_vSubVector ( &stVector, DNM_M_p_stObstacleGetContact(p_stTmpObstacle), DNM_M_p_stObstacleGetContact(p_stClimbObstacle) );
+						xDotProd = MTH3D_M_xDotProductVector ( &stVector, DNM_M_p_stObstacleGetNorm(p_stClimbObstacle) );
+						if (MTH_M_bGreater ( xDotProd, MTH_M_xConstFloatToReal(0.1f) ))
+						{
+							xDotProd = MTH3D_M_xDotProductVector ( &stNormTangentMove, DNM_M_p_stObstacleGetNorm(p_stTmpObstacle));
+
+							if
+							(
+								MEC_fn_bTypeOfGameMaterial ( DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_CLIMB_TYPE_GAME_MATERIAL )
+							&&	!MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)
+							)
+							{
+								p_stSlideObstacle=NULL;
+								bStop = TRUE;
+
+							}
+							else if (MTH_M_bLess(xDotProd,xDotProdMin))
+							{
+								xDotProdMin = xDotProd;
+								p_stSlideObstacle = p_stTmpObstacle;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		if
+		(
+			p_stSlideObstacle
+		&&	MEC_fn_bTypeOfGameMaterial ( DNM_M_hObstacleGetCollidedMaterial(p_stSlideObstacle), C_xDNM_CLIMB_TYPE_GAME_MATERIAL )
+		&&	!MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stSlideObstacle), C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)
+		&&  MEC_fn_bWallObstacle (p_stDynamic,p_stSlideObstacle)
+		)
+		{
+			xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stSlideObstacle), DNM_M_p_stObstacleGetNorm(p_stClimbObstacle) );
+			if (!MTH_M_bEqual(xDotProd,MTH_C_ZERO))
+				p_stSlideObstacle = NULL;
+		}
+
+		if
+		(
+			DNM_M_bDynamicsIsCollisionReport(p_stDynamic)
+		&& ( (DNM_M_ulReportGetPrevSurfaceState(DNM_M_p_stDynamicsGetReport(p_stDynamic)) & C_WOT_ulGround) != C_WOT_ulGround )
+		&& !DNM_M_bDynamicsIsMechanicChange(p_stDynamic)
+		&& MTH_M_bLessZero (MTH3D_M_xGetZofVector(&stTangentMove))
+		)
+		{
+			for (lCounter2=0; lCounter2<lObstacle; lCounter2++)
+			{
+				p_stTmpObstacle = g_a_stObstacle + lCounter2;
+				if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+				{
+					if
+					(
+						!MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)
+						&&	MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle)
+					)
+					{
+						POS_fn_vSetTranslationVector (hCurrentMatrix,p_stPreviousTranslation);
+						MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+						DNM_M_vDynamicsSetStop (p_stDynamic,TRUE);
+						MEC_fn_vReportCollision (p_stDynamic,hSupObj,lObstacle,g_a_stObstacle,lCounter1-1);
+						return;
+					}
+				}
+			}
+		}
+
+		if (p_stSlideObstacle && lCounter1>lCounter) lCounter=lCounter1;
+
+		MEC_fn_vReportCollision (p_stDynamic,hSupObj,lObstacle,g_a_stObstacle,lCounter-1);
+
+		if (p_stClimbObstacle)
+		{
+			DNM_M_vDynamicsSetWallNormal ( p_stDynamic, DNM_M_p_stObstacleGetNorm(p_stClimbObstacle) );
+
+			if(!p_stSlideObstacle)
+			{
+				if (!MEC_fn_bIsEdge(p_stClimbObstacle))
+				{
+					MTH3D_M_vAddVector (&stVector, p_stFrontTranslation, DNM_M_xObstacleGetTranslation (p_stClimbObstacle));
+					POS_fn_vSetTranslationVector ( hCurrentMatrix, &stVector );
+				}
+				else
+				{
+
+					for (lCounter=0; lCounter<lObstacle && !p_stSlideObstacle; lCounter++)
+					{
+						p_stTmpObstacle = g_a_stObstacle + lCounter;
+						if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+						{
+							if ( MEC_fn_bWallObstacle ( p_stDynamic, p_stTmpObstacle ) && !MEC_fn_bIsEdge( p_stTmpObstacle ) )
+								p_stSlideObstacle = p_stTmpObstacle;
+						}
+					}
+
+					if (p_stSlideObstacle)
+					{
+						MTH3D_M_vAddVector (&stVector, p_stFrontTranslation, DNM_M_xObstacleGetTranslation (p_stSlideObstacle));
+						POS_fn_vSetTranslationVector ( hCurrentMatrix, &stVector );
+						p_stSlideObstacle = NULL;
+					}
+					else
+					{
+						MTH3D_M_vAddVector (&stVector, p_stFrontTranslation, DNM_M_xObstacleGetTranslation (p_stClimbObstacle));
+						POS_fn_vSetTranslationVector ( hCurrentMatrix, &stVector );
+					}
+				}
+			}
+			else
+			{
+				if ( p_stSlideObstacle && MEC_fn_bIsCollide(p_stSlideObstacle) && ( (g_lCallCounter>2) || DNM_M_bDynamicsIsMechanicChange(p_stDynamic) ) )
+				{
+					MEC_fn_vComputeAdjustVector (&stAdjustVector, p_stDynamic, lObstacle, g_a_stObstacle, lCounter-1);
+
+					xDotProd = MTH3D_M_xDotProductVector (&stAdjustVector,DNM_M_p_stObstacleGetNorm(p_stClimbObstacle));
+					MTH3D_M_vMulScalarVector (&stVector,xDotProd,DNM_M_p_stObstacleGetNorm(p_stClimbObstacle));
+					MTH3D_M_vSubVector (&stAdjustVector,&stAdjustVector,&stVector);
+					MTH3D_M_vAddVector (&stAdjustVector,&stAdjustVector,DNM_M_xObstacleGetTranslation (p_stClimbObstacle));
+
+					MTH3D_M_vAddVector (&stSafeTranslation, p_stFrontTranslation, &stAdjustVector);
+					MTH3D_M_vSubVector (&stVector, &stSafeTranslation, p_stPreviousTranslation);
+					MTH3D_M_vSubVector (&stMove,&stMove,&stVector);
+
+				}
+				else
+
+					MTH3D_M_vCopyVector (&stSafeTranslation,p_stPreviousTranslation);
+
+				POS_fn_vSetTranslationVector (hCurrentMatrix,&stSafeTranslation);
+
+				MEC_fn_vWallObstacleManagement ( &stSlideMove, p_stDynamic, &stMove, DNM_M_p_stObstacleGetNorm(p_stClimbObstacle), DNM_M_p_stObstacleGetNorm(p_stSlideObstacle), xDT, TRUE );
+
+				xDotProd = MTH3D_M_xDotProductVector (&g_stFirstMove,&stSlideMove);
+
+				if (!MEC_fn_bIsNullVector(&stSlideMove)&&MTH_M_bGreaterEqualZero(xDotProd))
+				{
+					MEC_fn_vClimbObstacleManagement (p_stDynamic, hSupObj, xDT);
+					MEC_fn_vComputeSpeed (p_stDynamic,xDT);
+					return;
+				}
+				else
+					POS_fn_vSetTranslationVector (hCurrentMatrix,&stSafeTranslation);
+			}
+		}
+		else
+		{
+			if (p_stSlideObstacle)
+			{
+				{
+					MEC_fn_vComputeAdjustVector (&stAdjustVector, p_stDynamic, lObstacle, g_a_stObstacle, lCounter);
+
+					MTH3D_M_vAddVector (&stSafeTranslation, p_stFrontTranslation, &stAdjustVector);
+					MTH3D_M_vSubVector (&stVector, &stSafeTranslation, p_stPreviousTranslation);
+					MTH3D_M_vSubVector (&stMove,&stMove,&stVector);
+
+				}
+
+				POS_fn_vSetTranslationVector (hCurrentMatrix,&stSafeTranslation);
+
+				MEC_fn_vWallObstacleManagement ( &stSlideMove, p_stDynamic, &stMove, &stY, DNM_M_p_stObstacleGetNorm(p_stSlideObstacle), xDT, TRUE );
+
+				xDotProd = MTH3D_M_xDotProductVector (&g_stFirstMove,&stSlideMove);
+				if (MTH_M_bLessZero(xDotProd))
+				{
+
+					POS_fn_vSetTranslationVector (hCurrentMatrix,p_stPreviousTranslation);
+					MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+					return;
+				}
+
+				if (!MEC_fn_bIsNullVector(&stSlideMove))
+				{
+					MEC_fn_vClimbObstacleManagement ( p_stDynamic, hSupObj, xDT );
+					MEC_fn_vComputeSpeed (p_stDynamic,xDT);
+					return;
+				}
+				else
+					POS_fn_vSetTranslationVector (hCurrentMatrix,&stSafeTranslation);
+			}
+			else
+			{
+				POS_fn_vCopyMatrix ( hCurrentMatrix, hPreviousMatrix );
+				MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+				DNM_M_vDynamicsSetStop ( p_stDynamic, TRUE );
+
+				if (DNM_M_bDynamicsIsCollisionReport(p_stDynamic))
+					DNM_M_ulReportSetSurfaceState(DNM_M_p_stDynamicsGetReport(p_stDynamic),DNM_M_ulReportGetPrevSurfaceState (DNM_M_p_stDynamicsGetReport(p_stDynamic)) );
+				return;
+			}
+		}
+
+		if ( p_stClimbObstacle && !MEC_fn_bIsEdge(p_stClimbObstacle) )
+		{
+			p_stNormal = DNM_M_p_stObstacleGetNorm (p_stClimbObstacle);
+			MTH3D_M_vSubVector (&stVector,p_stNormal,&stY);
+			if (!MEC_fn_bIsNullVector(&stVector))
+				MEC_fn_vOrient ( p_stDynamic, p_stNormal );
+		}
+
+		MEC_fn_vComputeSpeed (p_stDynamic,xDT);
+		return;
+	}
+
+	POS_fn_vCopyMatrix ( hCurrentMatrix, hPreviousMatrix );
+	MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+	DNM_M_vDynamicsSetStop (p_stDynamic,TRUE);
 
 	if (DNM_M_bDynamicsIsCollisionReport(p_stDynamic))
 		DNM_M_ulReportSetSurfaceState(DNM_M_p_stDynamicsGetReport(p_stDynamic),DNM_M_ulReportGetPrevSurfaceState (DNM_M_p_stDynamicsGetReport(p_stDynamic)) );

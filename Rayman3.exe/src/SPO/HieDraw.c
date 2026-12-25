@@ -47,7 +47,6 @@ void FUN_0049ac70(long a, unsigned long b, float c);
         GLI_vAddLightToViewport(_hVpt,_hLight);             \
 }
 long GEO_lCullingSphereNoMMM ( struct GLD_tdstViewportAttributes_ *p_stVpt , struct MTH3D_tdstVector_ *p_stShereCenter , MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult );
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
 
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
@@ -66,11 +65,6 @@ MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_h
 static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
 {
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
-}
-
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
 __inline void HIE_fn_vFastPS2PopMatrix(void)

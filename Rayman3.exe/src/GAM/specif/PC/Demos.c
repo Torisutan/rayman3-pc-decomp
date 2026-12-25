@@ -78,6 +78,28 @@ __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float 
     _p_stDest->xW = 1.0f;
 }
 
+float FUN_0044b800(short sValue)
+{
+    unsigned int ulValue;
+    unsigned int sign_bit;
+    int expf;
+    unsigned int mantissa;
+
+    sign_bit = sValue & 0xFFFF8000;
+    expf = (sValue >> 10) & 0x1F;
+    mantissa = sValue & 0x3FF;
+    sign_bit <<= 16;
+    if (expf != 0)
+    {
+        expf += 0x70;
+        expf <<= 23;
+    }
+    ulValue = (mantissa << 13);
+    ulValue |= expf;
+    ulValue |= sign_bit;
+    return *(float *)&ulValue;
+}
+
 void fn_vDecompressVector(struct MTH3D_tdstVector_ *_p_stVector, signed char *_p_cCompressedVector, struct MTH3D_tdstVector_ *_p_stPreviousVector)
 {
     _p_stVector->xX = _p_stPreviousVector->xX + _p_cCompressedVector[0] / 128.0f;

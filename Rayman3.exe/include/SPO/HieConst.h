@@ -18,6 +18,7 @@
 #define HIE_C_ulMirror					0x00000200
 #define HIE_C_ulPO						0x00000008
 #define HIE_C_ulPO_Mirror				0x00000010
+#define HIE_C_ulSector					0x00000004
 #define HIE_C_ulSuperObject				0x00000001
 
 #endif

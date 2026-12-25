@@ -12,8 +12,6 @@
 #include "MEC.h"
 #include "SCT.h"
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
-
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          {																		   \
 			register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);         \
@@ -60,11 +58,6 @@ void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, str
 {
 	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
 	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
-}
-
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(

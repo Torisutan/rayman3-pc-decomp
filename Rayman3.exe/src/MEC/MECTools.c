@@ -49,11 +49,6 @@ void POS_fn_vSetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, str
 	p_stColumn->xW = 1.0f;
 }
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)((DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xHighEdgeEntity) || (DNM_M_xObstacleGetCollidedEntity(o)==COL_C_xLowEdgeEntity)); }
 

@@ -59,3 +59,47 @@ void GEO_xComputeSpriteRadius(struct GEO_tdstIndexedSprite_ *p_stSprite, MTH_tdx
 
     *p_xOutRadius = MTH_M_xSqrt(xW * xW + xH * xH);
 }
+
+void GEO_fn_vAddObjectToSphere(
+    struct GEO_tdstGeometricObject_ *p_stObj,
+    struct MTH3D_tdstVector_        *p_stCenter,
+    MTH_tdxReal             *p_xRadius)
+{
+    long              i, lElement;
+    struct MTH3D_tdstVector_ *p_stPoint;
+    struct MTH3D_tdstVector_  stElCenter;
+    MTH_tdxReal       xElRadius;
+
+    p_stPoint = p_stObj->d_stListOfPoints;
+    for (i = 0; i < p_stObj->xNbPoints; i++, p_stPoint++)
+        GEO_xGrowSphereWithPoint(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
+
+    for (lElement = 0; lElement < p_stObj->xNbElements; lElement++)
+    {
+        switch (p_stObj->d_xListOfElementsTypes[lElement])
+        {
+        case GEO_C_xElementSprites:
+            {
+                struct GEO_tdstElementSprite_ *p_stEl = (struct GEO_tdstElementSprite_ *)p_stObj->d_stListOfElements[lElement];
+                for (i = 0; i < p_stEl->xNbSprites; i++)
+                {
+                    GEO_xComputeSpriteRadius(&p_stEl->d_stListOfSprites[i], &xElRadius);
+                    stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSprites[i].xCenterPoint];
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                }
+            }
+            break;
+        case GEO_C_xElementSpheres:
+            {
+                struct GEO_tdstElementSpheres_ *p_stEl = (struct GEO_tdstElementSpheres_ *)p_stObj->d_stListOfElements[lElement];
+                for (i = 0; i < p_stEl->xNbSpheres; i++)
+                {
+                    stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSpheres[i].xCenterPoint];
+                    xElRadius  = p_stEl->d_stListOfSpheres[i].xRadius;
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                }
+            }
+            break;
+        }
+    }
+}

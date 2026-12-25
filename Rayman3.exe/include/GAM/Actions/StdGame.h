@@ -170,6 +170,10 @@ INLINE
 void fn_vStandardGameSetLastTrame(struct tdstStandardGame_* h_StdGame,unsigned long ulLastTrame)
 { h_StdGame->ulLastTrame=ulLastTrame; }
 
+static __inline
+void fn_vStandardGameSetPersonalType(struct tdstStandardGame_* h_StdGame,tdObjectType otPersonalType)
+    { h_StdGame->otObjectPersonalType=otPersonalType; }
+
 INLINE
 void fn_vStandardGameSetTooFar(struct tdstStandardGame_* h_StdGame,ACP_tdxBool _bTooFar)
     { if(_bTooFar) h_StdGame->ucMiscFlags |= GAM_C_TooFar; else h_StdGame->ucMiscFlags &= ~GAM_C_TooFar; }

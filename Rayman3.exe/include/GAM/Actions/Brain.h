@@ -17,6 +17,9 @@ typedef struct tdstBrain_ *MS_tdxHandleToBrain;
 #define M_vSetLastCollidedGoThroughMaterialOfBrain(h_Brain, hGameMaterial) fn_vBrainSetLastCollidedGoThroughMaterial((h_Brain),(hGameMaterial))
 #define M_vSetWarnMechanicsFlagOfBrain(h_Brain, bFlag) fn_vBrainSetWarnMechanicsFlag((h_Brain),(bFlag))
 
+__inline struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_ *h_Brain)
+	{ return(h_Brain->p_stMind); }
+
 static __inline
 void fn_vBrainSetLastCollidedGoThroughMaterial(struct tdstBrain_* h_Brain, struct GMT_tdstGameMaterial_* _hGameMaterial)
 {

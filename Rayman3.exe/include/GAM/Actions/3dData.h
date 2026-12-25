@@ -62,6 +62,12 @@ struct tdstState_* fn_h3dDataGetCurrentState(struct tdst3dData_* h_3dData)
 }
 
 static __inline
+struct tdstFamilyList_* fn_h3dDataGetFamily(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_Family);
+}
+
+static __inline
 struct tdstAChannel_* fn_h3dDataGetFirstActiveChannel(struct tdst3dData_* h_3dData)
 {
 	return h_3dData->hFirstActiveChannel;
@@ -83,6 +89,12 @@ INLINE
 struct MAT_tdstTransformation_* fn_p_st3dDataGetAbsoluteMatrix(struct tdst3dData_* _h_3dData)
 {
 	return((_h_3dData->p_stGLIObjectAbsoluteMatrix));
+}
+
+static __inline
+struct tdstFrame3d_ *fn_p_st3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
+{
+	return(&h_3dData->stFrame3d);
 }
 
 static __inline
@@ -143,6 +155,12 @@ static __inline
 void fn_v3dDataSetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,unsigned char ucValue)
 {
 	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
+}
+
+static __inline
+void fn_v3dDataSetMatrix(struct tdst3dData_* h_3dData, struct MAT_tdstTransformation_* _hMatrix)
+{
+	h_3dData->stGLIObjectMatrix = *_hMatrix;
 }
 
 static __inline

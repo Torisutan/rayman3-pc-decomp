@@ -100,6 +100,14 @@ __inline float TXT_fn_fGetKerning(unsigned char ucFirst, unsigned char ucSecond,
     return 0.0f;
 }
 
+void FUN_0043f900(int _iStringNumber)
+{
+    struct _JFFTXT_* p;
+    if (_iStringNumber < 0 || _iStringNumber >= 200)
+        return;
+    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseGame = 1;
+}
+
 void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber)
 {
     struct _JFFTXT_* p;

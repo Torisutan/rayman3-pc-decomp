@@ -307,3 +307,94 @@ void COL_fn_vAddObjectToSphere(
         }
     }
 }
+
+struct COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(struct COL_tdstCollideObject_* _hGeoObj, struct COL_tdstCollideObject_** a_hTableOfGeoObj, short xNbOfObjects)
+{
+    short xNbPoints;
+    short xNbP;
+    struct COL_tdstElementSpheres_* p_stESTarget;
+    struct COL_tdstIndexedSphere_* p_stISTarget;
+    struct COL_tdstIndexedSphere_* p_stISTargetEnd;
+    struct COL_tdstIndexedSphere_* param0;
+    struct COL_tdstElementAlignedBoxes_* p_stEBTarget;
+    struct COL_tdstIndexedAlignedBox_* p_stIBTarget;
+    struct COL_tdstIndexedAlignedBox_* p_stIBTargetEnd;
+    struct COL_tdstCollideObject_** p_hGeoObjInTableAtIndex;
+    struct COL_tdstCollideObject_** p_hGeoObjInTableEnd;
+    short xNbSubElt;
+    void** p_hCurrentElementSource;
+    void** p_hCurrentElementSourceEnd;
+    short* p_xCurrentElementTypeSource;
+    unsigned int ulSize;
+
+    p_stESTarget = ((struct COL_tdstElementSpheres_**)_hGeoObj->d_stListOfElements)[0];
+    p_stEBTarget = ((struct COL_tdstElementAlignedBoxes_**)_hGeoObj->d_stListOfElements)[1];
+
+    p_stISTarget = p_stESTarget->d_stListOfSpheres;
+    p_stIBTarget = p_stEBTarget->d_stListOfAlignedBoxes;
+
+    p_stESTarget->xNbSpheres = 0;
+    p_stEBTarget->xNbAlignedBoxes = 0;
+
+    xNbPoints = 0;
+    p_hGeoObjInTableEnd = a_hTableOfGeoObj + xNbOfObjects;
+    for (p_hGeoObjInTableAtIndex = a_hTableOfGeoObj; p_hGeoObjInTableAtIndex < p_hGeoObjInTableEnd; p_hGeoObjInTableAtIndex++)
+    {
+        xNbP = (*p_hGeoObjInTableAtIndex)->xNbPoints;
+        ulSize = xNbP * sizeof(struct MTH3D_tdstVector_);
+        if (ulSize)
+        {
+            memcpy(_hGeoObj->d_stListOfPoints + xNbPoints, (*p_hGeoObjInTableAtIndex)->d_stListOfPoints, ulSize);
+
+            p_hCurrentElementSource = (void**)(*p_hGeoObjInTableAtIndex)->d_stListOfElements;
+            p_hCurrentElementSourceEnd = p_hCurrentElementSource + (*p_hGeoObjInTableAtIndex)->xNbElements;
+            p_xCurrentElementTypeSource = (short*)(*p_hGeoObjInTableAtIndex)->d_xListOfElementsTypes;
+
+            for (; p_hCurrentElementSource < p_hCurrentElementSourceEnd; p_hCurrentElementSource++, p_xCurrentElementTypeSource++)
+            {
+                switch (*p_xCurrentElementTypeSource)
+                {
+                case 7:
+                    xNbSubElt = ((struct COL_tdstElementSpheres_*)*p_hCurrentElementSource)->xNbSpheres;
+                    memcpy(p_stISTarget, ((struct COL_tdstElementSpheres_*)*p_hCurrentElementSource)->d_stListOfSpheres, xNbSubElt * sizeof(struct COL_tdstIndexedSphere_));
+                    if (xNbPoints)
+                    {
+                        p_stISTargetEnd = p_stISTarget + xNbSubElt;
+                        param0 = p_stISTarget;
+                        while (param0 < p_stISTargetEnd)
+                        {
+                            param0->xCenterPoint += xNbPoints;
+                            param0++;
+                        }
+                    }
+                    p_stISTarget += xNbSubElt;
+                    p_stESTarget->xNbSpheres += xNbSubElt;
+                    break;
+
+                case 8:
+                    xNbSubElt = ((struct COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->xNbAlignedBoxes;
+                    memcpy(p_stIBTarget, ((struct COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->d_stListOfAlignedBoxes, xNbSubElt * sizeof(struct COL_tdstIndexedAlignedBox_));
+                    if (xNbPoints)
+                    {
+                        p_stIBTargetEnd = p_stIBTarget + xNbSubElt;
+                        while (p_stIBTarget < p_stIBTargetEnd)
+                        {
+                            p_stIBTarget->xMinPoint += xNbPoints;
+                            p_stIBTarget->xMaxPoint += xNbPoints;
+                            p_stIBTarget++;
+                        }
+                    }
+                    else
+                    {
+                        p_stIBTarget += xNbSubElt;
+                    }
+                    p_stEBTarget->xNbAlignedBoxes += xNbSubElt;
+                    break;
+                }
+            }
+            xNbPoints += xNbP;
+        }
+    }
+    _hGeoObj->xNbPoints = xNbPoints;
+    return _hGeoObj;
+}

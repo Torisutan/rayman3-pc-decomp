@@ -41,8 +41,6 @@
                            ),                                                   \
                 MTH_M_xSqr((VectA)->xZ) )
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
-
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
@@ -92,11 +90,6 @@ unsigned char fn_uc3dDataGetLightComputationFrequency(struct tdst3dData_* h_3dDa
 #define C_DISTANCE_Z   4
 #define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
 #define DISTANCE_TO_ORIGIN                    0x00
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 static __inline
 void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
@@ -129,6 +122,98 @@ __inline struct tdstNodeInterpret_* fn_p_stEvalRGBA(struct HIE_tdstSuperObject_*
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lAlpha);
     *((char*)&p_stValue->uDummy.uParam.ColorValue.Color + 3) = (char)lAlpha;
     return p_stTree;
+}
+
+void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
+{
+    struct HIE_tdstSuperObject_ *hSuperObjectHit;
+    struct SECT_tdstListOfSOCharacters_* hCharacterList;
+    struct HIE_tdstSuperObject_ *hSector1;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hList;
+    struct HIE_tdstSuperObject_ *hSector;
+    long i;
+    struct GMT_tdstCollideMaterial_ *hColMatHit = NULL;
+    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hInterList;
+    struct HIE_tdstSuperObject_ *hCurrentPerso;
+
+    MTH3D_M_vNullVector(&g_stCollideResultPoint);
+    MTH3D_M_vNullVector(&g_stCollideResultVector);
+    g_hSuperObjectHit = NULL;
+    g_hColMatHit = NULL;
+    hSuperObjectHit = NULL;
+    hSector = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, &g_stCollideParameterPoint);
+    if (g_ulMode != 1)
+    {
+        g_ulSpoMask = g_ulOverRideRayTraceSpoMask;
+        if (hSector == NULL)
+            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, SECT_hFatherSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
+        else
+        {
+            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
+            for (i = LST2_M_StaticGetNumberOfElements(&hSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction), hList = LST2_M_StaticGetFirstElement(&hSector->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction); i > 0; i--, hList = LST2_M_StaticGetNextElement(hList))
+            {
+                if (hList->cDisplayMode == C_SECT_ModeLookOnly)
+                    break;
+                hSector1 = hList->hPointerOfSectorSO;
+                if (!SECT_fn_bIsThisSectorVirtual(hSector1))
+                    HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector1, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
+            }
+        }
+        if (g_ulMode == 0)
+        {
+            g_hColMatHit = hColMatHit;
+            return;
+        }
+    }
+    g_ulSpoMask = 0;
+    for (hCharacterList = LST2_M_DynamicGetFirstElement(&hSector->hLinkedObject.p_stSector->stListOfCharacters); hCharacterList != NULL; hCharacterList = LST2_M_DynamicGetNextElement(hCharacterList))
+    {
+        hCurrentPerso = hCharacterList->hPointerOfCharacter;
+        if (hCurrentPerso != hSender)
+        {
+            if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
+            {
+                if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
+                {
+                    while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != 2)
+                        hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
+                    if (hSuperObjectHit != NULL)
+                        g_hSuperObjectHit = hSuperObjectHit;
+                }
+            }
+        }
+    }
+    for (i = LST2_M_StaticGetNumberOfElements(&hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction), hInterList = LST2_M_StaticGetFirstElement(&hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction); i > 0; i--, hInterList = LST2_M_StaticGetNextElement(hInterList))
+    {
+        struct MTH3D_tdstVector_ stMin, stMax;
+        struct SECT_tdstSector_ *hSectorObject;
+
+        hSector1 = hInterList->hPointerOfSectorSO;
+        hSectorObject = hSector1->hLinkedObject.p_stSector;
+        SECT_fn_vGetMinPointInBorder(hSectorObject, &stMin);
+        SECT_fn_vGetMaxPointInBorder(hSectorObject, &stMax);
+        if (INT_fn_bDetectIntersectSegmentWithBox(&g_stCollideParameterPoint, &g_stCollideParameterVector, &stMin, &stMax, NULL))
+        {
+            for (hCharacterList = LST2_M_DynamicGetFirstElement(&hSector1->hLinkedObject.p_stSector->stListOfCharacters); hCharacterList != NULL; hCharacterList = LST2_M_DynamicGetNextElement(hCharacterList))
+            {
+                hCurrentPerso = hCharacterList->hPointerOfCharacter;
+                if (hCurrentPerso != hSender)
+                {
+                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
+                    {
+                        if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
+                        {
+                            while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != 2)
+                                hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
+                            if (hSuperObjectHit != NULL)
+                                g_hSuperObjectHit = hSuperObjectHit;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    g_hColMatHit = hColMatHit;
 }
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stCode4VitessePadAnalogique(

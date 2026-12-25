@@ -19,6 +19,10 @@
 #include "LST.h"
 #include "SND.h"
 
+#include "GLI.h"
+
+static __inline int fn_hGetFixedCamera(void);
+
 extern unsigned int DAT_005be710;
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
@@ -153,6 +157,89 @@ void FUN_00447130(void)
     }
 }
 
+void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter)
+{
+    unsigned char bSectorChange = TRUE;
+    struct tdst3dData_ *h_Current3dData;
+    unsigned long ulCurrentBits;
+    unsigned char bNoDisplay;
+    struct tdstAnim3d_ *p_stCurrentAnim;
+    struct tdstState_ *p_stCurrentState;
+    unsigned char bSkip;
+    struct DNM_stDynamics *p_stDynamic;
+    struct tdstDynam_ *h_Dynam;
+
+    M_GetMSHandle(hCharacter, StandardGame)->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
+
+    if (MC_fn_ucIsCharacterInMainCharacterList(hCharacter) && g_ucIsEdInGhostMode)
+        return;
+
+    if (g_DEMO_KeybTest != 2)
+    {
+        h_Current3dData = M_GetMSHandle(hCharacter, 3dData);
+        if (h_Current3dData != NULL)
+        {
+            ulCurrentBits = M_GetMSHandle(hCharacter, StandardGame)->ulCustomBits;
+            p_stCurrentState = h_Current3dData->h_CurrentState;
+            p_stCurrentAnim = p_stCurrentState ? fn_p_stGetAnimInState(p_stCurrentState) : NULL;
+            bNoDisplay = (unsigned char)((p_stCurrentAnim == NULL)
+                || ((ulCurrentBits & 0x2000) && (hCharacter->lNumberOfElementsDyn > 0))
+                || ((ulCurrentBits & GAM_C_CustBitOutOfVisibility) && (ulCurrentBits & (GAM_C_CustBitUnseenFrozen | 0x1)))
+                || ((ulCurrentBits & GAM_C_CustBitNoAnimPlayerWhenTooFar) && fn_bStandardGameIsTooFar(M_GetMSHandle(hCharacter, StandardGame))));
+            if (h_Current3dData->h_CurrentCineActor != NULL)
+                bNoDisplay = FALSE;
+
+            if (!bNoDisplay || (ulCurrentBits & 0x800000))
+            {
+                bSkip = PLA_fn_bSkipCurrentFrame(hCharacter);
+                bSkip &= !h_Current3dData->bAnimMatrixChanged;
+                bSkip |= h_Current3dData->ucFlagEndState;
+                if (h_Current3dData->h_CurrentCineActor != NULL && h_Current3dData->h_CurrentCineActor->bPlayingAnim)
+                    CINE_CheckEndCineActor(h_Current3dData->h_CurrentCineActor);
+                bSkip &= !fn_bSubAnimRunning(hCharacter);
+                if (!bSkip && h_Current3dData->ucFlagEndState)
+                    h_Current3dData->xCurrentFrame = (unsigned short)(h_Current3dData->h_CurrentState->p_stAnim->uwNumberOfFrames - 1);
+                if (!bSkip)
+                    PLA_fn_bDoAnimPlayerForCharacter(hCharacter, bNoDisplay, FALSE);
+                else
+                    PLA_fn_vRefreshFrameNumber(hCharacter);
+            }
+            fn_vMakeCharacterReact(hCharacter);
+            if (M_GetMSHandle(hCharacter, StandardGame) == NULL)
+                return;
+        }
+    }
+    else
+        DEMO_fn_vGetACompleteCharacterPosition(hCharacter);
+
+    fn_vUpdateLight(hCharacter);
+
+    if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hCharacter))
+    {
+        fn_vSectInfoSetCurrentSector(M_GetMSHandle(hCharacter, SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo)));
+        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter, SectInfo)), hCharacter);
+    }
+    else if (!((hCharacter->ulFlags & HIE_C_Flag_ulSuperimposed)
+        || (CAM_fn_bSuperObjectIsACamera(hCharacter) && g_stEngineStructure.cCameraMode == C_CamModeLook
+            && (M_GetMSHandle(hCharacter, Cineinfo)->hWork->uwDNMFlags & DNM_CAM_C_NoObstacle))))
+    {
+        h_Dynam = M_GetMSHandle(hCharacter, Dynam);
+        if (h_Dynam != NULL)
+        {
+            p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+            if (p_stDynamic != NULL)
+            {
+                if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic) && DNM_M_bDynamicsIsCollide(p_stDynamic))
+                    bSectorChange = (unsigned char)(p_stDynamic->m_tdstDynamicsAdvancedBlock.m_cCollideCounter == 0);
+                else
+                    bSectorChange = TRUE;
+            }
+        }
+        if (!fn_bIsTransitionInProgress() && bSectorChange)
+            GAM_fn_vSectInfoTestChangeSectorForCharacter(hCharacter);
+    }
+}
+
 void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HIE_tdstSuperObject_* hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation)
 {
     struct tdstStandardGame_* hStdGame;
@@ -222,6 +309,44 @@ void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HI
         }
     }
     HIE_fn_bPopMatrix();
+}
+
+void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO)
+{
+	MS_tdxHandleToStandardGame hStdGame;
+	struct tdstNodeMainCharacter_* hMCN;
+	struct HIE_tdstSuperObject_ *hMainActor;
+	struct MTH3D_tdstVector_ stDiff;
+
+	hStdGame = M_GetMSHandle(_hSO, StandardGame);
+	if (hStdGame != NULL)
+	{
+		fn_vStandardGameSetTooFar(hStdGame, TRUE);
+		hMCN = MC_fn_hGetFirstMainCharNode();
+		while (hMCN != NULL)
+		{
+			hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+			if (fn_bf1StandardGameGetIsDesactivateAtAll(M_GetMSHandle(hMainActor, StandardGame)))
+			{
+				hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+				continue;
+			}
+			{
+				if (_hSO == hMainActor)
+				{
+					fn_vStandardGameSetTooFar(hStdGame, FALSE);
+					return;
+				}
+				MTH3D_M_vSubVector(&stDiff, POS_fn_p_stGetTranslationVector(_hSO->hGlobalMatrix), POS_fn_p_stGetTranslationVector(hMainActor->hGlobalMatrix));
+				if (MTH_M_xAbs(stDiff.xX) + MTH_M_xAbs(stDiff.xY) + MTH_M_xAbs(stDiff.xZ) < (float)hStdGame->ucTooFarLimit)
+				{
+					fn_vStandardGameSetTooFar(hStdGame, FALSE);
+					return;
+				}
+			}
+			hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+		}
+	}
 }
 
 void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj)
@@ -308,6 +433,115 @@ void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBoo
         fn_vTreatCameraHierarchy(hChild, bTmp);
     }
     HIE_fn_bPopMatrix();
+}
+
+void fn_vEngine(void)
+{
+    unsigned char bSectorChange = TRUE;
+    float xScale;
+    struct tdstCineinfo_ *hCineInfo;
+    struct HIE_tdstSuperObject_ *hSprObjCamera;
+    struct HIE_tdstSuperObject_ *hMainChar;
+    struct DNM_stDynamics *p_stDynamic;
+    struct tdstDynam_ *h_Dynam;
+
+    GAM_fn_vInitTableOfMovedOnes();
+    SND_fn_vSynchroSound();
+    if (!fn_bIsEngineInPause())
+    {
+        HIE_fn_vInvalidateAllGlobalMatrices();
+        if (MC_fn_hGetNewMainCharacter(MC_fn_hGetFirstMainCharNode()) != NULL)
+        {
+            MC_fn_vSetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode(), MC_fn_hGetNewMainCharacter(MC_fn_hGetFirstMainCharNode()));
+            MC_fn_vSetNewMainCharacter(MC_fn_hGetFirstMainCharNode(), NULL);
+        }
+        GAM_fn_vUpdateDynamicHierarchy_New();
+        if (g_DEMO_KeybTest != 2)
+        {
+            if (!fn_bIsTransitionInProgress())
+                fn_vKillAllAlwaysInNonActiveSectors();
+        }
+        else
+            fn_vClearUnusedAlwaysInDemoMode();
+        HIE_fn_vInitMatrixStack();
+        if (g_DEMO_KeybTest == 2)
+        {
+            if (!DEMO_fn_bUpdateDynamicHierarchy())
+                return;
+        }
+        else
+        {
+            hSprObjCamera = CAM_fn_hGetActiveCamera(0);
+            hMainChar = CAM_fn_hCineInfoGetSuperObjectTargeted(M_GetMSHandle(hSprObjCamera, Cineinfo)->hCurrent);
+            fn_vTreatDynamicHierarchyOfPlatForms(gp_stDynamicWorld);
+            fn_vTreatDynamicHierarchy(gp_stDynamicWorld, hMainChar, (struct MTH3D_tdstVector_ *)&hMainChar->hGlobalMatrix->stTransformMatrix.stCol_3);
+            if (hSprObjCamera != NULL)
+            {
+                if (fn_hGetFixedCamera() != NULL)
+                {
+                    struct MAT_tdstTransformation_ stTransform = { MAT_eTransform_Rotation, { { -1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, -1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } }, { 1.0f, 1.0f, 1.0f, 0.0f } };
+
+                    hCineInfo = M_GetMSHandle(hSprObjCamera, Cineinfo);
+                    if (g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX < 0.0f)
+                    {
+                        xScale = -g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
+                        hCineInfo->hCurrent->xFocal = xScale;
+                        hCineInfo->hWork->xFocal = hCineInfo->hCurrent->xFocal;
+                        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX = 1.0f;
+                    }
+                    MAT_fn_vCompose(hSprObjCamera->hGlobalMatrix, &g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix, &stTransform);
+                    if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(hSprObjCamera))
+                    {
+                        fn_vSectInfoSetCurrentSector(M_GetMSHandle(hSprObjCamera, SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo)));
+                        fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSprObjCamera, SectInfo)), hSprObjCamera);
+                    }
+                    else if (!((hSprObjCamera->ulFlags & HIE_C_Flag_ulSuperimposed)
+                        || (CAM_fn_bSuperObjectIsACamera(hSprObjCamera) && g_stEngineStructure.cCameraMode == C_CamModeLook
+                            && (M_GetMSHandle(hSprObjCamera, Cineinfo)->hWork->uwDNMFlags & DNM_CAM_C_NoObstacle))))
+                    {
+                        h_Dynam = M_GetMSHandle(hSprObjCamera, Dynam);
+                        if (h_Dynam != NULL)
+                        {
+                            p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+                            if (p_stDynamic != NULL)
+                            {
+                                if (DNM_M_bDynamicsIsAdvancedSize(p_stDynamic) && DNM_M_bDynamicsIsCollide(p_stDynamic))
+                                    bSectorChange = (unsigned char)(DNM_M_cDynamicsGetCollideCounter(p_stDynamic) == 0);
+                                else
+                                    bSectorChange = TRUE;
+                            }
+                        }
+                        if (!fn_bIsTransitionInProgress() && bSectorChange)
+                            GAM_fn_vSectInfoTestChangeSectorForCharacter(hSprObjCamera);
+                    }
+                }
+            }
+        }
+        if (fn_hGetFixedCamera() == NULL)
+            CAM_fn_vCameraManagement();
+        GLI_vRefreshAllCyclingTextures((float)g_stEngineStructure.stEngineTimer.ulDeltaTimerCount);
+    }
+    else
+    {
+        hSprObjCamera = CAM_fn_hGetActiveCamera(0);
+        if (hSprObjCamera != NULL)
+        {
+            if (fn_hGetFixedCamera() != NULL)
+            {
+                struct MAT_tdstTransformation_ stTransform = { MAT_eTransform_Rotation, { { -1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, -1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } }, { 1.0f, 1.0f, 1.0f, 0.0f } };
+
+                hCineInfo = M_GetMSHandle(hSprObjCamera, Cineinfo);
+                if (g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX < 0.0f)
+                {
+                    xScale = -g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
+                    hCineInfo->hCurrent->xFocal = xScale;
+                    hCineInfo->hWork->xFocal = hCineInfo->hCurrent->xFocal;
+                    g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX = 1.0f;
+                }
+                MAT_fn_vCompose(hSprObjCamera->hGlobalMatrix, &g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix, &stTransform);
+            }
+        }
+    }
 }
 
 void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject)

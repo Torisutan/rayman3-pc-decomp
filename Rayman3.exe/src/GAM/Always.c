@@ -23,6 +23,13 @@
 
 static int g_swAlwaysNumber;
 
+struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix);
+
+static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
+{
+	_hSO->ulFlags = _ulFlags;
+}
+
 static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
 {
 	return _hTab+_lIndex;
@@ -56,6 +63,7 @@ void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
     }
 }
 
+
 static __inline unsigned char fn_bStandardGameIsAlways(struct tdstStandardGame_* h_StdGame)
 {
     return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_Always ? 1 : 0);
@@ -86,6 +94,161 @@ struct HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, st
 {
     g_swAlwaysNumber = wAlwaysNumber;
     return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
+}
+
+struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix)
+{
+    struct HIE_tdstSuperObject_* h_stSuperObject;
+    struct HIE_tdstSuperObject_* h_SOSector;
+    unsigned int InstNb;
+    unsigned int MsNb;
+    struct tdstAlwaysModelList_* h_AlwaysModelChild;
+    struct tdstEngineObject_* p_stEngineObject;
+    int bChangeGeometric = TRUE;
+    unsigned int BetterInstNb;
+    struct HIE_tdstSuperObject_* h_stBetterSuperObject;
+    struct tdstEngineObject_* p_stBetterEngineObject;
+    struct tdst3dData_* h_3dData;
+    struct tdstAnim3d_* p_stCurrentAnim;
+    struct MTH3D_tdstVector_* p_stPosition;
+
+    LST2_M_DynamicForEachElementOf(&g_stAlways.ALW_h_LstAlwaysModel, h_AlwaysModelChild, InstNb)
+    {
+        if (h_AlwaysModelChild->otObjectModelType == otObjectModelType)
+        {
+            if (g_swAlwaysNumber < 0)
+            {
+                h_stSuperObject = g_stAlways.d_stAlwaysSuperObject;
+                for (MsNb = 0; (MsNb < g_stAlways.ulMaxNumberOfAlways) && (g_stAlways.d_hAlwaysGenerator[MsNb] != NULL || HIE_M_hNextChild(h_stSuperObject) != NULL); MsNb++, h_stSuperObject++)
+                {
+                }
+                if (MsNb >= g_stAlways.ulMaxNumberOfAlways)
+                    return NULL;
+
+                if (h_AlwaysModelChild->p_stAlwaysObject->h_3dData != NULL)
+                {
+                    for (BetterInstNb = 0, h_stBetterSuperObject = g_stAlways.d_stAlwaysSuperObject; BetterInstNb < g_stAlways.ulMaxNumberOfAlways; BetterInstNb++, h_stBetterSuperObject++)
+                    {
+                        if ((g_stAlways.d_hAlwaysGenerator[BetterInstNb] != NULL) || (HIE_M_hNextChild(h_stBetterSuperObject) != NULL))
+                            continue;
+                        p_stBetterEngineObject = h_stBetterSuperObject->hLinkedObject.p_stCharacter;
+                        if ((p_stBetterEngineObject == NULL) || (p_stBetterEngineObject->h_3dData == NULL))
+                            continue;
+                        if (p_stBetterEngineObject->h_3dData->h_Family != h_AlwaysModelChild->p_stAlwaysObject->h_3dData->h_Family)
+                            continue;
+                        MsNb = BetterInstNb;
+                        h_stSuperObject = h_stBetterSuperObject;
+                        bChangeGeometric = FALSE;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                MsNb = g_swAlwaysNumber;
+                g_swAlwaysNumber = -1;
+                h_stSuperObject = &g_stAlways.d_stAlwaysSuperObject[MsNb];
+            }
+
+            g_stAlways.d_hAlwaysGenerator[MsNb] = _hGenerator;
+
+            p_stEngineObject = (struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(h_stSuperObject);
+            if (bChangeGeometric && (p_stEngineObject != NULL))
+            {
+                if (p_stEngineObject->h_3dData != NULL)
+                {
+                    PLA_fn_vDesInitAllChildOfCharacter(h_stSuperObject, p_stEngineObject);
+                    fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
+                    PLA_fn_vCleanMorphTargets(p_stEngineObject);
+                }
+                memset(p_stEngineObject, 0, sizeof(struct tdstEngineObject_));
+            }
+
+            HIE_fn_SO_vSetFlags(h_stSuperObject, 0);
+            HIE_fn_vSetSuperObjectDrawMask(h_stSuperObject, GLI_C_lAllIsEnable);
+            if (h_stSuperObject != NULL)
+            {
+                h_3dData = M_GetMSHandle(h_stSuperObject, 3dData);
+                if ((h_3dData != NULL) && (h_3dData->d_ucEventActivation != NULL))
+                {
+                    HMU_fn_vFree((void**)&h_3dData->d_ucEventActivation, 1);
+                    h_3dData->d_ucEventActivation = NULL;
+                }
+            }
+
+            M_ForAllMiniStructureExceptNULL(h_AlwaysModelChild->p_stAlwaysObject, InstNb)
+            {
+                if (M_VoidMiniStructurePointer(&g_stAlways.d_stAlwaysEngineObjectInit[MsNb], InstNb) == NULL)
+                    g_a_stStructureHandleFunction[InstNb].p_fn_vAllocFunction(&g_stAlways.d_stAlwaysEngineObjectInit[MsNb]);
+
+                M_CopyMSPointer(p_stEngineObject, &(g_stAlways.d_stAlwaysEngineObjectInit[MsNb]), InstNb);
+                g_a_stStructureHandleFunction[InstNb].p_fn_vCopyCloneMSFunction(p_stEngineObject, h_AlwaysModelChild->p_stAlwaysObject);
+            }
+
+            M_ObjectSetPersonalType(p_stEngineObject, C_AlwaysObjectType + MsNb);
+            M_SetSuperObject(p_stEngineObject, h_stSuperObject);
+
+            if (p_stEngineObject->h_3dData != NULL)
+                fn_v3dDataSetMatrix(p_stEngineObject->h_3dData, p_stMatrix);
+
+            MAT_fn_vCompose(HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject), HIE_fn_hGetSuperObjectGlobalMatrix(p_stFatherSuperObject), HIE_fn_hGetSuperObjectMatrix(h_stSuperObject));
+            HIE_fn_vValidateGlobalMatrix(h_stSuperObject);
+
+            p_stPosition = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject));
+            h_SOSector = GAM_fn_hGetCurrentSector(_hGenerator);
+            if (!SECT_fn_bIsInBorderBox(p_stPosition, (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(h_SOSector)))
+                h_SOSector = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, p_stPosition);
+            if (h_SOSector == NULL)
+            {
+                g_stAlways.d_hAlwaysGenerator[MsNb] = NULL;
+                return NULL;
+            }
+            fn_vSectInfoSetCurrentSector(p_stEngineObject->h_SectInfo, h_SOSector);
+
+            M_ForAllMiniStructureExceptNULL(p_stEngineObject, InstNb)
+            {
+                g_a_stStructureHandleFunction[InstNb].p_fn_vInitFunction(p_stEngineObject, OTI_AlwaysCreated);
+            }
+
+            if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(h_stSuperObject, StandardGame)))
+            {
+                HIE_fn_vSuperObjectAddHead(p_stFatherSuperObject, h_stSuperObject);
+            }
+            else
+            {
+                HIE_fn_vSuperObjectAddTail(p_stFatherSuperObject, h_stSuperObject);
+            }
+
+            fn_vStandardGameSetIsActivable(p_stEngineObject->h_StandardGame, 1);
+
+            h_stSuperObject->hVisualBoundingVolume = fn_vGetBoundingVolumeOfFamily(fn_h3dDataGetFamily(p_stEngineObject->h_3dData));
+            h_stSuperObject->hCollideBoundingVolume = fn_vGetBoundingVolumeOfFamily(fn_h3dDataGetFamily(p_stEngineObject->h_3dData));
+
+            M_ActivateObject(p_stEngineObject);
+            fn_v3dDataSetStartTime(p_stEngineObject->h_3dData, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+            fn_v3dDataSetTimePreviousFrame(p_stEngineObject->h_3dData, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+
+            if (fn_p_st3dDataGetCurrentFrame(p_stEngineObject->h_3dData)->p_stArrayOfElts3d == NULL)
+            {
+                if (fn_h3dDataGetCurrentState(p_stEngineObject->h_3dData))
+                {
+                    p_stCurrentAnim = fn_p_stGetAnimInState(fn_h3dDataGetCurrentState(p_stEngineObject->h_3dData));
+                    if (p_stCurrentAnim)
+                    {
+                        fn_vAllocArrayOfElts3d(p_stEngineObject->h_3dData, p_stCurrentAnim->ucMaxNumberOfElements);
+                        fn_p_st3dDataGetCurrentFrame(p_stEngineObject->h_3dData)->p_stAnim = NULL;
+                    }
+                }
+                fn_p_st3dDataGetCurrentFrame(p_stEngineObject->h_3dData)->p_stAnim = NULL;
+            }
+
+            return h_stSuperObject;
+        }
+    }
+
+    M_GameWarningError(E_uwGameAllocateAlwaysUnknownModel);
+    Erm_M_ClearLastError(C_ucErmDefaultChannel);
+    return NULL;
 }
 
 void fn_vKillAlwaysByPersonalType(int otPersonalType)

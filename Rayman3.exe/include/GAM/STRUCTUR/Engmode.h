@@ -122,6 +122,7 @@ enum tdeEngineMode_
  EM_ModePlaying,
  NbTotalEngineMode
 };
+#define C_CamModeLook	1
 #define C_NumberOfCounter 16
 #define M_ulGetUsefulDeltaTimeInMilliSeconds(stTimer) ((stTimer).ulUsefulDeltaTime)
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)

@@ -30,6 +30,22 @@
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
+static __inline
+void POS_fn_vSetTranslationVectorInlined( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
+	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
+{
+	struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
 __inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
 {
     float _xResult;
@@ -335,6 +351,62 @@ struct tdstNodeInterpret_* fn_p_stReinitGraphProcedure(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stSetScrollSpeed(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	struct tdstGetSetParam_ stParam;
+	ACP_tdxHandleOfMaterial hMaterial;
+
+	M_EvalNextParameter(&stParam);
+	hMaterial = (ACP_tdxHandleOfMaterial)M_GetSetParam_lValue(&stParam);
+	if (eProcedureId == eProc_FixeVitesseTexture)
+	{
+		MTH_tdxReal xU, xV;
+
+		M_EvalNextParameter(&stParam);
+		xU = M_GetSetParam_xValue(&stParam);
+		xU = MTH_M_xMul(xU, 0.01f);
+		M_EvalNextParameter(&stParam);
+		xV = M_GetSetParam_xValue(&stParam);
+		xV = MTH_M_xMul(xV, 0.01f);
+		GLI_xSetMaterialTextureScrollingCoef(hMaterial, 0, 1, xU, xV);
+		return p_stTree;
+	}
+	else if (eProcedureId == eProc_ScrollingOnOff)
+	{
+		unsigned char bOn;
+
+		M_EvalNextParameter(&stParam);
+		bOn = M_GetSetParam_ucValue(&stParam);
+		GLI_xSetMaterialTextureScrollingOnOff(hMaterial, bOn);
+		return p_stTree;
+	}
+	else if (eProcedureId == eProc_FixeDecalageTexture)
+	{
+		MTH_tdxReal xU, xV;
+
+		M_EvalNextParameter(&stParam);
+		xU = M_GetSetParam_xValue(&stParam);
+		xU = MTH_M_xMul(xU, 0.01f);
+		M_EvalNextParameter(&stParam);
+		xV = M_GetSetParam_xValue(&stParam);
+		xV = MTH_M_xMul(xV, 0.01f);
+		GLI_xSetMaterialTextureDecalage(hMaterial, 0, 2, xU, xV);
+		return p_stTree;
+	}
+	else if (eProcedureId == eProc_ScrollingPause)
+	{
+		unsigned char bOn;
+
+		M_EvalNextParameter(&stParam);
+		bOn = M_GetSetParam_ucValue(&stParam);
+		GLI_xSetMaterialTextureScrollingOnOff(hMaterial, bOn ? 3 : 1);
+		return p_stTree;
+	}
+	M_AIFatalError(E_uwAIFatalNotValidFunction);
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stRLIProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
@@ -378,6 +450,143 @@ struct tdstNodeInterpret_* fn_p_stRLIProcedure(struct HIE_tdstSuperObject_* p_Su
     }
     fn_vMSLightSetRLIParameter(hMSLight, lNbRLI, lIndex1, lIndex2, lPercent);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	struct tdstGetSetParam_ stParam;
+	unsigned char DestinationViewport = 0xff;
+	unsigned char ViewportIndex = 4;
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+	switch (eProcedureId)
+	{
+	case eProc_ReleaseSuperimposed:
+		HIE_fn_SO_vClearSuperimposedFlag(hNewSuperObjPerso);
+		fn_vSectInfoSetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo)));
+		fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo)), hNewSuperObjPerso);
+		return p_stTree;
+
+	case eProc_MJ_SetSuperimposed:
+		M_EvalNextParameter(&stParam);
+		DestinationViewport = M_GetSetParam_ucValue(&stParam);
+		if (DestinationViewport == 0)
+		{
+			DestinationViewport = 0xff;
+			ViewportIndex = 4;
+		}
+		else
+		{
+			DestinationViewport--;
+			if (DestinationViewport >= 4)
+				DestinationViewport = 0;
+			ViewportIndex = DestinationViewport;
+		}
+	case eProc_SetSuperimposed:
+		{
+			struct MAT_tdstTransformation_ *hPersoGlobalMatrix;
+			int lX, lY, lZ;
+			float xX, xY, xZ;
+			struct MTH3D_tdstVector_ stVertex;
+			struct tdstDynam_ *h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+
+			HIE_fn_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
+			p_SuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
+			hNewSuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
+			M_EvalNextParameter(&stParam);
+			lX = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lY = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lZ = M_GetSetParam_lValue(&stParam);
+			xX = (float)lX / 1000.0f;
+			xY = (float)lY / 1000.0f;
+			xZ = (float)lZ / 1000.0f;
+			GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, xZ);
+			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			if (h_Dynam)
+			{
+				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+
+				if (p_stDynamics)
+					MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);
+			}
+			HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+		}
+		return p_stTree;
+
+	case eProc_SetSuperimposed2:
+		{
+			struct MAT_tdstTransformation_ *hPersoGlobalMatrix;
+			struct MTH3D_tdstVector_ stVertex;
+			struct tdstDynam_ *h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+
+			HIE_fn_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
+			M_EvalNextParameter(&stParam);
+			stVertex.xX = M_GetSetParam_xValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			stVertex.xY = M_GetSetParam_xValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			stVertex.xZ = M_GetSetParam_xValue(&stParam);
+			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			if (h_Dynam)
+			{
+				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+
+				if (p_stDynamics)
+					MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);
+			}
+			HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+		}
+		return p_stTree;
+
+	case eProc_SwitchSuperimposedTab:
+		M_EvalNextParameter(&stParam);
+		HIE_fn_SO_SwitchSuperImposedTab(M_GetSetParam_lValue(&stParam));
+		return p_stTree;
+
+	case eProc_SetSuperimposedClipping:
+		{
+			int lTop, lLeft, lBottom, lRight;
+			float fSize, fPos, fRate;
+
+			M_EvalNextParameter(&stParam);
+			lTop = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lLeft = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lBottom = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lRight = M_GetSetParam_lValue(&stParam);
+			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight;
+			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix;
+			fRate = (float)lTop / 1000.0f;
+			lTop = (int)(fRate * fSize + fPos);
+			fRate = (float)lBottom / 1000.0f;
+			lBottom = (int)(fRate * fSize + fPos);
+			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth;
+			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix;
+			fRate = (float)lLeft / 1000.0f;
+			lLeft = (int)(fRate * fSize + fPos);
+			fRate = (float)lRight / 1000.0f;
+			lRight = (int)(fRate * fSize + fPos);
+			HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lTop, lLeft, lBottom, lRight);
+		}
+		return p_stTree;
+
+	case eProc_ResetSuperimposedClipping:
+		HIE_fn_SO_UnsetSuperImposedClipping(hNewSuperObjPerso);
+		return p_stTree;
+	}
+	M_AIFatalError(E_uwAIFatalNotValidFunction);
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSetRadiusWP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -875,6 +1084,181 @@ struct tdstNodeInterpret_* fn_p_stSaveSinusEffectContext(struct HIE_tdstSuperObj
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MTH3D_tdstVector_* _p_stTranslation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays)
+{
+    int TreatedObjects[1020];
+    int NbOfTreatedObjects;
+    struct tdstArray_* p_stArray;
+    unsigned char ucVarId;
+    unsigned int ulMyVarSize;
+    unsigned int ul;
+    unsigned char uc;
+    enum tdeDsgVarTypeId_ eDsgVarTypeId;
+    struct HIE_tdstSuperObject_* hLinkedSpo;
+    struct WP_tdstGraph_* hGraph;
+    int ulNumberOfWP;
+    int nb;
+    int TypeOfWP;
+    struct WP_tdstWayPoint_* hWP;
+    struct HIE_tdstSuperObject_* hPerso;
+
+    NbOfTreatedObjects = 0;
+    TreatedObjects[NbOfTreatedObjects] = (int)_hSpo;
+    NbOfTreatedObjects++;
+    for (uc = 0; uc < _ucNbArrays; uc++)
+    {
+        ucVarId = M_ucVarIdInterpret(p_stTree);
+        p_stTree++;
+        p_stArray = (struct tdstArray_*)M_GetDsgVarAddr(AI_M_stGetMindOfSuperObj(p_SuperObjPerso), ucVarId);
+        ulMyVarSize = M_ARRAY_SIZE(p_stArray);
+        eDsgVarTypeId = M_ARRAY_TYPE(p_stArray);
+        for (ul = 0; ul < ulMyVarSize; ul++)
+        {
+            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stParam) == 1)
+            {
+                switch (eDsgVarTypeId)
+                {
+                case eDsgVarType_SuperObject:
+                    hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
+                    if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hLinkedSpo;
+                        NbOfTreatedObjects++;
+                        fn_v_TranslateOneSpoImmediateTeleportation(hLinkedSpo, _p_stTranslation);
+                    }
+                    break;
+                case eDsgVarType_WayPoint:
+                    hWP = M_GetSetParam_WayPointValue(p_stParam);
+                    if ((hWP != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hWP;
+                        NbOfTreatedObjects++;
+                        fn_v_TranslateOneWaypointImmediateTeleportation(hWP, _p_stTranslation);
+                    }
+                    break;
+                case eDsgVarType_Graph:
+                    hGraph = M_GetSetParam_GraphValue(p_stParam);
+                    if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hGraph;
+                        NbOfTreatedObjects++;
+                        ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+                        for (nb = 0; nb < ulNumberOfWP; nb++)
+                        {
+                            hWP = WPG_fn_hGetWaypointOfGraph(hGraph, nb, &TypeOfWP);
+                            if (hWP != NULL)
+                                fn_v_TranslateOneWaypointImmediateTeleportation(hWP, _p_stTranslation);
+                        }
+                    }
+                    break;
+                case eDsgVarType_Perso:
+                    hPerso = fn_h_StandardGameGetSuperObject((M_GetSetParam_p_stEngineObjValue(p_stParam))->h_StandardGame);
+                    if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hPerso;
+                        NbOfTreatedObjects++;
+                        fn_v_TranslateOneCharacterImmediateTeleportation(hPerso, _p_stTranslation);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MAT_tdstTransformation_* p_stLocalSPORotation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays)
+{
+    int TreatedObjects[1020];
+    int NbOfTreatedObjects;
+    struct tdstArray_* p_stArray;
+    unsigned char ucVarId;
+    unsigned int ulMyVarSize;
+    unsigned int ul;
+    unsigned char uc;
+    enum tdeDsgVarTypeId_ eDsgVarTypeId;
+    struct MAT_tdstTransformation_ Transformation;
+    struct HIE_tdstSuperObject_* hLinkedSpo;
+    struct WP_tdstGraph_* hGraph;
+    int ulNumberOfWP;
+    int nb;
+    int TypeOfWP;
+    struct WP_tdstWayPoint_* hWP;
+    struct HIE_tdstSuperObject_* hPerso;
+
+    {
+        struct MAT_tdstTransformation_* hGlobal = HIE_fn_hGetSuperObjectGlobalMatrix(_hSpo);
+        MAT_fn_vNormalize(hGlobal);
+        MAT_fn_vInvert(&Transformation, hGlobal);
+        MAT_fn_vCompose(&Transformation, p_stLocalSPORotation, &Transformation);
+        MAT_fn_vCompose(&Transformation, hGlobal, &Transformation);
+        MAT_fn_vNormalize(&Transformation);
+    }
+    NbOfTreatedObjects = 0;
+    TreatedObjects[NbOfTreatedObjects] = (int)_hSpo;
+    NbOfTreatedObjects++;
+    for (uc = 0; uc < _ucNbArrays; uc++)
+    {
+        ucVarId = M_ucVarIdInterpret(p_stTree);
+        p_stTree++;
+        p_stArray = (struct tdstArray_*)M_GetDsgVarAddr(AI_M_stGetMindOfSuperObj(p_SuperObjPerso), ucVarId);
+        ulMyVarSize = M_ARRAY_SIZE(p_stArray);
+        eDsgVarTypeId = M_ARRAY_TYPE(p_stArray);
+        for (ul = 0; ul < ulMyVarSize; ul++)
+        {
+            if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stParam) == 1)
+            {
+                switch (eDsgVarTypeId)
+                {
+                case eDsgVarType_SuperObject:
+                    hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
+                    if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hLinkedSpo;
+                        NbOfTreatedObjects++;
+                        fn_v_RotateOneSpoLinkedToOneSPO(hLinkedSpo, &Transformation);
+                    }
+                    break;
+                case eDsgVarType_WayPoint:
+                    hWP = M_GetSetParam_WayPointValue(p_stParam);
+                    if ((hWP != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hWP;
+                        NbOfTreatedObjects++;
+                        fn_v_RotateOneWayPointLinkedToOneSPO(hWP, &Transformation);
+                    }
+                    break;
+                case eDsgVarType_Graph:
+                    hGraph = M_GetSetParam_GraphValue(p_stParam);
+                    if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hGraph;
+                        NbOfTreatedObjects++;
+                        ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+                        for (nb = 0; nb < ulNumberOfWP; nb++)
+                        {
+                            hWP = WPG_fn_hGetWaypointOfGraph(hGraph, nb, &TypeOfWP);
+                            if (hWP != NULL)
+                                fn_v_RotateOneWayPointLinkedToOneSPO(hWP, &Transformation);
+                        }
+                    }
+                    break;
+                case eDsgVarType_Perso:
+                    hPerso = fn_h_StandardGameGetSuperObject((M_GetSetParam_p_stEngineObjValue(p_stParam))->h_StandardGame);
+                    if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+                    {
+                        TreatedObjects[NbOfTreatedObjects] = (int)hPerso;
+                        NbOfTreatedObjects++;
+                        fn_v_RotateOneCharacterLinkedToOneSPO(hPerso, &Transformation);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    return p_stTree;
+}
+
 void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, struct MAT_tdstTransformation_* hRotationMatrix)
 {
     float xCos;
@@ -976,6 +1360,43 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_t
     }
 }
 
+void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_ *_hSOL, struct MTH3D_tdstVector_ *_p_stCoordinatesAfter, enum tdeProcedureId_ _eProcId)
+{
+	struct MTH3D_tdstVector_ stRealTranslation;
+	struct MTH3D_tdstVector_ stPosition;
+
+	POS_fn_vGetTranslationVector(_hSOL->h_SPORef->hGlobalMatrix, &stPosition);
+	switch (_eProcId)
+	{
+	case eProc_SetSOLFromWorldOrigin_SPOParam:
+	case eProc_SetSOLFromWorldOrigin_SOLParam:
+		MTH3D_M_vSubVector(&stRealTranslation, _p_stCoordinatesAfter, &stPosition);
+		break;
+	case eProc_SetSOLFromInit_SPOParam:
+	case eProc_SetSOLFromInit_SOLParam:
+		POS_fn_vGetTranslationVector(&_hSOL->POS_SPO_Init, &stRealTranslation);
+		MTH3D_M_vAddVector(&stRealTranslation, &stRealTranslation, _p_stCoordinatesAfter);
+		MTH3D_M_vSubVector(&stRealTranslation, &stRealTranslation, &stPosition);
+		break;
+	case eProc_SetSOLFromHere_SPOParam:
+	case eProc_SetSOLFromHere_SOLParam:
+		MTH3D_M_vCopyVector(&stRealTranslation, _p_stCoordinatesAfter);
+		break;
+	case eProc_SetSOLToInit_SPOParam:
+	case eProc_SetSOLToInit_SOLParam:
+		POS_fn_vGetTranslationVector(&_hSOL->POS_SPO_Init, &stRealTranslation);
+		MTH3D_M_vSubVector(&stRealTranslation, &stRealTranslation, &stPosition);
+		break;
+	case eProc_ReinitSOL_SPOParam:
+	case eProc_ReinitSOL_SOLParam:
+		fn_vReinitSOL(_hSOL);
+		return;
+	default:
+		return;
+	}
+	fn_v_TranslateSOL(_hSOL, &stRealTranslation);
+}
+
 struct tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SPOParam(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcId;
@@ -1010,6 +1431,75 @@ struct tdstNodeInterpret_* fn_p_stSetSOLCoordinates_SOLParam(struct HIE_tdstSupe
         return p_stTree;
     fn_v_TranslateSOL_FromWhere(hSOL, p_stCoordinatesAfter, eProcId);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stSOLEdit(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	struct tdstGetSetParam_ stParam;
+	struct tdstSuperObjectLinks_ *hSOL;
+	struct MAT_tdstTransformation_ stMatrixInit;
+	unsigned int ulRef;
+	struct HIE_tdstSuperObject_ *hPerso;
+	void *p_vObject;
+
+	M_EvalNextParameter(&stParam);
+	hSOL = (struct tdstSuperObjectLinks_ *)M_GetSetParam_lValue(&stParam);
+	switch (eProcedureId)
+	{
+	case eProc_SOLAddCharacter:
+		{
+			M_EvalNextParameter(&stParam);
+			hPerso = fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stParam)->h_StandardGame);
+			stMatrixInit = *hPerso->hLocalMatrix;
+			GAM_fn_vAddObjetToSOLinks(hSOL, hPerso->hLinkedObject.p_stCharacter, eSOL_Character, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOLAddWaypoint:
+		{
+			struct WP_tdstWayPoint_ *hWP;
+			struct MTH3D_tdstVector_ stVertex;
+
+			M_EvalNextParameter(&stParam);
+			hWP = M_GetSetParam_WayPointValue(&stParam);
+			MTH3D_M_vCopyVector(&stVertex, &hWP->m_stVertex);
+			MAT_fn_vSetIdentity(&stMatrixInit);
+			POS_fn_vSetTranslationVectorInlined(&stMatrixInit, &stVertex);
+			GAM_fn_vAddObjetToSOLinks(hSOL, hWP, eSOL_Waypoint, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOLAddObject:
+		{
+			struct HIE_tdstSuperObject_ *hSpo;
+
+			M_EvalNextParameter(&stParam);
+			hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+			stMatrixInit = *hSpo->hLocalMatrix;
+			GAM_fn_vAddObjetToSOLinks(hSOL, hSpo, eSOL_SPO, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOLDeleteCharacter:
+		M_EvalNextParameter(&stParam);
+		hPerso = fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stParam)->h_StandardGame);
+		p_vObject = hPerso->hLinkedObject.p_stCharacter;
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, p_vObject);
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
+	case eProc_SOLDeleteWaypoint:
+		M_EvalNextParameter(&stParam);
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, (void *)M_GetSetParam_lValue(&stParam));
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
+	case eProc_SOLDeleteObject:
+		M_EvalNextParameter(&stParam);
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, M_GetSetParam_SuperObjectValue(&stParam));
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
+	}
+	return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSetCharacterMaskedForResearch(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

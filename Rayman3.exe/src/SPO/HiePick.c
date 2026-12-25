@@ -16,8 +16,6 @@
 float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
-__inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_* hSuperObj);
-
 #define MTH3D_M_vNormalizeVector(p_stVector) \
     { \
         float xNorm = MTH3D_M_xNorm3((p_stVector)->xX, (p_stVector)->xY, (p_stVector)->xZ); \
@@ -26,11 +24,6 @@ __inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(stru
     }
 
 short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, short* p_xNbPickInfo);
-
-__inline struct MAT_tdstTransformation_* HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_* hSuperObj)
-{
-    return hSuperObj->hGlobalMatrix;
-}
 
 struct MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
 {

@@ -45,11 +45,6 @@ void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, str
 	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
 }
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
-}
-
 __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {
     float xRet;

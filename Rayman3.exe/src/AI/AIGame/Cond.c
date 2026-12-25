@@ -798,6 +798,63 @@ struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* _p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    struct MAT_tdstTransformation_ stGlobalMatrix;
+    struct MTH3D_tdstVector_ stPosition;
+    struct MTH3D_tdstVector_ stSighting;
+    unsigned char ucEventIndex;
+    unsigned char ucVarId;
+    unsigned char ucVarId2;
+    enum tdeCondId_ eCondId;
+
+    ucVarId = 0;
+    ucVarId2 = 0;
+    eCondId = M_eCondIdInterpret(p_stTree-1);
+
+    switch (eCondId) {
+    case eCond_UserEvent_IsSet:
+    case eCond_UserEvent_IsSet2:
+    case eCond_UserEvent_IsSet3:
+        break;
+    default:
+        return p_stTree;
+    }
+
+    M_EvalNextParameter(&stParam);
+    ucEventIndex = M_GetSetParam_ucValue(&stParam);
+    if ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3)) {
+        ucVarId = M_ucVarIdInterpret(p_stTree);
+        p_stTree++;
+    }
+    if (eCondId == eCond_UserEvent_IsSet3) {
+        ucVarId2 = M_ucVarIdInterpret(p_stTree);
+        p_stTree++;
+    }
+    if (ucEventIndex <= 7) {
+        *_p_lValue = fn_b3dDataGetUserEventFlag(M_GetMSHandle(p_SuperObjPerso, 3dData), ucEventIndex, &stGlobalMatrix);
+        if ((*_p_lValue != 0) && ((eCondId == eCond_UserEvent_IsSet2) || (eCondId == eCond_UserEvent_IsSet3))) {
+            MAT_M_vGetTranslation(&stGlobalMatrix, &stPosition);
+            M_Full_GetSetParam_p_stVertex(&stParam, &stPosition);
+            if (fn_ucSetDsgVar(ucVarId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam) == C_INVALID_SET)
+                *_p_lValue = 0;
+        }
+        if ((*_p_lValue != 0) && (eCondId == eCond_UserEvent_IsSet3)) {
+            stSighting.xX = 0.0f;
+            stSighting.xY = -1.0f;
+            stSighting.xZ = 0.0f;
+            MAT_fn_vApplyOnVector(&stSighting, &stGlobalMatrix, &stSighting);
+            M_Full_GetSetParam_p_stVertex(&stParam, &stSighting);
+            if (fn_ucSetDsgVar(ucVarId2, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), &stParam) == C_INVALID_SET)
+                *_p_lValue = 0;
+        }
+    } else {
+        *_p_lValue = 0;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;

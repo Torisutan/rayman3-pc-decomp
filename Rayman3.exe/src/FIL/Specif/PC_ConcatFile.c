@@ -851,6 +851,21 @@ void FUN_0055d140(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
     }
 }
 
+struct FIL_tdstConcatFile_* FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
+{
+    struct FIL_tdstConcatFile_* hConcatFile;
+
+    hConcatFile = (struct FIL_tdstConcatFile_*)HMU_fn_p_vMalloc(sizeof(*hConcatFile), 1);
+    hConcatFile->ulNumberOfPath = ulNumberOfPath;
+    hConcatFile->ulNumberOfFile = ulNumberOfFiles;
+    if (ulNumberOfPath)
+        hConcatFile->d_szPathList = (char **)HMU_fn_p_vMalloc(ulNumberOfPath * sizeof(char *), 1);
+    else
+        hConcatFile->d_szPathList = NULL;
+    hConcatFile->d_stConcatFileElement = HMU_fn_p_vMalloc(ulNumberOfFiles * sizeof(*hConcatFile->d_stConcatFileElement), 1);
+    return hConcatFile;
+}
+
 void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile)
 {
     unsigned long i;
