@@ -24,18 +24,6 @@
 
 static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
 
-enum tdeObjectinitInit_
-{
-	OI_WhenPlayerGoOutOfActionZone = 0,
-	OI_Always,
-	OI_WhenPlayerIsDead,
-	OI_WhenMapJustLoaded,
-	OI_WhenSavedGameJustLoaded,
-	OI_NeverBackWhenTaken,
-	OI_NumberOfObjectInit,
-	OI_WhenGeneratorIsDesactivated
-};
-
 struct stListOfFamiliesToLoad_ {
     unsigned char a_ucId[16];
     unsigned int u32NbElements;

@@ -39,6 +39,7 @@ unsigned int fn_ulStdGameSizeOf(void);
 typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_Activable				0x02
 #define GAM_C_Active				0x04
+#define GAM_C_AllSecondPassDone		0x08
 #define GAM_C_CustBitActorHasShadow				0x00000100
 #define GAM_C_CustBitCameraHit					0x02000000
 #define GAM_C_CustBitNoAI						0x00010000
@@ -48,6 +49,7 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_CustBitNoMechanic					0x00008000
 #define GAM_C_CustBitOutOfVisibility			0x00000800
 #define GAM_C_CustBitProjectile					0x00000008
+#define GAM_C_CustBitRayman						0x80000000
 #define GAM_C_CustBitShadowOnMe					0x00000200
 #define GAM_C_CustBitUnfreezable				0x00100000
 #define GAM_C_CustBitUnseenFrozen				0x00001000
@@ -56,6 +58,10 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_SavedMiscFlags		(GAM_C_DesactivateAtAll|GAM_C_Activable|GAM_C_Active)
 #define GAM_C_TooFar				0x80
 #define GAM_C_UselessCulling		0x20
+
+INLINE
+unsigned char fn_bIsAllSecondPassDone(struct tdstStandardGame_* h_StdGame)
+    { return(unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AllSecondPassDone ? TRUE : FALSE); }
 
 INLINE
 unsigned char fn_bStandardGameIsTooFar(struct tdstStandardGame_* h_StdGame)
@@ -159,6 +165,10 @@ void fn_vStandardGameSetIsDesactivateAtAll(struct tdstStandardGame_* h_StdGame,u
 	  else
 		h_StdGame->ucMiscFlags &= ~GAM_C_DesactivateAtAll;
     }
+
+INLINE
+void fn_vStandardGameSetLastTrame(struct tdstStandardGame_* h_StdGame,unsigned long ulLastTrame)
+{ h_StdGame->ulLastTrame=ulLastTrame; }
 
 INLINE
 void fn_vStandardGameSetTooFar(struct tdstStandardGame_* h_StdGame,ACP_tdxBool _bTooFar)

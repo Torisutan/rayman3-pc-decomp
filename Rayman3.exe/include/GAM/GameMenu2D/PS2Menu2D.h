@@ -4,8 +4,8 @@
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 
-extern int g_hFixMaterialForArcadeAndFilms;
-extern int g_hFixMaterialForSelectedFilms;
+extern struct GLI_tdstMaterial_* g_hFixMaterialForArcadeAndFilms;
+extern struct GLI_tdstMaterial_* g_hFixMaterialForSelectedFilms;
 extern char g_BackgroundPalette[1024];
 extern unsigned int gs_ulTextureCacheFrameNumber;
 

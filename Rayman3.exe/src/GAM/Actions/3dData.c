@@ -17,7 +17,10 @@
 
 struct tdst3dData_* fn_h_3dDataRealAlloc(void);
 unsigned int fn_ul3dDataSizeOf(void);
+void __cdecl fn_v3dDataInitValueSAI(struct tdst3dData_* h_3dData);
+void __cdecl fn_v3dDataSavedValueSAI(struct tdst3dData_* h_3dData);
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);
+void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate);
 void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
@@ -119,6 +122,128 @@ void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
     }
 }
 
+void fn_v3dDataInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    struct tdstObjectsTablesList_* hOTLE;
+    struct tdstSubAnimInUse_* hThisSubAnim;
+    struct tdstSubAnimInUse_* hNextSubAnim;
+    int i;
+
+    fn_vPushAllocModeAccordingToEngineObject(p_stObject);
+
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_3dData==NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+
+    if (eObjectInit == OTI_LoadSavedGame || eObjectInit == OTI_PlayerDead)
+    {
+        struct HIE_tdstSuperObject_* hFather;
+        struct HIE_tdstSuperObject_* hCharacter;
+
+
+        p_stObject->h_3dData->stGLIObjectMatrix = *fn_p_st3dDataGetMatrixInit(p_stObject->h_3dData);
+
+        hCharacter = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
+
+
+        if (hCharacter && (hFather = HIE_fn_hGetSuperObjectFather(hCharacter)) != NULL)
+        {
+
+            MAT_fn_vCompose(
+                fn_p_st3dDataGetAbsoluteMatrix(p_stObject->h_3dData),
+                hFather->hGlobalMatrix,
+                &p_stObject->h_3dData->stGLIObjectMatrix
+                );
+        }
+    }
+
+
+    {
+        struct HIE_tdstSuperObject_* h_SupObject;
+
+        h_SupObject = M_GetSuperObject(p_stObject);
+        if (h_SupObject)
+        {
+            h_SupObject->fTransparenceLevel = MTH_M_xLongToReal(p_stObject->h_3dData->ucTransparency);
+        }
+    }
+
+    fn_vCorrectAllActivationLists(p_stObject);
+
+    switch (eObjectInit)
+    {
+    case OTI_WhenGameStart:
+        break;
+    case OTI_MapLoaded:
+        fn_v3dDataInitValueSAI(p_stObject->h_3dData);
+        fn_v3dDataSavedValueSAI(p_stObject->h_3dData);
+        p_stObject->h_3dData->hArrayOfChannels = NULL;
+        p_stObject->h_3dData->ulNumberOfChannels = p_stObject->h_3dData->h_Family->ulNumberOfChannels;
+
+    case OTI_LoadSavedGame:
+    case OTI_PlayerDead:
+    case OTI_ReinitTheMap:
+        p_stObject->h_3dData->bAnimMatrixChanged = TRUE;
+        fn_vTakeControlOfChannel(p_stObject, (unsigned short) -1, FALSE);
+        fn_v3dDataSetStartTime(p_stObject->h_3dData,0);
+        p_stObject->h_3dData->ulTimeDelay = 0;
+        fn_v3dDataSetTimePreviousFrame(p_stObject->h_3dData,0);
+
+        PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject),p_stObject);
+        PLA_fn_vCleanMorphTargets(p_stObject);
+
+        memset(&p_stObject->h_3dData->stFrame3d,0,sizeof(struct tdstFrame3d_));
+
+        p_stObject->h_3dData->p_stCurrentHieCouples = NULL;
+        p_stObject->h_3dData->wCurrentHieNbCouples = 0;
+        fn_v3dDataSetSizeOfArrayOfElts3d(p_stObject->h_3dData,0);
+
+        p_stObject->h_3dData->lLastComputeFrame = 0;
+
+        p_stObject->h_3dData->bStateJustModified = FALSE;
+        fn_v3dDataSetFrameRate(p_stObject->h_3dData,0);
+
+        p_stObject->h_3dData->h_CurrentState = NULL;
+
+        p_stObject->h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
+        p_stObject->h_3dData->stFrame3d.p_stAnim = NULL;
+
+        p_stObject->h_3dData->lDrawMask = p_stObject->h_3dData->lDrawMaskInit;
+        p_stObject->h_3dData->cBrainCounter = -1;
+        p_stObject->h_3dData->bSkipCurrentFrame = FALSE;
+        p_stObject->h_3dData->cLightCounter = -1;
+
+    case OTI_AlwaysCreated:
+        fn_vInitMorphList(&(p_stObject->h_3dData->hMorphChannelList));
+
+        hOTLE = p_stObject->h_3dData->h_InitialObjectsTable;
+        if (hOTLE != NULL && fn_d_hGetInitObjectsTable(hOTLE) != NULL)
+            fn_vReInitObjectTable(hOTLE);
+
+        p_stObject->h_3dData->uwBrainMainCounter = (unsigned short)RND_fn_lGetLongRandomValue(0, 1, 17);
+        fn_v3dDataSetBrainComputationFrequency(p_stObject->h_3dData,1);
+        break;
+    }
+
+    if (M_GetSuperObject(p_stObject)!=NULL)
+    {
+        PLA_fn_vInitNewState(M_GetSuperObject(p_stObject),fn_h3dDataGetInitialState(p_stObject->h_3dData));
+        HIE_fn_vSetSuperObjectDrawMask(M_GetSuperObject(p_stObject),p_stObject->h_3dData->lDrawMask);
+    }
+
+    LST2_M_DynamicForEachMovingElementOf(&p_stObject->h_3dData->hForSubAnimInUseArray, hThisSubAnim, hNextSubAnim, i)
+    {
+        LST2_M_DynamicIsolate(hThisSubAnim);
+        HMU_fn_vFree((void**)&hThisSubAnim, 1);
+    }
+
+    GAM_fn_vPopAllocMode();
+    p_stObject->h_3dData->h_CurrentCineActor = NULL;
+}
+
 void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     struct tdstSubAnimInUse_* hNextSubAnim;
@@ -164,6 +289,10 @@ void __cdecl fn_v3dDataInitValueSAI(struct tdst3dData_* h_3dData)
 {
     SAI_fn_bInsertArrayInTable((void *)&h_3dData->stGLIObjectMatrix,
                                sizeof(struct MAT_tdstTransformation_), M_3dData_SAIFlags);
+}
+
+void __cdecl fn_v3dDataSavedValueSAI(struct tdst3dData_* h_3dData)
+{
 }
 
 void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData)

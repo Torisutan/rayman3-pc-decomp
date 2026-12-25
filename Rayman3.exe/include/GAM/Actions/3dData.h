@@ -67,6 +67,18 @@ struct tdstAChannel_* fn_h3dDataGetFirstActiveChannel(struct tdst3dData_* h_3dDa
 	return h_3dData->hFirstActiveChannel;
 }
 
+INLINE
+struct tdstState_* fn_h3dDataGetInitialState(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->h_InitialState);
+}
+
+INLINE
+struct MAT_tdstTransformation_* fn_p_st3dDataGetAbsoluteMatrix(struct tdst3dData_* _h_3dData)
+{
+	return((_h_3dData->p_stGLIObjectAbsoluteMatrix));
+}
+
 static __inline
 struct MAT_tdstTransformation_ *fn_p_st3dDataGetMatrixInit(struct tdst3dData_* h_3dData)
 {

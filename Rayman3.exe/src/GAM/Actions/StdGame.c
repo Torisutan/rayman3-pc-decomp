@@ -17,9 +17,12 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "SAI.h"
+#include "PLD.h"
 
 struct tdstStandardGame_* __cdecl fn_h_StdGameRealAlloc(void);
 void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame);
+void __cdecl fn_vStdGameSavedValueSAI(struct tdstStandardGame_* h_StdGame);
+void __cdecl fn_vStdGamePlayerSavedValueSAI(struct tdstStandardGame_* h_StdGame);
 void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
 void __cdecl fn_vStdGamePlayerFreeInitValueSAI(struct tdstStandardGame_* h_StdGame);
 
@@ -30,12 +33,11 @@ INLINE
 void fn_vStandardGameSetAICustomBits(struct tdstStandardGame_* _hStdGame,unsigned long _ulAICustomBits)
     { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
-__inline void fn_vStandardGameSetActive(struct tdstStandardGame_* h_StdGame, unsigned char bActive)
+static __inline
+void POS_fn_vGetTranslationVector( struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stTrs )
 {
-    if (bActive)
-        h_StdGame->ucMiscFlags |= 2;
-    else
-        h_StdGame->ucMiscFlags &= ~2;
+    struct MTH3D_tdstVector_ *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+    MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
 }
 
 unsigned int fn_ulSectInfoSizeOf(void)
@@ -87,14 +89,114 @@ void fn_vStdGameFree(struct tdstEngineObject_* p_stObject)
         fn_vStdGamePlayerFreeInitValueSAI(p_stObject->h_StandardGame);
 }
 
+void fn_vStdGameInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
+{
+    struct MTH3D_tdstVector_ hPosition;
+    struct MAT_tdstTransformation_* hMatrix;
+    ACP_tdxBool                 bIsAnAlways;
+
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_StandardGame==NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    fn_vStandardGameSetLastTrame(p_stObject->h_StandardGame,0);
+
+    bIsAnAlways = (ACP_tdxBool)fn_ucIsAnAlwaysObject(p_stObject);
+
+    if (eObjectInit == OTI_ReinitTheMap || eObjectInit == OTI_PlayerDead || (eObjectInit == OTI_MapLoaded && PLD_fn_bIsInFix(p_stObject)))
+    {
+        p_stObject->h_StandardGame->ulCustomBits = p_stObject->h_StandardGame->ulSaveCustomBits;
+        p_stObject->h_StandardGame->ulAICustomBits = p_stObject->h_StandardGame->ulSaveAICustomBits;
+    }
+
+    switch(eObjectInit)
+    {
+    case OTI_ReinitTheMap:
+        if(!fn_ucIsAnAlwaysModel(p_stObject))
+        {
+            fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame,0);
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,1);
+            hMatrix = fn_p_st3dDataGetAbsoluteMatrix(p_stObject->h_3dData);
+            POS_fn_vGetTranslationVector(hMatrix,&hPosition);
+            fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject),&hPosition);
+        }
+        break;
+    case OTI_AlwaysCreated:
+        if(!fn_ucIsAnAlwaysModel(p_stObject))
+        {
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,1);
+            hMatrix = fn_p_st3dDataGetAbsoluteMatrix(p_stObject->h_3dData);
+            POS_fn_vGetTranslationVector(hMatrix,&hPosition);
+            fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject),&hPosition);
+        }
+        break;
+    case OTI_PlayerDead:
+        if( !fn_ucIsAnAlwaysModel(p_stObject) &&
+            ( !fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) || fn_bf1StandardGameGetIsActivable(p_stObject->h_StandardGame) )
+          )
+        {
+            fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame,0);
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,1);
+            hMatrix = fn_p_st3dDataGetAbsoluteMatrix(p_stObject->h_3dData);
+            POS_fn_vGetTranslationVector(hMatrix,&hPosition);
+            fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject),&hPosition);
+        }
+        break;
+    case OTI_LoadSavedGame:
+        if(!fn_ucIsAnAlwaysModel(p_stObject))
+        {
+            if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken)
+            {
+                fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,(unsigned char)(!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame)));
+            }
+            hMatrix = fn_p_st3dDataGetAbsoluteMatrix(p_stObject->h_3dData);
+            POS_fn_vGetTranslationVector(hMatrix,&hPosition);
+            fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject),&hPosition);
+        }
+        break;
+    case OTI_MapLoaded:
+        fn_vStdGameSavedValueSAI(p_stObject->h_StandardGame);
+        fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,1);
+        if (fn_ulStandardGameGetCustomBits(p_stObject->h_StandardGame) & GAM_C_CustBitRayman)
+            fn_vStdGamePlayerSavedValueSAI(p_stObject->h_StandardGame);
+    case OTI_WhenGameStart:
+        if (!fn_bIsAllSecondPassDone(p_stObject->h_StandardGame))
+            fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
+        break;
+    }
+
+    {
+        struct tdstStandardGame_* h_StdGame = p_stObject->h_StandardGame;
+
+        if (fn_ulStandardGameGetCustomBits(h_StdGame) & GAM_C_CustBitRayman)
+        {
+            if (eObjectInit == OTI_WhenGameStart)
+            {
+                h_StdGame->ucHitPoints = h_StdGame->ucSaveHitPoints;
+            }
+        }
+        else
+        {
+            if (eObjectInit == OTI_ReinitTheMap || eObjectInit == OTI_PlayerDead || eObjectInit == OTI_WhenGameStart)
+                h_StdGame->ucHitPoints = h_StdGame->ucSaveHitPoints;
+        }
+
+        if (eObjectInit == OTI_ReinitTheMap || eObjectInit == OTI_MapLoaded)
+        {
+            h_StdGame->ucMiscFlags = (unsigned char ) ( (h_StdGame->ucMiscFlags & ~GAM_C_SavedMiscFlags) | h_StdGame->ucSaveMiscFlags );
+        }
+    }
+}
+
 void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    if (!p_stObject) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
-    }
-    if (!p_stObject->h_StandardGame) {
-        Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
-    }
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_StandardGame==NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
 
     switch (eObjectInit)
     {
@@ -103,7 +205,7 @@ void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTree
     case OTI_MapLoaded:
     case OTI_PlayerDead:
     case OTI_LoadSavedGame:
-        p_stObject->h_StandardGame->ucMiscFlags &= ~2;
+        fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,0);
         break;
     }
 }

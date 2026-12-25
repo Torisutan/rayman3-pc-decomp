@@ -1,6 +1,17 @@
+#include <math.h>
 #include "AI.h"
 #include "GAM.h"
 #include "MAT.h"
+
+void fn_v_InitSinTab(void)
+{
+    register long slCnt1;
+
+    for (slCnt1 = 0; slCnt1 < 4096; slCnt1++)
+        ax_SinTab[slCnt1] = (short)(32767.0 * sin((6.28318530718f * slCnt1) / 8192) + 0.5);
+    for (slCnt1 = 4096; slCnt1 < 8192; slCnt1++)
+        ax_SinTab[slCnt1] = (short)(32767.0 * sin((6.28318530718f * slCnt1) / 8192) - 0.5);
+}
 
 void fn_v_ExpandQuat(float* _a4_xQuatD, short* _a4_xQuatS)
 {

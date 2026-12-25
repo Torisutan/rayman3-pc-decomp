@@ -270,8 +270,11 @@ def prune_cache():
     for dp, _dn, fn in os.walk(CACHE):
         for f in fn:
             p = os.path.join(dp, f)
-            if os.path.getmtime(p) < old:
-                os.remove(p)
+            try:
+                if os.path.getmtime(p) < old:
+                    os.remove(p)
+            except FileNotFoundError:      # another run writes or prunes the same folder
+                pass
 
 
 def sym_name(sym):
