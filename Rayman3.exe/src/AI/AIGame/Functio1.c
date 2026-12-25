@@ -43,21 +43,6 @@ __inline int DNM_M_bDynamicsIsFlag8(struct DNM_stDynamics* p_stDynamic)
     return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0;
 }
 
-__inline unsigned short fn_xGetObstacleMaterialId(struct DNM_stObstacle* p_stObstacle)
-{
-    void* hGameMat;
-    struct GMT_tdstCollideMaterial_* hColMat;
-    if (p_stObstacle != NULL) {
-        hGameMat = p_stObstacle->hCollidedMaterial;
-        if (GMT_fn_b_ulIsValid(hGameMat)) {
-            hColMat = GMT_fn_hGetCollideMaterial(hGameMat);
-            if (hColMat != NULL && hColMat != (struct GMT_tdstCollideMaterial_*)-1)
-                return (unsigned short)GMT_fn_hGetCollideMaterialIdentifier((int)hColMat);
-        }
-    }
-    return 0;
-}
-
 struct tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -638,6 +623,223 @@ struct tdstNodeInterpret_* fn_p_stNamesFunc(struct HIE_tdstSuperObject_* p_Super
                 M_Full_GetSetParam_Integer(p_stValue, 0);
             }
         }
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    struct DNM_stReport* p_stDynamReport;
+    unsigned short xMask = 0;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    unsigned int ulSurfState;
+    int lWhichObstacle;
+    struct DNM_stObstacle* p_stObstacle;
+    struct GMT_tdstCollideMaterial_* hCollideMat;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    switch (eFuncId) {
+    case eFunc_GetCollideMaterialType:
+        if (fn_bIsTransitionInProgress()) {
+            M_GetSetParam_ulValue(p_stValue) = 0;
+            M_GetSetParam_Type(p_stValue) = E_vt_Mask;
+            return p_stTree;
+        }
+        ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+        if ((ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile) {
+            p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        if ((ulSurfState & C_WOT_ulGround) == C_WOT_ulGround) {
+            p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        if ((ulSurfState & C_WOT_ulWall) == C_WOT_ulWall) {
+            p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        if ((ulSurfState & C_WOT_ulWater) == C_WOT_ulWater) {
+            p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        if ((ulSurfState & C_WOT_ulCeiling) == C_WOT_ulCeiling) {
+            p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        if (ulSurfState == C_WOT_ulNoObstacle) {
+            p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+            xMask |= fn_xMaskOfObstacle(p_stObstacle);
+        }
+        M_GetSetParam_ulValue(p_stValue) = xMask;
+        M_GetSetParam_Type(p_stValue) = E_vt_Mask;
+        return p_stTree;
+    case eFunc_GetCollideMaterialType2:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = M_GetSetParam_lValue(p_stValue);
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            M_GetSetParam_ulValue(p_stValue) = 0;
+            M_GetSetParam_Type(p_stValue) = E_vt_Mask;
+            return p_stTree;
+        case 0:
+            p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+            break;
+        case 1:
+            p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+            break;
+        case 2:
+            p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+            break;
+        case 3:
+            p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+            break;
+        case 4:
+            p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+            break;
+        case 5:
+            p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+            break;
+        }
+        xMask = fn_xMaskOfObstacle(p_stObstacle);
+        M_GetSetParam_ulValue(p_stValue) = xMask;
+        M_GetSetParam_Type(p_stValue) = E_vt_Mask;
+        return p_stTree;
+    case eFunc_GetCollidePoint2:
+        {
+        struct MTH3D_tdstVector_ stVec = {0.0f, 0.0f, 0.0f};
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        lWhichObstacle = M_GetSetParam_lValue(p_stValue);
+        if (fn_bIsTransitionInProgress())
+            lWhichObstacle = 0xFFFF;
+        switch (lWhichObstacle) {
+        default:
+            MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stVec);
+            M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+            return p_stTree;
+        case 0:
+            p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+            break;
+        case 1:
+            p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+            break;
+        case 2:
+            p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+            break;
+        case 3:
+            p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+            break;
+        case 4:
+            p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+            break;
+        case 5:
+            p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+            break;
+        }
+        MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), DNM_M_p_stObstacleGetContact(p_stObstacle));
+        M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+        return p_stTree;
+        }
+    case eFunc_GetHandsCollidePoint:
+        {
+        struct MTH3D_tdstVector_* p_stCollidePoint = &M_GetSetParam_stVertexValue(p_stValue);
+        M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+        p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+        if (GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stObstacle), 2)) {
+            *p_stCollidePoint = *DNM_M_p_stObstacleGetContact(p_stObstacle);
+        } else {
+            MTH3D_M_vNullVector(p_stCollidePoint);
+        }
+        return p_stTree;
+        }
+    case eFunc_GetCollidePoint:
+        MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), DNM_M_p_stObstacleGetContact(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
+        M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+        return p_stTree;
+    case eFunc_GetCollideRate2:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        switch (M_GetSetParam_lValue(p_stValue)) {
+        default:
+            M_GetSetParam_xValue(p_stValue) = 0.0f;
+            M_GetSetParam_Type(p_stValue) = E_vt_Float;
+            return p_stTree;
+        case 0:
+            p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+            break;
+        case 1:
+            p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+            break;
+        case 2:
+            p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+            break;
+        case 3:
+            p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+            break;
+        case 4:
+            p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+            break;
+        case 5:
+            p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+            break;
+        }
+        M_GetSetParam_xValue(p_stValue) = DNM_M_xObstacleGetRate(p_stObstacle);
+        M_GetSetParam_Type(p_stValue) = E_vt_Float;
+        return p_stTree;
+    case eFunc_GetCollideRate:
+        M_GetSetParam_xValue(p_stValue) = 1.0f; M_GetSetParam_Type(p_stValue) = E_vt_Float;
+        p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+        M_GetSetParam_xValue(p_stValue) = DNM_M_xObstacleGetRate(p_stObstacle);
+        M_GetSetParam_Type(p_stValue) = E_vt_Float;
+        return p_stTree;
+    case eFunc_GetCollideMaterialDirection:
+        {
+        struct MTH3D_tdstVector_ stNullVector;
+        stNullVector.xX = 0.0f; stNullVector.xY = 0.0f; stNullVector.xZ = 0.0f;
+        if (fn_bIsTransitionInProgress()) {
+            MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stNullVector);
+            M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
+        if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
+            MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), GMT_fn_p_stGetCollideMaterialDirectionHandle(hCollideMat));
+            M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+        } else {
+            MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stNullVector); M_GetSetParam_Type(p_stValue) = E_vt_Vector;
+        }
+        return p_stTree;
+        }
+    case eFunc_GetCollideMaterialCoeff:
+        if (fn_bIsTransitionInProgress()) {
+            M_GetSetParam_xValue(p_stValue) = 0.0f;
+            M_GetSetParam_Type(p_stValue) = E_vt_Float;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
+        if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
+            M_GetSetParam_xValue(p_stValue) = GMT_fn_xGetCollideMaterialCoeff(hCollideMat); M_GetSetParam_Type(p_stValue) = E_vt_Float;
+        } else {
+            M_GetSetParam_xValue(p_stValue) = 0.0f; M_GetSetParam_Type(p_stValue) = E_vt_Float;
+        }
+        return p_stTree;
+    case eFunc_GetCollideMaterialTypeForAi:
+        if (fn_bIsTransitionInProgress()) {
+            M_GetSetParam_lValue(p_stValue) = 0;
+            M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+            return p_stTree;
+        }
+        hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
+        if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
+            M_GetSetParam_lValue(p_stValue) = GMT_fn_wGetCollideMaterialTypeForAi(hCollideMat); M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+        } else {
+            M_GetSetParam_lValue(p_stValue) = 0; M_GetSetParam_Type(p_stValue) = E_vt_Integer;
+        }
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, NULL);
         return p_stTree;
     }
     return p_stTree;

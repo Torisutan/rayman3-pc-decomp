@@ -40,7 +40,7 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
 void IPO_fn_vComputeRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 void IPO_fn_vFrameEndForRLITables(void);
 void IPO_fn_vFrameInitForRLITables(void);
-__inline void IPO_fn_vInternalComputeRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
+void IPO_fn_vInternalComputeRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
 void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio, float _fPreviousRatio);
 void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
 void IPO_fn_vLevelReInitRLI(void);

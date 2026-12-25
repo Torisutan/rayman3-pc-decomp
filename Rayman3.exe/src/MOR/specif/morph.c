@@ -58,23 +58,6 @@ struct MOR_DEntry_ D_7D5384[50];
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
 
-__inline unsigned char MOR_fn_bReplaceMorphedObjectInHierarchy(struct HIE_tdstSuperObject_* hSuperObject, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_* p_stPhysicalObjectToPut)
-{
-    struct HIE_tdstSuperObject_* hChild;
-
-    if (hSuperObject->hLinkedObject.p_stPhysicalObject == p_stPhysicalObjectToRemove) {
-        hSuperObject->ulTypeOfLinkedObject = (p_stPhysicalObjectToPut != NULL) ? 8 : 1;
-        hSuperObject->hLinkedObject.p_stPhysicalObject = p_stPhysicalObjectToPut;
-        return 1;
-    }
-    for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn) {
-        if (MOR_fn_bRemoveMorphedObjectFromHierarchy(hChild, p_stPhysicalObjectToRemove, p_stPhysicalObjectToPut)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate)
 {
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
@@ -262,4 +245,23 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
         MOR_fn_vMorphTo(mp);
     else
         MOR_fn_vMorphTo2(mp);
+}
+
+void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject)
+{
+    short i;
+    struct MOR_stMorphStruct_* mp;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+
+        if (mp->bInUse && mp->hActorSuperObject == hSuperObject && mp->ucMorphType == 5)
+        {
+            mp->bInUse = 0;
+            fn_vRemoveChannelFromMorphList(((struct tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
+
+            MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, ((struct tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[mp->xStartIndexInObjectTable].h_Target);
+        }
+    }
 }

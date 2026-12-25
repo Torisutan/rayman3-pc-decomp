@@ -19,6 +19,10 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
+char CAM_fn_cFindCorrectPosWithDir ( struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stDir, struct MTH3D_tdstVector_ *_p_stCompute, char _cMode );
+
+unsigned short guw_NbVectorArrayCpt = 0;
+
 #define M_Trunc(Vector, Type)\
 {\
 	int _iTemp_;\
@@ -722,6 +726,75 @@ void CAM_fn_vFillVectorArray(struct CAM_tdstUpdateCamera_ *_p_stStruct, char _cM
 	guw_NbVectorArrayCpt = ulCounter;
 
 	stStruct.hCineinfo->eState = eState;
+}
+
+char CAM_fn_cFindNewGoodIdealPos
+(
+	struct CAM_tdstUpdateCamera_ *_p_stStruct,
+	struct MTH3D_tdstVector_ 	*_p_stComputeVector,
+	char					_cMode
+)
+{
+	unsigned long		ulCounter;
+	struct MTH3D_tdstVector_ stTempVector, *p_stDir;
+	MTH_tdxReal			xPoundRef;
+
+	MTH3D_M_vNullVector(_p_stComputeVector);
+
+	xPoundRef = MTH_C_ZERO;
+	if(_cMode & C_mode_MORE_CORRECT)
+	{
+		if(_cMode & C_mode_FAILURE)
+		{
+			MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stCurrentCameraPos, &_p_stStruct->stTargetedPersoPos);
+		}
+		else
+		{
+			MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stWantedCameraPos, &_p_stStruct->stTargetedPersoPos);
+		}
+		xPoundRef = CAM_fnx_ComputePosPound(_p_stStruct, &stTempVector);
+	}
+
+	CAM_fn_vFillVectorArray(_p_stStruct, _cMode);
+
+	qsort
+	(
+		gast_VectorArrayCpt,
+		guw_NbVectorArrayCpt,
+		sizeof(gast_VectorArrayCpt[0]),
+		CAM_fni_ComparePositions
+	);
+
+	for ( ulCounter = 0; ulCounter < guw_NbVectorArrayCpt; ulCounter ++ )
+	{
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		if
+		(
+			CAM_fnc_IsDirectionCorrect
+			(
+				_p_stStruct,
+				p_stDir,
+				gast_VectorArrayCpt[ulCounter].xPound,
+				xPoundRef,
+				_cMode
+			)
+			&&
+			CAM_fn_cFindCorrectPosWithDir
+			(
+				_p_stStruct,
+				p_stDir,
+				_p_stComputeVector,
+				_cMode
+			)
+		)
+		{
+			if(ulCounter == 0)
+				return 1;
+			return 2;
+		}
+	}
+
+	return 0;
 }
 
 void CAM_fn_vForceFailureVisibility(struct CAM_tdstUpdateCamera_ *_p_stStruct)

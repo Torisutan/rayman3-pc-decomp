@@ -50,7 +50,12 @@ else \
 
 void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
+void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal);
+void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct tdstGetSetParam_ *p_stParam, MTH_tdxReal xReal);
 
 __inline float MTH_xAbsInPlace(float xValue)
 {
@@ -315,6 +320,332 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stVectorDotOperator(struct HIE_tdstSuper
 		}
 	}
     return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+  struct tdstGetSetParam_ stParam1, stParam2;
+  enum tdeFieldId_ eFieldId=eNbField;
+  unsigned char ucVarId=0xFF;
+  unsigned char ucIndex=0;
+  unsigned char ucXYZflag=0;
+  unsigned char ucNbParam=0;
+
+  struct HIE_tdstSuperObject_ *hSuperObjPerso = p_SuperObjPerso;
+  enum tdeOperatorId_ eOperatorId = M_eOperatorIdInterpret(p_stTree-1);
+  enum tdeTypeInterpret_ eTypeInterpret = M_GetTypeInterpret(p_stTree);
+
+  if ( eOperatorId == eOperator_AffectArray )
+  {
+		ucNbParam = fn_ucGetTreeNbParam(p_stTree)-1;
+  }
+
+  if ( eTypeInterpret == E_ti_Operator )
+  {
+		{
+			register enum tdeOperatorId_ eOpId = M_eOperatorIdInterpret(p_stTree);
+			if ( eOpId == eOperator_GetVectorX )
+				ucXYZflag = 1;
+			else if ( eOpId == eOperator_GetVectorY )
+				ucXYZflag = 2;
+			else if ( eOpId == eOperator_GetVectorZ )
+				ucXYZflag = 3;
+		}
+		if ( ucXYZflag )
+		{
+			p_stTree ++;
+			eTypeInterpret = M_GetTypeInterpret(p_stTree);
+		}
+  }
+
+  if ( eTypeInterpret == E_ti_Operator )
+  {
+		if ( M_eOperatorIdInterpret(p_stTree) == eOperator_Dot )
+		{
+			p_stTree=fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree + 1,&hSuperObjPerso);
+			eTypeInterpret = M_GetTypeInterpret(p_stTree);
+		}
+		else
+		{
+			p_stTree ++;
+			if ( M_GetTypeInterpret(p_stTree) == E_ti_Operator )
+			{
+				if ( M_eOperatorIdInterpret(p_stTree) == eOperator_Dot )
+				{
+					p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hSuperObjPerso);
+				}
+			}
+			ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+			p_stTree ++;
+			eTypeInterpret = E_ti_Operator;
+		}
+  }
+
+  if ( eTypeInterpret == E_ti_DsgVarRef )
+  {
+    ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+		p_stTree ++;
+  }
+  else if ( eTypeInterpret == E_ti_Field )
+  {
+    eFieldId = M_eFieldIdInterpret(p_stTree);
+		p_stTree ++;
+  }
+  else if ( eTypeInterpret == E_ti_Operator )
+  {
+		M_EvalNextParameter(p_stValue);
+		ucIndex = (unsigned char) M_ReturnParam_lValue(p_stValue);
+		eTypeInterpret = E_ti_DsgVarRef;
+  }
+
+  if ( eOperatorId == eOperator_Affect )
+  {
+		if ( ucXYZflag )
+		{
+
+			fn_vGetFieldOrDsgVarForAffectOperator(hSuperObjPerso,eTypeInterpret,ucVarId,ucIndex,eFieldId,p_stValue);
+
+			M_EvalNextParameter(&stParam1);
+
+			fn_vSetVectorComponentForAffectOperator(ucXYZflag,&M_GetSetParam_stVertexValue(p_stValue),M_ReturnParam_xValue(&stParam1));
+		}
+		else if ( M_GetTypeInterpret(p_stTree) == E_ti_MacroRef )
+		{
+			M_GetSetParam_Type(p_stValue) = E_vt_Comport;
+			M_GetSetParam_pComport(p_stValue) = M_GetSetParam_pComport(p_stTree);
+			p_stTree ++;
+		}
+		else
+		{
+
+			M_EvalNextParameter(p_stValue);
+		}
+  }
+  else if ( eOperatorId == eOperator_AffectArray )
+  {
+		if ( ucNbParam > 0 )
+		{
+			do
+			{
+
+				M_EvalNextParameter(p_stValue);
+				fn_vOperatorSetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+				ucIndex ++;
+				ucNbParam --;
+			}
+			while ( ucNbParam );
+	 }
+	 M_Full_GetSetParam_ActionReturn(p_stValue,C_ACTION_ENGINE_CONTINUE);
+	 return(p_stTree);
+  }
+  else
+  {
+		unsigned char ucIsVector=0;
+
+		fn_vGetFieldOrDsgVarForAffectOperator(hSuperObjPerso,eTypeInterpret,ucVarId,ucIndex,eFieldId,&stParam2);
+
+		if ( (eOperatorId == eOperator_MinusMinusAffect) || (eOperatorId == eOperator_PlusPlusAffect) )
+		{
+			if (!ucXYZflag)
+			{
+				M_Full_GetSetParam_Integer(&stParam1,1);
+			}
+			else
+			{
+
+				fn_vBuildVectorForAffectOperator(ucXYZflag,&stParam1,MTH_C_ONE);
+			}
+		}
+		else
+		{
+			M_EvalNextParameter(&stParam1);
+
+			if (ucXYZflag)
+			{
+
+				fn_vBuildVectorForAffectOperator(ucXYZflag,&stParam1,M_ReturnParam_xValue(&stParam1));
+			}
+		}
+
+		ucIsVector = (unsigned char) M_IsVectorType(&stParam2);
+		if ( ucIsVector )
+		{
+			ucIsVector=2;
+			if (!M_IsVectorType(&stParam1))
+			{
+				if
+				(
+					(eOperatorId==eOperator_SetVectorX)
+					||(eOperatorId==eOperator_SetVectorY)
+					||(eOperatorId==eOperator_SetVectorZ)
+					||(eOperatorId==eOperator_MulAffect)
+					||(eOperatorId==eOperator_DivAffect)
+					||(ucXYZflag)
+				)
+				{
+					ucIsVector=1;
+				}
+				else
+				{
+					MTH3D_M_vNullVector(&M_GetSetParam_stVertexValue(&stParam1));
+				}
+			}
+		}
+		else
+		{
+			if (M_IsVectorType(&stParam1))
+			{
+				M_Full_GetSetParam_Float(&stParam1,MTH_C_ZERO);
+			}
+		}
+
+		if ( ucIsVector )
+		{
+			struct MTH3D_tdstVector_ *p_stVector1=NULL,*p_stVector2;
+			MTH_tdxReal xReal = MTH_C_ZERO;
+			struct MTH3D_tdstVector_ *p_stVector=&M_GetSetParam_stVertexValue(p_stValue);
+			M_GetSetParam_Type(p_stValue)=E_vt_Vector;
+
+			p_stVector2=&M_GetSetParam_stVertexValue(&stParam2);
+			if ( ucIsVector == 1 )
+			{
+				xReal=M_ReturnParam_xValue(&stParam1);
+				MTH3D_M_vCopyVector(p_stVector,p_stVector2);
+			}
+			else
+			{
+				p_stVector1 = &M_GetSetParam_stVertexValue(&stParam1);
+			}
+
+			switch(eOperatorId)
+			{
+			case eOperator_SetVectorX :
+				MTH3D_M_vSetXofVector(p_stVector,xReal);
+				break;
+
+			case eOperator_SetVectorY :
+				MTH3D_M_vSetYofVector(p_stVector,xReal);
+				break;
+
+			case eOperator_SetVectorZ :
+				MTH3D_M_vSetZofVector(p_stVector,xReal);
+				break;
+
+			case eOperator_MulAffect:
+				if (!ucXYZflag)
+				{
+					MTH3D_M_vMulScalarVector(p_stVector, xReal, p_stVector2);
+				}
+				else
+				{
+					MTH3D_M_vCopyVector(p_stVector,p_stVector2);
+					switch ( ucXYZflag )
+					{
+					case 1:
+						xReal = MTH3D_M_xGetXofVector(p_stVector1);
+						MTH3D_M_vSetXofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetXofVector(p_stVector2),xReal));
+						break;
+
+					case 2:
+						xReal = MTH3D_M_xGetYofVector(p_stVector1);
+						MTH3D_M_vSetYofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetYofVector(p_stVector2),xReal));
+						break;
+
+					case 3:
+						xReal = MTH3D_M_xGetZofVector(p_stVector1);
+						MTH3D_M_vSetZofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetZofVector(p_stVector2),xReal));
+						break;
+					}
+				}
+				break;
+
+			case eOperator_DivAffect:
+				if ( !ucXYZflag )
+				{
+					MTH3D_M_vDivScalarVector(p_stVector,p_stVector2,xReal);
+				}
+				else
+				{
+					MTH3D_M_vCopyVector(p_stVector,p_stVector2);
+					switch ( ucXYZflag )
+					{
+					case 1:
+						xReal = MTH3D_M_xGetXofVector(p_stVector1);
+						MTH3D_M_vSetXofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetXofVector(p_stVector2),xReal));
+						break;
+
+					case 2:
+						xReal = MTH3D_M_xGetYofVector(p_stVector1);
+						MTH3D_M_vSetYofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetYofVector(p_stVector2),xReal));
+						break;
+
+					case 3:
+						xReal = MTH3D_M_xGetZofVector(p_stVector1);
+						MTH3D_M_vSetZofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetZofVector(p_stVector2),xReal));
+						break;
+					}
+				}
+				break;
+
+			case eOperator_PlusAffect:
+			case eOperator_PlusPlusAffect:
+				MTH3D_M_vAddVector(p_stVector,p_stVector2,p_stVector1);
+				break;
+
+			case eOperator_MinusAffect:
+			case eOperator_MinusMinusAffect:
+				MTH3D_M_vSubVector(p_stVector,p_stVector2,p_stVector1);
+				break;
+
+			default:
+				MTH3D_M_vNullVector(p_stVector);
+				break;
+			}
+		}
+		else
+		{
+
+			unsigned char ucIsThereFloat = fn_ucAreThereFloatIfYesConvertThem(&stParam1,&stParam2);
+
+			M_Full_GetSetParam_Integer(p_stValue,0);
+
+			switch(eOperatorId)
+			{
+			case eOperator_PlusAffect:
+			case eOperator_PlusPlusAffect:
+				M_Operator_Arith(ucIsThereFloat,Add,&stParam2,&stParam1,p_stValue);
+				break;
+
+			case eOperator_MinusAffect:
+			case eOperator_MinusMinusAffect:
+				M_Operator_Arith(ucIsThereFloat,Sub,&stParam2,&stParam1,p_stValue);
+				break;
+
+			case eOperator_MulAffect:
+				M_Operator_Arith(ucIsThereFloat,Mul,&stParam2,&stParam1,p_stValue);
+				break;
+			case eOperator_DivAffect:
+				if
+				(
+					((ucIsThereFloat) && (MTH_M_bDifferentWithEpsilon(M_GetSetParam_xValue(&stParam1),MTH_C_ZERO,1.17549505e-38f)))
+					||
+					((!ucIsThereFloat) && ( M_GetSetParam_lValue(&stParam1) != 0))
+				)
+				{
+				 	M_Operator_Arith(ucIsThereFloat,Div,&stParam2,&stParam1,p_stValue);
+				}
+				break;
+
+			default:
+				break;
+			}
+		}
+  }
+
+	fn_vSetFieldOrDsgVarForAffectOperator(hSuperObjPerso,eTypeInterpret,ucVarId,ucIndex,eFieldId,p_stValue);
+
+  M_Full_GetSetParam_ActionReturn(p_stValue,C_ACTION_ENGINE_CONTINUE);
+  return(p_stTree);
 }
 
 void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,

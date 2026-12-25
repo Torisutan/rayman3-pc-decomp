@@ -43,6 +43,14 @@ extern void (*p_fn_ExitAppliCallBack)(void);
 #define C_ucNeverStopForDebug       (0)
 #define C_ucSizeOfErrTxt            (512)
 #define C_uwErmNoErr                (0)
+#define Erm_M_AffectLastErrorInfo(stMyLastErrorInfo, ModuleName, uwErrNum, ulMyChannelId, lMyDebugData, ucModuleId, p_cFileName, uwLineNumber) \
+{ \
+    stMyLastErrorInfo.uwLastErr = (uwErrNum); \
+    stMyLastErrorInfo.ucLastFailedModuleId = (ucModuleId); \
+    Erm_M_DebugAffect(stMyLastErrorInfo.lDebugData, (long)lMyDebugData); \
+    Erm_M_AffectUlChannelId(stMyLastErrorInfo.ulChannelId, ulMyChannelId); \
+}
+#define Erm_M_AffectUlChannelId(A, B) ((A) = (B))
 #define Erm_M_CheckLenOfTxt(szTxt)
 #ifdef __ERROR_STRINGS__
 #define Erm_M_ClearLastError(ulMyChannelId) \
@@ -51,6 +59,7 @@ extern void (*p_fn_ExitAppliCallBack)(void);
 #define Erm_M_ClearLastError(ulMyChannelId) \
     Erm_fn_ClearLastError(ulMyChannelId)
 #endif
+#define Erm_M_DebugAffect(A, B)
 #define Erm_M_GetModuleInformation(szModuleFullName, ucModuleId) \
     *((char *)(szModuleFullName)) = '\0'
 #ifdef __ERROR_STRINGS__
@@ -68,6 +77,9 @@ extern void (*p_fn_ExitAppliCallBack)(void);
         g_uc##ModuleAbreviation##ModuleId = Erm_fn_ucInitErrMsg(); \
 }
 #endif
+#define Erm_M_PrintInfoWindowWithPersonalMsg(szTxt1, szTxt2, szTxt3)
+#define Erm_M_PrintSeparationBegin()
+#define Erm_M_PrintSeparationEnd()
 #ifdef __ERROR_STRINGS__
 #define Erm_M_UpdateLastError(ModuleName, ulChannelId, uwErrNum, lDebugData, \
                               ucOpenInfoWindow, ucStopForDebug, szPersonalMsg) \
@@ -83,6 +95,8 @@ extern void (*p_fn_ExitAppliCallBack)(void);
                             (ulChannelId), (uwErrNum), (lDebugData), \
                             (ucOpenInfoWindow), (ucStopForDebug), (szPersonalMsg))
 #endif
+#define Erm_M_p_stFindstMyLastErrorInfo(ulChannelId) Erm_fn_p_stFindstMyLastErrorInfo(ulChannelId)
+#define Erm_M_szGetLastErrorString(A) ""
 #define Erm_M_uwCheckError(ModuleName, ulChannelId) Erm_fn_uwCheckError(g_uc## ModuleName ##ModuleId, ulChannelId)
 #ifdef __ERROR_STRINGS__
 struct tdstErrorMsg_

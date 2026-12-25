@@ -323,6 +323,239 @@ struct tdstNodeInterpret_* fn_p_stGetRadiusWP(struct HIE_tdstSuperObject_* p_Sup
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	struct tdstGetSetParam_ stParam;
+	float xRadius;
+	float xRadiusPrevious;
+	float xRadiusNext;
+	struct MTH3D_tdstVector_ stRadiusVec;
+	struct MTH3D_tdstVector_ stProjectedPos;
+	struct WP_tdstWayPoint_ *hPrevious;
+	struct WP_tdstWayPoint_ *hCurrent;
+	struct WP_tdstWayPoint_ *hNext;
+	struct MTH3D_tdstVector_ stV1;
+	struct MTH3D_tdstVector_ stPV1;
+	struct MTH3D_tdstVector_ stV2;
+	struct MTH3D_tdstVector_ stPV2;
+	struct MTH3D_tdstVector_ stPosPrevious;
+	struct MTH3D_tdstVector_ stPosCurrent;
+	struct MTH3D_tdstVector_ stPosNext;
+	struct MTH3D_tdstVector_ stPlaneNormal;
+	struct MTH3D_tdstVector_ stSighting;
+	float xPlaneDist;
+	float xDC1;
+	float xDC2;
+	float xTimeParameter;
+	float xReturnValue;
+	unsigned char ucVarId1;
+	unsigned char ucVarId2;
+	unsigned char bWpAreAligned;
+	struct AI_tdstMind_ *p_stMind;
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+	struct MTH3D_tdstVector_ *p_stCharPos;
+	struct MTH3D_tdstVector_ stP1;
+	struct MTH3D_tdstVector_ stP2;
+	struct MTH3D_tdstVector_ stCentre;
+	struct MTH3D_tdstVector_ stTemp;
+	float xDP1;
+	float xDP2;
+	float xCos;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+	bWpAreAligned = 0;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+	p_stCharPos = (struct MTH3D_tdstVector_ *)&hNewSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+
+	M_vEvalNextVarId(p_stMind, ucVarId1);
+	M_vEvalNextVarId(p_stMind, ucVarId2);
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+	hPrevious = M_GetSetParam_WayPointValue(p_stValue);
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+	hCurrent = M_GetSetParam_WayPointValue(p_stValue);
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+	hNext = M_GetSetParam_WayPointValue(p_stValue);
+
+	if (hNext == NULL || hPrevious == NULL || hCurrent == NULL)
+	{
+		M_GetSetParam_xValue(p_stValue) = -10.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	WP_fnv_WayPoint_GetVertex(hPrevious, &stPosPrevious);
+	WP_fnv_WayPoint_GetVertex(hCurrent, &stPosCurrent);
+	WP_fnv_WayPoint_GetVertex(hNext, &stPosNext);
+
+	MTH3D_M_vSubVector(&stV1, &stPosCurrent, &stPosPrevious);
+	MTH3D_M_vNormalizeVector(&stV1, &stV1);
+	MTH3D_M_vSubVector(&stV2, &stPosNext, &stPosCurrent);
+	MTH3D_M_vNormalizeVector(&stV2, &stV2);
+
+	xRadius = WP_fnx_WayPoint_GetRadius(hCurrent);
+	xRadiusPrevious = WP_fnx_WayPoint_GetRadius(hPrevious);
+	xRadiusNext = WP_fnx_WayPoint_GetRadius(hNext);
+
+	MTH3D_M_vMulScalarVector(&stP1, xRadius, &stV1);
+	MTH3D_M_vSubVector(&stP1, &stPosCurrent, &stP1);
+	MTH3D_M_vMulScalarVector(&stP2, xRadius, &stV2);
+	MTH3D_M_vAddVector(&stP2, &stPosCurrent, &stP2);
+
+	MTH3D_M_vCrossProductVectorWithoutBuffer(&stPlaneNormal, &stV1, &stV2);
+	if (MTH_M_bEqualZero(stPlaneNormal.xX) && MTH_M_bEqualZero(stPlaneNormal.xY) && MTH_M_bEqualZero(stPlaneNormal.xZ))
+	{
+		bWpAreAligned = 1;
+		stPlaneNormal.xZ = 1.0f;
+	}
+
+	MTH3D_M_vNormalizeVector(&stPlaneNormal, &stPlaneNormal);
+
+	xPlaneDist = -MTH3D_M_xDotProductVector(&stPlaneNormal, &stPosPrevious);
+
+	MTH3D_M_vSubVector(&stPV1, p_stCharPos, &stPosPrevious);
+	xDP1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
+	MTH3D_M_vMulScalarVector(&stPV1, xDP1, &stV1);
+	MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosPrevious);
+
+	MTH3D_M_vSubVector(&stPV2, p_stCharPos, &stPosCurrent);
+	xDP2 = MTH3D_M_xDotProductVector(&stPV2, &stV2);
+	xDC1 = -MTH3D_M_xDotProductVector(&stPV2, &stV1);
+	MTH3D_M_vMulScalarVector(&stPV2, xDP2, &stV2);
+	MTH3D_M_vAddVector(&stPV2, &stPV2, &stPosCurrent);
+
+	MTH3D_M_vSubVector(&stTemp, p_stCharPos, &stPosNext);
+	xDC2 = -MTH3D_M_xDotProductVector(&stTemp, &stV2);
+
+	if (xDP1 < xRadiusPrevious)
+	{
+		M_GetSetParam_xValue(p_stValue) = -3.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	if (xDC2 < xRadiusNext)
+	{
+		M_GetSetParam_xValue(p_stValue) = 3.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	if ((xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 > xRadius) || (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 > xRadius))
+	{
+		M_GetSetParam_xValue(p_stValue) = 4.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	if (xDP1 > xRadiusPrevious && xDC1 > xRadius && xDP2 < xRadius)
+	{
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stPV1); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stV1); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+		M_GetSetParam_xValue(p_stValue) = -2.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	if (xDP2 > xRadius && xDC2 > xRadiusNext && xDC1 < xRadius)
+	{
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stPV2); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stV2); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+		M_GetSetParam_xValue(p_stValue) = 2.0f; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+
+	if (!bWpAreAligned)
+	{
+		MTH3D_M_vCrossProductVectorWithoutBuffer(&stPV1, &stPlaneNormal, &stV1);
+		MTH3D_M_vCrossProductVectorWithoutBuffer(&stPV2, &stPlaneNormal, &stV2);
+
+		if (stPV1.xX - stPV2.xX != 0.0f)
+		{
+			xTimeParameter = (stP2.xX - stP1.xX) / (stPV1.xX - stPV2.xX);
+		}
+		else if (stPV1.xY - stPV2.xY != 0.0f)
+		{
+			xTimeParameter = (stP2.xY - stP1.xY) / (stPV1.xY - stPV2.xY);
+		}
+		else if (stPV1.xZ - stPV2.xZ != 0.0f)
+		{
+			xTimeParameter = (stP2.xZ - stP1.xZ) / (stPV1.xZ - stPV2.xZ);
+		}
+		else
+		{
+			M_GetSetParam_xValue(p_stValue) = -11.0f; p_stValue->eType = E_vt_Float;
+			return p_stTree;
+		}
+
+		MTH3D_M_vMulScalarVector(&stCentre, xTimeParameter, &stPV1);
+		MTH3D_M_vAddVector(&stCentre, &stCentre, &stP1);
+		xRadius = xTimeParameter;
+
+		MTH3D_M_vMulScalarVector(&stProjectedPos, -xPlaneDist - MTH3D_M_xDotProductVector(&stPlaneNormal, p_stCharPos), &stPlaneNormal);
+		MTH3D_M_vAddVector(&stProjectedPos, &stProjectedPos, p_stCharPos);
+
+		MTH3D_M_vSubVector(&stRadiusVec, &stProjectedPos, &stCentre);
+		MTH3D_M_vNormalizeVector(&stRadiusVec, &stRadiusVec);
+
+		MTH3D_M_vCrossProductVectorWithoutBuffer(&stSighting, &stPlaneNormal, &stRadiusVec);
+
+		xTimeParameter = (float)acos(MTH3D_M_xDotProductVector(&stPV1, &stPV2));
+		if (xTimeParameter != 0.0f)
+		{
+			MTH3D_M_vNegVector(&stPV1, &stPV1);
+			xCos = MTH3D_M_xDotProductVector(&stRadiusVec, &stPV1);
+			if (xCos >= 1.0f)
+				xReturnValue = 0.0f;
+			else
+				xReturnValue = (float)acos(xCos) / xTimeParameter;
+		}
+		else
+		{
+			M_GetSetParam_xValue(p_stValue) = -12.0f; p_stValue->eType = E_vt_Float;
+			return p_stTree;
+		}
+
+		MTH3D_M_vMulScalarVector(&stRadiusVec, xRadius, &stRadiusVec);
+		MTH3D_M_vAddVector(&stProjectedPos, &stCentre, &stRadiusVec);
+
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stProjectedPos); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stSighting); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+
+		M_GetSetParam_xValue(p_stValue) = xReturnValue; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+	else
+	{
+		MTH3D_M_vSubVector(&stPV1, p_stCharPos, &stP1);
+		xDP1 = MTH3D_M_xDotProductVector(&stPV1, &stV1);
+		if (xRadius != 0.0f)
+		{
+			xReturnValue = xDP1 / (2.0f * xRadius);
+			MTH3D_M_vMulScalarVector(&stPV1, xRadius, &stV1);
+			MTH3D_M_vAddVector(&stPV1, &stPV1, &stPosCurrent);
+			MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stPV1); stParam.eType = E_vt_Vector;
+			fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+		}
+		else
+		{
+			xReturnValue = 0.0f;
+			MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stPosCurrent); stParam.eType = E_vt_Vector;
+			fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+		}
+		MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(&stParam), &stV1); stParam.eType = E_vt_Vector;
+		fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+
+		M_GetSetParam_xValue(p_stValue) = xReturnValue; p_stValue->eType = E_vt_Float;
+		return p_stTree;
+	}
+}
+
 struct tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct WP_tdstWayPoint_* hWP;

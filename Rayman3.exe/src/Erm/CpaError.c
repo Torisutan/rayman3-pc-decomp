@@ -3,6 +3,7 @@
 #include "ERM.h"
 #include "IPT.h"
 #include "MMG.h"
+#include "PrivErm.h"
 #include <stdio.h>
 #include <windows.h>
 
@@ -124,6 +125,60 @@ void Erm_fn_ClearLastError(unsigned int ulChannelId)
     {
         Erm_fn_v_PrintErrMsg("Explicit request for clear of the last error.\n But there is no error !", "");
     }
+}
+
+void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char ucModuleId,
+                              unsigned int ulChannelId, unsigned short uwErrNum,
+                              int lDebugData, unsigned char ucOpenInfoWindow,
+                              unsigned char ucStopForDebug, char *szPersonalMsg)
+{
+    struct tdstLastErrorInfo_ *p_stMyLastErrorInfo;
+
+    Erm_M_PrintSeparationBegin();
+    p_stMyLastErrorInfo = Erm_M_p_stFindstMyLastErrorInfo(ulChannelId);
+    if (p_stMyLastErrorInfo == NULL)
+    {
+        Erm_fn_v_PrintErrMsg("Error in the Erm:", "There is no more Channel error to raise the new error.\nPerhaps the constant C_ucErmNbOfErrorChannel is too low.");
+        Erm_M_PrintInfoWindow("Error in the Erm:", "There is no more Channel error to raise the new error.\nPerhaps the constant C_ucErmNbOfErrorChannel is too low.");
+        Erm_M_Error_Exit();
+    }
+    else
+    {
+        if ((*p_stMyLastErrorInfo).uwLastErr != C_uwErmNoErr)
+        {
+            Erm_fn_v_PrintErrMsg("Strange!\nThe last error was never treated", "");
+            Erm_M_PrintInfoWindow("Strange!\tThe last error was never treated\n\nThe last error was:", Erm_M_szGetLastErrorString(*p_stMyLastErrorInfo));
+        }
+        Erm_M_AffectLastErrorInfo((*p_stMyLastErrorInfo), ModuleName, uwErrNum, ulChannelId, lDebugData, ucModuleId, p_cFileName, uwLineNumber);
+        if ((*p_stMyLastErrorInfo).uwLastErr < uwStartOfWarningsId)
+        {
+
+            if (szPersonalMsg == NULL)
+            {
+                Erm_fn_v_PrintErrMsg("Fatale error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)));
+                Erm_M_PrintInfoWindow("Fatale error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)));
+            }
+            else
+            {
+                Erm_fn_v_PrintErrMsgWithPersonalMsg("\nFatale error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)), szPersonalMsg);
+                Erm_M_PrintInfoWindowWithPersonalMsg("Fatale error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)), szPersonalMsg);
+            }
+            Erm_M_Error_Exit();
+        }
+        else
+        {
+
+            if (szPersonalMsg == NULL)
+            {
+                Erm_fn_v_PrintErrMsg("Warning error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)));
+            }
+            else
+            {
+                Erm_fn_v_PrintErrMsgWithPersonalMsg("Warning error: ", Erm_M_szGetLastErrorString((*p_stMyLastErrorInfo)), szPersonalMsg);
+            }
+        }
+    }
+    Erm_M_PrintSeparationEnd();
 }
 
 void FUN_0043e4f0(void)

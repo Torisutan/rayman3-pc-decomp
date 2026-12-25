@@ -6,6 +6,7 @@
 #include "ago.h"
 #include "AIMacros.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "SPO.h"
 
 #define M_ActionTableCurrentEntry(p_stInt)    (M_ActionTable(p_stInt)->ucCurrentEntry)
 
@@ -99,6 +100,16 @@ struct tdstNodeInterpret_* fn_p_stEvalField(struct HIE_tdstSuperObject_* p_Super
     bResult = fn_ucGetFieldValue(p_stTree->uDummy.uId.eFieldId, p_SuperObjPerso, p_stValue);
     if (!bResult)
         fn_vOnAIErm_M_UpdateLastError(10, 0);
+    return ++p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stEvalDsgVarRef(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    unsigned char ucId = (unsigned char)M_ucVarIdInterpret(p_stTree);
+
+    (void)fn_ucGetDsgVar(ucId, 0, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stValue);
+
     return ++p_stTree;
 }
 

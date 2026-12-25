@@ -32,4 +32,7 @@ unsigned short fn_uwGetObjectTableNumberOfelements(struct tdstObjectsTablesList_
 void fn_vCopyObjectFromObjectTabletoAnother(struct tdstObjectsTablesList_* _hTargetTable, struct tdstObjectsTablesList_* _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject);
 void fn_vReInitObjectTable(struct tdstObjectsTablesList_* param0);
 
+#define C_wTdO_Mirror           4
+#define C_wTdO_PhysicalObject   0
+
 #endif

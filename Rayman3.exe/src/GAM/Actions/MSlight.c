@@ -39,18 +39,6 @@ static __inline void LU_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix
     MTH4D_fn_vCopy4DTo3DVector(_p_stTrans, &_hMatrix->stTransformMatrix.stCol_3);
 }
 
-static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
-{
-    if (hMSLight)
-    {
-        *ucIndex1 = hMSLight->ucFirstRLI;
-        *ucIndex2 = hMSLight->ucSecondRLI;
-        *xPercent = (float)hMSLight->ucBlendPercent / 100.0f;
-        return hMSLight->ucNbRLIUse;
-    }
-    return 0;
-}
-
 struct GLI_tdstLight_ **__cdecl fn_pp_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
 {
     return(&(h_MSLight->p_stLight));
@@ -570,6 +558,29 @@ void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_ *p_stDest, struct MTH4D
     p_stDest->xX = p_stSrc->xX;
     p_stDest->xY = p_stSrc->xY;
     p_stDest->xZ = p_stSrc->xZ;
+}
+
+static unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
+{
+    if (hMSLight)
+    {
+        *ucIndex1 = hMSLight->ucFirstRLI;
+        *ucIndex2 = hMSLight->ucSecondRLI;
+        *xPercent = (float)hMSLight->ucBlendPercent / 100.0f;
+        return hMSLight->ucNbRLIUse;
+    }
+    return 0;
+}
+
+unsigned char fn_ucGetNumberOfRLIFromCharacter(struct HIE_tdstSuperObject_* hSprObj, unsigned char* p_ucIndex1, unsigned char* p_ucIndex2, float* p_xPercent)
+{
+    unsigned char ucNbRLIUse = 0;
+
+    if (hSprObj->ulTypeOfLinkedObject == HIE_C_ulActor)
+    {
+        ucNbRLIUse = fn_ucGetNumberOfRLI(M_GetMSHandle(hSprObj, MSLight), p_ucIndex1, p_ucIndex2, p_xPercent);
+    }
+    return ucNbRLIUse;
 }
 
 void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)

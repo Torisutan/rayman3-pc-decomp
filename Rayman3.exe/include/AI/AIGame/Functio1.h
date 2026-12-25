@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_FUNCTIO1_H__
 #define __AI_AIGAME_FUNCTIO1_H__
 
+struct DNM_stObstacle;
 struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
@@ -54,5 +55,6 @@ struct tdstNodeInterpret_* fn_p_stNamesFunc(struct HIE_tdstSuperObject_* p_Super
 struct tdstNodeInterpret_* fn_p_stSaveCurrentResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stTextToInt(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stVectorAndAngle(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+unsigned short fn_xMaskOfObstacle(struct DNM_stObstacle* p_stObstacle);
 
 #endif

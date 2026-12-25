@@ -76,6 +76,39 @@ MTH_tdxReal xDT, MTH_tdxReal xCoef)
     return lCall;
 }
 
+void MEC_fn_vBaseManager(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT)
+{
+	long lCall, lCounter;
+
+	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xBaseCoeff );
+
+	MEC_fn_vSlowMode (p_stDynamic,lCall);
+	MEC_fn_vBaseObstacleManagement ( p_stDynamic, hSupObj, xDT );
+	for (lCounter=1; lCounter<lCall; lCounter++)
+	{
+		MEC_fn_vRepeatMove (p_stDynamic);
+		MEC_fn_vBaseObstacleManagement ( p_stDynamic, hSupObj, xDT );
+	}
+	MEC_fn_vNormalMode (p_stDynamic,lCall);
+}
+
+void MEC_fn_vWalkManager(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT)
+{
+	long lCall, lCounter;
+
+	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xWalkCoeff );
+
+	MEC_fn_vSlowMode (p_stDynamic,lCall);
+	MEC_fn_vGroundObstacleManagement ( p_stDynamic, hSupObj, xDT );
+	for (lCounter=1; lCounter<lCall; lCounter++)
+	{
+		g_lCallCounter = 0;
+		MEC_fn_vRepeatMove (p_stDynamic);
+		MEC_fn_vGroundObstacleManagement ( p_stDynamic, hSupObj, xDT );
+	}
+	MEC_fn_vNormalMode (p_stDynamic,lCall);
+}
+
 void FUN_005099c0(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
     if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))

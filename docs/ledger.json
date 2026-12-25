@@ -7631,6 +7631,12 @@
   "len": 243,
   "status": "EXACT"
  },
+ "0043e410": {
+  "name": "Erm_fn_v_UpdateLastError",
+  "src": "Rayman3.exe/src/Erm/CpaError.c",
+  "len": 214,
+  "status": "EXACT"
+ },
  "0043e4f0": {
   "name": "FUN_0043e4f0",
   "src": "Rayman3.exe/src/Erm/CpaError.c",
@@ -12291,6 +12297,18 @@
   "name": "MTH4D_fn_vCopy4DTo3DVector",
   "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
   "len": 25,
+  "status": "EXACT"
+ },
+ "00461940": {
+  "name": "fn_ucGetNumberOfRLI",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 48,
+  "status": "EXACT"
+ },
+ "00461970": {
+  "name": "fn_ucGetNumberOfRLIFromCharacter",
+  "src": "Rayman3.exe/src/GAM/Actions/MSlight.c",
+  "len": 27,
   "status": "EXACT"
  },
  "00461990": {
@@ -19673,6 +19691,12 @@
   "len": 84,
   "status": "EXACT"
  },
+ "004ce570": {
+  "name": "WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB",
+  "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
+  "len": 422,
+  "status": "EXACT"
+ },
  "004ce720": {
   "name": "WPG_fn_hBuildOrderedPathFromAtoB",
   "src": "Rayman3.exe/src/AI/AIBase/WPgraphe.c",
@@ -20117,6 +20141,12 @@
   "len": 97,
   "status": "EXACT"
  },
+ "004d53e0": {
+  "name": "fn_p_stGetCPUCounter",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "004d5400": {
   "name": "fn_p_stFunctTurnToPosition",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
@@ -20175,6 +20205,12 @@
   "name": "fn_xMaskOfObstacle",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 58,
+  "status": "EXACT"
+ },
+ "004d6be0": {
+  "name": "fn_p_stGetCollidePoint",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 1460,
   "status": "EXACT"
  },
  "004d71a0": {
@@ -20391,6 +20427,12 @@
   "name": "fn_p_stGetRadiusWP",
   "src": "Rayman3.exe/src/AI/AIGame/Function.c",
   "len": 49,
+  "status": "EXACT"
+ },
+ "004da230": {
+  "name": "fn_p_stInterpolationBt3WP",
+  "src": "Rayman3.exe/src/AI/AIGame/Function.c",
+  "len": 4236,
   "status": "EXACT"
  },
  "004db2c0": {
@@ -20807,6 +20849,12 @@
   "len": 47,
   "status": "EXACT"
  },
+ "004dea00": {
+  "name": "fn_p_stEvalDsgVarRef",
+  "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
+  "len": 41,
+  "status": "EXACT"
+ },
  "004dea30": {
   "name": "fn_p_stEvalConstant",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
@@ -21135,6 +21183,12 @@
   "name": "fn_p_stVectorDotOperator",
   "src": "Rayman3.exe/src/AI/AIGame/Operator.c",
   "len": 79,
+  "status": "EXACT"
+ },
+ "004dfba0": {
+  "name": "fn_p_stAffectOperator",
+  "src": "Rayman3.exe/src/AI/AIGame/Operator.c",
+  "len": 1675,
   "status": "EXACT"
  },
  "004e0230": {
@@ -21885,6 +21939,12 @@
   "name": "CAM_fn_vFillVectorArray",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
   "len": 1333,
+  "status": "EXACT"
+ },
+ "004e5520": {
+  "name": "CAM_fn_cFindNewGoodIdealPos",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 336,
   "status": "EXACT"
  },
  "004e5670": {
@@ -23747,6 +23807,12 @@
   "len": 34,
   "status": "EXACT"
  },
+ "004fb380": {
+  "name": "FUN_004fb380",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
+  "len": 131,
+  "status": "EXACT"
+ },
  "004fb410": {
   "name": "FUN_004fb410",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawObj.c",
@@ -24455,6 +24521,12 @@
   "len": 50,
   "status": "EXACT"
  },
+ "00503a30": {
+  "name": "MOR_fn_vRemoveMorph2",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 116,
+  "status": "EXACT"
+ },
  "00504010": {
   "name": "MOR_fn_vDeletePhysicalObject",
   "src": "Rayman3.exe/src/MOR/specif/dupobjmp.c",
@@ -24509,10 +24581,46 @@
   "len": 242,
   "status": "EXACT"
  },
+ "00504620": {
+  "name": "IPO_fn_vUpdateAllIPOAfterTransition",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 68,
+  "status": "EXACT"
+ },
+ "00504670": {
+  "name": "IPO_fn_vComputeRadiosity",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00504690": {
+  "name": "IPO_fn_vInternalComputeRLI",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "00504700": {
+  "name": "IPO_fn_vInternalComputeRLI_Normal",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 725,
+  "status": "EXACT"
+ },
  "005049e0": {
   "name": "IPO_fn_vInternalComputeRLI_Add",
   "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
   "len": 380,
+  "status": "EXACT"
+ },
+ "00504b60": {
+  "name": "IPO_fn_bIsUpToDate",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 42,
+  "status": "EXACT"
+ },
+ "00504b90": {
+  "name": "IPO_fn_fGetPreviousRatio",
+  "src": "Rayman3.exe/src/IPO/IPO_RLI.c",
+  "len": 37,
   "status": "EXACT"
  },
  "00504bc0": {
@@ -25563,6 +25671,18 @@
   "name": "MEC_fn_lComputeCall",
   "src": "Rayman3.exe/src/MEC/MECBase.c",
   "len": 252,
+  "status": "EXACT"
+ },
+ "005098e0": {
+  "name": "MEC_fn_vBaseManager",
+  "src": "Rayman3.exe/src/MEC/MECBase.c",
+  "len": 105,
+  "status": "EXACT"
+ },
+ "00509950": {
+  "name": "MEC_fn_vWalkManager",
+  "src": "Rayman3.exe/src/MEC/MECBase.c",
+  "len": 109,
   "status": "EXACT"
  },
  "005099c0": {
@@ -28121,6 +28241,12 @@
   "len": 108,
   "status": "EXACT"
  },
+ "0058ab20": {
+  "name": "FUN_0058ab20",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 125,
+  "status": "EXACT"
+ },
  "0058aba0": {
   "name": "MAT_fn_vInitTransformationAndType",
   "src": "Rayman3.exe/src/Mat/matsp.c",
@@ -28275,6 +28401,12 @@
   "name": "MAT_fn_xGetXScale",
   "src": "Rayman3.exe/src/Mat/matspscl.c",
   "len": 104,
+  "status": "EXACT"
+ },
+ "0058e190": {
+  "name": "MAT_fn_vInitTransformationWithNonDiagonalScale",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 525,
   "status": "EXACT"
  },
  "0058e3a0": {
@@ -28445,6 +28577,12 @@
   "len": 32,
   "status": "EXACT"
  },
+ "0058eed0": {
+  "name": "SAI_fn_hCreateAListEntry",
+  "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
+  "len": 82,
+  "status": "EXACT"
+ },
  "0058ef30": {
   "name": "SAI_fn_vIsolateAllListEntryByMemoryLevel",
   "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
@@ -28467,6 +28605,18 @@
   "name": "SAI_fn_bFreeAnElementFromList",
   "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
   "len": 101,
+  "status": "EXACT"
+ },
+ "0058f0c0": {
+  "name": "SAI_fn_bInsertAnElementInList",
+  "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
+  "len": 663,
+  "status": "EXACT"
+ },
+ "0058f360": {
+  "name": "SAI_fn_bRestoreAnElementFromList",
+  "src": "Rayman3.exe/src/SAI/SAI_Priv.c",
+  "len": 184,
   "status": "EXACT"
  },
  "0058f420": {

@@ -1653,6 +1653,15 @@ struct tdstNodeInterpret_* fn_p_stDotProduct(struct HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stGetCPUCounter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    unsigned long ulValue;
+
+    ulValue = TMR_fn_ulFastGetInternalCounter();
+    M_Full_GetSetParam_Integer(p_stValue, ulValue);
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stFunctTurnToPosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
 	struct tdstGetSetParam_ stParam;

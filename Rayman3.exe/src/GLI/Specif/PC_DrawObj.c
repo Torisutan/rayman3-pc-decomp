@@ -785,6 +785,27 @@ long __fastcall FUN_00496930(struct GLI_tdstLight_ *p_stLight)
     return 0;
 }
 
+void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+{
+    struct tdstObjectsTablesList_* hList;
+    struct PO_tdstPhysicalObject_* hPhysicalObject;
+    long i;
+
+    if (hFamily == NULL)
+        return;
+    for (hList = hFamily->hForObjectsTablesList.hFirstElementSLk; hList != NULL; hList = hList->hNextBrotherSLk)
+    {
+        for (i = 0; i < hList->wNumberOfElement; i++)
+        {
+            if (hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
+            {
+                hPhysicalObject = hList->d_stObjectsTable[i].h_Target;
+                FUN_004fb330(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(hPhysicalObject), 0), p_vUnknown, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+            }
+        }
+    }
+}
+
 void FUN_004fb410(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
 {
     struct HIE_tdstSuperObject_ *hChild;
