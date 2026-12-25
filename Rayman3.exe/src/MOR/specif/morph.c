@@ -22,6 +22,8 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 
+__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate);
+
 #define HIE_fn_vSetSuperObjectObjectAndType(_hSprObj, _hObj, _lType) \
 {\
   HIE_M_vSetSuperObjectMember(_hSprObj, ulTypeOfLinkedObject, _hObj ? _lType : HIE_C_ulSuperObject);\
@@ -46,6 +48,9 @@ struct MOR_stMorphStruct_ {
 };
 
 struct MOR_stMorphStruct_ g_MorphTasksList[50];
+
+void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
+void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp);
 
 struct MOR_DEntry_ {
     struct PO_tdstPhysicalObject_* hBaseObject;
@@ -228,6 +233,14 @@ short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _
     return xMorphListIndex;
 }
 
+void FUN_00503320(struct MOR_stMorphStruct_ *mp)
+{
+    long i;
+
+    for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(mp->pMorphedPhysicalObject->_hVisualSet); i++)
+        FUN_00489ad0(mp->pMorphedPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject, 0);
+}
+
 void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_ *mp)
 {
     MTH_tdxReal xMorphRatio;
@@ -271,6 +284,74 @@ void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
 	memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
 
 	mp->bInUse = FALSE;
+}
+
+void GEO_fn_vMorphAddInMainLoop(void)
+{
+    float axTmp[10];
+    float axRate[10];
+    float xDeltaTime;
+    short i;
+    struct MOR_stMorphStruct_* mp;
+    float* p_xRate;
+    short j;
+
+    for (i = 0; i < 50; i++)
+    {
+        mp = &g_MorphTasksList[i];
+        if (!mp->bInUse)
+            continue;
+        if (mp->iNbMillisecond == 0)
+            continue;
+        if (mp->ucMorphType == 4)
+            continue;
+        p_xRate = axRate;
+        for (j = 0; j < mp->ucNbTarget; j++)
+        {
+            p_xRate[j] = (mp->axEnd[j] - mp->axStart[j]) / (float)mp->iNbMillisecond;
+            xDeltaTime = (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+            mp->axCurrent[j] += xDeltaTime * p_xRate[j];
+        }
+        switch (mp->ucMorphType)
+        {
+        case 1:
+            if (MOR_fn_bIsMorphOver(mp, axRate))
+            {
+                fn_vPushAllocModeAccordingToObject(mp->hActorSuperObject);
+                fn_vRemoveChannelFromMorphList(((struct tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);
+                GAM_fn_vPopAllocMode();
+                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+                MOR_fn_vCleanMorph(mp);
+            }
+            else
+            {
+                MOR_fn_vMorphTo(mp);
+                FUN_00503320(mp);
+            }
+            break;
+        case 2:
+            if (MOR_fn_bIsMorphOver(mp, axRate))
+            {
+                memcpy(mp->axCurrent, mp->axEnd, mp->ucNbTarget * sizeof(float));
+                mp->iNbMillisecond = 0;
+            }
+            MOR_fn_vMorphTo(mp);
+            FUN_00503320(mp);
+            break;
+        case 3:
+            if (MOR_fn_bIsMorphOver(mp, axRate))
+            {
+                memcpy(axTmp, mp->axStart, mp->ucNbTarget * sizeof(float));
+                memcpy(mp->axStart, mp->axEnd, mp->ucNbTarget * sizeof(float));
+                memcpy(mp->axCurrent, mp->axEnd, mp->ucNbTarget * sizeof(float));
+                memcpy(mp->axEnd, axTmp, mp->ucNbTarget * sizeof(float));
+                mp->ucMorphType = 2;
+            }
+            MOR_fn_vMorphTo(mp);
+            FUN_00503320(mp);
+            break;
+        }
+    }
 }
 
 void fn_vLastDeinitMorphTaskList(void)

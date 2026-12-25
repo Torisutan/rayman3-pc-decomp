@@ -614,3 +614,29 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedurePS2ChangeReverb(struct HIE_tdstS
 
     return p_stTree;
 }
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedurePS2SetReverbOn(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    int s32_Channels;
+    int s32_On;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Channels = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_On = stParam.uDummy.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_SND_PS2SetReverbOn:
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
+    }
+
+    return p_stTree;
+}

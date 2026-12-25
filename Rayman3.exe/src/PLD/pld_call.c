@@ -47,6 +47,14 @@
 #include "LDR/Specif/u_string.h"
 #include "SAI/Sai_str.h"
 
+void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest);
+
+extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
+extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+extern struct GLI_tdstTexture_ *DAT_007f0be0[1024];
+extern unsigned long DAT_007efbe0[1024];
+void FUN_00471030(unsigned char ucChannel);
+
 extern char DAT_006152F8[];
 extern char DAT_005AF33C[];
 #define PLD_M_vReadBank(_a_lTable, _iStack) \
@@ -168,6 +176,15 @@ void FUN_0049b980(unsigned long *p_ulValue, unsigned long ulAlign)
         *p_ulValue = *p_ulValue - *p_ulValue % ulAlign + ulAlign;
 }
 
+void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest)
+{
+    struct stStructDef_ *p_stDef = &g_stStructArray[lType];
+
+    if (p_vDest)
+        memcpy(p_vDest, *p_pSource, p_stDef->u32ActualSize * lNumber);
+    *p_pSource += p_stDef->u32ActualSize * lNumber;
+}
+
 #pragma optimize("", off)
 char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
 {
@@ -181,6 +198,11 @@ char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
     return MNC_fn_pcLoadArea(szFile, _eAreaId);
 }
 #pragma optimize("", on)
+
+void FUN_0049ba80(char *p_cBase, long lOffset)
+{
+    *(unsigned long *)(p_cBase + lOffset) = (unsigned long)SND_fn_pstGetBlockEventFromId(*(unsigned long *)(p_cBase + lOffset));
+}
 
 char *FUN_0049baa0(unsigned char ucId)
 {
@@ -299,6 +321,59 @@ void PLD_fn_vUnLoadLevelFamilies(void)
     {
         if (fn_bGetFamilyProperty(p_stThisFamily, 1) && g_ax_pA3dGENERAL[p_stThisFamily->ucStorageBank])
             FUN_0049c3b0(p_stThisFamily->ucStorageBank);
+    }
+}
+
+void PLD_fn_vUnLoadLevel(void)
+{
+    unsigned long i;
+
+    SND_fn_bUnloadBank("GAME");
+    HMU_fn_vDeleteLevelMemories();
+    MNC_fn_pcUnLoadArea(1);
+    for (i = 0; i < g_stFixInfo.ulNbObject; i++)
+    {
+        ((struct tdstEngineObject_ *)g_stFixInfo.a20_stObjects[i])->h_3dData->p_stCurrentHieCouples = NULL;
+        ((struct tdstEngineObject_ *)g_stFixInfo.a20_stObjects[i])->h_3dData->wCurrentHieNbCouples = 0;
+    }
+}
+
+void PLD_fn_vUnLoadTransition(void)
+{
+    struct GLI_tdstTexture_ *a_p_stTexture[1024];
+    unsigned long a_ulMemoryChannel[1024];
+    char szTransitIdentifier[9] = "transit ";
+    long lTransitionNumber;
+    long lAreaToFree;
+
+    lTransitionNumber = fn_lGetTransitionBloc();
+    if (fn_bDoTransition())
+    {
+        memcpy(a_p_stTexture, GLI_gs_aDEFTableOfTextureAlreadyRead, sizeof(a_p_stTexture));
+        memcpy(a_ulMemoryChannel, GLI_gs_aDEFTableOfTextureMemoryChannels, sizeof(a_ulMemoryChannel));
+        memcpy(GLI_gs_aDEFTableOfTextureAlreadyRead, DAT_007f0be0, sizeof(a_p_stTexture));
+        memcpy(GLI_gs_aDEFTableOfTextureMemoryChannels, DAT_007efbe0, sizeof(a_ulMemoryChannel));
+    }
+    if (fn_bDoTransition())
+        lTransitionNumber = (lTransitionNumber == 1) ? 2 : 1;
+    lAreaToFree = (lTransitionNumber == 2) ? 2 : 3;
+    if (lTransitionNumber == 2)
+    {
+        FUN_00471030(HMU_fn_ucGetTransition1NormalMemoryBlock());
+        HMU_fn_vDeleteTransition1Memories();
+    }
+    else
+    {
+        FUN_00471030(HMU_fn_ucGetTransition2NormalMemoryBlock());
+        HMU_fn_vDeleteTransition2Memories();
+    }
+    szTransitIdentifier[7] = (char)('0' + lTransitionNumber);
+    SND_fn_bUnloadBank(szTransitIdentifier);
+    MNC_fn_pcUnLoadArea(lAreaToFree);
+    if (fn_bDoTransition())
+    {
+        memcpy(GLI_gs_aDEFTableOfTextureAlreadyRead, a_p_stTexture, sizeof(a_p_stTexture));
+        memcpy(GLI_gs_aDEFTableOfTextureMemoryChannels, a_ulMemoryChannel, sizeof(a_ulMemoryChannel));
     }
 }
 

@@ -626,6 +626,7 @@ class CUnknownWav5 : public CWavResObj
 {
 public:
     CUnknownWav5(CPCWavResData &ro_ResData);
+    virtual ~CUnknownWav5();
 };
 
 class CUnknownWav6
@@ -641,6 +642,7 @@ class CUnknownWav7 : public CUnknownWav5
 {
 public:
     CUnknownWav7(CPCWavResData &ro_ResData);
+    virtual ~CUnknownWav7();
 };
 
 class CUnknownWav8 : public CUnknownWav5, public CNotifTarget

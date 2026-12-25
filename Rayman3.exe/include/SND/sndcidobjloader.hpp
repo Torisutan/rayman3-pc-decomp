@@ -13,7 +13,7 @@ class CUnknownRef0
 public:
     CUnknownRef0(void);
     CUnknownRef0(const CUnknownRef0 &ro_Refs);
-    ~CUnknownRef0() { FUN_00419000(); }
+    ~CUnknownRef0();
     void FUN_00419000(void);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
     struct sUnknownRef1

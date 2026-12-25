@@ -8,6 +8,14 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "MTH.h"
 
+unsigned char FUN_00492730(void);
+
+extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
+extern long GLI_g_lNbVertexBuffers;
+extern char GLI_g_cCurrentVertexBuffers;
+extern unsigned long DAT_007e7d68[2];
+extern void *DAT_007e7d70[2];
+
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -698,6 +706,17 @@ __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
 }
 
+void FUN_00486710(void)
+{
+    long i;
+
+    for (i = 0; i < GLI_g_lNbVertexBuffers; i++)
+    {
+        while (GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]) != 0)
+            ;
+    }
+}
+
 void FUN_00486750(DWORD *d_ulDeclaration, long lNb)
 {
     DWORD a10_ulDeclaration[10];
@@ -718,6 +737,15 @@ void FUN_00486750(DWORD *d_ulDeclaration, long lNb)
     }
 }
 
+void FUN_004867e0(void)
+{
+    if (GLI_g_ulVertexShader)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader);
+        GLI_g_ulVertexShader = 0;
+    }
+}
+
 long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     long i;
@@ -728,6 +756,30 @@ long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
             return 0;
     }
     return 1;
+}
+
+void FUN_004870e0(void)
+{
+    long  i;
+    BYTE *p_ucVertex;
+    HRESULT hr;
+
+    if (GLI_g_a2_p_stVertexBuffers[0][GLI_g_cCurrentVertexBuffers])
+    {
+        for (i = 0; i < 2; i++)
+        {
+            if (DAT_007e7d70[i])
+            {
+                hr = GLI_g_a2_p_stVertexBuffers[0][i]->lpVtbl->Lock(GLI_g_a2_p_stVertexBuffers[0][i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
+                if (FAILED(hr))
+                    FUN_00470b30(hr);
+                memcpy(DAT_007e7d70[i], p_ucVertex, DAT_007e7d68[i]);
+                hr = GLI_g_a2_p_stVertexBuffers[0][i]->lpVtbl->Unlock(GLI_g_a2_p_stVertexBuffers[0][i]);
+                if (FAILED(hr))
+                    FUN_00470b30(hr);
+            }
+        }
+    }
 }
 
 void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
@@ -801,6 +853,31 @@ long __fastcall FUN_00496930(struct GLI_tdstLight_ *p_stLight)
     if (MTH3D_M_xNormVector(&stVector) < p_stLight->xFar + p_stGlobals->stRadiusOfCurrentBoundingSphere)
         return 1;
     return 0;
+}
+
+void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO_tdstColor_ *p_stColor)
+{
+    switch (p_stLight->ucIsAlpha)
+    {
+    case 1:
+        p_stColor->xA += p_stLight->stColor.xA;
+        return;
+    case 0:
+        p_stColor->xA += p_stLight->stColor.xA;
+    case 2:
+        if (FUN_00492730())
+        {
+            p_stColor->xR += p_stLight->stColor.xR * 0.5f;
+            p_stColor->xG += p_stLight->stColor.xG * 0.5f;
+            p_stColor->xB += p_stLight->stColor.xB * 0.5f;
+        }
+        else
+        {
+            p_stColor->xR += p_stLight->stColor.xR;
+            p_stColor->xG += p_stLight->stColor.xG;
+            p_stColor->xB += p_stLight->stColor.xB;
+        }
+    }
 }
 
 void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)

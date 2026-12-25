@@ -32,6 +32,7 @@ GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 DAT_005bf694[] = "Bmp";
 struct FIL_tdstGF_   DAT_007edb20;
+BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 extern IDirect3D8   *GLI_g_p_stD3D;
 extern HWND          GLI_g_hWindow;
 
@@ -55,7 +56,7 @@ void FUN_00494a30(void);
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;
 extern long             *DAT_005f5e7c;
-extern char             *DAT_005f5e8c;
+extern unsigned char    *DAT_005f5e8c;
 extern ACP_tdxHandleOfObject *DAT_007efbbc;
 extern long              DAT_007eeeec;
 extern char             *DAT_007eeee0;
@@ -166,6 +167,21 @@ void FUN_0046fe20(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
 void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4)
 {
     FUN_0046fe20(TRUE, FALSE, 0);
+}
+
+unsigned long FUN_004701c0(ACP_tdxHandleOfObject hObject)
+{
+    ACP_tdxHandleOfObject *p_hObject;
+    ACP_tdxHandleOfObject *p_hLast;
+    short i;
+
+    p_hLast = DAT_005f5e74 + DAT_005f5e78;
+    for (i = 0, p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++)
+    {
+        if (hObject == *p_hObject)
+            return DAT_005f5e8c[i];
+    }
+    return 0;
 }
 
 void FUN_00470200(ACP_tdxHandleOfObject hObject)
@@ -334,6 +350,17 @@ void __cdecl FUN_00470660(unsigned char ucValue)
 unsigned char __cdecl FUN_00470670(void)
 {
     return DAT_007edd64;
+}
+
+void GLI_vAskToTakePicture(void)
+{
+    DAT_007edb20.ulWidth = 512;
+    DAT_007edb20.ulHeight = 512;
+    DAT_007edb20.ucNumberOfLod = 0;
+    DAT_007edb20.ucBytesPerPixel = 3;
+    DAT_007edb20.ulFormat = 888;
+    DAT_007edb20.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(512 * 512 * 3, 1);
+    FUN_004914d0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], DAT_007edb20.ulWidth, DAT_007edb20.ulHeight, DAT_007edb20.p_ucBitMap);
 }
 
 BOOL FUN_004709b0(char *p_szName)

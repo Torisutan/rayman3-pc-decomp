@@ -39,8 +39,15 @@ typedef enum _D3DFORMAT
 #define D3DLOCK_DISCARD         0x00002000L
 #define D3DFVF_XYZ              0x002
 #define D3DFVF_XYZRHW           0x004
+#define D3DFVF_NORMAL           0x010
 #define D3DFVF_DIFFUSE          0x040
+#define D3DFVF_TEXCOUNT_MASK    0xf00
+#define D3DFVF_TEX0             0x000
 #define D3DFVF_TEX1             0x100
+#define D3DFVF_TEX2             0x200
+#define D3DFVF_TEX3             0x300
+#define D3DFVF_TEX4             0x400
+#define D3DFVF_TEX5             0x500
 
 #define D3DVSD_TOKEN_STREAM         1
 #define D3DVSD_TOKEN_STREAMDATA     2
@@ -245,9 +252,57 @@ typedef DWORD D3DTRANSFORMSTATETYPE;
 
 typedef struct _D3DADAPTER_IDENTIFIER8 D3DADAPTER_IDENTIFIER8;
 typedef struct _D3DCLIPSTATUS8 D3DCLIPSTATUS8;
-typedef struct _D3DINDEXBUFFER_DESC D3DINDEXBUFFER_DESC;
-typedef struct _D3DVERTEXBUFFER_DESC D3DVERTEXBUFFER_DESC;
-typedef struct _D3DDEVICE_CREATION_PARAMETERS D3DDEVICE_CREATION_PARAMETERS;
+typedef struct _D3DVERTEXBUFFER_DESC
+{
+    D3DFORMAT Format;
+    D3DRESOURCETYPE Type;
+    DWORD     Usage;
+    D3DPOOL   Pool;
+    UINT      Size;
+    DWORD     FVF;
+} D3DVERTEXBUFFER_DESC;
+
+typedef struct _D3DINDEXBUFFER_DESC
+{
+    D3DFORMAT Format;
+    D3DRESOURCETYPE Type;
+    DWORD     Usage;
+    D3DPOOL   Pool;
+    UINT      Size;
+} D3DINDEXBUFFER_DESC;
+
+typedef struct _D3DVOLUME_DESC
+{
+    D3DFORMAT Format;
+    D3DRESOURCETYPE Type;
+    DWORD     Usage;
+    D3DPOOL   Pool;
+    UINT      Size;
+    UINT      Width;
+    UINT      Height;
+    UINT      Depth;
+} D3DVOLUME_DESC;
+
+typedef struct _D3DLOCKED_BOX
+{
+    INT   RowPitch;
+    INT   SlicePitch;
+    void *pBits;
+} D3DLOCKED_BOX;
+
+typedef struct _D3DRANGE
+{
+    UINT Offset;
+    UINT Size;
+} D3DRANGE;
+
+typedef struct _D3DDEVICE_CREATION_PARAMETERS
+{
+    UINT       AdapterOrdinal;
+    D3DDEVTYPE DeviceType;
+    HWND       hFocusWindow;
+    DWORD      BehaviorFlags;
+} D3DDEVICE_CREATION_PARAMETERS;
 typedef struct _D3DDISPLAYMODE
 {
     UINT      Width;
@@ -255,7 +310,12 @@ typedef struct _D3DDISPLAYMODE
     UINT      RefreshRate;
     D3DFORMAT Format;
 } D3DDISPLAYMODE;
-typedef struct _D3DGAMMARAMP D3DGAMMARAMP;
+typedef struct _D3DGAMMARAMP
+{
+    WORD red[256];
+    WORD green[256];
+    WORD blue[256];
+} D3DGAMMARAMP;
 typedef struct _D3DLIGHT8 D3DLIGHT8;
 typedef struct _D3DMATERIAL8 D3DMATERIAL8;
 typedef struct _D3DPRESENT_PARAMETERS D3DPRESENT_PARAMETERS;

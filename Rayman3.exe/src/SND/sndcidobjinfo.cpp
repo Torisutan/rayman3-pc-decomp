@@ -29,6 +29,11 @@ usnd::CUnknownRef0::CUnknownRef0(void)
 {
 }
 
+usnd::CUnknownRef0::~CUnknownRef0()
+{
+    FUN_00419000();
+}
+
 void usnd::CUnknownRef0::f_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     static CUUID s_a500_oIds[500];

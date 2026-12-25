@@ -45,6 +45,10 @@ usnd::CUnknownWav7::CUnknownWav7(CPCWavResData &ro_ResData) : CUnknownWav5(ro_Re
 {
 }
 
+usnd::CUnknownWav7::~CUnknownWav7()
+{
+}
+
 usnd::CUnknownWav5::CUnknownWav5(CPCWavResData &ro_ResData) : CWavResObj(ro_ResData)
 {
     CPCWaveFileIdObj *po_File = (CPCWaveFileIdObj *)(CWaveFileIdObj *)ro_ResData.m_oWaveFile;
@@ -52,6 +56,10 @@ usnd::CUnknownWav5::CUnknownWav5(CPCWavResData &ro_ResData) : CWavResObj(ro_ResD
     m_poSample = po_File->FUN_0041d790();
     if (m_poSample && (ro_ResData.m_ucUnknown3C & 1))
         ((CUnknownWav4 *)m_poSample)->FUN_00429458(true);
+}
+
+usnd::CUnknownWav5::~CUnknownWav5()
+{
 }
 
 CUnknownWav6::tdfnProc usnd::CUnknownWav6::FUN_0042d9e0(void)

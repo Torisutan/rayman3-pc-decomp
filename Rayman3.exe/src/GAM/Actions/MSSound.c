@@ -26,6 +26,7 @@ void SND_CALL SND_fn_vGetDefaultRollOff(struct _RollOffParam* rolloff);
 
 struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void);
 void __cdecl fn_vMSSoundInitValueSAI(struct tdstMSSound_* h_MSSound);
+void __cdecl fn_vMSSoundFreeInitValueSAI(struct tdstMSSound_* h_MSSound);
 
 void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -48,6 +49,17 @@ struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void)
     h_MSSound->hMechaCharacter = NULL;
 
     return(h_MSSound);
+}
+
+void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_MSSound == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    fn_vMSSoundFreeInitValueSAI(p_stObject->h_MSSound);
 }
 
 void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)

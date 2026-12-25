@@ -645,7 +645,7 @@ void AGO3_WaveEnvelopedFist::Process(void)
                 }
                 else
                 {
-                    pSpriteData->fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - pSpriteData->fTransparency) * (50.0f / 255.0f))];
+                    pSpriteData->fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - pSpriteData->fTransparency) * 0.19607845f)];
                 }
                 ulEntry++;
                 if (ulEntry == 64)
@@ -711,7 +711,7 @@ void AGO3_WaveEnvelopedFist::Display(GLD_tdstViewportAttributes_* hVp)
                     for (i = 0; i < pSpriteData->ulNbIntermediates; i++)
                     {
                         fTransparency += fTransparencyIncrement;
-                        fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - fTransparency) * (50.0f / 255.0f))];
+                        fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - fTransparency) * 0.19607845f)];
                         GLI_vSetGlobalAlpha(fTransparency);
                         GLI_vDrawWorldOrthoPlanarSpriteColor(&pSpriteData->a_stIntermediatePosition[i], m_pMat1, fSize, fSize, hVp, 0, &pSpriteData->stInitialPosition, &pSpriteData->stAdditionnalVector, m_a_ulColor[ulFist]);
                     }
@@ -841,7 +841,7 @@ void AGO3_WaveEnvelopedFist2::Process(void)
                 }
                 else
                 {
-                    pSpriteData->fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - pSpriteData->fTransparency) * (50.0f / 255.0f))];
+                    pSpriteData->fSize = m_fMainSize * (float)AGO3_C_WaveEnvelopedFistShape[(int)((255.0f - pSpriteData->fTransparency) * 0.19607845f)];
                 }
                 ulEntry++;
                 if (ulEntry == 64)
@@ -906,7 +906,7 @@ void AGO3_WaveEnvelopedFist2::Display(GLD_tdstViewportAttributes_* hVp)
                     fTransparencyIncrement = (1.0f / (float)(pSpriteData->ulNbIntermediates + 1)) * (fPreviousTransparency - fTransparency);
                     for (i = 0; i < pSpriteData->ulNbIntermediates; i++)
                     {
-                        ulIndex = (int)((255.0f - fTransparency) * (50.0f / 255.0f));
+                        ulIndex = (int)((255.0f - fTransparency) * 0.19607845f);
                         if (ulIndex >= 51)
                             ulIndex = 50;
                         fTransparency += fTransparencyIncrement;
@@ -1292,6 +1292,51 @@ void AGO3_ScrollMatUV::DesInit(void)
     GLI_xSetMaterialTextureDecalage(m_pMat1, 0, 2, m_a_stScroll[0].fOriginalValue, m_a_stScroll[1].fOriginalValue);
 }
 
+void AGO3_ScrollMatUV::Process(void)
+{
+    unsigned int ulUV;
+    unsigned int ulIterator;
+    float fFinalValue[2];
+    float fValue;
+    if (m_Finished == 1)
+        return;
+    if (m_fCurrentTime == 0.0f)
+    {
+        fFinalValue[0] = m_a_stScroll[0].fFirstOffset;
+        fFinalValue[1] = m_a_stScroll[1].fFirstOffset;
+        m_fCurrentTime += g_fTimeDifference;
+    }
+    else
+    {
+        m_fCurrentTime += g_fTimeDifference;
+        if (m_fCurrentTime >= m_fDuration)
+            m_Finished = 1;
+        fValue = m_fCurrentTime * m_fInverseOfDuration;
+        for (ulUV = 0; ulUV < 2; ulUV++)
+        {
+            switch (m_a_stScroll[ulUV].ulAcceleratorType)
+            {
+                case 0:
+                    fFinalValue[ulUV] = m_a_stScroll[ulUV].fOriginalValue;
+                    break;
+                case 1:
+                    fFinalValue[ulUV] = MTH_M_xSqrt(fValue);
+                    break;
+                case 2:
+                    fFinalValue[ulUV] = fValue;
+                    break;
+                case 3:
+                    fFinalValue[ulUV] = fValue;
+                    for (ulIterator = 0; ulIterator < (unsigned int)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
+                        fFinalValue[ulUV] = fValue * fFinalValue[ulUV];
+                    break;
+            }
+            fFinalValue[ulUV] = m_a_stScroll[ulUV].fFirstOffset + fFinalValue[ulUV] * (m_a_stScroll[ulUV].fFinalOffset - m_a_stScroll[ulUV].fFirstOffset);
+        }
+    }
+    GLI_xSetMaterialTextureDecalage(m_pMat1, 0, 2, fFinalValue[0], fFinalValue[1]);
+}
+
 void AGO3_Chain::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stEndingPosition, GLI_tdstMaterial_* pMat1, float fLinkType)
 {
     float fSize;
@@ -1577,7 +1622,7 @@ void AGO3_HurricaneUpper::Display(GLD_tdstViewportAttributes_* hVp)
                 GLI_vSetGlobalAlpha(pSpriteData->fTransparency);
                 GLI_vDrawWorldOrthoPlanarOrientedSprite((float*)&Position, m_pMat1, pSpriteData->fSize, pSpriteData->fSize, hVp, pSpriteData->pstInitialPosition, pSpriteData->pstAdditionnalVector, fAngle);
             }
-            fAngle += 0.34906587f;
+            fAngle += 0.34906585f;
             pSpriteData++;
         } while (++ulLayer < 25);
     } else {
@@ -1592,6 +1637,24 @@ static const float DAT_005aa3d8 = 85.0f;
 static const float DAT_005aa3dc = 0.4f;
 static const float DAT_0063e0f0 = DAT_005aa3cc / 3.0f;
 static const float DAT_0063e1a0 = DAT_005aa3d0 / 3.0f;
+
+AGO3_CanRipple::AGO3_CanRipple(void)
+{
+    AGO3_CR_SpriteData* pSpriteData;
+    unsigned int ulSprite;
+
+    m_fMainSize = 0.4f;
+    m_fTime = 0.0f;
+    m_fTime2 = 0.0f;
+    m_bRegeneration = 1;
+    m_ulFirstSprite = 0;
+    pSpriteData = m_a_stSprite;
+    for (ulSprite = 0; ulSprite < 4; ulSprite++)
+    {
+        pSpriteData->ulType = ulSprite ? 1 : 0;
+        pSpriteData++;
+    }
+}
 
 void AGO3_CanRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fStartStop)
 {
@@ -3114,6 +3177,41 @@ void AGO3_Transition::Process(void)
             if (m_dwNbDisplayedDots)
                 sprintf(m_szDots, "\\z306:%s", m_szThreeDots);
             m_szDots[m_dwNbDisplayedDots + 6] = 0;
+        }
+    }
+}
+
+void AGO3_Transition::DisplayLoadingMessage(GLD_tdstViewportAttributes_* hVp)
+{
+    char* p_szText;
+
+    if (m_fTime >= m_fDelayBeforeMessage)
+    {
+        p_szText = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[100].hText);
+        sprintf(m_szLoadingMessage, "\\z306:%s", p_szText);
+        if (p_szText)
+        {
+            float fMessageLenght;
+            float fHeight;
+            float fThreeDotsLength;
+
+            g_p_stVpt = hVp;
+            TXT_vReinitStates();
+            TXT_fn_fComputePixelLengthOfString(m_szLoadingMessage, &fMessageLenght, &fHeight);
+            fMessageLenght = 100.0f * (fMessageLenght / (float)hVp->dwWidth);
+            fHeight = 100.0f * (fHeight / (float)hVp->dwHeight);
+            fMessageLenght *= 10.0f;
+            TXT_fn_fComputePixelLengthOfString(m_szThreeDots, &fThreeDotsLength, &fHeight);
+            fThreeDotsLength = 100.0f * (fThreeDotsLength / (float)hVp->dwWidth);
+            fHeight = 100.0f * (fHeight / (float)hVp->dwHeight);
+            g_p_stVpt = 0;
+            fThreeDotsLength *= 10.0f;
+            m_fMessagePosition[0] = 900.0f - fMessageLenght - fThreeDotsLength;
+            m_fThreeDotsPosition[0] = 900.0f - fThreeDotsLength;
+            m_fThreeDotsPosition[1] = 900.0f;
+            m_fMessagePosition[1] = 900.0f;
+            TXT_vAfficheSimpleWithColor(hVp, m_szLoadingMessage, m_fMessagePosition[0], m_fMessagePosition[1], 0.0f, -1);
+            TXT_vAfficheSimpleWithColor(hVp, m_szDots, m_fThreeDotsPosition[0], m_fThreeDotsPosition[1], 0.0f, -1);
         }
     }
 }

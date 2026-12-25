@@ -29,7 +29,7 @@ extern struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
 void GLIPS2_vManageLightsForThisCharacter(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
 void GLIPS2_vSendCharacterVisualSetToViewport(struct GEO_tdstVisualSet_* p_stVisualSet, int lDrawModeMask);
 void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_* p_stVisualSet);
-void GLI_vSetDynShadowParam(int iOnOff, void* pUnused, float fLength, int lLevel, int lCloseState);
+void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_* p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState);
 void GLI_vSetDynShadowState(unsigned char bOnOff);
 void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_* _hVpt, struct _tdstCheapCharacterList* pCharList);
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj);

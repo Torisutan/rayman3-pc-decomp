@@ -26,6 +26,10 @@
 #include "PCS.h"
 #include "SND.h"
 #include "POS.h"
+#include "GLI/GLI_BigGlobals.h"
+
+BOOL FUN_00491510(struct _D3DCAPS8 *p_stCaps);
+BOOL FUN_00496a90(struct _D3DCAPS8 *p_stCaps);
 
 extern char g_cCDROM;
 
@@ -222,34 +226,6 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
         }
     }
     return 0;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    p_stValue->uDummy.uParam.lValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    p_stValue->uDummy.uParam.lValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    p_stValue->uDummy.uParam.lValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
-}
-
-struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
-{
-    p_stValue->uDummy.uParam.lValue = 0;
-    p_stValue->eType = 6;
-    return p_stTree;
 }
 
 typedef unsigned long (*tdfn_ulExecVar)(unsigned char *p_ucData, unsigned long *p_ulTable);
@@ -1733,6 +1709,46 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperO
     ((unsigned int*)p_stValue)[1] = uVector.a3_ulWord[1];
     ((unsigned int*)p_stValue)[2] = uVector.a3_ulWord[2];
     p_stValue->eType = E_vt_Vector;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    long lValue;
+
+    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
+        lValue = 1;
+    else
+        lValue = 0;
+    p_stValue->uDummy.uParam.lValue = lValue;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    long lValue;
+
+    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 2) == 2 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 2) == 2)
+        lValue = 1;
+    else
+        lValue = 0;
+    p_stValue->uDummy.uParam.lValue = lValue;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.lValue = FUN_00496a90(NULL);
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    p_stValue->uDummy.uParam.lValue = FUN_00491510(NULL);
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 

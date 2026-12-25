@@ -91,6 +91,11 @@ void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
 
+void CDAPFN0506_X_VIG_fn_vLoadBMPVignette(void)
+{
+    CDAPFN_ENDMARK_X(VIG_fn_vLoadBMPVignette);
+}
+
 void VIG_fn_vFirstInit(void)
 {
     if (DAT_005c4b0c == 0xFF)
@@ -183,6 +188,11 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
 
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
     GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+}
+
+void CDAPFN0506_X_VIG_fn_vAddBarToVignette(void)
+{
+    CDAPFN_ENDMARK_X(VIG_fn_vAddBarToVignette);
 }
 
 void __cdecl VIG_fn_vAddBarToVignette(void)

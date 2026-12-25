@@ -1,3 +1,4 @@
+#include <windows.h>
 #include <stddef.h>
 #include <string.h>
 #include <stdio.h>
@@ -1724,6 +1725,23 @@ struct tdstNodeInterpret_* fn_p_stFunctTurnToPosition(struct HIE_tdstSuperObject
 		MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
 	M_Full_GetSetParam_Float(p_stValue, xAngle * 57.29578f);
 	return p_stTree;
+}
+
+LONG FUN_004d57b0(HKEY hKey, LPCTSTR szSubKey, LPTSTR szData)
+{
+    HKEY hSubKey;
+    LONG lResult = RegOpenKeyEx(hKey, szSubKey, 0, KEY_QUERY_VALUE, &hSubKey);
+
+    if (lResult == ERROR_SUCCESS)
+    {
+        long lSize = MAX_PATH;
+        TCHAR szValue[MAX_PATH];
+
+        RegQueryValue(hSubKey, NULL, szValue, &lSize);
+        lstrcpy(szData, szValue);
+        RegCloseKey(hSubKey);
+    }
+    return lResult;
 }
 
 struct tdstNodeInterpret_* fn_p_stSAV2_DoVarsNeedToBeSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

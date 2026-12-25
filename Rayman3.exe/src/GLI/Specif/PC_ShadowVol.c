@@ -120,20 +120,20 @@ void FUN_0048b6c0(unsigned char bFirstPass)
     DAT_007e758d = bSaved;
 }
 
-void FUN_0048b760(unsigned char bUnknown)
+void GLI_vSetDynShadowState(unsigned char bOnOff)
 {
-    DAT_00637d9c = bUnknown;
+    DAT_00637d9c = bOnOff;
 }
 
-void FUN_0048b770(unsigned char bUnknown, struct MTH3D_tdstVector_ *p_stDirection, long lUnknown, float xLength, unsigned char ucUnknown)
+void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_ *p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState)
 {
     float xInvNorm;
 
-    DAT_00637d9c = bUnknown;
-    xInvNorm = MTH3D_M_xInvNormVector(p_stDirection);
-    MTH3D_M_vMulScalarVector(&DAT_005bfb00, xInvNorm, p_stDirection);
-    DAT_005bfb0c = xLength;
-    DAT_00637d94 = ucUnknown;
+    DAT_00637d9c = bOnOff;
+    xInvNorm = MTH3D_M_xInvNormVector(p_stLightDir);
+    MTH3D_M_vMulScalarVector(&DAT_005bfb00, xInvNorm, p_stLightDir);
+    DAT_005bfb0c = fLength;
+    DAT_00637d94 = ucCloseState;
 }
 
 unsigned char FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)

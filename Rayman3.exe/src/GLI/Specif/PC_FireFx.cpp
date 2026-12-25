@@ -68,6 +68,15 @@ public:
     Node *m_pFirst;
 };
 
+CUnknownFire::CUnknownFire(GEO_tdstElementIndexedTriangles_ *hKey)
+{
+    m_ulNbParticles = 30;
+    m_hKey = hKey;
+    m_d_stParticles = (tdstFireParticle *)HMU_fn_p_vMalloc(m_ulNbParticles * sizeof(tdstFireParticle), 1);
+    m_bFirst = TRUE;
+    m_fLastTime = (float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+}
+
 CUnknownFire::~CUnknownFire()
 {
     if (m_d_stParticles != NULL)

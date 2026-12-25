@@ -329,3 +329,12 @@ void HIE_fn_vInvalidateHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
     for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
         HIE_fn_vInvalidateHierarchy(hChild);
 }
+
+void HIE_fn_vApplyFunctionOnHierarchy(struct HIE_tdstSuperObject_ *_hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_ *))
+{
+    struct HIE_tdstSuperObject_ *hChild;
+
+    _fn_vApplyFunction(_hSprObj);
+    for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        HIE_fn_vApplyFunctionOnHierarchy(hChild, _fn_vApplyFunction);
+}

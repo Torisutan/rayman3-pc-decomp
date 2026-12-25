@@ -61,6 +61,11 @@ void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumber
     }
 }
 
+int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSet)
+{
+    return p_stVisualSet->xNbLodDefinitions;
+}
+
 struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, float xThreshold)
 {
     long i;

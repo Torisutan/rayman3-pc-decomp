@@ -192,7 +192,7 @@ CUnknownWater::~CUnknownWater()
 
 BOOL FUN_00497ce0(float fA, float fB)
 {
-    return fabs(fA - fB) < 1e-6;
+    return fabs(fA - fB) < 1e-6f;
 }
 
 void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3DXVECTOR3 *p_stPoint, D3DXVECTOR3 *p_stWeights)

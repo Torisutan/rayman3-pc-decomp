@@ -27,6 +27,12 @@
 #include "ERM.h"
 #include "GLI.h"
 #include "POS.h"
+#include "ago/Tobies.h"
+
+void FUN_00470b60(unsigned long ulMask, BOOL bSet);
+void FUN_00491c00(struct MTH3D_tdstVector_ *p_stPosition);
+void FUN_00491da0(unsigned long ulUnknown1, unsigned long ulUnknown2);
+void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float xUnknown, unsigned long ulUnknown);
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -3571,13 +3577,15 @@ struct tdstNodeInterpret_* fn_p_stTobySetTransparency(struct HIE_tdstSuperObject
 {
     struct tdstGetSetParam_ stParam;
     int lValue;
+    MTH_tdxReal xValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xValue = stParam.uDummy.uParam.xValue;
 
-    Toby_SetTransparency(lValue, stParam.uDummy.uParam.xValue);
+    Toby_SetTransparency(lValue, xValue);
 
     return p_stTree;
 }
@@ -3700,18 +3708,61 @@ struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObje
     return p_stTree + 1;
 }
 
+struct tdstNodeInterpret_* fn_p_stWaterEffect_SetRandomPerturbationGeneration(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    long lValue1, lValue2;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValue1 = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValue2 = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+
+    FUN_00491da0(lValue1, lValue2);
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateImpulse(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int stParam[4];
-    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
+    struct tdstGetSetParam_ stParam;
+    struct MTH3D_tdstVector_ stPosition;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    stPosition = stParam.uDummy.uParam.stVectorValue;
+    FUN_00491c00(&stPosition);
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateSplash(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    struct MTH3D_tdstVector_ stPosition;
+    MTH_tdxReal xValue;
+    long lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    stPosition = stParam.uDummy.uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xValue = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : MTH_M_xLongToReal(stParam.uDummy.uParam.lValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+
+    FUN_00491dc0(&stPosition, xValue, lValue);
+
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSFX_ActivateLightReflection(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
     long lValue;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (stParam.eType == E_vt_Float) lValue = MTH_M_xRealToLong(stParam.uDummy.uParam.xValue);
+    lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+
+    FUN_00470b60(1, lValue);
 
     return p_stTree;
 }
@@ -3720,8 +3771,11 @@ struct tdstNodeInterpret_* fn_p_stSFX_ActivateWaterCircles(struct HIE_tdstSuperO
 {
     struct tdstGetSetParam_ stParam;
     long lValue;
+
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    if (stParam.eType == E_vt_Float) lValue = MTH_M_xRealToLong(stParam.uDummy.uParam.xValue);
+    lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
+
+    FUN_00470b60(2, lValue);
 
     return p_stTree;
 }

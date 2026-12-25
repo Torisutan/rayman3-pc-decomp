@@ -4,6 +4,10 @@
 #include "GEO.h"
 #include "ago.h"
 
+extern float DAT_007eaf54;
+extern float DAT_005f5e54;
+extern unsigned long DAT_005f5e58;
+
 char GLI_g_a50_szTextureName[50][255];
 unsigned long GLI_g_ulNbTextureNames;
 
@@ -11,6 +15,13 @@ unsigned long gs_lActualRefreshNumberForScolledTextures;
 
 void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
+
+void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial)
+{
+    hMaterial->a_stMultiMaterial[0].c_Operator = 11;
+    hMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps &= ~0x40;
+    hMaterial->ulMaterialType &= GLI_C_lIsWriteZBuffer;
+}
 
 void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
 {
@@ -241,6 +252,16 @@ void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
 unsigned long __cdecl FUN_00485e10(ACP_tdxHandleOfMaterial _hMaterial)
 {
 	return _hMaterial->uwFlags;
+}
+
+void FUN_00485e20(float xValue)
+{
+    if (xValue < 167.0f)
+        DAT_007eaf54 = xValue;
+    else
+        DAT_007eaf54 = 167.0f;
+    DAT_005f5e58++;
+    DAT_005f5e54 += xValue;
 }
 
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)

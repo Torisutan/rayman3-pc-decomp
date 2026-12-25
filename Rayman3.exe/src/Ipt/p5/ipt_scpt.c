@@ -6,6 +6,16 @@
 #include "IPT/ErrIPT.h"
 #include <stddef.h>
 
+signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue)
+{
+    long i;
+
+    for (i = 0; IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1 && IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != _swKeyValue; i++);
+    if (IPT_g_ConvertAZERTYtoQWERTY[i].swAZERTYKeyValue != -1)
+        return IPT_g_ConvertAZERTYtoQWERTY[i].swQWERTYKeyValue;
+    return _swKeyValue;
+}
+
 signed short IPT_fn_swGetKeyValue(char *_szKeyName, struct IPT_tdstScriptValue_* _hScriptValue)
 {
     long i;

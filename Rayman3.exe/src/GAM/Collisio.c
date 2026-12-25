@@ -8,6 +8,7 @@
 #include "SCT.h"
 
 #define COL_PC_C_wStaticObject         0
+#define COL_PC_C_wMobileObject         1
 
 struct GEO_tdstBoundingSphere_
 {
@@ -24,7 +25,45 @@ unsigned char fn_bIsGeometricObjectValidForCollision(struct COL_tdstCollideObjec
     return (unsigned char)(COL_xGetCollideObjectNumberOfPoints(_hGeometricObject) >= 1);
 }
 
-#define COL_PC_C_wMobileObject         1
+int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, struct HIE_tdstSuperObject_* _p_stSupObj, struct MAT_tdstTransformation_* _p_stStartPosition, struct MAT_tdstTransformation_* _p_stEndPosition)
+{
+    static MTH_tdxReal xSlideCoef = MTH_C_ZERO;
+    static MTH_tdxReal xReboundCoef = MTH_C_ZERO;
+    ACP_tdxIndex i;
+    long lResult = 0;
+    long lParameter2 = 0;
+    struct DNM_stMecObstacle* p_stCurrentResultObstacle;
+
+    if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
+    {
+        DNM_M_eObstacleGetType(&_a_stResultObstacle[0]) = 0;
+        return 0;
+    }
+
+    if (M_GetMSHandle(_p_stSupObj, CollSet) && CS_fn_hGetZdxList(C_ucTypeZdm, _p_stSupObj))
+    {
+        COL_g_stCollisionCaseReal = (struct COL_tdstCollisionCase_*)_a_stResultObstacle;
+        COL_g_lNbElementsInTable = 0;
+        COL_fn_vResetNbCollidedEdges();
+        COL_fn_vNewStaticCollisionForCharacter(_p_stSupObj, fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_p_stSupObj, SectInfo)), _p_stStartPosition, _p_stEndPosition);
+
+        for (i = 0, p_stCurrentResultObstacle = _a_stResultObstacle; i < COL_g_lNbElementsInTable; i++, p_stCurrentResultObstacle++)
+        {
+            lParameter2 = p_stCurrentResultObstacle->m_eType;
+            if ((lParameter2 & 0x1) == COL_PC_C_wMobileObject)
+                p_stCurrentResultObstacle->m_eType = 2;
+            else
+                p_stCurrentResultObstacle->m_eType = 1;
+            if (lParameter2 & 0x2)
+                p_stCurrentResultObstacle->m_eType |= 4;
+            p_stCurrentResultObstacle->m_stProperties.m_xSlide = xSlideCoef;
+            p_stCurrentResultObstacle->m_stProperties.m_xRebound = xReboundCoef;
+            lResult = i + 1;
+        }
+    }
+    return lResult;
+}
+
 void fn_vCollideStaticCharacterWithStaticPhysicals(
     struct HIE_tdstSuperObject_      *_hDynamicCharacter,
     ACP_tdxHandleOfObject     _hDynamicGeoCol,

@@ -19,7 +19,12 @@
 #include "ago.h"
 #include "SPO/HieDrw.h"
 
+#include "PLD.h"
+#include "POS.h"
+
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
+struct HIE_tdstSuperObject_ *g_hFakeInstance;
+void FUN_00492720(unsigned char bValue);
 void FUN_0049ac70(long a, unsigned long b, float c);
 #define HIE_C_InheritableFlags  \
 	(GLI_C_lIsNotVisibleInRealWorld|\
@@ -258,6 +263,112 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
 
     HIE_fn_vPopMatrix();
     HIE_fn_vPopOnCameraMatrixStack();
+}
+
+void HIE_fn_vSendCharacterDynShadowToViewPort(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, int _DrawMask)
+{
+    struct HIE_tdstSuperObject_ *hChild;
+
+    if (HIE_fn_SO_bIsSuperimposed(_hSprObj))
+        return;
+
+    HIE_fn_vPushMatrix(_hSprObj);
+    HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
+
+    _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+    if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden(_hSprObj) && HIE_fn_ulGetSuperObjectType(_hSprObj) == HIE_C_ulPO)
+        GLI_vDrawVisualSetDynamicShadow(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_Void));
+
+    for (hChild = _hSprObj->hFirstElementDyn;
+         hChild != NULL;
+         hChild = hChild->hNextBrotherDyn)
+    {
+        if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+            HIE_fn_vSendCharacterDynShadowToViewPort(_hVpt, hChild, _DrawMask);
+    }
+
+    HIE_fn_vPopMatrix();
+    HIE_fn_vPopOnCameraMatrixStack();
+}
+
+void FUN_0051c0c0(struct HIE_tdstSuperObject_ *_hSprObj)
+{
+    struct HIE_tdstSuperObject_ *hChild;
+
+    _hSprObj->lLastComputeFrame = HIE_gs_lCurrentFrame - 1;
+    for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+            FUN_0051c0c0(hChild);
+    }
+}
+
+void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct _tdstCheapCharacterList *pCharList)
+{
+    struct MTH3D_tdstVector_ stPosition;
+    struct MTH3D_tdstVector_ stX, stY, stZ;
+    struct HIE_tdstSuperObject_ *hChild;
+    unsigned long i;
+    long DrawMask;
+
+    g_hFakeInstance = pCharList->pReferenceObject;
+    GLI_g_CurrentSkinIndex = -1;
+    GLI_g_CurrentSkinMaterial = 0;
+    pCharList->SDL = 1;
+    POS_fn_vGetTranslationVector(g_hFakeInstance->hLocalMatrix, &stPosition);
+    DrawMask = HIE_fn_lGetSuperObjectDrawMask(g_hFakeInstance);
+    if (pCharList->hAuraVisualMaterial != NULL && SCT_g_DrawingMirrored == 0)
+        pCharList->bAurasNeedToBeDrawn = 1;
+    for (i = 0; i < pCharList->NumberOfCheapCharacter; i++)
+    {
+        if (pCharList->List[i].cActivity)
+        {
+            POS_fn_vSetTranslationVector(g_hFakeInstance->hLocalMatrix, &pCharList->List[i].stPosition);
+            if (pCharList->ulOptionFlags & 4)
+            {
+                stX.xX = -pCharList->List[i].stDirection.xY;
+                stX.xY = pCharList->List[i].stDirection.xX;
+                stX.xZ = 0.0f;
+                stY.xX = -pCharList->List[i].stDirection.xX;
+                stY.xY = -pCharList->List[i].stDirection.xY;
+                stY.xZ = 0.0f;
+                stZ.xX = 0.0f;
+                stZ.xY = 0.0f;
+                stZ.xZ = 1.0f;
+                MAT_fn_vSetRotationVectors(g_hFakeInstance->hLocalMatrix, &stX, &stY, &stZ);
+            }
+            FUN_0051c0c0(g_hFakeInstance);
+            HIE_fn_vRefreshHierarchy(g_hFakeInstance);
+            HIE_fn_vPushMatrix(g_hFakeInstance);
+            if (PLD_fn_bIsInFix(M_GetEngineObject(g_hFakeInstance)))
+                FUN_00492720(2);
+            else
+                FUN_00492720(1);
+            for (hChild = g_hFakeInstance->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+            {
+                if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+                    HIE_fn_vSendCharacterModulesToViewPort(_hVpt, hChild, DrawMask);
+            }
+            FUN_00492720(0);
+            HIE_fn_vPopMatrix();
+        }
+    }
+    POS_fn_vSetTranslationVector(g_hFakeInstance->hLocalMatrix, &stPosition);
+    FUN_0051c0c0(g_hFakeInstance);
+    g_hFakeInstance = NULL;
+}
+
+void FUN_0051c300(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperObject_ *hSprObj, long DrawMask)
+{
+    unsigned long i;
+
+    for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
+    {
+        if (g_aListOfCheapCharacterList[i].NumberOfCheapCharacter > 0
+            && g_aListOfCheapCharacterList[i].pReferenceObject == hSprObj
+            && ((DrawMask & GLI_C_lIsNotDrawingInMirror) || (!g_aListOfCheapCharacterList[i].ulOptionFlags & 1)))
+            HIE_fn_SendListOfFakeInstanceToViewport(hVpt, &g_aListOfCheapCharacterList[i]);
+    }
 }
 
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
