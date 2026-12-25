@@ -28,8 +28,6 @@ extern struct MAT_tdstTransformation_* g_pstMatrix;
 extern unsigned char gd_ucContextOfSPOSave[32];
 extern struct HIE_tdstSuperObject_* gd_hFixSPO[32];
 
-extern void HIE_fn_vSuperObjectAddHead(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild);
-extern void HIE_fn_vSuperObjectAddTail(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild);
 void HIE_fn_SO_SetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight);
 void HIE_fn_SO_UnsetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO);
 void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char bMode, unsigned int ulColor);
@@ -143,6 +141,16 @@ static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_ 
 static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj, float _fTransparenceLevel)
 {
 	_hSuperObj->fTransparenceLevel = _fTransparenceLevel;
+}
+
+static __inline void HIE_fn_vSuperObjectAddHead(struct HIE_tdstSuperObject_ *_hNewFather, struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	HIE_M_vAddHead(_hNewFather, _hSprObj);
+}
+
+static __inline void HIE_fn_vSuperObjectAddTail(struct HIE_tdstSuperObject_ *_hNewFather, struct HIE_tdstSuperObject_ *_hSprObj)
+{
+	HIE_M_vAddTail(_hNewFather, _hSprObj);
 }
 
 static __inline void HIE_fn_vValidateGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)

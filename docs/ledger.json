@@ -9587,10 +9587,28 @@
   "len": 113,
   "status": "EXACT"
  },
+ "0044fa90": {
+  "name": "TFMT_pszReadNextChar",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 712,
+  "status": "EXACT"
+ },
+ "0044fd60": {
+  "name": "TFMT_uwGetNbCharsFillingALine",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 164,
+  "status": "EXACT"
+ },
  "004501b0": {
   "name": "TFMT_lProcessFormater",
   "src": "Rayman3.exe/src/GAM/TextFrmt.c",
   "len": 300,
+  "status": "EXACT"
+ },
+ "00450c90": {
+  "name": "TFMT_vChangeLetter",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 195,
   "status": "EXACT"
  },
  "00450d60": {
@@ -10241,16 +10259,40 @@
   "len": 58,
   "status": "EXACT"
  },
+ "00454880": {
+  "name": "PLA_fn_p_stGetMorphData",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 180,
+  "status": "EXACT"
+ },
  "00454940": {
   "name": "PLA_fn_vStopCurrentMorphAnim",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 95,
   "status": "EXACT"
  },
+ "004549a0": {
+  "name": "PLA_fn_vDoFrame",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 3027,
+  "status": "EXACT"
+ },
+ "00455580": {
+  "name": "PLA_fn_bSkipCurrentFrame",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 243,
+  "status": "EXACT"
+ },
  "00455680": {
   "name": "PLA_fn_vRefreshFrameNumber",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 352,
+  "status": "EXACT"
+ },
+ "004557e0": {
+  "name": "PLA_fn_bDoAnimPlayerForCharacter",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 2415,
   "status": "EXACT"
  },
  "00456150": {
@@ -10313,6 +10355,12 @@
   "len": 82,
   "status": "EXACT"
  },
+ "004565a0": {
+  "name": "PLA_fn_vInitAllChildInHeapNewAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 1499,
+  "status": "EXACT"
+ },
  "00456b80": {
   "name": "PLA_fn_vDesInitAllChildOfCharacter",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
@@ -10329,6 +10377,12 @@
   "name": "PLA_fn_vRefreshGlobalMatrixUnderCharacter",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 61,
+  "status": "EXACT"
+ },
+ "00456e20": {
+  "name": "PLA_fn_bSetNewState",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 1014,
   "status": "EXACT"
  },
  "00457310": {
@@ -11547,6 +11601,12 @@
   "name": "CAM_fn_vResetArrayOfTransparentSuperObject",
   "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
   "len": 40,
+  "status": "EXACT"
+ },
+ "00460360": {
+  "name": "CAM_fn_vApplyTransparencyOnSuperObject",
+  "src": "Rayman3.exe/src/GAM/Actions/cineinfo.c",
+  "len": 223,
   "status": "EXACT"
  },
  "00460440": {
@@ -13475,6 +13535,12 @@
   "len": 43,
   "status": "EXACT"
  },
+ "0046af90": {
+  "name": "fn_v_QuatSlerp",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_int.c",
+  "len": 248,
+  "status": "EXACT"
+ },
  "0046b090": {
   "name": "fn_p_GetA3dGENERAL",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_int.c",
@@ -13487,10 +13553,22 @@
   "len": 112,
   "status": "EXACT"
  },
+ "0046b2b0": {
+  "name": "fn_v_InterpolBetweenKeys",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 996,
+  "status": "EXACT"
+ },
  "0046b6a0": {
   "name": "fn_vUpdateFrame",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
   "len": 632,
+  "status": "EXACT"
+ },
+ "0046b920": {
+  "name": "fn_vUpdateFrameMatrix",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 687,
   "status": "EXACT"
  },
  "0046bbd0": {
@@ -13505,6 +13583,12 @@
   "len": 148,
   "status": "EXACT"
  },
+ "0046bd00": {
+  "name": "fn_p_stGetLinearSpeedVectorForInterAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 491,
+  "status": "EXACT"
+ },
  "0046bef0": {
   "name": "fn_vUpdateFrameForInterAnim",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
@@ -13515,6 +13599,12 @@
   "name": "fn_p_stGetHierarchy",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
   "len": 107,
+  "status": "EXACT"
+ },
+ "0046c490": {
+  "name": "fn_p_stCreateIntermediateAnimation",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 724,
   "status": "EXACT"
  },
  "0046c770": {
@@ -13529,10 +13619,34 @@
   "len": 22,
   "status": "EXACT"
  },
+ "0046c7d0": {
+  "name": "fn_bTestSamePosition",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 672,
+  "status": "EXACT"
+ },
  "0046ca70": {
   "name": "fn_vUpdateFrameForSubAnim",
   "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
   "len": 377,
+  "status": "EXACT"
+ },
+ "0046cbf0": {
+  "name": "fn_vUpdateFrameMatrixForSubAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 1360,
+  "status": "EXACT"
+ },
+ "0046d140": {
+  "name": "fn_v_MergePositions",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 2054,
+  "status": "EXACT"
+ },
+ "0046d950": {
+  "name": "fn_vComputeFinalFrameMatrix",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 231,
   "status": "EXACT"
  },
  "0046db20": {
@@ -20001,6 +20115,12 @@
   "name": "fn_p_stEvalCineRef",
   "src": "Rayman3.exe/src/AI/AIBase/Intell.c",
   "len": 8,
+  "status": "EXACT"
+ },
+ "004df7d0": {
+  "name": "fn_p_stVectorScalarOperator",
+  "src": "Rayman3.exe/src/AI/AIGame/Operator.c",
+  "len": 213,
   "status": "EXACT"
  },
  "004df8b0": {

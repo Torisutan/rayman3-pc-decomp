@@ -3,6 +3,8 @@
 #include "GAM.h"
 #include "MAT.h"
 
+#include "MTH.h"
+
 void fn_v_InitSinTab(void)
 {
     register long slCnt1;
@@ -74,6 +76,58 @@ float fn_xRModulus(float xValue, float xModulus)
         } while (xTempo <= xValue);
     }
     return xValue - (xTempo - xModulus);
+}
+
+void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, float _xT)
+{
+    float xOmega;
+    float xCosOmega;
+    float xSinOmega;
+    float xTbyOmega;
+    float xCoef1;
+    float xCoef2;
+    float xCoef3;
+
+    xCosOmega = _a4_xQuatS1[0] * _a4_xQuatS2[0] + _a4_xQuatS1[1] * _a4_xQuatS2[1] + _a4_xQuatS1[2] * _a4_xQuatS2[2] + _a4_xQuatS1[3] * _a4_xQuatS2[3];
+
+    if (xCosOmega < 0.0f)
+    {
+        xCoef3 = -1.0f;
+        xCosOmega = -xCosOmega;
+    }
+    else
+    {
+        xCoef3 = 1.0f;
+    }
+
+    if (xCosOmega < 0.999f)
+    {
+        xOmega = (float)acos(xCosOmega);
+        xSinOmega = MTH_M_xSin(xOmega);
+        if (xSinOmega != 0.0f)
+        {
+            xSinOmega = 1.0f / xSinOmega;
+            xTbyOmega = _xT * xOmega;
+            xCoef1 = MTH_M_xSin(xOmega - xTbyOmega) * xSinOmega;
+            xCoef2 = MTH_M_xSin(xTbyOmega) * xSinOmega;
+        }
+        else
+        {
+            xCoef1 = 1.0f - _xT;
+            xCoef2 = _xT;
+        }
+    }
+    else
+    {
+        xCoef1 = 1.0f - _xT;
+        xCoef2 = _xT;
+    }
+
+    xCoef2 *= xCoef3;
+    _a4_xQuatD[0] = xCoef1 * _a4_xQuatS1[0] + xCoef2 * _a4_xQuatS2[0];
+    _a4_xQuatD[1] = xCoef1 * _a4_xQuatS1[1] + xCoef2 * _a4_xQuatS2[1];
+    _a4_xQuatD[2] = xCoef1 * _a4_xQuatS1[2] + xCoef2 * _a4_xQuatS2[2];
+    _a4_xQuatD[3] = xCoef1 * _a4_xQuatS1[3] + xCoef2 * _a4_xQuatS2[3];
 }
 
 struct tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short _uwNumOfA3dGENERAL)

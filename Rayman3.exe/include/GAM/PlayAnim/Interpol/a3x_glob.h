@@ -81,5 +81,19 @@ struct tdstStackInfos_ {
 };
 
 #define SEB_Invalid	0xFFFF
+#define	SEB_xMaskAllLow	0x000F
+#define	SEB_xMaskIdQuatOri	0x0010
+#define	SEB_xMaskIdQuatSca	0x0020
+#define	SEB_xMaskIdScaleValues	0x0040
+#define	SEB_xMaskLastKey	0x0080
+#define	SEB_xMaskPosition	0x0008
+#define	SEB_xMaskQuatOri	0x0001
+#define	SEB_xMaskQuatSca	0x0002
+#define	SEB_xMaskScaleValues	0x0004
+#define	SEB_xMaskZeroAngCentre	0x0100
+#define	SEB_xTypeChangeOfHierarchy	0x0400
+#define	SEB_xTypeHierarchized	0x0800
+#define	SEB_xTypeSoundEvent	0x1000
+#define	SEB_xTypeWrapLastKey	0x0200
 
 #endif

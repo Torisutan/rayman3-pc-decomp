@@ -73,6 +73,12 @@ struct tdstState_* fn_h3dDataGetInitialState(struct tdst3dData_* h_3dData)
 	return(h_3dData->h_InitialState);
 }
 
+static __inline
+struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* fn_h3dDataGetMorphChannelList(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->hMorphChannelList);
+}
+
 INLINE
 struct MAT_tdstTransformation_* fn_p_st3dDataGetAbsoluteMatrix(struct tdst3dData_* _h_3dData)
 {
@@ -173,6 +179,18 @@ static __inline
 void fn_v3dDataSetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
 {
 	h_3dData->ulTimePreviousFrame=ulValue;
+}
+
+static __inline
+float fn_x3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->xCurrentFrame);
+}
+
+static __inline
+float fn_x3dDataGetLastFrame(struct tdst3dData_* h_3dData)
+{
+	return(h_3dData->xLastFrame);
 }
 
 static __inline

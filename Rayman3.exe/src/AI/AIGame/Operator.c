@@ -35,6 +35,51 @@ __inline float MTH_xAbsInPlace(float xValue)
     return xValue;
 }
 
+struct tdstNodeInterpret_* fn_p_stVectorScalarOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstGetSetParam_ stParam1;
+    struct tdstGetSetParam_ stParam2;
+    enum tdeOperatorId_ eOperatorId;
+    struct MTH3D_tdstVector_* p_stVector1;
+    float xFactor;
+    struct MTH3D_tdstVector_* p_stResult;
+
+    eOperatorId = p_stTree[-1].uDummy.uId.eOperatorId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    if (stParam1.eType != E_vt_Vector)
+    {
+        p_stVector1 = &stParam2.uDummy.uParam.stVectorValue;
+        xFactor = (stParam1.eType == E_vt_Float) ? stParam1.uDummy.uParam.xValue : (float)stParam1.uDummy.uParam.lValue;
+    }
+    else
+    {
+        p_stVector1 = &stParam1.uDummy.uParam.stVectorValue;
+        xFactor = (stParam2.eType == E_vt_Float) ? stParam2.uDummy.uParam.xValue : (float)stParam2.uDummy.uParam.lValue;
+    }
+    p_stResult = &p_stValue->uDummy.uParam.stVectorValue;
+    p_stValue->eType = E_vt_Vector;
+    switch (eOperatorId)
+    {
+    case eOperator_VectorMulScalar:
+        MTH3D_M_vMulScalarVector(p_stResult, xFactor, p_stVector1);
+        return p_stTree;
+    case eOperator_VectorDivScalar:
+        if (MTH_M_xAbs(xFactor) > 1.1754951e-38f)
+        {
+            MTH3D_M_vDivScalarVector(p_stResult, p_stVector1, xFactor);
+        }
+        else
+        {
+            MTH3D_M_vNullVector(p_stResult);
+        }
+        return p_stTree;
+    default:
+        MTH3D_M_vNullVector(p_stResult);
+        return p_stTree;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stVectorOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstGetSetParam_ stParam1;
