@@ -21,6 +21,8 @@
 #include "PCS.h"
 #include "POS.h"
 
+struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucType, unsigned short uwIndex, struct HIE_tdstSuperObject_ *hPerso);
+
 struct HIE_tdstSuperObject_ *g_hSPOChangeFlag;
 
 #define AI_M_SetOption(_ulFlags, _ulMask) \
@@ -970,6 +972,77 @@ struct tdstNodeInterpret_* fn_p_stChangeGameMaterialZDx(struct HIE_tdstSuperObje
     default:
         fn_vOnAIErm_M_UpdateLastError(0x28, 0);
         break;
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stFixePositionZDx(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_    stParam;
+    struct HIE_tdstSuperObject_ *hPerso;
+    struct MTH3D_tdstVector_     *p_stVector;
+    struct MTH3D_tdstVector_      stVectorMin, stVectorMax, stTmpVector;
+    short                 xMaxPoint, xMinPoint;
+    struct COL_tdstCollideObject_ *hGeoObj;
+    long                  lZoneNumber;
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter(&stParam);
+    hPerso   = fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stParam)->h_StandardGame);
+
+    M_EvalNextParameter(&stParam);
+    lZoneNumber = M_GetSetParam_lValue(&stParam);
+
+    M_EvalNextParameter(&stParam);
+    p_stVector = &M_GetSetParam_stVertexValue(&stParam);
+
+    switch (eProcedureId)
+    {
+    case eProc_FixePositionZDM:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hPerso);
+        break;
+
+    case eProc_FixePositionZDD:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hPerso);
+        break;
+
+    case eProc_FixePositionZDE:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        break;
+
+    default:
+
+        M_AIFatalError(E_uwAIFatalNotValidProcedure);
+        return p_stTree;
+    }
+
+    if (hGeoObj)
+    {
+        switch (*hGeoObj->d_xListOfElementsTypes)
+        {
+        case 7:
+
+            COL_vSetPointOfObject(hGeoObj, p_stVector, 0);
+            break;
+
+        case 8:
+
+            COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
+
+            COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
+            COL_vGetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
+
+            MTH3D_M_vSubVector(&stTmpVector, p_stVector, &stVectorMin);
+
+            MTH3D_M_vAddVector(&stVectorMin, &stVectorMin, &stTmpVector);
+            MTH3D_M_vAddVector(&stVectorMax, &stVectorMax, &stTmpVector);
+
+            COL_vSetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
+            COL_vSetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
+
+            break;
+        }
     }
     return p_stTree;
 }

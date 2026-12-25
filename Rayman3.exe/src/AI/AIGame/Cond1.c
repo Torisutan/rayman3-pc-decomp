@@ -10,6 +10,8 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "SPO.h"
 
+ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask);
+
 unsigned char IPT_fn_bIsJoystickControlAvailable(void);
 
 __inline int MTH_bIsNull(float xValue)
@@ -45,6 +47,57 @@ __inline unsigned char TestCollidedMaterial(struct GMT_tdstGameMaterial_* hMater
         return 0;
     xIdentifier = GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial);
     return xTestMask == (xTestMask & xIdentifier);
+}
+
+struct tdstNodeInterpret_ *fn_p_stZDMCollideWithObstacle(
+struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+{
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    GMT_tdxMask xTestMask;
+    unsigned long ulSurfState;
+    struct DNM_stReport *p_stDynamReport;
+
+    enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    if ((p_stDynamReport=fn_pstGetDNMReport(hNewSuperObjPerso))==NULL)
+    {
+        *p_lValue = (long)FALSE;
+        return p_stTree;
+    }
+
+    M_EvalNextParameter(&stParam);
+    ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+
+    xTestMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
+    *p_lValue = FALSE;
+
+    switch (eCondId)
+    {
+    case eCond_IsZDMCollideWithObstacle :
+        if (ulSurfState!=C_WOT_ulNoObstacle)
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithWall :
+        if (ulSurfState & C_WOT_ulWall)
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetWall(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithGround :
+        if (ulSurfState & (C_WOT_ulGround ))
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithCeiling :
+        if (ulSurfState & ( C_WOT_ulCeiling))
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetCeil(p_stDynamReport)), xTestMask);
+        break;
+    default:
+        break;
+    }
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_ *fn_p_stMechanicOption(

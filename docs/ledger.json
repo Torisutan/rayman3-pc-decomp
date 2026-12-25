@@ -9713,6 +9713,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "0044f320": {
+  "name": "fn_vCreateGameViewPort",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 263,
+  "status": "EXACT"
+ },
  "0044f430": {
   "name": "FUN_0044f430",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
@@ -10611,6 +10617,12 @@
   "name": "PLA_fn_bSetNewState",
   "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
   "len": 1014,
+  "status": "EXACT"
+ },
+ "00457220": {
+  "name": "PLA_fn_bSetNewStateWithRandom",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
+  "len": 235,
   "status": "EXACT"
  },
  "00457310": {
@@ -18545,6 +18557,12 @@
   "len": 133,
   "status": "EXACT"
  },
+ "004c0000": {
+  "name": "fn_p_stFixePositionZDx",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 496,
+  "status": "EXACT"
+ },
  "004c01f0": {
   "name": "fn_p_SetMechanicOption",
   "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
@@ -20175,6 +20193,12 @@
   "name": "fn_p_stGetCollisionWithCollideMaterial",
   "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 436,
+  "status": "EXACT"
+ },
+ "004d7630": {
+  "name": "fn_p_stGetFirstCollisionInfo",
+  "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
+  "len": 723,
   "status": "EXACT"
  },
  "004d7910": {
@@ -22517,6 +22541,12 @@
   "len": 3303,
   "status": "EXACT"
  },
+ "004f1520": {
+  "name": "CAM_fn_p_stUpdatePosition",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
+  "len": 417,
+  "status": "EXACT"
+ },
  "004f16d0": {
   "name": "CAM_fn_vChangeARealParameter",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
@@ -23175,6 +23205,12 @@
   "name": "fn_p_stCineIsPlaying",
   "src": "Rayman3.exe/src/AI/AIGame/Cond.c",
   "len": 116,
+  "status": "EXACT"
+ },
+ "004f7420": {
+  "name": "fn_p_stZDMCollideWithObstacle",
+  "src": "Rayman3.exe/src/AI/AIGame/Cond1.c",
+  "len": 220,
   "status": "EXACT"
  },
  "004f7500": {

@@ -783,6 +783,66 @@ struct tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(struct HIE_tds
     return(p_stTree);
 }
 
+struct tdstNodeInterpret_ *fn_p_stGetFirstCollisionInfo(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	struct tdstGetSetParam_ stParam;
+	struct MTH3D_tdstVector_ stVectorSave;
+	unsigned long ulMaterialId;
+	unsigned long ulMode;
+	unsigned char ucVarId;
+	struct AI_tdstMind_ *p_stMind;
+	struct tdstEngineObject_ *p_stEngineObject;
+
+	M_EvalNextParameter(&stParam);
+	MTH3D_M_vCopyVector(&g_stCollideParameterPoint, &M_GetSetParam_stVertexValue(&stParam));
+	M_EvalNextParameter(&stParam);
+	MTH3D_M_vCopyVector(&g_stCollideParameterVector, &M_GetSetParam_stVectorValue(&stParam));
+	M_EvalNextParameter(&stParam);
+	ulMode = M_GetSetParam_ulValue(&stParam);
+	MTH3D_M_vCopyVector(&stVectorSave, &g_stCollideParameterVector);
+	g_xMask = 0;
+	g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+	g_ulMode = ulMode;
+	g_ulTypeMode = 1;
+	fn_vComputeCollideResult(p_SuperObjPerso);
+	MTH3D_M_vCopyVector(&g_stCollideParameterVector, &stVectorSave);
+	g_xMask = 0;
+	if ((g_hColMatHit != NULL) && (g_hColMatHit != (struct GMT_tdstCollideMaterial_*)-1))
+		ulMaterialId = GMT_fn_hGetCollideMaterialIdentifier(g_hColMatHit);
+	else
+		ulMaterialId = 0;
+	g_ulOverRideRayTraceSpoMask = 0x40;
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	stParam.uDummy.uParam.ulValue = ulMaterialId;
+	stParam.eType = E_vt_Mask;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &g_stCollideResultPoint);
+	stParam.eType = E_vt_Vector;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	MTH3D_M_vCopyVector(&stParam.uDummy.uParam.stVectorValue, &g_stCollideResultVector);
+	stParam.eType = E_vt_Vector;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	if (g_hSuperObjectHit == NULL)
+		stParam.uDummy.uParam.p_stEngObjValue = NULL;
+	else
+	{
+		p_stEngineObject = M_GetEngineObject(g_hSuperObjectHit);
+		stParam.uDummy.uParam.p_stEngObjValue = p_stEngineObject;
+	}
+	stParam.eType = E_vt_Perso;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_Full_GetSetParam_Integer(p_stValue, (g_hSuperObjectHit != NULL));
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stComputeRebondVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     float xDot, xCoef, xNorm;

@@ -47,6 +47,7 @@ void fn_vSetCustombitSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNu
 void fn_vStopSubAnimationAtEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
 typedef struct tdst3dData_ *MS_tdxHandleTo3dData;
+#define LME_INVALID	65535
 #define M_3dData_SAIFlags	(SAI_tdeFlags)(SAI_eInitWhenPlayerDead|SAI_eInitWhenReinitTheMap|SAI_eInitWhenMapLoaded )
 
 static __inline
@@ -175,10 +176,35 @@ void fn_v3dDataSetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned l
 	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
 }
 
+static __inline void fn_v3dDataSetFirstStateOfAction(struct tdst3dData_ *h_3dData, struct tdstState_ *h_FirstStateOfAction)
+{
+	h_3dData->h_FirstStateOfAction = h_FirstStateOfAction;
+}
+
+static __inline void fn_v3dDataSetFlagModifState(struct tdst3dData_ *h_3dData, unsigned char ucFlagModifState)
+{
+	h_3dData->ucFlagModifState = ucFlagModifState;
+}
+
+static __inline void fn_v3dDataSetForcedFrame(struct tdst3dData_ *h_3dData, float xForcedFrame)
+{
+	h_3dData->xForcedFrame = xForcedFrame;
+}
+
+static __inline void fn_v3dDataSetLastFrame(struct tdst3dData_ *h_3dData, float xValue)
+{
+	h_3dData->xLastFrame = xValue;
+}
+
 static __inline
 void fn_v3dDataSetMatrix(struct tdst3dData_* h_3dData, struct MAT_tdstTransformation_* _hMatrix)
 {
 	h_3dData->stGLIObjectMatrix = *_hMatrix;
+}
+
+static __inline void fn_v3dDataSetNbEngineFrameSinceLastMechEvent(struct tdst3dData_ *h_3dData, unsigned short uwValue)
+{
+	h_3dData->uwNbEngineFrameSinceLastMechEvent = uwValue;
 }
 
 static __inline
@@ -211,10 +237,25 @@ void fn_v3dDataSetStartTime(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
 	h_3dData->ulStartTime=ulValue;
 }
 
+static __inline void fn_v3dDataSetStateInLastFrame(struct tdst3dData_ *h_3dData, struct tdstState_ *h_StateInLastFrame)
+{
+	h_3dData->h_StateInLastFrame = h_StateInLastFrame;
+}
+
+static __inline void fn_v3dDataSetTimeDelay(struct tdst3dData_ *h_3dData, unsigned long ulValue)
+{
+	h_3dData->ulTimeDelay = ulValue;
+}
+
 static __inline
 void fn_v3dDataSetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
 {
 	h_3dData->ulTimePreviousFrame=ulValue;
+}
+
+static __inline void fn_v3dDataSetWantedState(struct tdst3dData_ *h_3dData, struct tdstState_ *h_WantedState)
+{
+	h_3dData->h_WantedState = h_WantedState;
 }
 
 static __inline

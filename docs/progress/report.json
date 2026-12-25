@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 68.5725,
-"totalCode": "1126732",
-"matchedCode": "768008",
-"matchedCodePercent": 68.1624,
-"totalFunctions": 5696,
-"matchedFunctions": 4800,
-"matchedFunctionsPercent": 84.2697,
+"fuzzyMatchPercent": 68.6975,
+"totalCode": "1128109",
+"matchedCode": "770362",
+"matchedCodePercent": 68.2879,
+"totalFunctions": 5701,
+"matchedFunctions": 4806,
+"matchedFunctionsPercent": 84.301,
 "completeCode": "0",
 "totalUnits": 395,
 "completeUnits": 395
@@ -2068,15 +2068,21 @@
 "name": "Rayman3.exe/src/AI/AIGame/CAM_Proc.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "6403",
-"matchedCode": "6403",
+"totalCode": "6820",
+"matchedCode": "6820",
 "matchedCodePercent": 100.0,
-"totalFunctions": 22,
-"matchedFunctions": 22,
+"totalFunctions": 23,
+"matchedFunctions": 23,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "6403"
+"completeCode": "6820"
 },
 "functions": [
+{
+"name": "CAM_fn_p_stUpdatePosition",
+"size": "417",
+"fuzzyMatchPercent": 100.0,
+"address": "5182752"
+},
 {
 "name": "CAM_fn_vChangeARealParameter",
 "size": "138",
@@ -3019,15 +3025,21 @@
 "name": "Rayman3.exe/src/AI/AIGame/Cond1.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2712",
-"matchedCode": "2712",
+"totalCode": "2932",
+"matchedCode": "2932",
 "matchedCodePercent": 100.0,
-"totalFunctions": 18,
-"matchedFunctions": 18,
+"totalFunctions": 19,
+"matchedFunctions": 19,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2712"
+"completeCode": "2932"
 },
 "functions": [
+{
+"name": "fn_p_stZDMCollideWithObstacle",
+"size": "220",
+"fuzzyMatchPercent": 100.0,
+"address": "5207072"
+},
 {
 "name": "fn_p_stMechanicOption",
 "size": "700",
@@ -3754,13 +3766,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Functio1.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "10384",
-"matchedCode": "10384",
+"totalCode": "11107",
+"matchedCode": "11107",
 "matchedCodePercent": 100.0,
-"totalFunctions": 38,
-"matchedFunctions": 38,
+"totalFunctions": 39,
+"matchedFunctions": 39,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "10384"
+"completeCode": "11107"
 },
 "functions": [
 {
@@ -3840,6 +3852,12 @@
 "size": "436",
 "fuzzyMatchPercent": 100.0,
 "address": "5076080"
+},
+{
+"name": "fn_p_stGetFirstCollisionInfo",
+"size": "723",
+"fuzzyMatchPercent": 100.0,
+"address": "5076528"
 },
 {
 "name": "fn_p_stComputeRebondVector",
@@ -5311,13 +5329,13 @@
 "name": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "20982",
-"matchedCode": "20982",
+"totalCode": "21478",
+"matchedCode": "21478",
 "matchedCodePercent": 100.0,
-"totalFunctions": 56,
-"matchedFunctions": 56,
+"totalFunctions": 57,
+"matchedFunctions": 57,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "20982"
+"completeCode": "21478"
 },
 "functions": [
 {
@@ -5457,6 +5475,12 @@
 "size": "133",
 "fuzzyMatchPercent": 100.0,
 "address": "4980592"
+},
+{
+"name": "fn_p_stFixePositionZDx",
+"size": "496",
+"fuzzyMatchPercent": 100.0,
+"address": "4980736"
 },
 {
 "name": "fn_p_SetMechanicOption",
@@ -13369,13 +13393,13 @@
 "name": "Rayman3.exe/src/GAM/MultiVP.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3150",
-"matchedCode": "3150",
+"totalCode": "3413",
+"matchedCode": "3413",
 "matchedCodePercent": 100.0,
-"totalFunctions": 21,
-"matchedFunctions": 21,
+"totalFunctions": 22,
+"matchedFunctions": 22,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3150"
+"completeCode": "3413"
 },
 "functions": [
 {
@@ -13461,6 +13485,12 @@
 "size": "5",
 "fuzzyMatchPercent": 100.0,
 "address": "4518304"
+},
+{
+"name": "fn_vCreateGameViewPort",
+"size": "263",
+"fuzzyMatchPercent": 100.0,
+"address": "4518688"
 },
 {
 "name": "FUN_0044f430",
@@ -14041,13 +14071,13 @@
 "name": "Rayman3.exe/src/GAM/PlayAnim/PlayAnim.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "16468",
-"matchedCode": "16468",
+"totalCode": "16703",
+"matchedCode": "16703",
 "matchedCodePercent": 100.0,
-"totalFunctions": 51,
-"matchedFunctions": 51,
+"totalFunctions": 52,
+"matchedFunctions": 52,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "16468"
+"completeCode": "16703"
 },
 "functions": [
 {
@@ -14211,6 +14241,12 @@
 "size": "1014",
 "fuzzyMatchPercent": 100.0,
 "address": "4550176"
+},
+{
+"name": "PLA_fn_bSetNewStateWithRandom",
+"size": "235",
+"fuzzyMatchPercent": 100.0,
+"address": "4551200"
 },
 {
 "name": "PLA_fn_vSetCurrFrame",
@@ -34740,11 +34776,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 1.2881,
-"totalCode": "358724",
+"fuzzyMatchPercent": 1.2916,
+"totalCode": "357747",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 896,
+"totalFunctions": 895,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -36354,7 +36390,7 @@
 },
 {
 "name": "FUN_0044f1b0",
-"size": "622",
+"size": "368",
 "fuzzyMatchPercent": 0.0,
 "address": "4518320"
 },
@@ -38097,12 +38133,6 @@
 "size": "1347",
 "fuzzyMatchPercent": 0.0,
 "address": "5073888"
-},
-{
-"name": "FUN_004d7630",
-"size": "723",
-"fuzzyMatchPercent": 0.0,
-"address": "5076528"
 },
 {
 "name": "FUN_004d80b0",

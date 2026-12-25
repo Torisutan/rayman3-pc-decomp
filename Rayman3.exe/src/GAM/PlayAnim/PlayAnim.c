@@ -27,6 +27,8 @@
 
 #include "POS.h"
 
+static __inline struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData);
+
 CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
 
 struct stSwapInfo_ {
@@ -1654,6 +1656,52 @@ unsigned char PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, 
     PLA_fn_bDoAnimPlayerForCharacter(p_stSuperObject, 0, _bHandleSkippedEventsIfRelevant);
 
     return 1;
+}
+
+ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_ *p_stSuperObject,
+                                                  struct tdstState_* h_WantedState)
+{
+    struct tdst3dData_*  h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    struct tdstState_      *h_ResultState = NULL;
+    struct tdstAnim3d_           *p_stNextAnim;
+    unsigned short        uwFrameNumber;
+    struct tdstTransition_ *h_Transition;
+
+    if (h_WantedState == fn_h3dDataGetFirstStateOfAction(h_Current3dData)) return (TRUE);
+
+    h_Transition = fn_hIfExistTransitionalWithTargetState(
+        fn_h3dDataGetWantedState(h_Current3dData), h_WantedState);
+
+    if (h_ResultState == NULL)
+    {
+        if (fn_hIfExistProhibitedState(fn_h3dDataGetWantedState(h_Current3dData), h_WantedState)) return (FALSE);
+        if (fn_h3dDataGetWantedState(h_Current3dData)->ucTransitionStatusFlag == C_ucProhibitedState) return (FALSE);
+        else h_ResultState = h_WantedState;
+    }
+    else h_ResultState = fn_hGetStateToGoInTransition(h_Transition);
+
+
+    fn_v3dDataSetNbEngineFrameSinceLastMechEvent(h_Current3dData, LME_INVALID);
+
+    fn_v3dDataSetStartTime(h_Current3dData, 0);
+
+    fn_v3dDataSetStateInLastFrame(h_Current3dData, fn_h3dDataGetCurrentState(h_Current3dData));
+    h_ResultState->p_stAnim->ucFlagMergeAnim = 0;
+    fn_v3dDataSetWantedState(h_Current3dData, h_ResultState);
+    fn_v3dDataSetFirstStateOfAction(h_Current3dData, h_WantedState);
+    fn_v3dDataSetFlagModifState(h_Current3dData, TRUE);
+
+    p_stNextAnim = fn_h3dDataGetWantedState(h_Current3dData)->p_stAnim;
+    uwFrameNumber = (unsigned char)RND_fn_lGetLongRandomValue((long)g_Randomhandle, 0,
+                                                              p_stNextAnim->uwNumberOfFrames - 1);
+    fn_v3dDataSetForcedFrame(h_Current3dData, uwFrameNumber);
+    fn_v3dDataSetLastFrame(h_Current3dData, uwFrameNumber - 1);
+    fn_v3dDataSetTimeDelay(h_Current3dData, 0);
+    fn_v3dDataSetTimePreviousFrame(h_Current3dData, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+
+    PLA_fn_bDoAnimPlayerForCharacter(p_stSuperObject, FALSE, FALSE);
+
+    return (TRUE);
 }
 
 void PLA_fn_vSetCurrFrame(struct HIE_tdstSuperObject_* p_stSuperObject, short _wFrame)

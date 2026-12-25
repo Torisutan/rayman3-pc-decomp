@@ -40,6 +40,58 @@ __inline float CAM_xAbs(float _xValue)
     return _xResult;
 }
 
+struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition(
+    struct HIE_tdstSuperObject_ *_hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstCineinfo_      *hCineinfo;
+    struct CAM_tdstUpdateCamera_        stStruct;
+    struct tdstDynam_         *h_Dynam;
+    struct DNM_stDynamics            *p_stDynamics;
+
+    enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct HIE_tdstSuperObject_         *hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), _hSuperObjPerso, &hNewSuperObjPerso);
+
+    hCineinfo = M_GetMSHandle(hNewSuperObjPerso, Cineinfo);
+
+    CAM_fn_vSetLightComputation(hCineinfo, FALSE);
+
+    CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
+    CAM_fn_vInitCameraStructure(hNewSuperObjPerso,&stStruct);
+
+    CAM_fn_vUpdateTargetPosition(hCineinfo);
+
+    if( ((h_Dynam = M_GetMSHandle(stStruct.hCineinfoWork->hSuperObjectTargeted, Dynam)) == NULL) ||
+        ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)  )
+    {
+        return(p_stTree);
+    }
+
+    if (!DNM_M_bDynamicsIsInit(p_stDynamics))
+        MEC_fn_vUpdateSpeed (stStruct.hCineinfoWork->hSuperObjectTargeted);
+
+    if (!hCineinfo->bCanDoBestPos && DNM_M_bDynamicsIsActorMove(p_stDynamics))
+    {
+        hCineinfo->bCanDoBestPos = TRUE;
+    }
+
+    if (!MTH3D_M_bIsNullVector(MTH_M_p_stMoveGetLinear(DNM_M_p_stReportGetAbsoluteCurrPosition(DNM_M_p_stDynamicsGetReport(p_stDynamics)))))
+    {
+        CAM_fn_vRemindSpeed(hCineinfo,DNM_M_p_stReportGetAbsoluteCurrSpeed(DNM_M_p_stDynamicsGetReport(p_stDynamics)));
+        CAM_fn_vRemindPos(stStruct.hCineinfo,DNM_M_p_stReportGetAbsoluteCurrPosition(DNM_M_p_stDynamicsGetReport(p_stDynamics)));
+        CAM_fn_vRemindTime(stStruct.hCineinfo,M_xGetUsefulDeltaTimeInSeconds(g_stEngineStructure.stEngineTimer));
+    }
+
+    CAM_fn_vUpdateGeneralCamera(&stStruct);
+
+    CAM_fn_vSendParametersToParsing(&stStruct);
+
+    hCineinfo->ucVolIAFlags = 0;
+
+    return (p_stTree);
+}
+
 void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xInitialValue, float* _p_xCurrentValue, float* _p_xVisibilityValue, float* _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, float _xValue)
 {
     float xActualValue = 0.0f;

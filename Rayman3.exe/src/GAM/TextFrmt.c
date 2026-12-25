@@ -342,6 +342,43 @@ long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
     return (++i);
 }
 
+void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus)
+{
+    register long lNbChar = 0;
+    MTH_tdxReal xZoom, xMaxScreenWidth = MTH_C_ZERO;
+    ACP_tdxBool bLineBreak = FALSE, bStartLine = FALSE;
+
+    while (*p_szString)
+    {
+        if (*p_szString == '/')
+        {
+            ++p_szString;
+            p_szString += TFMT_lProcessFormater(p_stStatus, p_szString, &bLineBreak, &bStartLine);
+            if (bLineBreak)
+            {
+                xMaxScreenWidth = MTH_M_xMax(xMaxScreenWidth, p_stStatus->xScreenWidth);
+                p_stStatus->xScreenWidth = MTH_C_ZERO;
+                bLineBreak = FALSE;
+            }
+        }
+        else
+        {
+            xZoom = p_stStatus->xCharZoom;
+            if (MTH_M_bEqualZero(xZoom))
+            {
+                if (TFMT_ga_ulNbScale)
+                    xZoom = TFMT_ga_fLetterScale[(lNbChar % TFMT_ga_ulNbScale)];
+                else
+                    xZoom = MTH_C_ONE;
+            }
+            lNbChar++;
+            p_stStatus->xScreenWidth += MTH_M_xMul(xZoom, p_stStatus->xCharWidth ? p_stStatus->xCharWidth : GetLetterSpacing(fn_ucToTableElement(*p_szString)));
+            p_szString++;
+        }
+    }
+    p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
+}
+
 char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned int** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
 {
     unsigned char ucChar;
@@ -518,43 +555,6 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
         _pszCurrentChar += uwLenString;
     *p_uwIndexOfChar = lNbChar;
     return _pszCurrentChar;
-}
-
-void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus)
-{
-    register long lNbChar = 0;
-    MTH_tdxReal xZoom, xMaxScreenWidth = MTH_C_ZERO;
-    ACP_tdxBool bLineBreak = FALSE, bStartLine = FALSE;
-
-    while (*p_szString)
-    {
-        if (*p_szString == '/')
-        {
-            ++p_szString;
-            p_szString += TFMT_lProcessFormater(p_stStatus, p_szString, &bLineBreak, &bStartLine);
-            if (bLineBreak)
-            {
-                xMaxScreenWidth = MTH_M_xMax(xMaxScreenWidth, p_stStatus->xScreenWidth);
-                p_stStatus->xScreenWidth = MTH_C_ZERO;
-                bLineBreak = FALSE;
-            }
-        }
-        else
-        {
-            xZoom = p_stStatus->xCharZoom;
-            if (MTH_M_bEqualZero(xZoom))
-            {
-                if (TFMT_ga_ulNbScale)
-                    xZoom = TFMT_ga_fLetterScale[(lNbChar % TFMT_ga_ulNbScale)];
-                else
-                    xZoom = MTH_C_ONE;
-            }
-            lNbChar++;
-            p_stStatus->xScreenWidth += MTH_M_xMul(xZoom, p_stStatus->xCharWidth ? p_stStatus->xCharWidth : GetLetterSpacing(fn_ucToTableElement(*p_szString)));
-            p_szString++;
-        }
-    }
-    p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
 }
 
 void TFMT_vChangeLetter(struct HIE_tdstSuperObject_* hSuperObjPerso, unsigned char ucPosLetter, unsigned char ucLetter)

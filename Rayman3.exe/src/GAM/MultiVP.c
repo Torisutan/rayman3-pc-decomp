@@ -258,6 +258,25 @@ void GAM_fn_vCreateGameDeviceAndViewPorts(void)
     FUN_0044ea30();
 }
 
+void fn_vCreateGameViewPort(unsigned char _ucIndex)
+{
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwWidthInPercent = 100;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwHeightInPercent = 100;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwClipTopInPerMille = 0;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwClipBottomInPerMille = 1000;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwClipLeftInPerMille = 0;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].dwClipRightInPerMille = 1000;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].iOffsetPosX = 0;
+    g_stEngineStructure.a_stViewportAttr[_ucIndex].iOffsetPosY = 0;
+    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex], &g_stEngineStructure.a_hGLDViewport[_ucIndex]))
+        M_GameFatalError(E_uwGameCantCreateFixViewPort);
+    g_stEngineStructure.a_stGameAttributes3D[_ucIndex].p_stCam = NULL;
+    g_stEngineStructure.a_stGameAttributes3D[_ucIndex].xNear = 0;
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stGameAttributes3D[_ucIndex]))
+        M_GameFatalError(E_uwGameCantCreateFixViewPort);
+    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+}
+
 void FUN_0044f430(unsigned char _ucIndex)
 {
     struct GLI_tdstCamera_ *p_stCam;
