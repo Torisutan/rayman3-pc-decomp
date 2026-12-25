@@ -172,6 +172,7 @@ typedef struct _D3DVIEWPORT8
 #define D3DRS_SRCBLEND          19
 #define D3DRS_DESTBLEND         20
 #define D3DRS_CULLMODE          22
+#define D3DRS_ALPHAREF          24
 #define D3DRS_ALPHABLENDENABLE  27
 #define D3DRS_FOGCOLOR          34
 #define D3DRS_FOGSTART          36
@@ -204,6 +205,7 @@ typedef struct _D3DVIEWPORT8
 #define D3DTS_PROJECTION        3
 #define D3DTS_WORLD             256
 #define D3DPT_TRIANGLELIST      4
+#define D3DPT_TRIANGLESTRIP     5
 #define D3DBACKBUFFER_TYPE_MONO 0
 #define D3D_OK                  S_OK
 #define D3DTTFF_DISABLE         0

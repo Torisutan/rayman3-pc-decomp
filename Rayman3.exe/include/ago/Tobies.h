@@ -4,8 +4,24 @@
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 
+struct _Toby_ {
+    unsigned int NbAllocatedSegments;
+    unsigned int NbActualSegments;
+    float fTransparency;
+    struct _Toby_Part_* pSegments;
+};
+
+struct _TobyContainer_ {
+    struct _Toby_ pTobies[5];
+};
+
+struct _Toby_Part_ {
+    float pStart[4];
+    float pEnd[4];
+};
+
 extern float AGO2_g_pfCosTable[512];
-extern int AGO_g_TobyMaterial;
+extern struct GLI_tdstMaterial_* AGO_g_TobyMaterial;
 extern struct _TobyContainer_* Toby_g_Container;
 extern unsigned char bIsInitAllDone;
 

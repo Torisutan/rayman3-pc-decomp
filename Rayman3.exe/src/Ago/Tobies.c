@@ -5,22 +5,6 @@
 #include "IPT.h"
 #include "ago.h"
 
-struct _Toby_Part_ {
-    float pStart[4];
-    float pEnd[4];
-};
-
-struct _Toby_ {
-    unsigned int NbAllocatedSegments;
-    unsigned int NbActualSegments;
-    float fTransparency;
-    struct _Toby_Part_* pSegments;
-};
-
-struct _TobyContainer_ {
-    struct _Toby_ pTobies[5];
-};
-
 void Toby_Destroy(unsigned int IDNumber);
 
 void FUN_004a7fd0(void)
@@ -49,7 +33,7 @@ void Toby_DestroyAll(void)
         HMU_fn_vFree((void **)&Toby_g_Container, 1);
     }
     Toby_g_Container = NULL;
-    AGO_g_TobyMaterial = 0;
+    AGO_g_TobyMaterial = NULL;
     bIsInitAllDone = 0;
 }
 
@@ -67,7 +51,7 @@ void Toby_Destroy(unsigned int IDNumber)
 
 void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial)
 {
-    AGO_g_TobyMaterial = (int)hVisualMaterial;
+    AGO_g_TobyMaterial = hVisualMaterial;
 }
 
 void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue)
