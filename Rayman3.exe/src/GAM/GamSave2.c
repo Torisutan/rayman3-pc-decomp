@@ -7,10 +7,14 @@
 
 #include "FIL.h"
 
+extern unsigned char DAT_005d2c54;
+extern char DAT_005d2b50[];
+
 extern short DAT_00879BE8, DAT_00879BEA, DAT_00879BEC, DAT_00879BEE, DAT_005ADB48, DAT_005ADB28;
 
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char* _szFileName, unsigned long ulAttrib);
 
+unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long DAT_005d2c60;
 unsigned char DAT_005d2c64;
 char* DAT_005d2c68;
@@ -24,6 +28,27 @@ void FUN_00466cd0(int lControl, short wButton);
 
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName);
 void SAV2_fn_vActualizeMenuOptionsAfterLoad(void);
+
+void SAV2_fn_vFirstInit(void)
+{
+    if (g_ucSAV2ModuleId == 0xff)
+        g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
+    Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
+    FUN_00401100();
+    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
+    LST2_M_DynamicInitAnchor(&SAV2_g_stList.SAV2_ListAnchor);
+    SAV2_g_ulSizeByType[1] = 1;
+    SAV2_g_ulSizeByType[2] = 2;
+    SAV2_g_ulSizeByType[3] = 4;
+    SAV2_g_ulSizeByType[4] = 4;
+    SAV2_g_ulSizeByType[5] = 4;
+    SAV2_g_ulSizeByType[6] = 4;
+}
+
+void FUN_00449710(void)
+{
+    Mmg_fn_vDeleteBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId]);
+}
 
 void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {
@@ -124,6 +149,33 @@ struct SAV2_tdstElement_ *FUN_00449a30(char *p_szElementName, unsigned char bSta
     p_stElement->uData.p_vArray = 0;
     FUN_00449970(p_stElement, bStatic, bSave, ucType);
     return p_stElement;
+}
+
+void SAV2_fn_vFreeAnElement(struct SAV2_tdstElement_* p_stElement)
+{
+    unsigned int i;
+
+    LST2_M_DynamicIsolate(p_stElement);
+    if (p_stElement->ucNumberOfData != 1)
+    {
+        if ((p_stElement->ucDataInformation & 0x0F) == SAV2_eVector)
+        {
+            for (i = 0; i < p_stElement->ucNumberOfData; i++)
+                FUN_00449780(((void**)p_stElement->uData.p_vArray)[i]);
+        }
+        else if ((p_stElement->ucDataInformation & 0x0F) == SAV2_eString)
+        {
+            for (i = 0; i < p_stElement->ucNumberOfData; i++)
+                FUN_00449780(((void**)p_stElement->uData.p_vArray)[i]);
+        }
+        FUN_00449780((void*)p_stElement->uData.p_vArray);
+    }
+    else if ((p_stElement->ucDataInformation & 0x0F) == SAV2_eVector)
+        FUN_00449780(p_stElement->uData.p_stVector);
+    else if ((p_stElement->ucDataInformation & 0x0F) == SAV2_eString)
+        FUN_00449780((void*)p_stElement->uData.p_szString);
+    FUN_00449780((void*)p_stElement->p_szElementName);
+    FUN_00449780(p_stElement);
 }
 
 struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
@@ -241,6 +293,96 @@ void SAV2_fn_vDeleteAllList(void)
         SAV2_fn_vFreeAnElement(p_stElement);
         p_stElement = p_stNextElement;
         p_stNextElement = (p_stElement != NULL) ? p_stElement->hNextBrotherDyn : NULL;
+    }
+}
+
+void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam)
+{
+    char* p_szString;
+    struct tdstGetSetParam_* p_stParamAI = (struct tdstGetSetParam_*)p_stParam;
+    struct SAV2_tdstElement_* p_stElement;
+
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
+    if (p_stElement == NULL)
+        return;
+
+    if (FUN_00449a10((enum SAV2_tdeDataType_)(p_stElement->ucDataInformation & 0x0F), p_stParamAI->eType))
+    {
+        if (ulElementNumber < p_stElement->ucNumberOfData)
+        {
+            if (p_stElement->ucNumberOfData == 1)
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    p_stElement->uData.u8Data = p_stParamAI->uDummy.uParam.ucValue;
+                    break;
+                case SAV2_eU16:
+                    p_stElement->uData.u16Data = p_stParamAI->uDummy.uParam.uwValue;
+                    break;
+                case SAV2_eU32:
+                    p_stElement->uData.u32Data = p_stParamAI->uDummy.uParam.ulValue;
+                    break;
+                case SAV2_eFloat:
+                    p_stElement->uData.fFloat = p_stParamAI->uDummy.uParam.xValue;
+                    break;
+                case SAV2_eVector:
+                    if (p_stElement->uData.p_stVector != NULL) FUN_00449780(p_stElement->uData.p_stVector);
+                    p_stElement->uData.p_stVector = (struct MTH3D_tdstVector_*)SAV2_fn_p_vMalloc(sizeof(struct MTH3D_tdstVector_));
+                    *p_stElement->uData.p_stVector = *(struct MTH3D_tdstVector_*)&p_stParamAI->uDummy.uParam;
+                    break;
+                case SAV2_eString:
+                    p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
+                    if (p_stElement->uData.p_szString != 0)
+                        FUN_00449780(p_stElement->uData.p_szString);
+                    p_stElement->uData.p_szString = (int)SAV2_fn_p_vMalloc(strlen(p_szString) + 1);
+                    strcpy((char*)p_stElement->uData.p_szString, p_szString);
+
+                    if (strstr(p_szElementName, "sg_names") || strstr(p_szElementName, "currentgamename"))
+                    {
+                        if (strchr((char*)p_stElement->uData.p_szString, '\\') != NULL)
+                            *strchr((char*)p_stElement->uData.p_szString, '\\') = 0;
+                    }
+                    break;
+                }
+            }
+            else
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    ((unsigned char*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uDummy.uParam.ucValue;
+                    break;
+                case SAV2_eU16:
+                    ((unsigned short*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uDummy.uParam.uwValue;
+                    break;
+                case SAV2_eU32:
+                    ((unsigned int*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uDummy.uParam.ulValue;
+                    break;
+                case SAV2_eFloat:
+                    ((float*)p_stElement->uData.p_vArray)[ulElementNumber] = p_stParamAI->uDummy.uParam.xValue;
+                    break;
+                case SAV2_eVector:
+                    if (((struct MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL) FUN_00449780(((struct MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber]);
+                    ((struct MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] = (struct MTH3D_tdstVector_*)SAV2_fn_p_vMalloc(sizeof(struct MTH3D_tdstVector_));
+                    *((struct MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber] = *(struct MTH3D_tdstVector_*)&p_stParamAI->uDummy.uParam;
+                    break;
+                case SAV2_eString:
+                    p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
+                    if (((char**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL)
+                        FUN_00449780(((char**)p_stElement->uData.p_vArray)[ulElementNumber]);
+                    ((char**)p_stElement->uData.p_vArray)[ulElementNumber] = (char*)SAV2_fn_p_vMalloc(strlen(p_szString) + 1);
+                    strcpy(((char**)p_stElement->uData.p_vArray)[ulElementNumber], p_szString);
+
+                    if (strstr(p_szElementName, "sg_names") || strstr(p_szElementName, "currentgamename"))
+                    {
+                        if (strchr(((char**)p_stElement->uData.p_vArray)[ulElementNumber], '\\') != NULL)
+                            *strchr(((char**)p_stElement->uData.p_vArray)[ulElementNumber], '\\') = 0;
+                    }
+                    break;
+                }
+            }
+        }
     }
 }
 
@@ -629,6 +771,11 @@ char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
     return NULL;
 }
 
+int SAV2_LastError(void)
+{
+    return DAT_005d2c54 == 0;
+}
+
 void FUN_0044b240(void)
 {
     struct SAV2_MenuOptionHeader_* p;
@@ -700,6 +847,11 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     g_IndCurrentEnv = g_RevisitIndCurrentEnv;
     strcpy(SAV2_g_LevelNameAfterReinitToSave, SAV2_g_stList.stListHeader.szLevelNameAfterRevisit);
     FUN_0044b2b0();
+}
+
+void FUN_0044b440(char *p_szName)
+{
+    strcpy(DAT_005d2b50, p_szName);
 }
 
 void FUN_0045d2e0(void)

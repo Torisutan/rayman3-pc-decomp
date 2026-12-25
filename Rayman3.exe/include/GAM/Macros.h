@@ -4,6 +4,7 @@
 #define M_GetEngineObject(h) ((h)->ulTypeOfLinkedObject != 2 ? (struct tdstEngineObject_*)0 : (h)->hLinkedObject.p_stCharacter)
 
 #define GAM_M_MakeSubMapNumber(_lSubMap,_lEntry)	( ( ( (_lSubMap)   & 0x0000FFFF ) << 16 ) + ( (_lEntry) & 0x0000FFFF ) )
+#define M_ActivateObject(p_stObject) (fn_vStandardGameSetIsActive((p_stObject)->h_StandardGame,1))
 #define M_GameFatalError(ErrorNum) \
 { \
  if (ErrorNum>E_uwGameFatalErr&&ErrorNum<E_uwGameStartOfWarning) \

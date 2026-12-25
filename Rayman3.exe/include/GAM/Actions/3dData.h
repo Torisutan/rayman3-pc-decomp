@@ -152,6 +152,18 @@ void fn_v3dDataSetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData,unsigned shor
 }
 
 static __inline
+void fn_v3dDataSetStartTime(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
+{
+	h_3dData->ulStartTime=ulValue;
+}
+
+static __inline
+void fn_v3dDataSetTimePreviousFrame(MS_tdxHandleTo3dData h_3dData,unsigned long ulValue)
+{
+	h_3dData->ulTimePreviousFrame=ulValue;
+}
+
+static __inline
 float fn_x3dDataGetShadowScaleX(struct tdst3dData_* _h3dData)
 {
 	return _h3dData->xShadowScaleX;

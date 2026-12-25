@@ -8123,6 +8123,12 @@
   "len": 192,
   "status": "EXACT"
  },
+ "00443da0": {
+  "name": "FUN_00443da0",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
+  "len": 363,
+  "status": "EXACT"
+ },
  "00443f10": {
   "name": "fn_vInitEngineWhenInitApplication",
   "src": "Rayman3.exe/src/GAM/specif/PC/Initeng.c",
@@ -8147,6 +8153,12 @@
   "len": 747,
   "status": "EXACT"
  },
+ "00444720": {
+  "name": "FUN_00444720",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 184,
+  "status": "EXACT"
+ },
  "004447e0": {
   "name": "fn_bEndOfGame",
   "src": "Rayman3.exe/src/GAM/Engine.c",
@@ -8157,6 +8169,12 @@
   "name": "fn_bEndOfOneStep",
   "src": "Rayman3.exe/src/GAM/Engine.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "00444810": {
+  "name": "FUN_00444810",
+  "src": "Rayman3.exe/src/GAM/Engine.c",
+  "len": 8,
   "status": "EXACT"
  },
  "00444820": {
@@ -8271,6 +8289,12 @@
   "name": "fn_vSetGLIDisplayFlag",
   "src": "Rayman3.exe/src/GAM/Basic.c",
   "len": 217,
+  "status": "EXACT"
+ },
+ "004450c0": {
+  "name": "GAM_fn_vAskToChangeLevel",
+  "src": "Rayman3.exe/src/GAM/Basic.c",
+  "len": 786,
   "status": "EXACT"
  },
  "004453e0": {
@@ -8399,6 +8423,12 @@
   "len": 124,
   "status": "EXACT"
  },
+ "004460c0": {
+  "name": "GAM_fn_vReadUbiIniFileForGame",
+  "src": "Rayman3.exe/src/GAM/specif/PC/LoadGame.c",
+  "len": 829,
+  "status": "EXACT"
+ },
  "00446400": {
   "name": "fn_bIsEngineInPause",
   "src": "Rayman3.exe/src/GAM/Basic.c",
@@ -8453,6 +8483,12 @@
   "len": 83,
   "status": "EXACT"
  },
+ "00446c30": {
+  "name": "fn_vAnalyse3DOSSpecialInputActions",
+  "src": "Rayman3.exe/src/GAM/Input.c",
+  "len": 729,
+  "status": "EXACT"
+ },
  "00446f10": {
   "name": "fn_vEngineReadInput",
   "src": "Rayman3.exe/src/GAM/Input.c",
@@ -8477,10 +8513,34 @@
   "len": 22,
   "status": "EXACT"
  },
+ "00446fc0": {
+  "name": "fn_vDisplayAll",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 361,
+  "status": "EXACT"
+ },
  "00447130": {
   "name": "FUN_00447130",
   "src": "Rayman3.exe/src/GAM/GameEng.c",
   "len": 201,
+  "status": "EXACT"
+ },
+ "00447200": {
+  "name": "GAM_MultiVP_fn_bWriteFrameToViewPort",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 433,
+  "status": "EXACT"
+ },
+ "004473c0": {
+  "name": "fn_vSendBackGroundColor",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 155,
+  "status": "EXACT"
+ },
+ "00447460": {
+  "name": "GAM_MultiVP_fn_vDisplayAllInOneViewPort",
+  "src": "Rayman3.exe/src/GAM/GameDisp.c",
+  "len": 277,
   "status": "EXACT"
  },
  "00447580": {
@@ -8657,6 +8717,18 @@
   "len": 45,
   "status": "EXACT"
  },
+ "00447d60": {
+  "name": "fn_s32ObjectTypeAnimationExtraCoef",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 277,
+  "status": "EXACT"
+ },
+ "00447e80": {
+  "name": "fn_s32ObjectTypeAnimationSwitch",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 176,
+  "status": "EXACT"
+ },
  "00447f30": {
   "name": "fn_hGetSuperObjectActorHandle",
   "src": "Rayman3.exe/src/GAM/Micros.c",
@@ -8819,6 +8891,12 @@
   "len": 149,
   "status": "EXACT"
  },
+ "00448d00": {
+  "name": "fn_vForceActiveAnObject",
+  "src": "Rayman3.exe/src/GAM/Objinit.c",
+  "len": 532,
+  "status": "EXACT"
+ },
  "00448f20": {
   "name": "fn_vDesactiveAnObject",
   "src": "Rayman3.exe/src/GAM/Objinit.c",
@@ -8945,6 +9023,18 @@
   "len": 19,
   "status": "EXACT"
  },
+ "00449660": {
+  "name": "SAV2_fn_vFirstInit",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 161,
+  "status": "EXACT"
+ },
+ "00449710": {
+  "name": "FUN_00449710",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 33,
+  "status": "EXACT"
+ },
  "00449740": {
   "name": "SAV2_fn_p_vMalloc",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
@@ -8993,6 +9083,12 @@
   "len": 90,
   "status": "EXACT"
  },
+ "00449a90": {
+  "name": "SAV2_fn_vFreeAnElement",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 227,
+  "status": "EXACT"
+ },
  "00449b80": {
   "name": "SAV2_fn_p_stFindElementByName",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
@@ -9033,6 +9129,12 @@
   "name": "SAV2_fn_vDeleteAllList",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 49,
+  "status": "EXACT"
+ },
+ "00449df0": {
+  "name": "SAV2_fn_vSetAValueAtIndex",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 696,
   "status": "EXACT"
  },
  "0044a280": {
@@ -9155,6 +9257,12 @@
   "len": 40,
   "status": "EXACT"
  },
+ "0044b230": {
+  "name": "SAV2_LastError",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 14,
+  "status": "EXACT"
+ },
  "0044b240": {
   "name": "FUN_0044b240",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
@@ -9173,10 +9281,22 @@
   "len": 367,
   "status": "EXACT"
  },
+ "0044b440": {
+  "name": "FUN_0044b440",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 22,
+  "status": "EXACT"
+ },
  "0044c410": {
   "name": "fn_vDecompressVector",
   "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
   "len": 84,
+  "status": "EXACT"
+ },
+ "0044c4a0": {
+  "name": "DEMO_fn_vPrepareForReadNow",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 54,
   "status": "EXACT"
  },
  "0044c4e0": {
@@ -9185,10 +9305,100 @@
   "len": 28,
   "status": "EXACT"
  },
+ "0044c500": {
+  "name": "DEMO_fn_vCloseFirstInit",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "0044c510": {
+  "name": "DEMO_fn_pcBuildDemoPath",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 99,
+  "status": "EXACT"
+ },
+ "0044c6c0": {
+  "name": "FUN_0044c6c0",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 18,
+  "status": "EXACT"
+ },
+ "0044c6e0": {
+  "name": "DEMO_fn_vAskToLoadDemo",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 31,
+  "status": "EXACT"
+ },
+ "0044c700": {
+  "name": "DEMO_fn_vLoadDemoIfNeeded",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "0044c730": {
+  "name": "DEMO_fn_vSetTestInputDuringDemo",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0044c740": {
   "name": "DEMO_fn_vSetMapToLoadWhenDemoFinished",
   "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
   "len": 28,
+  "status": "EXACT"
+ },
+ "0044c760": {
+  "name": "FUN_0044c760",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 12,
+  "status": "EXACT"
+ },
+ "0044c770": {
+  "name": "FUN_0044c770",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 16,
+  "status": "EXACT"
+ },
+ "0044c780": {
+  "name": "FUN_0044c780",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 37,
+  "status": "EXACT"
+ },
+ "0044dbe0": {
+  "name": "DEMO_fn_vReadAndChangeActivationDesactivation",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 313,
+  "status": "EXACT"
+ },
+ "0044dd20": {
+  "name": "DEMO_fn_vReadAlwaysActivationDesactivation",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 325,
+  "status": "EXACT"
+ },
+ "0044de70": {
+  "name": "FUN_0044de70",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 247,
+  "status": "EXACT"
+ },
+ "0044e480": {
+  "name": "DEMO_p_stFindSO",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "0044e8c0": {
+  "name": "FUN_0044e8c0",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "0044e8f0": {
+  "name": "DEMO_fn_vDesInitGame",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 11,
   "status": "EXACT"
  },
  "0044e910": {

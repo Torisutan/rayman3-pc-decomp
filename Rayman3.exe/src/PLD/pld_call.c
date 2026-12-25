@@ -57,27 +57,8 @@ extern char DAT_005AF33C[];
     }
 void FUN_0051a900(GLD_tdhDevice hDevice);
 
-struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt {
-    struct tdstDemoSOList_* hFirstElementSLk;
-    struct tdstDemoSOList_* hLastElementSLk;
-    int lNumberOfElementsSLk;
-};
-
 struct stStructDef_ {
     unsigned short u32ActualSize;
-};
-
-struct tdstDemoSOList_ {
-    struct tdstDemoSOList_* hNextBrotherSLk;
-    struct HIE_tdstSuperObject_* hCharacterSupObject;
-    unsigned char ucReInit;
-    unsigned char ucDeltaCounter;
-    struct MTH3D_tdstVector_ _stTrs;
-    struct tdstDemoCompressedTransform_ stCompressedTransform;
-    short wStateNumber;
-    unsigned short uwCurrentFrame;
-    unsigned char ucActivate;
-    unsigned char ucTransparence;
 };
 
 struct stCharSettings {

@@ -3,10 +3,8 @@
 #include <string.h>
 #include "GLI/Specif/cache.h"
 #include "GLI/Specif/mater_st.h"
-#include "GEO.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DrawList.h"
-#include "GAM.h"
 #include "MTH.h"
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;

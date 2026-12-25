@@ -29,6 +29,10 @@
 
 #include "SVG.h"
 
+extern char DAT_005d26a8[];
+extern char DAT_007d9e80[150][30];
+extern unsigned char DAT_007db014;
+
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName,unsigned long ulAttrib);
 void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
@@ -50,6 +54,26 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
+
+void FUN_00444720(void)
+{
+    HANDLE hFind;
+    WIN32_FIND_DATA stFindData;
+    char szPath[256];
+
+    DAT_007db014 = 0;
+    sprintf(szPath, "%s\\GAMEDATAbin\\*.*", DAT_005d26a8);
+    hFind = FindFirstFile(szPath, &stFindData);
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            if ((stFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && stFindData.cFileName[0] != '.' && stricmp(stFindData.cFileName, "world"))
+                strcpy(DAT_007d9e80[DAT_007db014++], stFindData.cFileName);
+        } while (FindNextFile(hFind, &stFindData));
+    }
+    FindClose(hFind);
+}
 
 void GAM_fn_vCreateListOfLevel(void)
 {
@@ -245,6 +269,104 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
             *p_DisplayMode |= 0x400000;
         else
             *p_DisplayMode &= ~0x400000;
+    }
+}
+
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
+{
+    long lSubMapNumber;
+    char szLevelName[80];
+    char* p_cDelimiter;
+    struct HIE_tdstSuperObject_* hMaincharacter;
+    struct MAT_tdstTransformation_* hNewPosition;
+    struct MAT_tdstTransformation_* hGlobalMatrix;
+    long lEntryNumber;
+    struct HIE_tdstSuperObject_* hSectorBeforeTeleport;
+    struct HIE_tdstSuperObject_* hSectorAfterTeleport;
+    struct HIE_tdstSuperObject_* hCamera;
+    struct MTH3D_tdstVector_ stVertex;
+    struct MTH3D_tdstVector_ stTemp;
+    unsigned char uc_ViewPortIndex;
+
+    SND_fn_vKillAllObjectSound();
+    fn_vSetDoTransition(0);
+    if (g_bReInitAllDynamicActors)
+    {
+        fn_vReInitAllDynamicActors();
+        g_bReInitAllDynamicActors = 0;
+    }
+    strcpy(szLevelName, szNewLevelName);
+    p_cDelimiter = strchr(szLevelName, '$');
+    if (p_cDelimiter == NULL)
+    {
+        fn_vSetNextLevelName(szNewLevelName);
+        fn_vChangeEngineMode(6);
+    }
+    else
+    {
+        *p_cDelimiter++ = 0;
+        if (_stricmp(szLevelName, fn_p_szGetLevelName()))
+        {
+            fn_vSetNextLevelName(szNewLevelName);
+            fn_vChangeEngineMode(6);
+        }
+        else
+        {
+            lSubMapNumber = fn_lAToI(p_cDelimiter);
+            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            {
+                hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+                p_cDelimiter = strchr(++p_cDelimiter, '$');
+                if (p_cDelimiter == NULL)
+                    lEntryNumber = 0;
+                else
+                    lEntryNumber = fn_lAToI(++p_cDelimiter);
+                hNewPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
+                if (hNewPosition)
+                {
+                    hSectorBeforeTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    hGlobalMatrix = hMaincharacter->hGlobalMatrix;
+                    *hGlobalMatrix = *hNewPosition;
+                    if (hMaincharacter->hFatherDyn != gp_stDynamicWorld)
+                    {
+                        if (M_GetMSHandle(hMaincharacter, StandardGame)->ucPlatFormType)
+                        {
+                            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddHead(hWorld, hMaincharacter);
+                        }
+                        else
+                        {
+                            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddTail(hWorld, hMaincharacter);
+                        }
+                    }
+                    *(struct MAT_tdstTransformation_*)SAI_fn_p_vGetTableValuePointerOf(&M_GetMSHandle(hMaincharacter, 3dData)->stGLIObjectMatrix, 0x32) = *hGlobalMatrix;
+                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                    HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
+                    MEC_fn_vImposeActorMatrix(hMaincharacter);
+                    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                    {
+                        hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
+                        CAM_fn_vUpdateTargetPosition(M_GetMSHandle(hCamera, Cineinfo));
+                        fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(hCamera, Cineinfo));
+                        MTH3D_M_vSetVectorElements(&stVertex, 0.0f, 2.0f, 2.0f);
+                        MAT_fn_vApplyOnVertex(&stVertex, hGlobalMatrix, &stVertex);
+                        CAM_fn_vForceCameraPos(hCamera, &stVertex);
+                        MTH3D_M_vSetVectorElements(&stTemp, 0.0f, 0.0f, 1.0f);
+                        CAM_fn_vForceCameraTgt(hCamera, (struct MTH3D_tdstVector_ *)&hGlobalMatrix->stTransformMatrix.stCol_3, &stTemp);
+                        CAM_fn_vForceBestPosition(hCamera);
+                    }
+                    hSectorAfterTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    if (hSectorAfterTeleport != hSectorBeforeTeleport)
+                    {
+                        fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, hSectorAfterTeleport, hSectorBeforeTeleport);
+                        fn_vSetLevelName(szNewLevelName);
+                    }
+                }
+            }
+        }
     }
 }
 

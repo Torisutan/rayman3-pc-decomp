@@ -22,6 +22,8 @@
 #include "SND.h"
 #include "GLI.h"
 
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj);
+
 enum tdeObjectinitInit_
 {
 	OI_WhenPlayerGoOutOfActionZone = 0,
@@ -49,6 +51,12 @@ void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
+
+static __inline
+struct tdstFrame3d_ *fn_p_st3dDataGetCurrentFrame(MS_tdxHandleTo3dData h_3dData)
+{
+	return(&h_3dData->stFrame3d);
+}
 
 static
 __inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
@@ -305,6 +313,60 @@ void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTr
 
 void fn_vInitAllObjectsWhenNewGameStart(void)
 {
+}
+
+void fn_vForceActiveAnObject(struct tdstEngineObject_* p_stObject)
+{
+    struct MTH3D_tdstVector_ hPosition;
+    struct MAT_tdstTransformation_* hMatrix;
+    struct HIE_tdstSuperObject_* hFather;
+
+    hFather = HIE_fn_hGetSuperObjectFather(M_GetSuperObject(p_stObject));
+    if (hFather == gp_stInactiveDynamicWorld)
+    {
+        if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(M_GetSuperObject(p_stObject), StandardGame)))
+        {
+            struct HIE_tdstSuperObject_* hChild = M_GetSuperObject(p_stObject);
+            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_M_vIsolate(hChild);
+            HIE_M_vAddHead(hWorld, hChild);
+        }
+        else
+        {
+            struct HIE_tdstSuperObject_* hChild = M_GetSuperObject(p_stObject);
+            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_M_vIsolate(hChild);
+            HIE_M_vAddTail(hWorld, hChild);
+        }
+    }
+
+    hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(HIE_fn_hGetSuperObjectFather(M_GetSuperObject(p_stObject)));
+    {
+        struct MTH3D_tdstVector_* p_stTrans = POS_fn_vGetTranslationVectorReadOnly(HIE_fn_hGetSuperObjectMatrix(M_GetSuperObject(p_stObject)));
+        MTH3D_M_vCopyVector(&hPosition, p_stTrans);
+    }
+    MAT_fn_vApplyOnVertex(&hPosition, hMatrix, &hPosition);
+    fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject), &hPosition);
+    fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
+    M_ActivateObject(p_stObject);
+    fn_v3dDataSetStartTime(p_stObject->h_3dData, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    fn_v3dDataSetTimePreviousFrame(p_stObject->h_3dData, g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+
+    if (fn_p_st3dDataGetCurrentFrame(p_stObject->h_3dData)->p_stArrayOfElts3d == NULL)
+    {
+        struct tdstAnim3d_* p_stCurrentAnim;
+
+        if (fn_h3dDataGetCurrentState(p_stObject->h_3dData))
+        {
+            p_stCurrentAnim = fn_h3dDataGetCurrentState(p_stObject->h_3dData)->p_stAnim;
+            if (p_stCurrentAnim)
+            {
+                fn_p_st3dDataGetCurrentFrame(p_stObject->h_3dData)->p_stAnim = NULL;
+                fn_vAllocArrayOfElts3d(p_stObject->h_3dData, p_stCurrentAnim->ucMaxNumberOfElements);
+            }
+        }
+        fn_p_st3dDataGetCurrentFrame(p_stObject->h_3dData)->p_stAnim = NULL;
+    }
 }
 
 void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)

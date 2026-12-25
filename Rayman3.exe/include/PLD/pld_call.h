@@ -302,7 +302,7 @@ extern unsigned int g_bIsInEncyclo;
 extern unsigned int g_bIsInMapinter;
 extern unsigned int g_bIsInMenuMap;
 extern unsigned int g_bIsInTutorial;
-extern int g_hDemoSOList;
+extern struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt* g_hDemoSOList;
 extern int g_lNumberOfTexturesInFix;
 extern int g_pcAnimationsTimeStamp;
 extern int g_pcFixTimeStamp;

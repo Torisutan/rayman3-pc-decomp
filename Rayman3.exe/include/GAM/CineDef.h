@@ -22,4 +22,24 @@ void fn_vDecompressTransform(struct MAT_tdstTransformation_* hTransform, struct 
 void fn_vLaunchEngineCinematics(struct CINE_tdstCine_* hCine);
 void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine);
 
+struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt
+{
+    struct tdstDemoSOList_ *hFirstElementSLk;
+    struct tdstDemoSOList_ *hLastElementSLk;
+    int lNumberOfElementsSLk;
+};
+struct tdstDemoSOList_
+{
+    struct tdstDemoSOList_ *hNextBrotherSLk;
+    struct HIE_tdstSuperObject_ *hCharacterSupObject;
+    unsigned char ucReInit;
+    unsigned char ucDeltaCounter;
+    struct MTH3D_tdstVector_ _stTrs;
+    struct tdstDemoCompressedTransform_ stCompressedTransform;
+    short wStateNumber;
+    unsigned short uwCurrentFrame;
+    unsigned char ucActivate;
+    unsigned char ucTransparence;
+};
+
 #endif

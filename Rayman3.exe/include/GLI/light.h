@@ -56,6 +56,7 @@ void GLI_xGetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_*
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 
 #define GLI_C_lAmbientLight					4
+#define GLI_C_lFogLight 6
 #define GLI_C_lHotSpotLight					3
 #define GLI_C_lMaxFog 16
 #define GLI_C_lParallelLight				1

@@ -18,6 +18,14 @@
 #include "RND.h"
 #include "SAI.h"
 
+extern unsigned char DAT_005bd8cf;
+extern unsigned char DAT_005bd8d0[64];
+extern unsigned char DAT_005bd910[64];
+extern unsigned char DAT_005bd950[64];
+HWND FUN_00401300(void);
+long FUN_0047baf0(void);
+long FUN_0047bb00(void);
+
 extern char DAT_005d28b8[];
 long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 void __stdcall FUN_0043a5a0(void *);
@@ -174,6 +182,94 @@ void FUN_00443b10(void)
     FUN_004544e0(0, 10, 10000);
     FUN_004544e0(0, 11, 30000);
     FUN_004544e0(0, 12, 3000);
+}
+
+void FUN_00443da0(void)
+{
+    char szText[512];
+    RECT stRect;
+    HWND hWnd;
+    HDC hDC;
+    char *pcText;
+    unsigned char *pucSource;
+    int i;
+
+    hWnd = FUN_00401300();
+    hDC = GetDC(hWnd);
+    stRect.left = 0;
+    stRect.right = FUN_0047baf0();
+    stRect.top = 0;
+    stRect.bottom = FUN_0047bb00();
+    if (DAT_005bd8cf == 1)
+    {
+        pcText = szText;
+        pucSource = DAT_005bd8d0;
+        *pcText++ = 'U';
+        *pcText++ = 's';
+        *pcText++ = 'e';
+        *pcText++ = 'r';
+        *pcText++ = ' ';
+        *pcText++ = 'N';
+        *pcText++ = 'a';
+        *pcText++ = 'm';
+        *pcText++ = 'e';
+        *pcText++ = ' ';
+        *pcText++ = ':';
+        *pcText++ = ' ';
+        for (i = 0; i < 64; i++)
+        {
+            *pcText = *pucSource++;
+            *pcText ^= 0xE1;
+            if (*pcText == 0)
+                break;
+            pcText++;
+        }
+        *pcText++ = '\n';
+        pucSource = DAT_005bd910;
+        *pcText++ = 'U';
+        *pcText++ = 's';
+        *pcText++ = 'e';
+        *pcText++ = 'r';
+        *pcText++ = ' ';
+        *pcText++ = 'C';
+        *pcText++ = 'o';
+        *pcText++ = 'm';
+        *pcText++ = 'p';
+        *pcText++ = 'a';
+        *pcText++ = 'n';
+        *pcText++ = 'y';
+        *pcText++ = ' ';
+        *pcText++ = ':';
+        *pcText++ = ' ';
+        for (i = 0; i < 64; i++)
+        {
+            *pcText = *pucSource++;
+            *pcText ^= 0xE1;
+            if (*pcText == 0)
+                break;
+            pcText++;
+        }
+        *pcText++ = '\n';
+        pucSource = DAT_005bd950;
+        *pcText++ = 'D';
+        *pcText++ = 'a';
+        *pcText++ = 't';
+        *pcText++ = 'e';
+        *pcText++ = ' ';
+        *pcText++ = ':';
+        *pcText++ = ' ';
+        for (i = 0; i < 64; i++)
+        {
+            *pcText = *pucSource++;
+            *pcText ^= 0xE1;
+            if (*pcText == 0)
+                break;
+            pcText++;
+        }
+        SetTextColor(hDC, RGB(255, 0, 0));
+        DrawTextA(hDC, szText, -1, &stRect, DT_CENTER);
+    }
+    ReleaseDC(hWnd, hDC);
 }
 
 void fn_vInitEngineWhenInitApplication(void)

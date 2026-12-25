@@ -3,6 +3,20 @@
 #include "SVG.h"
 #include "DPT.h"
 
+#include "INO.h"
+
+extern long DAT_005d29bc;
+extern long DAT_005d29c0;
+extern unsigned char DAT_007d9df0;
+void FUN_00401100();
+void FUN_004704e0(char *p_szMode);
+void FUN_00470570(char *p_szIdentifier);
+void FUN_00470630(unsigned char ucValue);
+void FUN_00470640(unsigned char ucValue);
+void FUN_00470650(unsigned long ulAdapter);
+void FUN_00470660(unsigned char ucValue);
+void GLI_PC_fn_vParseTexturesMemIni(char *p_szTexturesMem);
+
 extern char *DAT_005bdb38[];
 extern char *DAT_005bdb70[];
 extern char *DAT_005bdbd0[];
@@ -185,6 +199,45 @@ long FUN_00446040(void)
         DAT_005bdca4 = GetPrivateProfileIntA("Rayman3", "UDPPort", -1, szIniFile);
     }
     return DAT_005bdca4;
+}
+
+void GAM_fn_vReadUbiIniFileForGame(void)
+{
+    char szSection[256];
+    char szIniFile[260];
+    char szValue[256];
+    long lDynamicShadows;
+
+    strcpy(szSection, "Rayman3");
+    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
+    strcat(szIniFile, "/UbiSoft/Ubi.ini");
+    GetPrivateProfileStringA(szSection, "GLI_Mode", "1 - 640 x 480 x 16", szValue, 255, szIniFile);
+    FUN_004704e0(szValue);
+    FUN_00470650(GetPrivateProfileIntA(szSection, "Adapter", 0, szIniFile));
+    GetPrivateProfileStringA(szSection, "Identifier", "", szValue, 255, szIniFile);
+    FUN_00470570(szValue);
+    FUN_00470660(GetPrivateProfileIntA(szSection, "TexturesCompressed", 0, szIniFile));
+    FUN_00470630(GetPrivateProfileIntA(szSection, "TnL", 0, szIniFile));
+    FUN_00470640(GetPrivateProfileIntA(szSection, "TriLinear", 0, szIniFile));
+    lDynamicShadows = GetPrivateProfileIntA(szSection, "DynamicShadows", 0, szIniFile);
+    FUN_00401100(lDynamicShadows, GetPrivateProfileIntA(szSection, "StaticShadows", 0, szIniFile));
+    FUN_00401100(GetPrivateProfileIntA(szSection, "Outline", 0, szIniFile));
+    GetPrivateProfileStringA(szSection, "TexturesMem", "Agp", szValue, 255, szIniFile);
+    GLI_PC_fn_vParseTexturesMemIni(szValue);
+    GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 260, szIniFile);
+    sscanf(szValue, "%d", &DAT_005d29bc);
+    GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 260, szIniFile);
+    sscanf(szValue, "%d", &DAT_005d29c0);
+    DAT_007d9df0 = 0;
+    DAT_005c67c8 = GetPrivateProfileIntA(szSection, "Camera_HorizontalAxis", 2, szIniFile);
+    DAT_005c67cc = GetPrivateProfileIntA(szSection, "Camera_VerticalAxis", 5, szIniFile);
+    GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 260, szIniFile);
+    fn_vSetGameDataPath(szValue);
+    GetPrivateProfileStringA(szSection, "SingleProcessor", "No", szValue, 260, szIniFile);
+    if (_stricmp(szValue, "Yes") == 0)
+        SetProcessAffinityMask(GetCurrentProcess(), 1);
+    FUN_00445fc0();
+    FUN_00446040();
 }
 
 #pragma optimize("", off)

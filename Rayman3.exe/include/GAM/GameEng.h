@@ -17,7 +17,7 @@ extern int gp_stLight;
 extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);
-int DEMO_fn_bUpdateDynamicHierarchy(void);
+unsigned char DEMO_fn_bUpdateDynamicHierarchy(void);
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);
 int GAM_fn_lGetNbPersoActive(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);

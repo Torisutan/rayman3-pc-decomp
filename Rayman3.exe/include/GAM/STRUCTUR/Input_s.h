@@ -40,6 +40,12 @@ struct tdst_EntryActions_ {
     struct IPT_tdstEntryElement_* hMemoryStackLog;
     struct IPT_tdstEntryElement_* hDisplayTextOverScanLimit;
     struct IPT_tdstEntryElement_* hAltDisplayTextOverScanLimit;
+    struct IPT_tdstEntryElement_* hGliMenu_Activate;
+    struct IPT_tdstEntryElement_* hGliMenu_Next;
+    struct IPT_tdstEntryElement_* hGliMenu_Prev;
+    struct IPT_tdstEntryElement_* hGliMenu_Select;
+    struct IPT_tdstEntryElement_* hGliMenu_Zoom;
+    struct IPT_tdstEntryElement_* hGliMenu_Goto;
     struct IPT_tdstEntryElement_* hEngineMenu_Display;
     struct IPT_tdstEntryElement_* hEngineMenu_Enter;
     struct IPT_tdstEntryElement_* hEngineMenu_Up;

@@ -59,6 +59,11 @@ unsigned char fn_bEndOfOneStep(void)
     return ucReturn;
 }
 
+int FUN_00444810(void)
+{
+    return g_stEngineStructure.ucCurrentLanguage;
+}
+
 void fn_vChooseTheGoodInit(void)
 {
     char szFixName[256];
@@ -222,7 +227,7 @@ void fn_vOneTrame(void)
             fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
             p_fn_vReadInput();
-            FUN_0044c500();
+            DEMO_fn_vCloseFirstInit();
         }
     }
 }

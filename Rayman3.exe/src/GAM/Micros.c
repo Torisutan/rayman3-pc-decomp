@@ -20,6 +20,17 @@
 
 #include "SPO.h"
 
+#define MTH3D_M_xNormVector( VectA )                                            \
+                        MTH_M_xSqrt( MTH3D_M_xSqrVector( VectA ) )
+#define MTH3D_M_xSqrVector( VectA)                                              \
+                MTH_M_xAdd(                                                     \
+                 MTH_M_xAdd(                                                    \
+                        MTH_M_xSqr((VectA)->xX),                                \
+            MTH_M_xSqr((VectA)->xY)                                             \
+                           ),                                                   \
+                MTH_M_xSqr((VectA)->xZ) )
+unsigned char FUN_004475a0(void);
+
 struct _tdstAllRetObjectSound {
     int (*X)(int);
     int (*Y)(int);
@@ -38,6 +49,7 @@ struct _tdstAllRetObjectSound {
     int (*pfnInfo)(int, int, char*, int);
 };
 
+struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
 void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
 int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff);
 int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector);
@@ -87,6 +99,141 @@ int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
 int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
 {
     return 1;
+}
+
+void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, union _SND_tduRefEvt u_RefEvt, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+{
+    struct DNM_stDynamics *p_stDynamics;
+    struct MTH3D_tdstVector_ stVertex;
+    SndReal rTmpPitch, rTmpVol, rTmpPan;
+
+    if (((struct HIE_tdstSuperObject_ *)s32_ObjectId)->ulTypeOfLinkedObject != HIE_C_ulActor)
+    {
+        struct HIE_tdstSuperObject_ *hFather = ((struct HIE_tdstSuperObject_ *)s32_ObjectId)->hFatherDyn;
+
+        while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
+            hFather = hFather->hFatherDyn;
+        s32_ObjectId = (int)hFather;
+        if (!s32_ObjectId)
+        {
+            *pr_Pitch = 0;
+            *pr_Pan = 0;
+            *pr_Vol = 0;
+            return;
+        }
+    }
+
+    rTmpPitch = C_SNDREAL_0;
+    for (; pr_Pitch && rTmpPitch == C_SNDREAL_0;)
+    {
+        if (!M_GetMSHandle((struct HIE_tdstSuperObject_ *)s32_ObjectId, Dynam))
+        {
+            *pr_Pitch = C_SNDREAL_0;
+            break;
+        }
+        if ((p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle((struct HIE_tdstSuperObject_ *)s32_ObjectId, Dynam))) == NULL)
+        {
+            *pr_Pitch = C_SNDREAL_0;
+            break;
+        }
+
+        MTH3D_M_vCopyVector(&stVertex, DNM_M_pDynamicsGetPreviousSpeed(p_stDynamics));
+
+        rTmpPitch = M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(MTH3D_M_xNormVector(&stVertex)));
+
+        if (rTmpPitch > M_DoubleToRealSnd(200.0))
+            rTmpPitch = M_DoubleToRealSnd(200.0);
+        else
+            if (rTmpPitch < M_DoubleToRealSnd(0.1))
+                rTmpPitch = M_DoubleToRealSnd(0.1);
+        *pr_Pitch = rTmpPitch >> 7;
+    }
+
+    rTmpVol = C_SNDREAL_0;
+    for (; pr_Vol && rTmpVol == C_SNDREAL_0;)
+    {
+
+        rTmpVol = C_SNDREAL_1;
+
+        if (rTmpVol > M_DoubleToRealSnd(127.0))
+            rTmpVol = M_DoubleToRealSnd(127.0);
+        else
+            if (rTmpVol < C_SNDREAL_0)
+                break;
+        *pr_Vol = rTmpVol;
+    }
+
+    rTmpPan = C_SNDREAL_0;
+    for (; pr_Pan && rTmpPan == C_SNDREAL_0;)
+    {
+
+        rTmpPan = C_SNDREAL_1;
+
+        if (rTmpPan > M_DoubleToRealSnd(127.0))
+            rTmpPan = M_DoubleToRealSnd(127.0);
+        else
+            if (rTmpPan < C_SNDREAL_0)
+                break;
+        *pr_Pan = rTmpPan;
+    }
+}
+
+int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
+{
+    int s32_Answer;
+    struct HIE_tdstSuperObject_ *h_Micro;
+    struct DNM_stDynamics *pst_Dynamics;
+    struct DNM_stReport *pst_Report;
+    struct DNM_stObstacle *pst_Obstacle;
+    unsigned long u32_State;
+    struct MS_tdstMSSound_ *h_Sound;
+    struct tdstDynam_ *h_Dynam;
+
+    s32_Answer = 0;
+    if (FUN_004475a0())
+        return 0;
+
+    if (s32_InfoId != -1 && fn_hGetSuperObjectActorHandle(s32_ObjectId))
+    {
+        if (h_Sound = M_GetMSHandle(((struct HIE_tdstSuperObject_ *)s32_ObjectId), MSSound))
+        {
+            h_Micro = fn_hMSSoundGetMechaCharacter(h_Sound);
+            if (h_Micro)
+                s32_ObjectId = (int)h_Micro;
+        }
+        if (h_Dynam = M_GetMSHandle(((struct HIE_tdstSuperObject_ *)s32_ObjectId), Dynam))
+        {
+            pst_Dynamics = fn_p_stDynamGetDynamics(h_Dynam);
+            if (pst_Dynamics)
+            {
+                switch (s32_InfoId)
+                {
+                case 1:
+                    pst_Report = pst_Dynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+                    if (pst_Report)
+                    {
+                        u32_State = pst_Report->m_ulCurrSurfaceState;
+                        if (u32_State & 1)
+                            pst_Obstacle = &pst_Report->m_stGround;
+                        else if (u32_State & 0x10)
+                            pst_Obstacle = &pst_Report->m_stCeil;
+                        else if (u32_State & 4)
+                            pst_Obstacle = &pst_Report->m_stWall;
+                        else
+                            pst_Obstacle = NULL;
+                        if (pst_Obstacle && pst_Obstacle->hCollidedMaterial)
+                        {
+                            int s32_Mat = GMT_fn_hGetSoundMaterial(pst_Obstacle->hCollidedMaterial);
+                            if (s32_Mat >= 0)
+                                s32_Answer = s32_Mat;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    return s32_Answer;
 }
 
 struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
