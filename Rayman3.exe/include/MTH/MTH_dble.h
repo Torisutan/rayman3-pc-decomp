@@ -15,6 +15,8 @@
 #define MTH_C_MinusInv2         (float) -0.5
 #define MTH_C_PiBy180           (float)  1.745329251994329E-2
 #define MTH_C_PiBy4             (float)  7.853981633974482E-1
+#define MTH_M_bDifferentWithEpsilon( A, B, EPS )        \
+                (MTH_M_bGreater( MTH_M_xAbs((A)-(B)), (EPS) ))
 #define MTH_M_bEqualWithEpsilon( A, B, EPS)                     \
                 (MTH_M_bLess( MTH_M_xAbs((A)-(B)), (EPS) ))
 #define MTH_M_bGreaterZero(x) (MTH_M_bGreaterZeroAsm(x))

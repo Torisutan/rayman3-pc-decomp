@@ -80,6 +80,12 @@ void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_td
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
 }
 
+void MEC_fn_vFreePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj)
+{
+	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, FALSE);
+	MEC_fn_vCutPlatformLink ( p_stDynamic, hSupObj );
+}
+
 void MEC_fn_vInertiaCoeff(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT,
 MTH_tdxReal xInertiaX, MTH_tdxReal xInertiaY, MTH_tdxReal xInertiaZ,
 struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix)

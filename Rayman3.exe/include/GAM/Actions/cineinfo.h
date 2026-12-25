@@ -202,8 +202,10 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define CAM_C_xRayCameraSphereToGo2							(CAM_g_stCameraConstants.xRayCameraSphereToGo2)
 #define CAM_C_xTickFindBetterPos							(CAM_g_stCameraConstants.xTickFindBetterPos)
 #define CAM_C_xTickFindBetterPosIfNoMove					(CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove)
+#define		CAM_C_xTickTimeFailureCantSee    					(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFailureCantSee),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define CAM_C_xTickTimeFindBetterPos						(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFindBetterPos),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define CAM_C_xTickTimeFindBetterPosIfNoMove				(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
+#define		CAM_C_xTickTimeTestVisibility						(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickTestVisibility),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define C_IAFlags_NoAverageMoveTgtPerso          0x0002
 #define C_IAFlags_NoDynSpeed                     0x0080
 #define C_IAFlags_NoDynamicTarget                0x0001
@@ -211,6 +213,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define C_IAFlags_NoVisibility                   0x0008
 #define C_IAFlags_NoVisibilityWithDynHie         0x0010
 #define C_IAFlags_PositionIsAlreadyComputed      0x2000
+#define C_IAFlags_RefAxisIsAlreadyComputed       0x4000
 #define C_IAFlags_TargetIsAlreadyComputed        0x1000
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08
 #define C_PerIAFlags_NoShift                     0x04

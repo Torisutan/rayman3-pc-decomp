@@ -11,6 +11,7 @@
 #include "SVG.h"
 #include "TXT.h"
 #include "ago.h"
+#include "GLI/object.h"
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
@@ -31,7 +32,7 @@ struct _JFFTXT_ {
     unsigned char ucDrawThisStringDuringSaveGame;
 };
 
-static int TXT_bFirstAlert;
+static int TXT_bFirstAlert = 1;
 
 struct _JFFTXT_ g_JFFTXT[200];
 
@@ -81,7 +82,7 @@ __inline int TXT_atoi(char* s)
     return n;
 }
 
-void FUN_0043f900(int _iStringNumber)
+void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber)
 {
     struct _JFFTXT_* p;
     if (_iStringNumber < 0 || _iStringNumber >= 200)
@@ -358,6 +359,194 @@ float TXT_fn_fGetKerning(unsigned char ucFont, unsigned char ucFirst, unsigned c
 void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)
 {
     ComputePixelWidthAndHeightOfString((unsigned char*)_szText, W, H);
+}
+
+void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _JFFTXT_* p)
+{
+    unsigned char* szTmp;
+    unsigned char* szTmp2;
+    unsigned char szNum[5];
+    float fCurX;
+    unsigned short L;
+    unsigned short i;
+    float sintime;
+    char Str[100];
+
+    fCurX = fX;
+
+    if (p->bOther & 0x80)
+        TXT_g_WeirdThing = 1;
+
+    L = TXT_strlen((char*)szText);
+    for (i = 0; i < L; i++)
+    {
+        switch (szText[i])
+        {
+        case '\\':
+            i++;
+            switch (szText[i])
+            {
+            case 'f':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_ucCurrentNumFont = TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'z':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_fCurrentSizeFontW = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                g_fCurrentSizeFontH = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'w':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_fCurrentSizeFontW = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'h':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_fCurrentSizeFontH = 0.004901961f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 's':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_fInterLetterRatio = (float)atof((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                break;
+            case 'b':
+                sintime = MTH_M_xSin(5.0f * TXT_Time);
+                g_stColor.xR = 0.65f + 0.35f * sintime;
+                g_stColor.xG = (1.0f + sintime) * 0.2f;
+                g_stColor.xB = (1.0f + sintime) * 0.2f;
+                GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
+                break;
+            case 'c':
+                szTmp = szText + i + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_stColor.xR = 0.003921569f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                szTmp = szTmp2 + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, ':');
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_stColor.xG = 0.003921569f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                szTmp = szTmp2 + 1;
+                szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, TXT_g_EndCode[0]);
+                if (!szTmp2)
+                {
+                    if (TXT_bFirstAlert)
+                    {
+                        char Str[100];
+                        TXT_bFirstAlert = 0;
+                        sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
+                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                    }
+                    szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
+                }
+                TXT_memcpy((char*)szNum, (char*)szTmp, szTmp2 - szTmp);
+                ((char*)szNum)[szTmp2 - szTmp] = 0;
+                g_stColor.xB = 0.003921569f * (float)TXT_atoi((char*)szNum);
+                i += TXT_strlen((char*)szNum) + 1;
+                if (g_stColor.xR == 0.0f && g_stColor.xG == 0.0f && g_stColor.xB == 0.0f)
+                {
+                    g_stColor.xR = MTH_M_xMul((float)((p->ulColor >> 16) & 0xFF), 0.003921569f);
+                    g_stColor.xG = MTH_M_xMul((float)((p->ulColor >> 8) & 0xFF), 0.003921569f);
+                    g_stColor.xB = MTH_M_xMul((float)(p->ulColor & 0xFF), 0.003921569f);
+                }
+                GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
+                break;
+            default:
+                fCurX += fn_fDrawAChar(fCurX, fY, szText[i - 1]);
+                fCurX += fn_fDrawAChar(fCurX, fY, szText[i]);
+                break;
+            }
+            break;
+        default:
+            fCurX += fn_fDrawAChar(fCurX, fY, szText[i]);
+            break;
+        }
+
+        if (TXT_g_GettingExtents)
+        {
+            if (fCurX < TXT_g_StringExtents[0]) TXT_g_StringExtents[0] = fCurX;
+            if (fCurX > TXT_g_StringExtents[2]) TXT_g_StringExtents[2] = fCurX;
+        }
+    }
+
+    TXT_g_WeirdThing = 0;
+
 }
 
 float TXT_fn_fGetCharPixelWidth(unsigned char cChar, unsigned char ucFont, float fSizeW)

@@ -3,6 +3,8 @@
 #include "ERM.h"
 #include "IPT.h"
 #include "MMG.h"
+#include <stdio.h>
+#include <windows.h>
 
 #define Erm_M_PrintInfoWindow(szTxt1, szTxt2)
 
@@ -13,6 +15,16 @@ struct tdstLastErrorInfo_ {
 };
 
 struct tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];
+int DAT_005d2640;
+static int DAT_005bd454 = 204;
+static int DAT_005bd458 = TRUE;
+char DAT_007825c0[64];
+char DAT_00782600[64];
+extern HWND DAT_005cf964;
+
+int FUN_00441d70(char *String, float x, float y, float z, unsigned int ulTextColor);
+void FUN_0046fe20(int, int, int);
+void FUN_0046fed0(void);
 
 void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
 {
@@ -112,4 +124,47 @@ void Erm_fn_ClearLastError(unsigned int ulChannelId)
     {
         Erm_fn_v_PrintErrMsg("Explicit request for clear of the last error.\n But there is no error !", "");
     }
+}
+
+void FUN_0043e4f0(void)
+{
+    if (DAT_005bd458)
+    {
+        DAT_005bd454 += 5;
+        if (DAT_005bd454 > 244)
+            DAT_005bd458 = FALSE;
+    }
+    else
+    {
+        DAT_005bd454 -= 5;
+        if (DAT_005bd454 < 164)
+            DAT_005bd458 = TRUE;
+    }
+}
+
+int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
+{
+    char szText[100];
+
+    FUN_0046fe20(1, 1, 0);
+    if (FUN_00441d70(_szText, 100.0f, 200.0f, 0.0f, 0xFFFFFFFF))
+    {
+        if (_uiStyle & MB_RETRYCANCEL)
+        {
+            FUN_00441d70(DAT_007825c0, 100.0f, 280.0f, 0.0f, 0xFFFFFFFF);
+            FUN_0043e4f0();
+            sprintf(szText, "\\jc\\z%d:%s", DAT_005bd454, DAT_00782600);
+            FUN_00441d70(szText, 180.0f, 360.0f, 0.0f, 0xFFFFFFFF);
+            FUN_0046fed0();
+            IPT_fn_vReadInput(0);
+            return (GetAsyncKeyState(VK_ESCAPE) & 0x8000) ? IDCANCEL : IDOK;
+        }
+        return IDOK;
+    }
+    return MessageBox(DAT_005cf964, _szText, _szTitle, _uiStyle | MB_SETFOREGROUND);
+}
+
+void FUN_0043e620(int _lValue)
+{
+    DAT_005d2640 = _lValue;
 }

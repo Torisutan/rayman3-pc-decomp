@@ -565,6 +565,7 @@ void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot);
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode);
 
 #define C_SECT_ModeLookOnly	2
+#define C_SectorMinPriority 0
 
 static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
 {

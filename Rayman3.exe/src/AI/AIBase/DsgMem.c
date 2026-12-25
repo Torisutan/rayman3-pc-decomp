@@ -14,7 +14,7 @@ typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,stru
 #define DSG_VAR_INFO_FIELD(mind, id, field, type) \
     (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))
 
-unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     float xValue = *(float*)pMyVarAddr;
 
@@ -23,7 +23,7 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct IPT_tdstEntryElement_* hEntryElement = *(struct IPT_tdstEntryElement_**)pMyVarAddr;
 
@@ -32,7 +32,7 @@ unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGet
     if (hEntryElement == NULL) return 0; return 1;
 }
 
-unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct _SND_tdstBlockEvent* hEntryElement;
     int eType;
@@ -45,7 +45,7 @@ unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct td
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct GLI_tdstLight_* hEntryElement;
     int eType;
@@ -58,7 +58,7 @@ unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct HIE_tdstSuperObject_* hSuperObject;
     int eType;
@@ -71,7 +71,7 @@ unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct t
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarSOLinks(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstSuperObjectLinks_* hSOL;
     int eType;
@@ -102,21 +102,21 @@ unsigned char fn_ucGetDsgVarCaps(void* pMyVarAddr, unsigned char ucIndex, struct
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarGraph(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.hGraph = *(struct WP_tdstGraph_**)pMyVarAddr;
     p_stGetSetParam->eType = E_vt_Graph;
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.m_hWayPoint = *(struct WP_tdstWayPoint_**)pMyVarAddr;
     p_stGetSetParam->eType = E_vt_WayPoint;
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstState_* hAction = *(struct tdstState_**)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction; p_stGetSetParam->eType = E_vt_Action;
@@ -124,7 +124,7 @@ unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGe
     if (hAction == NULL) return 0; return 1;
 }
 
-unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstComport_* p_stComport;
     int eType;
@@ -137,7 +137,7 @@ unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, void* param0, struct tdstG
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     int hText = *(int*)pMyVarAddr;
 
@@ -153,7 +153,7 @@ unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     char value = *(char*)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.lValue = value;
@@ -204,7 +204,7 @@ unsigned char fn_ucGetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIn
     return 1;
 }
 
-unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct GMT_tdstGameMaterial_* hGameMaterial;
     hGameMaterial = *(struct GMT_tdstGameMaterial_**)pMyVarAddr;
@@ -240,13 +240,13 @@ unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                 M_GetDsgVarType(p_stMind, ucId), p_stGetSetParam));
 }
 
-unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)pMyVarAddr = p_stGetSetParam->eType == E_vt_Float ? p_stGetSetParam->uDummy.uParam.xValue : (float)p_stGetSetParam->uDummy.uParam.lValue;
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstEngineObject_* p_stObject;
     p_stObject = p_stGetSetParam->uDummy.uParam.p_stEngObjValue;
@@ -259,7 +259,7 @@ unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char param0, struct
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct HIE_tdstSuperObject_* p_stObject;
     p_stObject = p_stGetSetParam->uDummy.uParam.hSuperObject;
@@ -272,7 +272,7 @@ unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, void* param0, struct t
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstSuperObjectLinks_* p_stSOL;
     p_stSOL = p_stGetSetParam->uDummy.uParam.hSOLinks;
@@ -285,7 +285,7 @@ unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, void* param0, struct tdstG
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct IPT_tdstEntryElement_* hEntryElement;
     hEntryElement = *(struct IPT_tdstEntryElement_**)p_stGetSetParam;
@@ -293,7 +293,7 @@ unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarSoundEvent(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct _SND_tdstBlockEvent* pSoundEvent;
     pSoundEvent = p_stGetSetParam->uDummy.uParam.pSoundEvent;
@@ -301,7 +301,7 @@ unsigned char fn_ucSetDsgVarSoundEvent(void* pMyVarAddr, void* param0, struct td
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarLight(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct GLI_tdstLight_* p_stLight;
     p_stLight = p_stGetSetParam->uDummy.uParam.p_stLight;
@@ -309,7 +309,7 @@ unsigned char fn_ucSetDsgVarLight(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct tdstState_* hAction;
     hAction = p_stGetSetParam->uDummy.uParam.tdxstHandleToState;
@@ -317,7 +317,7 @@ unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, void* param0, struct tdstGe
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     unsigned int* p_stVertex;
     p_stVertex = (unsigned int*)p_stGetSetParam;
@@ -327,7 +327,7 @@ unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, void* param0, struct tdstGe
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     int hText;
     hText = p_stGetSetParam->uDummy.uParam.hText;
@@ -335,7 +335,7 @@ unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, void* param0, struct tdstGetS
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     unsigned int xMask;
     xMask = *(unsigned int*)p_stGetSetParam;
@@ -343,7 +343,7 @@ unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, void* param0, struct tdstGetS
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct WP_tdstGraph_* hGraph;
     hGraph = p_stGetSetParam->uDummy.uParam.hGraph;
@@ -351,7 +351,7 @@ unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, void* param0, struct tdstGet
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, void* param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct WP_tdstWayPoint_* m_hWayPoint;
     m_hWayPoint = p_stGetSetParam->uDummy.uParam.m_hWayPoint;
@@ -369,28 +369,28 @@ unsigned char fn_ucSetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
     return 1;
 }
 
-unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(short*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.wValue;
     return 1;
 }
 
-unsigned char fn_ucSetDsgVar0To65535(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVar0To65535(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(unsigned short*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.wValue;
     return 1;
 }
 
-unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char param0, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(int*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.lValue;

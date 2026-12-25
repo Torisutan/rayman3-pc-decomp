@@ -9,47 +9,14 @@
 #include "HMU.h"
 #include "SAI.h"
 #include "VID.h"
+#include "SPO.h"
 
 #define CS_M_SAIInitFlags            0x13u
 
 struct tdstCollSet_* fn_h_CollSetRealAlloc(void);
+struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
 void __cdecl fn_vCollSetInitValueSAI(void *hCollSet);
 void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet);
-
-__inline void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
-{
-    switch (_ucZoneType)
-    {
-    case 0:
-        _hCollSet->ulFBZddPriviligedZones = _ulFB;
-        break;
-    case 3:
-        _hCollSet->ulFBZdrPriviligedZones = _ulFB;
-        break;
-    case 2:
-        _hCollSet->ulFBZdePriviligedZones = _ulFB;
-        break;
-    case 1:
-        _hCollSet->ulFBZdmPriviligedZones = _ulFB;
-        break;
-    }
-}
-
-__inline struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
-{
-    switch (_ucZoneType)
-    {
-    case 0:
-        return _hCollSet->hZddActivationList;
-    case 2:
-        return _hCollSet->hZdeActivationList;
-    case 1:
-        return _hCollSet->hZdmActivationList;
-    case 3:
-        return _hCollSet->hZdrActivationList;
-    }
-    return NULL;
-}
 
 void CAM_fn_vLoadCameraConstants(void)
 {
@@ -280,6 +247,29 @@ struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdst
     return NULL;
 }
 
+struct tdstCsaList_* CS_fn_hGetActivationList(unsigned char ucZoneType,struct HIE_tdstSuperObject_* hSuperObj)
+{
+    struct tdstCollSet_* h_CollSet = hSuperObj ? M_GetMSHandle(hSuperObj,CollSet) : NULL;
+
+    return( h_CollSet ? CS_fn_hGetActivationListInCollSet(ucZoneType,h_CollSet) : NULL);
+}
+
+struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->hZddActivationList;
+    case 2:
+        return _hCollSet->hZdeActivationList;
+    case 1:
+        return _hCollSet->hZdmActivationList;
+    case 3:
+        return _hCollSet->hZdrActivationList;
+    }
+    return NULL;
+}
+
 unsigned char CS_fn_ucGetCharacterPriority(struct tdstCollSet_* _hCollSet)
 {
     return _hCollSet->ucCharacterPriority;
@@ -478,6 +468,47 @@ unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneT
         return _hCollSet->ulFBZdmPriviligedZones;
     }
     return 0;
+}
+
+void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        _hCollSet->ulFBZddPriviligedZones = _ulFB;
+        break;
+    case 3:
+        _hCollSet->ulFBZdrPriviligedZones = _ulFB;
+        break;
+    case 2:
+        _hCollSet->ulFBZdePriviligedZones = _ulFB;
+        break;
+    case 1:
+        _hCollSet->ulFBZdmPriviligedZones = _ulFB;
+        break;
+    }
+}
+
+void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege)
+{
+    short wDecal = (short)(_wIndex << 1);
+    unsigned long ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet);
+
+    switch (_ePrivilege)
+    {
+    case edmPriviligedDefault:
+        ulFB &= ~(3 << wDecal);
+        break;
+    case edmPriviligedActivated:
+        ulFB &= ~(3 << wDecal);
+        ulFB |= 1 << wDecal;
+        break;
+    case edmPriviligedDisactivated:
+        ulFB &= ~(3 << wDecal);
+        ulFB |= 2 << wDecal;
+        break;
+    }
+    CS_fn_vSetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet, ulFB);
 }
 
 unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex)

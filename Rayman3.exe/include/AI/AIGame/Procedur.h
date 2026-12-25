@@ -1,7 +1,7 @@
 #ifndef __AI_AIGAME_PROCEDUR_H__
 #define __AI_AIGAME_PROCEDUR_H__
 
-#include "MAT/matsprot.h"
+#include "MTH/MTH3d.h"
 #include "acp_base.h"
 
 struct AI_tdstAIModel_;
@@ -17,8 +17,8 @@ struct tdstList_;
 struct tdstNodeInterpret_;
 
 struct _tdstCheapCharacter {
-    struct MTH4D_tdstVector_ stPosition;
-    struct MTH4D_tdstVector_ stDirection;
+    struct MTH3D_tdstVector_ stPosition;
+    struct MTH3D_tdstVector_ stDirection;
     unsigned int lTakenTime;
     char cActivity;
 };

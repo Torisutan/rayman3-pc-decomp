@@ -122,4 +122,6 @@ void SAV2_fn_vUpdateVibrations(void);
 void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam);
 void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 
+void FUN_0044b440(char *p_szName);
+
 #endif

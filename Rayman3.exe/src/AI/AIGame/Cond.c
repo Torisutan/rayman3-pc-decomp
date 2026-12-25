@@ -848,6 +848,26 @@ struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stAlw_IsMine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    struct tdstGetSetParam_   stParam;
+    struct tdstEngineObject_ *hAlwaysObject;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetConditionUltraOperator(eCond_Alw_IsMine), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+    hAlwaysObject = M_GetSetParam_p_stEngineObjValue(&stParam);
+
+    *p_lValue = (hAlwaysObject != NULL && hAlwaysObject->h_StandardGame != NULL)
+        ? (long)fn_ucIsAlwaysGeneratedByMe(
+                     M_GetSetParam_p_stSupObjValue(&stParam), hNewSuperObjPerso)
+        : 0;
+
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     enum tdeCondId_ eCondId;

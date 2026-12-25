@@ -612,6 +612,214 @@ struct tdstNodeInterpret_* fn_p_stGetCloserNetwork(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+	long lIndex, lNbWPInGraph, lTypeOfWP;
+	struct WP_tdstGraph_ *hGraph;
+	struct WP_tdstWayPoint_* hBestWP = NULL;
+	struct WP_tdstWayPoint_ *hWayPoint;
+	struct MTH3D_tdstVector_ stCurrentWPVector, stVectPosition, stTempVector;
+	MTH_tdxReal xBestDist = MTH_C_MinusONE;
+	MTH_tdxReal xDistMin, xDistMax, xTmp;
+
+	xDistMax = fn_xGetDistanceWaypointMax();
+	xDistMin = fn_xGetDistanceWaypointMin();
+	M_EvalNextParameter(p_stValue);
+	stVectPosition = M_GetSetParam_stVertexValue(p_stValue);
+	M_EvalNextParameter(p_stValue);
+	hGraph = M_GetSetParam_GraphValue(p_stValue);
+
+	switch (eFuncId)
+	{
+	case eFunc_NetWorkCloserCollisionWP:
+		if (hGraph == NULL)
+		{
+			M_Full_GetSetParam_WayPoint(p_stValue, (struct WP_tdstWayPoint_*)NULL);
+			return p_stTree;
+		}
+		lNbWPInGraph = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+		for (lIndex = 0; lIndex < lNbWPInGraph; lIndex++)
+		{
+			hWayPoint = WPG_fn_hGetWaypointOfGraph(hGraph, lIndex, &lTypeOfWP);
+			WP_fnv_WayPoint_ComputeLocation(hWayPoint, &stCurrentWPVector);
+			MTH3D_M_vSubVector(&stTempVector, &stCurrentWPVector, &stVectPosition);
+			xTmp = MTH3D_M_xNormVector(&stTempVector);
+			if (MTH_M_bLessEqual(xTmp, WP_fnx_WayPoint_GetRadius(hWayPoint)))
+			{
+				if (MTH_M_bEqual(xBestDist, MTH_C_MinusONE) || MTH_M_bLess(xTmp, xBestDist))
+				{
+					if (MTH_M_bEqualZero(xDistMax) || (MTH_M_bLessEqual(xTmp, xDistMax) && MTH_M_bGreaterEqual(xTmp, xDistMin)))
+					{
+						xBestDist = MTH3D_M_xNormVector(&stTempVector);
+						hBestWP = hWayPoint;
+					}
+				}
+			}
+		}
+		M_Full_GetSetParam_WayPoint(p_stValue, hBestWP);
+		return p_stTree;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		break;
+	}
+	return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeFuncId_		         eFuncId = M_eFuncIdInterpret(p_stTree-1);
+	long                       lIndex;
+	unsigned long ulCapaToTest = 0;
+	long lTypeOfWPToTest = 0;
+	struct WP_tdstListOfArc_*		hListOfArc = NULL;
+	long lWeightToTest = 0;
+	long lTypeOfWP = 0L;
+	long lValue = 0;
+	struct WP_tdstGraph_*         hGraph;
+	struct WP_tdstWayPoint_*		         hWayPoint, *hWayPoint2;
+	struct WP_tdstGraphNode_*				hCurrentNode;
+	M_EvalNextParameter(p_stValue);
+	hGraph = M_GetSetParam_GraphValue(p_stValue) ;
+
+	if ( (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP) || (eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) ) {
+		M_EvalNextParameter( p_stValue );
+		lTypeOfWP = (long)M_GetSetParam_CapsValue(p_stValue);
+	}
+	M_EvalNextParameter( p_stValue );
+	hWayPoint = M_GetSetParam_WayPointValue(p_stValue) ;
+
+	switch (eFuncId)
+	{
+	case eFunc_NetworkNextWPWithCapaOptimalWeight:
+		M_EvalNextParameter( p_stValue );
+		lWeightToTest = M_GetSetParam_lValue(p_stValue);
+		M_EvalNextParameter( p_stValue );
+		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		break;
+	case eFunc_NetworkNextWPWithCapa:
+	case eFunc_NetworkNextWPWithExactCapa:
+	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
+		M_EvalNextParameter( p_stValue );
+		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		break;
+	case eFunc_NetworkNextWPOfType:
+	case eFunc_NetworkNextWPOfExactType:
+		M_EvalNextParameter( p_stValue );
+		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		break;
+	}
+
+	if ( (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP) || (eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) ) {
+		M_EvalNextParameter(p_stValue);
+		lValue = (unsigned char) M_GetSetParam_lValue(p_stValue);
+	}
+	lIndex = -1;
+	hWayPoint2 = (struct WP_tdstWayPoint_*)NULL;
+	LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
+		if ( hCurrentNode->m_hWayPoint == hWayPoint ) {
+			hWayPoint2 = hWayPoint;
+			break ;
+		}
+	}
+	if ( hWayPoint2 ) {
+		hListOfArc = WPG_fn_hGetArcList(hCurrentNode);
+	}
+
+	switch(eFuncId)
+	{
+	case eFunc_NetworkNextWPWithCapa:
+	case eFunc_NetworkNextWPWithExactCapa:
+	case eFunc_NetworkNextWPWithCapaOptimalWeight:
+	case eFunc_NetworkNextWPOfType:
+	case eFunc_NetworkNextWPOfExactType:
+		{
+			hWayPoint2 = (struct WP_tdstWayPoint_*) NULL;
+			if ( hListOfArc ) {
+				long lBestWeight = (long) ( ((unsigned long) (1 << 31)) - 1 );
+				long lMaxWeight = 0;
+				struct WP_tdstArc_* hElement;
+				LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
+
+					hWayPoint = hElement->m_hNode->m_hWayPoint;
+					if ( ( ((eFuncId == eFunc_NetworkNextWPWithCapa) && ((hElement->m_ulCapability & ulCapaToTest) == ulCapaToTest))
+						|| ((eFuncId == eFunc_NetworkNextWPWithExactCapa) && (hElement->m_ulCapability == ulCapaToTest))
+						|| ((eFuncId == eFunc_NetworkNextWPOfType) && ((hElement->m_hNode->m_lTypeOfWP & lTypeOfWPToTest) == lTypeOfWPToTest))
+						|| ((eFuncId == eFunc_NetworkNextWPOfExactType) && (hElement->m_hNode->m_lTypeOfWP == lTypeOfWPToTest)) )
+						&& (hElement->m_lWeight < lBestWeight) ) {
+						lBestWeight = hElement->m_lWeight;
+						hWayPoint2 = hWayPoint;
+					}
+					else if ( (eFuncId == eFunc_NetworkNextWPWithCapaOptimalWeight) && ((hElement->m_ulCapability & ulCapaToTest) == ulCapaToTest)
+						&& (hElement->m_lWeight <= lWeightToTest) && (hElement->m_lWeight >= lMaxWeight) ) {
+						lMaxWeight = hElement->m_lWeight;
+						hWayPoint2 = hWayPoint;
+					}
+				}
+			}
+			M_Full_GetSetParam_WayPoint(p_stValue, hWayPoint2);
+		}
+		break;
+
+	case eFunc_NetworkAffectTypeOfConnectedWP:
+	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
+		{
+			long lNbOfConnectedWP = 0;
+			if (lValue == 2)
+			{
+				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
+					hCurrentNode->m_lTypeOfWP &= ~lTypeOfWP;
+				}
+			}
+			if (lValue == 3)
+			{
+				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
+					hCurrentNode->m_lTypeOfWP = 0;
+				}
+			}
+
+			if ( hListOfArc ) {
+				struct WP_tdstArc_* hElement;
+				LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
+
+					if ( (eFuncId != eFunc_NetworkAffectTypeOfConnectedWPWithCapa)
+						|| ((hElement->m_ulCapability & ulCapaToTest) == ulCapaToTest) ) {
+						lNbOfConnectedWP++;
+						switch (lValue)
+						{
+						case 0:
+						case 2:
+							hElement->m_hNode->m_lTypeOfWP |= lTypeOfWP;
+							break;
+						case 1:
+						case 3:
+							hElement->m_hNode->m_lTypeOfWP = lTypeOfWP;
+							break;
+						case 4:
+							hElement->m_hNode->m_lTypeOfWP &= ~lTypeOfWP;;
+							break;
+						case 5:
+							hElement->m_hNode->m_lTypeOfWP = 0;
+							break;
+						}
+
+					}
+				}
+			}
+			M_Full_GetSetParam_Integer(p_stValue, lNbOfConnectedWP );
+
+		}
+		break;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		break;
+	}
+	return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stMiscFuncOnTypeOfWP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct WP_tdstWayPoint_* param0;
@@ -826,6 +1034,31 @@ struct tdstNodeInterpret_* fn_p_stGetNbActivePerso(struct HIE_tdstSuperObject_* 
         return p_stTree;
     } else {
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+    int lLastEvent;
+    char* p_szString;
+    struct tdstGetSetParam_ stParam;
+    struct CINE_tdstCine_* hCine;
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    if (eFuncId == eFunc_CINEGetGenerateEvent) {
+        M_EvalNextParameter(&stParam);
+        p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
+        hCine = CINE_fn_pFindCine(p_szString);
+        if (hCine != NULL) {
+            lLastEvent = hCine->lGenerateEvent;
+            hCine->lGenerateEvent = 0;
+        } else
+            lLastEvent = 0;
+        M_Full_GetSetParam_Integer(p_stValue, lLastEvent);
+        return p_stTree;
+    } else {
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
     }
     return p_stTree;
 }

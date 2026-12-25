@@ -14,6 +14,7 @@ unsigned int fn_ulBrainSizeOf(void);
 
 typedef struct tdstBrain_ *MS_tdxHandleToBrain;
 #define AI_M_stGetMindOfSuperObj(hSupObj) ((struct AI_tdstMind_ *)fn_p_stBrainGetMind(M_GetMSHandle((hSupObj), Brain)))
+#define M_pstGetMindOfBrain(h_Brain) fn_p_stBrainGetMind(h_Brain)
 #define M_vSetLastCollidedGoThroughMaterialOfBrain(h_Brain, hGameMaterial) fn_vBrainSetLastCollidedGoThroughMaterial((h_Brain),(hGameMaterial))
 #define M_vSetWarnMechanicsFlagOfBrain(h_Brain, bFlag) fn_vBrainSetWarnMechanicsFlag((h_Brain),(bFlag))
 

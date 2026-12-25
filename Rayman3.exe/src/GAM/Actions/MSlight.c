@@ -26,17 +26,17 @@ void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight);
 int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
+void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_ *p_stDest, struct MTH4D_tdstVector_ *p_stSrc);
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
-    MTH3D_M_vCopyVector((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3.xX, _p_stTrans);
-    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+    MTH4D_fn_vCopy3DTo4DVector(&_hMatrix->stTransformMatrix.stCol_3, _p_stTrans);
 }
 
 static __inline void LU_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
-    MTH3D_M_vCopyVector(_p_stTrans, (struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3.xX);
+    MTH4D_fn_vCopy4DTo3DVector(_p_stTrans, &_hMatrix->stTransformMatrix.stCol_3);
 }
 
 static __inline unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
@@ -74,6 +74,11 @@ void __cdecl fn_vMSLightSetLight(struct tdstMSLight_* h_MSLight, struct GLI_tdst
     h_MSLight->p_stLight = p_stLight;
 }
 
+float fn_xMSLightGetGiroStep(struct tdstMSLight_* h_MSLight)
+{
+    return(h_MSLight->xStepGiro);
+}
+
 void fn_vMSLightSetGiroAngle(struct tdstMSLight_* h_MSLight,MTH_tdxReal xAngle)
 {
  h_MSLight->xGiroAngle=xAngle;
@@ -106,6 +111,11 @@ void fn_vMSLightSetOffset(struct tdstMSLight_* h_MSLight,MTH_tdxReal xX,MTH_tdxR
 	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
 }
 
+struct MTH3D_tdstVector_* fn_p_stMSLightGetOffset(struct tdstMSLight_* h_MSLight)
+{
+    return(&h_MSLight->stOffsetVect);
+}
+
 MTH_tdxReal fn_xMSLightGetOffsetX(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->stOffsetVect.xX;
@@ -114,6 +124,11 @@ MTH_tdxReal fn_xMSLightGetOffsetX(struct tdstMSLight_* h_MSLight)
 MTH_tdxReal fn_xMSLightGetOffsetY(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->stOffsetVect.xY;
+}
+
+MTH_tdxReal fn_xMSLightGetOffsetZ(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xZ;
 }
 
 struct GEO_tdstGeometricObject_ *__cdecl fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, MTH_tdxReal zS, MTH_tdxReal xRadius)
@@ -203,6 +218,50 @@ void __cdecl fn_vLightFree(struct tdstEngineObject_ *p_stObject)
         M_GameFatalError(E_uwGameMiniStructNull);
     }
     fn_vLightFreeInitValueSAI(p_stObject->h_MSLight);
+}
+
+void fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+	struct MAT_tdstTransformation_ *p_stMatrix,stMatrix2;
+	struct HIE_tdstSuperObject_ * hSuperObjFather;
+
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_MSLight==NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+
+	switch(eObjectInit)
+	{
+	case OTI_MapLoaded:
+		fn_vLightInitValueSAI(p_stObject->h_MSLight);
+		fn_vLightSavedValueSAI(p_stObject->h_MSLight);
+	case OTI_WhenGameStart:
+		if ((short)GLI_lGetLightType(fn_p_stMSLightGetLight(p_stObject->h_MSLight))!=GLI_C_lHotSpotLight)
+		{
+			p_stObject->h_MSLight->p_stVisuLight=fn_pCreateSphere(fn_xMSLightGetOffsetX(p_stObject->h_MSLight),fn_xMSLightGetOffsetY(p_stObject->h_MSLight),fn_xMSLightGetOffsetZ(p_stObject->h_MSLight),MTH_M_xConstFloatToReal(0.2f));
+		}
+		else
+		{
+			p_stObject->h_MSLight->p_stVisuLight=fn_pCreateCone(fn_xMSLightGetOffsetX(p_stObject->h_MSLight),fn_xMSLightGetOffsetY(p_stObject->h_MSLight),fn_xMSLightGetOffsetZ(p_stObject->h_MSLight),MTH_C_ONE);
+		}
+
+	case OTI_AlwaysCreated:
+	case OTI_PlayerDead:
+	case OTI_ReinitTheMap:
+	case OTI_LoadSavedGame:
+
+
+		hSuperObjFather=M_GetSuperObject(p_stObject);
+		if (hSuperObjFather!=NULL)
+		{
+			p_stMatrix=HIE_fn_hGetSuperObjectMatrix(hSuperObjFather);
+			MAT_fn_vInvertRotation(&stMatrix2,p_stMatrix);
+			MAT_fn_vNormalize(&stMatrix2);
+			GLI_xSetLightMatrix ( fn_p_stMSLightGetLight(p_stObject->h_MSLight) , &stMatrix2);
+		}
+		break;
+	}
 }
 
 void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight)
@@ -417,6 +476,102 @@ float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
     return xAngle;
 }
 
+void fn_vUpdateLight(struct HIE_tdstSuperObject_* hSupObject)
+{
+    if ((M_GetEngineObject(hSupObject)->h_MSLight) && (fn_ucMSLightGetOnOff(M_GetEngineObject(hSupObject)->h_MSLight)))
+    {
+        struct MAT_tdstTransformation_ *p_stMatrix, stMatrix2, stMatrix3;
+        struct MAT_tdstTransformation_ stMatrixD;
+        struct MTH3D_tdstVector_ stDirection;
+        struct MTH3D_tdstVector_ stTransVect, stOffsetVect;
+        static float x = 0, y = 0, z = 0;
+        static float step = 0.2f;
+        float xAnglePerso;
+
+        xAnglePerso = fn_xComputeAngleOfPerso(hSupObject);
+        p_stMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hSupObject);
+        stMatrix2 = *p_stMatrix;
+
+
+        memcpy(&stOffsetVect, fn_p_stMSLightGetOffset(M_GetEngineObject(hSupObject)->h_MSLight), sizeof(struct MTH3D_tdstVector_));
+
+        MAT_fn_vSetIdentity(&stMatrix3);
+        LU_vSetTranslation(&stMatrix3, &stOffsetVect);
+        fn_vTurnMatrixZ(&stMatrix3, xAnglePerso);
+        LU_vGetTranslation(&stMatrix3, &stOffsetVect);
+
+        LU_vGetTranslation(p_stMatrix, &stTransVect);
+        MTH3D_M_vAddVector(&stTransVect, &stTransVect, &stOffsetVect);
+
+        fn_vMSLightGetDirection(M_GetEngineObject(hSupObject)->h_MSLight, &x, &y, &z);
+        fn_vTurnMatrixZ(&stMatrix2, z);
+        fn_vTurnMatrixX(&stMatrix2, x);
+        if (y)
+            fn_vTurnMatrixY(&stMatrix2, y);
+
+        LU_vSetTranslation(&stMatrix2, &stTransVect);
+
+        if (g_bShowLight)
+        {
+            MTH3D_M_vSetVectorElements(&stDirection, -1.0f, 0.0f, 0.0f);
+            MAT_fn_vSetIdentity(&stMatrixD);
+            LU_vSetTranslation(&stMatrixD, &stDirection);
+            fn_vTurnMatrixX(&stMatrixD, x);
+            fn_vTurnMatrixY(&stMatrixD, y);
+            fn_vTurnMatrixZ(&stMatrixD, z);
+        }
+
+
+        if (fn_bMSLightGetGiroPhare(M_GetEngineObject(hSupObject)->h_MSLight))
+        {
+            y = fn_xMSLightGetGiroAngle(M_GetEngineObject(hSupObject)->h_MSLight);
+            fn_vTurnMatrixZ(&stMatrix2, y);
+
+            if (g_bShowLight)
+                fn_vTurnMatrixZ(&stMatrixD, y);
+
+            LU_vSetTranslation(&stMatrix2, &stTransVect);
+            y += fn_xMSLightGetGiroStep(M_GetEngineObject(hSupObject)->h_MSLight);
+            if (y > MTH_C_2Pi)
+            {
+                y = 0;
+            }
+            fn_vMSLightSetGiroAngle(M_GetEngineObject(hSupObject)->h_MSLight, y);
+        }
+
+
+        if (fn_bMSLightGetPulse(M_GetEngineObject(hSupObject)->h_MSLight))
+        {
+            x = fn_xMSLightGetFar(M_GetEngineObject(hSupObject)->h_MSLight);
+            step = fn_xMSLightGetPulseStep(M_GetEngineObject(hSupObject)->h_MSLight);
+            x += step;
+            if ((x > fn_xMSLightGetPulseMaxRange(M_GetEngineObject(hSupObject)->h_MSLight)) || (x < 0))
+            {
+                step = -step;
+                x += 2 * step;
+            }
+            fn_xMSLightSetPulseStep(M_GetEngineObject(hSupObject)->h_MSLight, step);
+            GLI_vSetLightNearFar(fn_p_stMSLightGetLight(M_GetEngineObject(hSupObject)->h_MSLight), 0, x);
+        }
+
+        GLI_xSetLightMatrix(fn_p_stMSLightGetLight(M_GetEngineObject(hSupObject)->h_MSLight), &stMatrix2);
+
+        if (g_bShowLight)
+        {
+            MTH3D_M_vCopyVector(&stDirection, (struct MTH3D_tdstVector_*)&stMatrixD.stTransformMatrix.stCol_3);
+            MTH3D_M_vAddVector(&stDirection, &stDirection, fn_p_stMSLightGetOffset(M_GetEngineObject(hSupObject)->h_MSLight));
+            GEO_vSetPointOfObject(M_GetEngineObject(hSupObject)->h_MSLight->p_stVisuLight, &stDirection, 1);
+        }
+    }
+}
+
+void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_ *p_stDest, struct MTH4D_tdstVector_ *p_stSrc)
+{
+    p_stDest->xX = p_stSrc->xX;
+    p_stDest->xY = p_stSrc->xY;
+    p_stDest->xZ = p_stSrc->xZ;
+}
+
 void fn_vMSLightSetRLIParameter(struct tdstMSLight_* hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent)
 {
     if (hMSLight != NULL) {
@@ -443,12 +598,4 @@ GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_
 unsigned int fn_ulDynamSizeOf(void)
 {
     return(sizeof(struct tdstDynam_));
-}
-
-void FUN_00516a20(struct MTH4D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stSrc)
-{
-    p_stDest->xX = p_stSrc->xX;
-    p_stDest->xY = p_stSrc->xY;
-    p_stDest->xZ = p_stSrc->xZ;
-    p_stDest->xW = 1.0f;
 }

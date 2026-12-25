@@ -21,6 +21,109 @@
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 
+#define SND_fn_p_stPS2ChangeReverb(_lChannels, _lMode, _lVol, _lDelay, _lFeedBack)
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    struct tdstGetSetParam_ st_Param;
+    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    int s32_SemaphoreId;
+    int s32_ObjectId;
+    int s32_ChannelId;
+    struct tdstFamilyList_* h_Family;
+    struct tdstGetSetParam_ stParam1 = {0};
+    int s32_TypeId;
+    union _SND_tduRefEvt u_RefEvt;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_SemaphoreId = -3;
+    s32_ObjectId = -1;
+    s32_ChannelId = -1;
+    g_bUseMarkersForNextRequest = 0;
+    u_RefEvt.pstPtr = st_Param.uDummy.uParam.pSoundEvent;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_SendSoundRequestSemaphore:
+    case eProc_SND_SendVoiceRequestSemaphore:
+    case eProc_SND_SendMusicRequestSemaphore:
+    case eProc_SND_SendAmbianceRequestSemaphore:
+    case eProc_SND_SendMenuSndRequestSemaphore:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+        s32_SemaphoreId = st_Param.uDummy.uParam.lValue;
+        break;
+    }
+
+    switch (e_ProcedureId)
+    {
+    case eProc_SND_SendSoundRequestSemaphore:
+    case eProc_SND_SendSoundRequest:
+        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_SND_SendVoiceRequestSemaphore:
+    case eProc_SND_SendVoiceRequest:
+        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_SND_SendMusicRequestWithMarkers:
+        g_bUseMarkersForNextRequest = 2;
+    case eProc_SND_SendMusicRequestSemaphore:
+    case eProc_SND_SendMusicRequest:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_SND_SendAmbianceRequestSemaphore:
+    case eProc_SND_SendAmbianceRequest:
+    case eProc_SND_SendJingleRequest:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_SND_SendMenuSndRequestSemaphore:
+    case eProc_SND_SendMenuSndRequest:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_SND_SendVoiceRequestWithLipsChannelSemaphore:
+    case eProc_SND_SendVoiceRequestWithLipsChannel:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        g_bUseMarkersForNextRequest = 1;
+        s32_ObjectId = (int)h_UltraAbleObject;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+        s32_ChannelId = stParam1.uDummy.uParam.lValue;
+        fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, s32_ChannelId);
+        s32_ChannelId = (int)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)s32_ChannelId);
+        if (s32_ChannelId == 0)
+            s32_ChannelId = -1;
+        SND_fn_vResetLastMarker();
+        break;
+    case eProc_SND_SendVoiceRequestWithLipsAuto:
+        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        h_Family = M_GetMSHandle(h_UltraAbleObject, 3dData)->h_Family;
+        g_bUseMarkersForNextRequest = 1;
+        if (h_Family->ulLipsChannel != -1)
+        {
+            fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, h_Family->ulLipsChannel);
+            s32_ChannelId = (int)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)h_Family->ulLipsChannel);
+            if (s32_ChannelId == 0)
+                s32_ChannelId = -1;
+        }
+        SND_fn_vResetLastMarker();
+        break;
+    default:
+        s32_TypeId = -1;
+        break;
+    }
+
+    if (e_ProcedureId == eProc_SND_SendJingleRequest)
+        SND_fn_s32SendRequestJingle(s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, 0, 0, g_lSoundVolumeLineMusic);
+    else
+        SND_fn_s32SendRequestSemaphoreSound(s32_SemaphoreId, s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, 0, 0);
+    g_bUseMarkersForNextRequest = 0;
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ e_ProcedureId;
@@ -467,6 +570,42 @@ struct tdstNodeInterpret_* fn_p_stMusicMarkerSlotControlProcedure(struct HIE_tds
             p_stMarkerSlots = SND_fn_p_stGetMusicMarkerSlots();
             strcpy((char*)p_stMarkerSlots[s32_Index].szBuffer, "");
         }
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stSoundProcedurePS2ChangeReverb(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId;
+    struct tdstGetSetParam_ stParam;
+    int s32_Channels;
+    int s32_Mode;
+    int s32_Vol;
+    int s32_Delay;
+    int s32_FeedBack;
+
+    eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Channels = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Mode = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Vol = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Delay = stParam.uDummy.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_FeedBack = stParam.uDummy.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_SND_PS2ChangeReverb:
+        SND_fn_p_stPS2ChangeReverb(s32_Channels, s32_Mode, s32_Vol, s32_Delay, s32_FeedBack);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(40, 0);

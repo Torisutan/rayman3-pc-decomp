@@ -122,6 +122,24 @@ void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
     }
 }
 
+unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName)
+{
+    int lI;
+
+    for (lI = 0; lI < IPO_g_ucNumberOfRLITables; lI++)
+    {
+        if (IPO_g_a_szAdditionnalRLITables[lI] != NULL)
+        {
+            if (_stricmp(IPO_g_a_szAdditionnalRLITables[lI], _szRLITableName) == 0)
+            {
+                return (unsigned char)lI;
+            }
+        }
+    }
+
+    return 0xff;
+}
+
 char IPO_fn_bRLITransitionInProgress(void)
 {
     return IPO_g_cTransitionInProgress;
@@ -130,6 +148,43 @@ char IPO_fn_bRLITransitionInProgress(void)
 void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
 {
     IPO_g_cBlockingTransitions = _cBlocking;
+}
+
+void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio)
+{
+    if (IPO_g_ucNumberOfRLITables == 0)
+        return;
+
+    if ((_cIndexToReach >= IPO_g_ucNumberOfRLITables) || (_cIndexToReach < 0))
+        return;
+
+    if (IPO_g_cBlockingTransitions && IPO_g_cTransitionInProgress)
+        return;
+
+    if (_fFinalRatio == 0.0f)
+        return;
+
+    IPO_g_ucRadiosityIndexToAdd = (unsigned char)_cIndexToReach;
+    IPO_g_fAddWantedRatio = _fFinalRatio;
+    if (_ulChangeDuration == 0)
+    {
+        IPO_g_fCurrentGlobalRatio = _fFinalRatio;
+        IPO_g_fIncrementByMilliSecond = 0.0f;
+    }
+    else
+    {
+        IPO_g_ulChangeDuration = _ulChangeDuration;
+        IPO_g_ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - 1;
+        IPO_g_fCurrentIncrementRatio = 0.0f;
+        IPO_g_fCurrentGlobalRatio = 0.0f;
+        IPO_g_fIncrementByMilliSecond = _fFinalRatio / (float)_ulChangeDuration;
+        if (IPO_g_fIncrementByMilliSecond == 0.0f)
+            IPO_g_fIncrementByMilliSecond = 1e-9f;
+    }
+
+    IPO_g_cTransitionInProgress = 1;
+    IPO_g_cChangeMode = 2;
+    IPO_g_ulCurrentTransitionID++;
 }
 
 void IPO_fn_vFrameInitForRLITables(void)
@@ -170,6 +225,50 @@ void IPO_fn_vFrameInitForRLITables(void)
             IPO_g_cTransitionInProgress = 0;
         }
         IPO_g_ulCurrentTime = ulCurrentTime;
+    }
+}
+
+void IPO_fn_vFrameEndForRLITables(void)
+{
+    char cMustEndTransition;
+
+    if (IPO_g_cTransitionInProgress)
+    {
+        cMustEndTransition = 0;
+        if (IPO_g_cChangeMode == 1)
+        {
+            if (IPO_g_fCurrentGlobalRatio >= 1.0f)
+            {
+                IPO_g_ucCurrentRadiosityIndex = IPO_g_ucNextRadiosityIndex;
+                if (IPO_g_ucCurrentRadiosityIndex == IPO_g_ucRadiosityIndexToReach)
+                {
+                    cMustEndTransition = 1;
+                }
+                else
+                {
+                    IPO_g_fCurrentGlobalRatio = 0.0f;
+                    IPO_g_fCurrentIncrementRatio = 0.0f;
+                    IPO_g_ucNextRadiosityIndex = (unsigned char)((IPO_g_ucCurrentRadiosityIndex + 1) % (unsigned char)IPO_g_ucNumberOfRLITables);
+                }
+            }
+        }
+        else if (IPO_g_cChangeMode == 2)
+        {
+            cMustEndTransition = (IPO_g_fAddWantedRatio > 0.0f && IPO_g_fCurrentGlobalRatio >= IPO_g_fAddWantedRatio) || (IPO_g_fAddWantedRatio < 0.0f && IPO_g_fCurrentGlobalRatio <= IPO_g_fAddWantedRatio);
+        }
+        else
+        {
+            cMustEndTransition = 1;
+        }
+        if (cMustEndTransition)
+        {
+            IPO_g_fPreviousGlobalRatio = IPO_g_fCurrentGlobalRatio;
+            IPO_fn_vUpdateAllIPOAfterTransition(gp_stActualWorld);
+            IPO_g_cChangeMode = 0;
+            IPO_g_fCurrentIncrementRatio = 0.0f;
+            IPO_g_fCurrentGlobalRatio = 0.0f;
+            IPO_g_cTransitionInProgress = 0;
+        }
     }
 }
 

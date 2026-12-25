@@ -19,4 +19,7 @@ void GLI_vInitWaterplaneModule(void);
 char GLI_fn_SinusEffect_cIsSecondViewportAffected(void);
 char GLI_fn_SinusEffect_vGetState(void);
 
+#define C_SinusEffect_cAffectSecondViewPort	1
+#define C_SinusEffect_cUseZFactor			2
+
 #endif

@@ -116,10 +116,8 @@ struct LinkActorType_ linkStructure[8];
 
 #define LNK_M_vAddVector(_d, _a, _b) { struct MTH3D_tdstVector_* _pd = (_d); struct MTH3D_tdstVector_* _pa = (_a); struct MTH3D_tdstVector_* _pb = (_b); _pd->xX = _pa->xX + _pb->xX; _pd->xY = _pa->xY + _pb->xY; _pd->xZ = _pa->xZ + _pb->xZ; }
 
-struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
-
 struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
-
+struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 void fn_StateConstructor(struct LinkActorType_* p_link);
 void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
@@ -580,6 +578,34 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
     MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &vDirection);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
+}
+
+struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO)
+{
+    unsigned char k;
+
+    for (k = 0; k < 8; k++)
+    {
+        if (linkStructure[k].p_LinkSPO == NULL)
+        {
+            linkStructure[k].iLinkID = k;
+            linkStructure[k].p_LinkSPO = hSPO;
+            return &linkStructure[k];
+        }
+    }
+    return NULL;
+}
+
+struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO)
+{
+    unsigned char k;
+
+    for (k = 0; k < 8; k++)
+    {
+        if (linkStructure[k].p_LinkSPO == hSPO)
+            return &linkStructure[k];
+    }
+    return NULL;
 }
 
 void fn_StateDestructor(struct LinkActorType_* p_link)

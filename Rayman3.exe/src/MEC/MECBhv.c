@@ -788,3 +788,11 @@ void MEC_fn_vClimbObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struc
 
 	return;
 }
+
+void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_ *p_stDest, struct MTH3D_tdstVector_ *p_stSrc)
+{
+    p_stDest->xX = p_stSrc->xX;
+    p_stDest->xY = p_stSrc->xY;
+    p_stDest->xZ = p_stSrc->xZ;
+    p_stDest->xW = 1.0f;
+}

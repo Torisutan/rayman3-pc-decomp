@@ -8,6 +8,7 @@
 #include "INO.h"
 #include "AI/AIBase/AIMacros.h"
 #include "AI/AIGame/Specif/AITools.h"
+#include "SPO.h"
 
 unsigned char IPT_fn_bIsJoystickControlAvailable(void);
 
@@ -44,6 +45,89 @@ __inline unsigned char TestCollidedMaterial(struct GMT_tdstGameMaterial_* hMater
         return 0;
     xIdentifier = GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial);
     return xTestMask == (xTestMask & xIdentifier);
+}
+
+struct tdstNodeInterpret_ *fn_p_stMechanicOption(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
+{
+    enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    struct tdstDynam_   *h_Dynam;
+    struct DNM_stDynamics    *pstDynamic;
+    unsigned long        bOption;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+    if ((h_Dynam == NULL) || (fn_p_stDynamGetDynamics(h_Dynam) == NULL))
+    {
+        *p_lValue = FALSE;
+        return p_stTree;
+    }
+
+    pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+
+    switch (eCondId)
+    {
+    case eCond_IsMechanicAnimation:               bOption = DNM_M_bDynamicsIsAnimation (pstDynamic); break;
+    case eCond_IsMechanicCollide:                 bOption = DNM_M_bDynamicsIsCollide (pstDynamic); break;
+    case eCond_IsMechanicGravity:                 bOption = DNM_M_bDynamicsIsGravity (pstDynamic); break;
+    case eCond_IsMechanicTilt:                    bOption = DNM_M_bDynamicsIsTilt (pstDynamic); break;
+    case eCond_IsMechanicGi:                      bOption = DNM_M_bDynamicsIsGi (pstDynamic); break;
+    case eCond_IsMechanicClimb:                   bOption = DNM_M_bDynamicsIsClimb (pstDynamic); break;
+    case eCond_IsMechanicOnGround:                bOption = DNM_M_bDynamicsIsOnGround (pstDynamic); break;
+    case eCond_IsMechanicSpider:                  bOption = DNM_M_bDynamicsIsSpider (pstDynamic); break;
+    case eCond_IsMechanicShoot:                   bOption = DNM_M_bDynamicsIsShoot (pstDynamic); break;
+    case eCond_IsMechanicSwim:                    bOption = DNM_M_bDynamicsIsShoot (pstDynamic); break;
+    case eCond_IsMechanicNeverFall:               bOption = DNM_M_bDynamicsIsNeverFall (pstDynamic); break;
+    case eCond_IsMechanicCollisionControl:        bOption = DNM_M_bDynamicsIsCollisionControl (pstDynamic); break;
+    case eCond_IsMechanicKeepSpeedZ:              bOption = DNM_M_bDynamicsIsKeepWallSpeedZ (pstDynamic); break;
+    case eCond_IsMechanicSpeedLimit:              bOption = DNM_M_bDynamicsIsSpeedLimit (pstDynamic); break;
+    case eCond_IsMechanicInertia:                 bOption = DNM_M_bDynamicsIsInertia (pstDynamic); break;
+    case eCond_IsMechanicStream:                  bOption = DNM_M_bDynamicsIsStream (pstDynamic); break;
+    case eCond_IsMechanicStickOnPlatform:         bOption = DNM_M_bDynamicsIsStickOnPlatform (pstDynamic); break;
+    case eCond_IsMechanicPatformCrash:            bOption = DNM_M_bDynamicsIsPlatformCrash (pstDynamic); break;
+
+    case eCond_CanFall:
+        if ( (bOption = DNM_M_bDynamicsIsCanFall (pstDynamic)) != 0 )
+        {
+            struct tdstGetSetParam_ stParam;
+            struct AI_tdstMind_ *p_stMind;
+            unsigned char ucVectorId;
+
+            M_vEvalNextVarId(p_stMind, ucVectorId);
+
+			M_GetSetParam_stVertexValue(&stParam) = *DNM_M_pDynamicsGetFallTranslation(pstDynamic);
+			M_GetSetParam_Type(&stParam) = E_vt_Vector;
+            ucVectorId = fn_ucSetDsgVar(ucVectorId, 0, p_stMind, &stParam);
+        }
+        else
+            p_stTree = fn_p_stSkipThisArgument(p_stTree);
+        break;
+
+    case eCond_IsGiBlock:
+    case eCond_IsMechanicBlock:
+        bOption=DNM_M_bDynamicsIsStop (pstDynamic);
+        DNM_M_vDynamicsSetStop (pstDynamic,FALSE);
+        break;
+
+    case eCond_IsMechanicScale:                   bOption = DNM_M_bDynamicsIsScale (pstDynamic); break;
+
+    case eCond_IsMechanicExec:
+        bOption = DNM_M_bDynamicsIsExec (pstDynamic);
+        DNM_M_vDynamicsSetExec (pstDynamic,FALSE);
+        break;
+
+    case eCond_IsMechanicCrash:                   bOption = DNM_M_bDynamicsIsCrash (pstDynamic); break;
+
+    default:
+        bOption = FALSE;
+        break;
+    }
+
+    *p_lValue = bOption ? TRUE : FALSE;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
@@ -247,6 +331,43 @@ struct tdstNodeInterpret_* fn_p_stIsCollisionFlag(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stIsOf(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+	struct tdstGetSetParam_ stParam;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+    switch( eCondId )
+    {
+	case  eCond_IsInFamily:
+	{
+		*p_lValue=(fn_h3dDataGetFamily(M_GetMSHandle(hNewSuperObjPerso,3dData)) == M_GetSetParam_hFamily(&stParam));
+		return (p_stTree);
+		break;
+	}
+	case  eCond_IsInModel:
+	{
+		struct tdstBrain_* hBrain = M_GetMSHandle(hNewSuperObjPerso,Brain);
+		*p_lValue=(
+					hBrain
+					&&	(AI_M_p_stGetAIModel(M_pstGetMindOfBrain(hBrain)) == M_GetSetParam_p_stModel(&stParam))
+			      );
+
+		return (p_stTree);
+		break;
+	}
+
+	default:
+		break;
+	}
+
+	M_AIFatalError(E_uwAIFatalNotValidCondition);
+	return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stAJoypadIsConnected(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -291,6 +412,32 @@ struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p
         }
     }
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stCheckSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+{
+    enum tdeCondId_ eCondId;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    struct tdstGetSetParam_ stParam;
+    eCondId = p_stTree[-1].uDummy.uParam.ulValue;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case eCond_IsInSubAnim:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = fn_bTestSubAnim(hNewSuperObjPerso, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    case eCond_IsSubAnimPlaying:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = !fn_bTestSubAnim(hNewSuperObjPerso, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    case eCond_IsSubAnimNearEnd:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = fn_bTestSubAnimNearEnd(hNewSuperObjPerso, stParam.uDummy.uParam.lValue);
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(43, 0);
+        return p_stTree;
+    }
 }
 
 struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)

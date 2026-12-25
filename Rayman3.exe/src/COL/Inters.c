@@ -14,6 +14,11 @@
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
 
+#define M_GetCoord(p_stVect,Num) \
+	*( ((MTH_tdxReal*)p_stVect) + Num)
+
+unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace);
+
 __inline float MTH_xSqrtNoHazard(float _x)
 {
     return (float)sqrt((double)(_x));
@@ -440,6 +445,107 @@ INT_fn_bDetectIntersectSegmentWithBox(struct MTH3D_tdstVector_ *p_stVertex1,
             return bResult;
     }
     return FALSE;
+}
+
+unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace)
+{
+	unsigned long idx1 = 0, idx2 = 0;
+	MTH_tdxReal xTmp;
+
+	switch (cFace)
+	{
+	case 'X':
+		idx1 = 1;
+		idx2 = 2;
+		break;
+	case 'Y':
+		idx1 = 0;
+		idx2 = 2;
+		break;
+	case 'Z':
+		idx1 = 0;
+		idx2 = 1;
+		break;
+	default:
+		break;
+	}
+
+	xTmp = MTH_M_xMulAdd (M_GetCoord(p_stVect12,idx1), xT, M_GetCoord(p_stVertex1,idx1));
+	if (MTH_M_bGreaterZero(M_GetCoord(p_stVect12,idx1)))
+	{
+
+		if (MTH_M_bGreater (xTmp,M_GetCoord(p_stMaxPoint,idx1)) )
+			return 0;
+
+		if (MTH_M_bGreaterEqual(xTmp,M_GetCoord(p_stMinPoint,idx1)) )
+		{
+
+			xTmp = MTH_M_xMulAdd (M_GetCoord(p_stVect12,idx2), xT, M_GetCoord(p_stVertex1,idx2));
+			if (MTH_M_bGreaterZero(M_GetCoord(p_stVect12,idx2)))
+			{
+
+				if (MTH_M_bGreater (xTmp,M_GetCoord(p_stMaxPoint,idx2)) )
+					return 0;
+
+				if (MTH_M_bGreaterEqual(xTmp,M_GetCoord(p_stMinPoint,idx2)) )
+				{
+					return 1;
+				}
+
+			}
+			else
+			{
+
+				if (MTH_M_bLess (xTmp,M_GetCoord(p_stMinPoint,idx2)) )
+					return 0;
+
+				if (MTH_M_bLessEqual(xTmp,M_GetCoord(p_stMaxPoint,idx2)) )
+				{
+					return 1;
+				}
+
+			}
+		}
+
+	}
+	else
+	{
+
+		if (MTH_M_bLess (xTmp,M_GetCoord(p_stMinPoint,idx1)) )
+			return 0;
+
+		if (MTH_M_bLessEqual(xTmp,M_GetCoord(p_stMaxPoint,idx1)) )
+		{
+
+			xTmp = MTH_M_xMulAdd (M_GetCoord(p_stVect12,idx2), xT, M_GetCoord(p_stVertex1,idx2));
+			if (MTH_M_bGreaterZero(M_GetCoord(p_stVect12,idx2)))
+			{
+
+				if (MTH_M_bGreater (xTmp,M_GetCoord(p_stMaxPoint,idx2)) )
+					return 0;
+
+				if (MTH_M_bGreaterEqual(xTmp,M_GetCoord(p_stMinPoint,idx2)) )
+				{
+					return 1;
+				}
+
+			}
+			else
+			{
+
+				if (MTH_M_bLess (xTmp,M_GetCoord(p_stMinPoint,idx2)) )
+					return 0;
+
+				if (MTH_M_bLessEqual(xTmp,M_GetCoord(p_stMaxPoint,idx2)) )
+				{
+					return 1;
+				}
+
+			}
+		}
+
+	}
+	return 2;
 }
 
 ACP_tdxBool INT_fn_bGetPointInTriangle ( struct MTH3D_tdstVector_ *p_stPoint,

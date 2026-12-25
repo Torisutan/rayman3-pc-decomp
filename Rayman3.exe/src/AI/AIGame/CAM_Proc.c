@@ -969,6 +969,79 @@ struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* CAM_fn_p_stSetForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstCineinfo_          *hCineInfo;
+    struct HIE_tdstSuperObject_             *hCamera;
+    long                            lChangingMode;
+    long                            lTypeOfChange;
+    struct tdstGetSetParam_              stValue;
+    unsigned short                  uwFlag = 0;
+    enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct MTH3D_tdstVector_                *p_stValue, stTempVector;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
+
+    hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
+
+    M_EvalNextParameter(&stValue);
+    lTypeOfChange = M_GetSetParam_lValue(&stValue);
+
+    M_EvalNextParameter(&stValue);
+    lChangingMode = M_GetSetParam_lValue(&stValue);
+
+    M_EvalNextParameter(&stValue);
+    p_stValue = &M_GetSetParam_stVertexValue(&stValue);
+    MTH3D_M_vCopyVector(&stTempVector, p_stValue);
+
+    switch (eProcedureId)
+    {
+        case eProc_Cam_ForceTarget:
+
+            if(lChangingMode == 1)
+            {
+                MTH3D_M_vCopyVector(&hCineInfo->stForceTarget, p_stValue);
+            }
+            uwFlag = C_IAFlags_TargetIsAlreadyComputed;
+            break;
+        case eProc_Cam_ForcePosition:
+
+            if(lChangingMode == 1)
+            {
+                MTH3D_M_vCopyVector(&hCineInfo->stForcePosition, p_stValue);
+            }
+            uwFlag = C_IAFlags_PositionIsAlreadyComputed;
+            break;
+        case eProc_Cam_ForceRefAxis:
+
+            M_EvalNextParameter(&stValue);
+            p_stValue = &M_GetSetParam_stVertexValue(&stValue);
+
+            if(lChangingMode == 1)
+            {
+                MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisY, &stTempVector);
+                MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisZ, p_stValue);
+            }
+            uwFlag = C_IAFlags_RefAxisIsAlreadyComputed;
+            break;
+        default :
+            break;
+    }
+
+    CAM_fn_vSetResetInternalFlag
+    (
+        hCineInfo,
+        &(hCineInfo->hCurrent->uwIAFlags),
+        &(hCineInfo->hVisibility->uwIAFlags),
+        &(hCineInfo->hWork->uwIAFlags),
+        lTypeOfChange,
+        lChangingMode,
+        uwFlag
+    );
+
+    return (p_stTree);
+}
+
 struct tdstNodeInterpret_* CAM_fn_p_stReset(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct HIE_tdstSuperObject_* hCamera;

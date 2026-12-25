@@ -66,5 +66,25 @@ void fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
 		M_EvalOneParameter(p_SuperObjPerso,p_stTree,p_stTree,(p_stValue))
 #define M_EvalOneParameter(p_SuperObjPerso,p_stTreeOut,p_stTreeIn,p_stParam) \
         (p_stTreeOut) = fn_p_stEvalTree( (p_SuperObjPerso), (p_stTreeIn), (p_stParam) );
+#define M_vEvalNextVarId(p_stResultMind, ucResultVarId) \
+{ \
+  struct HIE_tdstSuperObject_ *p_stResultOwnerPerso; \
+  if ( M_GetTypeInterpret(p_stTree) == E_ti_Operator ) \
+  { \
+      \
+    p_stTree ++; \
+      \
+    p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree,&p_stResultOwnerPerso); \
+  } \
+  else \
+      \
+    p_stResultOwnerPerso = p_SuperObjPerso; \
+\
+    \
+  p_stResultMind = AI_M_stGetMindOfSuperObj(p_stResultOwnerPerso); \
+    \
+  ucResultVarId = M_ucVarIdInterpret(p_stTree); \
+  p_stTree ++; \
+}
 
 #endif

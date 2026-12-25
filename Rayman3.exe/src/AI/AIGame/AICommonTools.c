@@ -131,6 +131,50 @@ float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstV
     return xAngle;
 }
 
+float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
+{
+    float xCos;
+    float xAngle;
+    struct MTH3D_tdstVector_ vU;
+    struct MTH3D_tdstVector_ vV;
+    struct MTH3D_tdstVector_ vN;
+    struct MTH3D_tdstVector_ vW;
+    struct MTH3D_tdstVector_ vTemp;
+
+    if (stVectorU->xX == 0.0f && stVectorU->xY == 0.0f)
+    {
+        if (stVectorV->xX == 0.0f && stVectorV->xY == 0.0f)
+            return 0.0f;
+        MTH3D_M_vCopyVector(&vU, stVectorV);
+        MTH3D_M_vCopyVector(&vV, stVectorU);
+    }
+    else
+    {
+        MTH3D_M_vCopyVector(&vU, stVectorU);
+        MTH3D_M_vCopyVector(&vV, stVectorV);
+    }
+
+    MTH3D_M_vQuickNormalizeVector(&vU, &vU);
+    MTH3D_M_vQuickNormalizeVector(&vV, &vV);
+
+    MTH3D_M_vCrossProductVectorASM(&vN, &vU, &vVectorZ);
+
+    xCos = MTH3D_M_xDotProductVector(&vV, &vN);
+    MTH3D_M_vMulScalarVector(&vTemp, xCos, &vN);
+    MTH3D_M_vSubVectorASM(&vW, &vV, &vTemp);
+    MTH3D_M_vQuickNormalizeVector(&vW, &vW);
+
+    xCos = MTH3D_M_xDotProductVector(&vU, &vW);
+    if (xCos > 1.0f)
+        xCos = 1.0f;
+    else if (xCos < -1.0f)
+        xCos = -1.0f;
+    xAngle = MTH_M_xACos(xCos);
+    if (stVectorU->xZ < stVectorV->xZ)
+        xAngle = MTH_M_xNeg(xAngle);
+    return xAngle;
+}
+
 void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);

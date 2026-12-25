@@ -90,6 +90,16 @@ unsigned int fn_ulCollSetSizeOf(void);
 
 #define C_wCollsetNbCollisionReals	2
 
+struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
+void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB);
 typedef struct tdstCollSet_ *MS_tdxHandleToCollSet;
+enum tdeCollSetPrivilegedActivation_
+{
+ edmPriviligedDefault		= 0x00,
+ edmPriviligedActivated		= 0x01,
+ edmPriviligedDisactivated	= 0x02,
+ edmNumberOfPrivilegedActivation
+};
+typedef unsigned char tdeCollSetPrivilegedActivation;
 
 #endif

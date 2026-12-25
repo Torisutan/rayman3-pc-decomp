@@ -13,6 +13,7 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/VisuS_st.h"
 #include "SCT.h"
+#include "SPO.h"
 
 #define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\
  \
@@ -53,6 +54,71 @@ struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_Su
     if (MOR_fn_xPrepareMorph(p_SuperObjPerso, stValue[0].uDummy.uParam.wValue, &xEndIndexInObjectTable, 1, stValue[2].uDummy.uParam.lValue, &xStart, &xEnd, stValue[3].uDummy.uParam.cValue, stValue[4].uDummy.uParam.wValue) == -1)
     {
         Erm_fn_v_UpdateLastError(0x43, g_ucAIModuleId, 0, 0x4D, -1, 0xFF, 0, "Morphing requires two objects with the same number of points"); Erm_fn_ClearLastError(0);
+    }
+
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stPrepareMorphMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    short xStartIndexInObjectTable;
+    int iNbMillisecond;
+    unsigned char ucMorphType;
+    short xChannelIndex;
+    short axEndIndexInObjectTable[10];
+    float axStart[10];
+    float axEnd[10];
+    struct tdstGetSetParam_ stValue[4];
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    unsigned char iMaxArraySize;
+    enum tdeProcedureId_ eProcedureId;
+    short i;
+    struct AI_tdstMind_* p_stMind;
+    unsigned char ucArrayId_EndObject;
+    unsigned char ucArrayId_Ratios;
+
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stValue[0]);
+
+    M_vEvalNextVarId(p_stMind, ucArrayId_EndObject);
+    M_vEvalNextVarId(p_stMind, ucArrayId_Ratios);
+    M_EvalNextParameter(&stValue[1]);
+    M_EvalNextParameter(&stValue[2]);
+    M_EvalNextParameter(&stValue[3]);
+
+    xStartIndexInObjectTable = stValue[0].uDummy.uParam.wValue;
+    iNbMillisecond = stValue[1].uDummy.uParam.lValue;
+    ucMorphType = stValue[2].uDummy.uParam.ucValue;
+    xChannelIndex = stValue[3].uDummy.uParam.wValue;
+
+    iMaxArraySize = (unsigned char)(M_ARRAY_SIZE((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ucArrayId_EndObject)));
+
+    if (iMaxArraySize > 10)
+    {
+        iMaxArraySize = 10;
+    }
+
+    for (i = 0; i < iMaxArraySize; i++)
+    {
+        axStart[i] = 0.0f;
+
+        if (fn_ucGetDsgVar(ucArrayId_EndObject, i, p_stMind, &stParam) == 1)
+        {
+            axEndIndexInObjectTable[i] = stParam.uDummy.uParam.wValue;
+        }
+
+        if (fn_ucGetDsgVar(ucArrayId_Ratios, i, p_stMind, &stParam) == 1)
+        {
+            axEnd[i] = 0.01f * stParam.uDummy.uParam.lValue;
+        }
+    }
+
+    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, xStartIndexInObjectTable, &axEndIndexInObjectTable[0], iMaxArraySize, iNbMillisecond, &axStart[0], &axEnd[0], ucMorphType, xChannelIndex) == -1)
+    {
+        Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIWarningScriptError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucNeverStopForDebug, "Multi target Morphing failed"); Erm_M_ClearLastError(C_ucErmDefaultChannel);
     }
 
     return p_stTree;
@@ -136,6 +202,49 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMorphing(
     {
         M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningScriptError, C_ucErmOpenInfoWindow,
                                              "Morphing requires two objects with the same number of points");
+    }
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stMorphingMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    short xStartIndexInObjectTable;
+    short axEndIndexInObjectTable[10];
+    float axRatio[10];
+    short xChannelIndex;
+    struct tdstGetSetParam_ stValue[2];
+    unsigned char ucArrayId1;
+    unsigned char ucArrayId2;
+    unsigned char iMaxArraySize;
+    unsigned char i;
+    struct AI_tdstMind_* p_stMind1;
+    struct AI_tdstMind_* p_stMind2;
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    enum tdeProcedureId_ eProcedureId;
+
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    M_EvalNextParameter(&stValue[0]);
+    M_vEvalNextVarId(p_stMind1, ucArrayId1);
+    M_vEvalNextVarId(p_stMind2, ucArrayId2);
+    M_EvalNextParameter(&stValue[1]);
+    xStartIndexInObjectTable = (short)(stValue[0].uDummy.uParam.lValue - 1);
+    xChannelIndex = stValue[1].uDummy.uParam.wValue;
+    iMaxArraySize = (unsigned char)(M_ARRAY_SIZE((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind1, ucArrayId1)));
+    if (iMaxArraySize > 10)
+        iMaxArraySize = 10;
+
+    for (i = 0; i < iMaxArraySize; i++)
+    {
+        if (fn_ucGetDsgVar(ucArrayId1, i, p_stMind1, &stParam) == 1)
+            axEndIndexInObjectTable[i] = (short)(stParam.uDummy.uParam.lValue - 1);
+        if (fn_ucGetDsgVar(ucArrayId2, i, p_stMind2, &stParam) == 1)
+            axRatio[i] = 0.01f * stParam.uDummy.uParam.lValue;
+    }
+    if (MOR_fn_xMorphing(p_SuperObjPerso, xStartIndexInObjectTable, &axEndIndexInObjectTable[0], iMaxArraySize, &axRatio[0], xChannelIndex, 2) == -1)
+    {
+        Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIWarningScriptError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucNeverStopForDebug, "Morphing requires objects with the same number of points"); Erm_M_ClearLastError(C_ucErmDefaultChannel);
     }
     return p_stTree;
 }

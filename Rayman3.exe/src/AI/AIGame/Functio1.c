@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <malloc.h>
 #include "AI.h"
 #include "MTH.h"
 #include "MAT.h"
@@ -572,6 +573,94 @@ struct tdstNodeInterpret_ *__cdecl fn_p_st3DFunc(
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stNamesFunc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeFuncId_ eFuncId;
+
+    eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+
+    switch (eFuncId)
+    {
+    case eFunc_GetInputEntryName:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        return p_stTree;
+
+    case eFunc_GetFormattedTextInfo:
+        {
+            unsigned char ucArrayStartCharId, ucArrayEndCharId, ucArrayPosVectorId;
+            unsigned char ucMaxNbLines, ucCurrentLine;
+            float xScreenWidth;
+            char *pszText;
+            struct stTfmtStatus_ stStatus;
+            struct stTfmtLineResults_ *d_stLineResults;
+
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            pszText = fn_szGetStringFromTextOrStringParam(p_stValue);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            xScreenWidth = M_ReturnParam_xValue(p_stValue);
+            ucArrayStartCharId = M_ucVarIdInterpret(p_stTree);
+            p_stTree++;
+            ucArrayEndCharId = M_ucVarIdInterpret(p_stTree);
+            p_stTree++;
+            ucArrayPosVectorId = M_ucVarIdInterpret(p_stTree);
+            p_stTree++;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            ucMaxNbLines = (unsigned char)M_ReturnParam_lValue(p_stValue);
+
+            d_stLineResults = (struct stTfmtLineResults_ *)alloca(ucMaxNbLines * sizeof(struct stTfmtLineResults_));
+            ucMaxNbLines = (unsigned char)TFMT_wPositionModulesAccordingToText(&stStatus, p_SuperObjPerso, pszText, 0, -1, xScreenWidth, d_stLineResults, ucMaxNbLines);
+
+            ucCurrentLine = ucMaxNbLines;
+            while (ucCurrentLine--)
+            {
+                M_Full_GetSetParam_Integer(p_stValue, d_stLineResults[ucCurrentLine].wStartChar);
+                if (!fn_ucSetDsgVar(ucArrayStartCharId, ucCurrentLine, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stValue))
+                    break;
+                M_Full_GetSetParam_Integer(p_stValue, d_stLineResults[ucCurrentLine].wEndChar);
+                if (!fn_ucSetDsgVar(ucArrayEndCharId, ucCurrentLine, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stValue))
+                    break;
+                M_Full_GetSetParam_p_stVertex(p_stValue, &d_stLineResults[ucCurrentLine].stLineOrigin);
+                if (!fn_ucSetDsgVar(ucArrayPosVectorId, ucCurrentLine, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stValue))
+                    break;
+            }
+            M_Full_GetSetParam_Integer(p_stValue, ucMaxNbLines);
+        }
+        return p_stTree;
+
+    case eFunc_ScanAsciiKey:
+        M_Full_GetSetParam_Integer(p_stValue, IPT_fn_ucScanForAnASCIIKey());
+        break;
+
+    case eFunc_GetStringCharAt:
+        {
+            short wIndexInString, wCpt;
+            char *pszString;
+
+            wCpt = 0;
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            pszString = fn_szGetStringFromTextOrStringParam(p_stValue);
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+            wIndexInString = (short)p_stValue->uDummy.uParam.lValue;
+            while (pszString[wCpt] == '/')
+            {
+                wCpt++;
+                while (pszString[wCpt++] != ':');
+            }
+            wIndexInString += wCpt;
+            if (wIndexInString >= 0 && wIndexInString < (short)strlen(pszString))
+            {
+                M_Full_GetSetParam_Integer(p_stValue, pszString[wIndexInString]);
+            }
+            else
+            {
+                M_Full_GetSetParam_Integer(p_stValue, 0);
+            }
+        }
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stGetLastCollisionActor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
@@ -589,6 +678,127 @@ struct tdstNodeInterpret_* fn_p_stGetLastCollisionActor(struct HIE_tdstSuperObje
     }
     fn_vOnAIErm_M_UpdateLastError(39, NULL);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stGetCollision(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+	struct MTH3D_tdstVector_ *p_stPoint;
+	struct MTH3D_tdstVector_ *p_stVector,stVectorSave;
+	unsigned long ulMode;
+	int	bCompute = FALSE;
+
+	M_EvalNextParameter(p_stValue);
+	p_stPoint=&M_GetSetParam_stVectorValue(p_stValue);
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterPoint,p_stPoint))
+	{
+		MTH3D_M_vCopyVector (&g_stCollideParameterPoint,p_stPoint);
+		bCompute = TRUE;
+	}
+
+	M_EvalNextParameter(p_stValue);
+	p_stVector=&M_GetSetParam_stVectorValue(p_stValue);
+	if (!MTH3D_M_bEqualVector (&g_stCollideParameterVector,p_stVector))
+	{
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,p_stVector);
+		bCompute = TRUE;
+	}
+
+	M_EvalNextParameter(p_stValue);
+	ulMode=M_GetSetParam_ulValue (p_stValue);
+
+	if (bCompute ||
+		g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
+		g_ulMode != ulMode ||
+		g_ulTypeMode != 2
+	)
+	{
+		MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
+		g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+		g_ulMode = ulMode;
+		g_ulTypeMode = 2;
+		g_xMask = 0;
+		fn_vComputeCollideResult (p_SuperObjPerso);
+		MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
+	}
+
+	switch (eFuncId)
+	{
+		case eFunc_GetCollisionPoint:
+		M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultPoint);
+		break;
+
+		case eFunc_GetCollisionVector:
+		M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultVector);
+		break;
+
+		case eFunc_GetCollisionPerso:
+		M_Full_GetSetParam_Perso(p_stValue,g_hSuperObjectHit);
+		break;
+
+		default:
+break;
+	}
+
+	g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
+
+	return(p_stTree);
+}
+
+struct tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct MTH3D_tdstVector_ *p_stPoint;
+    struct MTH3D_tdstVector_ *p_stVector,stVectorSave;
+    unsigned long ulMode;
+    unsigned long xTestedMask;
+    int	bCompute = FALSE;
+
+    M_EvalNextParameter(p_stValue);
+    p_stPoint=&M_GetSetParam_stVectorValue(p_stValue);
+    if (!MTH3D_M_bEqualVector (&g_stCollideParameterPoint,p_stPoint))
+    {
+        MTH3D_M_vCopyVector (&g_stCollideParameterPoint,p_stPoint);
+        bCompute = TRUE;
+    }
+
+    M_EvalNextParameter(p_stValue);
+    p_stVector=&M_GetSetParam_stVectorValue(p_stValue);
+    if (!MTH3D_M_bEqualVector (&g_stCollideParameterVector,p_stVector))
+    {
+        MTH3D_M_vCopyVector (&g_stCollideParameterVector,p_stVector);
+        bCompute = TRUE;
+    }
+
+    if (!fn_bIsTransitionInProgress())
+    {
+
+        M_EvalNextParameter(p_stValue);
+        ulMode=M_GetSetParam_ulValue (p_stValue);
+
+        M_EvalNextParameter(p_stValue);
+        xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
+
+        if (bCompute ||
+        g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
+        g_ulMode != ulMode ||
+        g_ulTypeMode != 1
+        )
+        {
+            MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
+            g_xMask = xTestedMask;
+            g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+            g_ulMode = ulMode;
+            g_ulTypeMode = 1;
+            fn_vComputeCollideResult (p_SuperObjPerso);
+            MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
+            g_xMask = 0;
+        }
+    }
+
+    g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
+
+    M_Full_GetSetParam_p_stVertex(p_stValue,&g_stCollideResultPoint);
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stComputeRebondVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -1040,6 +1250,86 @@ struct tdstNodeInterpret_ *__cdecl fn_p_ComputeJumpImpulsion(
     return (p_stTree);
 }
 
+struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_             eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    struct AI_tdstMind_ *               p_stMind;
+    unsigned char               ucArrayId;
+    unsigned long               ulFirstIndex;
+    unsigned long               ulIndexFirstLong;
+    unsigned long               ulIndexFirstBit;
+
+    M_vEvalNextVarId(p_stMind, ucArrayId);
+
+    M_EvalNextParameter(p_stValue);
+    ulFirstIndex = M_GetSetParam_lValue(p_stValue);
+
+    ulFirstIndex--;
+
+    ulIndexFirstLong = (ulFirstIndex >> 5);
+    ulIndexFirstBit	 = (ulFirstIndex & 31);
+
+    M_Full_GetSetParam_Integer(p_stValue, 0);
+
+    switch (eFuncId)
+    {
+    case eFunc_GetBooleanInArray:
+        {
+            if (fn_ucGetDsgVar(ucArrayId, (unsigned char)ulIndexFirstLong, p_stMind, p_stValue)
+                == 1)
+            {
+                unsigned long ulValue = M_GetSetParam_lValue(p_stValue);
+
+                M_Full_GetSetParam_Integer(p_stValue, (ulValue & (1 << ulIndexFirstBit)) ? 1 : 0);
+            }
+            break;
+        }
+    case eFunc_GetNumberOfBooleanInArray:
+        {
+            unsigned long ulLastIndex;
+            unsigned long ulIndexLastLong;
+            unsigned long ulIndexLastBit;
+            unsigned long ulNumberOfBits;
+            unsigned long ulIndexLong;
+
+            M_EvalNextParameter(p_stValue);
+            ulLastIndex = M_GetSetParam_lValue(p_stValue);
+            ulLastIndex--;
+
+            ulIndexLastLong = (ulLastIndex >> 5);
+            ulIndexLastBit  = (ulLastIndex & 31);
+
+            ulNumberOfBits = 0;
+            for (ulIndexLong = ulIndexFirstLong; ulIndexLong <= ulIndexLastLong; ulIndexLong++)
+            {
+                if (fn_ucGetDsgVar(ucArrayId, (unsigned char)ulIndexLong, p_stMind, p_stValue)
+                    == 1)
+                {
+                    unsigned long ulValue     = M_GetSetParam_lValue(p_stValue);
+                    unsigned long ulFirstBit  = (ulIndexLong == ulIndexFirstLong ? ulIndexFirstBit : 0);
+                    unsigned long ulLastBit   = (ulIndexLong == ulIndexLastLong  ? ulIndexLastBit  : 31);
+                    unsigned long ulIndexBit;
+
+                    for (ulIndexBit = ulFirstBit; ulIndexBit <= ulLastBit; ulIndexBit++)
+                    {
+                        if (ulValue & (1 << ulIndexBit))      ulNumberOfBits++;
+                    }
+                }
+            }
+            M_Full_GetSetParam_Integer(p_stValue, ulNumberOfBits);
+            break;
+        }
+
+    default:
+
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
+        return (p_stTree);
+        break;
+    }
+    return (p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stGetButtonName(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstGetSetParam_ stParam;
@@ -1090,6 +1380,13 @@ struct tdstNodeInterpret_* fn_p_stSaveCurrentResolution(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stGetNbAvailableResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue, GLI_fn_lGetNumberOfDisplayModes());
+
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_ *__cdecl fn_p_stIsDisplayModeAvailable(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
@@ -1111,6 +1408,12 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stGetNameResolution(
     GLI_fn_lGetDisplayModeDescription(lValue, szName);
     M_Full_GetSetParam_String(p_stValue, szName);
 
+    return(p_stTree);
+}
+
+struct tdstNodeInterpret_* fn_p_stGetBrightness(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue, GLI_fn_lGetBrightness());
     return(p_stTree);
 }
 

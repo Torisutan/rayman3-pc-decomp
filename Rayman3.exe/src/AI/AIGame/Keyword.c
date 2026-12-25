@@ -187,6 +187,100 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeI
 	return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstNodeInterpret_	*p_stTreeInit=p_stTree-1;
+    char				cMax;
+    char				cInvert = 0;
+
+    if(M_eKeyWordIdInterpret(p_stTreeInit) == eKeyWord_If)
+    {
+        M_EvalNextParameter(p_stValue);
+    }
+    else
+    {
+        switch(M_eKeyWordIdInterpret(p_stTreeInit))
+        {
+        case eKeyWord_IfNot2:
+            cInvert = 1;
+        case eKeyWord_If2:
+            cMax = gcGlobAleat & 0x01;
+            goto ComIf;
+        case eKeyWord_IfNot4:
+            cInvert = 1;
+        case eKeyWord_If4:
+            cMax = gcGlobAleat & 0x03;
+            goto ComIf;
+        case eKeyWord_IfNot8:
+            cInvert = 1;
+        case eKeyWord_If8:
+            cMax = gcGlobAleat & 0x07;
+            goto ComIf;
+        case eKeyWord_IfNot16:
+            cInvert = 1;
+        case eKeyWord_If16:
+            cMax = gcGlobAleat & 0x0F;
+            goto ComIf;
+        case eKeyWord_IfNot32:
+            cInvert = 1;
+        case eKeyWord_If32:
+            cMax = gcGlobAleat & 0x1F;
+            goto ComIf;
+        case eKeyWord_IfNot64:
+            cInvert = 1;
+        case eKeyWord_If64:
+            cMax = gcGlobAleat & 0x3F;
+            goto ComIf;
+            ComIf:
+            if(cMax)
+            {
+                M_GetSetParam_lValue(p_stValue) = 0;
+                p_stTree = fn_p_stSkipThenElseParameter(p_stTreeInit, p_stTree);
+            }
+            else
+            {
+                M_EvalNextParameter(p_stValue);
+                if (cInvert)
+                    M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+            }
+            break;
+
+        case eKeyWord_IfNot:
+            M_EvalNextParameter(p_stValue);
+            M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+            break;
+
+        default:
+            break;
+
+        }
+    }
+
+
+
+
+    if (M_GetSetParam_lValue(p_stValue) != 0)
+        {
+        p_stTree++;
+    }
+    else
+        {
+        if (!M_IsTheEndOfTree(p_stTree))
+            p_stTree = fn_p_stSkipThenElseParameter(p_stTree, p_stTreeInit);
+
+        if (M_DepthInterpret(p_stTree) == M_DepthInterpret(p_stTreeInit))
+        {
+            if (   (M_GetTypeInterpret(p_stTree) == E_ti_KeyWord)
+                && (M_eKeyWordIdInterpret(p_stTree) == eKeyWord_Else))
+            {
+                p_stTree++;
+            }
+        }
+    }
+    M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeInit)
 {
     struct tdstNodeInterpret_* p_stTree;
@@ -216,6 +310,23 @@ struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeI
         p_stTree++;
     }
     p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstNodeInterpret_* p_stTreeInit = p_stTree - 1;
+    struct tdstGetSetParam_ stValue = { 0 };
+    struct tdst_WhileInfo_* p_stWhileInfo = &a_stWhileInfo[iNumWhile];
+
+    p_stWhileInfo->TreeInit = p_stTreeInit;
+    p_stWhileInfo->TreeCondition = p_stTree;
+    M_EvalNextParameter(&stValue);
+    if (!M_GetSetParam_lValue(&stValue)) return fn_p_stSkipWhile(p_stTreeInit);
+    p_stWhileInfo->Tree = p_stTree;
+    iNumWhile++;
+    M_GetSetParam_lValue(p_stValue) = 0;
+    p_stValue->eType = E_vt_MetaActionReturn;
     return p_stTree;
 }
 

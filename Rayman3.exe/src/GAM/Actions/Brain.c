@@ -43,6 +43,44 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_Brain = fn_h_BrainRealAlloc();
 }
 
+void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (fn_bLevelHadTransitionMemory()
+        && MC_fn_hGetFirstMainCharNode()
+        && MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())
+        && (M_GetEngineObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())) == p_stObject))
+        return;
+
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_Brain == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    M_vSetLastCollidedGoThroughMaterialOfBrain(p_stObject->h_Brain, GMT_C_ulInvalidHandle);
+    M_vSetWarnMechanicsFlagOfBrain(p_stObject->h_Brain, 0);
+
+    switch (eObjectInit)
+    {
+    case OTI_AlwaysCreated:
+        break;
+    case OTI_PlayerDead:
+    case OTI_ReinitTheMap:
+    case OTI_LoadSavedGame:
+        fn_vReinitAIWithFlags(M_pstGetMindOfBrain(p_stObject->h_Brain), eObjectInit);
+        break;
+    case OTI_WhenGameStart:
+        p_stObject->h_Brain->bActiveDuringTransition = 0;
+    case OTI_MapLoaded:
+        if ((p_stObject->h_StandardGame->ucMiscFlags & GAM_C_AllSecondPassDone) == 0)
+            fn_vSecondPassOfMindLoading(AI_M_p_stGetMind(p_stObject), PLD_fn_bIsInFix(p_stObject), eObjectInit);
+        else
+            fn_vReinitAI(M_pstGetMindOfBrain(p_stObject->h_Brain));
+        AI_fn_vInsertDsgVarInSAI(M_pstGetMindOfBrain(p_stObject->h_Brain));
+        break;
+    }
+}
+
 void fn_vBrainDesinit(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

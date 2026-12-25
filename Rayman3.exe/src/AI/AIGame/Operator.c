@@ -20,6 +20,35 @@
 
 #define ACTIVE_EDITOR
 
+#define M_Operator_Arith(ucIsThereFloat,Func,p_stParam1,p_stParam2,p_stValue) \
+if ((ucIsThereFloat)) \
+{ \
+    M_Full_GetSetParam_Float(p_stValue, \
+      AI_MTH_M_x##Func( \
+      M_GetSetParam_xValue(p_stParam1), \
+      M_GetSetParam_xValue(p_stParam2)  \
+      ) \
+    ); \
+} \
+else \
+{ \
+    M_Full_GetSetParam_Integer(p_stValue, \
+      AI_MTH_M_l##Func(  \
+      M_GetSetParam_lValue(p_stParam1), \
+      M_GetSetParam_lValue(p_stParam2)  \
+      ) \
+    ); \
+}
+#define AI_MTH_M_xAdd(A,B) MTH_M_xAdd(A,B)
+#define AI_MTH_M_lAdd(A,B) ( (A)+(B) )
+#define AI_MTH_M_xSub(A,B) MTH_M_xSub(A,B)
+#define AI_MTH_M_lSub(A,B) ( (A)-(B) )
+#define AI_MTH_M_xMul(A,B) MTH_M_xMul(A,B)
+#define AI_MTH_M_lMul(A,B) ( (A)*(B) )
+#define AI_MTH_M_xDiv(A,B) MTH_M_xDiv(A,B)
+#define AI_MTH_M_lDiv(A,B) ( (A)/(B) )
+
+void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
 
@@ -27,6 +56,74 @@ __inline float MTH_xAbsInPlace(float xValue)
 {
     xValue = (float)fabs((double)(xValue));
     return xValue;
+}
+
+struct tdstNodeInterpret_* fn_p_stScalarOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstGetSetParam_    stParam2;
+    enum tdeOperatorId_         eOperatorId = M_eOperatorIdInterpret(p_stTree-1);
+    unsigned char         ucIsThereFloat;
+
+    if (eOperatorId == eOperator_ScalarUnaryMinus)
+    {
+        M_Full_GetSetParam_Integer(p_stValue, 0);
+    }
+    else
+    {
+
+        M_EvalNextParameter(p_stValue);
+
+        if ((eOperatorId == eOperator_ScalarMulScalar) || (eOperatorId == eOperator_ScalarDivScalar))
+        {
+
+            if (MTH_M_bIsNull(M_ReturnParam_xValue(p_stValue)))
+            {
+
+                return fn_p_stSkipThisArgument(p_stTree);
+            }
+        }
+    }
+
+    M_EvalNextParameter(&stParam2);
+
+    ucIsThereFloat = fn_ucAreThereFloatIfYesConvertThem(p_stValue, &stParam2);
+
+    switch (eOperatorId)
+    {
+    case eOperator_ScalarModulo:
+        M_Full_GetSetParam_Integer(p_stValue, M_GetSetParam_lValue(p_stValue) % M_GetSetParam_lValue(&stParam2));
+        return p_stTree;
+
+    case eOperator_ScalarPlusScalar:
+        M_Operator_Arith(ucIsThereFloat, Add, p_stValue, &stParam2, p_stValue);
+        return p_stTree;
+
+    case eOperator_ScalarUnaryMinus:
+    case eOperator_ScalarMinusScalar:
+        M_Operator_Arith(ucIsThereFloat, Sub, p_stValue, &stParam2, p_stValue);
+        return p_stTree;
+
+    case eOperator_ScalarMulScalar:
+        M_Operator_Arith(ucIsThereFloat, Mul, p_stValue, &stParam2, p_stValue);
+        return p_stTree;
+
+    case eOperator_ScalarDivScalar:
+        if (((ucIsThereFloat) && (MTH_M_bDifferentWithEpsilon(M_GetSetParam_xValue(&stParam2), MTH_C_ZERO, 1.17549505e-38f)))
+            || ((!ucIsThereFloat) && (M_GetSetParam_lValue(&stParam2) != 0)))
+        {
+            M_Operator_Arith(ucIsThereFloat, Div, p_stValue, &stParam2, p_stValue);
+        }
+        else
+        {
+            M_Full_GetSetParam_Integer(p_stValue, 0);
+        }
+        return p_stTree;
+
+    default:
+        break;
+    }
+    M_Full_GetSetParam_Integer(p_stValue, 0);
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stVectorScalarOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -119,6 +216,30 @@ struct tdstNodeInterpret_* fn_p_stOperatorGetPerso(struct HIE_tdstSuperObject_* 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_ *)&stValue);
     *hSuperObjPersoFound = fn_h_StandardGameGetSuperObject(stValue.p_stEngObjValue->h_StandardGame);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stArrayOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+	unsigned char ucVarId=0;
+	unsigned char ucIndex=0;
+	struct HIE_tdstSuperObject_ *hSuperObjPerso=p_SuperObjPerso;
+	enum tdeTypeInterpret_ eTypeInterpret = M_GetTypeInterpret(p_stTree);
+
+	if (eTypeInterpret==E_ti_Operator)
+	{
+		p_stTree++;
+		p_stTree=fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree,&hSuperObjPerso);
+	}
+
+	ucVarId= (unsigned char) M_ucVarIdInterpret(p_stTree);
+	p_stTree++;
+
+	M_EvalNextParameter(p_stValue);
+	ucIndex=(unsigned char) M_lValueInterpret(p_stValue);
+
+	fn_vOperatorGetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+
+	return(p_stTree);
 }
 
 void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,

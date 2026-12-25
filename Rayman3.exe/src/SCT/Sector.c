@@ -13,6 +13,7 @@
 #include "MEC.h"
 #include "SCT.h"
 #include "POS.h"
+#include "SPO.h"
 
 struct SCT_tdstCommonVertices_ {
     short xVertexIndex;
@@ -118,6 +119,81 @@ BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SEC
         return FALSE;
 
     return TRUE;
+}
+
+struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSuperObject_* SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition)
+{
+    struct SECT_tdstSector_ *hSectorObject;
+    struct HIE_tdstSuperObject_ *hSectorWhereIAm;
+    struct HIE_tdstSuperObject_ *hVirtualSectorWhereIAm;
+    struct HIE_tdstSuperObject_ *hCurrentSector;
+    struct HIE_tdstSuperObject_ *hLastSector = NULL;
+    struct MTH3D_tdstVector_ stDistance;
+    ACP_tdxIndex xInd;
+    MTH_tdxReal xNearDistance;
+    MTH_tdxReal xCurrentDistance;
+    MTH_tdxReal xVirtualDistance;
+    char cCurrentPriority;
+    char cVirtualPriority;
+
+    cCurrentPriority = C_SectorMinPriority;
+    cVirtualPriority = C_SectorMinPriority;
+    xCurrentDistance = MTH_C_InfinitPlus;
+    xVirtualDistance = MTH_C_InfinitPlus;
+    xNearDistance = MTH_C_InfinitPlus;
+    hSectorWhereIAm = NULL;
+    hVirtualSectorWhereIAm = NULL;
+
+    HIE_M_ForEachChildOf(SECT_hFatherSector,hCurrentSector,xInd)
+    {
+
+        hSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hCurrentSector);
+
+        hLastSector = hCurrentSector;
+
+        if (SECT_fn_bIsInBorderBox(p_stAbsolutePosition, hSectorObject))
+        {
+            SECT_fn_vGetCenterOfBorder(hSectorObject, &stDistance);
+            MTH3D_M_vSubVector(&stDistance, &stDistance, p_stAbsolutePosition);
+            xNearDistance = MTH3D_M_xNormVector(&stDistance);
+            if (!hSectorObject->xVirtual)
+            {
+                if (hSectorObject->cPriority > cCurrentPriority)
+                {
+                    hSectorWhereIAm = hCurrentSector;
+                    xCurrentDistance = xNearDistance;
+                    cCurrentPriority = hSectorObject->cPriority;
+                }
+                else if ((hSectorObject->cPriority == cCurrentPriority) && (xNearDistance < xCurrentDistance))
+                {
+                    hSectorWhereIAm = hCurrentSector;
+                    xCurrentDistance = xNearDistance;
+                }
+            }
+            else
+            {
+                if (hSectorObject->cPriority > cVirtualPriority)
+                {
+                    hVirtualSectorWhereIAm = hCurrentSector;
+                    xVirtualDistance = xNearDistance;
+                    cVirtualPriority = hSectorObject->cPriority;
+                }
+                else if ((hSectorObject->cPriority == cVirtualPriority) && (xNearDistance < xVirtualDistance))
+                {
+                    hVirtualSectorWhereIAm = hCurrentSector;
+                    xVirtualDistance = xNearDistance;
+                }
+            }
+        }
+    }
+
+    if (hSectorWhereIAm == NULL)
+        hSectorWhereIAm = hVirtualSectorWhereIAm;
+
+    if (hSectorWhereIAm == NULL)
+        hSectorWhereIAm = hLastSector;
+
+    return hSectorWhereIAm;
 }
 
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode)

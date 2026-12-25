@@ -289,6 +289,37 @@ int fn_bObjectTypeAnimationLink(int objet, int micro)
     return 1;
 }
 
+int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
+{
+    struct HIE_tdstSuperObject_* h_Actor;
+    struct tdstEngineObject_* pst_Character;
+    char* pch_StringToCat;
+    int b_Answer;
+
+    b_Answer = 0;
+    if (s32_ObjectId != -1)
+    {
+        h_Actor = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+        if (h_Actor != NULL)
+        {
+            pst_Character = h_Actor->hLinkedObject.p_stCharacter;
+            if (strncpy(pch_String, "Lips:", s32_Size) != 0)
+            {
+                if (((struct HIE_tdstSuperObject_*)s32_ObjectId)->ulTypeOfLinkedObject == 2)
+                {
+                    pch_StringToCat = "Always";
+                    if (!fn_ucIsAnAlwaysObject(pst_Character))
+                        pch_StringToCat = "";
+                    b_Answer = strncat(pch_String, pch_StringToCat, s32_Size - strlen(pch_String)) != 0;
+                }
+            }
+        }
+    }
+    else
+        b_Answer = strncpy(pch_String, "Ghost Object", s32_Size) != 0;
+    return b_Answer;
+}
+
 int GAM_fn_bInitSoundTypes(void)
 {
     struct _tdstAllRetObjectSound st_IObjectTypeAnimation = {

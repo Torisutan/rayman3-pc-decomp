@@ -18,7 +18,7 @@ struct AI_tdstMind_* fn_pstAllocMind(void);
 void fn_vReinitAI(struct AI_tdstMind_* p_stMind);
 void fn_vReinitAIWithFlags(struct AI_tdstMind_* p_stMind, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vReinitDesignerVariablesWithFlags(struct AI_tdstMind_* p_stMind, enum tdeObjectTreeInit_ eObjIniType);
-void fn_vSecondPassOfMindLoading(void);
+void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit);
 void fn_vSimulateMindAllocationFromAnotherMind(struct AI_tdstMind_* p_stMindSrc, struct AI_tdstMind_* p_stMindDst);
 void fn_vTestUnusedComport(void);
 

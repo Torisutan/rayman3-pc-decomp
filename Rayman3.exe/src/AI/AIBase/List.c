@@ -218,6 +218,67 @@ void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_
     HMU_fn_vFree((void**)&p_hSupObjElt, 1);
 }
 
+void fn_vUnionList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC)
+{
+    unsigned char ucI, ucJ;
+    struct HIE_tdstSuperObject_ *p_Perso;
+
+    for (ucI = 0; ucI < p_ListB->ucNbElt; ucI++)
+    {
+        fn_vPutInList(p_ListA, p_ListB->p_hTabElt[ucI]);
+    }
+
+    for (ucI = 0; ucI < p_ListC->ucNbElt; ucI++){
+        p_Perso = p_ListC->p_hTabElt[ucI];
+
+        for (	ucJ=0;
+        (ucJ< p_ListB->ucNbElt) && (p_ListB->p_hTabElt[ucJ] != p_Perso);
+        ucJ++) {};
+        if (p_ListB->p_hTabElt[ucJ] != p_Perso)
+        {
+            fn_vPutInList(p_ListA,p_Perso);
+        }
+    }
+}
+
+void fn_vInterList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC)
+{
+    unsigned char ucB, ucC;
+    struct HIE_tdstSuperObject_ *p_Perso;
+
+    for (ucB=0; ucB<p_ListB->ucNbElt; ucB++)
+    {
+        p_Perso = p_ListB->p_hTabElt[ucB];
+
+        for (ucC=0; ucC<p_ListC->ucNbElt; ucC++)
+        {
+            if (p_ListC->p_hTabElt[ucC] == p_Perso)
+            {
+                fn_vPutInList(p_ListA,p_Perso);
+                break;
+            }
+        }
+    }
+}
+
+void fn_vDiffList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC)
+{
+    unsigned char ucB, ucC;
+    struct HIE_tdstSuperObject_ *p_Perso;
+
+    for (ucB=0; ucB<p_ListB->ucNbElt; ucB++)
+    {
+        p_Perso = p_ListB->p_hTabElt[ucB];
+        for (	ucC=0;
+        (ucC< p_ListC->ucNbElt) && (p_ListC->p_hTabElt[ucC] != p_Perso);
+        ucC++) {};
+        if (p_ListC->p_hTabElt[ucC] != p_Perso)
+        {
+            fn_vPutInList(p_ListA,p_Perso);
+        }
+    }
+}
+
 void fn_vAddList (struct tdstList_ *p_ListA, struct tdstList_ *p_ListB)
 {
     unsigned char ucA, ucB, ucSizeA;
