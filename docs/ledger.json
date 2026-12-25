@@ -8465,6 +8465,12 @@
   "len": 51,
   "status": "EXACT"
  },
+ "00446800": {
+  "name": "FUN_00446800",
+  "src": "Rayman3.exe/src/GAM/specif/PC/PC_DisplayPicture.c",
+  "len": 880,
+  "status": "EXACT"
+ },
  "00446b70": {
   "name": "fnInvertPad",
   "src": "Rayman3.exe/src/GAM/Input.c",
@@ -9387,6 +9393,12 @@
   "name": "DEMO_p_stFindSO",
   "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
   "len": 29,
+  "status": "EXACT"
+ },
+ "0044e4a0": {
+  "name": "DEMO_fn_bUpdateDynamicHierarchy",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 1045,
   "status": "EXACT"
  },
  "0044e8c0": {
@@ -10421,10 +10433,46 @@
   "len": 395,
   "status": "EXACT"
  },
+ "00458ab0": {
+  "name": "FUN_00458ab0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 15,
+  "status": "EXACT"
+ },
+ "00458ac0": {
+  "name": "FUN_00458ac0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 26,
+  "status": "EXACT"
+ },
+ "00458c10": {
+  "name": "FUN_00458c10",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 107,
+  "status": "EXACT"
+ },
+ "00458c80": {
+  "name": "FUN_00458c80",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 33,
+  "status": "EXACT"
+ },
  "00458cf0": {
   "name": "COL_fn_pGetMinPointOfParallelBox",
   "src": "Rayman3.exe/src/COL/CollObj.c",
   "len": 5,
+  "status": "EXACT"
+ },
+ "00458d00": {
+  "name": "FUN_00458d00",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 79,
+  "status": "EXACT"
+ },
+ "00458d50": {
+  "name": "FUN_00458d50",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 35,
   "status": "EXACT"
  },
  "00458d80": {
@@ -10445,16 +10493,64 @@
   "len": 18,
   "status": "EXACT"
  },
+ "00458dc0": {
+  "name": "FUN_00458dc0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 69,
+  "status": "EXACT"
+ },
+ "00458e10": {
+  "name": "fn_vR3RecomputeGlobalScore",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 40,
+  "status": "EXACT"
+ },
+ "00458e40": {
+  "name": "FUN_00458e40",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "00458e60": {
+  "name": "fn_vR3SetEnvScoreWithRevisit",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 77,
+  "status": "EXACT"
+ },
  "00458eb0": {
   "name": "fn_vR3SetEnvNbCage",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 21,
   "status": "EXACT"
  },
+ "00458ed0": {
+  "name": "fn_ulR3GetEnvScore",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 25,
+  "status": "EXACT"
+ },
+ "00458ef0": {
+  "name": "fn_ulR3GetEnvScoreWithRevisit",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 39,
+  "status": "EXACT"
+ },
  "00458f20": {
   "name": "fn_ulR3GetEnvNbCage",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 12,
+  "status": "EXACT"
+ },
+ "00458f30": {
+  "name": "fn_vR3StoreInitScore",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 131,
+  "status": "EXACT"
+ },
+ "00458fc0": {
+  "name": "fn_vR3ReInitScore",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 83,
   "status": "EXACT"
  },
  "00459020": {
@@ -10481,16 +10577,178 @@
   "len": 10,
   "status": "EXACT"
  },
+ "004590c0": {
+  "name": "FUN_004590c0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "004590e0": {
+  "name": "FUN_004590e0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 163,
+  "status": "EXACT"
+ },
+ "00459190": {
+  "name": "ActivateInGameMenu2DBonus",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 122,
+  "status": "EXACT"
+ },
+ "00459210": {
+  "name": "FUN_00459210",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 91,
+  "status": "EXACT"
+ },
+ "00459270": {
+  "name": "ActivateInGameMenu2DPhoto",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 181,
+  "status": "EXACT"
+ },
+ "00459330": {
+  "name": "ActivateInGameMenu2DStart",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 101,
+  "status": "EXACT"
+ },
+ "004593a0": {
+  "name": "ActivateInGameMenu2D",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 84,
+  "status": "EXACT"
+ },
  "00459400": {
   "name": "CloseInGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 68,
   "status": "EXACT"
  },
+ "00459450": {
+  "name": "FUN_00459450",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 21,
+  "status": "EXACT"
+ },
+ "00459470": {
+  "name": "FUN_00459470",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 98,
+  "status": "EXACT"
+ },
+ "004594e0": {
+  "name": "FUN_004594e0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 140,
+  "status": "EXACT"
+ },
+ "00459570": {
+  "name": "FUN_00459570",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "004595b0": {
+  "name": "FUN_004595b0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 189,
+  "status": "EXACT"
+ },
+ "00459670": {
+  "name": "DesinitGameMenu2D",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 155,
+  "status": "EXACT"
+ },
  "0045a0c0": {
   "name": "fn_vInitInGameMenu2D",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 10,
+  "status": "EXACT"
+ },
+ "0045a0d0": {
+  "name": "fn_vReinitGrayedEntries",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 125,
+  "status": "EXACT"
+ },
+ "0045a150": {
+  "name": "FUN_0045a150",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 96,
+  "status": "EXACT"
+ },
+ "0045a1b0": {
+  "name": "FUN_0045a1b0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 112,
+  "status": "EXACT"
+ },
+ "0045a220": {
+  "name": "fn_vNextSelectionNoWrap",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 128,
+  "status": "EXACT"
+ },
+ "0045a2a0": {
+  "name": "fn_vPreviousSelectionNoWrap",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 128,
+  "status": "EXACT"
+ },
+ "0045a320": {
+  "name": "fn_vNextSelection",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 153,
+  "status": "EXACT"
+ },
+ "0045a3c0": {
+  "name": "fn_vPreviousSelection",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 154,
+  "status": "EXACT"
+ },
+ "0045a460": {
+  "name": "fn_vGotoSubMenu",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 161,
+  "status": "EXACT"
+ },
+ "0045a510": {
+  "name": "ReturnFromSubMenu",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 312,
+  "status": "EXACT"
+ },
+ "0045a650": {
+  "name": "FUN_0045a650",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 41,
+  "status": "EXACT"
+ },
+ "0045a680": {
+  "name": "M2D_fn_vGotoShortcutPage",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 111,
+  "status": "EXACT"
+ },
+ "0045a6f0": {
+  "name": "FUN_0045a6f0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 71,
+  "status": "EXACT"
+ },
+ "0045a740": {
+  "name": "FUN_0045a740",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 136,
+  "status": "EXACT"
+ },
+ "0045a7d0": {
+  "name": "fn_vChangeCurrentValue",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 288,
   "status": "EXACT"
  },
  "0045b890": {
@@ -12401,6 +12659,30 @@
   "len": 158,
   "status": "EXACT"
  },
+ "00464a20": {
+  "name": "FUN_00464a20",
+  "src": "Rayman3.exe/src/GAM/SnapShot.c",
+  "len": 533,
+  "status": "EXACT"
+ },
+ "00464c40": {
+  "name": "FUN_00464c40",
+  "src": "Rayman3.exe/src/GAM/SnapShot.c",
+  "len": 159,
+  "status": "EXACT"
+ },
+ "00464db0": {
+  "name": "FUN_00464db0",
+  "src": "Rayman3.exe/src/GAM/SnapShot.c",
+  "len": 141,
+  "status": "EXACT"
+ },
+ "00464e40": {
+  "name": "FUN_00464e40",
+  "src": "Rayman3.exe/src/GAM/SnapShot.c",
+  "len": 151,
+  "status": "EXACT"
+ },
  "004653f0": {
   "name": "fn_vReinitSpriteScale",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
@@ -12504,13 +12786,13 @@
   "status": "EXACT"
  },
  "00468260": {
-  "name": "FUN_00468260",
+  "name": "fn_vPreviousSnapShot",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
   "len": 147,
   "status": "EXACT"
  },
  "00468300": {
-  "name": "FUN_00468300",
+  "name": "fn_vNextSnapShot",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
   "len": 115,
   "status": "EXACT"

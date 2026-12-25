@@ -97,13 +97,13 @@ extern int g_SavePage;
 extern int g_VideoOptionPage;
 extern float g_XTextLeft;
 extern int g_XTraPage;
-extern int g_aBonusMapName[11];
-extern int g_aCinematicName[9];
-extern int g_aMapName[10];
+extern char* g_aBonusMapName[11];
+extern char* g_aCinematicName[9];
+extern char* g_aMapName[10];
 extern unsigned char g_aNbGradOn[3];
 extern unsigned char g_aNbGradOnSaved[3];
 extern int g_aSubMenuReturn[4];
-extern int g_aXtraVideoName[9];
+extern char* g_aXtraVideoName[9];
 extern int g_bAlbumInitialized;
 extern char g_szLevelForBonusMenu[9];
 extern unsigned int g_NumFirstCharForScroll;
@@ -162,5 +162,14 @@ void fn_vR3StoreInitScore(void);
 void fn_vReinitGrayedEntries(int PageNumber);
 extern int fn_vSpecificManageMenu2D(void);
 void fn_vUpdatePlayerGameName(void);
+
+extern struct {
+    unsigned int Reserved_Key;
+    unsigned int Reserved_Key2;
+    char Name[8];
+    char DateTime[26];
+    unsigned int ulScore;
+    unsigned int ulNbCage;
+} g_aFileEntryArray[100];
 
 #endif

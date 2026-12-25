@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdio.h>
+#include <sys/stat.h>
 #include <stdlib.h>
 #include <io.h>
 #include "GAM.h"
@@ -578,7 +579,7 @@ void FUN_0044a840(void* p_vData, unsigned long ulSize, unsigned long ulCount, FI
     DAT_005d2c70 += ulLength;
 }
 
-unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, long lSize)
+unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
 {
     char szPath[260];
     FILE* hFile;
@@ -590,10 +591,10 @@ unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHead
     {
         FUN_0044a460(hFile);
         FUN_0044a840(p_stHeader, sizeof(*p_stHeader), 1, hFile);
-        if (lSize)
+        if (p_stStat)
         {
             iHandle = fileno(hFile);
-            _chsize(iHandle, lSize);
+            _fstat(iHandle, p_stStat);
         }
         FUN_0044a640();
         fclose(hFile);

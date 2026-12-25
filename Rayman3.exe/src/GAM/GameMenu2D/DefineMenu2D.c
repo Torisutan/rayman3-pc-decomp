@@ -1,5 +1,6 @@
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "AI.h"
 #include "MTH.h"
 #include "GAM.h"
@@ -23,104 +24,74 @@
 #include "ago.h"
 #include "LDR/Specif/u_string.h"
 
-struct anon_1 {
-    unsigned int Reserved_Key;
-    unsigned int Reserved_Key2;
-    char Name[8];
-    char DateTime[26];
-    unsigned int ulScore;
-    unsigned int ulNbCage;
-};
+extern int DAT_007a7914;
+extern int DAT_005e6a6c;
+extern struct GLI_tdstMaterial_* DAT_005e6960;
+extern int DAT_007a86c8;
+extern int DAT_007a9c00;
 
-struct anon_2 {
-    unsigned int ulNbCage;
-    unsigned int ulScore;
-};
+int FUN_00464c40(char* p_szLevelName, char* p_szSnapShotName);
+int FUN_004709b0(char* szName);
+char* FUN_0055a930(void);
+unsigned char FIL_fn_bIsFileExist(char* p_szFileName);
+void FUN_00468580(void);
+void FUN_00470ad0(void);
+void FUN_0045a650(void);
+void FUN_00459450(char* szLevelName);
 
-struct anon_1 g_aFileEntryArray[100];
-
-static __inline void fn_vR3InlineRecomputeGlobalScore(void)
+int __cdecl FUN_00458ab0(const void* p1, const void* p2)
 {
-    int i;
+    return *(int*)p2 - *(int*)p1;
+}
 
-    g_aEnvValue[0].ulScore = 0;
-    for (i = 1; i < 10; i++)
+void FUN_00458ac0(int lNb)
+{
+    qsort(g_aFileEntryArray, lNb, sizeof(g_aFileEntryArray[0]), FUN_00458ab0);
+}
+
+int FUN_00458c10(void)
+{
+    if (g_CurrentMenu2DPage == g_SavePage && g_CurrentActionMenu2D == 1)
     {
-        g_aEnvValue[0].ulScore += g_aEnvValue[i].ulScore;
-    }
-    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
-}
-
-static __inline unsigned int fn_ulR3InlineGetEnvScore(unsigned int ulIndE)
-{
-    fn_vR3InlineRecomputeGlobalScore();
-    if (ulIndE < 10)
-        return g_aEnvValue[ulIndE].ulScore;
-    return 0;
-}
-
-static __inline void fn_vR3InlineSetEnvScore(unsigned int ulIndE, unsigned int ulScore)
-{
-    if (ulIndE < 10)
-        g_aEnvValue[ulIndE].ulScore = ulScore;
-    fn_vR3InlineRecomputeGlobalScore();
-}
-
-extern void PS2MC_fn_vGetMemoryCardFileHeaders(struct anon_1* pEntries, int lMax, unsigned int* pNbFound, int lFlag);
-
-extern void PS2MC_fn_vGetMemoryCardScreenShotsHeaders(struct anon_1* pEntries, int lMax, unsigned int* pNbFound);
-
-static __inline unsigned int M2D_fn_ulGetEnvScore(unsigned int ulIndE)
-{
-    fn_vR3RecomputeGlobalScore();
-    if (ulIndE < 10)
-        return g_aEnvValue[ulIndE].ulScore;
-    return 0;
-}
-
-static __inline void M2D_fn_vSetEnvScore(unsigned int ulIndE, unsigned int ulScore)
-{
-    if (ulIndE < 10)
-        g_aEnvValue[ulIndE].ulScore = ulScore;
-    fn_vR3RecomputeGlobalScore();
-}
-
-static __inline void M2D_fn_vGotoShortcutPage(int Page)
-{
-    if (g_CurrentMenu2DPage != Page)
-    {
-        fn_vPlaySoundInGameMenu2D(4);
-        g_CurrentActionMenu2D = 2;
-        g_GotoRight = 1;
-        g_CurrentIndSubMenu = -1;
-        g_MustCheckMC = 1;
-        g_NextPage = Page;
-        g_NotRight = 0;
-        g_NotLeft = 0;
-        g_NoBonusShortcut = 0;
-        g_NoGameShortcut = 0;
-        fn_vReinitGrayedEntries(Page);
-    }
-    else
-    {
-        fn_vPlaySoundInGameMenu2D(10);
-    }
-}
-
-static __inline unsigned char fn_bIsSaveOK(void)
-{
-    switch (PS2MC_fn_iGetFunctionResult(0))
-    {
-    case 1:
-        PS2MC_vClearFlag(0);
+        ReturnFromSubMenu();
         return 1;
-    case 2:
-        PS2MC_vClearFlag(0);
-        return 0;
-    default:
-        printf("ERROR ! fn_bIsSaveOK called when save still in progress \n");
-        return 0;
     }
+    if (g_CurrentMenu2DPage == g_LoadPage && g_LoadingGame)
+    {
+        g_LoadingGame = 0;
+        memcpy(g_aEnvValue, SAV2_g_stList.stListHeader.aEnvValue, sizeof(g_aEnvValue));
+        fn_vR3StoreInitScore();
+        FUN_00459450(SAV2_g_stList.stListHeader.szLevelName);
+    }
+    return 1;
+}
+
+void FUN_00458c80(char* p_szLevelName, char* p_szSnapShotName)
+{
+    if (!FUN_00464c40(p_szLevelName, p_szSnapShotName))
+        strcpy(p_szSnapShotName, "");
+}
+
+unsigned char fn_bIsSaveOK(void)
+{
+    return g_IsSaveOK;
+}
+
+char* FUN_00458d00(char* szName)
+{
+    char szPath[260];
+
+    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), szName);
+    if (FIL_fn_bIsFileExist(szPath))
+        return FON_fn_szGetTextPointerForHandle(DAT_007a86c8);
+    return NULL;
+}
+
+char* FUN_00458d50(char* szName)
+{
+    if (FUN_004709b0(szName))
+        return FON_fn_szGetTextPointerForHandle(DAT_007a86c8);
+    return NULL;
 }
 
 void fn_vR3SetEndOfGame(unsigned int ulValue)
@@ -142,15 +113,124 @@ unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
     return g_RevisitIndCurrentEnv;
 }
 
+void FUN_00458dc0(void)
+{
+    int i;
+
+    for (i = 0; i < 10; i++)
+    {
+        g_aEnvValue[i].ulNbCage = 0;
+        g_aEnvValue[i].ulScore = 0;
+    }
+    g_GlobalScoreAtBeginingOfLevel = 0;
+    g_CurrentEnvScoreAtBeginingOfLevel = 0;
+    g_RevisitGlobalScoreAtBeginingOfLevel = 0;
+    g_RevisitEnvScoreAtBeginingOfLevel = 0;
+    g_RevisitCurrentEnvScore = 0;
+    g_EndOfGameIsDone = 0;
+    g_CurrentEnvInit = 1;
+}
+
+void fn_vR3RecomputeGlobalScore(void)
+{
+    int i;
+
+    g_aEnvValue[0].ulScore = 0;
+    for (i = 1; i < 10; i++)
+    {
+        g_aEnvValue[0].ulScore += g_aEnvValue[i].ulScore;
+    }
+    g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
+}
+
+void FUN_00458e40(unsigned int ulIndE, unsigned int ulScore)
+{
+    if (ulIndE < 10)
+        g_aEnvValue[ulIndE].ulScore = ulScore;
+    fn_vR3RecomputeGlobalScore();
+}
+
+void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
+{
+    if (ulIndE < 10)
+    {
+        if (g_RevisitMode)
+        {
+            if (ulIndE == 0)
+                g_RevisitCurrentGlobalScore = ulScore;
+            else
+                g_RevisitCurrentEnvScore = ulScore;
+
+            if (ulScore > g_aEnvValue[ulIndE].ulScore)
+                g_aEnvValue[ulIndE].ulScore = ulScore;
+        }
+        else
+        {
+            FUN_00458e40(ulIndE, ulScore);
+        }
+    }
+    fn_vR3RecomputeGlobalScore();
+}
+
 void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
 {
     if (ulIndE < 10)
         g_aEnvValue[ulIndE].ulNbCage = ulNbCage;
 }
 
+unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
+{
+    fn_vR3RecomputeGlobalScore();
+    if (ulIndE < 10)
+        return g_aEnvValue[ulIndE].ulScore;
+    return 0;
+}
+
+unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE)
+{
+    fn_vR3RecomputeGlobalScore();
+    if (g_RevisitMode)
+    {
+        if (ulIndE == 0)
+            return g_RevisitCurrentGlobalScore;
+        return g_RevisitCurrentEnvScore;
+    }
+    return fn_ulR3GetEnvScore(ulIndE);
+}
+
 unsigned int fn_ulR3GetEnvNbCage(unsigned int ulIndE)
 {
     return g_aEnvValue[ulIndE].ulNbCage;
+}
+
+void fn_vR3StoreInitScore(void)
+{
+    fn_vR3RecomputeGlobalScore();
+    if (g_RevisitMode)
+    {
+        g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore;
+        g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore;
+        if (g_RevisitEnvScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(g_IndCurrentEnv))
+            FUN_00458e40(g_IndCurrentEnv, g_RevisitEnvScoreAtBeginingOfLevel);
+        if (g_RevisitGlobalScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(0))
+            FUN_00458e40(0, g_RevisitGlobalScoreAtBeginingOfLevel);
+    }
+    g_GlobalScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(0);
+    g_CurrentEnvScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(g_IndCurrentEnv);
+    g_CurrentEnvInit = g_IndCurrentEnv;
+}
+
+void fn_vR3ReInitScore(void)
+{
+    if (g_RevisitMode)
+    {
+        g_RevisitCurrentEnvScore = g_RevisitEnvScoreAtBeginingOfLevel;
+        g_RevisitCurrentGlobalScore = g_RevisitGlobalScoreAtBeginingOfLevel;
+    }
+    FUN_00458e40(0, g_GlobalScoreAtBeginingOfLevel);
+    FUN_00458e40(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
+    g_IndCurrentEnv = g_CurrentEnvInit;
+    fn_vR3RecomputeGlobalScore();
 }
 
 void fn_vUpdatePlayerGameName(void)
@@ -181,6 +261,120 @@ void fn_vR3SetNbCineOpen(unsigned int ulNum)
     g_NbCinematicOpen = ulNum;
 }
 
+void FUN_004590c0(void)
+{
+    memset(g_CurrentNameForSavePage, 0, 10);
+}
+
+void FUN_004590e0(void)
+{
+    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
+    if (!g_stEngineStructure.bEngineFrozen)
+    {
+        fn_vSaveEngineClock();
+        g_stEngineStructure.bEngineFrozen = 1;
+    }
+    g_InGameMenu2DActivated = 1;
+    g_CurrentActionMenu2D = eActionBeginOfPage;
+    g_CurrentIndSubMenu = -1;
+    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
+    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount++;
+    IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    g_CurrentSelection = 0;
+    DAT_007a7914 = 0;
+    DAT_005e6a6c = rand() * 5 / RAND_MAX;
+}
+
+void ActivateInGameMenu2DBonus(int WithExit)
+{
+    g_NotRight = 0;
+    g_NotLeft = 0;
+    g_NoBonusShortcut = 0;
+    g_NoGameShortcut = 0;
+    g_CurrentMenu2DPage = g_BonusPage;
+    g_IsSaveOK = 0;
+    FUN_004590e0();
+    fn_vInitSoundInGameMenu2D(1);
+    g_2DMenuID = 3;
+    g_XTextLeft = 39.0f;
+    g_IndCurrentEnv = -1;
+    g_MaxIndCurrentEnv = 1;
+    g_BonusWithExit = WithExit;
+    g_ExitForbidden = WithExit ? 0 : 1;
+}
+
+void FUN_00459210(void)
+{
+    g_NotRight = 1;
+    g_NotLeft = 1;
+    g_NoBonusShortcut = 1;
+    g_NoGameShortcut = 1;
+    g_CurrentMenu2DPage = DAT_007a9c00;
+    g_2DMenuID = 4;
+    FUN_004590e0();
+    fn_vInitSoundInGameMenu2D(0);
+    g_CurrentSelectedCharNumber = 0;
+    g_XTextLeft = 39.0f;
+    g_XText = 39.0f;
+}
+
+void ActivateInGameMenu2DPhoto(void)
+{
+    g_NotRight = 1;
+    g_NotLeft = 1;
+    g_NoBonusShortcut = 1;
+    g_NoGameShortcut = 1;
+    g_CurrentMenu2DPage = g_PhotoMenuPage;
+    g_2DMenuID = 2;
+    FUN_004590e0();
+    fn_vInitSoundInGameMenu2D(0);
+    g_NbColForSelection = 10;
+    g_NbLineForSelection = 5;
+    g_CurrentColForSelection = 6;
+    g_CurrentLineForSelection = 4;
+    g_CurrentSelectedCharNumber = 0;
+    g_NbCharForSaveName = 7;
+    g_XTextLeft = 18.0f;
+    g_XText = 18.0f;
+    FUN_004590c0();
+    FUN_00458c80(g_CurrentSaveName, g_CurrentNameForSavePage);
+    g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
+}
+
+void ActivateInGameMenu2DStart(void)
+{
+    g_IsSaveOK = 0;
+    g_NotRight = 1;
+    g_NotLeft = 1;
+    g_NoBonusShortcut = 1;
+    g_NoGameShortcut = 1;
+    g_CurrentMenu2DPage = g_StartMenuPage;
+    FUN_004590e0();
+    fn_vInitSoundInGameMenu2D(1);
+    g_2DMenuID = 1;
+    g_XTextLeft = 39.0f;
+    SAV2_fn_bActualizeExistingSave();
+    if (!SAV2_fn_ucGetNumberOfExistingSave())
+        FUN_0045a650();
+}
+
+void ActivateInGameMenu2D(void)
+{
+    g_NotRight = 0;
+    g_NotLeft = 0;
+    g_NoBonusShortcut = 0;
+    g_NoGameShortcut = 0;
+    g_2DMenuID = 0;
+    FUN_004590e0();
+    if (g_IndCurrentEnv >= 1)
+        g_CurrentMenu2DPage = g_IndCurrentEnv - 1;
+    else
+        g_CurrentMenu2DPage = 0;
+    fn_vInitSoundInGameMenu2D(1);
+    g_XTextLeft = 39.0f;
+}
+
 void CloseInGameMenu2D(void)
 {
     unsigned int ulCurrentTime;
@@ -204,9 +398,426 @@ void CloseInGameMenu2D(void)
     }
 }
 
+void FUN_00459450(char* szLevelName)
+{
+    CloseInGameMenu2D();
+    GAM_fn_vAskToChangeLevel(szLevelName, 0);
+}
+
+void FUN_00459470(void)
+{
+    struct GEO_tdstColor_ stColor;
+
+    stColor.xA = 0.5f;
+    stColor.xR = 0.1f;
+    stColor.xG = 0.7f;
+    stColor.xB = 0.7f;
+    GLI_xCreateMaterial(&DAT_005e6960);
+    GLI_xSetMaterialAmbientCoef(DAT_005e6960, &stColor);
+    GLI_xSetMaterialDiffuseCoef(DAT_005e6960, &stColor);
+    GLI_Material_fn_lSetTextureOp(DAT_005e6960, 0, 3);
+}
+
+void FUN_004594e0(void)
+{
+    g_aNbGradOn[0] = (g_stGameOptions.s32VolumeMusic * 10 + 60) / 127;
+    g_aNbGradOn[1] = (g_stGameOptions.s32VolumeSound * 10 + 60) / 127;
+    g_aNbGradOn[2] = (g_stGameOptions.s32VolumeVoice * 10 + 60) / 127;
+    g_aNbGradOnSaved[0] = g_aNbGradOn[0];
+    g_aNbGradOnSaved[1] = g_aNbGradOn[1];
+    g_aNbGradOnSaved[2] = g_aNbGradOn[2];
+}
+
+void FUN_004595b0(void)
+{
+    GAM_fn_vSetVolumeMusic(g_aNbGradOn[0] * 127 / 10);
+    GAM_fn_vSetVolumeSound(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeMenu(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeAmbiance(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeVoice(g_aNbGradOn[2] * 127 / 10);
+}
+
+void FUN_00459570(void)
+{
+    g_aNbGradOn[0] = g_aNbGradOnSaved[0];
+    g_aNbGradOn[1] = g_aNbGradOnSaved[1];
+    g_aNbGradOn[2] = g_aNbGradOnSaved[2];
+    fn_vSetStereoGameMenu2D(gStereoMode_Saved);
+    FUN_004595b0();
+}
+
+void DesinitGameMenu2D(void)
+{
+    g_CurrentSelection = 0;
+    g_EndRevisit = 0;
+    g_ExitForbidden = 0;
+    fn_vDeinitSoundInGameMenu2D((g_2DMenuID != 2) ? 1 : 0);
+    if (g_2DMenuID == 2)
+        FUN_00470ad0();
+    if (g_CurrentMenu2DPage == g_AudioOptionPage)
+        FUN_004595b0();
+    FUN_00468580();
+    g_bAlbumInitialized = 0;
+    g_bAlbumIsWorking = 0;
+    g_bAlbumLoadInProgress = 0;
+    if (g_stEngineStructure.bEngineFrozen)
+        fn_vLoadEngineClock();
+    if (g_MenuVibrationEffect != -1)
+    {
+        IPT_fn_vStopFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, g_MenuVibrationEffect);
+        g_MenuVibrationEffect = -1;
+    }
+}
+
 void fn_vInitInGameMenu2D(void)
 {
-
     fn_vInitMaterialForMenu();
     fn_vInitMenuPages();
+}
+
+void fn_vReinitGrayedEntries(int PageNumber)
+{
+    int i;
+
+    for (i = 0; i < 10; i++)
+        aMenu2DPages[PageNumber].abGrayed[i] = 0;
+    if (g_2DMenuID == 3 || g_2DMenuID == 1)
+        aMenu2DPages[g_OptionsPage].abGrayed[2] = 1;
+    SAV2_fn_bActualizeExistingSave();
+    if (!SAV2_fn_ucGetNumberOfExistingSave())
+        FUN_0045a650();
+    if (!g_EndOfGameIsDone)
+        aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
+    g_MustCheckMC = 1;
+}
+
+void FUN_0045a150(void)
+{
+    fn_vPlaySoundInGameMenu2D(4);
+    g_GotoRight = 1;
+    g_CurrentActionMenu2D = 2;
+    if (g_CurrentMenu2DPage == 0)
+        g_NextPage = g_NbMenu2DPages - 1;
+    else
+        g_NextPage = g_CurrentMenu2DPage - 1;
+    if (g_NextPage > g_MaxIndCurrentEnv - 1 && g_NextPage <= 8)
+        g_NextPage = g_2DMenuID == 3 ? g_GamePage : g_MaxIndCurrentEnv - 1;
+    fn_vReinitGrayedEntries(g_NextPage);
+}
+
+void FUN_0045a1b0(void)
+{
+    fn_vPlaySoundInGameMenu2D(4);
+    g_GotoRight = 0;
+    g_CurrentActionMenu2D = 2;
+    if (g_CurrentMenu2DPage == g_NbMenu2DPages - 1)
+        g_NextPage = g_2DMenuID == 3 ? g_BonusPage : 0;
+    else
+        g_NextPage = g_CurrentMenu2DPage + 1;
+    if (g_NextPage > g_MaxIndCurrentEnv - 1 && g_NextPage <= 8)
+        g_NextPage = 9;
+    fn_vReinitGrayedEntries(g_NextPage);
+}
+
+void fn_vNextSelectionNoWrap(void)
+{
+    unsigned int uiSound = 2;
+
+    if (g_CurrentSelection == aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            uiSound = 10;
+        else if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
+            aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry++;
+        else
+            uiSound = 10;
+    }
+    else
+    {
+        g_CurrentSelection++;
+    }
+    fn_vPlaySoundInGameMenu2D(uiSound);
+    if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection])
+        fn_vNextSelectionNoWrap();
+}
+
+void fn_vPreviousSelectionNoWrap(void)
+{
+    unsigned int uiSound = 2;
+
+    if (g_CurrentSelection == 0)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+            uiSound = 10;
+        else if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == 0)
+            uiSound = 10;
+        else
+            aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry--;
+    }
+    else
+    {
+        g_CurrentSelection--;
+    }
+    fn_vPlaySoundInGameMenu2D(uiSound);
+    if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection])
+        fn_vPreviousSelectionNoWrap();
+}
+
+void fn_vNextSelection(void)
+{
+    if (g_CurrentSelection == aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+        {
+            g_CurrentSelection = 0;
+        }
+        else
+        {
+            if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
+            {
+                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry = 0;
+                g_CurrentSelection = 0;
+            }
+            else
+            {
+                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry++;
+            }
+        }
+    }
+    else
+    {
+        g_CurrentSelection++;
+    }
+
+    if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection > 0)
+    {
+        fn_vPlaySoundInGameMenu2D(2);
+    }
+
+    if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
+    {
+        fn_vNextSelection();
+    }
+}
+
+void fn_vPreviousSelection(void)
+{
+    if (g_CurrentSelection == 0)
+    {
+        if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
+        {
+            g_CurrentSelection = aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1;
+        }
+        else
+        {
+            if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == 0)
+            {
+                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry = aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection;
+                g_CurrentSelection = aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1;
+            }
+            else
+            {
+                aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry--;
+            }
+        }
+    }
+    else
+    {
+        g_CurrentSelection--;
+    }
+
+    if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection > 0)
+    {
+        fn_vPlaySoundInGameMenu2D(2);
+    }
+
+    if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
+    {
+        fn_vPreviousSelection();
+    }
+}
+
+void fn_vGotoSubMenu(int SubPage)
+{
+    fn_vPlaySoundInGameMenu2D(4);
+    if (g_CurrentIndSubMenu < 4)
+    {
+        g_NextPage = SubPage;
+        g_GotoRight = 1;
+        g_CurrentActionMenu2D = 2;
+        g_aSubMenuReturn[++g_CurrentIndSubMenu] = g_CurrentMenu2DPage;
+        g_NotRight = 1;
+        g_NotLeft = 1;
+        g_NoBonusShortcut = 1;
+        g_NoGameShortcut = 1;
+        if (SubPage == g_VideoOptionPage ||
+            SubPage == g_AlbumPage ||
+            SubPage == g_HallOfFamePage ||
+            (SubPage == g_CinematicPage && g_NbCinematicOpen == 0))
+        {
+            g_NoValidate = 1;
+        }
+        fn_vReinitGrayedEntries(SubPage);
+    }
+}
+
+void ReturnFromSubMenu(void)
+{
+    fn_vPlaySoundInGameMenu2D(4);
+
+    if (g_CurrentMenu2DPage == g_ControlOptionPage ||
+        g_CurrentMenu2DPage == g_AudioOptionPage ||
+        g_CurrentMenu2DPage == g_VideoOptionPage ||
+        g_CurrentMenu2DPage == g_AlbumPage ||
+        g_CurrentMenu2DPage == g_HallOfFamePage ||
+        (g_CurrentMenu2DPage == g_CinematicPage && g_NbCinematicOpen == 0))
+    {
+        g_NoValidate = 0;
+    }
+
+    if (g_CurrentMenu2DPage == g_AudioOptionPage)
+        FUN_004595b0();
+
+    if (g_2DMenuID == 1 && g_CurrentMenu2DPage == g_SavePage && fn_bIsSaveOK())
+    {
+        g_IsSaveOK = 0;
+        VID_fn_vNextVideoToPlay(g_aCinematicName[0], 1, 0);
+        VID_fn_vPlayVideoAfterLevel();
+        FUN_00459450(g_aMapName[1]);
+    }
+
+    if (g_CurrentIndSubMenu > -1)
+    {
+        g_NextPage = g_aSubMenuReturn[g_CurrentIndSubMenu--];
+        g_GotoRight = 1;
+        g_CurrentActionMenu2D = 2;
+        if (g_CurrentIndSubMenu == -1 && (g_2DMenuID == 0 || g_2DMenuID == 3))
+        {
+            g_NotRight = 0;
+            g_NotLeft = 0;
+            g_NoBonusShortcut = 0;
+            g_NoGameShortcut = 0;
+        }
+        g_MustCheckMC = 1;
+        fn_vReinitGrayedEntries(g_NextPage);
+    }
+    else if (g_2DMenuID != 1 && !g_ExitForbidden)
+    {
+        if (g_2DMenuID != 3 || g_BonusWithExit == 1)
+            CloseInGameMenu2D();
+    }
+}
+
+void FUN_0045a650(void)
+{
+    aMenu2DPages[g_StartMenuPage].abGrayed[1] = 1;
+    if (g_CurrentSelection == 1)
+        fn_vPreviousSelection();
+}
+
+void M2D_fn_vGotoShortcutPage(int Page)
+{
+    if (g_CurrentMenu2DPage != Page)
+    {
+        fn_vPlaySoundInGameMenu2D(4);
+        g_NextPage = Page;
+        g_GotoRight = 1;
+        g_CurrentActionMenu2D = 2;
+        g_CurrentIndSubMenu = -1;
+        g_NotRight = 0;
+        g_NotLeft = 0;
+        g_NoBonusShortcut = 0;
+        g_NoGameShortcut = 0;
+        g_MustCheckMC = 1;
+        fn_vReinitGrayedEntries(Page);
+    }
+    else
+    {
+        fn_vPlaySoundInGameMenu2D(10);
+    }
+}
+
+void FUN_0045a6f0(void)
+{
+    aMenu2DPages[g_ControlOptionPage].aValue[0] = MENU_g_bInversionVert;
+    aMenu2DPages[g_ControlOptionPage].aValue[1] = MENU_g_bInversionHor;
+    aMenu2DPages[g_ControlOptionPage].aValue[2] = MENU_g_bVibration;
+    MENU_g_bVibrationSaved = MENU_g_bVibration;
+    MENU_g_bInversionHorSaved = MENU_g_bInversionHor;
+    MENU_g_bInversionVertSaved = MENU_g_bInversionVert;
+}
+
+void FUN_0045a740(void)
+{
+    MENU_g_bInversionVert = MENU_g_bInversionVertSaved;
+    MENU_g_bInversionHor = MENU_g_bInversionHorSaved;
+    MENU_g_bVibration = MENU_g_bVibrationSaved;
+    if (MENU_g_bVibration)
+    {
+        if (g_MenuVibrationEffect != -1)
+        {
+            IPT_fn_vStopFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, g_MenuVibrationEffect);
+            g_MenuVibrationEffect = -1;
+        }
+        IPT_fn_vResumeAllConstantFFBEffectForAllDevices(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    }
+    else
+    {
+        if (g_MenuVibrationEffect != -1)
+        {
+            IPT_fn_vStopFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, g_MenuVibrationEffect);
+            g_MenuVibrationEffect = -1;
+        }
+        IPT_fn_vPauseAllConstantFFBEffectForAllDevices(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+    }
+}
+
+void fn_vChangeCurrentValue(char Value)
+{
+    if (aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] != Value)
+    {
+        fn_vPlaySoundInGameMenu2D(3);
+        aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] = Value;
+    }
+
+    switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
+    {
+    case eControlOptionTypePage:
+        switch (g_CurrentSelection)
+        {
+        case 0:
+            MENU_g_bInversionVert = Value;
+            break;
+        case 1:
+            MENU_g_bInversionHor = Value;
+            break;
+        case 2:
+            if (MENU_g_bVibration != Value)
+            {
+                MENU_g_bVibration = Value;
+
+                if (Value != 0)
+                {
+                    if (g_MenuVibrationEffect != -1)
+                    {
+                        IPT_fn_vStopFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, g_MenuVibrationEffect);
+                        g_MenuVibrationEffect = -1;
+                    }
+
+                    IPT_fn_vResumeAllConstantFFBEffectForAllDevices(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+                    g_MenuVibrationEffect = IPT_fn_cCreateAndLaunchConstantFFBEffect(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount, 0, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f);
+                }
+                else
+                {
+                    IPT_fn_vPauseAllConstantFFBEffectForAllDevices(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+                }
+            }
+            break;
+        }
+        break;
+
+    case eAudioOptionTypePage:
+        fn_vSetStereoGameMenu2D(Value);
+        break;
+    }
 }

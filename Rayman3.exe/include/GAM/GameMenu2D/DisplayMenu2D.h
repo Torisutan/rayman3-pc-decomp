@@ -37,7 +37,7 @@ extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[105];
 extern int g_bAlbumIsWorking;
 extern int g_bAlbumLoadInProgress;
 extern int g_hBGMaterialForMenu2D;
-extern int g_hFixMaterialForAlbum[2];
+extern struct GLI_tdstMaterial_* g_hFixMaterialForAlbum[2];
 extern int g_hFixMaterialForMenu2D;
 extern int g_hSelectedFrameMaterialForMenu2D;
 extern struct GLD_tdstViewportAttributes_* g_p_stVpt;
