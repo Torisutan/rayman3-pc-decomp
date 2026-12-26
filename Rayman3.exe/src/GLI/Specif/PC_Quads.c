@@ -14,6 +14,56 @@
 
 #include "MTH.h"
 
+#include "GMT.h"
+#include "ISI.h"
+#include "MTH.h"
+#define C_HatchLines 8192
+#define GLI_M_vGetVertexColor(_i) \
+{ \
+    xR = (float)p_stRLI->xRed * (1.0f / 255.0f); \
+    xG = (float)p_stRLI->xGreen * (1.0f / 255.0f); \
+    xB = (float)p_stRLI->xBlue * (1.0f / 255.0f); \
+    if (*(long *)&xR & 0x80000000) \
+        xR = 0.0f; \
+    if (*(long *)&xG & 0x80000000) \
+        xG = 0.0f; \
+    if (*(long *)&xB & 0x80000000) \
+        xB = 0.0f; \
+    xL = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f; \
+    if (xL <= 0.5f) \
+        xCoef = DAT_007eb220[-(long)(xL * -255.0f)]; \
+    else \
+        xCoef = 1.0f; \
+    stTriangle.a3_xColor[_i][0] = xR * xCoef * xR; \
+    stTriangle.a3_xColor[_i][1] = xG * xCoef * xG; \
+    stTriangle.a3_xColor[_i][2] = xB * xCoef * xB; \
+    stTriangle.a3_xColor[_i][3] = ((float)p_stRLI->xAlpha * (1.0f / 255.0f) + 1.0f) * xAlpha; \
+    M_vClampColor(stTriangle.a3_xColor[_i][0]); \
+    M_vClampColor(stTriangle.a3_xColor[_i][1]); \
+    M_vClampColor(stTriangle.a3_xColor[_i][2]); \
+    M_vClampColor(stTriangle.a3_xColor[_i][3]); \
+}
+#define M_vClampColor(_x) if ((_x) < 0.0f) (_x) = 0.0f; else if ((_x) > 1.0f) (_x) = 1.0f
+unsigned long            DAT_005bfb14 = 1;
+unsigned long            DAT_00637db4;
+unsigned long            DAT_00637db8;
+extern float             DAT_007eb220[];
+extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
+long FUN_00486340(struct GLI_tdstMaterial_ *hMaterial);
+long FUN_00486370(struct GLI_tdstMaterial_ *hMaterial);
+struct tdstHatchTriangle_
+{
+    float a3_xPoint[3][4];
+    float a3_xColor[3][4];
+    struct MTH2D_tdstVector_ a3_stUV[3];
+};
+unsigned long            DAT_00637da4;
+unsigned long            DAT_00637dcc;
+extern unsigned char     DAT_007e6418;
+void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles);
+void FUN_0049a5f0(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulNumberOfLines);
+unsigned long FUN_0049a650(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulMaxLines, struct tdstHatchTriangle_ *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
+
 #define C_Quads 2000
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
@@ -438,4 +488,168 @@ float FUN_0048e150(struct MTH3D_tdstVector_ *p_stCenter, float xRadius)
     DAT_005bfb10 = 10000;
     DAT_00637db0 = 0;
     return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(stDelta.xX), MTH_M_xSqr(stDelta.xY)), MTH_M_xSqr(stDelta.xZ))) - xRadius;
+}
+
+void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+{
+    struct GLI_tdstQuadParticle_ a_stLine[C_HatchLines];
+    struct GLI_tdstQuadParticle_ *d_stLines;
+    struct tdstHatchTriangle_ stTriangle;
+    long *p_lNbLines = NULL;
+    struct MTH3D_tdstVector_ *d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
+    BOOL bStatic = FALSE;
+    long *p_lBuffer = (long *)p_stElement->p_xSpecialValue;
+    unsigned long ulNbLines = 0;
+    void *hISI;
+    float xDistance;
+    float xStepU, xStepV, xNoiseU, xNoiseV, xTransU, xTransV;
+    struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceUV;
+    struct ACP_tdst2DUVValues_ *d_stUV;
+    unsigned long i;
+    long lPoint1, lPoint2, lPoint3;
+
+    if (DAT_00841670)
+        hISI = GMT_fn_hGetCollideMaterial(DAT_00841670);
+    else
+        hISI = NULL;
+    xDistance = FUN_0048e150(&GLI_BIG_GLOBALS->p_stObj->xBoudingSphereCenter, GLI_BIG_GLOBALS->p_stObj->xBoudingSphereRadius);
+    DAT_00637db4 = 0;
+    DAT_00637da0 = 0;
+    if (xDistance > 70.0f)
+        return;
+    DAT_00637db8 = FALSE;
+    if (FUN_00486340(p_stElement->hVisualMaterial))
+        DAT_00637db8 = TRUE;
+    DAT_005bfb14 = FALSE;
+    if (FUN_00486370(p_stElement->hVisualMaterial))
+        DAT_005bfb14 = TRUE;
+    if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] == 0.0f && p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] == 0.0f)
+        bStatic = TRUE;
+    if (p_lBuffer && bStatic)
+    {
+        ulNbLines = p_lBuffer[0];
+        d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+    }
+    else
+    {
+        if (bStatic)
+        {
+            p_lBuffer = (long *)HMU_fn_p_vMalloc(C_HatchLines * sizeof(struct GLI_tdstQuadParticle_) + 16, 1);
+            memset(p_lBuffer + 4, 0, 20);
+            d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+            p_lNbLines = p_lBuffer;
+            p_stElement->p_xSpecialValue = (int)p_lBuffer;
+        }
+        else
+            d_stLines = a_stLine;
+        xStepU = p_stElement->hVisualMaterial->stDiffuse.xR;
+        xNoiseU = p_stElement->hVisualMaterial->stAmbient.xB;
+        xNoiseV = p_stElement->hVisualMaterial->stAmbient.xA;
+        xStepV = p_stElement->hVisualMaterial->stDiffuse.xG;
+        if (xStepU <= 0.1f)
+            xStepU = 0.1f;
+        if (xStepV <= 0.1f)
+            xStepV = 0.1f;
+        xTransU = DAT_0063c03c * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
+        xTransV = DAT_0063c03c * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
+        p_stFace = p_stElement->d_stListOfFacesTripled;
+        p_stFaceUV = p_stElement->d_stListOfFacesTripledIndexUV;
+        d_stUV = p_stElement->d_stListOfElementUV;
+        for (i = 0; i < (unsigned long)p_stElement->xNbFaces; i++)
+        {
+            struct ISI_tdstColor_ *p_stRLI;
+            float xAlpha = 1.0f;
+            float xR, xG, xB, xL, xCoef;
+
+            lPoint1 = p_stFace->a3_xIndex[0];
+            lPoint2 = p_stFace->a3_xIndex[1];
+            lPoint3 = p_stFace->a3_xIndex[2];
+            stTriangle.a3_xPoint[0][0] = d_stPoints[lPoint1].xX;
+            stTriangle.a3_xPoint[0][1] = d_stPoints[lPoint1].xY;
+            stTriangle.a3_xPoint[0][2] = d_stPoints[lPoint1].xZ;
+            stTriangle.a3_xPoint[1][0] = d_stPoints[lPoint2].xX;
+            stTriangle.a3_xPoint[1][1] = d_stPoints[lPoint2].xY;
+            stTriangle.a3_xPoint[1][2] = d_stPoints[lPoint2].xZ;
+            stTriangle.a3_xPoint[2][0] = d_stPoints[lPoint3].xX;
+            stTriangle.a3_xPoint[2][1] = d_stPoints[lPoint3].xY;
+            stTriangle.a3_xPoint[2][2] = d_stPoints[lPoint3].xZ;
+            if (hISI == NULL)
+            {
+                stTriangle.a3_xColor[0][0] = 1.0f;
+                stTriangle.a3_xColor[0][1] = 1.0f;
+                stTriangle.a3_xColor[0][2] = 1.0f;
+                stTriangle.a3_xColor[0][3] = 0.1f;
+                stTriangle.a3_xColor[1][0] = 1.0f;
+                stTriangle.a3_xColor[1][1] = 1.0f;
+                stTriangle.a3_xColor[1][2] = 1.0f;
+                stTriangle.a3_xColor[1][3] = 0.1f;
+                stTriangle.a3_xColor[2][0] = 1.0f;
+                stTriangle.a3_xColor[2][1] = 1.0f;
+                stTriangle.a3_xColor[2][2] = 1.0f;
+                stTriangle.a3_xColor[2][3] = 0.1f;
+            }
+            else
+            {
+                p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint1];
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
+                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint1];
+                GLI_M_vGetVertexColor(0);
+                p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint2];
+                xAlpha = 1.0f;
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
+                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint2];
+                GLI_M_vGetVertexColor(1);
+                p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint3];
+                xAlpha = 1.0f;
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
+                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint3];
+                GLI_M_vGetVertexColor(2);
+            }
+            stTriangle.a3_stUV[0].xX = d_stUV[p_stFaceUV->a3_xIndex[0]].xU + xTransU;
+            stTriangle.a3_stUV[0].xY = d_stUV[p_stFaceUV->a3_xIndex[0]].xV + xTransV;
+            stTriangle.a3_stUV[1].xX = d_stUV[p_stFaceUV->a3_xIndex[1]].xU + xTransU;
+            stTriangle.a3_stUV[1].xY = d_stUV[p_stFaceUV->a3_xIndex[1]].xV + xTransV;
+            stTriangle.a3_stUV[2].xX = d_stUV[p_stFaceUV->a3_xIndex[2]].xU + xTransU;
+            stTriangle.a3_stUV[2].xY = d_stUV[p_stFaceUV->a3_xIndex[2]].xV + xTransV;
+            ulNbLines += FUN_0049a650(&d_stLines[ulNbLines], C_HatchLines - 1 - ulNbLines, &stTriangle, xStepU, xStepV, xNoiseU, xNoiseV);
+            p_stFace++;
+            p_stFaceUV++;
+        }
+        FUN_0049a5f0(d_stLines, ulNbLines);
+        if (bStatic)
+        {
+            d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+            p_lNbLines[0] = ulNbLines;
+        }
+    }
+    DAT_00637dcc += ulNbLines;
+    if (xDistance <= 30.0f)
+        DAT_00637db0 = ulNbLines;
+    else
+        DAT_00637db0 = (unsigned long)((float)ulNbLines * (1.0f - (xDistance - 30.0f) * 0.025f));
+    DAT_00637da0 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
+    DAT_007e6418 = TRUE;
+    for (DAT_00637da4 = 0; DAT_00637da4 < DAT_00637da0; DAT_00637da4++)
+    {
+        if (DAT_005bfb14)
+        {
+            if (DAT_00637db8)
+            {
+                GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
+                if (DAT_00637db0 != 0 && DAT_00637db0 > DAT_00637da4)
+                    FUN_0048dbc0(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
+            }
+            else if (DAT_00637db0 != 0 && DAT_00637db0 > DAT_00637da4)
+                FUN_0048d760(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
+        }
+        else if (DAT_00637db8)
+        {
+            GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
+            if (DAT_00637db0 != 0 && DAT_00637db0 > DAT_00637da4)
+                FUN_0048d280(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
+        }
+        else if (DAT_00637db0 != 0 && DAT_00637db0 > DAT_00637da4)
+            FUN_0048ccd0(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
+    }
+    DAT_007e6418 = FALSE;
 }

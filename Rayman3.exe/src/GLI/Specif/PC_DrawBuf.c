@@ -8,6 +8,7 @@
 #include "GLI/Specif/mater_st.h"
 #include "GEO.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM.h"
 #include "MTH.h"
 
@@ -19,21 +20,6 @@ extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;
 extern unsigned char DAT_007d7c58;
-
-typedef struct GLI_tdstElementBuffers_ {
-    unsigned long ulUnknown00;
-    unsigned long ulUnknown04;
-    IDirect3DVertexBuffer8* p_stVertexBuffer;
-    void* p_vUnknown0C;
-    IDirect3DVertexBuffer8* a5_p_stUVBuffer[5];
-    unsigned long ulNbPoints;
-    unsigned long ulVertexSize;
-    unsigned long ulFVF;
-    IDirect3DIndexBuffer8* p_stIndexBuffer;
-    unsigned long ulFirstVertex;
-    unsigned long ulFirstPoint;
-    long lUnknown3C;
-} GLI_tdstElementBuffers;
 void FUN_00488260(ACP_tdxHandleOfObject hObject, long lFirstPoint, short xElement, long lNbPoints, long bShared);
 unsigned char FUN_00470670(void);
 void FUN_00470b30(HRESULT hr);

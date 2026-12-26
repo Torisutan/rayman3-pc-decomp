@@ -234,9 +234,9 @@ void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
         && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-        p_stElement->a6_ulUnknown34[5] = 6;
+        p_stElement->ulUnknown48 = 6;
     else
-        p_stElement->a6_ulUnknown34[5] = 0;
+        p_stElement->ulUnknown48 = 0;
 }
 
 void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
@@ -247,9 +247,9 @@ void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
             && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-            p_stElement->a6_ulUnknown34[5] = 7;
+            p_stElement->ulUnknown48 = 7;
         else
-            p_stElement->a6_ulUnknown34[5] = 0;
+            p_stElement->ulUnknown48 = 0;
     }
 }
 

@@ -4,6 +4,16 @@
 #include "GAM.h"
 #include "IPT.h"
 
+float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
+{
+    return _hWayPoint->m_xRadius;
+}
+
+void WPG_fn_vSetAllocMode(void)
+{
+    GAM_fn_vPushAllocMode(2);
+}
+
 float fn_xGetDistanceWaypointMin(void)
 {
     return g_DistanceWaypointMin;
@@ -14,9 +24,14 @@ float fn_xGetDistanceWaypointMax(void)
     return g_DistanceWaypointMax;
 }
 
-float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
+void WP_fnv_WayPoint_GetVertex(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _pstVector)
 {
-    return _hWayPoint->m_xRadius;
+    *_pstVector = _hWayPoint->m_stVertex;
+}
+
+void WP_fnv_WayPoint_SetVertex(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _pstNewVector)
+{
+    _hWayPoint->m_stVertex = *_pstNewVector;
 }
 
 void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, float _xNewRadius)
@@ -40,9 +55,4 @@ void WP_fnv_WayPoint_ComputeLocation(struct WP_tdstWayPoint_* _hWayPoint, struct
     }
     else
         *_p_stVertex = _hWayPoint->m_stVertex;
-}
-
-void WPG_fn_vSetAllocMode(void)
-{
-    GAM_fn_vPushAllocMode(2);
 }

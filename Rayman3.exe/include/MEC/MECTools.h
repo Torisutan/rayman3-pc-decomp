@@ -161,6 +161,13 @@ void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
 	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
 }
 
+static __inline void MEC_fn_vGetCollisionTranslation (struct DNM_stDynamics *p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
+{
+	if (hMatrix->eType == MAT_eTransform_Identity)
+		hMatrix->eType = MAT_eTransform_Translation;
+	MTH4D_fn_vCopy3DTo4DVector (&hMatrix->stTransformMatrix.stCol_3, DNM_M_pDynamicsGetCollisionTranslation(p_stDynamic));
+}
+
 static __inline void MEC_fn_vInvalidateObstacle (struct DNM_stMecObstacle *o)
 { DNM_M_xObstacleSetCollidedEntity(o, COL_C_xNoEntity); }
 

@@ -199,6 +199,16 @@ unsigned int usnd::CUnknownAdpcm0::FUN_00426040(void *pv_Data, unsigned int uiSi
     return uiNbRead;
 }
 
+unsigned int usnd::CUnknownAdpcm0::FUN_004260a0(void)
+{
+    return m_uiSize;
+}
+
+unsigned int usnd::CUnknownAdpcm0::FUN_004260b0(void)
+{
+    return m_uiPos;
+}
+
 unsigned int usnd::CUnknownAdpcm0::FUN_004260c0(unsigned int uiPos)
 {
     m_poFlow->fv_uiSetPos(m_uiStart + uiPos, CFlow::E_Begin);

@@ -24,6 +24,7 @@ short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev);
 extern int IPT_PC_g_bMouseEnabled;
 
 char *IPT_g_p_szValidKeyForChat = " ,.;:?/-+&!";
+struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[103];
 
 CDAPFN_DECLARE_GLOBAL(IPT_fn_vResetInputEntry);
 
@@ -504,6 +505,100 @@ void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue)
         _hElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey = _swValue;
     else if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
         _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction = _swValue;
+}
+
+unsigned char IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsigned char ucWhichTest)
+{
+    short                 swPadNumber;
+    unsigned char         ucReturn = IPT_C_FALSE;
+    unsigned long         i;
+    unsigned char         bFlag = IPT_C_FALSE;
+    struct stDevice *hPad;
+    struct stDevice *hKeyboard = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
+    struct IPT_tdstEntryElement_ *hExchangeEntry;
+    struct IPT_tdstKeyWordElement_ *hNextElement;
+
+    if (_hElement == NULL)
+        return IPT_C_FALSE;
+
+    hNextElement = &_hElement->d_stKeyWordElementArray[0];
+    if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboard), 1))
+        ucReturn = IPT_C_TRUE;
+    else if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
+    {
+        hNextElement++;
+        for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1 && !INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboard), IPT_g_hScriptKeyValue[i].swKeyValue); i++);
+        if (IPT_g_hScriptKeyValue[i].swKeyValue != -1 && IPT_fn_p_szGetNameOfKeyName(IPT_g_hScriptKeyValue[i].swKeyValue, 0) != NULL)
+        {
+            hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_E_KeyWord_KeyPressed, 0, IPT_g_hScriptKeyValue[i].swKeyValue);
+            if (ucWhichTest == IPT_C_Duplicate)
+                bFlag = IPT_C_TRUE;
+            else if (ucWhichTest == IPT_C_NoDuplicate)
+            {
+                if (hExchangeEntry == NULL || hExchangeEntry == _hElement)
+                    bFlag = IPT_C_TRUE;
+            }
+            else if (ucWhichTest == IPT_C_Exchange)
+            {
+                bFlag = IPT_C_TRUE;
+                if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
+                    hExchangeEntry->d_stKeyWordElementArray[1].u_ElementUnion.swKey = hNextElement->u_ElementUnion.swKey;
+            }
+            else if (ucWhichTest == 3)
+            {
+                bFlag = IPT_C_TRUE;
+                if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
+                    hExchangeEntry->d_stKeyWordElementArray[1].u_ElementUnion.swKey = 0xFF;
+            }
+            if (bFlag)
+            {
+                hNextElement->u_ElementUnion.swKey = IPT_g_hScriptKeyValue[i].swKeyValue;
+                ucReturn = IPT_C_TRUE;
+            }
+        }
+    }
+    else if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+    {
+        hNextElement++;
+        swPadNumber = hNextElement->u_ElementUnion.swPadNumber;
+        hPad = IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + swPadNumber].hDeviceHandle;
+        if (hPad)
+        {
+            hNextElement++;
+            for (i = IPT_E_PadFirstButton; i <= IPT_E_PadLastButton && !INO_PC_M_bJoystickButtonJustPressed(hPad, IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]); i++);
+            if (i <= IPT_E_PadLastButton)
+            {
+                hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_E_KeyWord_JoystickOrPadPressed, swPadNumber, IPT_g_hScriptPadValue[i].swKeyValue);
+                if (ucWhichTest == IPT_C_Duplicate)
+                    bFlag = IPT_C_TRUE;
+                else if (ucWhichTest == IPT_C_NoDuplicate)
+                {
+                    if (hExchangeEntry == NULL || hExchangeEntry == _hElement)
+                        bFlag = IPT_C_TRUE;
+                }
+                else if (ucWhichTest == IPT_C_Exchange)
+                {
+                    bFlag = IPT_C_TRUE;
+                    if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
+                        hExchangeEntry->d_stKeyWordElementArray[2].u_ElementUnion.swKey = hNextElement->u_ElementUnion.swKey;
+                }
+                else if (ucWhichTest == 3)
+                {
+                    bFlag = IPT_C_TRUE;
+                    if (hExchangeEntry != NULL && hExchangeEntry != _hElement)
+                        hExchangeEntry->d_stKeyWordElementArray[2].u_ElementUnion.swKey = 0xFF;
+                }
+                if (bFlag)
+                {
+                    hNextElement->u_ElementUnion.swKey = IPT_g_hScriptPadValue[i].swKeyValue;
+                    ucReturn = IPT_C_TRUE;
+                }
+            }
+        }
+        else
+            ucReturn = IPT_C_FALSE;
+    }
+    return ucReturn;
 }
 
 void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)

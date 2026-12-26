@@ -39,3 +39,8 @@ extern "C" void usnd_free(void *pvPtr)
 {
     HMU_fn_vSndFree(&pvPtr);
 }
+
+extern "C" void *FUN_0040e030(void *pvPtr, unsigned int uiSize)
+{
+    return FUN_0049b2a0(pvPtr, uiSize);
+}

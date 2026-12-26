@@ -55,7 +55,11 @@ struct GEO_tdstElementIndexedTriangles_ {
     unsigned char bVisibleInPortal;
     unsigned char ucUnknown31;
     short xUnknown32;
-    unsigned long a6_ulUnknown34[6];
+    unsigned long a2_ulUnknown34[2];
+    short xUnknown3C;
+    short xUnknown3E;
+    unsigned long a2_ulUnknown40[2];
+    unsigned long ulUnknown48;
     long lUnknown4C;
 };
 

@@ -454,6 +454,129 @@ struct tdstNodeInterpret_* fn_p_stGetDTFunction(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stGetNormalCollideVector(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    struct MTH3D_tdstVector_     stNormalVector;
+    struct DNM_stReport      *p_stDynamReport;
+    struct DNM_stObstacle    *p_stObstacle = NULL;
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    struct tdstGetSetParam_      stParam;
+    unsigned char        ucVarId;
+    struct AI_tdstMind_         *p_stMind;
+    MTH_tdxReal          xTmp;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    MTH3D_M_vNullVector(&stNormalVector);
+    p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
+    switch ( eFuncId )
+    {
+    case eFunc_GetNormalCollideVector2:
+        {
+            long lWhichObstacle;
+            M_EvalNextParameter(p_stValue);
+            lWhichObstacle = M_GetSetParam_lValue(p_stValue);
+            if (fn_bIsTransitionInProgress())
+                lWhichObstacle = -1;
+            switch ( lWhichObstacle )
+            {
+            default:
+                M_Full_GetSetParam_p_stVertex(p_stValue, &stNormalVector);
+                return p_stTree;
+                break;
+            case 0:
+                p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+                break;
+            case 1:
+                p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+                break;
+            case 2:
+                p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+                break;
+            case 3:
+                p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+                break;
+            case 4:
+                p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+                break;
+            case 5:
+                p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+                break;
+            }
+            M_Full_GetSetParam_p_stVertex(p_stValue, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+        }
+        return p_stTree;
+        break;
+    case eFunc_GetNormalCollideVector:
+    case eFunc_GetNormalSlopeVector:
+    case eFunc_GetNormalSlopeVectorAndAngle:
+        {
+            unsigned long ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+            if ( (ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile )
+            {
+                p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( (ulSurfState & C_WOT_ulGround) == C_WOT_ulGround )
+            {
+                p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( (ulSurfState & C_WOT_ulWall) == C_WOT_ulWall )
+            {
+                p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( (ulSurfState & C_WOT_ulWater) == C_WOT_ulWater )
+            {
+                p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( (ulSurfState & C_WOT_ulCeiling) == C_WOT_ulCeiling )
+            {
+                p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( ulSurfState == C_WOT_ulNoObstacle )
+            {
+                p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+                MTH3D_M_vAddVector(&stNormalVector, &stNormalVector, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+            }
+            if ( !MTH3D_M_bIsNullVector(&stNormalVector) )
+            {
+                MTH3D_M_vNormalizeVector(&stNormalVector, &stNormalVector);
+            }
+            if ( eFuncId == eFunc_GetNormalSlopeVector || eFuncId == eFunc_GetNormalSlopeVectorAndAngle )
+            {
+                struct MTH3D_tdstVector_ stVertical = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE };
+                if ( eFuncId == eFunc_GetNormalSlopeVector )
+                {
+                    M_EvalNextParameter(p_stValue);
+                }
+                M_vEvalNextVarId(p_stMind, ucVarId);
+                xTmp = MTH_M_xMul(MTH_M_xACos(MTH3D_M_xDotProductVector(&stVertical, &stNormalVector)), 57.29578f);
+                MTH3D_M_vCrossProductVector(&stVertical, &stNormalVector, &stVertical);
+                MTH3D_M_vCrossProductVector(&stNormalVector, &stVertical, &stNormalVector);
+                if ( !MTH3D_M_bIsNullVector(&stNormalVector) )
+                {
+                    MTH3D_M_vNormalizeVector(&stNormalVector, &stNormalVector);
+                }
+                M_Full_GetSetParam_Float(&stParam, xTmp);
+                fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+            }
+            M_Full_GetSetParam_p_stVertex(p_stValue, &stNormalVector);
+        }
+        return p_stTree;
+        break;
+    default:
+        break;
+    }
+    M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stCollideCommunicationFunc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;

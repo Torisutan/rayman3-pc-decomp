@@ -9,12 +9,14 @@
 
 #include "SPO.h"
 
-unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
+typedef unsigned char (*tdp_fn_ucGetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
 
 typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
 
 #define DSG_VAR_INFO_FIELD(mind, id, field, type) \
     (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))
+
+unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr, unsigned char ucIndex, enum tdeDsgVarTypeId_ eDsgVarTypeId, struct tdstGetSetParam_ *p_stGetSetParam);
 
 unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
@@ -250,6 +252,13 @@ unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
 {
     return (fn_ucGetDsgVarValue((void *)M_GetDsgVarAddr(p_stMind, ucId), ucIndex,
                                 M_GetDsgVarType(p_stMind, ucId), p_stGetSetParam));
+}
+
+unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr, unsigned char ucIndex, enum tdeDsgVarTypeId_ eDsgVarTypeId, struct tdstGetSetParam_ *p_stGetSetParam)
+{
+    tdp_fn_ucGetDsgVarFunctionPtr p_fn_ucGetDsgVar = fn_p_fn_pGetDsgVarGetFunctionPtr(eDsgVarTypeId);
+
+    return p_fn_ucGetDsgVar(pMyVarAddr, ucIndex, p_stGetSetParam);
 }
 
 unsigned char fn_ucSetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)

@@ -81,6 +81,24 @@ bool usnd::CActorProgramContext::fv_bAddRunningObj(CResObj &ro_Obj, CResObj &ro_
     return true;
 }
 
+unsigned int usnd::CActorProgramContext::fv_uiGetAllRunningObjs(CResObj **ppo_Objs, unsigned int ui_Max)
+{
+
+    m_oMutex.f_vEnter();
+    CResObjState *po_State = m_oObjStates.m_poNext;
+    unsigned int uiNb = 0;
+
+    while (po_State)
+    {
+        if (uiNb < ui_Max)
+            ppo_Objs[uiNb] = po_State->m_poResObj;
+        uiNb++;
+        po_State = po_State->m_poNext;
+    }
+    m_oMutex.f_vLeave();
+    return uiNb;
+}
+
 unsigned int usnd::CActorProgramContext::fv_uiGetRunningObjsWithUserData(const void *pv_UserData, int i_UserDataSize, CResObj **ppo_Objs, unsigned int ui_Max)
 {
     unsigned int uiNb;

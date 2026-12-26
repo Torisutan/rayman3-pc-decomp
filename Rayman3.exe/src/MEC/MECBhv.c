@@ -11,6 +11,8 @@
 #include "SCT.h"
 #include "POS.h"
 
+#define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
+
 static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o);
 
 #undef MTH_DOT3_TO
@@ -55,6 +57,309 @@ __inline float MEC_M_xSign(float _xValue)
     uSign.u &= 0x80000000;
     uSign.u |= 0x3F800000;
     return uSign.f;
+}
+
+void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, long lObstacle, struct DNM_stMecObstacle *a_stObstacle, MTH_tdxReal xDT )
+{
+	struct MAT_tdstTransformation_ *hCurrentMatrix, *hPreviousMatrix, *hAbsolutePreviousMatrix = NULL;
+	struct MTH3D_tdstVector_ stIncidentVector, stResultantVector;
+	struct MTH3D_tdstVector_ stNormalizeIncidentVector;
+	struct MTH3D_tdstVector_ stPosition;
+	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
+	struct MTH3D_tdstVector_ stBaseRebound, stBaseSlide;
+	struct MTH3D_tdstVector_ stVector;
+	struct MTH3D_tdstVector_ stExtremPosition;
+	struct MTH3D_tdstVector_ stMoveVector;
+	struct MTH3D_tdstVector_ stAdjustVector;
+	struct MTH3D_tdstVector_ stNormalVector;
+	struct MTH3D_tdstVector_ stMove;
+	struct MTH3D_tdstVector_* p_stNormal;
+	MTH_tdxReal xDotProd;
+	MTH_tdxReal xNorm;
+	MTH_tdxReal xRate;
+	MTH_tdxReal xOneMinusRate;
+	ACP_tdxBool bWallObstacle, bGroundObstacle;
+	ACP_tdxBool bOnlyEdge;
+	MTH_tdxReal xSlide, xRebound;
+	MTH_tdxReal xDotProdMax = MTH_C_MinusONE;
+	ACP_tdxBool bWaterBlock = FALSE;
+	struct MTH3D_tdstVector_ stVerticalVector;
+	struct DNM_stMecObstacle *p_stObstacle, *p_stTmpObstacle, *p_stGroundObstacle, *p_stMobileObstacle;
+	struct HIE_tdstSuperObject_ *hSupObjCol;
+	long lCounter;
+	long lObstacleCounter = 0;
+	long lGroundObstacle = 0;
+	long lWaterObstacle;
+	MTH3D_M_vNullVector (&stNormalizeIncidentVector);
+	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	if (DNM_M_bDynamicsIsComplexSize(p_stDynamic)) hAbsolutePreviousMatrix = DNM_M_p_stDynamicsGetAbsolutePreviousMatrix (p_stDynamic);
+	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
+	p_stObstacle = NULL;
+	p_stGroundObstacle = NULL;
+	p_stMobileObstacle = NULL;
+	MTH3D_M_vNullVector (&stNormalVector);
+	lWaterObstacle = 0;
+	g_lCallCounter++;
+	if (g_lCallCounter==1)
+	{
+		for (lCounter=0; lCounter<lObstacle && !p_stMobileObstacle; lCounter++)
+		{
+			p_stTmpObstacle = a_stObstacle+lCounter;
+			if ( MEC_fn_bIsObstacleValid(p_stTmpObstacle) && ((DNM_M_eObstacleGetType(p_stTmpObstacle)&DNM_ObsType_Mobile)==DNM_ObsType_Mobile) )
+			{
+				hSupObjCol = (struct HIE_tdstSuperObject_ *)DNM_M_p_stObstacleGetObject (p_stTmpObstacle);
+				if (HIE_fn_bIsSuperObjectValid(hSupObjCol) && !MEC_fn_bMainActor (hSupObjCol))
+				{
+					hSupObjCol = MEC_fn_hGetFatherActor (hSupObjCol);
+					if ((fn_ulStandardGameGetCustomBitsSO(hSupObjCol) & C_ulDNM_CAN_PUSH_RAYMAN_CUSTOM_BIT) == C_ulDNM_CAN_PUSH_RAYMAN_CUSTOM_BIT)
+						p_stMobileObstacle = p_stTmpObstacle;
+				}
+			}
+		}
+		if (p_stMobileObstacle)
+		{
+			p_stMobileObstacle = NULL;
+			if (MEC_fn_bCollision(&lObstacle,g_a_stObstacle,p_stDynamic,hSupObj,hPreviousMatrix,hPreviousMatrix,TRUE))
+			{
+				MEC_fn_vDeleteBaseBackFace ( lObstacle,g_a_stObstacle, p_stDynamic );
+				MEC_fn_vDeleteNullTranslationObstacle ( lObstacle, g_a_stObstacle );
+				for (lCounter=0; lCounter<lObstacle && !p_stMobileObstacle; lCounter++)
+				{
+					p_stTmpObstacle = g_a_stObstacle+lCounter;
+					if ( MEC_fn_bIsObstacleValid(p_stTmpObstacle) && ((DNM_M_eObstacleGetType(p_stTmpObstacle)&DNM_ObsType_Mobile)==DNM_ObsType_Mobile) )
+						p_stMobileObstacle = p_stTmpObstacle;
+				}
+				if (p_stMobileObstacle)
+				{
+					MTH3D_M_vSubVector ( &stMove, p_stCurrentPosition, p_stPreviousPosition );
+					MTH3D_M_vCopyVector ( &stVector, DNM_M_xObstacleGetTranslation(p_stMobileObstacle) );
+					MTH3D_M_vAddVector ( p_stCurrentPosition, p_stPreviousPosition, &stVector );
+					if (MEC_fn_bCollision(&lObstacle,g_a_stObstacle,p_stDynamic,hSupObj,hPreviousMatrix,hCurrentMatrix,TRUE))
+					{
+						MEC_fn_vDeleteBaseBackFace ( lObstacle,g_a_stObstacle, p_stDynamic );
+						MEC_fn_vDeleteNullTranslationObstacle ( lObstacle, g_a_stObstacle );
+						MEC_fn_vComputeAdjustVector (&stAdjustVector, p_stDynamic, lObstacle, g_a_stObstacle, lObstacle);
+						MTH3D_M_vAddVector ( p_stPreviousPosition, p_stCurrentPosition, &stAdjustVector );
+						MTH3D_M_vAddVector ( p_stCurrentPosition, p_stPreviousPosition, &stMove );
+					}
+					else
+						MTH3D_M_vSubVector ( p_stPreviousPosition, p_stCurrentPosition, &stMove );
+				}
+				MEC_fn_vBaseObstacleManagement ( p_stDynamic, hSupObj, xDT );
+				return;
+			}
+		}
+	}
+	if (DNM_M_bDynamicsIsCanFall(p_stDynamic))
+	{
+		for (lCounter=0; lCounter<lObstacle; lCounter++)
+		{
+			p_stTmpObstacle = a_stObstacle+lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				if (MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle) )
+					MEC_fn_vInvalidateObstacle (p_stTmpObstacle);
+			}
+		}
+	}
+	else
+	{
+		for (lCounter=0; lCounter<lObstacle && !p_stGroundObstacle; lCounter++)
+		{
+			p_stTmpObstacle = a_stObstacle+lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				if (!MEC_fn_bIsWater(p_stTmpObstacle) && MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle) )
+				{
+					p_stGroundObstacle = p_stTmpObstacle;
+					lGroundObstacle = lCounter;
+				}
+			}
+		}
+	}
+	if (p_stGroundObstacle && DNM_M_bDynamicsIsSwim(p_stDynamic))
+	{
+		if ( ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulWater ) != C_WOT_ulWater )
+		{
+			MEC_fn_vGroundObstacleManagement ( p_stDynamic, hSupObj, xDT );
+			DNM_M_ulReportSetSurfaceState (&g_stReport,DNM_M_ulReportGetSurfaceState(&g_stReport)&(~C_WOT_ulWater));
+			return;
+		}
+	}
+	bOnlyEdge = TRUE;
+	for (lCounter=0; lCounter<lObstacle && !p_stObstacle; lCounter++)
+	{
+		p_stTmpObstacle = a_stObstacle+lCounter;
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			p_stObstacle = p_stTmpObstacle;
+			lObstacleCounter = lCounter;
+		}
+	}
+	for (lCounter=0; lCounter<lObstacle; lCounter++)
+	{
+		p_stTmpObstacle = a_stObstacle+lCounter;
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			if ( MEC_fn_bIsWater(p_stTmpObstacle) && !lWaterObstacle )
+				lWaterObstacle = lCounter;
+			if (!MEC_fn_bIsEdge(p_stTmpObstacle))
+				bOnlyEdge = FALSE;
+		}
+	}
+	if (!p_stObstacle)
+		return;
+	if (p_stGroundObstacle && lGroundObstacle>lObstacleCounter)
+		lObstacleCounter=lGroundObstacle;
+	if (lWaterObstacle>lObstacleCounter)
+		lObstacleCounter = lWaterObstacle;
+	MEC_fn_vReportCollision (p_stDynamic,hSupObj,lObstacle,a_stObstacle,lObstacleCounter);
+	if (!bOnlyEdge||DNM_M_bDynamicsIsCanFall(p_stDynamic))
+		p_stNormal = DNM_M_p_stObstacleGetNorm (p_stObstacle);
+	else
+	{
+		p_stNormal = &stNormalVector;
+		for (lCounter=0; lCounter<lObstacle; lCounter++)
+		{
+			p_stTmpObstacle = a_stObstacle+lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+				MTH3D_M_vAddVector ( p_stNormal, p_stNormal, DNM_M_p_stObstacleGetNorm(p_stTmpObstacle) );
+		}
+		if (!MTH3D_M_bIsNullVector(p_stNormal))
+		{	MTH3D_M_vNormalizeVector ( p_stNormal, p_stNormal );	}
+		else
+			p_stNormal = DNM_M_p_stObstacleGetNorm(p_stObstacle);
+		if (MEC_fn_bGroundNormal(p_stDynamic,p_stNormal) && (!p_stGroundObstacle ||  (p_stGroundObstacle&&MEC_fn_bIsEdge(p_stGroundObstacle)) ) )
+		{
+			for (lCounter=0; lCounter<lObstacle; lCounter++)
+			{
+				p_stTmpObstacle = a_stObstacle+lCounter;
+				if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+				{
+					MTH3D_M_vSubVector (&stVector,DNM_M_p_stObstacleGetContact(p_stTmpObstacle),DNM_M_pObstacleGetZonePosition(p_stTmpObstacle));
+					MTH3D_M_vAddVector (&stVector, &stVector, DNM_M_pObstacleGetZoneMove(p_stTmpObstacle) );
+					if (!MEC_fn_bIsNullVector(&stVector)) MTH3D_M_vNormalizeVector (&stVector,&stVector);
+					xDotProd = MTH3D_M_xDotProductVector (&stVector,DNM_M_p_stObstacleGetNorm(p_stTmpObstacle));
+					if (MTH_M_bGreater(xDotProd,xDotProdMax))
+					{
+						xDotProdMax = xDotProd;
+						p_stNormal = DNM_M_p_stObstacleGetNorm(p_stTmpObstacle);
+					}
+				}
+			}
+		}
+	}
+	xSlide = MEC_fn_xGetSlide (p_stDynamic,p_stObstacle);
+	xRebound = MEC_fn_xGetRebound (p_stDynamic,p_stObstacle);
+	MTH3D_M_vNullVector (&stAdjustVector);
+	MTH3D_M_vSetVectorElements (&stVerticalVector, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+	xDotProd = MTH3D_M_xDotProductVector ( p_stNormal, &stVerticalVector );
+	bWallObstacle = MTH_M_bGreaterEqual (xDotProd,MEC_fn_xWallLimit(p_stDynamic)) && MTH_M_bLessEqual (xDotProd,MEC_fn_xGroundLimit(p_stDynamic));
+	bGroundObstacle = MTH_M_bGreaterEqual (xDotProd,MEC_fn_xGroundLimit(p_stDynamic));
+	MTH3D_M_vSubVector ( &stIncidentVector, p_stCurrentPosition, p_stPreviousPosition );
+	xNorm = MTH3D_M_xNormVector ( &stIncidentVector );
+	xDotProd = MTH3D_M_xDotProductVector ( &stIncidentVector, p_stNormal );
+	MTH3D_M_vMulScalarVector ( &stVector, MTH_M_xNeg(xDotProd), p_stNormal );
+	MTH3D_M_vAddVector ( &stBaseSlide, &stIncidentVector, &stVector);
+	MTH3D_M_vAddVector ( &stBaseRebound, &stBaseSlide, &stVector);
+	MTH3D_M_vMulScalarVector ( &stResultantVector, xSlide, &stBaseSlide );
+	MTH3D_M_vMulScalarVector ( &stVector, xRebound, &stBaseRebound );
+	MTH3D_M_vAddVector ( &stResultantVector, &stResultantVector, &stVector );
+	if (!MEC_fn_bIsNullVector(&stIncidentVector))
+		MTH3D_M_vMulScalarVector(&stNormalizeIncidentVector,MTH_M_xInv(xNorm),&stIncidentVector);
+	if (DNM_M_bDynamicsIsKeepWallSpeedZ(p_stDynamic) && !bGroundObstacle && bWallObstacle && !MTH_M_bEqual(MTH3D_M_xGetZofVector (&stResultantVector),MTH_C_ZERO))
+	{
+		MTH_tdxReal xZRate;
+		if (!MTH_M_bEqual(MTH3D_M_xGetZofVector (&stResultantVector),MTH_C_ZERO))
+		{
+			xZRate = MTH_M_xDiv ( MTH3D_M_xGetZofVector (&stIncidentVector), MTH3D_M_xGetZofVector (&stResultantVector) );
+			if (NoTest || MTH_M_bGreater(xZRate,MTH_C_MinusONE))
+			{
+				if ( MTH_M_bLessEqual(xZRate,MTH_C_ONE) )
+				{
+					MTH3D_M_vMulScalarVector ( &stResultantVector, xZRate, &stResultantVector );
+				}
+				else
+				{
+					struct MTH3D_tdstVector_ stU, stV, stN, stVector;
+					MTH_tdxReal xU, xV, xN;
+					MTH3D_M_vCopyVector ( &stN, p_stNormal );
+					MTH3D_M_vCrossProductVector ( &stU, &stVerticalVector, &stN );
+					MTH3D_M_vCrossProductVector ( &stV, &stN, &stU );
+					xU = MTH3D_M_xDotProductVector ( &stResultantVector, &stU );
+					xV = MTH3D_M_xDotProductVector ( &stResultantVector, &stV );
+					xN = MTH3D_M_xDotProductVector ( &stResultantVector, &stN );
+					xV = MTH_M_xDiv ( MTH3D_M_xGetZofVector (&stIncidentVector), MTH3D_M_xGetZofVector (&stV) );
+					MTH3D_M_vMulScalarVector ( &stResultantVector, xU, &stU );
+					MTH3D_M_vMulScalarVector ( &stVector, xV, &stV );
+					MTH3D_M_vAddVector ( &stResultantVector, &stResultantVector, &stVector );
+					MTH3D_M_vMulScalarVector ( &stVector, xN, &stN );
+					MTH3D_M_vAddVector ( &stResultantVector, &stResultantVector, &stVector );
+				}
+			}
+		}
+	}
+	xRate = DNM_M_xObstacleGetRate (p_stObstacle);
+	MEC_fn_vComputeAdjustVector (&stAdjustVector, p_stDynamic, lObstacle, a_stObstacle, lObstacleCounter);
+	if (DNM_M_bDynamicsIsHanging(p_stDynamic))
+		MTH3D_M_vSetZofVector (&stAdjustVector,MTH_C_ZERO);
+	if ( DNM_M_bDynamicsIsSwim(p_stDynamic) && MEC_fn_bIsEdge(p_stObstacle) && MEC_fn_bIsCollide(p_stObstacle)
+	  && MTH_M_bLess(MTH3D_M_xDotProductVector(p_stNormal,&stNormalizeIncidentVector),MTH_M_xConstFloatToReal(-0.42f)) )
+	{
+		MTH3D_M_vCopyVector (&stPosition, p_stPreviousPosition);
+	}
+	else
+	{
+		MTH3D_M_vAddVector (&stPosition, p_stCurrentPosition, &stAdjustVector);
+	}
+	if (DNM_M_bDynamicsIsSwim(p_stDynamic))
+	{
+		if (MTH_M_bGreater(MTH3D_M_xGetZofVector(&stPosition),MTH_M_xSub ( g_xZWater, MTH_M_xConstFloatToReal(1.2f) )))
+		{
+			MTH3D_M_vSetZofVector ( &stPosition, MTH3D_M_xGetZofVector(p_stPreviousPosition) );
+			bWaterBlock = TRUE;
+		}
+	}
+	if (MTH_M_bGreaterEqual (xRate, MTH_C_ZERO))
+		xOneMinusRate = MTH_M_xSub (MTH_C_ONE,xRate);
+	else
+			xOneMinusRate = MTH_C_ZERO;
+	MTH3D_M_vMulScalarVector (&stVector, xOneMinusRate,&stResultantVector);
+	if ( MTH_M_bGreater ( MTH3D_M_xNormVector(&stVector), DNM_M_xObstacleGetZoneRadius(p_stObstacle) ) )
+	{
+		MTH3D_M_vNormalizeVector ( &stVector, &stVector );
+		MTH3D_M_vMulScalarVector ( &stVector, DNM_M_xObstacleGetZoneRadius(p_stObstacle), &stVector );
+	}
+	if (bWaterBlock)
+	{
+		xDotProd = MTH3D_M_xNormVector (&stVector);
+		MTH3D_M_vSetZofVector ( &stVector, MTH_C_ZERO );
+		if (!MEC_fn_bIsNullVector(&stVector))
+		{
+			MTH3D_M_vNormalizeVector (&stVector,&stVector);
+			MTH3D_M_vMulScalarVector (&stVector,xDotProd,&stVector);
+		}
+	}
+	MTH3D_M_vAddVector (&stExtremPosition, &stPosition, &stVector);
+	MTH3D_M_vSubVector (&stMoveVector, &stExtremPosition, p_stPreviousPosition);
+	xDotProd = MTH3D_M_xDotProductVector (p_stNormal,&stMoveVector);
+	if ( ( ( ((MTH_M_bGreater(xDotProd,C_xDNM_MTH_EPSILON) && bGroundObstacle && MTH_M_bGreaterZero(xRebound)) || ( p_stGroundObstacle && !MEC_fn_bGroundObstacle(p_stDynamic,p_stObstacle) ) ) && !DNM_M_bDynamicsIsCanFall(p_stDynamic) ) ) )
+	{
+		POS_fn_vSetTranslationVector (hCurrentMatrix,&stPosition);
+	}
+	else
+	{
+		POS_fn_vSetTranslationVector (hCurrentMatrix,&stExtremPosition);
+	}
+	{
+		struct MTH3D_tdstVector_ stResult;
+		MTH3D_M_vSubVector (&stResult, p_stCurrentPosition, &stResultantVector);
+		POS_fn_vSetTranslationVector (hPreviousMatrix,&stResult);
+	}
+	if (DNM_M_bDynamicsIsComplexSize(p_stDynamic)) POS_fn_vSetTranslationVector ( hAbsolutePreviousMatrix, p_stPreviousPosition );
+	MEC_fn_vComputeSpeed (p_stDynamic,xDT);
 }
 
 void MEC_fn_vWallObstacleManagement
@@ -814,4 +1119,260 @@ void MEC_fn_vGroundGuess (struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 	MTH3D_M_vAddVector (&stTmpVector,p_stPreviousTranslation,&stMove);
 	POS_fn_vSetTranslationVector (hCurrentMatrix,&stTmpVector);
 	MEC_fn_vComputeSpeed (p_stDynamic,xDT);
+}
+
+void MEC_fn_vSwimObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT )
+{
+	long lObstacle;
+	struct MAT_tdstTransformation_ *hCurrentMatrix, *hInitialMatrix;
+	struct MAT_tdstTransformation_ stInitialMatrix;
+	struct MAT_tdstTransformation_ *hPreviousMatrix, *hAbsolutePreviousMatrix = NULL;
+	struct MTH3D_tdstVector_ stIncidentVector, stResultantVector;
+	struct MTH3D_tdstVector_ stNormalizeIncidentVector;
+	struct MTH3D_tdstVector_ stPosition;
+	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
+	struct MTH3D_tdstVector_ stBaseRebound, stBaseSlide;
+	struct MTH3D_tdstVector_ stVector;
+	struct MTH3D_tdstVector_ stExtremPosition;
+	struct MTH3D_tdstVector_ stAdjustVector;
+	struct MTH3D_tdstVector_ stNormalVector;
+	struct MTH3D_tdstVector_ stNormalObstacle;
+	struct MTH3D_tdstVector_ stNormalPart;
+	struct MTH3D_tdstVector_* p_stNormal;
+	MTH_tdxReal xDotProd;
+	MTH_tdxReal xNorm;
+	MTH_tdxReal xRealTmp;
+	MTH_tdxReal xRate;
+	MTH_tdxReal xZWater;
+	MTH_tdxReal xOneMinusRate;
+	ACP_tdxBool bOnlyEdge;
+	ACP_tdxBool bEdge = FALSE;
+	ACP_tdxBool bWaterSurface = FALSE;
+	MTH_tdxReal xSlide, xRebound;
+	ACP_tdxBool bWaterBlock = FALSE;
+	struct DNM_stMecObstacle *p_stObstacle, *p_stTmpObstacle, *p_stGroundObstacle;
+	long lCounter;
+	long lObstacleCounter = 0;
+	long lGroundObstacle = 0;
+	long lWaterObstacle;
+
+	MTH3D_M_vNullVector (&stNormalizeIncidentVector);
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+
+	if (fn_ucCollSetGetCollComputeFrequencySO(hSupObj)>1)
+	{
+		hInitialMatrix = &stInitialMatrix;
+		stInitialMatrix = *DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+		MEC_fn_vGetCollisionTranslation (p_stDynamic,&stInitialMatrix);
+	}
+	else hInitialMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+
+	if (MEC_fn_bCollision(&lObstacle,g_a_stObstacle,p_stDynamic,hSupObj,hInitialMatrix,hCurrentMatrix,(ACP_tdxBool)DNM_M_bDynamicsIsHanging(p_stDynamic)))
+	{
+		hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+		hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+		if (DNM_M_bDynamicsIsComplexSize(p_stDynamic)) hAbsolutePreviousMatrix = DNM_M_p_stDynamicsGetAbsolutePreviousMatrix (p_stDynamic);
+		p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+		p_stPreviousPosition = POS_fn_p_stGetTranslationVector ( hPreviousMatrix );
+
+		p_stObstacle = NULL;
+		p_stGroundObstacle = NULL;
+		MTH3D_M_vNullVector (&stNormalVector);
+		lWaterObstacle = 0;
+
+		for (lCounter=0; lCounter<lObstacle && !p_stGroundObstacle; lCounter++)
+		{
+			p_stTmpObstacle = g_a_stObstacle+lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				if (MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle))
+				{
+					p_stGroundObstacle = p_stTmpObstacle;
+					lGroundObstacle = lCounter;
+				}
+			}
+		}
+
+		if (p_stGroundObstacle)
+		{
+			if ( ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulWater ) != C_WOT_ulWater )
+			{
+				MEC_fn_vGroundObstacleManagement ( p_stDynamic, hSupObj, xDT );
+				DNM_M_ulReportSetSurfaceState (&g_stReport,DNM_M_ulReportGetSurfaceState(&g_stReport)&(~C_WOT_ulWater));
+				return;
+			}
+		}
+
+		bOnlyEdge = TRUE;
+		for (lCounter=0; lCounter<lObstacle && !p_stObstacle; lCounter++)
+		{
+			p_stTmpObstacle = g_a_stObstacle+lCounter;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				p_stObstacle = p_stTmpObstacle;
+				lObstacleCounter = lCounter;
+			}
+		}
+
+		for (lCounter=0; lCounter<lObstacle; lCounter++)
+		{
+			p_stTmpObstacle = g_a_stObstacle+lCounter;
+			if (MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle), C_xDNM_WATER_TYPE_GAME_MATERIAL))
+				bWaterSurface = TRUE;
+			if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+			{
+				if ( MEC_fn_bIsWater(p_stTmpObstacle) && !lWaterObstacle )
+					lWaterObstacle = lCounter;
+				if (!MEC_fn_bIsEdge(p_stTmpObstacle))
+					bOnlyEdge = FALSE;
+				else
+					bEdge = TRUE;
+			}
+		}
+
+		if (!p_stObstacle)
+			return;
+
+		if (p_stGroundObstacle && lGroundObstacle>lObstacleCounter)
+			lObstacleCounter = lGroundObstacle;
+		if (lWaterObstacle>lObstacleCounter)
+			lObstacleCounter = lWaterObstacle;
+
+		MEC_fn_vReportCollision (p_stDynamic,hSupObj,lObstacle,g_a_stObstacle,lObstacleCounter);
+
+		if (!bOnlyEdge)
+			p_stNormal = DNM_M_p_stObstacleGetNorm (p_stObstacle);
+		else
+		{
+			p_stNormal = &stNormalVector;
+			for (lCounter=0; lCounter<lObstacle; lCounter++)
+			{
+				p_stTmpObstacle = g_a_stObstacle+lCounter;
+				if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+					MTH3D_M_vAddVector ( p_stNormal, p_stNormal, DNM_M_p_stObstacleGetNorm(p_stTmpObstacle) );
+			}
+			if (!MTH3D_M_bIsNullVector(p_stNormal))
+			{	MTH3D_M_vNormalizeVector ( p_stNormal, p_stNormal );	}
+			else
+				p_stNormal = DNM_M_p_stObstacleGetNorm(p_stObstacle);
+		}
+
+		xSlide = MEC_fn_xGetSlide (p_stDynamic,p_stObstacle);
+		xRebound = MEC_fn_xGetRebound (p_stDynamic,p_stObstacle);
+		MTH3D_M_vNullVector (&stAdjustVector);
+
+		MTH3D_M_vSubVector ( &stIncidentVector, p_stCurrentPosition, p_stPreviousPosition );
+		xNorm = MTH3D_M_xNormVector ( &stIncidentVector );
+		xDotProd = MTH3D_M_xDotProductVector ( &stIncidentVector, p_stNormal );
+		MTH3D_M_vMulScalarVector ( &stVector, MTH_M_xNeg(xDotProd), p_stNormal );
+		MTH3D_M_vAddVector ( &stBaseSlide, &stIncidentVector, &stVector);
+		MTH3D_M_vAddVector ( &stBaseRebound, &stBaseSlide, &stVector);
+		MTH3D_M_vMulScalarVector ( &stResultantVector, xSlide, &stBaseSlide );
+		MTH3D_M_vMulScalarVector ( &stVector, xRebound, &stBaseRebound );
+		MTH3D_M_vAddVector ( &stResultantVector, &stResultantVector, &stVector );
+		if (!MEC_fn_bIsNullVector(&stIncidentVector))
+			MTH3D_M_vMulScalarVector(&stNormalizeIncidentVector,MTH_M_xInv(xNorm),&stIncidentVector);
+
+		if (bOnlyEdge)
+		{
+			xDotProd = MTH3D_M_xDotProductVector(p_stNormal,&stNormalizeIncidentVector);
+			if (MTH_M_bLess(xDotProd,MTH_M_xConstFloatToReal(-0.866f)))
+			{
+				POS_fn_vSetTranslationVector (hCurrentMatrix,p_stPreviousPosition);
+				MTH3D_M_vNullVector ( DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic) );
+				return;
+			}
+		}
+
+		xRate = DNM_M_xObstacleGetRate (p_stObstacle);
+		MEC_fn_vComputeAdjustVector (&stAdjustVector, p_stDynamic, lObstacle, g_a_stObstacle, lObstacleCounter);
+		MTH3D_M_vAddVector (&stPosition, p_stCurrentPosition, &stAdjustVector);
+
+		if (lZWaterValidity<10)
+		{
+			xZWater = MTH_M_xSub ( g_xZWater, MTH_M_xConstFloatToReal(1.2f) );
+			if (MTH_M_bGreater(MTH3D_M_xGetZofVector(&stPosition),xZWater))
+			{
+				bWaterBlock = TRUE;
+				if (!MEC_fn_bIsWater(p_stObstacle))
+				{
+					MTH3D_M_vSetVectorElements (&stVector, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+					xDotProd = MTH3D_M_xDotProductVector (DNM_M_p_stObstacleGetNorm(p_stObstacle),&stVector);
+					MTH3D_M_vMulScalarVector (&stNormalPart, xDotProd, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+					MTH3D_M_vSubVector (&stVector, &stVector, &stNormalPart);
+					xRealTmp = MTH3D_M_xNormVector (&stVector);
+					if (MTH_M_bDifferentZero(xRealTmp))
+					{
+						xRealTmp = MTH_M_xInv(xRealTmp);
+						xRealTmp = MTH_M_xMul ( MTH_M_xSqr(xRealTmp), MTH_M_xSub(xZWater,MTH3D_M_xGetZofVector(&stPosition)) );
+						MTH3D_M_vMulScalarVector (&stVector, xRealTmp, &stVector);
+					}
+					else
+						MTH3D_M_vSetVectorElements (&stVector, MTH_C_ZERO, MTH_C_ZERO, MTH_M_xSub(xZWater,MTH3D_M_xGetZofVector(&stPosition)));
+				}
+				else
+					MTH3D_M_vSetVectorElements (&stVector, MTH_C_ZERO, MTH_C_ZERO, MTH_M_xSub(xZWater,MTH3D_M_xGetZofVector(&stPosition)));
+				MTH3D_M_vAddVector (&stPosition, &stPosition, &stVector);
+			}
+		}
+
+		if (MTH_M_bGreaterEqual (xRate, MTH_C_ZERO))
+			xOneMinusRate = MTH_M_xSub (MTH_C_ONE,xRate);
+		else
+			xOneMinusRate = MTH_C_ZERO;
+		MTH3D_M_vMulScalarVector (&stVector, xOneMinusRate,&stResultantVector);
+
+		if (bWaterBlock || bWaterSurface)
+		{
+			xRealTmp = MTH3D_M_xNormVector (&stVector);
+			MTH3D_M_vSetZofVector ( &stVector, MTH_C_ZERO );
+			if (!MEC_fn_bIsNullVector(&stVector))
+			{
+				MTH3D_M_vNormalizeVector (&stVector,&stVector);
+				MTH3D_M_vMulScalarVector (&stVector,xRealTmp,&stVector);
+			}
+			MTH3D_M_vSetZofVector ( &stResultantVector, MTH_C_ZERO );
+		}
+		MTH3D_M_vAddVector (&stExtremPosition, &stPosition, &stVector);
+
+		MTH3D_M_vCopyVector (&stPosition, p_stPreviousPosition);
+		MTH3D_M_vCopyVector (p_stCurrentPosition, &stExtremPosition);
+		POS_fn_vSetTranslationVector (hCurrentMatrix,&stExtremPosition);
+		if (DNM_M_bDynamicsIsComplexSize(p_stDynamic)) POS_fn_vSetTranslationVector ( hAbsolutePreviousMatrix, p_stPreviousPosition );
+
+		MTH3D_M_vCopyVector (&stNormalObstacle, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+		if (!bEdge && MEC_fn_bCollision(&lObstacle,g_a_stObstacle,p_stDynamic,hSupObj,hPreviousMatrix,hCurrentMatrix,FALSE))
+		{
+			for (lCounter=0; lCounter<lObstacle; lCounter++)
+			{
+				p_stTmpObstacle = g_a_stObstacle+lCounter;
+				if (MEC_fn_bIsObstacleValid(p_stTmpObstacle) && !MEC_fn_bIsWater(p_stTmpObstacle))
+				{
+					MTH3D_M_vSubVector (&stVector, &stNormalObstacle, DNM_M_p_stObstacleGetNorm(p_stTmpObstacle));
+					if (!MEC_fn_bIsNullVector(&stVector))
+					{
+						POS_fn_vSetTranslationVector (hCurrentMatrix,&stPosition);
+						MTH3D_M_vCopyVector (p_stPreviousPosition, &stPosition);
+					}
+				}
+			}
+		}
+		MEC_fn_vComputeSpeed (p_stDynamic,xDT);
+		return;
+	}
+	else
+	{
+		DNM_M_vDynamicsSetStop (p_stDynamic,FALSE);
+		p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+		if (lZWaterValidity<10)
+		{
+			xZWater = MTH_M_xSub ( g_xZWater, MTH_M_xConstFloatToReal(1.2f) );
+			if (MTH_M_bGreater(MTH3D_M_xGetZofVector(p_stCurrentPosition),xZWater))
+			{
+				MTH3D_M_vSetVectorElements (&stVector, MTH_C_ZERO, MTH_C_ZERO, MTH_M_xSub(xZWater,MTH3D_M_xGetZofVector(p_stCurrentPosition)));
+				MAT_fn_vTranslate (hCurrentMatrix,&stVector);
+			}
+		}
+	}
 }

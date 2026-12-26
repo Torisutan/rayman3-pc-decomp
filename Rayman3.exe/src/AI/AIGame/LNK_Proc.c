@@ -1249,6 +1249,11 @@ struct tdstNodeInterpret_* LNK_fn_SetSendStatusPeriod(struct HIE_tdstSuperObject
     return p_stTree;
 }
 
+void FUN_004e94f0(struct LinkActorType_ * p_link)
+{
+    fn_Mechanics(p_link);
+}
+
 void fn_NetReceiveEvents(struct LinkActorType_* p_link)
 {
     int i;

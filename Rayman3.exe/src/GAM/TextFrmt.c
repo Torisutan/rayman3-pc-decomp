@@ -291,6 +291,137 @@ unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, s
     return (unsigned short)wCharIndex;
 }
 
+short TFMT_wPositionModulesAccordingToText(
+    struct stTfmtStatus_ *_p_stStatus, struct HIE_tdstSuperObject_ *_hSuperObjPerso,
+    char *_pszText, int _lStart, int _lEnd, MTH_tdxReal _xScreenWidth,
+    struct stTfmtLineResults_ *_d_stLineResults, short _wNbLines)
+{
+    short wNbCharsInCurrentLine, wCurrentChar = 0, wCurrentLine = 0;
+    struct tdstObjectsTablesList_ *hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hSuperObjPerso,3dData));
+    short wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
+
+    char *pszInitText = _pszText, *pszEndText = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
+
+    _pszText += _lStart;
+
+    TFMT_vInitFormatterStatus(_p_stStatus, _hSuperObjPerso, _xScreenWidth);
+
+    while ( (_pszText < pszEndText) && *_pszText )
+    {
+
+        wNbCharsInCurrentLine = TFMT_uwGetNbCharsFillingALine(_p_stStatus, _hSuperObjPerso, _pszText, &_xScreenWidth);
+
+        switch ( _p_stStatus->cJustificationMode )
+        {
+        case 'r':
+            _xScreenWidth = MTH_M_xSub(_p_stStatus->xScreenWidth, _xScreenWidth);
+            break;
+
+        case 'c':
+            _xScreenWidth = MTH_M_xDiv(MTH_M_xSub(_p_stStatus->xScreenWidth, _xScreenWidth), MTH_C_2);
+            break;
+
+        default:
+            _xScreenWidth = MTH_C_ZERO;
+        }
+
+        if ( _d_stLineResults && (_wNbLines >= 0) )
+            _d_stLineResults[wCurrentLine].wStartChar = (short) (_pszText - pszInitText);
+
+        while ( (wNbCharsInCurrentLine --) && (_pszText < pszEndText) )
+        {
+            unsigned char ucChar;
+            ACP_tdxBool bLineBreak;
+            short wSourceObject, wNbObjectsInSourceTable;
+
+            _pszText = TFMT_pszReadNextChar ( _p_stStatus , _hSuperObjPerso , _pszText , & ucChar , & bLineBreak ) ;
+
+            if ( ! _d_stLineResults )
+            {
+                if ( ucChar < ' ' )
+                {
+                    wSourceObject = -1 ;
+                }
+                else
+                {
+                    unsigned char ucTemp = fn_ucToTableElement ( ucChar ) ;
+                    wSourceObject = (short) ( ucTemp + OffsetObjectTable ) ;
+                }
+
+                wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(_p_stStatus->hSourceObjectTable);
+                if ( wSourceObject >= 0 && wSourceObject < wNbObjectsInSourceTable )
+                {
+                    struct MAT_tdstTransformation_ *hChannelLocalMatrix;
+                    struct HIE_tdstSuperObject_ *hChannelSuperObject;
+
+                    fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, wSourceObject);
+
+                    hChannelSuperObject = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(_hSuperObjPerso,3dData)), wCurrentChar);
+                    if ( hChannelSuperObject )
+                    {
+                        struct MTH3D_tdstVector_ stV1;
+
+                        hChannelLocalMatrix = HIE_fn_hGetSuperObjectMatrix(hChannelSuperObject);
+
+                        MTH3D_M_vSetVectorElements(
+                            &stV1,
+                            MTH_M_xAdd(_xScreenWidth, MTH_M_xAdd(_p_stStatus->xBaseCharX, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(_p_stStatus->xRandomPosRadius), _p_stStatus->xRandomPosRadius))),
+                            MTH_C_ZERO,
+                            MTH_M_xAdd(_p_stStatus->xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(_p_stStatus->xRandomPosRadius), _p_stStatus->xRandomPosRadius))
+                        );
+                        POS_fn_vSetTranslationVector(hChannelLocalMatrix, &stV1);
+
+                        if ( MTH_M_bDifferentWithEpsilon(_p_stStatus->xCharZoom, MTH_C_ONE, 0.0001f) )
+                        {
+                            MTH3D_M_vSetVectorElements(&stV1, _p_stStatus->xCharZoom, _p_stStatus->xCharZoom, _p_stStatus->xCharZoom);
+                            MAT_fn_vSetScale(hChannelLocalMatrix, &stV1);
+                        }
+                    }
+                }
+            }
+            wCurrentChar ++;
+        }
+
+        if ( _d_stLineResults && (_wNbLines >= 0) )
+        {
+            _d_stLineResults[wCurrentLine].wEndChar = (short) (_pszText - pszInitText);
+            _d_stLineResults[wCurrentLine].stLineOrigin.xX = _xScreenWidth;
+            _d_stLineResults[wCurrentLine].stLineOrigin.xY = MTH_C_ZERO;
+            _d_stLineResults[wCurrentLine].stLineOrigin.xZ =(_p_stStatus->xBaseCharZ)  ;
+        }
+
+        if ( _pszText < pszEndText )
+        {
+            if ( *_pszText == '/' )
+            {
+                ACP_tdxBool bLineBreak;
+                do
+                {
+                    unsigned char ucChar;
+
+                    _pszText = TFMT_pszReadNextChar(_p_stStatus, _hSuperObjPerso, _pszText, & ucChar, &bLineBreak);
+                } while ( !bLineBreak );
+            }
+            else
+            {
+                _p_stStatus->xBaseCharZ -= _p_stStatus->xLineHeight;
+                _p_stStatus->xBaseCharX = _p_stStatus->xBaseToAddX = MTH_C_ZERO;
+            }
+        }
+
+        _wNbLines --;
+        wCurrentLine ++;
+    }
+
+    while ( wCurrentChar < wNbObjectsInTargetTable )
+    {
+        fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, 0);
+        wCurrentChar ++;
+    }
+
+    return wCurrentLine;
+}
+
 long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
                                   ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine)
 {

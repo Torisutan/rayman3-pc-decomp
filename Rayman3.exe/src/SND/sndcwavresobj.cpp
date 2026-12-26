@@ -31,6 +31,113 @@ usnd::CWavResObj::~CWavResObj()
     }
 }
 
+void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
+{
+    CWavResData &ro_ResData = (CWavResData &)f_roGetResData();
+
+    switch (uiCmd)
+    {
+    case 0:
+        fv_vPlay();
+        break;
+    case 1:
+        if ((ro_ResData.m_ucUnknown3C & 4) && m_pvHandle)
+        {
+            m_poSample->fv_vUnknown18(m_pvHandle);
+            m_poSample->fv_vUnknownC(m_pvHandle);
+            m_pvHandle = NULL;
+        }
+        break;
+    case 2:
+        if (m_pvHandle)
+        {
+            if (!(ro_ResData.m_ucUnknown3C & 4))
+                m_poSample->fv_vUnknown18(m_pvHandle);
+            else
+                m_poSample->fv_vUnknown1C(m_pvHandle);
+        }
+        break;
+    case 3:
+        if (m_pvHandle)
+            m_poSample->fv_vUnknown20(m_pvHandle);
+        break;
+    case 4:
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
+        break;
+    case 6:
+    {
+        float fValue = *(float *)pv_Param;
+
+        FUN_0041c090(0, fValue);
+        break;
+    }
+    case 7:
+        *(float *)pv_Param = FUN_0041c0b0(0);
+        break;
+    case 8:
+        *(unsigned int *)pv_Param = FUN_0041c100();
+        break;
+    case 9:
+        FUN_0041c150(*(unsigned int *)pv_Param);
+        break;
+    case 10:
+        FUN_0041c090(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
+        break;
+    case 12:
+    {
+        float fValue = *(float *)pv_Param;
+
+        FUN_0041c0c0(0, fValue);
+        break;
+    }
+    case 13:
+        *(float *)pv_Param = FUN_0041c0f0(0);
+        break;
+    case 14:
+        *(unsigned int *)pv_Param = FUN_0041c1a0();
+        break;
+    case 15:
+        FUN_0041c1f0(*(unsigned int *)pv_Param);
+        break;
+    case 16:
+        FUN_0041c0c0(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
+        break;
+    case 18:
+    {
+        float fValue = *(float *)pv_Param;
+
+        m_o2DParams.m_fPan = fValue;
+        if (m_pvHandle && (ro_ResData.m_ucUnknown3C & 0x10))
+            m_poSample->fv_vUnknown38(fValue, m_pvHandle);
+        break;
+    }
+    case 19:
+        *(float *)pv_Param = m_o2DParams.m_fPan;
+        break;
+    case 20:
+    {
+        float fValue = *(float *)pv_Param;
+
+        m_o2DParams.m_fSpace = fValue;
+        if (m_pvHandle)
+            m_poSample->fv_vUnknown40(fValue, m_pvHandle);
+        break;
+    }
+    case 21:
+        *(float *)pv_Param = m_o2DParams.m_fSpace;
+        break;
+    case 22:
+        f_vSet2DParams(*(C2DParams *)pv_Param);
+        break;
+    case 31:
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
+        break;
+    case 30:
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(((ro_ResData.m_ucUnknown3C & 8) || (ro_ResData.m_ucUnknown3C & 0x10)) ? 1 : 0);
+        break;
+    }
+}
+
 void usnd::CWavResObj::fv_vPlay(void)
 {
     if (m_pvHandle)
@@ -78,6 +185,11 @@ void usnd::CWavResObj::FUN_0041c090(unsigned int uiSlot, float f_Volume)
     f_vUpdateVolume();
 }
 
+float usnd::CWavResObj::FUN_0041c0b0(unsigned int uiSlot)
+{
+    return m_a3_fVolume[uiSlot];
+}
+
 void usnd::CWavResObj::FUN_0041c0c0(unsigned int uiSlot, float f_Pitch)
 {
     if ((((CWavResData &)f_roGetResData()).m_ucUnknown3C & 0x20) || uiSlot != 1)
@@ -85,6 +197,11 @@ void usnd::CWavResObj::FUN_0041c0c0(unsigned int uiSlot, float f_Pitch)
         m_a3_fPitch[uiSlot] = f_Pitch;
         f_vUpdatePitch();
     }
+}
+
+float usnd::CWavResObj::FUN_0041c0f0(unsigned int uiSlot)
+{
+    return m_a3_fPitch[uiSlot];
 }
 
 unsigned int usnd::CWavResObj::FUN_0041c100(void)

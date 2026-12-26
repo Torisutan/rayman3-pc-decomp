@@ -12,6 +12,8 @@ void WPG_fn_vClearAllocMode(void);
 int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability);
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
+int WPG_fn_lNumberOfWaypointOfGraph(struct WP_tdstGraph_* hGraph);
+struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph, int iIndex, int* _plTypeOfWP);
 struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP);
 void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
@@ -243,6 +245,31 @@ void WPG_fn_vReinitAllGraphs(void)
         WPG_fn_vReinitGraph(p_stGraphListNode->GraphChainedListNodeInfo);
         p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
     }
+}
+
+float WPG_xGetCloserWPDistInGraph(struct WP_tdstGraph_* _hGraph, struct MTH3D_tdstVector_* _p_stPos)
+{
+    struct MTH3D_tdstVector_ stWpPos;
+    float xDist, xDistMin;
+    long lNbWp, lIndex, lType;
+    struct WP_tdstWayPoint_* hWP;
+
+    lNbWp = WPG_fn_lNumberOfWaypointOfGraph(_hGraph);
+    hWP = WPG_fn_hGetWaypointOfGraph(_hGraph, 0, &lType);
+    WP_fnv_WayPoint_ComputeLocation(hWP, &stWpPos);
+    MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
+    xDistMin = MTH3D_M_xNormVector(&stWpPos);
+
+    for (lIndex = 1; lIndex < lNbWp; lIndex++)
+    {
+        hWP = WPG_fn_hGetWaypointOfGraph(_hGraph, lIndex, &lType);
+        WP_fnv_WayPoint_ComputeLocation(hWP, &stWpPos);
+        MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
+        xDist = MTH3D_M_xNormVector(&stWpPos);
+        if (xDist < xDistMin)
+            xDistMin = xDist;
+    }
+    return xDistMin;
 }
 
 struct WP_tdstGraph_* WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos)

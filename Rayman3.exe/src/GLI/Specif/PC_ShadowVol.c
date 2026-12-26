@@ -29,10 +29,10 @@ typedef struct GLI_tdstShadowVolume_ {
     void *p_vElement;
     struct MTH4D_tdstMatrix_ *p_stMatrix;
     struct GEO_tdstGeometricObject_ *p_stObj;
-    unsigned long ulUnknown10;
-    unsigned long ulUnknown14;
-    unsigned long ulUnknown18;
-    unsigned long ulUnknown1C;
+    unsigned long ulNbPoints;
+    unsigned long ulNbFaces;
+    struct MTH3D_tdstVector_ *d_stPoints;
+    struct GEO_tdstTripledIndex_ *d_stFaces;
     struct MAT_tdstTransformation_ *p_stTransformation;
 } GLI_tdstShadowVolume;
 
@@ -49,6 +49,8 @@ float                    DAT_005bfb0c = 10.0f;
 #define C_ShadowVolumes 100
 #define C_ShadowFaces   15000
 GLI_tdstShadowVolume     DAT_007e6460[C_ShadowVolumes];
+struct MTH3D_tdstVector_ DAT_005f5eb0[C_ShadowFaces];
+struct GEO_tdstTripledIndex_ DAT_00621dd0[C_ShadowFaces];
 extern unsigned char     DAT_007e758d;
 long                     DAT_00637d60;
 struct MTH3D_tdstVector_ DAT_00637d64;
@@ -58,10 +60,8 @@ struct MTH3D_tdstVector_ DAT_00637d80;
 void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
 extern struct MAT_tdstTransformation_ *g_p_stCurrentMatrix;
 unsigned char FUN_00492730(void);
-void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown);
-void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown);
 void FUN_0048c770(void);
-void FUN_00495940(void *p_vUnknown08, unsigned long ulUnknown18, unsigned long ulUnknown10, unsigned long ulUnknown1C, unsigned long ulUnknown14);
+void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
 void FUN_004943a0(void *p_vUnknown04);
 void FUN_00492720(unsigned char bValue);
 void FUN_00496bf0(void);
@@ -112,8 +112,8 @@ void FUN_0048b6c0(unsigned char bFirstPass)
     }
     for (i = 0; i < DAT_005f5ea0; i++)
     {
-        if (DAT_007e6460[i].ulUnknown10 != 0)
-            FUN_00495940(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].ulUnknown18, DAT_007e6460[i].ulUnknown10, DAT_007e6460[i].ulUnknown1C, DAT_007e6460[i].ulUnknown14);
+        if (DAT_007e6460[i].ulNbPoints != 0)
+            FUN_00495940(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].d_stPoints, DAT_007e6460[i].ulNbPoints, DAT_007e6460[i].d_stFaces, DAT_007e6460[i].ulNbFaces);
         if (DAT_007e6460[i].p_vElement != NULL)
             FUN_004943a0(DAT_007e6460[i].p_vElement);
     }
@@ -136,14 +136,379 @@ void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_ *p_st
     DAT_00637d94 = ucCloseState;
 }
 
-unsigned char FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
+long FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
 {
     struct MTH3D_tdstVector_ stNormal, stVector1, stVector2;
 
     MTH3D_M_vSubVector(&stVector1, p_stPoint2, p_stPoint1);
     MTH3D_M_vSubVector(&stVector2, p_stPoint3, p_stPoint2);
     MTH3D_M_vCrossProductVectorWithoutBuffer(&stNormal, &stVector1, &stVector2);
-    return (unsigned char)((MTH3D_M_xDotProductVector(&stNormal, p_stDirection) <= 0.0f) ? TRUE : FALSE);
+    return (MTH3D_M_xDotProductVector(&stNormal, p_stDirection) <= 0.0f) ? TRUE : FALSE;
+}
+
+void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown)
+{
+    GLI_tdstShadowVolume *p_stVolume;
+    struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
+    struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceEdges, *p_stNewFace;
+    unsigned char *d_ucEdges;
+    unsigned char bLit;
+    short *p_xLitFace, *d_xNewPoints;
+    short xNbLitFaces, xNbNewPoints, xFace;
+    short xPoint1, xPoint2, xPoint3;
+    short xEdge1, xEdge2, xEdge3;
+
+    if (DAT_0063be50 && DAT_005f5ea0 < C_ShadowVolumes)
+    {
+        p_stVolume = &DAT_007e6460[DAT_005f5ea0];
+        DAT_005f5ea0++;
+        p_stVolume->d_stPoints = &DAT_005f5eb0[DAT_005f5ea8];
+        p_stVolume->d_stFaces = &DAT_00621dd0[DAT_005f5ea4];
+        d_ucEdges = (unsigned char *)GLI_BIG_GLOBALS->GLI_aDEF_stEnvUV;
+        p_stVolume->p_stObj = GLI_BIG_GLOBALS->p_stObj;
+        p_stVolume->ulNbFaces = 0;
+        p_stVolume->ulNbPoints = 0;
+        p_stVolume->p_vElement = NULL;
+        p_stVolume->p_stMatrix = &GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix;
+        memset(d_ucEdges, 0, GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI * sizeof(short));
+        xNbLitFaces = 0;
+        p_xLitFace = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS;
+        d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
+        d_xNewPoints = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID;
+        p_stFace = p_stElement->d_stListOfFacesTripled;
+        p_stFaceEdges = p_stElement->d_stListOfFacesEdges;
+        memset(d_xNewPoints, 0xFF, GLI_BIG_GLOBALS->p_stObj->xNbPoints * sizeof(short));
+        xNbNewPoints = 0;
+        for (xFace = 0; xFace < p_stElement->xNbFaces; xFace++, p_stFace++, p_stFaceEdges++)
+        {
+            xPoint1 = p_stFace->a3_xIndex[0];
+            xPoint2 = p_stFace->a3_xIndex[1];
+            xPoint3 = p_stFace->a3_xIndex[2];
+            bLit = (unsigned char)FUN_0048b7e0(&d_stPoints[xPoint1], &d_stPoints[xPoint2], &d_stPoints[xPoint3], &DAT_00637d64);
+            if (bLit)
+            {
+                d_ucEdges[p_stFaceEdges->a3_xIndex[0]]++;
+                d_ucEdges[p_stFaceEdges->a3_xIndex[1]]++;
+                d_ucEdges[p_stFaceEdges->a3_xIndex[2]]++;
+                *p_xLitFace++ = xFace;
+                xNbLitFaces++;
+                if (d_xNewPoints[xPoint1] == -1)
+                {
+                    d_xNewPoints[xPoint1] = (short)(xNbNewPoints * 2);
+                    xNbNewPoints++;
+                    p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint1];
+                    p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint1]];
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    p_stNewPoint++;
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                }
+                if (d_xNewPoints[xPoint2] == -1)
+                {
+                    d_xNewPoints[xPoint2] = (short)(xNbNewPoints * 2);
+                    xNbNewPoints++;
+                    p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint2];
+                    p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint2]];
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    p_stNewPoint++;
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                }
+                if (d_xNewPoints[xPoint3] == -1)
+                {
+                    d_xNewPoints[xPoint3] = (short)(xNbNewPoints * 2);
+                    xNbNewPoints++;
+                    p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint3];
+                    p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint3]];
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    p_stNewPoint++;
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                }
+            }
+        }
+        p_xLitFace = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS;
+        p_stNewFace = p_stVolume->d_stFaces;
+        for (xFace = 0; xFace < xNbLitFaces; xFace++)
+        {
+            p_stFace = &p_stElement->d_stListOfFacesTripled[*p_xLitFace];
+            p_stFaceEdges = &p_stElement->d_stListOfFacesEdges[*p_xLitFace];
+            xEdge1 = p_stFaceEdges->a3_xIndex[0];
+            xEdge2 = p_stFaceEdges->a3_xIndex[1];
+            xEdge3 = p_stFaceEdges->a3_xIndex[2];
+            xPoint1 = d_xNewPoints[p_stFace->a3_xIndex[0]];
+            xPoint2 = d_xNewPoints[p_stFace->a3_xIndex[1]];
+            xPoint3 = d_xNewPoints[p_stFace->a3_xIndex[2]];
+            p_stNewFace->a3_xIndex[0] = xPoint1;
+            p_stNewFace->a3_xIndex[1] = xPoint2;
+            p_stNewFace->a3_xIndex[2] = xPoint3;
+            p_stNewFace++;
+            if (DAT_00637d94)
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
+                p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint2 + 1;
+                p_stNewFace++;
+            }
+            if (d_ucEdges[xEdge1] & 1)
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint1;
+                p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint2 + 1;
+                p_stNewFace++;
+                p_stNewFace->a3_xIndex[0] = xPoint1;
+                p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint2;
+                p_stNewFace++;
+                d_ucEdges[xEdge1]++;
+                DAT_005f5ea4 += 2;
+                p_stVolume->ulNbFaces += 2;
+            }
+            if (d_ucEdges[xEdge2] & 1)
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint2;
+                p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint3 + 1;
+                p_stNewFace++;
+                p_stNewFace->a3_xIndex[0] = xPoint2;
+                p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint3;
+                p_stNewFace++;
+                d_ucEdges[xEdge2]++;
+                DAT_005f5ea4 += 2;
+                p_stVolume->ulNbFaces += 2;
+            }
+            if (d_ucEdges[xEdge3] & 1)
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint3;
+                p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint1 + 1;
+                p_stNewFace++;
+                p_stNewFace->a3_xIndex[0] = xPoint3;
+                p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                p_stNewFace->a3_xIndex[2] = xPoint1;
+                p_stNewFace++;
+                d_ucEdges[xEdge3]++;
+                DAT_005f5ea4 += 2;
+                p_stVolume->ulNbFaces += 2;
+            }
+            p_xLitFace++;
+        }
+        DAT_005f5ea4 += xNbLitFaces;
+        p_stVolume->ulNbFaces += xNbLitFaces;
+        if (DAT_00637d94)
+        {
+            DAT_005f5ea4 += xNbLitFaces;
+            p_stVolume->ulNbFaces += xNbLitFaces;
+        }
+        p_stVolume->ulNbPoints += xNbNewPoints * 2;
+        DAT_005f5ea8 += xNbNewPoints * 2;
+    }
+}
+
+void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown)
+{
+    GLI_tdstShadowVolume *p_stVolume;
+    struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
+    struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceEdges, *p_stNewFace;
+    unsigned char *d_ucEdges;
+    short *p_xLitFace, *d_xNewPoints;
+    short xNbLitFaces, xNbNewPoints, xFace;
+    short xPoint1, xPoint2, xPoint3;
+    short xEdge1, xEdge2, xEdge3;
+
+    if (DAT_0063be50 && DAT_005f5ea0 < C_ShadowVolumes)
+    {
+        p_stVolume = &DAT_007e6460[DAT_005f5ea0];
+        DAT_005f5ea0++;
+        p_stVolume->d_stPoints = &DAT_005f5eb0[DAT_005f5ea8];
+        p_stVolume->d_stFaces = &DAT_00621dd0[DAT_005f5ea4];
+        p_stVolume->p_stObj = GLI_BIG_GLOBALS->p_stObj;
+        p_stVolume->ulNbFaces = 0;
+        p_stVolume->ulNbPoints = 0;
+        p_stVolume->p_vElement = NULL;
+        p_stVolume->p_stMatrix = &GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix;
+        d_ucEdges = (unsigned char *)GLI_BIG_GLOBALS->GLI_aDEF_stEnvUV;
+        memset(d_ucEdges, 0, GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI * sizeof(short));
+        p_xLitFace = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS;
+        xNbLitFaces = 0;
+        d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
+        p_stFace = p_stElement->d_stListOfFacesTripled;
+        p_stFaceEdges = p_stElement->d_stListOfFacesEdges;
+        d_xNewPoints = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID;
+        memset(d_xNewPoints, 0xFF, GLI_BIG_GLOBALS->p_stObj->xNbPoints * sizeof(short));
+        xNbNewPoints = 0;
+        for (xFace = 0; xFace < p_stElement->xNbFaces; xFace++, p_stFace++, p_stFaceEdges++)
+        {
+            xPoint1 = p_stFace->a3_xIndex[0];
+            xPoint2 = p_stFace->a3_xIndex[1];
+            xPoint3 = p_stFace->a3_xIndex[2];
+            p_stPoint = &d_stPoints[xPoint1];
+            d_ucEdges[p_stFaceEdges->a3_xIndex[0]]++;
+            d_ucEdges[p_stFaceEdges->a3_xIndex[1]]++;
+            d_ucEdges[p_stFaceEdges->a3_xIndex[2]]++;
+            p_xLitFace[0] = xFace;
+            p_xLitFace[1] = FUN_0048b7e0(p_stPoint, &d_stPoints[xPoint2], &d_stPoints[xPoint3], &DAT_00637d64);
+            p_xLitFace += 2;
+            xNbLitFaces++;
+            if (d_xNewPoints[xPoint1] == -1)
+            {
+                d_xNewPoints[xPoint1] = (short)(xNbNewPoints * 2);
+                xNbNewPoints++;
+                p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint1];
+                p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint1]];
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                p_stNewPoint++;
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+            }
+            if (d_xNewPoints[xPoint2] == -1)
+            {
+                d_xNewPoints[xPoint2] = (short)(xNbNewPoints * 2);
+                xNbNewPoints++;
+                p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint2];
+                p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint2]];
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                p_stNewPoint++;
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+            }
+            if (d_xNewPoints[xPoint3] == -1)
+            {
+                d_xNewPoints[xPoint3] = (short)(xNbNewPoints * 2);
+                xNbNewPoints++;
+                p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint3];
+                p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint3]];
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                p_stNewPoint++;
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+            }
+        }
+        p_xLitFace = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS;
+        p_stNewFace = p_stVolume->d_stFaces;
+        for (xFace = 0; xFace < xNbLitFaces; xFace++)
+        {
+            p_stFace = &p_stElement->d_stListOfFacesTripled[*p_xLitFace];
+            p_stFaceEdges = &p_stElement->d_stListOfFacesEdges[*p_xLitFace];
+            xEdge1 = p_stFaceEdges->a3_xIndex[0];
+            xEdge2 = p_stFaceEdges->a3_xIndex[1];
+            xEdge3 = p_stFaceEdges->a3_xIndex[2];
+            xPoint1 = d_xNewPoints[p_stFace->a3_xIndex[0]];
+            xPoint2 = d_xNewPoints[p_stFace->a3_xIndex[1]];
+            xPoint3 = d_xNewPoints[p_stFace->a3_xIndex[2]];
+            if (p_xLitFace[1])
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint1;
+                p_stNewFace->a3_xIndex[1] = xPoint2;
+                p_stNewFace->a3_xIndex[2] = xPoint3;
+                p_stNewFace++;
+                if (DAT_00637d94)
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint2 + 1;
+                    p_stNewFace++;
+                }
+                if (d_ucEdges[xEdge1])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint1;
+                    p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint2 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint1;
+                    p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint2;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+                if (d_ucEdges[xEdge2])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint2;
+                    p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint3 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint2;
+                    p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint3;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+                if (d_ucEdges[xEdge3])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint3;
+                    p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint1 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint3;
+                    p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint1;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+            }
+            else
+            {
+                p_stNewFace->a3_xIndex[0] = xPoint1;
+                p_stNewFace->a3_xIndex[1] = xPoint3;
+                p_stNewFace->a3_xIndex[2] = xPoint2;
+                p_stNewFace++;
+                if (DAT_00637d94)
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint3 + 1;
+                    p_stNewFace++;
+                }
+                if (d_ucEdges[xEdge1])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint2;
+                    p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint1 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint2;
+                    p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint1;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+                if (d_ucEdges[xEdge2])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint3;
+                    p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint2 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint3;
+                    p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint2;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+                if (d_ucEdges[xEdge3])
+                {
+                    p_stNewFace->a3_xIndex[0] = xPoint1;
+                    p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint3 + 1;
+                    p_stNewFace++;
+                    p_stNewFace->a3_xIndex[0] = xPoint1;
+                    p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
+                    p_stNewFace->a3_xIndex[2] = xPoint3;
+                    p_stNewFace++;
+                    DAT_005f5ea4 += 2;
+                    p_stVolume->ulNbFaces += 2;
+                }
+            }
+            p_xLitFace += 2;
+        }
+        DAT_005f5ea4 += xNbLitFaces;
+        p_stVolume->ulNbFaces += xNbLitFaces;
+        if (DAT_00637d94)
+        {
+            DAT_005f5ea4 += xNbLitFaces;
+            p_stVolume->ulNbFaces += xNbLitFaces;
+        }
+        p_stVolume->ulNbPoints += xNbNewPoints * 2;
+        DAT_005f5ea8 += xNbNewPoints * 2;
+    }
 }
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge)

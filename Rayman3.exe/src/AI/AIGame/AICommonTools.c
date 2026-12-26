@@ -175,6 +175,22 @@ float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_
     return xAngle;
 }
 
+void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, float xAngle, struct MTH3D_tdstVector_* vector2)
+{
+    struct MTH3D_tdstVector_ vTemp;
+    struct MTH4D_tdstMatrix_ stMatrix;
+
+    MTH3D_M_vCopyVector(&vTemp, vector2);
+    if (!MTH_M_bEqualZero(xAngle))
+    {
+        xAngle = MTH_M_xMul(xAngle, MTH_M_xNeg(MTH_C_Inv2));
+        MTH3D_M_vMulScalarVector(&vTemp, MTH_M_xSin(xAngle), &vTemp);
+        MAT_fn_vQuatToMatrix(&stMatrix, vTemp.xX, vTemp.xY, vTemp.xZ, MTH_M_xCos(xAngle));
+        MTH4D_M_vMulMatrixVector(&vTemp, &stMatrix, vector1);
+        MTH3D_M_vCopyVector(vector1, &vTemp);
+    }
+}
+
 void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);

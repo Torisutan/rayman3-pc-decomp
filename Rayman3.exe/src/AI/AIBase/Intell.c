@@ -8,6 +8,9 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "SPO.h"
 
+typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stConditionFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, long *);
+typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stOperatorFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
+
 #define M_ActionTableCurrentEntry(p_stInt)    (M_ActionTable(p_stInt)->ucCurrentEntry)
 
 typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
@@ -369,12 +372,33 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalKeyWord(
     return p_fn_p_stKeyWordFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
+struct tdstNodeInterpret_* fn_p_stEvalCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    long lValue = (long)FALSE;
+    enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree++);
+    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunctionPtr = fn_p_fn_pGetConditionFunctionPtr(eCondId);
+
+    p_stTree = p_fn_p_stConditionFunctionPtr(p_SuperObjPerso, p_stTree, &lValue);
+
+    M_Full_GetSetParam_Integer(p_stValue, ((lValue != FALSE) ? TRUE : FALSE));
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_* (*p_fn_p_stFunctionFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
 
     p_fn_p_stFunctionFunctionPtr = fn_p_fn_pGetFunctionFunctionPtr(p_stTree->uDummy.uId.eFuncId);
     return p_fn_p_stFunctionFunctionPtr(p_SuperObjPerso, p_stTree + 1, p_stValue);
+}
+
+struct tdstNodeInterpret_* fn_p_stEvalOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    enum tdeOperatorId_ eOperatorId = M_eOperatorIdInterpret(p_stTree++);
+    tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunctionPtr =
+        fn_p_fn_pGetOperatorFunctionPtr(eOperatorId);
+
+    return p_fn_p_stOperatorFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
 }
 
 void fn_vSetProcedureActionReturn(unsigned char ucActionReturn)
