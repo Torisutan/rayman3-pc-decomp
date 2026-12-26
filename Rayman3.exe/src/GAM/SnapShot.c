@@ -1,4 +1,5 @@
 #include <windows.h>
+#include <io.h>
 #include <stdio.h>
 #include <string.h>
 #include "GAM.h"
@@ -11,11 +12,15 @@
 
 long DAT_005bf0d0 = -1;
 long DAT_005bf0d4 = -1;
+char DAT_005bf0d8[] = C_SnapShotPath "*.Bmp";
 unsigned long DAT_005e6a04;
+
+extern int DAT_007a77d8;
+extern char DAT_005bf694[];
 
 unsigned char FIL_fn_bIsFileExist(char *p_szFileName);
 void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
-void FUN_004914b0(short hDevice, short hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBitMap);
+BOOL FUN_004914b0(short hDevice, short hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBitMap);
 void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
@@ -90,6 +95,44 @@ int FUN_00464c40(char *p_szLevelName, char *p_szSnapShotName)
         return 1;
     }
     return 0;
+}
+
+long FUN_00464ce0(void)
+{
+    struct _finddata_t stFindData;
+    struct tdstUnknownFileEntry_ *p_stEntry;
+    long hFind;
+    long i;
+
+    i = -1;
+    DAT_007a77d8 = 1;
+    DAT_005bf0d4 = -1;
+    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "Snap%04d."), DAT_005bf694);
+    hFind = _findfirst(DAT_005bf0d8, &stFindData);
+    if (hFind != -1)
+    {
+        i = 0;
+        p_stEntry = g_aFileEntryArray;
+        while (1)
+        {
+            strncpy(p_stEntry->DateTime, stFindData.name, 25);
+            DAT_005bf0d4++;
+            if (_findnext(hFind, &stFindData))
+                break;
+            i++;
+            if (DAT_005bf0d0 == C_MaxSnapShot)
+            {
+                i = 0;
+                p_stEntry = g_aFileEntryArray;
+            }
+            else
+                p_stEntry++;
+        }
+        DAT_005bf0d4 = (DAT_005bf0d4 > C_MaxSnapShot) ? C_MaxSnapShot - 1 : i;
+    }
+    if (DAT_005bf0d0 == -1)
+        DAT_005bf0d0 = i;
+    return i;
 }
 
 long FUN_00464db0(char *p_szFileName, int bSame)

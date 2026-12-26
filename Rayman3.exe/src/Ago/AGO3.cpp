@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
-#include <new.h>
 extern "C" {
 #include "GAM.h"
 #include "GLI.h"
@@ -14,6 +13,11 @@ extern "C" {
 #include "ago.h"
 }
 #include "ago/AGO3.h"
+
+inline void* operator new(size_t, void* p)
+{
+    return p;
+}
 
 unsigned int AGO3_g_Parts[2048];
 unsigned int g_hLastAllocatedAGO3;
@@ -1214,6 +1218,110 @@ void AGO3_FistSmoke::DesInit(void)
     m_a_ulFirstSet[0] = m_a_ulFirstSet[1] = 0;
     m_hHandle = 0;
     m_Finished = 1;
+}
+
+void AGO3_FistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fForwardSpeed)
+{
+    unsigned int i;
+    unsigned int ulDirSwitch;
+    AGO3_FS_SpriteData* pSpriteData;
+    unsigned int ulFirstEntry;
+    unsigned int ulFist;
+    C_Vector cvRandomDirection;
+    C_Vector cvDirection;
+    C_Vector a_cvDirection[2];
+    float fX;
+    float fY;
+    float fInterval;
+    float fMultiplier;
+    unsigned int iSprite;
+    MTH3D_tdstVector_* pPrevious;
+    MTH3D_tdstVector_ stDiff;
+    float fMX;
+    float fMY;
+    float fMZ;
+
+    ulFist = fForwardSpeed < 0.0f ? 1 : 0;
+    if (m_a_ulNbAGOs[ulFist] == 0)
+    {
+        m_Finished = 0;
+        m_Position = *pPosition;
+        m_pMat1 = pMat1;
+        m_fCreationTime = g_ffFrameTime;
+    }
+    ulFirstEntry = m_a_ulFirstFree[ulFist];
+    pSpriteData = &m_stSprite[ulFist][ulFirstEntry];
+    pSpriteData->fSize = m_fMainSize;
+    pSpriteData->fTransparency = 300.0f;
+    MTH3D_M_vCopyVector(&pSpriteData->stPosition, pPosition);
+    for (i = 0; i < 6; i++)
+        MTH3D_M_vCopyVector(&pSpriteData->a_stSpritePosition[0][i], pPosition);
+    if (m_a_ulNbAGOs[ulFist])
+    {
+        pPrevious = &m_stSprite[ulFist][ulFirstEntry == 0 ? 63 : ulFirstEntry - 1].stPosition;
+        stDiff.xX = pPrevious->xX - pPosition->xX;
+        stDiff.xY = pPrevious->xY - pPosition->xY;
+        stDiff.xZ = pPrevious->xZ - pPosition->xZ;
+        pSpriteData->ulNbIntermediates = (int)(0.5f + g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength) - 1;
+        if (pSpriteData->ulNbIntermediates > 5)
+            pSpriteData->ulNbIntermediates = 5;
+        fInterval = 1.0f / (float)pSpriteData->ulNbIntermediates;
+        fMultiplier = fInterval;
+        for (iSprite = 1; iSprite < pSpriteData->ulNbIntermediates + 1; iSprite++)
+        {
+            fMX = stDiff.xX * fMultiplier;
+            fMY = stDiff.xY * fMultiplier;
+            fMZ = stDiff.xZ * fMultiplier;
+            for (i = 0; i < 6; i++)
+            {
+                pSpriteData->a_stSpritePosition[iSprite][i].xX = pPosition->xX + fMX;
+                pSpriteData->a_stSpritePosition[iSprite][i].xY = pPosition->xY + fMY;
+                pSpriteData->a_stSpritePosition[iSprite][i].xZ = pPosition->xZ + fMZ;
+            }
+            fMultiplier += fInterval;
+        }
+    }
+    else
+    {
+        pSpriteData->ulNbIntermediates = 0;
+    }
+    cvDirection = *pDirection;
+    cvDirection.Normalize();
+    fX = 0.02f * cvDirection.Vector[0];
+    fY = 0.02f * cvDirection.Vector[1];
+    a_cvDirection[0].Vector[0] = fY;
+    a_cvDirection[0].Vector[1] = -fX;
+    a_cvDirection[0].Vector[2] = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+    a_cvDirection[1].Vector[0] = -fY;
+    a_cvDirection[1].Vector[1] = fX;
+    a_cvDirection[1].Vector[2] = FLOAT_RANGED_RANDOM(0.02f, 0.1f);
+    fX = 0.01f * cvDirection.Vector[0];
+    fY = 0.01f * cvDirection.Vector[1];
+    pSpriteData->a_stSpriteDirection[0].Vector[0] = fY;
+    pSpriteData->a_stSpriteDirection[0].Vector[1] = -fX;
+    pSpriteData->a_stSpriteDirection[0].Vector[2] = FLOAT_RANGED_RANDOM(0.01f, 0.05f);
+    pSpriteData->a_stSpriteDirection[1].Vector[0] = -fY;
+    pSpriteData->a_stSpriteDirection[1].Vector[1] = fX;
+    pSpriteData->a_stSpriteDirection[1].Vector[2] = pSpriteData->a_stSpriteDirection[0].Vector[2];
+    ulDirSwitch = 0;
+    for (iSprite = 0; iSprite < pSpriteData->ulNbIntermediates + 1; iSprite++)
+    {
+        for (i = 0; i < 6; i++)
+        {
+            cvRandomDirection = cvDirection;
+            cvRandomDirection *= FLOAT_RANGED_RANDOM(-1.1f, 1.1f);
+            cvRandomDirection += ulDirSwitch == 0 ? a_cvDirection[0] : a_cvDirection[1];
+            pSpriteData->a_stSpritePosition[iSprite][i].xX = pPosition->xX + cvRandomDirection.Vector[0];
+            pSpriteData->a_stSpritePosition[iSprite][i].xY = pPosition->xY + cvRandomDirection.Vector[1];
+            pSpriteData->a_ulType[iSprite] = cvRandomDirection.Vector[2] >= 0.0f ? 0 : 1;
+            pSpriteData->a_stSpritePosition[iSprite][i].xZ = pPosition->xZ + cvRandomDirection.Vector[2];
+        }
+        ulDirSwitch ^= 1;
+    }
+    m_a_ulFirstFree[ulFist]++;
+    if (m_a_ulFirstFree[ulFist] == 64)
+        m_a_ulFirstFree[ulFist] = 0;
+    m_a_ulNbAGOs[ulFist]++;
 }
 
 void AGO3_FistSmoke::Process(void)
@@ -3682,6 +3790,394 @@ int FUN_004b13f0(void)
     if (i < 2048)
         return i;
     return -1;
+}
+
+extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParam1, MTH3D_tdstVector_* V1, MTH3D_tdstVector_* V2, MTH3D_tdstVector_* V3, float fParam2)
+{
+    int i;
+    unsigned int hParticle;
+
+    i = FUN_004b13f0();
+    if (i == -1)
+        return;
+    switch (PartNumber)
+    {
+        case 1:
+        {
+            AGO3_Part* p;
+
+            AGO3_M_CREATE_PART(AGO3_Part);
+            if (p)
+            {
+                p->m_Finished = 0;
+                p->m_Position = *pPosition;
+                p->m_pMat1 = pMat1;
+                p->m_fCreationTime = g_ffFrameTime;
+            }
+            break;
+        }
+        case 2:
+        {
+            AGO3_SimpleSparks* p;
+
+            AGO3_M_CREATE_PART(AGO3_SimpleSparks);
+            if (p)
+                p->Init(pPosition, pMat1, pDirection, fParam1);
+            break;
+        }
+        case 3:
+            break;
+        case 4:
+        {
+            AGO3_GrowingFireBall* p;
+
+            AGO3_M_CREATE_PART(AGO3_GrowingFireBall);
+            if (p)
+                p->Init(pPosition, pMat1, fParam1);
+            break;
+        }
+        case 5:
+        {
+            AGO3_Target* p;
+
+            AGO3_M_CREATE_PART(AGO3_Target);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 6:
+            AGO_g_WeirdAura = 0;
+            break;
+        case 7:
+        case 8:
+            break;
+        case 9:
+        {
+            AGO3_BeamWithUVs* p;
+
+            AGO3_M_CREATE_PART(AGO3_BeamWithUVs);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, V1->xX, fParam1);
+            break;
+        }
+        case 10:
+        {
+            AGO3_GrowingUVAnimatedFireBallMoving* p;
+
+            AGO3_M_CREATE_PART(AGO3_GrowingUVAnimatedFireBallMoving);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 11:
+            break;
+        case 12:
+            if (!AGO3_WaveEnvelopedFist::m_hHandle)
+            {
+                AGO3_WaveEnvelopedFist* p;
+
+                AGO3_M_CREATE_PART(AGO3_WaveEnvelopedFist);
+                if (p)
+                {
+                    AGO3_WaveEnvelopedFist::m_hHandle = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_WaveEnvelopedFist*)AGO2_MEM_GetPointerFromHandle(AGO3_WaveEnvelopedFist::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 13:
+        {
+            AGO3_ShootSmoke* p;
+
+            AGO3_M_CREATE_PART(AGO3_ShootSmoke);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 14:
+            if (!AGO3_WaveEnvelopedFist2::m_hHandle)
+            {
+                AGO3_WaveEnvelopedFist2* p;
+
+                AGO3_M_CREATE_PART(AGO3_WaveEnvelopedFist2);
+                if (p)
+                {
+                    AGO3_WaveEnvelopedFist2::m_hHandle = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_WaveEnvelopedFist2*)AGO2_MEM_GetPointerFromHandle(AGO3_WaveEnvelopedFist2::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 15:
+            if (!AGO3_TurningFistSmoke::m_pAGO3_TFS_Object)
+            {
+                AGO3_TurningFistSmoke* p;
+
+                AGO3_M_CREATE_PART(AGO3_TurningFistSmoke);
+                if (p)
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            else
+            {
+                AGO3_TurningFistSmoke::m_pAGO3_TFS_Object->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 16:
+            if (!AGO3_FistSmoke::m_hHandle)
+            {
+                AGO3_FistSmoke* p;
+
+                AGO3_M_CREATE_PART(AGO3_FistSmoke);
+                if (p)
+                {
+                    AGO3_FistSmoke::m_hHandle = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_FistSmoke*)AGO2_MEM_GetPointerFromHandle(AGO3_FistSmoke::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 17:
+        {
+            AGO3_SpriteDurationFade* p;
+
+            AGO3_M_CREATE_PART(AGO3_SpriteDurationFade);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 18:
+        {
+            AGO3_SpriteZoom* p;
+
+            AGO3_M_CREATE_PART(AGO3_SpriteZoom);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 19:
+        {
+            AGO3_ScrollMatUV* p;
+
+            AGO3_M_CREATE_PART(AGO3_ScrollMatUV);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 20:
+        {
+            AGO3_Chain* p;
+
+            AGO3_M_CREATE_PART(AGO3_Chain);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 21:
+        {
+            AGO3_Smoke* p;
+
+            AGO3_M_CREATE_PART(AGO3_Smoke);
+            if (p)
+                p->Init(pPosition, pMat1, fParam1);
+            break;
+        }
+        case 22:
+        {
+            AGO3_HurricaneUpper* p;
+
+            AGO3_M_CREATE_PART(AGO3_HurricaneUpper);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 23:
+        {
+            AGO3_CanRipple* p;
+
+            AGO3_M_CREATE_PART(AGO3_CanRipple);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 24:
+            if (!AGO3_SwirlingBubbles::m_hHandle)
+            {
+                AGO3_SwirlingBubbles* p;
+
+                AGO3_M_CREATE_PART(AGO3_SwirlingBubbles);
+                if (p)
+                {
+                    AGO3_SwirlingBubbles::m_hHandle = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_SwirlingBubbles*)AGO2_MEM_GetPointerFromHandle(AGO3_SwirlingBubbles::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 25:
+        {
+            int iParam1;
+            unsigned int ulHandleID;
+
+            iParam1 = (int)fParam1;
+            ulHandleID = iParam1 < 0 ? -iParam1 : iParam1;
+            if (iParam1 >= 0 && !AGO3_SphericalRadiance::m_a_hHandle[ulHandleID > 9 ? 0 : ulHandleID])
+            {
+                AGO3_SphericalRadiance* p;
+
+                AGO3_M_CREATE_PART(AGO3_SphericalRadiance);
+                if (p)
+                {
+                    p->m_hHandleID = ulHandleID > 9 ? 0 : ulHandleID;
+                    AGO3_SphericalRadiance::m_a_hHandle[ulHandleID > 9 ? 0 : ulHandleID] = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, 1.0f);
+                }
+            }
+            else if (AGO3_SphericalRadiance::m_a_hHandle[ulHandleID > 9 ? 0 : ulHandleID])
+            {
+                if (iParam1 < 0)
+                    ((AGO3_SphericalRadiance*)AGO2_MEM_GetPointerFromHandle(AGO3_SphericalRadiance::m_a_hHandle[ulHandleID > 9 ? 0 : ulHandleID]))->DesInit();
+                else
+                    ((AGO3_SphericalRadiance*)AGO2_MEM_GetPointerFromHandle(AGO3_SphericalRadiance::m_a_hHandle[ulHandleID > 9 ? 0 : ulHandleID]))->Init(pPosition, pDirection, pMat1, 0.0f);
+            }
+            break;
+        }
+        case 26:
+        {
+            AGO3_LightExplosion* p;
+
+            AGO3_M_CREATE_PART(AGO3_LightExplosion);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 27:
+        {
+            AGO3_ScoreDisplay* p;
+
+            AGO3_M_CREATE_PART(AGO3_ScoreDisplay);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 28:
+            if (!AGO3_DigitalScoreDisplay::m_a_hHandle[0])
+            {
+                AGO3_DigitalScoreDisplay* p;
+
+                AGO3_M_CREATE_PART(AGO3_DigitalScoreDisplay);
+                if (p)
+                {
+                    p->m_hHandleID = 0;
+                    AGO3_DigitalScoreDisplay::m_a_hHandle[0] = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_DigitalScoreDisplay*)AGO2_MEM_GetPointerFromHandle(AGO3_DigitalScoreDisplay::m_a_hHandle[0]))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 29:
+            if (!AGO3_DigitalScoreDisplay::m_a_hHandle[1])
+            {
+                AGO3_DigitalScoreDisplay* p;
+
+                AGO3_M_CREATE_PART(AGO3_DigitalScoreDisplay);
+                if (p)
+                {
+                    p->m_hHandleID = 1;
+                    AGO3_DigitalScoreDisplay::m_a_hHandle[1] = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_DigitalScoreDisplay*)AGO2_MEM_GetPointerFromHandle(AGO3_DigitalScoreDisplay::m_a_hHandle[1]))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+        case 30:
+        {
+            AGO3_Snowboard_SnowEffect* p;
+
+            AGO3_M_CREATE_PART(AGO3_Snowboard_SnowEffect);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 31:
+        {
+            AGO3_SpriteDurationFade2* p;
+
+            AGO3_M_CREATE_PART(AGO3_SpriteDurationFade2);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 32:
+        {
+            AGO3_CustomRipple* p;
+
+            AGO3_M_CREATE_PART(AGO3_CustomRipple);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 33:
+        {
+            AGO3_OrientedTarget* p;
+
+            AGO3_M_CREATE_PART(AGO3_OrientedTarget);
+            if (p)
+                p->Init(pPosition, pDirection, pMat1, fParam1);
+            break;
+        }
+        case 34:
+            if (!AGO3_Transition::m_hHandle)
+            {
+                AGO3_Transition* p;
+
+                AGO3_M_CREATE_PART(AGO3_Transition);
+                if (p)
+                {
+                    AGO3_Transition::m_hHandle = hParticle;
+                    p->Init(pPosition);
+                }
+            }
+            else
+            {
+                ((AGO3_Transition*)AGO2_MEM_GetPointerFromHandle(AGO3_Transition::m_hHandle))->Init(pPosition);
+            }
+            break;
+        case 999:
+            if (!AGO3_LinkChainComputing::m_hHandle)
+            {
+                AGO3_LinkChainComputing* p;
+
+                AGO3_M_CREATE_PART(AGO3_LinkChainComputing);
+                if (p)
+                {
+                    AGO3_LinkChainComputing::m_hHandle = hParticle;
+                    p->Init(pPosition, pDirection, pMat1, fParam1);
+                }
+            }
+            else
+            {
+                ((AGO3_LinkChainComputing*)AGO2_MEM_GetPointerFromHandle(AGO3_LinkChainComputing::m_hHandle))->Init(pPosition, pDirection, pMat1, fParam1);
+            }
+            break;
+    }
 }
 
 unsigned int AGO3_dwGetLastHandle(void)

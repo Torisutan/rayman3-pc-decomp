@@ -16,7 +16,7 @@ long                     g_lGliInit;
 long                     DAT_005bf71c = 1;
 unsigned long            GLI_g_ulFrameLength;
 extern struct tdstGliCaps_ GLI_g_stCaps;
-extern long              DAT_007eba20;
+extern struct GLI_tdstTexture_ *DAT_007eba20;
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 HWND FUN_00401300(void);
@@ -68,8 +68,8 @@ void GLI_xInitGli(void)
             GLI_BIG_GLOBALS->pvUnknown_5A668 = NULL;
             GLI_BIG_GLOBALS->pvUnknown_5A66C = NULL;
             GLI_BIG_GLOBALS->pvUnknown_5A670 = NULL;
-            GLI_BIG_GLOBALS->pvUnknown_5A58C = NULL;
-            DAT_007eba20 = 0;
+            GLI_BIG_GLOBALS->p_stUnknown_5A58C = NULL;
+            DAT_007eba20 = NULL;
             GLI_xCreateMaterial(&gs_hDefaultMaterial);
             GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
             FUN_00471100();

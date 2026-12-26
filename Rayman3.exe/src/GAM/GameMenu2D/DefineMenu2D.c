@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <sys/stat.h>
 #include "AI.h"
 #include "MTH.h"
 #include "GAM.h"
@@ -33,7 +34,6 @@ extern char DAT_007a9c20[];
 extern int DAT_007a7914;
 extern int DAT_005e6a6c;
 extern int DAT_007a86c8;
-void FUN_0044a880(char* szName);
 void FUN_00466710(void);
 extern int DAT_007a9d24;
 extern int DAT_007a9d28;
@@ -44,6 +44,8 @@ char* FUN_0055a930(void);
 unsigned char FIL_fn_bIsFileExist(char* p_szFileName);
 void FUN_00468580(void);
 void FUN_00470ad0(void);
+
+unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 
 void fn_vR3StoreInitScore(void);
 void FUN_00459450(char* szLevelName);
@@ -60,6 +62,37 @@ int __cdecl FUN_00458ab0(const void* p1, const void* p2)
 void FUN_00458ac0(int lNb)
 {
     qsort(g_aFileEntryArray, lNb, sizeof(g_aFileEntryArray[0]), FUN_00458ab0);
+}
+
+void FUN_00458ae0(void)
+{
+    time_t lFirstTime = 0;
+    struct _stat stStat;
+    struct SAV2_tdstHeader_ stHeader;
+    int i, lNb;
+
+    SAV2_fn_bActualizeExistingSave();
+    lNb = SAV2_fn_ucGetNumberOfExistingSave();
+    if (lNb > 100)
+        lNb = 100;
+    for (i = 0; i < lNb; i++)
+    {
+        FUN_0044ace0(SAV2_fn_p_szGetSaveNameOfSaveNumber(i), &stHeader, &stStat);
+        if (i == 0)
+            lFirstTime = stStat.st_mtime;
+        strcpy(g_aFileEntryArray[i].DateTime, ctime(&stStat.st_mtime));
+        strcpy(g_aFileEntryArray[i].Name, SAV2_fn_p_szGetSaveNameOfSaveNumber(i));
+        g_aFileEntryArray[i].Reserved_Key = (int)difftime(stStat.st_mtime, lFirstTime);
+        g_aFileEntryArray[i].ulScore = stHeader.aEnvValue[0].ulScore;
+        g_aFileEntryArray[i].ulNbCage = stHeader.aEnvValue[0].ulNbCage;
+    }
+    FUN_00458ac0(lNb);
+    if (lNb < 3)
+        aMenu2DPages[g_LoadPage].NbSelection = lNb;
+    else
+        aMenu2DPages[g_LoadPage].NbSelection = 3;
+    aMenu2DPages[g_LoadPage].NbEntry = lNb;
+    aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
 }
 
 int FUN_00458c10(void)
@@ -1008,7 +1041,7 @@ void FUN_0045a8f0(void)
     FUN_00458e40(0, g_GlobalScoreAtBeginingOfLevel);
     FUN_00458e40(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
     fn_vR3RecomputeGlobalScore();
-    FUN_0044a880(g_CurrentSaveName);
+    SAV2_fn_bSaveAllOnDisk(g_CurrentSaveName);
     FUN_00458e40(0, ulGlobalScore);
     FUN_00458e40(g_IndCurrentEnv, ulEnvScore);
     fn_vR3RecomputeGlobalScore();

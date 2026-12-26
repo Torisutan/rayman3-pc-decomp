@@ -46,7 +46,7 @@ long                  DAT_007e3a90;
 
 long g_lTextureMode = 6;
 
-void FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_tdstTexture_ *p_stTexture);
+long FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_tdstTexture_ *p_stTexture);
 struct GLI_tdstTexture_ *FUN_00486300(struct GLI_tdstMaterial_ *hMaterial, long lIndex);
 void FUN_0045dc00(void *p_vBlock);
 void GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );

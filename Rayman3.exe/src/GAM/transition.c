@@ -22,7 +22,6 @@
 extern long DAT_005d2b4c;
 extern volatile long DAT_005be748;
 extern char DAT_005d2b50[];
-void FUN_0044a880(char *);
 extern unsigned long DAT_007d7a98;
 
 CRITICAL_SECTION DAT_007d7a80;
@@ -152,7 +151,7 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
             }
             else if (DAT_005d2b50[0])
             {
-                FUN_0044a880(DAT_005d2b50);
+                SAV2_fn_bSaveAllOnDisk(DAT_005d2b50);
                 DAT_005d2b50[0] = 0;
             }
         }

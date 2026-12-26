@@ -1334,7 +1334,7 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
         }
         return TRUE;
     }
-    if (GLI_BIG_GLOBALS->pvUnknown_5A588 && !GLI_BIG_GLOBALS->pvUnknown_5A590 && DAT_007eafac->pst_Texture && GLI_BIG_GLOBALS->pvUnknown_5A58C
+    if (GLI_BIG_GLOBALS->pvUnknown_5A588 && !GLI_BIG_GLOBALS->pvUnknown_5A590 && DAT_007eafac->pst_Texture && GLI_BIG_GLOBALS->p_stUnknown_5A58C
         && p_stBuffers->ulUnknown04 != -1 && ulFunction != 6)
     {
         if (DAT_007eafac->c_Operator == 8 && !DAT_005f5e3a)
@@ -1360,10 +1360,10 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
         GLI_M_vSetRenderState(DAT_007eaf60.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR);
         GLI_M_vSetRenderState(DAT_007eaf60.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR);
-        if (DAT_007eb020[0].p_stTexture != (IDirect3DTexture8 *)((struct GLI_tdstTexture_ *)GLI_BIG_GLOBALS->pvUnknown_5A58C)->p_stSpecParam)
+        if (DAT_007eb020[0].p_stTexture != (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)((struct GLI_tdstTexture_ *)GLI_BIG_GLOBALS->pvUnknown_5A58C)->p_stSpecParam);
-            DAT_007eb020[0].p_stTexture = (IDirect3DTexture8 *)((struct GLI_tdstTexture_ *)GLI_BIG_GLOBALS->pvUnknown_5A58C)->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam);
+            DAT_007eb020[0].p_stTexture = (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam;
         }
         if (DAT_007eb020[0].xTexCoordIndex != (float)p_stBuffers->ulUnknown04)
         {

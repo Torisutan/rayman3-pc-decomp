@@ -194,7 +194,7 @@ void __cdecl FUN_004852f0(void)
     GLI_g_p_stBlitTexture->ucIsLoaded = 0;
 }
 
-unsigned char __cdecl FUN_00485320(IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight)
+unsigned char __cdecl FUN_00485320(IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP)
 {
     struct _D3DSURFACE_DESC stDesc;
     unsigned char   ucBitsPerPixel = 0;
@@ -276,7 +276,7 @@ void __cdecl FUN_00485400(IDirect3DTexture8 *p_stTexture, struct GLD_stPixelForm
     }
 }
 
-void __cdecl FUN_004854f0(struct IDirect3DTexture8 *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom)
+void __cdecl FUN_004854f0(struct IDirect3DTexture8 *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom, unsigned long ulUnknown)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 

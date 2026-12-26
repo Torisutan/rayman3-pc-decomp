@@ -57,7 +57,7 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 extern unsigned char DAT_005bd8c4;
-extern long DAT_007eba20;
+extern struct GLI_tdstTexture_* DAT_007eba20;
 void FUN_00401100(long);
 void FUN_00442e80(void);
 void FUN_00442f70(long _lViewport);
@@ -67,12 +67,11 @@ void FUN_00554fc0(void);
 void FUN_004475c0(unsigned char bLoading);
 void FUN_00447620(unsigned char bLevelHasTransitionMemory);
 void FUN_00470350(void);
-void FUN_00470ed0(long);
+void FUN_00470ed0(struct GLI_tdstTexture_* p_stTexture);
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 void GLI_vComputeTextures(unsigned char ucMemoryChannel);
 extern char DAT_005d2b50[];
 extern struct GLI_tdstMaterial_* DAT_00637dc8;
-void FUN_0044a880(char* szFileName);
 void FUN_0044b150(void);
 void FUN_00454510(void);
 void FUN_00470410(void);
@@ -455,7 +454,7 @@ void fn_vDesInitLevelLoop(void)
     SND_fn_vKillAllObjectSound();
     if (DAT_005d2b50[0])
     {
-        FUN_0044a880(DAT_005d2b50);
+        SAV2_fn_bSaveAllOnDisk(DAT_005d2b50);
         DAT_005d2b50[0] = 0;
     }
     FUN_0044b150();

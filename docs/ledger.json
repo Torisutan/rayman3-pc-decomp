@@ -930,7 +930,7 @@
   "status": "EXACT"
  },
  "0040d450": {
-  "name": "??1C_Vector@@QAE@XZ",
+  "name": "??1AGO3Smoke_InternalData_@@QAE@XZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 1,
   "status": "EXACT"
@@ -10433,6 +10433,12 @@
   "len": 62,
   "status": "EXACT"
  },
+ "0044a880": {
+  "name": "SAV2_fn_bSaveAllOnDisk",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 1116,
+  "status": "EXACT"
+ },
  "0044ace0": {
   "name": "FUN_0044ace0",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
@@ -11859,6 +11865,12 @@
   "name": "FUN_00458ac0",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 26,
+  "status": "EXACT"
+ },
+ "00458ae0": {
+  "name": "FUN_00458ae0",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 296,
   "status": "EXACT"
  },
  "00458c10": {
@@ -14289,6 +14301,12 @@
   "name": "FUN_00464c40",
   "src": "Rayman3.exe/src/GAM/SnapShot.c",
   "len": 159,
+  "status": "EXACT"
+ },
+ "00464ce0": {
+  "name": "FUN_00464ce0",
+  "src": "Rayman3.exe/src/GAM/SnapShot.c",
+  "len": 195,
   "status": "EXACT"
  },
  "00464db0": {
@@ -17153,6 +17171,12 @@
   "len": 222,
   "status": "EXACT"
  },
+ "0048aaa0": {
+  "name": "FUN_0048aaa0",
+  "src": "Rayman3.exe/src/GLI/WatrPlan.c",
+  "len": 322,
+  "status": "EXACT"
+ },
  "0048abf0": {
   "name": "FUN_0048abf0",
   "src": "Rayman3.exe/src/GLI/WatrPlan.c",
@@ -19674,7 +19698,7 @@
   "status": "EXACT"
  },
  "004a9eb0": {
-  "name": "??0C_Vector@@QAE@XZ",
+  "name": "??0AGO3Smoke_InternalData_@@QAE@XZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 3,
   "status": "EXACT"
@@ -19755,6 +19779,12 @@
   "name": "?DesInit@AGO3_FistSmoke@@UAEXXZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 30,
+  "status": "EXACT"
+ },
+ "004aaa00": {
+  "name": "?Init@AGO3_FistSmoke@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 1085,
   "status": "EXACT"
  },
  "004aae40": {
@@ -20171,10 +20201,100 @@
   "len": 36,
   "status": "EXACT"
  },
+ "004b1420": {
+  "name": "AGO3_vAddPart",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 4908,
+  "status": "EXACT"
+ },
+ "004b2750": {
+  "name": "??0AGO3_Part@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2760": {
+  "name": "??0AGO3_SimpleSparks@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2770": {
+  "name": "??0AGO3_GrowingFireBall@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2780": {
+  "name": "??0AGO3_GrowingUVAnimatedFireBallMoving@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2790": {
+  "name": "??0AGO3_Target@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b27a0": {
+  "name": "??0AGO3_Smoke@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 90,
+  "status": "EXACT"
+ },
+ "004b2800": {
+  "name": "??0AGO3_BeamWithUVs@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2810": {
+  "name": "??0AGO3_ShootSmoke@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2820": {
+  "name": "??0AGO3_SpriteDurationFade@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2830": {
+  "name": "??0AGO3_SpriteZoom@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2840": {
+  "name": "??0AGO3_ScrollMatUV@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2850": {
+  "name": "??0AGO3_Chain@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
  "004b2860": {
   "name": "?DesInit@AGO3_LightExplosion@@UAEXXZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 5,
+  "status": "EXACT"
+ },
+ "004b2870": {
+  "name": "??0AGO3_ScoreDisplay@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
+ "004b2880": {
+  "name": "??0AGO3_SpriteDurationFade2@@QAE@XZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 9,
   "status": "EXACT"
  },
  "004b2890": {

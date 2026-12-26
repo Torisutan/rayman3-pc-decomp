@@ -18,7 +18,7 @@ ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 extern unsigned char     DAT_0063be50;
 extern unsigned char     DAT_00637d8c;
 extern struct ISI_tdstColor_ *DAT_007eb184;
-unsigned long            DAT_00637d98;
+unsigned long            GLI_g_ulDynShadowCpt;
 unsigned long            DAT_005f5ea0;
 unsigned long            DAT_005f5ea4;
 unsigned long            DAT_005f5ea8;
@@ -41,10 +41,10 @@ typedef struct GLI_tdstShadowEdge_ {
     short xPoint2;
 } GLI_tdstShadowEdge;
 
-unsigned char            DAT_00637d94;
-unsigned char            DAT_00637d9c;
+unsigned char            GLI_g_bDynShadowClosed;
+unsigned char            GLI_g_bDynShadowIsOn;
 struct MTH3D_tdstVector_ DAT_005bfb00 = { 0.0f, 0.0f, -1.0f };
-float                    DAT_005bfb0c = 10.0f;
+float                    GLI_g_fDynShadowLenght = 10.0f;
 
 #define C_ShadowVolumes 100
 #define C_ShadowFaces   15000
@@ -122,18 +122,18 @@ void FUN_0048b6c0(unsigned char bFirstPass)
 
 void GLI_vSetDynShadowState(unsigned char bOnOff)
 {
-    DAT_00637d9c = bOnOff;
+    GLI_g_bDynShadowIsOn = bOnOff;
 }
 
 void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_ *p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState)
 {
     float xInvNorm;
 
-    DAT_00637d9c = bOnOff;
+    GLI_g_bDynShadowIsOn = bOnOff;
     xInvNorm = MTH3D_M_xInvNormVector(p_stLightDir);
     MTH3D_M_vMulScalarVector(&DAT_005bfb00, xInvNorm, p_stLightDir);
-    DAT_005bfb0c = fLength;
-    DAT_00637d94 = ucCloseState;
+    GLI_g_fDynShadowLenght = fLength;
+    GLI_g_bDynShadowClosed = ucCloseState;
 }
 
 long FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
@@ -240,7 +240,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
             p_stNewFace->a3_xIndex[1] = xPoint2;
             p_stNewFace->a3_xIndex[2] = xPoint3;
             p_stNewFace++;
-            if (DAT_00637d94)
+            if (GLI_g_bDynShadowClosed)
             {
                 p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
                 p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
@@ -293,7 +293,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
         }
         DAT_005f5ea4 += xNbLitFaces;
         p_stVolume->ulNbFaces += xNbLitFaces;
-        if (DAT_00637d94)
+        if (GLI_g_bDynShadowClosed)
         {
             DAT_005f5ea4 += xNbLitFaces;
             p_stVolume->ulNbFaces += xNbLitFaces;
@@ -397,7 +397,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 p_stNewFace->a3_xIndex[1] = xPoint2;
                 p_stNewFace->a3_xIndex[2] = xPoint3;
                 p_stNewFace++;
-                if (DAT_00637d94)
+                if (GLI_g_bDynShadowClosed)
                 {
                     p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
                     p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
@@ -450,7 +450,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 p_stNewFace->a3_xIndex[1] = xPoint3;
                 p_stNewFace->a3_xIndex[2] = xPoint2;
                 p_stNewFace++;
-                if (DAT_00637d94)
+                if (GLI_g_bDynShadowClosed)
                 {
                     p_stNewFace->a3_xIndex[0] = xPoint1 + 1;
                     p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
@@ -501,7 +501,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
         }
         DAT_005f5ea4 += xNbLitFaces;
         p_stVolume->ulNbFaces += xNbLitFaces;
-        if (DAT_00637d94)
+        if (GLI_g_bDynShadowClosed)
         {
             DAT_005f5ea4 += xNbLitFaces;
             p_stVolume->ulNbFaces += xNbLitFaces;
@@ -596,7 +596,7 @@ void FUN_0048ca60(void)
     if (DAT_0063be50)
     {
         FUN_00496bf0();
-        DAT_00637d98 = 0;
+        GLI_g_ulDynShadowCpt = 0;
         DAT_005f5ea8 = 0;
         DAT_007e7270 = 0;
         DAT_005f5ea4 = 0;

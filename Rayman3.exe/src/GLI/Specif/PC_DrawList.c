@@ -58,7 +58,7 @@ extern D3DMATRIX         DAT_005c0338;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 extern void             *DAT_007e6440;
 extern struct ISI_tdstColor_ *DAT_007eb184;
-extern unsigned char     DAT_00637d9c;
+extern unsigned char     GLI_g_bDynShadowIsOn;
 extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
 extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
@@ -440,13 +440,13 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
     FUN_0047d320();
     FUN_00492f20(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
     FUN_00496290(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport, 0);
-    if (DAT_00637d9c)
+    if (GLI_g_bDynShadowIsOn)
         FUN_00496c10();
     if ((g_cSinusEffectState == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (g_cSinusEffectState == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || g_cSinusEffectState == 3)
         FUN_00489b50(p_stObj);
     FUN_00492cc0(0, p_stVpt);
     FUN_0049ac90();
-    if (DAT_00637d9c && (lDrawModeMask & GLI_C_lIsNotVisibleInSymetricWorld))
+    if (GLI_g_bDynShadowIsOn && (lDrawModeMask & GLI_C_lIsNotVisibleInSymetricWorld))
     {
         FUN_00496c90();
         FUN_0048c770();

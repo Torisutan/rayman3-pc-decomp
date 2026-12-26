@@ -5,9 +5,9 @@
 
 void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 
-void FUN_00470ed0(void *p_vValue)
+void FUN_00470ed0(struct GLI_tdstTexture_ *p_stTexture)
 {
-    GLI_BIG_GLOBALS->pvUnknown_5A58C = p_vValue;
+    GLI_BIG_GLOBALS->p_stUnknown_5A58C = p_stTexture;
 }
 
 void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel)

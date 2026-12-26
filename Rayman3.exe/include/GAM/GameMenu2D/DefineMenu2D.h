@@ -163,7 +163,7 @@ void fn_vReinitGrayedEntries(int PageNumber);
 extern int fn_vSpecificManageMenu2D(void);
 void fn_vUpdatePlayerGameName(void);
 
-extern struct {
+extern struct tdstUnknownFileEntry_ {
     unsigned int Reserved_Key;
     unsigned int Reserved_Key2;
     char Name[8];

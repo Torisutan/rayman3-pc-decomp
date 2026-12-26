@@ -47,7 +47,7 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     struct GEO_tdstColor_ GLI_stColorsAdd;
     struct GEO_tdstColor_ GLI_stColorsMul;
     void* pvUnknown_5A588;
-    void* pvUnknown_5A58C;
+    struct GLI_tdstTexture_* p_stUnknown_5A58C;
     void* pvUnknown_5A590;
     void* pvUnknown_5A594;
     struct MAT_tdstTransformation_* gs_st_CameraMatrix;

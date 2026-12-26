@@ -32,7 +32,7 @@ extern int DAT_0077d0b4;
 extern int DAT_005d2680;
 
 void FUN_00401100(void);
-int FUN_00485bd0(void);
+long FUN_00485bd0(void);
 void FUN_00442c20(void);
 void FUN_00442c50(void);
 void FUN_00442f70(long _lViewport);
