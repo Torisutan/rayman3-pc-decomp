@@ -236,6 +236,7 @@ typedef struct _D3DVIEWPORT8
 #define D3DTS_WORLD             256
 #define D3DPT_TRIANGLELIST      4
 #define D3DPT_TRIANGLESTRIP     5
+#define D3DPT_TRIANGLEFAN       6
 #define D3DBACKBUFFER_TYPE_MONO 0
 #define D3D_OK                  S_OK
 #define D3DTTFF_DISABLE         0

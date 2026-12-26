@@ -74,6 +74,103 @@ static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_
     return uwCounter;
 }
 
+void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_ *p_stSuperObj, struct MTH3D_tdstVector_ *p_stVector,
+                                           unsigned int ulObstacleType, int ulMTIndex)
+{
+    struct DNM_stReport      *p_stDynamReport;
+    struct tdstDynam_ * h_Dynam;
+    struct DNM_stDynamics    *p_stDynamics;
+    struct DNM_stObstacle    *p_stObstacle;
+    struct GMT_tdstGameMaterial_ *hGmt;
+
+    MTH3D_M_vNullVector(p_stVector);
+
+    if ((h_Dynam = M_GetMSHandle(p_stSuperObj, Dynam)) == NULL)
+        return;
+
+    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return;
+
+    p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+    if (!p_stDynamReport)
+        return;
+
+    switch (ulObstacleType)
+    {
+    default:
+        p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+        break;
+
+    case 1:
+        p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+        break;
+
+    case 2:
+        p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+        break;
+
+    case 3:
+        p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+        break;
+
+    case 4:
+        p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+        break;
+
+    case 5:
+        p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+        break;
+    }
+
+    hGmt = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
+    if (!GMT_fn_b_ulIsValid(hGmt))
+        return;
+
+    {
+
+        struct HIE_tdstSuperObject_ *p_stObjectCollided = DNM_M_p_stObstacleGetObject(p_stObstacle);
+        ACP_tdxHandleOfObject hObject;
+
+        hObject = HIE_fn_p_stGetGeometricObjectFromSuperObject(p_stObjectCollided);
+
+        {
+            struct MTH3D_tdstVector_ vXYZSpeed, vGlobalSpeed;
+            struct MAT_tdstTransformation_ mGlobalToPerso;
+            struct GLI_tdstDataOfElement_ stElement;
+            ACP_tdxIndex xNbFaceCollided;
+            struct MTH3D_tdstVector_ vContact, vNorm, vPt1, vPt2, vV12;
+            struct MAT_tdstTransformation_ mGlobalToObst;
+
+            MAT_fn_vInvert(&mGlobalToObst, HIE_fn_hGetSuperObjectGlobalMatrix(p_stObjectCollided));
+
+            MAT_fn_vApplyOnVertex(&vContact, &mGlobalToObst, DNM_M_p_stObstacleGetContact(p_stObstacle));
+            MAT_fn_vApplyOnVector(&vNorm, &mGlobalToObst, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+
+            MTH3D_M_vCopyVector(&vPt1, &vContact);
+            MTH3D_M_vCopyVector(&vPt2, &vContact);
+
+            MTH3D_M_vAddVector(&vPt1, &vPt1, &vNorm);
+            MTH3D_M_vSubVector(&vPt2, &vPt2, &vNorm);
+            MTH3D_M_vSubVector(&vV12, &vPt2, &vPt1);
+
+            INT_fn_bIntersectSegmentWithFaceOfGeometricObject(
+                &vPt1, &vPt2, &vV12, hObject, 1, &xNbFaceCollided, &stElement);
+
+            if (!xNbFaceCollided)
+                return;
+
+            if (!GEO_vGetFaceSurfaceSpeed(hObject, stElement.xElements, stElement.xIndexOfFace, &vXYZSpeed, ulMTIndex))
+                return;
+
+            MAT_fn_vApplyOnVector(&vGlobalSpeed, HIE_fn_hGetSuperObjectGlobalMatrix(p_stObjectCollided), &vXYZSpeed);
+
+            MAT_fn_vInvert(&mGlobalToPerso, HIE_fn_hGetSuperObjectGlobalMatrix(p_stSuperObj));
+
+            MAT_fn_vApplyOnVector(p_stVector, &mGlobalToPerso, &vGlobalSpeed);
+        }
+    }
+}
+
 void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float))
 {
     p_fnDynamicFunction[0] = DNM_p_stDynamicsCameraMechanics;

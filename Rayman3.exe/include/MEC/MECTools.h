@@ -131,6 +131,13 @@ static __inline unsigned char MEC_fn_bIsPlatform(struct DNM_stDynamics *p_stDyna
     return (unsigned char)(DNM_M_hDynamicsGetPlatformSO(p_stDynamic) != NULL);
 }
 
+static __inline ACP_tdxBool MEC_fn_bIsScale (struct DNM_stDynamics *p_stDynamic)
+{
+	return (ACP_tdxBool)(!MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleX(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON)
+		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleY(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON)
+		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleZ(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON));
+}
+
 static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
 {
     register struct GMT_tdstCollideMaterial_* hCollMat;

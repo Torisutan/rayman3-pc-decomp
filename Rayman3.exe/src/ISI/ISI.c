@@ -75,6 +75,46 @@ void* ISI_fn_hCreateISI(short _xNbISILOD)
     return hISI;
 }
 
+void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, float xPercent)
+{
+    void* hReturnRad;
+    struct ISI_tdstISI_ *hBlendISI, *hISI1, *hISI2;
+    short xI, xNbVertex;
+    struct ISI_tdstColor_ *p_stBlendTabCol, *p_stTabCol1, *p_stTabCol2;
+    float *p_stBlendTabU, *p_stTabU1, *p_stTabU2;
+    float xPercentComplement;
+
+    hISI1 = (struct ISI_tdstISI_*)hRLI1;
+    hISI2 = (struct ISI_tdstISI_*)hRLI2;
+
+    hBlendISI = (struct ISI_tdstISI_*)ISI_fn_hCreateISI(hISI1->xNbISILOD);
+    hReturnRad = hBlendISI;
+
+    xNbVertex = hISI1->d_stISILOD[xNumISILOD].xNbVertexRLI;
+    hBlendISI->d_stISILOD[xNumISILOD].xNbVertexRLI = hISI1->d_stISILOD[xNumISILOD].xNbVertexRLI;
+    p_stBlendTabCol = (struct ISI_tdstColor_*)HMU_fn_p_vMalloc(xNbVertex * sizeof(struct ISI_tdstColor_), 0);
+    hBlendISI->d_stISILOD[xNumISILOD].d_stVertexRLI = p_stBlendTabCol;
+
+    p_stTabCol1 = hISI1->d_stISILOD[xNumISILOD].d_stVertexRLI;
+    p_stTabCol2 = hISI2->d_stISILOD[xNumISILOD].d_stVertexRLI;
+
+    p_stBlendTabU = (float*)HMU_fn_p_vMalloc(xNbVertex * sizeof(float), 0);
+    hBlendISI->d_stISILOD[xNumISILOD].d_fLightMapU = (long)p_stBlendTabU;
+    p_stTabU1 = (float*)hISI1->d_stISILOD[xNumISILOD].d_fLightMapU;
+    p_stTabU2 = (float*)hISI2->d_stISILOD[xNumISILOD].d_fLightMapU;
+
+    xPercentComplement = 1.0f - xPercent;
+    for (xI = 0; xI < xNbVertex; xI++)
+    {
+        p_stBlendTabCol[xI].xRed = (short)(p_stTabCol1[xI].xRed * xPercentComplement + p_stTabCol2[xI].xRed * xPercent);
+        p_stBlendTabCol[xI].xGreen = (short)(p_stTabCol1[xI].xGreen * xPercentComplement + p_stTabCol2[xI].xGreen * xPercent);
+        p_stBlendTabCol[xI].xBlue = (short)(p_stTabCol1[xI].xBlue * xPercentComplement + p_stTabCol2[xI].xBlue * xPercent);
+        p_stBlendTabCol[xI].xAlpha = (short)(p_stTabCol1[xI].xAlpha * xPercentComplement + p_stTabCol2[xI].xAlpha * xPercent);
+        p_stBlendTabU[xI] = p_stTabU1[xI] * xPercentComplement + p_stTabU2[xI] * xPercent;
+    }
+    return hReturnRad;
+}
+
 void ISI_fn_vFreeISI(void* _hISI)
 {
     short xI;

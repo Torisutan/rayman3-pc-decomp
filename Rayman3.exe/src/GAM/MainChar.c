@@ -69,3 +69,47 @@ int fn_bGetVectorFromPhonem(struct MTH3D_tdstVector_* p_stVector, char cPhonem, 
 
     return 1;
 }
+
+void fn_vPlayNewLipsSynchro(struct tdstAChannel_* p_stChannel, struct tdstFamilyList_* p_stFamily)
+{
+    int bNoEnd;
+    char cPhonem;
+    struct MTH3D_tdstVector_ stVector;
+    static char cLastPhonem = '*';
+    static unsigned long ulTrameCounter;
+    static struct MTH3D_tdstVector_ stLastVector;
+
+    cPhonem = (char)SND_fn_s32GetLastMarker();
+    if (cPhonem == '1')
+        return;
+    bNoEnd = fn_bGetVectorFromPhonem(&stVector, cPhonem, p_stFamily);
+    if (bNoEnd)
+    {
+        if (cLastPhonem != cPhonem)
+        {
+            ulTrameCounter = 0;
+            fn_bGetVectorFromPhonem(&stLastVector, cLastPhonem, p_stFamily);
+            cLastPhonem = cPhonem;
+        }
+        if (cPhonem != '*')
+        {
+            switch (ulTrameCounter)
+            {
+            case 0:
+                MTH3D_M_vLinearInterpolVector(&stVector, &stLastVector, &stVector, 0.33f);
+                break;
+            case 1:
+                MTH3D_M_vLinearInterpolVector(&stVector, &stLastVector, &stVector, 0.66f);
+                break;
+            }
+            ulTrameCounter++;
+            MAT_fn_vSetScale(p_stChannel->hSupObject->hLocalMatrix, &stVector);
+        }
+    }
+    else
+    {
+        p_stChannel->bLipsChannel = 0;
+        MAT_fn_vRemoveScale(p_stChannel->hSupObject->hLocalMatrix, p_stChannel->hSupObject->hLocalMatrix);
+        cLastPhonem = '*';
+    }
+}

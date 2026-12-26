@@ -19,7 +19,6 @@
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
-#define DNM_C_OnSlideGround				0x08000000
 __inline unsigned char MEC_fn_bIsEdgeEntity(short xEntity)
 {
     return xEntity == 7 || xEntity == 8;

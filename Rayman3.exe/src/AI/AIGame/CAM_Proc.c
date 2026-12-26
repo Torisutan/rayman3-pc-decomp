@@ -32,6 +32,12 @@
         ((int*)(_d))[1] = _iY; \
     }
 
+static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stVector)
+{
+    MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)_p_stDest, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
+
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 __inline float CAM_xAbs(float _xValue)
 {
@@ -1401,4 +1407,57 @@ struct tdstNodeInterpret_* CAM_fn_p_stCameraSetTransparencyFlag(struct HIE_tdstS
     CAM_fn_vSetTransparencyFlag(hCineinfo, stValue.uDummy.uParam.ucValue);
 
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition2(struct HIE_tdstSuperObject_ *_hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstCineinfo_ *hCineinfo;
+	struct tdstDynam_ *hDynam;
+	struct MTH3D_tdstVector_ stVertical, stHorizontal, stSight;
+	struct MAT_tdstTransformation_ *hLocal, *hGlobal;
+
+	hCineinfo = M_GetMSHandle(_hSuperObjPerso, Cineinfo);
+	hLocal = _hSuperObjPerso->hLocalMatrix;
+	hGlobal = _hSuperObjPerso->hGlobalMatrix;
+
+	CAM_fn_vSetLightComputation(hCineinfo, TRUE);
+	CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
+
+	POS_fn_vSetTranslationVector(hLocal, &hCineinfo->stForcePosition);
+	if (hGlobal->eType == MAT_eTransform_Identity)
+		hGlobal->eType = MAT_eTransform_Translation;
+	MTH4D_fn_vCopy3DTo4DVector(&hGlobal->stTransformMatrix.stCol_3, &hCineinfo->stForcePosition);
+
+	MTH3D_M_vCopyVector(&stVertical, &hCineinfo->stForceRefAxisZ);
+	if (MTH3D_M_bIsNullVector(&stVertical))
+	{
+		stVertical.xX = stVertical.xY = 0.0f;
+		stVertical.xZ = 1.0f;
+	}
+	MTH3D_M_vSubVector(&stSight, &hCineinfo->stForceTarget, &hCineinfo->stForcePosition);
+	if (!MTH3D_M_bIsNullVector(&stSight))
+	{
+		MTH3D_M_vNormalizeVector(&stSight, &stSight);
+	}
+	else
+	{
+		stSight.xX = 1.0f;
+		stSight.xY = stSight.xZ = 0.0f;
+	}
+	MTH3D_M_vCrossProductVectorWithoutBuffer(&stHorizontal, &stVertical, &stSight);
+	MTH3D_M_vNormalizeVector(&stHorizontal, &stHorizontal);
+	MTH3D_M_vCrossProductVectorWithoutBuffer(&stVertical, &stSight, &stHorizontal);
+	MTH3D_M_vNegVector(&stSight, &stSight);
+	MAT_fn_vSetRotationVectors(hLocal, &stHorizontal, &stSight, &stVertical);
+	MTH3D_M_vSetVectorElements(&stSight, 0.0f, -1.0f, 0.0f);
+	MAT_fn_vRotateAroundAxisNoTranslation(hLocal, &stSight, MTH_M_xDegToRad(hCineinfo->hCurrent->xAngleShiftAlpha));
+	*hGlobal = *hLocal;
+
+	hDynam = M_GetMSHandle(_hSuperObjPerso, Dynam);
+	if ((hDynam != NULL) && (fn_p_stDynamGetDynamics(hDynam) != NULL))
+	{
+		DNM_M_vDynamicsSetInit(fn_p_stDynamGetDynamics(hDynam), TRUE);
+	}
+	fn_vSectInfoInitForSingleCharacter(_hSuperObjPerso, (struct MTH3D_tdstVector_ *)&hGlobal->stTransformMatrix.stCol_3);
+	return p_stTree;
 }

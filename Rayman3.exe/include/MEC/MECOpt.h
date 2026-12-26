@@ -11,8 +11,8 @@ extern int lZWaterValidity;
 extern float g_xZWater;
 
 void MEC_fn_vAddSpeed(struct DNM_stDynamics* p_stDynamic, float xDT, struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix);
-void MEC_fn_vAddStream(struct DNM_stDynamics* p_stDynamic, int xDT, ACP_tdxBool bSlide);
-void MEC_fn_vAddTiltSpeed(struct DNM_stDynamics* p_stDynamic);
+void MEC_fn_vAddStream(struct DNM_stDynamics* p_stDynamic, float xDT, ACP_tdxBool bSlide);
+void MEC_fn_vAddTiltSpeed(struct DNM_stDynamics* p_stDynamic, float xDt);
 void MEC_fn_vAdditionnalTranslation(struct DNM_stDynamics* p_stDynamic);
 void MEC_fn_vAdjustScaleData(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix);
 void MEC_fn_vCancelTilt(struct DNM_stDynamics* p_stDynamic);

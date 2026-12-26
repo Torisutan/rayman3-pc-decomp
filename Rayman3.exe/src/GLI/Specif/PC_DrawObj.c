@@ -1268,6 +1268,45 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
         FUN_0048b0f0();
 }
 
+void FUN_00477970(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xULeft, float xURight, float xVTop, float xVBottom, float xAngle, struct GLI_tdstMaterial_ *hMaterial)
+{
+    long xFogIsOn;
+    float xWidth, xHeight, xDiagonal, xCorner;
+
+    FUN_00477190(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
+    xWidth = xRight - xLeft;
+    xHeight = xBottom - xTop;
+    xRight = MTH_M_xSqrt(xWidth * xWidth + xHeight * xHeight) * 0.5f;
+    xLeft = xLeft + xWidth * 0.5f;
+    xTop = xTop + xHeight * 0.5f;
+    xDiagonal = (float)atan(xHeight / xWidth);
+    xAngle = -xAngle;
+    DAT_007eb1e0[DAT_007eb1e8].xX = xRight * MTH_M_xCos(MTH_M_xSub(MTH_M_xAdd(xAngle, 3.1416f), xDiagonal)) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8].xY = xRight * MTH_M_xSin(MTH_M_xSub(MTH_M_xAdd(xAngle, 3.1416f), xDiagonal)) + xTop;
+    xBottom = xAngle + xDiagonal;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = xRight * MTH_M_xCos(xBottom) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xRight * MTH_M_xSin(xBottom) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight * MTH_M_xCos(MTH_M_xSub(xAngle, xDiagonal)) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = xRight * MTH_M_xSin(MTH_M_xSub(xAngle, xDiagonal)) + xTop;
+    xCorner = MTH_M_xAdd(xBottom, 3.1416f);
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xRight * MTH_M_xCos(xCorner) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xRight * MTH_M_xSin(xCorner) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xULeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xURight;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = xURight;
+    DAT_007eb1e0[DAT_007eb1e8].xU = xULeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 1.0f - xVTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = 1.0f - xVTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = 1.0f - xVBottom;
+    DAT_007eb1e0[DAT_007eb1e8].xV = 1.0f - xVBottom;
+    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
+    GLI_vFogOff();
+    GLI_M_vDrawScreenQuad();
+    if (xFogIsOn == 1)
+        GLI_vFogOn();
+}
+
 void FUN_00477cb0(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor)
 {
     long lFogIsOn;
@@ -1773,4 +1812,668 @@ void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt)
             DAT_005f5e18 = -1.0f;
     }
     AGO3_DisplayTransitionMessage(p_stVpt);
+}
+
+float BBLB_BarLeft[4] = { 0.1015625f, 0.58203125f, 0.15625f, 0.51953125f };
+float BBLB_BarMiddle[4] = { 0.1796875f, 0.58203125f, 0.234375f, 0.51953125f };
+float BBLB_BarRight[4] = { 0.2578125f, 0.58203125f, 0.296875f, 0.51953125f };
+float BBLB_Horizontal[4] = { 0.39453125f, 0.65625f, 0.41796875f, 0.53515625f };
+float BBLB_IconPosition[4] = { 0.84375f, 0.78515625f, 0.98046875f, 0.65234375f };
+float BBLB_Icones[5][4] =
+{
+    { 0.0f, 0.99609375f, 0.125f, 0.87109375f },
+    { 0.12890625f, 0.99609375f, 0.25390625f, 0.87109375f },
+    { 0.2578125f, 0.99609375f, 0.3828125f, 0.87109375f },
+    { 0.38671875f, 0.99609375f, 0.51171875f, 0.87109375f },
+    { 0.0f, 0.85546875f, 0.125f, 0.73046875f },
+};
+float BBLB_LifePosLeft[4] = { 0.453125f, 0.625f, 0.5078125f, 0.5625f };
+float BBLB_LifePosition[4] = { 0.91015625f, 0.625f, 0.94921875f, 0.5625f };
+float BBLB_LowerCorner[4] = { 0.390625f, 0.8046875f, 0.55078125f, 0.68359375f };
+float BBLB_MainPart[4] = { 0.57421875f, 0.80078125f, 0.99609375f, 0.53515625f };
+float LB_MainPart[4] = { 0.57421875f, 0.5078125f, 0.99609375f, 0.0078125f };
+
+void GLI_vDisplayBigBossLifeBars(void)
+{
+    unsigned long ulColor = GLI_g_BigBossLifeBarIsInit | 0x00FFFFFF;
+    struct GLD_tdstDeviceAttributes_ stDevAttrib;
+    struct GLI_tdstScreenVertex_ *p_stVertex;
+    float fWidth, fHeight, fPercentX, fPercentY, fSizeX;
+    float fXLeft, fXRight, fYTop, fYBottom, fYTopNew, fX2, fX3, fX4a, fX4b, fY4a, fY4b;
+    float fTexToScreenX, fTexToScreenY, fExtendScreenSize;
+    float Life_fX4a, Life_fX4b, Life_fY4a, Life_fY4b, Life_fX5a, Life_fX6a, Life_fXCurrent;
+    float a3_fX[3], a3_fU[3];
+    unsigned long i, ulNbVertices, ulNbLifeVertices, iCurrentIcon;
+    long a3_b[3], bFogIsOn;
+
+    if (GLI_g_BigBossLifeBarIsInit == 0)
+        return;
+    GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDevAttrib);
+    fWidth = (float)stDevAttrib.dwWidth;
+    fHeight = (float)stDevAttrib.dwHeight;
+    fPercentX = fWidth * 0.01f;
+    fPercentY = fHeight * 0.01f;
+    bFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
+    GLI_vFogOff();
+    GLI_BIG_GLOBALS->p_stObj = NULL;
+    GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_BigBossLifeBar.pMat;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_M_vSetRenderState(DAT_007eaf90, D3DRS_ALPHATESTENABLE, FALSE);
+    FUN_0047cdc0();
+    FUN_0047e9b0();
+    FUN_0047ea10();
+
+    fSizeX = 20.0f / (fWidth / fHeight) * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
+    fTexToScreenX = fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
+    fTexToScreenY = 20.0f / (LB_MainPart[1] - LB_MainPart[3]) * fPercentY;
+    fXRight = GLI_g_BigBossLifeBar.PosRightX * fPercentX;
+    fXLeft = fXRight - (BBLB_MainPart[2] - BBLB_MainPart[0]) * fTexToScreenX;
+    fYBottom = GLI_g_BigBossLifeBar.PosBottomY * fPercentY;
+    fYTop = fYBottom - (BBLB_MainPart[1] - BBLB_MainPart[3]) * fTexToScreenY;
+    Life_fX4a = (BBLB_LifePosition[0] - BBLB_MainPart[0]) * fTexToScreenX + fXLeft;
+    Life_fX4b = (BBLB_LifePosition[2] - BBLB_MainPart[0]) * fTexToScreenX + fXLeft;
+    Life_fY4a = (BBLB_MainPart[1] - BBLB_LifePosition[1]) * fTexToScreenY + fYTop;
+    Life_fY4b = (BBLB_MainPart[1] - BBLB_LifePosition[3]) * fTexToScreenY + fYTop;
+    fX3 = (100.0f - GLI_g_TheLifeBar.PosRightX) * fPercentX;
+    Life_fX6a = (BBLB_LifePosLeft[0] - BBLB_LowerCorner[0]) * fTexToScreenX + fX3;
+    Life_fX5a = (BBLB_BarLeft[2] - BBLB_BarLeft[0]) * fTexToScreenX + Life_fX6a;
+    iCurrentIcon = (unsigned long)(long)GLI_g_BigBossLifeBar.CenterIcon;
+    ulNbVertices = 16;
+    if (iCurrentIcon <= 5 && iCurrentIcon != 0)
+        iCurrentIcon--;
+    else
+        ulNbVertices = 12;
+    fExtendScreenSize = fXLeft - fX3 - (BBLB_LowerCorner[2] - BBLB_LowerCorner[0]) * fTexToScreenX;
+    Life_fXCurrent = Life_fX4b - (Life_fX4b - Life_fX6a) * (GLI_g_BigBossLifeBar.CurrentLife / GLI_g_BigBossLifeBar.MaxLife);
+
+    GLI_M_vLockScreenVertices(ulNbVertices);
+    GLI_M_vResetTextureTransform();
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    for (i = 0; i < ulNbVertices; i++)
+        p_stVertex[i].ulColor = ulColor;
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYTop;
+    p_stVertex->xU = BBLB_MainPart[0];
+    p_stVertex->xV = BBLB_MainPart[1];
+    p_stVertex++;
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_MainPart[0];
+    p_stVertex->xV = BBLB_MainPart[3];
+    p_stVertex++;
+    p_stVertex->xX = fXRight;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_MainPart[2];
+    p_stVertex->xV = BBLB_MainPart[3];
+    p_stVertex++;
+    p_stVertex->xX = fXRight;
+    p_stVertex->xY = fYTop;
+    p_stVertex->xU = BBLB_MainPart[2];
+    p_stVertex->xV = BBLB_MainPart[1];
+    p_stVertex++;
+    fYTopNew = fYBottom - (BBLB_Horizontal[3] - BBLB_Horizontal[1]) * 20.0f / (LB_MainPart[3] - LB_MainPart[1]) * fPercentY;
+    fX2 = fXLeft - fExtendScreenSize;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = BBLB_Horizontal[0];
+    p_stVertex->xV = BBLB_Horizontal[1];
+    p_stVertex++;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_Horizontal[0];
+    p_stVertex->xV = BBLB_Horizontal[3];
+    p_stVertex++;
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_Horizontal[2];
+    p_stVertex->xV = BBLB_Horizontal[3];
+    p_stVertex++;
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = BBLB_Horizontal[2];
+    p_stVertex->xV = BBLB_Horizontal[1];
+    p_stVertex++;
+    fX3 = fX2 - (BBLB_LowerCorner[2] - BBLB_LowerCorner[0]) * fSizeX / (BBLB_MainPart[2] - BBLB_MainPart[0]) * fPercentX;
+    p_stVertex->xX = fX3;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = BBLB_LowerCorner[0];
+    p_stVertex->xV = BBLB_LowerCorner[1];
+    p_stVertex++;
+    p_stVertex->xX = fX3;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_LowerCorner[0];
+    p_stVertex->xV = BBLB_LowerCorner[3];
+    p_stVertex++;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = BBLB_LowerCorner[2];
+    p_stVertex->xV = BBLB_LowerCorner[3];
+    p_stVertex++;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = BBLB_LowerCorner[2];
+    p_stVertex->xV = BBLB_LowerCorner[1];
+    p_stVertex++;
+    if (iCurrentIcon < 5)
+    {
+        fX4a = (BBLB_IconPosition[0] - BBLB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fX4b = (BBLB_IconPosition[2] - BBLB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fY4a = (BBLB_MainPart[1] - BBLB_IconPosition[1]) * fTexToScreenY + fYTop;
+        fY4b = (BBLB_MainPart[1] - BBLB_IconPosition[3]) * fTexToScreenY + fYTop;
+        p_stVertex->xX = fX4a;
+        p_stVertex->xY = fY4a;
+        p_stVertex->xU = BBLB_Icones[iCurrentIcon][0];
+        p_stVertex->xV = BBLB_Icones[iCurrentIcon][1];
+        p_stVertex++;
+        p_stVertex->xX = fX4a;
+        p_stVertex->xY = fY4b;
+        p_stVertex->xU = BBLB_Icones[iCurrentIcon][0];
+        p_stVertex->xV = BBLB_Icones[iCurrentIcon][3];
+        p_stVertex++;
+        p_stVertex->xX = fX4b;
+        p_stVertex->xY = fY4b;
+        p_stVertex->xU = BBLB_Icones[iCurrentIcon][2];
+        p_stVertex->xV = BBLB_Icones[iCurrentIcon][3];
+        p_stVertex++;
+        p_stVertex->xX = fX4b;
+        p_stVertex->xY = fY4a;
+        p_stVertex->xU = BBLB_Icones[iCurrentIcon][2];
+        p_stVertex->xV = BBLB_Icones[iCurrentIcon][1];
+        p_stVertex++;
+    }
+    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+    DAT_007eb1e8 += ulNbVertices;
+
+    ulNbLifeVertices = 0;
+    a3_b[0] = FALSE;
+    a3_b[1] = FALSE;
+    a3_b[2] = FALSE;
+    if (Life_fXCurrent < Life_fX4b)
+    {
+        a3_fU[0] = BBLB_BarRight[2] - (BBLB_BarRight[2] - BBLB_BarRight[0]) * (Life_fX4b - Life_fXCurrent) / (Life_fX4b - Life_fX4a);
+        ulNbLifeVertices = 4;
+        a3_b[0] = TRUE;
+        a3_fX[0] = Life_fXCurrent;
+    }
+    if (Life_fXCurrent < Life_fX4a)
+    {
+        a3_fU[1] = BBLB_BarMiddle[2] - (BBLB_BarMiddle[2] - BBLB_BarMiddle[0]) * (Life_fX4a - Life_fXCurrent) / (Life_fX4a - Life_fX5a);
+        ulNbLifeVertices += 4;
+        a3_b[1] = TRUE;
+        a3_fX[0] = Life_fX4a;
+        a3_fX[1] = Life_fXCurrent;
+        a3_fU[0] = BBLB_BarRight[0];
+    }
+    if (Life_fXCurrent < Life_fX5a)
+    {
+        a3_fU[2] = BBLB_BarLeft[2] - (BBLB_BarLeft[2] - BBLB_BarLeft[0]) * (Life_fX5a - Life_fXCurrent) / (Life_fX5a - Life_fX6a);
+        ulNbLifeVertices += 4;
+        a3_b[2] = TRUE;
+        a3_fX[1] = Life_fX5a;
+        a3_fX[2] = Life_fXCurrent;
+        a3_fU[1] = BBLB_BarMiddle[0];
+    }
+    GLI_M_vLockScreenVertices(ulNbLifeVertices);
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    for (i = 0; i < ulNbLifeVertices; i++)
+        p_stVertex[i].ulColor = ulColor;
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    if (a3_b[0])
+    {
+        p_stVertex->xX = a3_fX[0];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[0];
+        p_stVertex->xV = BBLB_BarRight[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[0];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[0];
+        p_stVertex->xV = BBLB_BarRight[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4b;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = BBLB_BarRight[2];
+        p_stVertex->xV = BBLB_BarRight[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4b;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = BBLB_BarRight[2];
+        p_stVertex->xV = BBLB_BarRight[1];
+        p_stVertex++;
+    }
+    if (a3_b[1])
+    {
+        p_stVertex->xX = a3_fX[1];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[1];
+        p_stVertex->xV = BBLB_BarMiddle[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[1];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[1];
+        p_stVertex->xV = BBLB_BarMiddle[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4a;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = BBLB_BarMiddle[2];
+        p_stVertex->xV = BBLB_BarMiddle[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4a;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = BBLB_BarMiddle[2];
+        p_stVertex->xV = BBLB_BarMiddle[1];
+        p_stVertex++;
+    }
+    if (a3_b[2])
+    {
+        p_stVertex->xX = a3_fX[2];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[2];
+        p_stVertex->xV = BBLB_BarLeft[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[2];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[2];
+        p_stVertex->xV = BBLB_BarLeft[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX5a;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = BBLB_BarLeft[2];
+        p_stVertex->xV = BBLB_BarLeft[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX5a;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = BBLB_BarLeft[2];
+        p_stVertex->xV = BBLB_BarLeft[1];
+        p_stVertex++;
+    }
+    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    if (ulNbLifeVertices)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
+    }
+    DAT_007eb1e8 += ulNbLifeVertices;
+    if (bFogIsOn == TRUE)
+        GLI_vFogOn();
+}
+
+float LB_BarLeft[4] = { 0.1015625f, 0.07421875f, 0.15625f, 0.01171875f };
+float LB_BarMiddle[4] = { 0.1796875f, 0.07421875f, 0.234375f, 0.01171875f };
+float LB_BarRight[4] = { 0.2578125f, 0.07421875f, 0.296875f, 0.01171875f };
+float LB_Circle[4] = { 0.01171875f, 0.34375f, 0.26171875f, 0.09375f };
+float LB_CircleCenter[2] = { 0.13671875f, 0.21875f };
+float LB_CirclePos[4] = { 0.734375f, 0.37890625f, 0.984375f, 0.12890625f };
+float LB_Horizontal[4] = { 0.39453125f, 0.14453125f, 0.41796875f, 0.0078125f };
+float LB_Icon[4] = { 0.5234375f, 0.99609375f, 0.65625f, 0.86328125f };
+float LB_IconPosition[4] = { 0.80078125f, 0.3203125f, 0.93359375f, 0.1875f };
+float LB_LifePosLeft[4] = { 0.48046875f, 0.11328125f, 0.53515625f, 0.05078125f };
+float LB_LifePosition[4] = { 0.875f, 0.11328125f, 0.9140625f, 0.05078125f };
+float LB_LowerCorner[4] = { 0.390625f, 0.29296875f, 0.55078125f, 0.15625f };
+
+void GLI_vDisplayLifeBars(void)
+{
+    unsigned long ulColor = GLI_g_LifeBarIsInit | 0x00FFFFFF;
+    float MaxLife = GLI_g_TheLifeBar.MaxLife, CurrentLife = GLI_g_TheLifeBar.CurrentLife;
+    struct GLD_tdstDeviceAttributes_ stDevAttrib;
+    struct GLI_tdstScreenVertex_ *p_stVertex;
+    float fWidth, fHeight, fPercentX, fPercentY, fSizeX;
+    float fXLeft, fXRight, fYTop, fYBottom, fYTopNew, fX2, fX3, fX4a, fX4b, fY4a, fY4b;
+    float fTexToScreenX, fTexToScreenY, fXtender, fExtendScreenSize;
+    float Life_fX4a, Life_fX4b, Life_fY4a, Life_fY4b, Life_fX5a, Life_fX6a, Life_fXCurrent;
+    float fAngle, fCurrAngle, fCenterX, fCenterY, fRadiusX, fRadiusY, fTexRadiusX, fTexRadiusY, fCos1, fSin1;
+    float a3_fX[3], a3_fU[3];
+    unsigned long i, ulNbVertices, ulNbTriangles, iCurrentIcon;
+    unsigned long ulNbLifeVertices;
+    long a3_b[3], bFogIsOn;
+
+    if (GLI_g_LifeBarIsInit == 0)
+        return;
+    GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDevAttrib);
+    fWidth = (float)stDevAttrib.dwWidth;
+    fHeight = (float)stDevAttrib.dwHeight;
+    fPercentX = fWidth * 0.01f;
+    fPercentY = fHeight * 0.01f;
+    iCurrentIcon = (unsigned long)(long)GLI_g_TheLifeBar.CenterIcon;
+    bFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
+    GLI_vFogOff();
+    GLI_BIG_GLOBALS->p_stObj = NULL;
+    GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_TheLifeBar.pMat;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_M_vSetRenderState(DAT_007eaf90, D3DRS_ALPHATESTENABLE, FALSE);
+    FUN_0047cdc0();
+    FUN_0047e9b0();
+    FUN_0047ea10();
+
+    fSizeX = 20.0f / (fWidth / fHeight) * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
+    fTexToScreenX = fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
+    fTexToScreenY = 20.0f / (LB_MainPart[1] - LB_MainPart[3]) * fPercentY;
+    fXRight = GLI_g_TheLifeBar.PosRightX;
+    fYBottom = GLI_g_TheLifeBar.PosBottomY;
+    fXLeft = (fXRight - fSizeX) * fPercentX;
+    fXRight *= fPercentX;
+    fYTop = (fYBottom - 20.0f) * fPercentY;
+    fYBottom *= fPercentY;
+    Life_fX4a = (LB_LifePosition[0] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+    Life_fX4b = (LB_LifePosition[2] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+    Life_fY4a = (LB_MainPart[1] - LB_LifePosition[1]) * fTexToScreenY + fYTop;
+    Life_fY4b = (LB_MainPart[1] - LB_LifePosition[3]) * fTexToScreenY + fYTop;
+    Life_fX5a = (LB_LifePosLeft[2] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+    Life_fX6a = (LB_LifePosLeft[0] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+    fXtender = (fWidth * 0.8f - ((LB_LifePosLeft[0] - LB_LowerCorner[0]) + (LB_MainPart[2] - LB_LifePosition[2])) * fTexToScreenX) * MaxLife * (1.0f / 120.0f)
+        - (LB_LifePosition[2] - LB_MainPart[0]) * fTexToScreenY;
+    if (fXtender > 0.0f)
+    {
+        fExtendScreenSize = fXtender - (LB_LowerCorner[2] - LB_LifePosLeft[2]) * fTexToScreenX;
+        Life_fX6a -= fExtendScreenSize;
+        Life_fX5a -= fExtendScreenSize;
+        ulNbVertices = 16;
+    }
+    else
+    {
+        fExtendScreenSize = 0.0f;
+        ulNbVertices = 12;
+    }
+    if (iCurrentIcon == 0)
+        ulNbVertices -= 4;
+    Life_fXCurrent = Life_fX4b - (Life_fX4b - Life_fX6a) * (CurrentLife / MaxLife);
+
+    if (GLI_g_TheLifeBar.CirclePerCent > 0.0f)
+    {
+        fX4b = (LB_CirclePos[2] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fY4b = (LB_MainPart[1] - LB_CirclePos[3]) * fTexToScreenY + fYTop;
+        fCurrAngle = 1.9634954f;
+        fAngle = GLI_g_TheLifeBar.CirclePerCent * 0.05890486f + 1.9634954f;
+        fX4a = (LB_CirclePos[0] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fY4a = (LB_MainPart[1] - LB_CirclePos[1]) * fTexToScreenY + fYTop;
+        fCenterX = (fX4a + fX4b) * 0.5f;
+        fCenterY = (fY4a + fY4b) * 0.5f;
+        fRadiusX = fX4b - fCenterX;
+        fRadiusY = fY4b - fCenterY;
+        fTexRadiusX = LB_Circle[2] - LB_CircleCenter[0];
+        fTexRadiusY = LB_CircleCenter[1] - LB_Circle[3];
+        fCos1 = (float)cos(fCurrAngle);
+        fSin1 = (float)sin(fCurrAngle);
+        p_stVertex = (struct GLI_tdstScreenVertex_ *)DAT_007eb1dc;
+        if (FAILED(DAT_005f5df8[1]->lpVtbl->Lock(DAT_005f5df8[1], 0, 0, (BYTE **)&DAT_007eb1dc, D3DLOCK_DISCARD)))
+        {
+            DAT_007eb1dc = NULL;
+            return;
+        }
+        p_stVertex->xX = fCenterX;
+        p_stVertex->xY = fCenterY + 1.0f;
+        p_stVertex->xZ = 0.0f;
+        p_stVertex->xRHW = 0.99999f;
+        p_stVertex->ulColor = ulColor;
+        p_stVertex->xU = LB_CircleCenter[0];
+        p_stVertex->xV = LB_CircleCenter[1];
+        p_stVertex++;
+        p_stVertex->xX = fCos1 * fRadiusX + fCenterX;
+        p_stVertex->xY = fCenterY - fSin1 * fRadiusY;
+        p_stVertex->xZ = 0.0f;
+        p_stVertex->xRHW = 0.99999f;
+        p_stVertex->ulColor = ulColor;
+        p_stVertex->xU = fCos1 * fTexRadiusX + LB_CircleCenter[0];
+        p_stVertex->xV = fSin1 * fTexRadiusY + LB_CircleCenter[1];
+        p_stVertex++;
+        ulNbTriangles = 0;
+        for (i = 0; i < 12; i++)
+        {
+            fCurrAngle += 0.49087384f;
+            if (fAngle <= fCurrAngle)
+            {
+                fCos1 = (float)cos(fAngle);
+                fSin1 = (float)sin(fAngle);
+                i = 14;
+            }
+            else
+            {
+                fCos1 = (float)cos(fCurrAngle);
+                fSin1 = (float)sin(fCurrAngle);
+            }
+            p_stVertex->xX = fCos1 * fRadiusX + fCenterX;
+            p_stVertex->xY = fCenterY - fSin1 * fRadiusY;
+            p_stVertex->xZ = 0.0f;
+            p_stVertex->xRHW = 0.99999f;
+            p_stVertex->ulColor = ulColor;
+            p_stVertex->xU = fCos1 * fTexRadiusX + LB_CircleCenter[0];
+            p_stVertex->xV = fSin1 * fTexRadiusY + LB_CircleCenter[1];
+            p_stVertex++;
+            ulNbTriangles++;
+        }
+        DAT_005f5df8[1]->lpVtbl->Unlock(DAT_005f5df8[1]);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[1], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLEFAN, 0, ulNbTriangles);
+    }
+
+    GLI_M_vLockScreenVertices(ulNbVertices);
+    GLI_M_vResetTextureTransform();
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    for (i = 0; i < ulNbVertices; i++)
+        p_stVertex[i].ulColor = ulColor;
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYTop;
+    p_stVertex->xU = LB_MainPart[0];
+    p_stVertex->xV = LB_MainPart[1];
+    p_stVertex++;
+    p_stVertex->xX = fXLeft;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = LB_MainPart[0];
+    p_stVertex->xV = LB_MainPart[3];
+    p_stVertex++;
+    p_stVertex->xX = fXRight;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = LB_MainPart[2];
+    p_stVertex->xV = LB_MainPart[3];
+    p_stVertex++;
+    p_stVertex->xX = fXRight;
+    p_stVertex->xY = fYTop;
+    p_stVertex->xU = LB_MainPart[2];
+    p_stVertex->xV = LB_MainPart[1];
+    p_stVertex++;
+    fYTopNew = fYBottom - (LB_Horizontal[3] - LB_Horizontal[1]) * 20.0f / (LB_MainPart[3] - LB_MainPart[1]) * fPercentY;
+    if (fXtender > 0.0f)
+    {
+        fX2 = fXLeft - fExtendScreenSize;
+        p_stVertex->xX = fX2;
+        p_stVertex->xY = fYTopNew;
+        p_stVertex->xU = LB_Horizontal[0];
+        p_stVertex->xV = LB_Horizontal[1];
+        p_stVertex++;
+        p_stVertex->xX = fX2;
+        p_stVertex->xY = fYBottom;
+        p_stVertex->xU = LB_Horizontal[0];
+        p_stVertex->xV = LB_Horizontal[3];
+        p_stVertex++;
+        p_stVertex->xX = fXLeft;
+        p_stVertex->xY = fYBottom;
+        p_stVertex->xU = LB_Horizontal[2];
+        p_stVertex->xV = LB_Horizontal[3];
+        p_stVertex++;
+        p_stVertex->xX = fXLeft;
+        p_stVertex->xY = fYTopNew;
+        p_stVertex->xU = LB_Horizontal[2];
+        p_stVertex->xV = LB_Horizontal[1];
+        p_stVertex++;
+    }
+    else
+        fX2 = fXLeft;
+    fX3 = fX2 - (LB_LowerCorner[2] - LB_LowerCorner[0]) * fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
+    p_stVertex->xX = fX3;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = LB_LowerCorner[0];
+    p_stVertex->xV = LB_LowerCorner[1];
+    p_stVertex++;
+    p_stVertex->xX = fX3;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = LB_LowerCorner[0];
+    p_stVertex->xV = LB_LowerCorner[3];
+    p_stVertex++;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYBottom;
+    p_stVertex->xU = LB_LowerCorner[2];
+    p_stVertex->xV = LB_LowerCorner[3];
+    p_stVertex++;
+    p_stVertex->xX = fX2;
+    p_stVertex->xY = fYTopNew;
+    p_stVertex->xU = LB_LowerCorner[2];
+    p_stVertex->xV = LB_LowerCorner[1];
+    p_stVertex++;
+    if (iCurrentIcon)
+    {
+        fX4a = (LB_IconPosition[0] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fX4b = (LB_IconPosition[2] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
+        fY4a = (LB_MainPart[1] - LB_IconPosition[1]) * fTexToScreenY + fYTop;
+        fY4b = (LB_MainPart[1] - LB_IconPosition[3]) * fTexToScreenY + fYTop;
+        p_stVertex->xX = fX4a;
+        p_stVertex->xY = fY4a;
+        p_stVertex->xU = LB_Icon[0];
+        p_stVertex->xV = LB_Icon[1];
+        p_stVertex++;
+        p_stVertex->xX = fX4a;
+        p_stVertex->xY = fY4b;
+        p_stVertex->xU = LB_Icon[0];
+        p_stVertex->xV = LB_Icon[3];
+        p_stVertex++;
+        p_stVertex->xX = fX4b;
+        p_stVertex->xY = fY4b;
+        p_stVertex->xU = LB_Icon[2];
+        p_stVertex->xV = LB_Icon[3];
+        p_stVertex++;
+        p_stVertex->xX = fX4b;
+        p_stVertex->xY = fY4a;
+        p_stVertex->xU = LB_Icon[2];
+        p_stVertex->xV = LB_Icon[1];
+        p_stVertex++;
+    }
+    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+    DAT_007eb1e8 += 16;
+
+    ulNbLifeVertices = 0;
+    a3_b[0] = FALSE;
+    a3_b[1] = FALSE;
+    a3_b[2] = FALSE;
+    if (Life_fXCurrent < Life_fX4b)
+    {
+        a3_fU[0] = LB_BarRight[2] - (LB_BarRight[2] - LB_BarRight[0]) * (Life_fX4b - Life_fXCurrent) / (Life_fX4b - Life_fX4a);
+        ulNbLifeVertices = 4;
+        a3_b[0] = TRUE;
+        a3_fX[0] = Life_fXCurrent;
+    }
+    if (Life_fXCurrent < Life_fX4a)
+    {
+        a3_fU[1] = LB_BarMiddle[2] - (LB_BarMiddle[2] - LB_BarMiddle[0]) * (Life_fX4a - Life_fXCurrent) / (Life_fX4a - Life_fX5a);
+        ulNbLifeVertices += 4;
+        a3_b[1] = TRUE;
+        a3_fX[0] = Life_fX4a;
+        a3_fX[1] = Life_fXCurrent;
+        a3_fU[0] = LB_BarRight[0];
+    }
+    if (Life_fXCurrent < Life_fX5a)
+    {
+        a3_fU[2] = LB_BarLeft[2] - (LB_BarLeft[2] - LB_BarLeft[0]) * (Life_fX5a - Life_fXCurrent) / (Life_fX5a - Life_fX6a);
+        ulNbLifeVertices += 4;
+        a3_b[2] = TRUE;
+        a3_fX[1] = Life_fX5a;
+        a3_fX[2] = Life_fXCurrent;
+        a3_fU[1] = LB_BarMiddle[0];
+    }
+    GLI_M_vLockScreenVertices(ulNbLifeVertices);
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    for (i = 0; i < ulNbLifeVertices; i++)
+        p_stVertex[i].ulColor = ulColor;
+    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    if (a3_b[0])
+    {
+        p_stVertex->xX = a3_fX[0];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[0];
+        p_stVertex->xV = LB_BarRight[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[0];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[0];
+        p_stVertex->xV = LB_BarRight[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4b;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = LB_BarRight[2];
+        p_stVertex->xV = LB_BarRight[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4b;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = LB_BarRight[2];
+        p_stVertex->xV = LB_BarRight[1];
+        p_stVertex++;
+    }
+    if (a3_b[1])
+    {
+        p_stVertex->xX = a3_fX[1];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[1];
+        p_stVertex->xV = LB_BarMiddle[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[1];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[1];
+        p_stVertex->xV = LB_BarMiddle[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4a;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = LB_BarMiddle[2];
+        p_stVertex->xV = LB_BarMiddle[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX4a;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = LB_BarMiddle[2];
+        p_stVertex->xV = LB_BarMiddle[1];
+        p_stVertex++;
+    }
+    if (a3_b[2])
+    {
+        p_stVertex->xX = a3_fX[2];
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = a3_fU[2];
+        p_stVertex->xV = LB_BarLeft[1];
+        p_stVertex++;
+        p_stVertex->xX = a3_fX[2];
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = a3_fU[2];
+        p_stVertex->xV = LB_BarLeft[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX5a;
+        p_stVertex->xY = Life_fY4b;
+        p_stVertex->xU = LB_BarLeft[2];
+        p_stVertex->xV = LB_BarLeft[3];
+        p_stVertex++;
+        p_stVertex->xX = Life_fX5a;
+        p_stVertex->xY = Life_fY4a;
+        p_stVertex->xU = LB_BarLeft[2];
+        p_stVertex->xV = LB_BarLeft[1];
+        p_stVertex++;
+    }
+    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    if (ulNbLifeVertices)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
+    }
+    DAT_007eb1e8 += ulNbLifeVertices;
+    if (bFogIsOn == TRUE)
+        GLI_vFogOn();
 }

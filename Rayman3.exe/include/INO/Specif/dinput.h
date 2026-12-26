@@ -179,9 +179,16 @@ typedef struct DIPROPRANGE {
 } DIPROPRANGE, *LPDIPROPRANGE;
 typedef const DIPROPRANGE *LPCDIPROPRANGE;
 
+typedef struct DIPROPDWORD {
+    DIPROPHEADER diph;
+    DWORD   dwData;
+} DIPROPDWORD, *LPDIPROPDWORD;
+typedef const DIPROPDWORD *LPCDIPROPDWORD;
+
 #define MAKEDIPROP(prop)    ((REFGUID)(prop))
 
 #define DIPROP_RANGE            MAKEDIPROP(4)
+#define DIPROP_DEADZONE         MAKEDIPROP(5)
 
 typedef struct DIDEVICEOBJECTDATA {
     DWORD   dwOfs;

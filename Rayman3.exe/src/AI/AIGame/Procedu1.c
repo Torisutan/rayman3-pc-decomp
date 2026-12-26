@@ -762,6 +762,403 @@ void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder)
     HIE_fn_vRefreshHierarchy(hPersoToMove);
 }
 
+struct tdstNodeInterpret_ *fn_p_st3DProc(
+    struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+	struct HIE_tdstSuperObject_ *hNewSuperObjPerso = p_SuperObjPerso, *hChannelSuperObject = NULL, *hCharSO = p_SuperObjPerso;
+	struct MAT_tdstTransformation_ stPersoToWorldMatrix, *hGLobalMovedMatrix;
+	struct MTH3D_tdstVector_ stPositionToReach = { 0.0f, 0.0f, 0.0f }, stTempVector, stGlobalTranslation;
+	ACP_tdxBool bGlobalAxis, bTranslationChanged = 0, bScaleChanged = 0;
+	unsigned char ucChannel = C_ucUnknownChannel;
+	MTH_tdxReal xAngle = MTH_C_ZERO;
+	struct tdstDynam_ *hDynam;
+	struct HIE_tdstSuperObject_ *hChild;
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
+	hCharSO = hNewSuperObjPerso;
+	hDynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
+	M_EvalNextParameter(&stParam);
+	switch ( eProcedureId )
+	{
+	case eProc_RotateModuleAroundVectorWithOffset:
+		ucChannel = M_GetSetParam_lModuleValue(&stParam);
+		if ( ucChannel == C_ucUnknownChannel )
+		{
+			return fn_p_stSwapNextParameter(p_stTree);
+			break;
+		}
+		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+		M_EvalNextParameter(&stParam);
+	case eProc_RotatePersoAroundVectorWithOffset:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		xAngle = M_ReturnParam_xValue(&stParam);
+		xAngle = MTH_M_xNeg(MTH_M_xDegToRad(xAngle));
+		M_EvalNextParameter(&stParam);
+		stGlobalTranslation = M_GetSetParam_stVectorValue(&stParam);
+		bGlobalAxis = 1;
+		bTranslationChanged = 1;
+		break;
+	case eProc_RotateModuleAroundVector:
+		ucChannel = M_GetSetParam_lModuleValue(&stParam);
+		if ( ucChannel == C_ucUnknownChannel )
+		{
+			return fn_p_stSwapNextParameter(p_stTree);
+			break;
+		}
+		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+		M_EvalNextParameter(&stParam);
+	case eProc_RotatePersoAroundVector:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		xAngle = M_ReturnParam_xValue(&stParam);
+		xAngle = -MTH_M_xDegToRad(xAngle);
+		bGlobalAxis = 1;
+		break;
+	case eProc_SetPersoAtModulePosition:
+		{
+			p_SuperObjPerso	= M_GetSetParam_p_stSupObjValue(&stParam);
+			if ( p_SuperObjPerso == hNewSuperObjPerso )
+			{
+				return fn_p_stSwapNextParameter(p_stTree);
+				break;
+			}
+			M_EvalNextParameter(&stParam);
+			ucChannel = M_GetSetParam_lModuleValue(&stParam);
+			if ( ucChannel == C_ucUnknownChannel )
+			{
+				return fn_p_stSwapNextParameter(p_stTree);
+				break;
+			}
+			hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(p_SuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+			if ( !hChannelSuperObject )
+			{
+				return fn_p_stSwapNextParameter(p_stTree);
+				break;
+			}
+			ucChannel = C_ucUnknownChannel;
+			bTranslationChanged = 1;
+			bGlobalAxis = 1;
+		}
+		break;
+	case eProc_ZoomModule:
+		ucChannel = M_GetSetParam_lModuleValue(&stParam);
+		if ( ucChannel == C_ucUnknownChannel )
+		{
+			return fn_p_stSwapNextParameter(p_stTree);
+			break;
+		}
+		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+		M_EvalNextParameter(&stParam);
+	case eProc_ZoomPerso:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		bGlobalAxis = 1;
+		break;
+	case eProc_RotateModuleAroundXwithOffset:
+	case eProc_RotateModuleAroundYwithOffset:
+	case eProc_RotateModuleAroundZwithOffset:
+		ucChannel = M_GetSetParam_lModuleValue(&stParam);
+		if ( ucChannel == C_ucUnknownChannel )
+		{
+			return fn_p_stSwapNextParameter(p_stTree);
+			break;
+		}
+		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+		M_EvalNextParameter(&stParam);
+	case eProc_RotatePersoAroundXwithOffset:
+	case eProc_RotatePersoAroundYwithOffset:
+	case eProc_RotatePersoAroundZwithOffset:
+		xAngle = M_ReturnParam_xValue(&stParam);
+		xAngle = MTH_M_xDegToRad(xAngle);
+		M_EvalNextParameter(&stParam);
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		bTranslationChanged = 1;
+		bGlobalAxis = 1;
+		break;
+	case eProc_RotateModuleAroundX:
+	case eProc_RotateModuleAroundY:
+	case eProc_RotateModuleAroundZ:
+		ucChannel = M_GetSetParam_lModuleValue(&stParam);
+		if ( ucChannel == C_ucUnknownChannel )
+		{
+			return fn_p_stSwapNextParameter(p_stTree);
+			break;
+		}
+		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+		M_EvalNextParameter(&stParam);
+	case eProc_RotatePersoAroundX:
+	case eProc_RotatePersoAroundY:
+	case eProc_RotatePersoAroundZ:
+		xAngle = M_ReturnParam_xValue(&stParam);
+		if ((eProcedureId == eProc_RotateModuleAroundX) || (eProcedureId == eProc_RotateModuleAroundY) || (eProcedureId == eProc_RotateModuleAroundZ))
+		{
+			if (MTH_M_bIsNullWithEpsilon(xAngle, 1.0f))
+				return p_stTree;
+		}
+		xAngle = MTH_M_xDegToRad(xAngle);
+		bGlobalAxis = 1;
+		break;
+	case eProc_SetPersoAbsolutePosition:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		bTranslationChanged = 1;
+		bGlobalAxis = 1;
+		break;
+	case eProc_ChangePersoSightingWithOffset:
+	case eProc_ChangePersoAnySighting:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		if ( eProcedureId == eProc_ChangePersoSightingWithOffset )
+		{
+			M_EvalNextParameter(&stParam);
+			stGlobalTranslation = M_GetSetParam_stVectorValue(&stParam);
+			bTranslationChanged = 1;
+		}
+		bGlobalAxis = 1;
+		break;
+	case eProc_RelativeMovePerso:
+		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		bGlobalAxis = M_GetSetParam_lValue(&stParam);
+		bTranslationChanged = 1;
+		break;
+	case eProc_ChangeModuleSightingWithOffset:
+	case eProc_ChangeModuleSighting:
+	case eProc_RelativeMoveModule:
+	case eProc_SetModuleAbsolutePosition:
+		{
+			stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			ucChannel = M_GetSetParam_lModuleValue(&stParam);
+			if ( ucChannel == C_ucUnknownChannel )
+			{
+				return fn_p_stSwapNextParameter(p_stTree);
+				break;
+			}
+			hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
+			M_EvalNextParameter(&stParam);
+			bGlobalAxis = M_GetSetParam_lValue(&stParam);
+			if ( eProcedureId == eProc_ChangeModuleSightingWithOffset )
+			{
+				M_EvalNextParameter(&stParam);
+				stGlobalTranslation = M_GetSetParam_stVectorValue(&stParam);
+				bTranslationChanged = 1;
+			}
+		}
+		break;
+	default:
+		return p_stTree;
+		break;
+	}
+	if ( ucChannel != C_ucUnknownChannel )
+	{
+		if ( !hChannelSuperObject )
+			return p_stTree;
+		hNewSuperObjPerso = hChannelSuperObject;
+	}
+	HIE_fn_vUpdateGlobalMatrix(hNewSuperObjPerso);
+	hGLobalMovedMatrix = hNewSuperObjPerso->hGlobalMatrix;
+	if ( !bGlobalAxis )
+	{
+		stPersoToWorldMatrix = *hGLobalMovedMatrix;
+	}
+	switch ( eProcedureId )
+	{
+		case eProc_RotateModuleAroundVectorWithOffset:
+		case eProc_RotatePersoAroundVectorWithOffset:
+			MAT_fn_vApplyOnVector(&stTempVector, hGLobalMovedMatrix, &stGlobalTranslation);
+		case eProc_RotateModuleAroundVector:
+		case eProc_RotatePersoAroundVector:
+				MTH3D_M_vNormalizeVector(&stPositionToReach, &stPositionToReach);
+			MAT_fn_vRotateAroundAxisNoTranslation(hGLobalMovedMatrix, &stPositionToReach, xAngle);
+			if ( bTranslationChanged )
+			{
+				MAT_fn_vApplyOnVector(&stPositionToReach, hGLobalMovedMatrix, &stGlobalTranslation);
+				MTH3D_M_vSubVector(&stPositionToReach, &stTempVector, &stPositionToReach);
+				goto label_RelativeMovePerso;
+			}
+			break;
+		case eProc_SetPersoAtModulePosition:
+			*hGLobalMovedMatrix = *hChannelSuperObject->hGlobalMatrix;
+			break;
+		case eProc_ZoomPerso:
+			bScaleChanged = 1;
+		case eProc_ZoomModule:
+			if ( HIE_fn_SO_bHasNoTransformationMatrix(hNewSuperObjPerso) )
+			{
+				return p_stTree;
+				break;
+			}
+			if ( HIE_fn_SO_bHasZoomInsteadOfScale(hNewSuperObjPerso) )
+			{
+				MTH3D_M_vSetYofVector(&stPositionToReach, MTH3D_M_xGetXofVector(&stPositionToReach));
+				MTH3D_M_vSetZofVector(&stPositionToReach, MTH3D_M_xGetXofVector(&stPositionToReach));
+			}
+			if ( (ucChannel != C_ucUnknownChannel) || !hDynam )
+			{
+				struct MTH3D_tdstVector_ stScale;
+				stScale = stPositionToReach;
+				MAT_fn_vSetScale(hGLobalMovedMatrix, &stScale);
+			}
+			break;
+		case eProc_RotateModuleAroundXwithOffset:
+		case eProc_RotateModuleAroundYwithOffset:
+		case eProc_RotateModuleAroundZwithOffset:
+		case eProc_RotatePersoAroundXwithOffset:
+		case eProc_RotatePersoAroundYwithOffset:
+		case eProc_RotatePersoAroundZwithOffset:
+			MAT_fn_vApplyOnVector(&stTempVector, hGLobalMovedMatrix, &stPositionToReach);
+		case eProc_RotateModuleAroundX:
+		case eProc_RotateModuleAroundY:
+		case eProc_RotateModuleAroundZ:
+		case eProc_RotatePersoAroundX:
+		case eProc_RotatePersoAroundY:
+		case eProc_RotatePersoAroundZ:
+			{
+				struct MTH3D_tdstVector_ stV1, stV2, stV3;
+				MTH_tdxReal xDummy = MTH_M_xCos(xAngle);
+				xAngle = MTH_M_xSin(xAngle);
+				switch ( eProcedureId )
+				{
+				case eProc_RotateModuleAroundXwithOffset:
+				case eProc_RotatePersoAroundXwithOffset:
+				case eProc_RotateModuleAroundX:
+				case eProc_RotatePersoAroundX:
+					MTH3D_M_vSetVectorElements(&stV1, MTH_C_ONE, MTH_C_ZERO, MTH_C_ZERO);
+					MTH3D_M_vSetVectorElements(&stV2, MTH_C_ZERO, xDummy, xAngle);
+					MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, -xAngle, xDummy);
+					break;
+				case eProc_RotateModuleAroundY:
+				case eProc_RotatePersoAroundY:
+				case eProc_RotateModuleAroundYwithOffset:
+				case eProc_RotatePersoAroundYwithOffset:
+					MTH3D_M_vSetVectorElements(&stV1, xDummy, MTH_C_ZERO, xAngle);
+					MTH3D_M_vSetVectorElements(&stV2, MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO);
+					MTH3D_M_vSetVectorElements(&stV3, -xAngle, MTH_C_ZERO, xDummy);
+					break;
+				case eProc_RotateModuleAroundZ:
+				case eProc_RotatePersoAroundZ:
+				case eProc_RotateModuleAroundZwithOffset:
+				case eProc_RotatePersoAroundZwithOffset:
+					MTH3D_M_vSetVectorElements(&stV1, xDummy, xAngle, MTH_C_ZERO);
+					MTH3D_M_vSetVectorElements(&stV2, -xAngle, xDummy, MTH_C_ZERO);
+					MTH3D_M_vSetVectorElements(&stV3, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+					break;
+				default:
+					break;
+				}
+				MAT_fn_vRotateVector(&stV1, hGLobalMovedMatrix, &stV1);
+				MAT_fn_vRotateVector(&stV2, hGLobalMovedMatrix, &stV2);
+				MAT_fn_vRotateVector(&stV3, hGLobalMovedMatrix, &stV3);
+				MAT_fn_vSetRotationVectors(hGLobalMovedMatrix, &stV1, &stV2, &stV3);
+				if ( bTranslationChanged )
+				{
+					MAT_fn_vApplyOnVector(&stPositionToReach, hGLobalMovedMatrix, &stPositionToReach);
+					MTH3D_M_vSubVector(&stPositionToReach, &stTempVector, &stPositionToReach);
+					goto label_RelativeMovePerso;
+				}
+			}
+			break;
+		case eProc_ChangePersoSightingWithOffset:
+		case eProc_ChangeModuleSightingWithOffset:
+			MAT_fn_vApplyOnVector(&M_GetSetParam_stVertexValue(&stParam), hGLobalMovedMatrix, &stGlobalTranslation);
+		case eProc_ChangePersoAnySighting:
+		case eProc_ChangeModuleSighting:
+			{
+				struct MTH3D_tdstVector_ stI, stJ, stK;
+				unsigned char b_ucKisUp;
+				MAT_fn_vGetRotationVectors(hGLobalMovedMatrix, &stI, &stTempVector, &stK);
+				if ( MTH3D_M_bIsNullVector(&stPositionToReach) )
+					stJ = stTempVector;
+				else
+				{
+					MTH3D_M_vNegVector(&stPositionToReach, &stPositionToReach);
+					if ( !bGlobalAxis )
+						MAT_fn_vApplyOnVector(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+					MTH3D_M_vNormalizeVector(&stJ, &stPositionToReach);
+				}
+				if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stJ), MTH_M_xConstFloatToReal(0.001f)) &&
+					MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stJ), MTH_M_xConstFloatToReal(0.001f)))
+				{
+					if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(&stTempVector), MTH_M_xConstFloatToReal(0.001f)) &&
+						MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(&stTempVector), MTH_M_xConstFloatToReal(0.001f)))
+						stTempVector = stK;
+				}
+				else
+				{
+					MTH3D_M_vSetVectorElements(&stTempVector, MTH_M_xNeg(MTH3D_M_xGetXofVector(&stJ)), MTH_M_xNeg(MTH3D_M_xGetYofVector(&stJ)), MTH_M_xAdd(MTH3D_M_xGetZofVector(&stJ), 2.0f));
+				}
+				b_ucKisUp = MTH_M_bGreaterEqual(MTH_M_xSign(MTH3D_M_xGetZofVector(&stK)), MTH_C_ZERO);
+				MTH3D_M_vCrossProductVectorWithoutBuffer(&stI, &stTempVector, &stJ);
+				MTH3D_M_vSetZofVector(&stI, MTH_C_ZERO)
+				MTH3D_M_vCrossProductVectorWithoutBuffer(&stK, &stI, &stJ);
+				if ( MTH_M_bGreaterEqual(MTH_M_xSign(MTH3D_M_xGetZofVector(&stK)), MTH_C_ZERO) != b_ucKisUp )
+					MTH3D_M_vNegVector(&stK, &stK);
+				MTH3D_M_vCrossProductVectorWithoutBuffer(&stI, &stJ, &stK);
+				MTH3D_M_vNormalizeVector(&stI, &stI);
+				MTH3D_M_vNormalizeVector(&stK, &stK);
+				MAT_fn_vSetRotationVectors(hGLobalMovedMatrix, &stI, &stJ, &stK);
+				if ( bTranslationChanged )
+				{
+					MAT_fn_vApplyOnVector(&stGlobalTranslation, hGLobalMovedMatrix, &stGlobalTranslation);
+					MTH3D_M_vSubVector(&stPositionToReach, &M_GetSetParam_stVertexValue(&stParam), &stGlobalTranslation);
+					goto label_RelativeMovePerso;
+				}
+			}
+			break;
+		case eProc_RelativeMoveModule:
+		case eProc_RelativeMovePerso:
+label_RelativeMovePerso:
+			if ( !bGlobalAxis )
+				MAT_fn_vApplyOnVector(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+			POS_fn_vGetTranslationVector(hGLobalMovedMatrix, &stTempVector);
+			MTH3D_M_vAddVector(&stPositionToReach, &stPositionToReach, &stTempVector);
+			goto label_SetPersoAbsolutePosition;
+		case eProc_SetModuleAbsolutePosition:
+			if (!bGlobalAxis)
+				MAT_fn_vApplyOnVertex(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+		case eProc_SetPersoAbsolutePosition:
+label_SetPersoAbsolutePosition:
+			POS_fn_vGetTranslationVector(hGLobalMovedMatrix, &stGlobalTranslation);
+			POS_fn_vSetTranslationVector(hGLobalMovedMatrix, &stPositionToReach);
+			if
+				(
+				( (eProcedureId == eProc_SetPersoAbsolutePosition) || (eProcedureId == eProc_RelativeMovePerso) )
+				&& hDynam && fn_p_stDynamGetDynamics(hDynam)
+				)
+				MEC_vImposeTranslation(fn_p_stDynamGetDynamics(hDynam),&stPositionToReach);
+			break;
+	default:
+		goto label_End;
+	}
+	HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+	for (hChild = hNewSuperObjPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+		HIE_fn_vInvalidateHierarchy(hChild);
+	if ( ( ucChannel == C_ucUnknownChannel ) && hDynam )
+	{
+		struct DNM_stDynamics * pstDynamic = fn_p_stDynamGetDynamics ( hDynam ) ;
+		if ( pstDynamic )
+		{
+			if ( bScaleChanged )
+			{
+				DNM_M_vDynamicsSetScale (
+						pstDynamic ,
+						MTH3D_M_xGetXofVector ( & stPositionToReach ) ,
+						MTH3D_M_xGetYofVector ( & stPositionToReach ) ,
+						MTH3D_M_xGetZofVector ( & stPositionToReach)
+					);
+				DNM_M_vDynamicsSetChangeScale ( pstDynamic , TRUE ) ;
+			}
+			MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hGLobalMovedMatrix);
+		}
+	}
+label_End:
+	if (ucChannel != C_ucUnknownChannel)
+	{
+		M_GetMSHandle(hCharSO,3dData)->bAnimMatrixChanged = TRUE;
+	}
+	return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stWorldMapProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);

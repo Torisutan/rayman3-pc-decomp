@@ -8,8 +8,9 @@
 #include "PO.h"
 #include "LST.h"
 
+#include "MTH.h"
+
 unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
-void FUN_0058e6d0(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex);
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
 static struct GEO_tdstColor_ gs_a_stTabColor[10000];
@@ -21,6 +22,33 @@ ACP_tdxHandleToRadiosity ISI_fn_hCreateISI(ACP_tdxIndex xNbLOD);
 struct ISI_tdstColor_ *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD, ACP_tdxIndex xNbVertices);
 
 void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
+
+void FUN_0058e6d0(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex)
+{
+    short i;
+    float xLum;
+    float xInv;
+
+    for (i = 0; i < xNbVertex; i++)
+    {
+        if (*(unsigned long *)&p_stColor[i].xR & 0x80000000)
+            p_stColor[i].xR = 0.0f;
+        if (*(unsigned long *)&p_stColor[i].xG & 0x80000000)
+            p_stColor[i].xG = 0.0f;
+        if (*(unsigned long *)&p_stColor[i].xB & 0x80000000)
+            p_stColor[i].xB = 0.0f;
+        xLum = (MTH_M_xMax(p_stColor[i].xR, MTH_M_xMax(p_stColor[i].xG, p_stColor[i].xB)) + MTH_M_xMin(p_stColor[i].xR, MTH_M_xMin(p_stColor[i].xG, p_stColor[i].xB))) * 0.5f;
+        if (xLum > 1.0f)
+        {
+            xInv = 1.0f / xLum;
+            p_stColor[i].xR *= xInv;
+            p_stColor[i].xG *= xInv;
+            p_stColor[i].xB *= xInv;
+            xLum = (xLum - 1.0f) * 0.5f + 1.0f;
+        }
+        p_fLightMap[i] = xLum * 0.5f;
+    }
+}
 
 void FUN_0058e7f0(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap)
 {
