@@ -668,18 +668,18 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             else
             {
                 p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint1];
-                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
-                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint1];
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0])
+                    xAlpha = GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0][lPoint1];
                 GLI_M_vGetVertexColor(0);
                 p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint2];
                 xAlpha = 1.0f;
-                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
-                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint2];
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0])
+                    xAlpha = GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0][lPoint2];
                 GLI_M_vGetVertexColor(1);
                 p_stRLI = &ISI_fn_dGetVertexRLI(hISI)[lPoint3];
                 xAlpha = 1.0f;
-                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0])
-                    xAlpha = ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[0][lPoint3];
+                if (GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0])
+                    xAlpha = GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[0][lPoint3];
                 GLI_M_vGetVertexColor(2);
             }
             stTriangle.a3_stUV[0].xX = d_stUV[p_stFaceUV->a3_xIndex[0]].xU + xTransU;

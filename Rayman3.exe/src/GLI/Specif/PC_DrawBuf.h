@@ -16,6 +16,7 @@ typedef struct GLI_tdstElementBuffers_ {
     unsigned long ulFirstVertex;
     unsigned long ulFirstPoint;
     long lUnknown3C;
+    short a_xIndex[1];
 } GLI_tdstElementBuffers;
 
 #endif

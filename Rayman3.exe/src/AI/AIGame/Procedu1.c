@@ -21,6 +21,8 @@
 #include "PCS.h"
 #include "POS.h"
 
+void fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
+
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucType, unsigned short uwIndex, struct HIE_tdstSuperObject_ *hPerso);
 
 struct HIE_tdstSuperObject_ *g_hSPOChangeFlag;
@@ -39,6 +41,7 @@ struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 union AI_tduFloatBits_ { float f; unsigned int u; };
 
+void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
@@ -400,6 +403,86 @@ struct tdstNodeInterpret_* fn_p_stCollideReinitCommunicationProc(struct HIE_tdst
     for (wIndex = 0; wIndex < 2; wIndex++)
         fn_vCollSetSetColliderReal(hCollSet, wIndex, 0.0f);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ * fn_p_st3DProc_ForReorientation(struct HIE_tdstSuperObject_ * p_SuperObjPerso, struct tdstNodeInterpret_ * p_stTree)
+{
+	struct tdstGetSetParam_ stParam;
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+	struct HIE_tdstSuperObject_ * hNewSuperObjPerso = p_SuperObjPerso;
+	struct HIE_tdstSuperObject_ * hChannelSuperObject = NULL;
+	struct HIE_tdstSuperObject_ * hCharSO;
+	unsigned char uwChannel = C_ucUnknownChannel;
+	unsigned char uwSecondaryMode;
+	struct MTH3D_tdstVector_ stImposedAxis, stProposedAxis, stGlobalTranslation, stInducedTranslation;
+	unsigned char bTranslationChanged = 0;
+	unsigned char bGlobalVectors = 1;
+	struct MTH3D_tdstVector_ stTmp;
+	struct HIE_tdstSuperObject_ * hChild;
+	struct MAT_tdstTransformation_ * hMatrix;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+	hCharSO = hNewSuperObjPerso;
+	switch (eProcedureId)
+	{
+	case eProc_SetFullModuleOrientationWithOffset:
+	case eProc_SetFullModuleOrientation:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		uwChannel = M_GetSetParam_ucValue(&stParam);
+		if (uwChannel == C_ucUnknownChannel)
+			return fn_p_stSwapNextParameter(p_stTree);
+		hChannelSuperObject = (uwChannel <= M_GetMSHandle(hNewSuperObjPerso, 3dData)->ulNumberOfChannels) ? fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso, 3dData)->hArrayOfChannels, uwChannel) : NULL;
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		bGlobalVectors = M_GetSetParam_ucValue(&stParam);
+		bTranslationChanged |= (eProcedureId == eProc_SetFullModuleOrientationWithOffset);
+	case eProc_SetFullPersoOrientation:
+	case eProc_SetFullPersoOrientationWithOffset:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		stImposedAxis = M_GetSetParam_stVectorValue(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		stProposedAxis = M_GetSetParam_stVectorValue(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		uwSecondaryMode = M_GetSetParam_ucValue(&stParam);
+		bTranslationChanged |= (eProcedureId == eProc_SetFullPersoOrientationWithOffset);
+		if (bTranslationChanged)
+		{
+			p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+			stGlobalTranslation = M_GetSetParam_stVectorValue(&stParam);
+		}
+		break;
+	default:
+		return p_stTree;
+	}
+	HIE_fn_vUpdateGlobalMatrix(hNewSuperObjPerso);
+	if (uwChannel != C_ucUnknownChannel)
+	{
+		if (!bGlobalVectors)
+		{
+			hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+			MAT_fn_vApplyOnVector(&stImposedAxis, hMatrix, &stImposedAxis);
+			MAT_fn_vApplyOnVector(&stProposedAxis, hMatrix, &stProposedAxis);
+		}
+		if (hChannelSuperObject)
+			hNewSuperObjPerso = hChannelSuperObject;
+	}
+	hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+	if (bTranslationChanged)
+		MAT_fn_vApplyOnVector(&stInducedTranslation, hMatrix, &stGlobalTranslation);
+	AI_vComputeNewRotationMatrix(hMatrix, stImposedAxis, stProposedAxis, uwSecondaryMode);
+	if (bTranslationChanged)
+	{
+		MAT_fn_vApplyOnVector(&stTmp, hMatrix, &stGlobalTranslation);
+		MTH3D_M_vSubVector(&stInducedTranslation, &stInducedTranslation, &stTmp);
+		POS_fn_vGetTranslationVector(hMatrix, &stGlobalTranslation);
+		MTH3D_M_vAddVector(&stGlobalTranslation, &stGlobalTranslation, &stInducedTranslation);
+		POS_fn_vSetTranslationVector(hMatrix, &stGlobalTranslation);
+	}
+	fn_vUpdateSuperObjectAfter3DChanges(hNewSuperObjPerso, hMatrix, bTranslationChanged ? &stGlobalTranslation : NULL, (ACP_tdxBool)(uwChannel == C_ucUnknownChannel));
+	for (hChild = hNewSuperObjPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+		HIE_fn_vInvalidateHierarchy(hChild);
+	if (uwChannel != C_ucUnknownChannel)
+		M_GetMSHandle(hCharSO, 3dData)->bAnimMatrixChanged = TRUE;
+	return p_stTree;
 }
 
 void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode)

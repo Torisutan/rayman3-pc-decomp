@@ -13,7 +13,7 @@ struct MTH3D_tdstVector_;
 struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;
-    int d_dfVertexTransparency;
+    float** d_dfVertexTransparency;
     unsigned char ucUnknown0C;
     unsigned char ucUnknown0D;
     short* d_xListOfElementsTypes;

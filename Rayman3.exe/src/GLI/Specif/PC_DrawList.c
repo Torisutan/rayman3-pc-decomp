@@ -490,7 +490,7 @@ void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             {
                 if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
                 {
-                    float **d_dfTransparency = (float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency;
+                    float **d_dfTransparency = GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency;
 
                     if (bOpaque == TRUE && (d_dfTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] == NULL || GLI_BIG_GLOBALS->pvUnknown_5A590 != NULL))
                     {
@@ -509,7 +509,7 @@ void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
                         } while (--i);
                         p_stBuffers->p_stVertexBuffer->lpVtbl->Unlock(p_stBuffers->p_stVertexBuffer);
                     }
-                    if (GLI_BIG_GLOBALS->pvUnknown_5A590 == NULL && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] != NULL)
+                    if (GLI_BIG_GLOBALS->pvUnknown_5A590 == NULL && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] != NULL)
                     {
                         unsigned long *p_ulVertex;
                         unsigned char ucSize = 7;
@@ -517,12 +517,12 @@ void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
                         short *p_xIndex;
 
                         bOpaque = TRUE;
-                        p_xIndex = (short *)(p_stBuffers + 1);
+                        p_xIndex = p_stBuffers->a_xIndex;
                         GLI_M_vLockElement(p_stBuffers, p_ulVertex, ucSize);
                         i = p_stBuffers->ulNbPoints;
                         do
                         {
-                            p_ulVertex[6] = (p_ulVertex[6] & 0xFFFFFF) | ((long)(((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
+                            p_ulVertex[6] = (p_ulVertex[6] & 0xFFFFFF) | ((long)(GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
                             p_xIndex += p_stElement->xNbUVStages + 1;
                             p_ulVertex += ucSize;
                         } while (--i);

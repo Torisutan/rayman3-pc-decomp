@@ -205,123 +205,6 @@ long FUN_0047d390(void)
     return 1;
 }
 
-void FUN_0047e9b0(void)
-{
-    if (GLI_BIG_GLOBALS->lCurrentDrawMask & GLI_C_lIsWriteZBuffer)
-    {
-        if (DAT_007eaf60.ulZWriteEnable != FALSE)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
-            DAT_007eaf60.ulZWriteEnable = FALSE;
-        }
-    }
-    else
-    {
-        if (DAT_007eaf60.ulZWriteEnable != TRUE)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, TRUE);
-            DAT_007eaf60.ulZWriteEnable = TRUE;
-        }
-    }
-}
-
-void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown)
-{
-    if (p_stElement->hVisualMaterial->ulNbTextureStages < 2
-        && (d_lUnknown == NULL || d_lUnknown[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == 0)
-        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
-        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
-        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
-        && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-        p_stElement->ulUnknown48 = 6;
-    else
-        p_stElement->ulUnknown48 = 0;
-}
-
-void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
-{
-    if (p_stElement->hVisualMaterial->ulNbTextureStages < 2)
-    {
-        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
-            && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
-            && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
-            && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-            p_stElement->ulUnknown48 = 7;
-        else
-            p_stElement->ulUnknown48 = 0;
-    }
-}
-
-void FUN_004834a0(unsigned long ulFunction)
-{
-    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    struct GLI_tdstMaterial_ *hMaterial;
-    struct GLI_tdstTexture_ *hTexture;
-    unsigned long ulColor;
-    float xAlpha;
-    float xTmp;
-
-    if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
-    p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
-    FUN_00485e60(p_stGlobals->hCurrentMaterial);
-    FUN_004831a0(ulFunction);
-    if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
-    {
-        xAlpha = 1.0f;
-        ulColor = 0xFFFFFFFF;
-    }
-    else if (p_stGlobals->xGlobalAlpha >= 0.98f)
-    {
-        xAlpha = 0.5f;
-        ulColor = 0xFFFFFFFF;
-    }
-    else
-    {
-        xTmp = p_stGlobals->xGlobalAlpha + 49152.0f;
-        ulColor = GLI_M_ulColor(*(long *)&xTmp, p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
-        xAlpha = p_stGlobals->xGlobalAlpha * 0.5f;
-    }
-    hMaterial = p_stGlobals->hCurrentMaterial;
-    if (hMaterial->a_stMultiMaterial[0].pst_Texture && (hMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x200))
-        ulColor = (ulColor & 0xFF000000) | GLI_M_ulColor(0, hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
-    p_stGlobals->ulColorInitForSprite = ulColor;
-    p_stGlobals->GLI_stColorsAdd = hMaterial->stAmbient;
-    p_stGlobals->GLI_stColorsMul = hMaterial->stDiffuse;
-    p_stGlobals->GLI_stColorsAdd.xR += p_stGlobals->GLI_aDEF_stColorsRLIA.xR * p_stGlobals->GLI_stColorsMul.xR;
-    p_stGlobals->GLI_stColorsAdd.xG += p_stGlobals->GLI_aDEF_stColorsRLIA.xG * p_stGlobals->GLI_stColorsMul.xG;
-    p_stGlobals->GLI_stColorsAdd.xB += p_stGlobals->GLI_aDEF_stColorsRLIA.xB * p_stGlobals->GLI_stColorsMul.xB;
-    p_stGlobals->GLI_stColorsAdd.xA += p_stGlobals->GLI_aDEF_stColorsRLIA.xA * p_stGlobals->GLI_stColorsMul.xA;
-    if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
-    {
-        p_stGlobals->GLI_stColorsAdd.xA = 1.0f;
-        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
-    }
-    else if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive)
-    {
-        p_stGlobals->GLI_stColorsAdd.xA = xAlpha;
-        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
-    }
-    hTexture = hMaterial->a_stMultiMaterial[0].pst_Texture;
-    if (hTexture != (struct GLI_tdstTexture_ *)1 && hTexture != NULL && (hTexture->ulTextureCaps & 0x20) && (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive))
-    {
-        p_stGlobals->GLI_stColorsAdd.xR = xAlpha;
-        p_stGlobals->GLI_stColorsAdd.xG = xAlpha;
-        p_stGlobals->GLI_stColorsAdd.xB = xAlpha;
-        p_stGlobals->GLI_stColorsAdd.xA = xAlpha;
-        p_stGlobals->GLI_stColorsMul.xR = 0.0f;
-        p_stGlobals->GLI_stColorsMul.xG = 0.0f;
-        p_stGlobals->GLI_stColorsMul.xB = 0.0f;
-        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
-    }
-    p_stGlobals->GLI_stColorsAdd.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xB += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xB += DAT_005f5e20;
-}
-
 static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_ *p_stMulti)
 {
     if (p_stMulti->c_UVSource < 4)
@@ -416,7 +299,7 @@ void FUN_0047d3a0(void)
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && ((float **)p_stGlobals->p_stObj->d_dfVertexTransparency)[DAT_007eafac->ulSetMaterialFunction]
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction]
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
@@ -598,7 +481,7 @@ void FUN_0047d3a0(void)
             GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
             break;
         }
-        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[DAT_007eafac->ulSetMaterialFunction])
+        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction])
         {
             GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
             GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
@@ -669,6 +552,26 @@ void FUN_0047d3a0(void)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
             DAT_007eb020[0].p_stTexture = NULL;
+        }
+    }
+}
+
+void FUN_0047e9b0(void)
+{
+    if (GLI_BIG_GLOBALS->lCurrentDrawMask & GLI_C_lIsWriteZBuffer)
+    {
+        if (DAT_007eaf60.ulZWriteEnable != FALSE)
+        {
+            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
+            DAT_007eaf60.ulZWriteEnable = FALSE;
+        }
+    }
+    else
+    {
+        if (DAT_007eaf60.ulZWriteEnable != TRUE)
+        {
+            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, TRUE);
+            DAT_007eaf60.ulZWriteEnable = TRUE;
         }
     }
 }
@@ -837,4 +740,101 @@ void FUN_0047fe10(void)
             DAT_007eb020[0].p_stTexture = NULL;
         }
     }
+}
+
+void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown)
+{
+    if (p_stElement->hVisualMaterial->ulNbTextureStages < 2
+        && (d_lUnknown == NULL || d_lUnknown[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == 0)
+        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
+        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
+        && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
+        && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
+        p_stElement->ulUnknown48 = 6;
+    else
+        p_stElement->ulUnknown48 = 0;
+}
+
+void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+{
+    if (p_stElement->hVisualMaterial->ulNbTextureStages < 2)
+    {
+        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
+            && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
+            && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
+            && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
+            p_stElement->ulUnknown48 = 7;
+        else
+            p_stElement->ulUnknown48 = 0;
+    }
+}
+
+void FUN_004834a0(unsigned long ulFunction)
+{
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    struct GLI_tdstMaterial_ *hMaterial;
+    struct GLI_tdstTexture_ *hTexture;
+    unsigned long ulColor;
+    float xAlpha;
+    float xTmp;
+
+    if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
+    p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
+    FUN_00485e60(p_stGlobals->hCurrentMaterial);
+    FUN_004831a0(ulFunction);
+    if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
+    {
+        xAlpha = 1.0f;
+        ulColor = 0xFFFFFFFF;
+    }
+    else if (p_stGlobals->xGlobalAlpha >= 0.98f)
+    {
+        xAlpha = 0.5f;
+        ulColor = 0xFFFFFFFF;
+    }
+    else
+    {
+        xTmp = p_stGlobals->xGlobalAlpha + 49152.0f;
+        ulColor = GLI_M_ulColor(*(long *)&xTmp, p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
+        xAlpha = p_stGlobals->xGlobalAlpha * 0.5f;
+    }
+    hMaterial = p_stGlobals->hCurrentMaterial;
+    if (hMaterial->a_stMultiMaterial[0].pst_Texture && (hMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x200))
+        ulColor = (ulColor & 0xFF000000) | GLI_M_ulColor(0, hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
+    p_stGlobals->ulColorInitForSprite = ulColor;
+    p_stGlobals->GLI_stColorsAdd = hMaterial->stAmbient;
+    p_stGlobals->GLI_stColorsMul = hMaterial->stDiffuse;
+    p_stGlobals->GLI_stColorsAdd.xR += p_stGlobals->GLI_aDEF_stColorsRLIA.xR * p_stGlobals->GLI_stColorsMul.xR;
+    p_stGlobals->GLI_stColorsAdd.xG += p_stGlobals->GLI_aDEF_stColorsRLIA.xG * p_stGlobals->GLI_stColorsMul.xG;
+    p_stGlobals->GLI_stColorsAdd.xB += p_stGlobals->GLI_aDEF_stColorsRLIA.xB * p_stGlobals->GLI_stColorsMul.xB;
+    p_stGlobals->GLI_stColorsAdd.xA += p_stGlobals->GLI_aDEF_stColorsRLIA.xA * p_stGlobals->GLI_stColorsMul.xA;
+    if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
+    {
+        p_stGlobals->GLI_stColorsAdd.xA = 1.0f;
+        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
+    }
+    else if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive)
+    {
+        p_stGlobals->GLI_stColorsAdd.xA = xAlpha;
+        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
+    }
+    hTexture = hMaterial->a_stMultiMaterial[0].pst_Texture;
+    if (hTexture != (struct GLI_tdstTexture_ *)1 && hTexture != NULL && (hTexture->ulTextureCaps & 0x20) && (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotLightAlphaSensitive))
+    {
+        p_stGlobals->GLI_stColorsAdd.xR = xAlpha;
+        p_stGlobals->GLI_stColorsAdd.xG = xAlpha;
+        p_stGlobals->GLI_stColorsAdd.xB = xAlpha;
+        p_stGlobals->GLI_stColorsAdd.xA = xAlpha;
+        p_stGlobals->GLI_stColorsMul.xR = 0.0f;
+        p_stGlobals->GLI_stColorsMul.xG = 0.0f;
+        p_stGlobals->GLI_stColorsMul.xB = 0.0f;
+        p_stGlobals->GLI_stColorsMul.xA = 0.0f;
+    }
+    p_stGlobals->GLI_stColorsAdd.xR += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsAdd.xG += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsAdd.xB += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsMul.xR += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsMul.xG += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsMul.xB += DAT_005f5e20;
 }

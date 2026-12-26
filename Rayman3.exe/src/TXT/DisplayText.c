@@ -16,6 +16,10 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 
+extern unsigned char DAT_0063be84;
+void FUN_00470ae0(void);
+void FUN_00470b00(void);
+
 struct _JFFTXT_ {
     int pString;
     float a3_Pos[3];
@@ -56,6 +60,8 @@ struct _JFFTXT_ g_JFFTXT[200];
     }
 
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
+void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT_* p);
+void TXT_vReinitStates(void);
 
 static __inline unsigned int TXT_strlen(const char* s)
 {
@@ -307,6 +313,80 @@ void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar
     }
 }
 
+void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLenght)
+{
+    struct _JFFTXT_* p;
+    int i;
+    unsigned char ucDrawThisString;
+    int trsp;
+    struct MTH3D_tdstVector_ x1;
+    struct MTH3D_tdstVector_ x2;
+
+    FUN_00470ae0();
+    for (i = 0; i < 200; i++)
+    {
+        p = &g_JFFTXT[i];
+        if (p->ucTransparency && p->pString && (p->DestinationViewport == g_ucCurrentViewport))
+        {
+            if (!fn_bIsEngineInPause() || p->ucDrawThisStringDuringPauseGame)
+            {
+                if (p->bOther & 1)
+                {
+                    trsp = p->ucTransparency - (int)(fFrameLenght * -200.0f);
+                    if (trsp >= 255)
+                    {
+                        trsp = 255;
+                        p->bOther &= 0xFE;
+                    }
+                    p->ucTransparency = trsp;
+                }
+                else if (p->bOther & 2)
+                {
+                    trsp = p->ucTransparency - (int)(fFrameLenght * 200.0f);
+                    if (trsp <= 0)
+                    {
+                        trsp = 0;
+                        p->bOther &= 0xFD;
+                    }
+                    p->ucTransparency = trsp;
+                }
+
+                if (p->bOther & 8)
+                {
+                    DAT_0063be84 = 0;
+                    if (p->bOther & 0x40)
+                        g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 0;
+                    else
+                        g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
+                    x1.xX = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
+                    x1.xY = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
+                    TXT_g_StringExtents[2] = x1.xX;
+                    TXT_g_StringExtents[0] = x1.xX;
+                    TXT_g_StringExtents[3] = x1.xY;
+                    TXT_g_StringExtents[1] = x1.xY;
+                    TXT_vReinitStates();
+                    TXT_g_GettingExtents = 1;
+                    TXT_vDrawString(p_stVpt, p);
+                    TXT_g_GettingExtents = 0;
+                    TXT_vReinitStates();
+
+                    x1.xX = MTH_M_xSub(TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth, 1.0f);
+                    x1.xY = MTH_M_xSub(TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight, 1.0f);
+                    x2.xX = MTH_M_xAdd(TXT_g_StringExtents[2] * 100.0f / (float)p_stVpt->dwWidth, 1.0f);
+                    x2.xY = MTH_M_xAdd(TXT_g_StringExtents[3] * 100.0f / (float)p_stVpt->dwHeight, 1.0f);
+                    GLI_vDisplayFrame(&x1, &x2, MTH_M_xMul(p->ucTransparency, 0.7f), p_stVpt);
+                    DAT_0063be84 = 1;
+                    g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
+                }
+                GLI_vSetGlobalAlpha((float)p->ucTransparency);
+                TXT_vDrawString(p_stVpt, p);
+            }
+        }
+    }
+    FUN_00470b00();
+    DAT_0063be84 = 0;
+}
+
 void TXT_vInit(void)
 {
     int i;
@@ -354,6 +434,97 @@ float TXT_fn_fGetKerning(unsigned char ucFont, unsigned char ucFirst, unsigned c
         }
     }
     return 0.0f;
+}
+
+float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
+{
+    float fUorigin;
+    float fVorigin;
+    float fU;
+    float fV;
+    float fHeight;
+    float fWidth;
+    struct _tdstDefCharacter stDefC;
+    float fKerning;
+    float dx1;
+    float dx2;
+    float dy1;
+    float dy2;
+    float alphaval;
+
+    stDefC = g_ListOfFonts[g_ucCurrentNumFont].TabOfCharacter[cChar];
+
+    if (!stDefC.ucDef)
+        return 16.0f;
+
+    if (stDefC.ucRefToFontBitmap != g_ucCurrentNumTextureFont)
+    {
+        g_ucCurrentNumTextureFont = stDefC.ucRefToFontBitmap;
+        g_p_TextData = (int)g_TabBitmapFont[stDefC.ucRefToFontBitmap].p_TextureData;
+        TEX_fn_vSetTextureCaps(g_p_TextData, TEX_fn_lGetTextureCaps(g_p_TextData) | 0x200);
+        GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
+        GLI_xSetMaterialTexture(g_hMaterialForText, g_p_TextData);
+        g_fOOTexWidth = 1.0f / (float)TEX_fn_lGetTextureRealWidth(g_p_TextData);
+        g_fOOTexHeight = 1.0f / (float)TEX_fn_lGetTextureRealHeight(g_p_TextData);
+    }
+
+    fUorigin = (float)stDefC.uwX;
+    fVorigin = (float)stDefC.uwY;
+    fU = (float)stDefC.uwW;
+    fV = (float)stDefC.uwH;
+    fUorigin *= g_fOOTexWidth;
+    fVorigin *= g_fOOTexHeight;
+    fU *= g_fOOTexWidth;
+    fV *= g_fOOTexHeight;
+    fWidth = g_fCurrentSizeFontW * (float)stDefC.uwW;
+    fHeight = g_fCurrentSizeFontH * (float)stDefC.uwH;
+    fWidth = TXT_g_CurrentWidthRatio * (fWidth * (0.0015625f * (float)g_p_stVpt->dwWidth));
+    fHeight = TXT_g_CurrentHeightRatio * (fHeight * (0.0020833f * (float)g_p_stVpt->dwHeight));
+
+    if (!g_ucPreviousChar)
+        fKerning = 0.0f;
+    else
+        fKerning = TXT_fn_fGetKerning(g_ucCurrentNumFont, g_ucPreviousChar, cChar, &stDefC);
+    fX += g_fCurrentSizeFontW * fKerning;
+
+    fY -= fHeight;
+    fY += 0.0020833f * (g_fCurrentSizeFontH * (TXT_g_CurrentHeightRatio * ((float)g_p_stVpt->dwHeight * (float)stDefC.wYBaseLine)));
+
+    if (!TXT_g_GettingExtents)
+    {
+        if (TXT_g_WeirdThing)
+        {
+            dx1 = FLOAT_RANGED_RANDOM(-0.7f * fWidth, 0.0f);
+            dx2 = FLOAT_RANGED_RANDOM(0.0f, 0.7f * fWidth);
+            dy1 = FLOAT_RANGED_RANDOM(-0.7f * fHeight, 0.0f);
+            dy2 = FLOAT_RANGED_RANDOM(0.0f, 0.7f * fHeight);
+
+            alphaval = GLI_vGetGlobalAlpha();
+            GLI_vSetGlobalAlpha(FLOAT_RANGED_RANDOM(80.0f, 200.0f));
+            FUN_0047ea10();
+
+            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX + dx1, fX + fWidth + dx2, fY + dy1, fY + fHeight + dy2, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
+
+            GLI_vSetGlobalAlpha(alphaval);
+        }
+        else
+        {
+            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX, fX + fWidth, fY, fY + fHeight, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
+        }
+    }
+    else
+    {
+        if (fX < TXT_g_StringExtents[0]) TXT_g_StringExtents[0] = fX;
+        if (fY < TXT_g_StringExtents[1]) TXT_g_StringExtents[1] = fY;
+        if (fX + fWidth > TXT_g_StringExtents[2]) TXT_g_StringExtents[2] = fX + fWidth;
+        if (fY + fHeight > TXT_g_StringExtents[3]) TXT_g_StringExtents[3] = fY + fHeight;
+    }
+
+    if (fHeight > g_fLetterHeightMax)
+        g_fLetterHeightMax = fHeight;
+
+    g_ucPreviousChar = cChar;
+    return g_fInterLetterRatio * (fWidth + g_fCurrentSizeFontW * fKerning);
 }
 
 void TXT_fn_fComputePixelLengthOfString(char* _szText, float* W, float* H)

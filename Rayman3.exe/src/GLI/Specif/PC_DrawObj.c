@@ -2587,7 +2587,7 @@ BOOL FUN_004869b0(struct GEO_tdstGeometricObject_ **d_hObjects, long lNbObjects)
 
     for (i = 0; i < lNbObjects; i++)
     {
-        if (d_hObjects[i] != NULL && d_hObjects[i]->d_dfVertexTransparency != 0 && !d_hObjects[i]->ucUnknown0C)
+        if (d_hObjects[i] != NULL && d_hObjects[i]->d_dfVertexTransparency != NULL && !d_hObjects[i]->ucUnknown0C)
             return TRUE;
     }
     return FALSE;

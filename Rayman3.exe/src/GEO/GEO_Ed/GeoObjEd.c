@@ -24,7 +24,7 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, s
     memset(p_stLocalObject->d_stListOfPoints, 0, xNbPoints * sizeof(struct MTH3D_tdstVector_));
     p_stLocalObject->d_stListOfPointsNormals = (struct MTH3D_tdstVector_*)HMU_fn_p_vMalloc(xNbPoints * sizeof(struct MTH3D_tdstVector_), 1);
     memset(p_stLocalObject->d_stListOfPointsNormals, 0, xNbPoints * sizeof(struct MTH3D_tdstVector_));
-    p_stLocalObject->d_dfVertexTransparency = 0;
+    p_stLocalObject->d_dfVertexTransparency = NULL;
     p_stLocalObject->d_stListOfEdges = NULL;
     p_stLocalObject->ucUnknown0C = 0;
     p_stLocalObject->ucUnknown0D = 0;

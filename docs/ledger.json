@@ -8909,6 +8909,12 @@
   "len": 39,
   "status": "EXACT"
  },
+ "0043fcc0": {
+  "name": "TXT_vAffiche",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 578,
+  "status": "EXACT"
+ },
  "0043ff10": {
   "name": "TXT_vInit",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
@@ -8925,6 +8931,12 @@
   "name": "TXT_fn_fGetKerning",
   "src": "Rayman3.exe/src/TXT/DisplayText.c",
   "len": 197,
+  "status": "EXACT"
+ },
+ "00440080": {
+  "name": "fn_fDrawAChar",
+  "src": "Rayman3.exe/src/TXT/DisplayText.c",
+  "len": 1281,
   "status": "EXACT"
  },
  "00440590": {
@@ -16781,6 +16793,12 @@
   "len": 141,
   "status": "EXACT"
  },
+ "00487170": {
+  "name": "FUN_00487170",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
+  "len": 4247,
+  "status": "EXACT"
+ },
  "00488210": {
   "name": "FUN_00488210",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
@@ -18423,6 +18441,12 @@
   "name": "FUN_0049a5f0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_HatchLines.c",
   "len": 92,
+  "status": "EXACT"
+ },
+ "0049a650": {
+  "name": "FUN_0049a650",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_HatchLines.c",
+  "len": 1130,
   "status": "EXACT"
  },
  "0049aac0": {
@@ -20925,6 +20949,12 @@
   "name": "fn_vUpdateSuperObjectAfter3DChanges",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 84,
+  "status": "EXACT"
+ },
+ "004bcf50": {
+  "name": "fn_p_st3DProc_ForReorientation",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 996,
   "status": "EXACT"
  },
  "004bd340": {
@@ -32187,6 +32217,12 @@
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes",
   "src": "Rayman3.exe/src/COL/CsSphElt.c",
   "len": 537,
+  "status": "EXACT"
+ },
+ "00595ab0": {
+  "name": "COL_fn_vCollideStaticSphereWithStaticAlignedBox",
+  "src": "Rayman3.exe/src/COL/CsSphElt.c",
+  "len": 1568,
   "status": "EXACT"
  }
 }

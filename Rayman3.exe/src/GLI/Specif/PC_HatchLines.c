@@ -42,6 +42,9 @@ unsigned char DAT_0063bebc;
 unsigned long DAT_005c0518 = 0xFFFF0000;
 float         DAT_005c051c = 1.5f;
 
+void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV);
+void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU);
+
 void FUN_0049a470(void)
 {
     long i;
@@ -99,6 +102,129 @@ void FUN_0049a5f0(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines)
             }
         }
     }
+}
+
+__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+{
+    MTH3D_M_vMulScalarVectorORG(_p_stDest, _xScalar, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
+
+static __inline float fn_xUnknownInlinedFirst(float xMin, float xStep, float xInvStep)
+{
+    float x = (long)(xMin * xInvStep) * xStep;
+
+    return (x < xMin) ? x + xStep : x;
+}
+
+static __inline float fn_xUnknownInlinedLast(float xStart, float xMax, float xStep)
+{
+    float x = xStart;
+
+    while (x + xStep <= xMax)
+        x += xStep;
+    return x + xStep * 0.5f;
+}
+
+unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ)
+{
+    tdstHatchEnd stEnd1, stEnd2;
+    tdstHatchEnd *p_stFirst, *p_stLast;
+    struct MTH4D_tdstVector_ stEdge1;
+    struct MTH4D_tdstVector_ stEdge2;
+    struct MTH4D_tdstVector_ stCross;
+    struct MTH4D_tdstVector_ stNormal;
+    float xLength, xU, xV, xMinU, xMaxU, xMinV, xMaxV;
+    float xInvU, xInvV;
+    float xOldMinU, xOldMaxU, xOldMinV, xOldMaxV;
+    unsigned long ulNumberOfLines;
+    long i, lNumberOfEdges;
+    char a3_cEdge[3];
+    unsigned char ucFirst;
+
+    xInvU = 1.0f / xStepU;
+    xInvV = 1.0f / xStepV;
+    ulNumberOfLines = 0;
+    ucFirst = TRUE;
+    if (!DAT_0063beb0)
+        FUN_0049a470();
+    stEdge1.xX = p_stTriangle->a3_xPoint[1][0] - p_stTriangle->a3_xPoint[0][0];
+    stEdge1.xY = p_stTriangle->a3_xPoint[1][1] - p_stTriangle->a3_xPoint[0][1];
+    stEdge1.xZ = p_stTriangle->a3_xPoint[1][2] - p_stTriangle->a3_xPoint[0][2];
+    stEdge2.xX = p_stTriangle->a3_xPoint[2][0] - p_stTriangle->a3_xPoint[1][0];
+    stEdge2.xY = p_stTriangle->a3_xPoint[2][1] - p_stTriangle->a3_xPoint[1][1];
+    stEdge2.xZ = p_stTriangle->a3_xPoint[2][2] - p_stTriangle->a3_xPoint[1][2];
+    stCross.xX = stEdge1.xY * stEdge2.xZ - stEdge1.xZ * stEdge2.xY;
+    stCross.xY = stEdge1.xZ * stEdge2.xX - stEdge1.xX * stEdge2.xZ;
+    stCross.xZ = stEdge1.xX * stEdge2.xY - stEdge1.xY * stEdge2.xX;
+    xLength = stCross.xX * stCross.xX + stCross.xY * stCross.xY + stCross.xZ * stCross.xZ;
+    if (xLength == 0.0f)
+        return 0;
+    xLength = 1.0f / (float)sqrt(xLength);
+    MTH4D_vMulScalarVector(&stNormal, xLength, &stCross);
+    DAT_0063beb4 = xNoise;
+    DAT_0063beb8 = xNoiseZ;
+    xMinU = p_stTriangle->a3_stUV[0].xX;
+    xMaxU = p_stTriangle->a3_stUV[0].xX;
+    for (i = 1; i < 3; i++)
+    {
+        if (xMinU > p_stTriangle->a3_stUV[i].xX)
+            xMinU = p_stTriangle->a3_stUV[i].xX;
+        if (p_stTriangle->a3_stUV[i].xX > xMaxU)
+            xMaxU = p_stTriangle->a3_stUV[i].xX;
+    }
+    xOldMinU = xMinU;
+    xOldMaxU = xMaxU;
+    xMinU = fn_xUnknownInlinedFirst(xMinU, xStepU, xInvU);
+    xMaxU = fn_xUnknownInlinedLast(xMinU, xMaxU, xStepU);
+    if (xMinU > xOldMaxU || xMaxU < xOldMinU)
+        return 0;
+    for (xU = xMinU; xU <= xMaxU && ulNumberOfLines < ulMaxLines; xU += xStepU)
+    {
+        lNumberOfEdges = 0;
+        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[0], &p_stTriangle->a3_stUV[1]))
+            a3_cEdge[lNumberOfEdges++] = 0;
+        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[1], &p_stTriangle->a3_stUV[2]))
+            a3_cEdge[lNumberOfEdges++] = 1;
+        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[2], &p_stTriangle->a3_stUV[0]))
+            a3_cEdge[lNumberOfEdges++] = 2;
+        if (lNumberOfEdges == 3)
+            continue;
+        if (lNumberOfEdges == 2)
+        {
+            FUN_0049abc0(p_stTriangle, &stEnd1, a3_cEdge[0], xU);
+            FUN_0049abc0(p_stTriangle, &stEnd2, a3_cEdge[1], xU);
+            if (stEnd1.xV < stEnd2.xV)
+            {
+                p_stFirst = &stEnd1;
+                p_stLast = &stEnd2;
+            }
+            else
+            {
+                p_stFirst = &stEnd2;
+                p_stLast = &stEnd1;
+            }
+            xMinV = p_stFirst->xV;
+            xOldMinV = xMinV;
+            xMaxV = p_stLast->xV;
+            xOldMaxV = xMaxV;
+            xMinV = fn_xUnknownInlinedFirst(xMinV, xStepV, xInvV);
+            xMaxV = fn_xUnknownInlinedLast(xMinV, xMaxV, xStepV);
+            if (xMinV <= xOldMaxV && xMaxV >= xOldMinV)
+            {
+                for (xV = xMinV; xV <= xMaxV && ulNumberOfLines < ulMaxLines; xV += xStepV)
+                {
+                    a_stLine[ulNumberOfLines].ucUnknown21 = ucFirst;
+                    a_stLine[ulNumberOfLines].stFaceNormal.xX = stNormal.xX;
+                    a_stLine[ulNumberOfLines].stFaceNormal.xY = stNormal.xY;
+                    a_stLine[ulNumberOfLines].stFaceNormal.xZ = stNormal.xZ;
+                    ucFirst = FALSE;
+                    FUN_0049aac0(&a_stLine[ulNumberOfLines++], p_stFirst, p_stLast, xV);
+                }
+            }
+        }
+    }
+    return ulNumberOfLines;
 }
 
 void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV)

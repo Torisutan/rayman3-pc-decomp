@@ -328,7 +328,7 @@ unsigned long CUnknownWater::FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3
             a3_a4_fColor[1][0] = a3_a4_fColor[1][1] = a3_a4_fColor[1][2] = a3_a4_fColor[1][3] =
             a3_a4_fColor[2][0] = a3_a4_fColor[2][1] = a3_a4_fColor[2][2] = a3_a4_fColor[2][3] = 1.0f;
     if (m_p_stObject->d_dfVertexTransparency != 0)
-        d_fTransparency = *(float **)m_p_stObject->d_dfVertexTransparency;
+        d_fTransparency = *m_p_stObject->d_dfVertexTransparency;
     else
         d_fTransparency = NULL;
     for (i = 0; i < ulNbFaces; i++)
