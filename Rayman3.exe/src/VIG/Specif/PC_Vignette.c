@@ -135,7 +135,7 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
 }
 #pragma optimize("", on)
 
-void FUN_004fa610(void)
+void VIG_fn_vCloseBigFileVignette(void)
 {
     FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
 }

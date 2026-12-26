@@ -6,14 +6,14 @@ struct tdstFogParams_ GLI_ga_stFogTable[GLI_C_lMaxFog];
 struct tdstFogParams_* GLI_gp_stCurrentFog = GLI_ga_stFogTable;
 struct tdstFogParams_* GLI_gp_stLastFog = GLI_ga_stFogTable + GLI_C_lMaxFog;
 
-extern unsigned char DAT_0063c038;
+extern char g_bForceWhiteFog;
 
 void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,
                   MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, struct GEO_tdstColor_ *p_stFogColor)
 {
     struct tdstFogParams_ *p_stSlot;
 
-    if (DAT_0063c038)
+    if (g_bForceWhiteFog)
     {
         GLI_gp_stCurrentFog->stColor.xR = 1.0f;
         GLI_gp_stCurrentFog->stColor.xG = 1.0f;

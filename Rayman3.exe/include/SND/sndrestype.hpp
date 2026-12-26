@@ -61,7 +61,7 @@ class CResType
 {
 public:
     CResType(const char *cz_ResDataClassName, const char *cz_Name);
-    ~CResType();
+    ~CResType() {}
     bool          m_b2D;
     bool          m_b3D;
     bool          m_bPlayable;

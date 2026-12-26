@@ -30,7 +30,7 @@ extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-void FUN_00499a60(unsigned char ucChannel);
+long TEX_lComputeCompression(unsigned char ucChannel);
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
 long GLI_lGetBigestSizeOfTexture(void);
@@ -52,7 +52,7 @@ void FUN_0045dc00(void *p_vBlock);
 void GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
 void GLI_fn_vUnallocAllTextures(void);
-extern IDirect3DSurface8 *DAT_005f5e34;
+extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
 
 void GLI_vUnloadTexture(unsigned char ucChannel);
 void FUN_00471720(unsigned char ucChannel, int bReload);
@@ -91,7 +91,7 @@ void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
     GLI_gsCurrentMemoryChannel = ucChannel;
 }
 
-void FUN_00471030(unsigned char ucChannel)
+void GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
 {
     GLI_vUnloadTexture(ucChannel);
     GLI_fn_vUnallocTextureInChannel(ucChannel);
@@ -320,7 +320,7 @@ void TEX_fn_vComputeLODForAllTextures(unsigned char ucChannel)
 void GLI_vComputeTextures(unsigned char ucChannel)
 {
     GLI_vUnloadTexture(ucChannel);
-    FUN_00499a60(ucChannel);
+    TEX_lComputeCompression(ucChannel);
     TEX_fn_vComputeLODForAllTextures(ucChannel);
     FUN_00471720(ucChannel, 0);
 }
@@ -710,7 +710,7 @@ void FUN_00472150(void)
             }
         }
     }
-    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &DAT_005f5e34);
+    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &GLI_g_p_stBackBuffer);
     GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 

@@ -5,6 +5,15 @@ CSoundSemaphore::CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_Ch
 {
 }
 
+CSoundSemaphore::~CSoundSemaphore()
+{
+    iterator it;
+
+    for (it = begin(); it != end(); it++)
+        delete (*it).second;
+    clear();
+}
+
 unsigned char CSoundSemaphore::mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
 {
     unsigned char b_Answer = 0;

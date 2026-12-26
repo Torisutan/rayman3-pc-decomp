@@ -51,7 +51,7 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 #define C_uwAllocSize (4)
 #define C_uwShiftAllocSize (2)
 #define E_ucDynamic (0xFF)
-#define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_csMmg)
+#define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_MmgCriticalSection)
 #define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_MmgCriticalSection)
 #define Mmg_MLeaveCriticalSection() LeaveCriticalSection (&g_MmgCriticalSection)
 #define Mmg_M_BigBoundSize(ulSize, ucAlignment) \

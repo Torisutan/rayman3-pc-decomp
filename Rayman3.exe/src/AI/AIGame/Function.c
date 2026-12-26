@@ -31,7 +31,7 @@
 BOOL FUN_00491510(struct _D3DCAPS8 *p_stCaps);
 BOOL FUN_00496a90(struct _D3DCAPS8 *p_stCaps);
 
-extern char g_cCDROM;
+extern char g_szCDRomPath[];
 
 void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
@@ -256,7 +256,7 @@ struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
             M_EvalNextParameter(p_stValue);
             if (M_ReturnParam_lValue(p_stValue) != 0)
             {
-                *p_ucDatas = g_cCDROM;
+                *p_ucDatas = g_szCDRomPath[0];
             }
             lResult = pfnCode(p_ucDatas, a_ulTable);
         }

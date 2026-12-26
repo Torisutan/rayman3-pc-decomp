@@ -42,7 +42,7 @@ extern "C" void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial);
 extern "C" void GLI_vDrawWorldQuadWithUVsAndFade(GLD_tdstViewportAttributes_* hVp, MTH3D_tdstVector_* p_stP1, MTH3D_tdstVector_* p_stP2, MTH3D_tdstVector_* p_stP3, MTH3D_tdstVector_* p_stP4, float fU0, float fV0, float fU1, float fV1, GLI_tdstMaterial_* hMaterial, float fAlpha, float fFade);
 extern "C" int GLI_vDrawWorldSpriteWithUVsOrientedOpt(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, float fAngle);
 extern "C" void GLI_vDrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_* hVp, float* x1, float* x2, float* x3, float* x4, float U1, float V1, float U2, float V2, float fAlpha1, float fAlpha2, float fAlpha3, float fAlpha4, GLI_tdstMaterial_* pMaterial);
-extern "C" void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* pInvertedCam, float* pDirection, float sx, float sy);
+extern "C" void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* pInvertedCam, MTH3D_tdstVector_* pDirection, float sx, float sy);
 extern "C" MTH3D_tdstVector_ GLI_g_stXVect;
 extern "C" MTH3D_tdstVector_ GLI_g_stYVect;
 extern "C" void GLI_vDrawWorldOrthoPlanarOrientedSprite(float* param0, void* pMaterial, float fscaleX, float fscaleY, GLD_tdstViewportAttributes_* _p_stViewport, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, float fAngle);
@@ -1063,6 +1063,137 @@ void AGO3_TurningFistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_
     }
     m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) & 63;
     m_a_ulNbAGOs[ulFist]++;
+}
+
+void AGO3_TurningFistSmoke::Process(void)
+{
+    unsigned int ulFist;
+    unsigned int ulNbAGOs;
+    float fTimeDifference;
+    unsigned int ulEntry;
+    AGO3_TFS_SpriteData* pSpriteData;
+    unsigned int iSprite;
+    unsigned int i;
+    float fSpeed;
+
+    for (ulFist = 0; ulFist < 2; ulFist++)
+    {
+        ulNbAGOs = m_a_ulNbAGOs[ulFist];
+        if (ulNbAGOs)
+        {
+            ulEntry = m_a_ulFirstSet[ulFist];
+            pSpriteData = &m_stSprite[ulFist][ulEntry];
+            fTimeDifference = 30.0f * g_fTimeDifference;
+            while (ulNbAGOs--)
+            {
+                C_Vector a_stSpriteDirection[2];
+
+                if (pSpriteData->fTransparency <= 0.0f)
+                {
+                    m_a_ulNbAGOs[ulFist]--;
+                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & 0x3f;
+                }
+                else
+                {
+                    pSpriteData->fSize += FLOAT_RANGED_RANDOM(0.1f, 1.3f) * g_fTimeDifference * 1.3f;
+                }
+                if (pSpriteData->fTransparency == 300.0f)
+                    pSpriteData->fTransparency = 255.0f;
+                else
+                    pSpriteData->fTransparency -= FLOAT_RANGED_RANDOM(0.5f, 1.7f) * g_fTimeDifference * 500.0f;
+                fSpeed = AGO3_xFastCos(1.5707964f * (pSpriteData->fTransparency / 255.0f)) + 1.0f;
+                a_stSpriteDirection[0] = pSpriteData->a_stSpriteDirection[0];
+                a_stSpriteDirection[0] *= fTimeDifference * fSpeed;
+                a_stSpriteDirection[1] = pSpriteData->a_stSpriteDirection[1];
+                a_stSpriteDirection[1] *= fTimeDifference * fSpeed;
+                for (iSprite = 0; iSprite < pSpriteData->ulNbIntermediates + 1; iSprite++)
+                {
+                    for (i = 0; i < 3; i++)
+                    {
+                        pSpriteData->a_stSpritePosition[iSprite][i].xX += a_stSpriteDirection[0].Vector[0];
+                        pSpriteData->a_stSpritePosition[iSprite][i].xY += a_stSpriteDirection[0].Vector[1];
+                        pSpriteData->a_stSpritePosition[iSprite][i].xZ += a_stSpriteDirection[0].Vector[2];
+                    }
+                    for (; i < 6; i++)
+                    {
+                        pSpriteData->a_stSpritePosition[iSprite][i].xX += a_stSpriteDirection[1].Vector[0];
+                        pSpriteData->a_stSpritePosition[iSprite][i].xY += a_stSpriteDirection[1].Vector[1];
+                        pSpriteData->a_stSpritePosition[iSprite][i].xZ += a_stSpriteDirection[1].Vector[2];
+                    }
+                }
+                ulEntry++;
+                if (ulEntry == 50)
+                {
+                    ulEntry = 0;
+                    pSpriteData = &m_stSprite[ulFist][0];
+                }
+                else
+                {
+                    pSpriteData++;
+                }
+            }
+        }
+    }
+    if (m_a_ulNbAGOs[0] == 0 && m_a_ulNbAGOs[1] == 0)
+    {
+        m_pAGO3_TFS_Object = 0;
+        m_Finished = 1;
+    }
+}
+
+void AGO3_TurningFistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
+{
+    unsigned int iSprite;
+    unsigned int i;
+    AGO3_TFS_SpriteData* pSpriteData;
+    unsigned int ulEntry;
+    unsigned int ulNbAGOs;
+    unsigned int ulFist;
+    for (ulFist = 0; ulFist < 2; ulFist++)
+    {
+        ulNbAGOs = m_a_ulNbAGOs[ulFist];
+        if (ulNbAGOs)
+        {
+            ulEntry = (m_a_ulFirstFree[ulFist] + 49) % 50;
+            pSpriteData = &m_stSprite[ulFist][ulEntry];
+            while (ulNbAGOs--)
+            {
+                GLI_vSetGlobalAlpha(pSpriteData->fTransparency);
+                for (i = 0; i < 6; i++)
+                {
+                    float fSize = pSpriteData->fSize;
+                    if (pSpriteData->a_ulType[i] == 0)
+                        GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[0][i], m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+                    else
+                        GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[0][i], m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+                }
+                if (pSpriteData->ulNbIntermediates)
+                {
+                    for (iSprite = 1; iSprite < pSpriteData->ulNbIntermediates + 1; iSprite++)
+                    {
+                        float fSize = pSpriteData->fSize;
+                        for (i = 0; i < 6; i++)
+                        {
+                            if (pSpriteData->a_ulType[i] == 0)
+                                GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+                            else
+                                GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+                        }
+                    }
+                }
+                if (ulEntry == 0)
+                {
+                    ulEntry = 49;
+                    pSpriteData = &m_stSprite[ulFist][ulEntry];
+                }
+                else
+                {
+                    pSpriteData--;
+                    ulEntry--;
+                }
+            }
+        }
+    }
 }
 
 AGO3_FistSmoke::AGO3_FistSmoke(void)
@@ -3223,6 +3354,178 @@ AGO3_LinkChainComputing::AGO3_LinkChainComputing(void)
     m_fImpulseTime = 0.0f;
 }
 
+void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVector_* p_stEndingDirection, GLI_tdstMaterial_* pMat1, float fFist)
+{
+    MTH3D_tdstVector_ v0;
+    MTH3D_tdstVector_ v1;
+    MTH3D_tdstVector_ stFistMove;
+    unsigned int ulLLink;
+    MTH3D_tdstVector_* pLinkPos;
+    unsigned int ulNbLinks2;
+    float fAverageLightningLength;
+    float fConst2;
+    float fConst1;
+    float fNbLinks;
+    float fCoef;
+    float fR;
+    float fX;
+    float fY;
+    float fZ;
+    unsigned int ulFirst;
+    unsigned int ulNbLinks;
+    unsigned int ulFist;
+
+    m_bInitWasDone = 1;
+    if (AGO_bPrevAGOWasExtraParam)
+    {
+        m_pLightningMat = (GLI_tdstMaterial_*)AGO_gExtraMaterial;
+        m_fImpulseDuration = AGO_gExtraParameter1[0];
+        m_bImpulse = m_fImpulseDuration != 0.0f ? 1 : 0;
+        m_bLightning = 1;
+    }
+    else
+    {
+        m_bLightning = 0;
+        m_bImpulse = 0;
+        m_fImpulseTime = 0;
+    }
+    ulFist = fFist < 0.0f ? 1 : 0;
+    if (p_stEndingDirection->xX == 0.0f && p_stEndingDirection->xY == 0.0f && p_stEndingDirection->xZ == 0.0f)
+    {
+        m_stInitialFistPosition[ulFist].xX = p_stStartingPosition->xX;
+        m_stInitialFistPosition[ulFist].xY = p_stStartingPosition->xY;
+        m_stInitialFistPosition[ulFist].xZ = p_stStartingPosition->xZ;
+        return;
+    }
+    fX = p_stStartingPosition->xX - p_stEndingDirection->xX;
+    fY = p_stStartingPosition->xY - p_stEndingDirection->xY;
+    fZ = p_stStartingPosition->xZ - p_stEndingDirection->xZ;
+    fR = fX * fX + fY * fY + fZ * fZ;
+    if (fR > 0.0f)
+        fR = MTH_M_xSqrt(fR);
+    ulNbLinks = (unsigned int)(2.0f * fR);
+    ulNbLinks2 = ulNbLinks;
+    MTH3D_M_vCopyVector(&v0, p_stEndingDirection);
+    fNbLinks = (float)ulNbLinks;
+    stFistMove.xX = p_stStartingPosition->xX - m_stInitialFistPosition[ulFist].xX;
+    stFistMove.xY = p_stStartingPosition->xY - m_stInitialFistPosition[ulFist].xY;
+    stFistMove.xZ = p_stStartingPosition->xZ - m_stInitialFistPosition[ulFist].xZ;
+    fConst1 = 0.5f * fNbLinks;
+    fAverageLightningLength = fConst1 * fConst1;
+    fConst2 = -0.5f / fNbLinks;
+    fCoef = 1.0f;
+    pLinkPos = m_a_stLinkPos;
+    ulFirst = 0;
+    if (m_bLightning)
+    {
+        MTH3D_M_vCopyVector(pLinkPos, &v0);
+        pLinkPos++;
+    }
+    m_ulNbLinks = ulNbLinks;
+    for (; ulNbLinks != 0; ulNbLinks--)
+    {
+        float fOneMinusCoef;
+        float fXBalance;
+        float fYBalance;
+
+        fOneMinusCoef = fConst2 * (fAverageLightningLength - (fCoef - fConst1) * (fCoef - fConst1));
+        MTH3D_M_vMulScalarVector(&v1, fOneMinusCoef, &stFistMove);
+        fXBalance = fCoef / fNbLinks;
+        fYBalance = 1.0f - fXBalance;
+        v1.xX += p_stStartingPosition->xX * fXBalance + p_stEndingDirection->xX * fYBalance;
+        v1.xY += p_stStartingPosition->xY * fXBalance + p_stEndingDirection->xY * fYBalance;
+        v1.xZ += p_stStartingPosition->xZ * fXBalance + p_stEndingDirection->xZ * fYBalance;
+        AGO3_vAddPart(20, &v0, &v1, pMat1, (float)ulFirst, 0, 0, 0, 0.0f);
+        if (m_bLightning)
+        {
+            MTH3D_M_vCopyVector(pLinkPos, &v1);
+            pLinkPos++;
+        }
+        v0.xX = v1.xX;
+        v0.xY = v1.xY;
+        v0.xZ = v1.xZ;
+        fCoef += 1.0f;
+        ulFirst = 1;
+    }
+    m_ulNbLightnings = 0;
+    if (m_bLightning && ulNbLinks2)
+    {
+        float fXBalance;
+        float fYBalance;
+        float fXProgression;
+        float fYProgression;
+        float fXCurrentBalance;
+        float fYCurrentBalance;
+
+        m_a_stLLinkPos[0].xX = v0.xX = m_a_stLinkPos[0].xX;
+        m_a_stLLinkPos[0].xY = v0.xY = m_a_stLinkPos[0].xY;
+        m_a_stLLinkPos[0].xZ = v0.xZ = m_a_stLinkPos[0].xZ;
+        ulLLink = 1;
+        fXBalance = FLOAT_RANGED_RANDOM(-1.0f, 1.0f) > 0.0f ? 1.0f : -1.0f;
+        fXProgression = fXBalance;
+        fXCurrentBalance = 1.0f;
+        fYBalance = FLOAT_RANGED_RANDOM(-1.0f, 1.0f) > 0.0f ? 1.0f : -1.0f;
+        fYProgression = fYBalance;
+        fYCurrentBalance = 1.0f;
+        while (1)
+        {
+            MTH3D_tdstVector_ v2;
+            MTH3D_tdstVector_ stPerp1;
+            MTH3D_tdstVector_ stPerp2;
+            unsigned int ulPrevLLink;
+
+            m_ulNbLightnings++;
+            ulLLink += (unsigned int)(2.0f + (float)rand() / RAND_MAX);
+            if (ulLLink > ulNbLinks2)
+            {
+                ulNbLinks2--;
+                if (ulNbLinks2 == 0)
+                {
+                    m_ulNbLightnings = 0;
+                }
+                else
+                {
+                    m_a_stLLinkPos[m_ulNbLightnings].xX = m_a_stLinkPos[ulNbLinks2].xX;
+                    m_a_stLLinkPos[m_ulNbLightnings].xY = m_a_stLinkPos[ulNbLinks2].xY;
+                    m_a_stLLinkPos[m_ulNbLightnings].xZ = m_a_stLinkPos[ulNbLinks2].xZ;
+                }
+                break;
+            }
+            ulPrevLLink = ulLLink - 1;
+            v2.xX = m_a_stLinkPos[ulLLink].xX - m_a_stLinkPos[ulPrevLLink].xX;
+            v2.xY = m_a_stLinkPos[ulLLink].xY - m_a_stLinkPos[ulPrevLLink].xY;
+            v2.xZ = m_a_stLinkPos[ulLLink].xZ - m_a_stLinkPos[ulPrevLLink].xZ;
+            AGO_Define_OrthogonalVectorsV1Flat(&v2, &stPerp1, &stPerp2);
+            fX = FLOAT_RANGED_RANDOM(0.0f, fXProgression) * stPerp1.xX;
+            fX += FLOAT_RANGED_RANDOM(0.0f, fYProgression) * stPerp2.xX;
+            m_a_stLLinkPos[m_ulNbLightnings].xX = m_a_stLinkPos[ulLLink].xX + fX;
+            fY = FLOAT_RANGED_RANDOM(0.0f, fXProgression) * stPerp1.xY;
+            fY += FLOAT_RANGED_RANDOM(0.0f, fYProgression) * stPerp2.xY;
+            m_a_stLLinkPos[m_ulNbLightnings].xY = m_a_stLinkPos[ulLLink].xY + fY;
+            fZ = FLOAT_RANGED_RANDOM(0.0f, fYProgression) * stPerp2.xZ;
+            fZ += FLOAT_RANGED_RANDOM(0.0f, fXProgression) * stPerp1.xZ;
+            m_a_stLLinkPos[m_ulNbLightnings].xZ = m_a_stLinkPos[ulLLink].xZ + fZ;
+            fXCurrentBalance -= FLOAT_RANGED_RANDOM(0.2f, 0.4f);
+            fXProgression = fXBalance * fXCurrentBalance;
+            if (fXCurrentBalance < 0.0f)
+            {
+                fXCurrentBalance = 1.0f;
+                fXBalance = -fXBalance;
+            }
+            fYCurrentBalance -= FLOAT_RANGED_RANDOM(0.2f, 0.4f);
+            fYProgression = fYBalance * fYCurrentBalance;
+            if (fYCurrentBalance < 0.0f)
+            {
+                fYCurrentBalance = 1.0f;
+                fYBalance = -fYBalance;
+            }
+        }
+    }
+    m_stInitialFistPosition[ulFist].xX = p_stStartingPosition->xX * 0.9f + m_stInitialFistPosition[ulFist].xX * 0.1f;
+    m_stInitialFistPosition[ulFist].xY = p_stStartingPosition->xY * 0.9f + m_stInitialFistPosition[ulFist].xY * 0.1f;
+    m_stInitialFistPosition[ulFist].xZ = p_stStartingPosition->xZ * 0.9f + m_stInitialFistPosition[ulFist].xZ * 0.1f;
+}
+
 void AGO3_LinkChainComputing::Process(void)
 {
     m_bCanDisplay = m_bInitWasDone;
@@ -3233,6 +3536,107 @@ void AGO3_LinkChainComputing::Process(void)
             m_fImpulseTime += m_fImpulseDuration;
     }
     m_bInitWasDone = 0;
+}
+
+void AGO3_LinkChainComputing::Display(GLD_tdstViewportAttributes_* hVp)
+{
+    MAT_tdstTransformation_ TempMatrix;
+    MTH3D_tdstVector_ v1;
+    MTH3D_tdstVector_ v2;
+    MTH3D_tdstVector_ stDirection;
+    MTH3D_tdstVector_ stXVect;
+    MTH3D_tdstVector_ stYVect;
+    MTH3D_tdstVector_ stMiddle;
+    float x1[3];
+    float x2[3];
+    float x3[3];
+    float x4[3];
+    unsigned int ulSpriteType;
+    unsigned int ulLLink;
+
+    if (m_bCanDisplay || m_bInitWasDone)
+    {
+        if (m_ulNbLightnings && m_ulNbLinks)
+        {
+            MAT_fn_vInvert(&TempMatrix, &((GLI_tdstCamera_*)*(int*)hVp->p_vSpecificToXD)->stMatrix);
+
+            v1.xX = m_a_stLLinkPos[0].xX;
+            v1.xY = m_a_stLLinkPos[0].xY;
+            v1.xZ = m_a_stLLinkPos[0].xZ;
+
+            ulLLink = 1;
+            ulSpriteType = 0;
+            while (ulLLink <= m_ulNbLightnings)
+            {
+                v2.xX = m_a_stLLinkPos[ulLLink].xX;
+                v2.xY = m_a_stLLinkPos[ulLLink].xY;
+                v2.xZ = m_a_stLLinkPos[ulLLink].xZ;
+
+                if (m_ulNbLightnings == 1)
+                {
+                    GLI_vDrawWorldSemiLookatSpriteWithUVs(&v1, &v2, m_pLightningMat, 0.3f, hVp, 0.0f, 0.0f, 1.0f, 1.0f);
+                    break;
+                }
+
+                stDirection.xX = v2.xX - v1.xX;
+                stDirection.xY = v2.xY - v1.xY;
+                stDirection.xZ = v2.xZ - v1.xZ;
+
+                if (stDirection.xX == 0.0f && stDirection.xY == 0.0f && stDirection.xZ == 0.0f)
+                {
+                    ulLLink++;
+                    continue;
+                }
+
+                stMiddle.xX = v1.xX + 0.5f * stDirection.xX;
+                stMiddle.xY = v1.xY + 0.5f * stDirection.xY;
+                stMiddle.xZ = v1.xZ + 0.5f * stDirection.xZ;
+
+                GLI_v_CalculateVectorsFor3DRain(&TempMatrix, &stDirection, 0.3f, 0.5f * MTH3D_M_xNormVector(&stDirection));
+
+                MTH3D_M_vCopyVector(&stXVect, &GLI_g_stXVect);
+                MTH3D_M_vCopyVector(&stYVect, &GLI_g_stYVect);
+
+                if (ulLLink & 1)
+                {
+                    x1[0] = stMiddle.xX - stXVect.xX - stYVect.xX;
+                    x1[1] = stMiddle.xY - stXVect.xY - stYVect.xY;
+                    x1[2] = stMiddle.xZ - stXVect.xZ - stYVect.xZ;
+
+                    x2[0] = stMiddle.xX + stXVect.xX - stYVect.xX;
+                    x2[1] = stMiddle.xY + stXVect.xY - stYVect.xY;
+                    x2[2] = stMiddle.xZ + stXVect.xZ - stYVect.xZ;
+
+                    if (ulSpriteType == 1)
+                        GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, x4, x3, x2, x1, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
+
+                    x3[0] = stYVect.xX + stXVect.xX + stMiddle.xX;
+                    x3[1] = stYVect.xY + stXVect.xY + stMiddle.xY;
+                    x3[2] = stYVect.xZ + stXVect.xZ + stMiddle.xZ;
+
+                    x4[0] = stMiddle.xX - stXVect.xX + stYVect.xX;
+                    x4[1] = stMiddle.xY - stXVect.xY + stYVect.xY;
+                    x4[2] = stMiddle.xZ - stXVect.xZ + stYVect.xZ;
+
+                    if (ulLLink == m_ulNbLightnings)
+                    {
+                        ulSpriteType = 2;
+                    }
+                    else
+                    {
+                        ulSpriteType = 1;
+                    }
+
+                    GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, x1, x2, x3, x4, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
+                }
+
+                v1.xX = v2.xX;
+                v1.xY = v2.xY;
+                v1.xZ = v2.xZ;
+                ulLLink++;
+            }
+        }
+    }
 }
 
 void AGO3_SphericalRadiance::DesInit(void)

@@ -75,10 +75,10 @@ typedef struct { int x, y, z; } IV3;
 #define R3_AI_H
 
 extern char g_CreditsPath[256];
-extern int g_CreditsVariables;
-extern unsigned int g_MaxLinePerChapter;
+extern int g_CreditsVariables[5];
+extern int g_MaxLinePerChapter;
 extern int g_bReInitAllDynamicActors;
-extern int g_ppCreditsCurrentChapter;
+extern char** g_ppCreditsCurrentChapter;
 extern int g_szDummy;
 extern char g_szDummyDate[12];
 extern char g_szDummyScore[6];

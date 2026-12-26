@@ -68,7 +68,8 @@ void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00477cb0(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor);
+
+unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
 
 void FUN_0048b130(long lParam1, long lParam2)
 {
@@ -510,6 +511,42 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     }
 }
 
+void FUN_0048c5a0(void)
+{
+    ACP_tdxIndex xElement;
+    unsigned long ulNbEdges = 0;
+    struct GEO_tdstDoubledIndex_ *d_stEdges = (struct GEO_tdstDoubledIndex_ *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID;
+    unsigned long i;
+
+    for (xElement = 0; xElement < GLI_BIG_GLOBALS->p_stObj->xNbElements; xElement++)
+    {
+        if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[xElement];
+            struct GEO_tdstTripledIndex_ *p_stFace = p_stElement->d_stListOfFacesTripled;
+            struct GEO_tdstTripledIndex_ *p_stFaceEdges;
+
+            if (FUN_00492730() == 2)
+            {
+                GAM_fn_vPushAllocMode(0);
+                p_stElement->d_stListOfFacesEdges = p_stFaceEdges = (struct GEO_tdstTripledIndex_ *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 1);
+                GAM_fn_vPopAllocMode();
+            }
+            else
+                p_stElement->d_stListOfFacesEdges = p_stFaceEdges = (struct GEO_tdstTripledIndex_ *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 1);
+            for (i = 0; i < (unsigned long)p_stElement->xNbFaces; p_stFace++, p_stFaceEdges++, i++)
+            {
+                p_stFaceEdges->a3_xIndex[0] = FUN_0048c710(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[1], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
+                p_stFaceEdges->a3_xIndex[1] = FUN_0048c710(p_stFace->a3_xIndex[1], p_stFace->a3_xIndex[2], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
+                p_stFaceEdges->a3_xIndex[2] = FUN_0048c710(p_stFace->a3_xIndex[2], p_stFace->a3_xIndex[0], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
+            }
+        }
+    }
+    GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI = (struct GEO_tdstDoubledIndex_ *)HMU_fn_p_vMalloc(ulNbEdges * sizeof(struct GEO_tdstDoubledIndex_), 1);
+    memcpy(GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI, d_stEdges, ulNbEdges * sizeof(struct GEO_tdstDoubledIndex_));
+    GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI = (ACP_tdxIndex)ulNbEdges;
+}
+
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge)
 {
     unsigned long i;
@@ -535,7 +572,7 @@ void FUN_0048c990(struct GEO_tdstGeometricObject_ *p_stObj)
     FUN_0048c770();
 }
 
-void FUN_0048c9d0(struct GEO_tdstVisualSet_ *hVisualSet)
+void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_ *hVisualSet)
 {
     GLI_BIG_GLOBALS->gs_st_CurrentMatrix = HIE_g_hCurrentMatrix;
     if (hVisualSet->xType == 0)
@@ -581,7 +618,7 @@ void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
         DAT_007eb184 = (struct ISI_tdstColor_ *)TRUE;
         FUN_00492720(FALSE);
         GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
-        FUN_00477cb0(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);
+        GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);
         FUN_00496cb0(p_stVpt);
     }
 }

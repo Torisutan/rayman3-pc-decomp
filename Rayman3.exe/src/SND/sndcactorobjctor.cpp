@@ -13,3 +13,7 @@ CActorResObj::CActorResObj(CActorResData &ro_ResData)
         m_oProgramContext.m_poOwnerVarAcc->fv_poCreateVar(ro_Name.c_str(), *po_Type, po_Data);
     }
 }
+
+CActorResObj::~CActorResObj()
+{
+}

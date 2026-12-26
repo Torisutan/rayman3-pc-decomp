@@ -4,6 +4,7 @@
 #include "SVG.h"
 #include "SND.h"
 #include "GLI.h"
+#include "GLI/Specif/DispMode.h"
 #include "ago.h"
 #include "IPT.h"
 #include "AI.h"
@@ -23,8 +24,6 @@ extern unsigned char DAT_005bd8d0[64];
 extern unsigned char DAT_005bd910[64];
 extern unsigned char DAT_005bd950[64];
 HWND FUN_00401300(void);
-long FUN_0047baf0(void);
-long FUN_0047bb00(void);
 
 extern char DAT_005d28b8[];
 long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
@@ -58,8 +57,6 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 extern unsigned char DAT_005bd8c4;
-extern long DAT_005c0f98;
-extern unsigned char DAT_007d9928;
 extern long DAT_007eba20;
 void FUN_00401100(long);
 void FUN_00442e80(void);
@@ -197,9 +194,9 @@ void FUN_00443da0(void)
     hWnd = FUN_00401300();
     hDC = GetDC(hWnd);
     stRect.left = 0;
-    stRect.right = FUN_0047baf0();
+    stRect.right = GLI_fn_lDisplayModeWidth();
     stRect.top = 0;
-    stRect.bottom = FUN_0047bb00();
+    stRect.bottom = GLI_fn_lDisplayModeHeight();
     if (DAT_005bd8cf == 1)
     {
         pcText = szText;
@@ -293,8 +290,8 @@ void fn_vInitEngineWhenInitApplication(void)
     FUN_00588120();
     FUN_00500570();
     FUN_00442cc0();
-    FUN_004fa430();
-    FUN_00449660();
+    VIG_fn_vFirstInit();
+    SAV2_fn_vFirstInit();
     fn_vInitAndRegisterAllScriptSections();
     HMU_fn_vInitNormalFixMemory(0x96000);
     HMU_fn_vSetMemoriesInFixMode();
@@ -336,7 +333,7 @@ void FUN_00443fc0(void)
     else
         fn_vSetTransitionBloc(2);
     PLD_fn_vLoadLevel(g_stEngineStructure.szLevelName);
-    FUN_0044c700();
+    DEMO_fn_vLoadDemoIfNeeded();
     for (ucIndex = 0; ucIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; ucIndex++)
     {
         ((struct GLI_tdstSpecificAttributesFor3D_*)g_stEngineStructure.a_stFixViewportAttr[ucIndex].p_vSpecificToXD)->p_stCam = g_stEngineStructure.a_p_stFixCamera[ucIndex];
@@ -399,7 +396,7 @@ void fn_vInitLevelLoop(void)
             Sleep(0);
         fn_vEndTransition();
     }
-    DAT_007d9928 = 0xFF;
+    g_cChooseLevel = -1;
     FUN_00442e80();
     fn_vInitAllObjectsWhenMapJustLoaded();
     CAM_fn_vInitCameras();
@@ -433,7 +430,7 @@ void fn_vInitLevelLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
     GLD_PC_fn_vRestartFrameTimer();
     g_bLoadNewLevel = 0;
-    DAT_005c0f98 = -1;
+    AGO_g_iIndexOfClippedSprite = -1;
     FUN_00442f70(0);
     FUN_00443120(0);
     FUN_00442f70(1);

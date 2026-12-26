@@ -116,7 +116,7 @@ void fn_vChooseTheGoodInit(void)
                 PLD_fn_vLoadFix();
                 FUN_005051a0(GAM_PC_fn_hGetAppInstance(), FUN_00401300(), 0);
                 GLI_fn_vCloseBigFileTextures();
-                FUN_004fa610();
+                VIG_fn_vCloseBigFileVignette();
                 sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445db0());
                 GLI_fn_vOpenBigFileTextures(szFixName);
                 sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445f20());

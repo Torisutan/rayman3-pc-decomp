@@ -27,7 +27,7 @@ void GAM_fn_vSetVolumeSound(long s32_Value)
 {
     g_stGameOptions.s32VolumeSound = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound);
-    FUN_00442d00(g_stGameOptions.s32VolumeSound);
+    VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeSound);
 }
 
 void GAM_fn_vSetVolumeVoice(long s32_Value)

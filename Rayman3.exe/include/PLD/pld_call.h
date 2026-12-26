@@ -296,7 +296,7 @@ extern unsigned int PLD_g_ulNumberOfFixVisualMaterials;
 extern unsigned int PLD_g_ulNumberOfTransitionVisualMaterials;
 extern unsigned int bSwamp_60;
 extern unsigned long g_NbPersoWithSettingsInFix;
-extern int g_a_LinksOfSuperObjectInFix;
+extern struct _stSPOLinks* g_a_LinksOfSuperObjectInFix;
 extern unsigned int g_bEndGame;
 extern unsigned int g_bIsInEncyclo;
 extern unsigned int g_bIsInMapinter;

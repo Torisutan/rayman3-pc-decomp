@@ -36,6 +36,7 @@ void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struc
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
+void GAM_fn_vWriteStringInUbiIniFile(char* szSection, char* szKey, char* szValue);
 void GLIPS2_vSetNoInterpolationForThisCharacter(struct HIE_tdstSuperObject_*);
 struct tdstNodeInterpret_* fn_SPO_p_stChangeFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_HierFatherLink(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
@@ -96,6 +97,5 @@ struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObj
 struct tdstNodeInterpret_* fn_p_stWorldMapProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_st_InputProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_st_PAD2_Procedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-void GAM_fn_vWriteStringInUbiIniFile(void);
 
 #endif

@@ -28,7 +28,6 @@
 extern int DAT_007a7914;
 extern int DAT_005e6a6c;
 extern int DAT_007a86c8;
-extern char DAT_005e6a34[];
 void FUN_0044a880(char* szName);
 void FUN_00466710(void);
 extern int DAT_007a9d24;
@@ -40,8 +39,13 @@ char* FUN_0055a930(void);
 unsigned char FIL_fn_bIsFileExist(char* p_szFileName);
 void FUN_00468580(void);
 void FUN_00470ad0(void);
-void FUN_0045a650(void);
+
+void fn_vR3StoreInitScore(void);
 void FUN_00459450(char* szLevelName);
+void FUN_004595b0(void);
+void DesinitGameMenu2D(void);
+void ReturnFromSubMenu(void);
+void FUN_0045a650(void);
 
 int __cdecl FUN_00458ab0(const void* p1, const void* p2)
 {
@@ -447,15 +451,6 @@ void FUN_004594e0(void)
     g_aNbGradOnSaved[2] = g_aNbGradOn[2];
 }
 
-void FUN_004595b0(void)
-{
-    GAM_fn_vSetVolumeMusic(g_aNbGradOn[0] * 127 / 10);
-    GAM_fn_vSetVolumeSound(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeMenu(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeAmbiance(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeVoice(g_aNbGradOn[2] * 127 / 10);
-}
-
 void FUN_00459570(void)
 {
     g_aNbGradOn[0] = g_aNbGradOnSaved[0];
@@ -463,6 +458,15 @@ void FUN_00459570(void)
     g_aNbGradOn[2] = g_aNbGradOnSaved[2];
     fn_vSetStereoGameMenu2D(gStereoMode_Saved);
     FUN_004595b0();
+}
+
+void FUN_004595b0(void)
+{
+    GAM_fn_vSetVolumeMusic(g_aNbGradOn[0] * 127 / 10);
+    GAM_fn_vSetVolumeSound(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeMenu(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeAmbiance(g_aNbGradOn[1] * 127 / 10);
+    GAM_fn_vSetVolumeVoice(g_aNbGradOn[2] * 127 / 10);
 }
 
 void DesinitGameMenu2D(void)
@@ -999,7 +1003,7 @@ void FUN_0045a8f0(void)
     FUN_00458e40(0, g_GlobalScoreAtBeginingOfLevel);
     FUN_00458e40(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
     fn_vR3RecomputeGlobalScore();
-    FUN_0044a880(DAT_005e6a34);
+    FUN_0044a880(g_CurrentSaveName);
     FUN_00458e40(0, ulGlobalScore);
     FUN_00458e40(g_IndCurrentEnv, ulEnvScore);
     fn_vR3RecomputeGlobalScore();

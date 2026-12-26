@@ -5,10 +5,13 @@
 #include "GAM.h"
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
+#include "GLI/Specif/DispMode.h"
 #include "GMT.h"
 #include "IPT.h"
 #include "MMG.h"
+#include "MOR.h"
 #include "RM3.h"
+#include "SND.h"
 #include "SPO.h"
 
 HINSTANCE GAM_PC_g_hInstance;
@@ -29,12 +32,7 @@ extern int DAT_0077d0b4;
 extern int DAT_005d2680;
 
 void FUN_00401100(void);
-int FUN_0047bae0(void);
-int FUN_0047baf0(void);
-int FUN_0047bb00(void);
 int FUN_00485bd0(void);
-void FUN_0040a1b0(void);
-void FUN_0040a1e0(void);
 void FUN_00442c20(void);
 void FUN_00442c50(void);
 void FUN_00442f70(long _lViewport);
@@ -46,9 +44,6 @@ void FUN_00470350(void);
 void FUN_00472150(void);
 void FUN_00471760(void);
 void FUN_0051a900(short _hDevice);
-void FUN_005038e0(void);
-void FUN_00503710(void);
-void FUN_00446fc0(void);
 unsigned char fn_eGetEngineMode(void);
 void SHW_fn_vInitShadow(short _hDevice, short _hViewport);
 void VIG_fn_vFreeVignette(void);
@@ -180,7 +175,7 @@ int FUN_00401420(int _iReason)
             UpdateWindow(hWnd);
         }
         FUN_00442c20();
-        FUN_0040a1b0();
+        SND_fn_vPauseSound();
         FUN_004013a0();
     }
     return 0;
@@ -196,13 +191,13 @@ int FUN_00401490(int _iReason)
         UpdateWindow(hWnd);
         SetForegroundWindow(hWnd);
         if (p_fn_v_EngMain_Engine == (int)FUN_00401100)
-            p_fn_v_EngMain_Engine = (int)FUN_00446fc0;
+            p_fn_v_EngMain_Engine = (int)fn_vDisplayAll;
         if (p_fn_v_EngMain_ReadInput == (int)fn_v_EngMain_EmptyFunction__Fv)
         {
             p_fn_v_EngMain_ReadInput = (int)fn_vEngineReadInput;
             IPT_fn_vActivateAllEntryElements();
         }
-        if (FUN_0047bae0())
+        if (GLI_fn_lIsFullScreenMode())
         {
             if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_TIMEOUT)
                 return 0;
@@ -210,8 +205,8 @@ int FUN_00401490(int _iReason)
             if (!DAT_005d2680)
                 FUN_00470410();
             FUN_0051a900(g_stEngineStructure.hGLDDevice);
-            FUN_005038e0();
-            FUN_00503710();
+            MOR_fn_vRemoveAllMorphedObjects();
+            fn_vLastDeinitMorphTaskList();
             VIG_fn_vFreeVignette();
             FUN_00472150();
             GLI_vCloseGli();
@@ -247,7 +242,7 @@ int FUN_00401490(int _iReason)
         UpdateWindow(hWnd);
         SetForegroundWindow(hWnd);
         FUN_00442c50();
-        FUN_0040a1e0();
+        SND_fn_vResumeSound();
         FUN_00401320();
     }
     return 0;
@@ -264,7 +259,7 @@ BOOL fn_bCreateMainDisplayScreen(void)
     if (!FUN_00485bd0())
         exit(-1);
 
-    FUN_004012a0(FUN_0047baf0(), FUN_0047bb00());
+    FUN_004012a0(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
     GetClientRect(g_hWnd, &rect);
 
     stDevAttrib.bFullScreen = 1;
@@ -318,10 +313,10 @@ void FUN_00402470(HWND hWnd)
     hOldBitmap = SelectObject(hMemDC, DAT_005cf968);
     GetObject(DAT_005cf968, sizeof(BITMAP), &stBitmap);
     stRect.left = 0;
-    stRect.right = FUN_0047baf0();
+    stRect.right = GLI_fn_lDisplayModeWidth();
     stRect.top = 0;
-    stRect.bottom = FUN_0047bb00();
-    BitBlt(hDC, FUN_0047baf0() / 2 - 160, FUN_0047bb00() / 2 - 120, stBitmap.bmWidth, stBitmap.bmHeight, hMemDC, 0, 0, SRCCOPY);
+    stRect.bottom = GLI_fn_lDisplayModeHeight();
+    BitBlt(hDC, GLI_fn_lDisplayModeWidth() / 2 - 160, GLI_fn_lDisplayModeHeight() / 2 - 120, stBitmap.bmWidth, stBitmap.bmHeight, hMemDC, 0, 0, SRCCOPY);
     SetTextColor(hDC, RGB(255, 0, 0));
     DrawText(hDC, DAT_0077d5e0, -1, &stRect, DT_CENTER);
     SelectObject(hMemDC, hOldBitmap);

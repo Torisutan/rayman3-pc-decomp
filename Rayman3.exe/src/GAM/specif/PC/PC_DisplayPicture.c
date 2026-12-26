@@ -24,7 +24,7 @@ void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned char *p_ucDst, unsigned char
 void GLD_vSetDefinedPixelFormat(struct GLD_stPixelFormat *p_stPixelFormat, short xFormatNumber);
 void GLD_vBitmapConvert16bPixelFormat(struct GLD_stPixelFormat *p_stDst, struct GLD_stPixelFormat *p_stSrc, unsigned char *p_ucBitMap, long lSize);
 
-unsigned char FUN_00446800(int lNum, char *p_szPicture, unsigned char ucType, int lViewport, MTH_tdxReal *p_xPosition, MTH_tdxReal *p_xSize)
+unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned char ucType, int lViewport, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stSize)
 {
     char *p_szPath;
     char *p_szFileName;
@@ -42,7 +42,7 @@ unsigned char FUN_00446800(int lNum, char *p_szPicture, unsigned char ucType, in
 
     if (ucType == 2)
     {
-        FUN_0049e1b0(0, lNum, p_xPosition, p_xSize, 0, 0, 0);
+        FUN_0049e1b0(0, lNum, &p_stPosition->xX, &p_stSize->xX, 0, 0, 0);
         return 1;
     }
     if (ucType == 1)
@@ -106,7 +106,7 @@ unsigned char FUN_00446800(int lNum, char *p_szPicture, unsigned char ucType, in
     }
 
     FUN_00485000(p_stSurface, &p_ucBuffer);
-    FUN_0049e1b0(lViewport, lNum, p_xPosition, p_xSize, (long)p_stSurface, ulWidth, stGF.ulHeight);
+    FUN_0049e1b0(lViewport, lNum, &p_stPosition->xX, &p_stSize->xX, (long)p_stSurface, ulWidth, stGF.ulHeight);
     FUN_0055af10(&stGF);
     return 1;
 }

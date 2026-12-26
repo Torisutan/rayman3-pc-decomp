@@ -81,9 +81,28 @@ public:
     {
         SND_M_UsndNewDelete
         sNode(unsigned int uiSize) : m_poNext(NULL), m_pvData(usnd_malloc(uiSize)) {}
+        ~sNode() { usnd_free(m_pvData); }
         sNode *m_poNext;
         void  *m_pvData;
     };
+    CUnknownPool(void) : m_poFree(NULL), m_poUsed(NULL) {}
+    ~CUnknownPool()
+    {
+        while (m_poUsed)
+        {
+            sNode *po_Next = m_poUsed->m_poNext;
+
+            delete m_poUsed;
+            m_poUsed = po_Next;
+        }
+        while (m_poFree)
+        {
+            sNode *po_Next = m_poFree->m_poNext;
+
+            delete m_poFree;
+            m_poFree = po_Next;
+        }
+    }
     void *f_pvAlloc(void)
     {
         sNode *po_Node;
@@ -470,6 +489,7 @@ public:
     }
     void FUN_00427260(void);
     bool FUN_00427580(void);
+    bool FUN_004275d0(void);
     bool FUN_00427640(void *pv_Data, unsigned int uiSize);
     CRITICAL_SECTION m_stCritSect;
     float            m_fPan;
@@ -663,11 +683,11 @@ struct tdstWaitMarkerName
 
 struct sUnknownWav17
 {
-    void *operator new(size_t ui_Size) { return fs_pvAlloc(); }
+    void *operator new(size_t ui_Size) { return fs_pvAlloc(ui_Size); }
     void operator delete(void *pv_Ptr) { fs_vFree(pv_Ptr); }
     sUnknownWav17(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
-        : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poName(po_Name), m_poTarget(po_Target) { m_poTarget->fv_vAddRef(); }
-    static void *fs_pvAlloc(void);
+        : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poName(po_Name), m_poTarget(po_Target) {}
+    static void *fs_pvAlloc(size_t ui_Size);
     static void fs_vFree(void *pv_Ptr);
     sUnknownWav17 *m_poPrev;
     sUnknownWav17 *m_poNext;
@@ -694,6 +714,7 @@ public:
     void FUN_004133b0(void);
     void FUN_004135a0(unsigned int uiPos);
     void FUN_004135d0(int iPos);
+    void FUN_00413630(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags);
     void FUN_00413680(sUnknownWav17 *po_Wait);
     sUnknownWav17 *FUN_004136c0(int iPos);
     void FUN_004136e0(sUnknownWav17 *po_Wait);

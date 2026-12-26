@@ -8,8 +8,6 @@
 extern float DAT_007e5ad8;
 
 extern float DAT_007eaf54;
-extern float DAT_005f5e54;
-extern unsigned long DAT_005f5e58;
 
 char GLI_g_a50_szTextureName[50][255];
 unsigned long GLI_g_ulNbTextureNames;
@@ -262,14 +260,14 @@ unsigned long __cdecl FUN_00485e10(ACP_tdxHandleOfMaterial _hMaterial)
 	return _hMaterial->uwFlags;
 }
 
-void FUN_00485e20(float xValue)
+void GLI_vRefreshAllCyclingTextures(float xValue)
 {
     if (xValue < 167.0f)
         DAT_007eaf54 = xValue;
     else
         DAT_007eaf54 = 167.0f;
-    DAT_005f5e58++;
-    DAT_005f5e54 += xValue;
+    gs_lActualRefreshNumberForScolledTextures++;
+    gs_fCoefOfMultiplicationForAnimatedTexture += xValue;
 }
 
 void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
@@ -283,7 +281,7 @@ void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
     float xNbLoops;
     unsigned char c_Flags;
 
-    if (hMaterial->dwActualRefreshNumber != DAT_005f5e58)
+    if (hMaterial->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures)
     {
         p_stStage = hMaterial->a_stMultiMaterial - 1;
         do
@@ -343,14 +341,14 @@ void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
             {
                 hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
                 xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8 * g_AGO_AnimTimeScale;
-                xElapsedTime = DAT_005f5e54 - g_BaseTimeForParticleAnimation;
+                xElapsedTime = gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation;
                 if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
                 {
                     xElapsedTime /= hMaterial->uwNumberOfDisplayNode * xDisplayTime;
                     xNbLoops = (float)floor(xElapsedTime);
                     g_BaseTimeForParticleAnimation += hMaterial->uwNumberOfDisplayNode * xNbLoops * xDisplayTime;
                 }
-                while (DAT_005f5e54 - g_BaseTimeForParticleAnimation > xDisplayTime)
+                while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation > xDisplayTime)
                 {
                     g_BaseTimeForParticleAnimation += xDisplayTime;
                     if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
@@ -370,14 +368,14 @@ void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
             else if (MTH_M_bGreaterZero(hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime))
             {
                 xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8;
-                xElapsedTime = DAT_005f5e54 - hMaterial->xActualDisplayTimeSinceStartOfLastTexture;
+                xElapsedTime = gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture;
                 if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
                 {
                     xElapsedTime /= hMaterial->uwNumberOfDisplayNode * xDisplayTime;
                     xNbLoops = (float)floor(xElapsedTime);
                     hMaterial->xActualDisplayTimeSinceStartOfLastTexture += hMaterial->uwNumberOfDisplayNode * xNbLoops * xDisplayTime;
                 }
-                while (DAT_005f5e54 - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > xDisplayTime)
+                while (gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > xDisplayTime)
                 {
                     hMaterial->xActualDisplayTimeSinceStartOfLastTexture += xDisplayTime;
                     if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
@@ -394,7 +392,7 @@ void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
         }
     }
     if (!g_bTakeCareOfAnimationCoordination)
-        hMaterial->dwActualRefreshNumber = DAT_005f5e58;
+        hMaterial->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
 }
 
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
@@ -484,7 +482,7 @@ unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lI
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }
 
-void FUN_004865b0(struct GLI_tdstMaterial_ *p_stMaterial)
+void fn_RemoveTextureFromMaterial(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;
     unsigned long j;

@@ -28,7 +28,7 @@ struct tdstChannelInfo_{
 	unsigned char ucGroupId;
 };
 #define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
-CRITICAL_SECTION g_csMmg;
+CRITICAL_SECTION g_MmgCriticalSection;
 struct tdstCurrentModeInfo_{
         unsigned char ucModuleId;
         unsigned char ucMode;

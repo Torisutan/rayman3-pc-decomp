@@ -24,7 +24,6 @@
 
 #include "SHW.h"
 
-extern unsigned char DAT_00754de0;
 unsigned char fn_bDisplaySky(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_0048ca60(void);
 void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt);
@@ -36,11 +35,8 @@ extern int DAT_0063be24;
 void FUN_00447130(void);
 void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
 
-extern char DAT_007d9928;
 extern char DAT_007d9e80[150][30];
 void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_0049e580(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_0049ea70(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
 static int p_stGeoCurr4Gendoors;
 
@@ -137,7 +133,7 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
             IPO_fn_vFrameEndForRLITables();
             CAM_fn_vRestoreTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
-            if (DAT_00754de0)
+            if (g_bInGameMenu)
                 FUN_00401100(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
             else
                 fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
@@ -186,18 +182,18 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     }
     SCT_g_ulDisplayingAgos = 1;
     if (_ucIndex == 0)
-        FUN_0049e580(&g_stEngineStructure.a_stViewportAttr[0]);
+        AGO_vProcessAllParts(&g_stEngineStructure.a_stViewportAttr[0]);
     else
-        FUN_0049ea70(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+        AGO_vReDisplayAllParts(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     SCT_g_ulDisplayingAgos = 0;
     FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     FUN_00401100();
-    if (DAT_007d9928 > -1)
+    if (g_cChooseLevel > -1)
     {
-        if (DAT_007d9e80[DAT_007d9928][0] == 0)
-            sprintf(szText, "Map number %i not available", DAT_007d9928);
+        if (DAT_007d9e80[g_cChooseLevel][0] == 0)
+            sprintf(szText, "Map number %i not available", g_cChooseLevel);
         else
-            sprintf(szText, "Change To Map : %s", DAT_007d9e80[DAT_007d9928]);
+            sprintf(szText, "Change To Map : %s", DAT_007d9e80[g_cChooseLevel]);
         TXT_vAfficheSimple(&g_stEngineStructure.a_stViewportAttr[_ucIndex], szText, 30.0f, 40.0f, 0);
     }
 }

@@ -60,7 +60,6 @@ struct tdstHatchTriangle_
 unsigned long            DAT_00637da4;
 unsigned long            DAT_00637dcc;
 extern unsigned char     DAT_007e6418;
-void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles);
 void FUN_0049a5f0(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulNumberOfLines);
 unsigned long FUN_0049a650(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulMaxLines, struct tdstHatchTriangle_ *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
 
@@ -79,7 +78,7 @@ struct GLI_tdstQuadParticle_
     long lUnknown30;
 };
 
-extern float             DAT_0063c03c;
+extern float             g_ffFrameTime;
 extern unsigned long     DAT_00637da0;
 unsigned long            DAT_005bfb10 = 10000;
 unsigned long            DAT_00637db0;
@@ -131,6 +130,84 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
         DAT_007e6414 = NULL;
 }
 
+__inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_tdstColor_ *p_stColor)
+{
+    struct MTH3D_tdstVector_ stInCamera;
+    float xAlpha, xDistance;
+    unsigned long ulColor;
+
+    MTH4D_M_vMulMatrixVertexWithoutBufferASM(&stInCamera, &GLI_g_p_stCurrentCam->stMatrix.stTransformMatrix, p_stCenter);
+    xDistance = stInCamera.xZ * stInCamera.xZ;
+    xAlpha = p_stColor->xA;
+    if (xDistance <= 9.0f)
+        return;
+    if (xDistance < 25.0f)
+        xAlpha = xAlpha * (xDistance - 9.0f) * 0.0625f;
+    if (DAT_007e6414 != NULL)
+    {
+        ulColor = ((((((long)(xAlpha * 255.0f) << 8) | (long)(p_stColor->xR * 255.0f)) << 8) | (long)(p_stColor->xG * 255.0f)) << 8) | (long)(p_stColor->xB * 255.0f);
+        DAT_007e6410[0].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX - GLI_g_stYVect.xX;
+        DAT_007e6410[0].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY - GLI_g_stYVect.xY;
+        DAT_007e6410[0].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
+        DAT_007e6414[0].ulColor = ulColor;
+        DAT_007e6410[0].xU = 0.0f;
+        DAT_007e6410[0].xV = 0.0f;
+        DAT_007e6410[1].stPosition.xX = GLI_g_stXVect.xX + p_stCenter->xX - GLI_g_stYVect.xX;
+        DAT_007e6410[1].stPosition.xY = GLI_g_stXVect.xY + p_stCenter->xY - GLI_g_stYVect.xY;
+        DAT_007e6410[1].stPosition.xZ = GLI_g_stXVect.xZ + p_stCenter->xZ - GLI_g_stYVect.xZ;
+        DAT_007e6414[1].ulColor = ulColor;
+        DAT_007e6410[1].xU = 1.0f;
+        DAT_007e6410[1].xV = 0.0f;
+        DAT_007e6410[2].stPosition.xX = p_stCenter->xX + GLI_g_stXVect.xX + GLI_g_stYVect.xX;
+        DAT_007e6410[2].stPosition.xY = p_stCenter->xY + GLI_g_stXVect.xY + GLI_g_stYVect.xY;
+        DAT_007e6410[2].stPosition.xZ = p_stCenter->xZ + GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
+        DAT_007e6414[2].ulColor = ulColor;
+        DAT_007e6410[2].xU = 1.0f;
+        DAT_007e6410[2].xV = 1.0f;
+        DAT_007e6410[3].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX + GLI_g_stYVect.xX;
+        DAT_007e6410[3].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY + GLI_g_stYVect.xY;
+        DAT_007e6410[3].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
+        DAT_007e6414[3].ulColor = ulColor;
+        DAT_007e6410[3].xU = 0.0f;
+        DAT_007e6410[3].xV = 1.0f;
+        DAT_007e6410 += 4;
+        DAT_007e6414 += 4;
+        DAT_00637dbc += 4;
+    }
+    if (DAT_00637dbc >= C_Quads - 4)
+    {
+        DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
+        if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+            DAT_007e6414 = NULL;
+        DAT_007e6410 = DAT_007e6414;
+        DAT_00637dbc = 0;
+    }
+}
+
+void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles)
+{
+    float xSizeX, xSizeY;
+    unsigned long i;
+
+    xSizeX = hMaterial->stAmbient.xR * 10.0f;
+    xSizeY = hMaterial->stAmbient.xG * 10.0f;
+    if (xSizeX <= 0.0f)
+        xSizeX = 0.01f;
+    if (xSizeY <= 0.0f)
+        xSizeY = 0.01f;
+    FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
+    for (i = 0; i < ulNbParticles; i++)
+    {
+        struct GLI_tdstQuadParticle_ *p_stParticle = &d_stParticles[i];
+        GLI_fn_vAddQuad(&p_stParticle->stPosition, &p_stParticle->stColor);
+    }
+    GLI_v_StopDrawingRain();
+}
+
 void FUN_0048d110(struct MAT_tdstTransformation_ *p_stTransform, struct GLI_tdstQuadParticle_ *p_stParticle, float xSizeX, float xSizeY)
 {
     struct MTH3D_tdstVector_ stCross, stFront, stDirection;
@@ -180,7 +257,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(DAT_0063c03c * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = hMaterial->stAmbient.xR * 10.0f;
     xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
@@ -379,7 +456,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(DAT_0063c03c * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = hMaterial->stAmbient.xR * 10.0f;
     xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
@@ -550,8 +627,8 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             xStepU = 0.1f;
         if (xStepV <= 0.1f)
             xStepV = 0.1f;
-        xTransU = DAT_0063c03c * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
-        xTransV = DAT_0063c03c * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
+        xTransU = g_ffFrameTime * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
+        xTransV = g_ffFrameTime * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
         p_stFace = p_stElement->d_stListOfFacesTripled;
         p_stFaceUV = p_stElement->d_stListOfFacesTripledIndexUV;
         d_stUV = p_stElement->d_stListOfElementUV;

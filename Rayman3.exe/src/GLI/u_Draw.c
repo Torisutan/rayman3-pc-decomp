@@ -20,15 +20,9 @@ void FUN_0047cdc0(void);
 void FUN_00472310(unsigned long ulNbVertices);
 void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-extern float             DAT_007eaf50;
-extern float             DAT_005f5e54;
-extern float             DAT_008043a4;
-extern unsigned char     DAT_005f5e5c;
-extern unsigned char     DAT_005f5e5d;
-extern unsigned char     DAT_005f5e5e;
 extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long     DAT_007eb1f0;
-extern struct MAT_tdstTransformation_ DAT_007e6340;
+extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {
@@ -117,24 +111,24 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct 
     long lDrawModeMask;
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    DAT_005f5e5d = 1;
-    DAT_005f5e5e = 1;
-    DAT_007eaf50 = (float)AnimTime;
-    DAT_005f5e5c = 0;
+    g_bTakeCareOfAnimationCoordination = 1;
+    g_bOneShotAnim = 1;
+    g_BaseTimeForParticleAnimation = (float)AnimTime;
+    g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
-    DAT_005f5e5d = 0;
-    DAT_005f5e5e = 0;
+    g_bTakeCareOfAnimationCoordination = 0;
+    g_bOneShotAnim = 0;
     ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    stX.xX = DAT_007e6340.stTransformMatrix.stCol_0.xX * xSizeX;
-    stX.xY = DAT_007e6340.stTransformMatrix.stCol_0.xY * xSizeX;
-    stX.xZ = DAT_007e6340.stTransformMatrix.stCol_0.xZ * xSizeX;
-    stY.xX = DAT_007e6340.stTransformMatrix.stCol_1.xX * xSizeY;
-    stY.xY = DAT_007e6340.stTransformMatrix.stCol_1.xY * xSizeY;
-    stY.xZ = DAT_007e6340.stTransformMatrix.stCol_1.xZ * xSizeY;
+    stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
+    stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
+    stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;
+    stY.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX * xSizeY;
+    stY.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY * xSizeY;
+    stY.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ * xSizeY;
     FUN_00472310(4);
     DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = p_stCenter->xX + stX.xX + stY.xX;
     DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
@@ -158,7 +152,7 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct 
     DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV0;
     DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV0;
     DAT_007eb1f0 += 4;
-    return DAT_005f5e5c;
+    return g_bHasTextureAnimationFinished;
 }
 
 int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, float AnimTime)
@@ -171,24 +165,24 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     float xFrame, xSpeed, xU0, xV0, xU1, xV1;
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    DAT_005f5e5d = 1;
-    DAT_005f5e5e = 1;
-    DAT_007eaf50 = AnimTime;
-    DAT_005f5e5c = 0;
+    g_bTakeCareOfAnimationCoordination = 1;
+    g_bOneShotAnim = 1;
+    g_BaseTimeForParticleAnimation = AnimTime;
+    g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
-    DAT_005f5e5d = 0;
-    DAT_005f5e5e = 0;
+    g_bTakeCareOfAnimationCoordination = 0;
+    g_bOneShotAnim = 0;
     ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    stX.xX = DAT_007e6340.stTransformMatrix.stCol_0.xX * xSizeX;
-    stX.xY = DAT_007e6340.stTransformMatrix.stCol_0.xY * xSizeX;
-    stX.xZ = DAT_007e6340.stTransformMatrix.stCol_0.xZ * xSizeX;
-    stY.xX = DAT_007e6340.stTransformMatrix.stCol_1.xX * xSizeY;
-    stY.xY = DAT_007e6340.stTransformMatrix.stCol_1.xY * xSizeY;
-    stY.xZ = DAT_007e6340.stTransformMatrix.stCol_1.xZ * xSizeY;
+    stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
+    stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
+    stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;
+    stY.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX * xSizeY;
+    stY.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY * xSizeY;
+    stY.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ * xSizeY;
     FUN_00472310(4);
     DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = p_stCenter->xX + stX.xX + stY.xX;
     DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
@@ -207,7 +201,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     xSpeed = hMaterial->stDiffuse.xG;
     if (xSpeed == 0.0f)
         xSpeed = 0.05f;
-    xFrame = (float)(unsigned long)((DAT_005f5e54 - AnimTime) / (DAT_008043a4 * xSpeed) * 0.001f);
+    xFrame = (float)(unsigned long)((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / (g_AGO_AnimTimeScale * xSpeed) * 0.001f);
     if (xFrame >= (float)ulNbFrames)
         xFrame = (float)(ulNbFrames - 1);
     ulRow = (unsigned long)(xFrame * 0.25f);
@@ -226,7 +220,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV0;
     DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV0;
     DAT_007eb1f0 += 4;
-    return DAT_005f5e5c;
+    return g_bHasTextureAnimationFinished;
 }
 
 int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime, float xAngle)
@@ -240,24 +234,24 @@ int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter,
     float xCos, xSin;
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    DAT_005f5e5d = 1;
-    DAT_005f5e5e = 1;
-    DAT_007eaf50 = (float)AnimTime;
-    DAT_005f5e5c = 0;
+    g_bTakeCareOfAnimationCoordination = 1;
+    g_bOneShotAnim = 1;
+    g_BaseTimeForParticleAnimation = (float)AnimTime;
+    g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
-    DAT_005f5e5d = 0;
-    DAT_005f5e5e = 0;
+    g_bTakeCareOfAnimationCoordination = 0;
+    g_bOneShotAnim = 0;
     ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    stX.xX = DAT_007e6340.stTransformMatrix.stCol_0.xX * xSizeX;
-    stX.xY = DAT_007e6340.stTransformMatrix.stCol_0.xY * xSizeX;
-    stX.xZ = DAT_007e6340.stTransformMatrix.stCol_0.xZ * xSizeX;
-    stY.xX = DAT_007e6340.stTransformMatrix.stCol_1.xX * xSizeY;
-    stY.xY = DAT_007e6340.stTransformMatrix.stCol_1.xY * xSizeY;
-    stY.xZ = DAT_007e6340.stTransformMatrix.stCol_1.xZ * xSizeY;
+    stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
+    stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
+    stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;
+    stY.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX * xSizeY;
+    stY.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY * xSizeY;
+    stY.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ * xSizeY;
     xCos = MTH_M_xCos(xAngle);
     xSin = MTH_M_xSin(xAngle);
     stRotX.xX = xCos * stX.xX - xSin * stY.xX;
@@ -289,5 +283,5 @@ int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter,
     DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV0;
     DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV0;
     DAT_007eb1f0 += 4;
-    return DAT_005f5e5c;
+    return g_bHasTextureAnimationFinished;
 }

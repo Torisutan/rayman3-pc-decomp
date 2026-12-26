@@ -58,7 +58,7 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
 }
 
-void FUN_0047c1c0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stResult, float xX, float xY, float xDepth)
+void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stResult, float xX, float xY, float xDepth)
 {
     struct MAT_tdstTransformation_ stMatrix;
     struct MAT_tdstTransformation_ stInvMatrix;

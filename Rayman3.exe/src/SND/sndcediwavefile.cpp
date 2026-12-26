@@ -86,6 +86,19 @@ bool usnd::CEdiWaveFile::fv_bRead(const sstring &ro_Name, bool bLoad)
     return true;
 }
 
+unsigned int usnd::CEdiWaveFile::f_uiReadPaddingBytes(CSrcFlow &ro_Flow)
+{
+    unsigned int uiRest = ro_Flow.fv_uiGetPos() & 1;
+
+    if (!uiRest)
+        return 0;
+
+    unsigned int uiSize = 2 - uiRest;
+
+    ro_Flow.fv_uiSetPos(uiSize, CFlow::E_Current);
+    return uiSize;
+}
+
 void usnd::CEdiWaveFile::f_vReinit(void)
 {
     if (m_p_stFormat)

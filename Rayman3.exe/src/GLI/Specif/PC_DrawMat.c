@@ -8,9 +8,8 @@
 #include "MAT.h"
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-extern struct GLI_tdstMaterial_ *DAT_007eb180;
+extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
-extern struct MAT_tdstTransformation_ *DAT_007edb14;
 extern D3DMATRIX         DAT_005bf9d0;
 
 float                    DAT_005f5e20;
@@ -32,7 +31,7 @@ void FUN_0047cd10(void)
     long bAlpha;
 
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = DAT_007eb180;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00485e60(p_stGlobals->hCurrentMaterial);
     if (p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture && p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture->ucIsLoaded)
@@ -58,7 +57,7 @@ void FUN_0047cdc0(void)
     float xAlpha;
 
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = DAT_007eb180;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00485e60(p_stGlobals->hCurrentMaterial);
     FUN_0047d3a0();
@@ -263,7 +262,7 @@ void FUN_004834a0(unsigned long ulFunction)
     float xTmp;
 
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = DAT_007eb180;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00485e60(p_stGlobals->hCurrentMaterial);
     FUN_004831a0(ulFunction);
@@ -380,7 +379,7 @@ void FUN_0047d3a0(void)
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     long bAlpha;
 
-    switch (DAT_007edb14->eType)
+    switch (g_p_stCurrentMatrix->eType)
     {
     case MAT_eTransform_Zoom:
     case MAT_eTransform_Scale:

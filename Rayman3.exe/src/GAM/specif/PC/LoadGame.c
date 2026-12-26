@@ -57,7 +57,7 @@ void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue)
     GetPrivateProfileStringA(szSection, szKey, szValue, szValue, lSize, szIniFile);
 }
 
-void FUN_004456c0(char *szSection, char *szKey, char *szValue)
+void GAM_fn_vWriteStringInUbiIniFile(char *szSection, char *szKey, char *szValue)
 {
     char szIniFile[260];
 

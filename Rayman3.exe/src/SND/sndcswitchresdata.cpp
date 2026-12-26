@@ -43,6 +43,34 @@ CResObj *usnd::CSwitchResData::fv_poCreateResObj(void)
     return 0;
 }
 
+CResObj *usnd::CSwitchResData::f_poCreateResObjForValue(unsigned int uiValue)
+{
+    CResData       *po_ResData = 0;
+    CSwitchElement *po_Element = m_poElements;
+
+    for (unsigned int ui = 0; ui < m_uiNbElements; po_Element++, ui++)
+    {
+        if (po_Element->m_uiValue == uiValue)
+        {
+            po_ResData = po_Element->m_pTarget;
+            break;
+        }
+    }
+    if (!po_ResData)
+        po_ResData = m_poElements[m_uiDefault].m_pTarget;
+    if (!po_ResData)
+        return 0;
+
+    CResObj *po_Obj = po_ResData->fv_poCreateResObj();
+
+    if (!po_Obj)
+        return 0;
+    po_Obj->fv_vExecCmd(6, &m_fVolume);
+    if (DAT_005d214c)
+        DAT_005d214c->fv_vUnknown8(*this, po_Obj);
+    return po_Obj;
+}
+
 CResType &usnd::CSwitchResData::fv_roGetResType(void)
 {
     return CSwitchResType::fs_roGetInst();

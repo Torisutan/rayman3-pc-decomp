@@ -11,6 +11,59 @@ usnd::CActorProgramContext::CActorProgramContext(CActorResObj *po_Actor) : m_pAc
         ms_poNotifTarget->fv_vUnknown4(m_pActor);
 }
 
+usnd::CActorProgramContext::~CActorProgramContext()
+{
+    static const CClassInfo &sroProgramResDataClassInfo = CProgramResData::fs_roGetPrivateClassInfo();
+    CResObjState *po_State;
+
+    for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
+    {
+        if (po_State->m_poResObj->f_roGetResData().fv_roGetClassInfo().f_bIs(sroProgramResDataClassInfo))
+        {
+            po_State->m_poResObj->fv_vExecCmd(1006, NULL);
+            if (po_State->m_bResident)
+                po_State->m_uiLockCount--;
+        }
+    }
+
+    unsigned int uiNbLeft = 10000;
+
+    while (m_oObjStates.m_poNext)
+    {
+        unsigned int  uiNb = 0;
+        CResObjState *po_Next = m_oObjStates.m_poNext;
+
+        while (po_Next)
+        {
+            po_State = po_Next;
+            po_Next = po_State->m_poNext;
+            if (po_State->m_uiLockCount == 0)
+            {
+                po_State->f_vIsolate();
+                if (ms_poNotifTarget)
+                    ms_poNotifTarget->fv_vUnknown1(m_pActor, po_State->m_poResObj);
+                po_State->f_vInvalidate();
+                CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
+            }
+            else
+                uiNb++;
+        }
+        if (uiNb == uiNbLeft)
+        {
+            for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
+            {
+                while (po_State->m_uiLockCount)
+                    po_State->m_uiLockCount--;
+            }
+        }
+        uiNbLeft = uiNb;
+    }
+    for (CVarPtrMap::iterator it = m_oVariables.begin(); it != m_oVariables.end(); it++)
+        delete (*it).second;
+    if (ms_poNotifTarget)
+        ms_poNotifTarget->fv_vUnknown5(m_pActor);
+}
+
 void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_UserData, int s32_Data, bool b_Flag, CResObj *po_Parent)
 {
     static const CClassInfo &sroProgramResDataClassInfo = CProgramResData::fs_roGetPrivateClassInfo();

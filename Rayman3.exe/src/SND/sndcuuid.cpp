@@ -1,3 +1,5 @@
+#include <windows.h>
+#include <stdlib.h>
 #include "SND/sndresdata.hpp"
 
 using namespace usnd;
@@ -50,6 +52,33 @@ bool usnd::CUUID::f_bSetIdFromString(const char *cz_Id)
 }
 
 CUUID DAT_005d07fc(0, 0);
+
+void usnd::CUUID::f_vGenerate(void)
+{
+    static bool s_bFirst = true;
+    unsigned int uiLow, uiHigh;
+    FILETIME st_Time;
+
+    __asm rdtsc
+    __asm mov uiLow, eax
+    m_uiLowWord = uiLow;
+    if (s_bFirst)
+    {
+        __asm rdtsc
+        __asm mov uiHigh, edx
+        srand(uiHigh);
+        s_bFirst = false;
+    }
+
+    unsigned int uiRand = rand();
+
+    GetSystemTimeAsFileTime(&st_Time);
+    m_uiHighWord = ((st_Time.dwLowDateTime >> 19) & 0x1F0) | (st_Time.dwHighDateTime << 13) | (uiRand & 0xF);
+    if (!m_uiHighWord)
+        m_uiHighWord = 1;
+    if (!m_uiLowWord)
+        m_uiLowWord = 1;
+}
 
 usnd::CUUID::CUUID(void)
 {

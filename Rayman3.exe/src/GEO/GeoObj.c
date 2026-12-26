@@ -28,6 +28,88 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
 }
 
+void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_ *p_stObj)
+{
+    struct MTH3D_tdstVector_ *p_stVertex, *p_stLastVertex, stNormalResult;
+    struct GEO_tdstTripledIndex_ *p_stITStart, *p_stITLast;
+    struct GEO_tdstElementIndexedTriangles_ *p_stLocalElement;
+    ACP_tdxIndex      xIndex, xTriangleIndex;
+
+    if (p_stObj->xNbPoints == 0)
+        return;
+
+    if (p_stObj->d_stListOfPointsNormals == NULL) {
+        GEO_M_CPAMalloc(p_stObj->d_stListOfPointsNormals, struct MTH3D_tdstVector_ *,
+            sizeof(struct MTH3D_tdstVector_) * p_stObj->xNbPoints, E_uwGEONotEnoughtMemory);
+    }
+
+    p_stVertex     = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++)
+        MTH3D_M_vNullVector(p_stVertex);
+
+    for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++) {
+        if (p_stObj->d_xListOfElementsTypes[xIndex] == GEO_C_xElementIndexedTriangles) {
+            p_stLocalElement = ((struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[xIndex]);
+
+            p_stITStart = p_stLocalElement->d_stListOfFacesTripled;
+            p_stITLast = p_stITStart + p_stLocalElement->xNbFaces;
+            for (xTriangleIndex = 0; p_stITStart < p_stITLast; p_stITStart++, xTriangleIndex++) {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult,
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[2]);
+                p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult)) {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex]);
+                }
+            }
+        }
+        else if (p_stObj->d_xListOfElementsTypes[xIndex] == GEO_C_xElementFaceMapDescriptors) {
+
+            struct GEO_tdstElementFaceMapDescriptors_ *p_stEl =
+                (struct GEO_tdstElementFaceMapDescriptors_ *)p_stObj->d_stListOfElements[xIndex];
+            struct GEO_tdstFaceMapTriangle_ *p_stFMStart = p_stEl->d_stListOfFacesQuadrupled;
+            struct GEO_tdstFaceMapTriangle_ *p_stFMLast  = p_stFMStart + p_stEl->xNbFaces;
+            for (xTriangleIndex = 0; p_stFMStart < p_stFMLast; p_stFMStart++, xTriangleIndex++) {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult,
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[2]);
+                p_stEl->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult)) {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stEl->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stEl->d_stListOfFacesNormals[xTriangleIndex]);
+                }
+            }
+        }
+    }
+
+    p_stVertex     = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++) {
+        if (MTH3D_M_bIsNullVector(p_stVertex))
+        {   MTH3D_M_vSetVectorElements(p_stVertex, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);   }
+        else
+            MTH3D_M_vNormalizeVector(p_stVertex, p_stVertex);
+    }
+}
+
 void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stLocalElement;

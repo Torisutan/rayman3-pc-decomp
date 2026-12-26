@@ -33,7 +33,7 @@ extern int g_NbLineForSelection;
 extern int g_NoValidate;
 extern int g_StartMenuPage;
 extern float g_XText;
-extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[105];
+extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[131];
 extern int g_bAlbumIsWorking;
 extern int g_bAlbumLoadInProgress;
 extern struct GLI_tdstMaterial_* g_hBGMaterialForMenu2D;

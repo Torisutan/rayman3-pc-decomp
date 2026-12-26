@@ -29,12 +29,12 @@ void fn_vLastDesinitEngine(void)
 {
     GAM_fn_vSetEngineInFixMode();
 
-    FUN_0044f570();
+    GAM_fn_vDestroyGameDeviceAndViewPorts();
 
     IPT_fn_vDesinitInput();
 
-    FUN_004fa610();
-    FUN_00552fb0();
+    VIG_fn_vCloseBigFileVignette();
+    SND_fn_bDesInitDataLoadSnd();
     SND_fn_iDesInitSound();
 
     fn_vLastDesinitFamilyStructure();

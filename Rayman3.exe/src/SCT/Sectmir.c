@@ -16,7 +16,6 @@
 
 #include "ago.h"
 
-extern long DAT_00754f40;
 void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
 void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00494a30(void);
@@ -141,7 +140,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     else
         SCT_fn_vFindAllMirrorsInVisibleSector(_p_stVpt, _hSprObjSector, hHandleOfMirror, p_hHandleOfGeometricMirror, hSectorOfMirror, &shNbOfMirror);
 
-    DAT_00754f40 = 1;
+    SCT_g_DrawingMirrored = 1;
     if (shNbOfMirror)
     {
         dwClipLeft = _p_stVpt->dwClipLeftInPix;
@@ -402,7 +401,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
         }
     }
 
-    DAT_00754f40 = 0;
+    SCT_g_DrawingMirrored = 0;
     if (!g_bMirrorOnly)
         SCT_fn_vSendSectorWhereIAmToViewport(_p_stAbsolutePositionOfCamera, _p_stVpt, _hSprObjSector, _lDrawMask);
 }

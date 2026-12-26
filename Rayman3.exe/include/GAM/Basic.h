@@ -4,7 +4,15 @@
 #include "GAM/transition.h"
 #include "acp_base.h"
 
+struct MTH3D_tdstVector_;
+
+struct stLoadingLevelProperty {
+    unsigned short uwMaskValue;
+    char szScriptTag[2];
+};
+
 extern unsigned short GAM_g_uwLoadingLevel;
+extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 extern enum GAM_eLoadingMode g_a_cAllocModeStack[10];
 extern int g_iAllocModePos;
 extern int g_lCurrentFrameSave;
@@ -14,7 +22,7 @@ void AskForLevelStart(void);
 unsigned char GAM_fn_bIsEngineInFixMode(void);
 unsigned char GAM_fn_bIsEngineInLevelMode(void);
 unsigned char GAM_fn_bIsEngineInTransitionMode(void);
-unsigned char GAM_fn_bLoadBitmapForAGO(void);
+unsigned char GAM_fn_bLoadBitmapForAGO(int NumeroBitmap, char* p_ucFilenameOrMemoryAddress, unsigned char ucType, int NumeroVp, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2);
 unsigned short GAM_fn_uwGetEngineLoading(void);
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName);
@@ -46,5 +54,7 @@ void GAM_fn_vDestroyGameDeviceAndViewPorts(void);
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY);
 void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned int ulMode, float xRatio);
 void fn_vReputGameViewportCamera(void);
+
+extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
 #endif

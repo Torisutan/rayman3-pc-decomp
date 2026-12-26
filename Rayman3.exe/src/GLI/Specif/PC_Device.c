@@ -52,7 +52,7 @@ extern IDirect3D8   *GLI_g_p_stD3D;
 extern HWND          GLI_g_hWindow;
 
 extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
-extern unsigned long  DAT_005f5e6c;
+extern unsigned long  GLI_g_ulVertexShader;
 extern unsigned char  DAT_0063be50;
 extern unsigned long  DAT_007eafa8;
 extern IDirect3DTexture8 *DAT_007eb048;
@@ -136,7 +136,7 @@ void FUN_0046f6f0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned l
 
 void FUN_0046fd60(void)
 {
-    DAT_005f5e6c = 0;
+    GLI_g_ulVertexShader = 0;
     FUN_0046fd70();
 }
 

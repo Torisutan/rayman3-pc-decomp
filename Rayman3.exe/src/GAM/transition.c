@@ -22,7 +22,6 @@
 extern long DAT_005d2b4c;
 extern volatile long DAT_005be748;
 extern char DAT_005d2b50[];
-extern CRITICAL_SECTION DAT_0078faa0;
 void FUN_0044a880(char *);
 extern unsigned long DAT_007d7a98;
 
@@ -127,10 +126,10 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
             EnterCriticalSection(&DAT_007d7a80);
 
             HMU_fn_vEnterCriticalSection();
-            EnterCriticalSection(&DAT_0078faa0);
+            EnterCriticalSection(&g_MmgCriticalSection);
             FUN_00414260();
             FUN_00447640();
-            LeaveCriticalSection(&DAT_0078faa0);
+            LeaveCriticalSection(&g_MmgCriticalSection);
             HMU_fn_vLeaveCriticalSection();
             FUN_004142a0();
 
@@ -294,8 +293,8 @@ void fn_vEndTransition(void)
     g_stEngineStructure.a_hViewportArray = g_pstBinaryViewport;
     g_stEngineStructure.stCineManager = g_stNewCineManager;
     FUN_00470f20();
-    FUN_005038e0();
-    FUN_00503710();
+    MOR_fn_vRemoveAllMorphedObjects();
+    fn_vLastDeinitMorphTaskList();
     fn_vSetDoTransition(0);
 }
 

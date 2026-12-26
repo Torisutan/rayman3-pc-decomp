@@ -93,12 +93,3 @@ bool usnd::CUnknownWav13::fv_bUnknownC(bool bUnknown)
         return true;
     return false;
 }
-
-bool usnd::CUnknownWav3::fv_bUnknownC(bool bUnknown)
-{
-    if (!fn_bIsPlaying(m_p_stBuffer) && !bUnknown)
-        return false;
-    if (fn_bSetPan(m_p_stBuffer, m_fPan) && CUnknownWav13::fv_bUnknownC(bUnknown))
-        return true;
-    return false;
-}

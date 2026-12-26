@@ -8,10 +8,7 @@
 
 #include "FIL.h"
 
-extern unsigned char DAT_005d2c54;
 extern char DAT_005d2b50[];
-
-extern short DAT_00879BE8, DAT_00879BEA, DAT_00879BEC, DAT_00879BEE, DAT_005ADB48, DAT_005ADB28;
 
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char* _szFileName, unsigned long ulAttrib);
 
@@ -394,7 +391,7 @@ void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
 
 void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam)
 {
-    FUN_0044a0b0(p_szElementName, 0, p_stParam);
+    SAV2_fn_xGetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
 void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
@@ -774,7 +771,7 @@ char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
 
 int SAV2_LastError(void)
 {
-    return DAT_005d2c54 == 0;
+    return SAV2_ExitCode == 0;
 }
 
 void FUN_0044b240(void)
@@ -857,8 +854,8 @@ void FUN_0044b440(char *p_szName)
 
 void FUN_0045d2e0(void)
 {
-    DAT_00879BE8 = 1;
-    DAT_00879BEA = DAT_005ADB48;
-    DAT_00879BEC = 2;
-    DAT_00879BEE = DAT_005ADB28;
+    GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = 1;
+    strcpy(GAM_g_a_stLoadingLevel_Properties[0].szScriptTag, "S");
+    GAM_g_a_stLoadingLevel_Properties[1].uwMaskValue = 2;
+    strcpy(GAM_g_a_stLoadingLevel_Properties[1].szScriptTag, "M");
 }

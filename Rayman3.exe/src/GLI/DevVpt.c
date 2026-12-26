@@ -56,7 +56,7 @@ extern unsigned long DAT_005e6afc;
 void FUN_0046fe20(long lClearZBuffer, long lClearTarget, unsigned long ulColor);
 void FUN_0046fed0(void);
 long FUN_0047d390(void);
-long FUN_00485bd0(void);
+long GLI_DRV_bEndScene(void);
 long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
 void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
 
@@ -395,7 +395,7 @@ BOOL GLD_bBeginWriteToDevice(void)
 
 BOOL GLD_bEndWriteToDevice(void)
 {
-    return FUN_00485bd0();
+    return GLI_DRV_bEndScene();
 }
 
 BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,

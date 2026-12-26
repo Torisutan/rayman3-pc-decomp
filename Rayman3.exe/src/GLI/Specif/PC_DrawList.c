@@ -17,7 +17,7 @@
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
     if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, DAT_005f5e6c); \
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader); \
     else \
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, (_p_stBuffers)->ulFVF); \
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, (_p_stBuffers)->p_stVertexBuffer, (_p_stBuffers)->ulVertexSize); \
@@ -41,10 +41,10 @@
     if (!(ulFVF & D3DFVF_NORMAL)) \
         (_ucSize) -= 3; \
 }
-extern unsigned long     DAT_005f5e6c;
+extern unsigned long     GLI_g_ulVertexShader;
 extern unsigned long     DAT_007e5adc;
 long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
-void FUN_00489ae0(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
+void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
 void FUN_00492090(void);
 void FUN_004974f0(void *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
 void FUN_004979e0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
@@ -55,8 +55,7 @@ void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRI
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern D3DMATRIX         DAT_005c0338;
-extern long              DAT_00754fc8;
-extern struct MAT_tdstTransformation_ DAT_007e6340;
+extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 extern void             *DAT_007e6440;
 extern struct ISI_tdstColor_ *DAT_007eb184;
 extern unsigned char     DAT_00637d9c;
@@ -65,9 +64,8 @@ extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
 extern struct GEO_tdstColor_ DAT_007e6020[50];
 extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
-extern long              DAT_00754f40;
+extern unsigned int      SCT_g_DrawingMirrored;
 extern unsigned int      g_lNbListOfCheapCharacterList;
-extern long              DAT_00754fd0;
 extern long              DAT_005bf684;
 extern long              DAT_005e6c28;
 extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
@@ -87,7 +85,7 @@ void FUN_004834a0(unsigned long ulFunction);
 long FUN_004863a0(struct GLI_tdstMaterial_ *p_stMaterial);
 unsigned char FUN_0048b170(void *p_vElement, long lUnknown);
 void FUN_0048e1f0(void *p_vElement);
-void FUN_004fd5d0(struct GEO_tdstGeometricObject_ *p_stObj, ACP_tdxIndex xElement, struct GLI_tdstMaterial_ **p_hMaterial);
+void GEO_vGetVisualMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_ **p_hMaterial);
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
 void FUN_0047d320(void);
 void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
@@ -113,7 +111,7 @@ void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt)
     unsigned long                   i, j;
     float                           fSizeX, fSizeY, fMin;
 
-    if (DAT_00754f40)
+    if (SCT_g_DrawingMirrored)
         return;
     for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
     {
@@ -181,7 +179,7 @@ long FUN_00492740(struct GLI_tdstCamera_ *p_stCam)
     stView.m[3][2] = p_stMatrix->stTransformMatrix.stCol_3.xZ;
     stView.m[0][3] = stView.m[1][3] = stView.m[2][3] = 0.0f;
     stView.m[3][3] = 1.0f;
-    MAT_fn_vInvert(&DAT_007e6340, p_stMatrix);
+    MAT_fn_vInvert(&GLI_g_stInvertedCameraMatrix, p_stMatrix);
     if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_VIEW, &stView)))
         return FUN_004928a0(p_stCam);
     return FALSE;
@@ -220,18 +218,23 @@ void FUN_00492960(ACP_tdxIndex xElement, void *p_vNotUsed, void *p_vValue)
     FUN_00492980(xElement);
 }
 
+static __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p_stMatrix)
+{
+    return p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale;
+}
+
 void FUN_00492980(ACP_tdxIndex xElement)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
 
-    FUN_004fd5d0(p_stGlobals->p_stObj, xElement, &p_stGlobals->hCurrentMaterial);
+    GEO_vGetVisualMaterialOfIndexedTriangles(p_stGlobals->p_stObj, xElement, &p_stGlobals->hCurrentMaterial);
     if (p_stGlobals->hCurrentMaterial->uwFlags & 0x20)
         return;
     p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
     if ((~p_stGlobals->lDrawModeMask & 0x1000000) && !p_stElement->bVisibleInPortal)
         return;
-    if (DAT_00754fd0)
+    if (g_cDrawAModifier)
     {
         FUN_0048b170(p_stElement, 0);
         return;
@@ -281,11 +284,6 @@ void FUN_00492980(ACP_tdxIndex xElement)
         if ((p_stGlobals->p_stObj->ulUnknown58 & 0x10) && DAT_005bf684 && DAT_005e6c28 == 32 && (p_stGlobals->lUnknown_5A6E0 & 1) == 1 && (p_stGlobals->lUnknown_5A6E4 & 1) == 1)
             FUN_00494ad0(p_stElement, 1, (struct GLI_tdstDrawList_ *)GLI_BIG_GLOBALS->pvUnknown_5A66C, 0);
     }
-}
-
-static __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p_stMatrix)
-{
-    return p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale;
 }
 
 static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
@@ -479,7 +477,7 @@ void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     {
         p_stBuffers->ulUnknown00 = GLI_BIG_GLOBALS->hCurrentMaterial->ulCoefChangeCounter;
         if (DAT_00841670)
-            FUN_00489ae0(DAT_00841670);
+            GLI_vResetVertexColorsForIPO(DAT_00841670);
     }
     bOpaque = TRUE;
     do
@@ -654,7 +652,7 @@ void FUN_00494ad0(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stLi
     p_stList->stElements.p_stCurrent->xSkinIndex = GLI_g_CurrentSkinIndex;
     p_stList->stElements.p_stCurrent->hSkinMaterial = GLI_g_CurrentSkinMaterial;
     p_stList->stElements.p_stCurrent->lUnknown_A0 = lUnknown;
-    p_stList->stElements.p_stCurrent->lPriority = DAT_00754fc8;
+    p_stList->stElements.p_stCurrent->lPriority = g_lDisplayPriority;
     p_stElement = p_stList->stElements.p_stCurrent++;
     p_stList->stElements.lNbInBlock++;
     p_stNext = p_stList->p_stFirstSorted;
@@ -804,6 +802,31 @@ void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt)
 void FUN_00495930(void)
 {
     GLI_BIG_GLOBALS->wUnknown_5A6DC = 0;
+}
+
+void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces)
+{
+    if (DAT_0063be40 == NULL)
+        DAT_0063be40 = FUN_00489e30(5000);
+    if (ulNbPoints < 5000)
+        FUN_00489ea0(DAT_0063be40, d_stPoints, ulNbPoints);
+    else
+    {
+        __asm int 3
+    }
+    if (DAT_0063be44 == NULL)
+        DAT_0063be44 = FUN_00489f20(5000);
+    if (ulNbFaces < 5000)
+        FUN_00489f70(DAT_0063be44, (short *)d_stFaces, ulNbFaces);
+    else
+    {
+        __asm int 3
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
+    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_0063be40, sizeof(struct MTH3D_tdstVector_));
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_0063be44, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbPoints, 0, ulNbFaces);
 }
 
 void FUN_00495a30(void)

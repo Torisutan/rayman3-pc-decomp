@@ -9,6 +9,27 @@ sUnknownWav17 *usnd::sUnknownWav17::ms_poFree = NULL;
 static unsigned int DAT_005b9c14 = 600;
 static unsigned int DAT_005b9c18 = 100;
 
+void *usnd::sUnknownWav17::fs_pvAlloc(size_t ui_Size)
+{
+    sUnknownWav17 *po_Wait;
+
+    ms_oMutex.f_vEnter();
+    po_Wait = ms_poFree;
+    if (po_Wait)
+    {
+        sUnknownWav17 *po_Next = po_Wait->m_poNext;
+
+        if (po_Next)
+            po_Next->m_poPrev = NULL;
+        ms_poFree = po_Next;
+        ms_oMutex.f_vLeave();
+        return po_Wait;
+    }
+    po_Wait = (sUnknownWav17 *)usnd_malloc(sizeof(sUnknownWav17));
+    ms_oMutex.f_vLeave();
+    return po_Wait;
+}
+
 void usnd::sUnknownWav17::fs_vFree(void *pv_Ptr)
 {
     sUnknownWav17 *po_Wait = (sUnknownWav17 *)pv_Ptr;
@@ -209,6 +230,14 @@ void usnd::CPCStreamWavResObj::FUN_004135d0(int iPos)
         m_poMarkerSource->FUN_0041c6b0(po_Wait->m_iPos, this, (void *)1);
     else
         m_poMarkerSource->FUN_0041c6b0(0xFFFFFFFF, NULL, (void *)1);
+}
+
+void usnd::CPCStreamWavResObj::FUN_00413630(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
+{
+    sUnknownWav17 *po_Wait = new sUnknownWav17(iPos, po_Target, po_Name, ucFlags);
+
+    po_Target->fv_vAddRef();
+    FUN_004136e0(po_Wait);
 }
 
 void usnd::CPCStreamWavResObj::FUN_00413680(sUnknownWav17 *po_Wait)

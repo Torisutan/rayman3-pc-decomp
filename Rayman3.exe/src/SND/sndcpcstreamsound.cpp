@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+CUnknownPool<CUnknownWav14> usnd::CUnknownWav14::ms_oPool;
+
 void usnd::CUnknownWav14::FUN_00427260(void)
 {
     EnterCriticalSection(&m_stCritSect);
@@ -51,6 +53,24 @@ bool usnd::CUnknownWav14::FUN_00427580(void)
 {
     FUN_00427260();
     return FUN_00427640(m_poSamples->f_p_ucGetData(), m_poSamples->f_uiGetSize());
+}
+
+bool usnd::CUnknownWav14::FUN_004275d0(void)
+{
+    unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
+    unsigned int uiSize = m_poSamples->f_uiGetSize();
+
+    usnd_memset(p_ucData, 0, uiSize);
+    m_iNbBytes = uiSize;
+
+    bool bOk = FUN_00427640(p_ucData, uiSize);
+
+    if (bOk)
+    {
+        m_iNbBytes += uiSize;
+        bOk = FUN_00427640(p_ucData, uiSize);
+    }
+    return bOk;
 }
 
 bool usnd::CUnknownWav14::FUN_00427640(void *pv_Data, unsigned int uiSize)

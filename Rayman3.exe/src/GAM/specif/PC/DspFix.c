@@ -12,7 +12,6 @@
 #include "SPO.h"
 
 int FUN_004012e0(void);
-void FUN_004693f0(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_0047a6e0(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent);
 void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
@@ -42,7 +41,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
         AGO_vDisplayGAUGES(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         AGO_fn_vDisplayBitmaps(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (g_InGameMenu2DActivated)
-            FUN_004693f0(&g_stEngineStructure.a_stViewportAttr[_ucVPIndex]);
+            fn_vDisplayInGameMenu2D(&g_stEngineStructure.a_stViewportAttr[_ucVPIndex]);
         FUN_00493250(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex]))
         {
@@ -57,12 +56,12 @@ void fn_vAskToDisplayVignette(char *_szName)
     if (_szName)
     {
         g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 1;
-        FUN_004fb2f0(_szName);
+        VIG_fn_vLoadVignetteInStructure(_szName);
     }
     else
     {
         g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 0;
-        FUN_004fb300();
+        VIG_fn_vFreeVignette();
     }
 }
 

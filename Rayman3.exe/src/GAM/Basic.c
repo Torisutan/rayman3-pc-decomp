@@ -29,7 +29,6 @@
 
 #include "SVG.h"
 
-extern char DAT_005d26a8[];
 extern char DAT_007d9e80[150][30];
 extern unsigned char DAT_007db014;
 
@@ -40,11 +39,6 @@ char *__cdecl fn_szGetLevelsDataPath(void);
 extern char g_szCDRomPath[];
 
 typedef unsigned char tdeEngineMode;
-
-struct stLoadingLevelProperty {
-    unsigned short uwMaskValue;
-    char szScriptTag[2];
-};
 
 static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 
@@ -62,7 +56,7 @@ void FUN_00444720(void)
     char szPath[256];
 
     DAT_007db014 = 0;
-    sprintf(szPath, "%s\\GAMEDATAbin\\*.*", DAT_005d26a8);
+    sprintf(szPath, "%s\\GAMEDATAbin\\*.*", g_szCDRomPath);
     hFind = FindFirstFile(szPath, &stFindData);
     if (hFind != INVALID_HANDLE_VALUE)
     {
@@ -510,11 +504,6 @@ void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
         *pp_cMapName = g_stEngineStructure.a_szDemoLevelName[lRandomValue];
         *pp_cDemoName = g_stEngineStructure.a_szDemoName[lRandomValue];
     }
-}
-
-unsigned char GAM_fn_bLoadBitmapForAGO(void)
-{
-    return 1;
 }
 
 void fn_vLastDesinitAlwaysStructure(void)

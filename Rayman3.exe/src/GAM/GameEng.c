@@ -23,8 +23,6 @@
 
 static __inline int fn_hGetFixedCamera(void);
 
-extern unsigned int DAT_005be710;
-
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO);
@@ -146,13 +144,13 @@ void FUN_00447130(void)
     if (g_bCinemascopeOn)
     {
         g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * g_bCinemascopeOn * 0.1);
-        if (g_a2_ulSize[1] < DAT_005be710)
-            g_a2_ulSize[1] = DAT_005be710;
+        if (g_a2_ulSize[1] < g_ulMinSize)
+            g_a2_ulSize[1] = g_ulMinSize;
         if (g_a2_ulSize[1] > 100)
             g_a2_ulSize[1] = 100;
         g_a2_ulPos[1] = (100 - g_a2_ulSize[1]) / 2;
-        if (g_a2_ulPos[1] > (100 - DAT_005be710) / 2)
-            g_a2_ulPos[1] = (100 - DAT_005be710) / 2;
+        if (g_a2_ulPos[1] > (100 - g_ulMinSize) / 2)
+            g_a2_ulPos[1] = (100 - g_ulMinSize) / 2;
         GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(0, g_a2_ulSize, g_a2_ulPos);
         if ((g_bCinemascopeOn == -1) && (g_a2_ulSize[1] == 100))
             g_bCinemascopeOn = 0;

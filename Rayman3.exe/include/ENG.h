@@ -150,6 +150,7 @@ struct tdstGliCaps_ {
     unsigned int ulTexturePerChannelMemory[4];
     unsigned char ucPrimarySurfacePixelFormat;
     float fRefreshRate;
+    unsigned int ulMaxStreams;
 };
 
 #define R3_ENG_H

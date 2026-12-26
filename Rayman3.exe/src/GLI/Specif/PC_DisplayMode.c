@@ -21,7 +21,6 @@ extern HANDLE            DAT_007d83a8;
 short fn_hGetGLDDevice(long lDevice);
 void FUN_00401180(void);
 void FUN_00402560(void);
-void FUN_00477cb0(float xLeft, float xRight, float xTop, float xBottom, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor);
 void FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
 unsigned char FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted);
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
@@ -119,12 +118,12 @@ void FUN_0047bd00(void)
         GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
         if (GLI_g_ulFadeCurrentFrameOut == GLI_g_ulFadeNumberOfFrameOut)
         {
-            FUN_00477cb0(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, 0xFF000000);
+            GLI_vDraw2DRectangleWithColor(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, 0xFF000000);
             GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
-            FUN_00477cb0(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, 0xFF000000);
+            GLI_vDraw2DRectangleWithColor(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, 0xFF000000);
         }
         else
-            FUN_00477cb0(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, ((GLI_g_ulFadeCurrentFrameOut * 255) / GLI_g_ulFadeNumberOfFrameOut) << 24);
+            GLI_vDraw2DRectangleWithColor(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, ((GLI_g_ulFadeCurrentFrameOut * 255) / GLI_g_ulFadeNumberOfFrameOut) << 24);
     }
 }
 
@@ -189,6 +188,6 @@ void FUN_0047c000(void)
         if (fn_bIsEngineInPause())
             return;
         GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-        FUN_00477cb0(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, ((GLI_g_ulFadeNumberOfFrameIn * 255 - GLI_g_ulFadeCurrentFrameIn * 255) / GLI_g_ulFadeNumberOfFrameIn) << 24);
+        GLI_vDraw2DRectangleWithColor(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, ((GLI_g_ulFadeNumberOfFrameIn * 255 - GLI_g_ulFadeCurrentFrameIn * 255) / GLI_g_ulFadeNumberOfFrameIn) << 24);
     }
 }

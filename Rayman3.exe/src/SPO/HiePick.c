@@ -13,6 +13,8 @@
 #include "MEC.h"
 #include "SPO.h"
 
+#define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
+
 float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
@@ -212,6 +214,161 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_
         return 1;
     }
     return 0;
+}
+
+char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, char cTypeOfSearch, int *a_lHandleOnResult, short *p_NbOfObjectsFound)
+{
+    static void *hBoundingSphere;
+    static void *hParallelBox;
+    static ACP_tdxHandleOfObject hSentGeometricObject;
+    static struct COL_tdstCollideObject_ *hSentCollideObject;
+    static struct MTH3D_tdstVector_ *p_stTranslation;
+    static unsigned char bBoxBoundingVolume;
+    static struct MTH3D_tdstVector_ stMinPoint;
+    static struct MTH3D_tdstVector_ stMaxPoint;
+    static unsigned char bIntersect;
+    static long lType;
+    static struct MTH3D_tdstVector_ stVertexALocal, stVectAB;
+    static struct MAT_tdstTransformation_ stInvMatrix;
+    void *hCollSet;
+    struct HIE_tdstSuperObject_ *hChild;
+    GLI_tdstPickedObject stPickedObject;
+    int a_lTempHandleOnResult[50];
+
+    *p_NbOfObjectsFound = 0;
+    hBoundingSphere = NULL;
+    hParallelBox = NULL;
+    hSentGeometricObject = NULL;
+    hSentCollideObject = NULL;
+    if (HIE_fn_SO_bIsHidden(_hSprObj) && HIE_fn_SO_bIsNotPickable(_hSprObj))
+        return 0;
+    p_stTranslation = (struct MTH3D_tdstVector_ *)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
+    bBoxBoundingVolume = (unsigned char)(_hSprObj->ulFlags & 0x10);
+    if (bBoxBoundingVolume)
+    {
+        hParallelBox = _hSprObj->hVisualBoundingVolume;
+        if (hParallelBox)
+        {
+            struct MTH3D_tdstVector_ *p_stMinPoint;
+            struct MTH3D_tdstVector_ *p_stMaxPoint;
+
+            p_stMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
+            p_stMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
+            MTH3D_M_vAddVector(&stMinPoint, p_stMinPoint, p_stTranslation);
+            MTH3D_M_vAddVector(&stMaxPoint, p_stMaxPoint, p_stTranslation);
+        }
+    }
+    else
+        hBoundingSphere = _hSprObj->hVisualBoundingVolume;
+    if (!hBoundingSphere && !hParallelBox)
+        bIntersect = 1;
+    else if (!bBoxBoundingVolume)
+        bIntersect = fn_bDetectIntersectSegmentWithBoundingSphere(HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj), p_stVertexA, p_stVectAB, hBoundingSphere);
+    else
+        bIntersect = INT_fn_bDetectIntersectSegmentWithBox(p_stVertexA, p_stVectAB, &stMinPoint, &stMaxPoint, NULL);
+    if (bIntersect)
+    {
+        lType = HIE_fn_ulGetSuperObjectType(_hSprObj);
+        if (lType & 0x600)
+        {
+            hSentGeometricObject = NULL;
+            hSentCollideObject = NULL;
+        }
+        else if (lType & 0x18)
+        {
+            hSentGeometricObject = HIE_M_hGetGeoOfVisualSet(PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj)));
+            hSentCollideObject = NULL;
+        }
+        else if (lType & 0x60)
+        {
+            hCollSet = PO_fn_hGetCollideSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
+            hSentCollideObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
+        }
+        else if (lType == 2)
+        {
+            hSentGeometricObject = NULL;
+            hSentCollideObject = fn_hMakeOneObjectFromManyZdx(3, _hSprObj);
+        }
+        if (hSentGeometricObject || hSentCollideObject)
+        {
+            if (HIE_fn_SO_bHasNoTransformationMatrix(_hSprObj))
+            {
+                MTH3D_M_vSubVector(&stVertexALocal, p_stVertexA, p_stTranslation);
+                MTH3D_M_vCopyVector(&stVectAB, p_stVectAB);
+            }
+            else
+            {
+                MAT_fn_vInvert(&stInvMatrix, _hSprObj->hGlobalMatrix);
+                MAT_fn_vApplyOnVertex(&stVertexALocal, &stInvMatrix, p_stVertexA);
+                MAT_fn_vApplyOnVector(&stVectAB, &stInvMatrix, p_stVectAB);
+            }
+            if (hSentCollideObject && PIC_bIntersectSegmentWithGeometricObject(&stVertexALocal, &stVectAB, (ACP_tdxHandleOfObject)hSentCollideObject, &stPickedObject))
+            {
+                if (cTypeOfSearch == 0)
+                {
+                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *p_NbOfObjectsFound = 1;
+                    return 1;
+                }
+                else if (*p_NbOfObjectsFound < 50)
+                {
+                    a_lHandleOnResult[*p_NbOfObjectsFound] = (int)hSentCollideObject;
+                    (*p_NbOfObjectsFound)++;
+                }
+            }
+            if (hSentCollideObject && INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(&stVertexALocal, &stVectAB, hSentCollideObject))
+            {
+                if (cTypeOfSearch == 0)
+                {
+                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *p_NbOfObjectsFound = 1;
+                    return 2;
+                }
+            }
+        }
+    }
+    if (bIntersect || HIE_fn_SO_bCheckChildren(_hSprObj))
+    {
+        for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+        {
+            if (HIE_fn_ulGetSuperObjectType(hChild) != 2)
+            {
+                char cTempResult;
+                short TempNb;
+                short i;
+
+                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_lTempHandleOnResult, &TempNb);
+                if (cTypeOfSearch == 0)
+                {
+                    if (cTempResult != 0)
+                    {
+                        *a_lHandleOnResult = a_lTempHandleOnResult[0];
+                        return cTempResult;
+                    }
+                }
+                else
+                {
+                    for (i = 0; i < TempNb; i++)
+                    {
+                        if (*p_NbOfObjectsFound < 50)
+                        {
+                            a_lHandleOnResult[*p_NbOfObjectsFound] = a_lTempHandleOnResult[i];
+                            (*p_NbOfObjectsFound)++;
+                        }
+                        else
+                            break;
+                    }
+                }
+            }
+        }
+    }
+    if (cTypeOfSearch == 0)
+    {
+        *a_lHandleOnResult = 0;
+        *p_NbOfObjectsFound = 0;
+        return 0;
+    }
+    return 3;
 }
 
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj)

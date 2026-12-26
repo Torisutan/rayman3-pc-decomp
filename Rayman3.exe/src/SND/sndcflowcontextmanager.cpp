@@ -30,6 +30,17 @@ CFlowContext *usnd::CFlowContextManager::fv_poGetFlowContext(CFlow &ro_Flow)
     return (*o_It).second;
 }
 
+bool usnd::CFlowContextManager::fv_bUnregisterContext(CFlow &ro_Flow)
+{
+    smap<CFlow *, CFlowContext *, less<CFlow *> >::iterator o_It;
+
+    o_It = m_oContexts.find(&ro_Flow);
+    if (o_It == m_oContexts.end())
+        return false;
+    m_oContexts.erase(&ro_Flow);
+    return true;
+}
+
 void usnd::CFlowContextManager::fv_vRegisterFlowContext(CFlowContext &ro_Context)
 {
     m_oContexts.insert(spair<CFlow *const, CFlowContext *>(&ro_Context.m_roFlow, &ro_Context));
