@@ -52,7 +52,8 @@ int fn_s32ObjectTypeAnimationVX(int s32_ObjectId);
 int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
 int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
-int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
+int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _RollOffParam* pst_RollOff);
+int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
@@ -571,7 +572,12 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
     return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
 }
 
-int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
+int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _RollOffParam* pst_RollOff)
+{
+    return FUN_00448650(s32_ObjectId, pst_RollOff);
+}
+
+int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
 {
     struct HIE_tdstSuperObject_* h_Object;
     struct tdstMSSound_* h_MSSound;

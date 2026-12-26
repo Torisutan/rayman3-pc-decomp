@@ -143,6 +143,11 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 	hMaterial->a_stMultiMaterial[0].c_Operator = 2;
 }
 
+long FUN_00485bd0(void)
+{
+	return 1;
+}
+
 void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
 {
 	if (bSwitch)

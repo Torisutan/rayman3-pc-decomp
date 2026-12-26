@@ -258,13 +258,13 @@ void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight)
     SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stOffsetVect, C_Light_SAIInitFlags);
     SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stAngle, C_Light_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bPulsing, C_Light_SAIInitFlags);
-    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
-    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHRealInTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHRealInTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bLocalLight, C_Light_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bOnlyLocalLight, C_Light_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
-    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
-    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHRealInTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHRealInTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
 }
 
 void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight)

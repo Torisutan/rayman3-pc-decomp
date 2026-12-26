@@ -138,14 +138,16 @@ void AGO3_vInit(void)
     memset(AGO3_g_Parts, 0, sizeof(AGO3_g_Parts));
 }
 
+static unsigned int DAT_005c1098 = 0xFFFFFFFF;
+
 void AGO3_vProcessAll(void)
 {
     unsigned int i;
     unsigned int* p = AGO3_g_Parts;
 
-    if (AGO_g_PreviousCurrentFrame == g_stEngineStructure.stEngineTimer.ulTrameNumber)
+    if (DAT_005c1098 == g_stEngineStructure.stEngineTimer.ulTrameNumber)
         return;
-    AGO_g_PreviousCurrentFrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
+    DAT_005c1098 = g_stEngineStructure.stEngineTimer.ulTrameNumber;
     for (i = 2048; i != 0; i--, p++)
     {
         if (*p)

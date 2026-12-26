@@ -16,3 +16,9 @@ float usnd::C3DParam::f_fGetObjectSpace(const V3Ds &ro_Pos) const
     f_Distance = (o_Dir.f_fDot(m_oDir.m_oFront) / f_Distance + 1.0f) * 0.5f;
     return f_Distance;
 }
+
+void usnd::C3DDirection::operator=(const C3DDirection &ro_Dir)
+{
+    m_oFront = ro_Dir.m_oFront;
+    m_oTop = ro_Dir.m_oTop;
+}

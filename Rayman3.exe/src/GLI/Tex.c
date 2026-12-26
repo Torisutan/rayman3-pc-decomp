@@ -42,6 +42,7 @@ void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
+long                  DAT_007e3a90;
 
 long g_lTextureMode = 6;
 
@@ -128,7 +129,7 @@ long __cdecl GLI_lGetLog2n(long lSize)
 void FUN_00471100(void)
 {
     GLI_fn_vUnallocAllTextures();
-    GLI_g_ulNumberOfLoadedTexture = 0;
+    DAT_007e3a90 = 0;
 }
 
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
@@ -504,7 +505,6 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
 
 extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern unsigned long DAT_005f5e80;
-extern long DAT_007e3a90;
 extern struct tdstGliCaps_ GLI_g_stCaps;
 void FUN_00470b30(HRESULT hr);
 extern unsigned char DAT_007edd65;

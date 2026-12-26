@@ -8,27 +8,27 @@ public headers per module with an umbrella header, private headers beside the so
 
 ## Status
 
-**`Rayman3.exe`**: 5765 functions of the game in `.text` (1,160,268 bytes). **5275 are byte-exact** (84.61% of the code); 4 more compile to the right length but differ.
+**`Rayman3.exe`**: 5773 functions of the game in `.text` (1,160,398 bytes). **5296 are byte-exact** (85.07% of the code); 3 more compile to the right length but differ.
 
 Not counted: 418,124 bytes of third-party code linked into the exe (Visual C++ runtime, Direct3D 8.1 utility library, libpng 1.0.9, zlib 1.1.3, IJG jpeg 6b, the MPEG audio decoder of maplay 1.90), matched against builds of those libraries, not decompiled.
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
-| AI | 1004 | 238,623 |
-| GAM | 1040 | 156,224 |
-| SND | 1392 | 146,871 |
-| GLI | 535 | 126,455 |
+| AI | 1013 | 239,891 |
+| GAM | 1046 | 156,672 |
+| SND | 1393 | 146,912 |
+| GLI | 537 | 126,869 |
 | Ago | 257 | 87,830 |
-| MEC | 112 | 58,540 |
+| MEC | 113 | 59,692 |
 | COL | 91 | 30,925 |
 | Mat | 46 | 20,579 |
 | Ipt | 175 | 16,063 |
 | Ino | 61 | 12,694 |
 | FIL | 50 | 11,686 |
-| GEO | 59 | 9,680 |
+| GEO | 60 | 10,925 |
 | SCT | 45 | 9,082 |
+| SPO | 55 | 8,245 |
 | TXT | 29 | 7,423 |
-| SPO | 54 | 7,331 |
 | MOR | 18 | 4,439 |
 | MMG | 22 | 4,209 |
 | IPO | 19 | 3,234 |

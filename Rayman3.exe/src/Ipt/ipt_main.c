@@ -35,6 +35,7 @@ void IPT_fn_vResetInputEntry(void);
 void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement);
 void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement);
 char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican);
+void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 
 void __cdecl IPT_fn_vFirstInitInput(void)
 {
@@ -196,7 +197,7 @@ void __cdecl IPT_fn_vCreateMouseDevice(long _lParam)
 void IPT_fn_vDesinitInput(void)
 {
     int i;
-    INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+    IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
     for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
         INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
     INO_fn_vRelease();

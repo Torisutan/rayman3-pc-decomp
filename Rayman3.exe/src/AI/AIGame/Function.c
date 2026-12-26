@@ -387,6 +387,110 @@ struct tdstNodeInterpret_* fn_p_stGetRadiusWP(struct HIE_tdstSuperObject_* p_Sup
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    struct tdstGetSetParam_ stParam;
+    unsigned char ucVarId1;
+    unsigned char ucVarId2;
+    struct AI_tdstMind_ *p_stMind;
+    struct WP_tdstWayPoint_ *hPrevious;
+    struct WP_tdstWayPoint_ *hCurrent;
+    struct WP_tdstWayPoint_ *hNext;
+    struct MTH3D_tdstVector_ stPosPrevious;
+    struct MTH3D_tdstVector_ stP0;
+    struct MTH3D_tdstVector_ stP1;
+    struct MTH3D_tdstVector_ stP2;
+    struct MTH3D_tdstVector_ stPosNext;
+    struct MTH3D_tdstVector_ stParamatersVector;
+    float xA;
+    float xB;
+    float xC;
+    float xU;
+    float xInvU;
+    float xIncrementStepOfU;
+    struct MTH3D_tdstVector_ stResult;
+    struct MTH3D_tdstVector_ stDirection;
+    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_vEvalNextVarId(p_stMind, ucVarId1);
+    M_vEvalNextVarId(p_stMind, ucVarId2);
+
+    M_EvalNextParameter(p_stValue);
+    hPrevious = M_GetSetParam_WayPointValue(p_stValue);
+
+    M_EvalNextParameter(p_stValue);
+    hCurrent = M_GetSetParam_WayPointValue(p_stValue);
+
+    M_EvalNextParameter(p_stValue);
+    hNext = M_GetSetParam_WayPointValue(p_stValue);
+
+    M_EvalNextParameter(p_stValue);
+    stParamatersVector = M_GetSetParam_stVertexValue(p_stValue);
+    xU = stParamatersVector.xX;
+    xIncrementStepOfU = stParamatersVector.xY;
+
+    if (!(xU < 0.0f || xU >= 1.0f))
+    {
+        if (!(xIncrementStepOfU <= 0.0f))
+        {
+            if (!(hNext == NULL || hPrevious == NULL || hCurrent == NULL))
+            {
+                WP_fnv_WayPoint_GetVertex(hPrevious, &stPosPrevious);
+                WP_fnv_WayPoint_GetVertex(hCurrent, &stP1);
+                WP_fnv_WayPoint_GetVertex(hNext, &stPosNext);
+
+                stP0.xX = stPosPrevious.xX + (stP1.xX - stPosPrevious.xX) * 0.5f;
+                stP0.xY = stPosPrevious.xY + (stP1.xY - stPosPrevious.xY) * 0.5f;
+                stP0.xZ = stPosPrevious.xZ + (stP1.xZ - stPosPrevious.xZ) * 0.5f;
+
+                stP2.xX = stP1.xX + (stPosNext.xX - stP1.xX) * 0.5f;
+                stP2.xY = stP1.xY + (stPosNext.xY - stP1.xY) * 0.5f;
+                stP2.xZ = stP1.xZ + (stPosNext.xZ - stP1.xZ) * 0.5f;
+
+                xInvU = 1.0f - xU;
+                xB = 2.0f * xU * xInvU;
+                xA = xInvU * xInvU;
+                xC = xU * xU;
+                stResult.xX = xA * stP0.xX + xB * stP1.xX + xC * stP2.xX;
+                stResult.xY = xA * stP0.xY + xB * stP1.xY + xC * stP2.xY;
+                stResult.xZ = xA * stP0.xZ + xB * stP1.xZ + xC * stP2.xZ;
+
+                xU += xIncrementStepOfU;
+                if (xU > 1.0f)
+                    xU = 1.0f;
+
+                xInvU = 1.0f - xU;
+                xB = 2.0f * xU * xInvU;
+                xA = xInvU * xInvU;
+                xC = xU * xU;
+                stDirection.xX = xA * stP0.xX + xB * stP1.xX + xC * stP2.xX;
+                stDirection.xY = xA * stP0.xY + xB * stP1.xY + xC * stP2.xY;
+                stDirection.xZ = xA * stP0.xZ + xB * stP1.xZ + xC * stP2.xZ;
+
+                MTH3D_M_vSubVector(&stDirection, &stDirection, &stResult);
+                MTH3D_M_vDivScalarVector(&stDirection, &stDirection, MTH3D_M_xNormVector(&stDirection));
+
+                M_Full_GetSetParam_p_stVertex(&stParam, &stResult);
+                fn_ucSetDsgVar(ucVarId1, 0, p_stMind, &stParam);
+                M_Full_GetSetParam_p_stVertex(&stParam, &stDirection);
+                fn_ucSetDsgVar(ucVarId2, 0, p_stMind, &stParam);
+
+                M_Full_GetSetParam_Float(p_stValue, MTH_M_xMul(xU, 1));
+                return p_stTree;
+            }
+            M_Full_GetSetParam_Float(p_stValue, -3.0f);
+            return p_stTree;
+        }
+        M_Full_GetSetParam_Float(p_stValue, -2.0f);
+        return p_stTree;
+    }
+    M_Full_GetSetParam_Float(p_stValue, -1.0f);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	struct tdstGetSetParam_ stParam;

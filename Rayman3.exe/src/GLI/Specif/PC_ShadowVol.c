@@ -51,7 +51,6 @@ float                    DAT_005bfb0c = 10.0f;
 GLI_tdstShadowVolume     DAT_007e6460[C_ShadowVolumes];
 struct MTH3D_tdstVector_ DAT_005f5eb0[C_ShadowFaces];
 struct GEO_tdstTripledIndex_ DAT_00621dd0[C_ShadowFaces];
-extern unsigned char     DAT_007e758d;
 long                     DAT_00637d60;
 struct MTH3D_tdstVector_ DAT_00637d64;
 float                    DAT_00637d70;
@@ -98,10 +97,10 @@ unsigned char FUN_0048b170(void *p_vElement, long lUnknown)
 
 void FUN_0048b6c0(unsigned char bFirstPass)
 {
-    unsigned char bSaved = DAT_007e758d;
+    unsigned char bSaved = g_cSinusEffectState;
     unsigned long i;
 
-    DAT_007e758d = FALSE;
+    g_cSinusEffectState = FALSE;
     if (bFirstPass)
     {
         for (i = 0; i < DAT_005f5ea0; i++)
@@ -117,7 +116,7 @@ void FUN_0048b6c0(unsigned char bFirstPass)
         if (DAT_007e6460[i].p_vElement != NULL)
             FUN_004943a0(DAT_007e6460[i].p_vElement);
     }
-    DAT_007e758d = bSaved;
+    g_cSinusEffectState = bSaved;
 }
 
 void GLI_vSetDynShadowState(unsigned char bOnOff)

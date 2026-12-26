@@ -36,6 +36,7 @@ struct V3Ds
 
     float f_fNorm(void) const { return sqrt(fX * fX + fY * fY + fZ * fZ); }
     float f_fDot(const V3Ds &ro_V) const { return fX * ro_V.fX + fY * ro_V.fY + fZ * ro_V.fZ; }
+    V3Ds &operator=(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; return *this; }
     V3Ds &operator-=(const V3Ds &ro_V) { fX -= ro_V.fX; fY -= ro_V.fY; fZ -= ro_V.fZ; return *this; }
     V3Ds operator-(const V3Ds &ro_V) const { V3Ds o_V = *this; o_V -= ro_V; return o_V; }
     float f_fDistance(const V3Ds &ro_V) const { V3Ds o_Dir = *this; o_Dir -= ro_V; float f = o_Dir.f_fNorm(); return f; }
@@ -55,7 +56,7 @@ struct C3DDirection
 {
     C3DDirection(void) : m_oFront(0.0f, 0.0f, 1.0f), m_oTop(0.0f, 1.0f, 0.0f) {}
     C3DDirection(const V3Ds &ro_Front, const V3Ds &ro_Top) : m_oFront(ro_Front), m_oTop(ro_Top) {}
-    C3DDirection &operator=(const C3DDirection &ro_Direction);
+    void operator=(const C3DDirection &ro_Dir);
     V3Ds m_oFront;
     V3Ds m_oTop;
 };

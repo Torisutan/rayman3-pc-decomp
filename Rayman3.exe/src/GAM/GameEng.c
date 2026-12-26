@@ -27,6 +27,12 @@ extern unsigned int DAT_005be710;
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
+void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO);
+void GAM_fn_vUpdateDynamicHierarchy_New(void);
+void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO);
+void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO);
+void FUN_00452a70(void);
+void FUN_00452a90(unsigned char _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
@@ -721,6 +727,66 @@ void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char _bIsA
     }
 }
 
+void GAM_fn_vUpdateDynamicHierarchy_New(void)
+{
+    struct tdstNodeMainCharacter_* hMCN;
+    unsigned char bIsAnInit;
+    unsigned char bMustRebuildSectorList;
+    struct HIE_tdstSuperObject_* hMainActor;
+    struct HIE_tdstSuperObject_* hCurrentSector;
+    unsigned char ucIndex;
+
+    bMustRebuildSectorList = FALSE;
+    bIsAnInit = FALSE;
+    hMCN = MC_fn_hGetFirstMainCharNode();
+    if (fn_bIsTransitionInProgress())
+        return;
+    for (ucIndex = 0; hMCN != NULL; ucIndex++)
+    {
+        hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+        hCurrentSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMainActor, SectInfo));
+        if (hCurrentSector != g_a_hSOCurrentMainSector[ucIndex])
+            bMustRebuildSectorList = TRUE;
+        if (g_a_hSOCurrentMainSector[ucIndex] == NULL)
+            bIsAnInit = TRUE;
+        hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+    }
+    if (bIsAnInit && !fn_bIsTransitionInProgress())
+        fn_vClearDynamicHierarchy(NULL);
+    if (bIsAnInit || bMustRebuildSectorList)
+    {
+        hMCN = MC_fn_hGetFirstMainCharNode();
+        for (ucIndex = 0; hMCN != NULL; ucIndex++)
+        {
+            hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+            hCurrentSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMainActor, SectInfo));
+            if (hCurrentSector != g_a_hSOCurrentMainSector[ucIndex])
+            {
+                if (g_a_hSOCurrentMainSector[ucIndex] != NULL)
+                    FUN_004529f0(g_a_hSOCurrentMainSector[ucIndex]);
+                g_a_hSOCurrentMainSector[ucIndex] = hCurrentSector;
+            }
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+        }
+        hMCN = MC_fn_hGetFirstMainCharNode();
+        for (ucIndex = 0; hMCN != NULL; )
+        {
+            hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+            if (M_GetMSHandle(hMainActor, StandardGame)->ucMiscFlags & 1)
+            {
+                hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+                ucIndex++;
+                continue;
+            }
+            FUN_00452a30(g_a_hSOCurrentMainSector[ucIndex]);
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+            ucIndex++;
+        }
+        FUN_00452a90(bIsAnInit);
+        FUN_00452a70();
+    }
+}
+
 void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)
 {
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
@@ -749,7 +815,7 @@ void FUN_00452a70(void)
         ;
 }
 
-void GAM_fn_vUpdateDynamicHierarchy_New(unsigned char _bIsAnInit)
+void FUN_00452a90(unsigned char _bIsAnInit)
 {
     GAM_fn_vRemoveActorsFromNewlyInactiveSectors();
     GAM_fn_vAddActorsFromNewlyActiveSectors();

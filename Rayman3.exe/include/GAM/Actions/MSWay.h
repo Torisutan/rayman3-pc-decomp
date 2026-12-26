@@ -32,6 +32,7 @@ void fn_vMSWayFree(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayInit(struct tdstEngineObject_* p_stObject);
 unsigned int fn_ulMSWaySizeOf(void);
 
+void MSWay_fn_vInitPath(struct tdstMSWay_* hWay);
 typedef struct tdstMSWay_ *MS_tdxHandleToMSWay;
 #define MSWAY_M_hGetMSWayFromEngineObject(_EngineObject)\
  ((_EngineObject)->h_MSWay)

@@ -24,6 +24,7 @@
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1, unsigned char _ucIndex2);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
+void FUN_0044f580(void);
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
 
 long FUN_0044ea30(void)
@@ -309,7 +310,13 @@ void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera)
     GLI_xSetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
 }
 
+void FUN_0044f580(void);
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
+{
+    FUN_0044f580();
+}
+
+void FUN_0044f580(void)
 {
     unsigned char uc_ViewPortIndex;
 

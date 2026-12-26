@@ -792,16 +792,6 @@ struct tdstNodeInterpret_* fn_p_stSetRadiusWP(struct HIE_tdstSuperObject_* p_Sup
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stACTSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
-{
-    struct tdstGetSetParam_ stParam;
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    fn_vSetDistanceActMin(stParam.uDummy.uParam.xValue);
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    fn_vSetDistanceActMax(stParam.uDummy.uParam.xValue);
-    return p_stTree;
-}
-
 struct tdstNodeInterpret_ *fn_p_stSetCoordWP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
 	struct tdstGetSetParam_ stParam1, stParam2;
@@ -833,6 +823,16 @@ struct tdstNodeInterpret_ *fn_p_stSetCoordWP(struct HIE_tdstSuperObject_ *p_Supe
 	else
 		WP_fnv_WayPoint_SetVertex(hWP, &stVertex);
 	return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stACTSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceActMin(stParam.uDummy.uParam.xValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceActMax(stParam.uDummy.uParam.xValue);
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stWPSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

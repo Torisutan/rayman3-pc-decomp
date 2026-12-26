@@ -16,6 +16,7 @@ extern long GLI_g_lNbVertexBuffers;
 extern char GLI_g_cCurrentVertexBuffers;
 extern unsigned long DAT_007e7d68[2];
 extern void *DAT_007e7d70[2];
+extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
@@ -1542,17 +1543,17 @@ void FUN_004870e0(void)
     BYTE *p_ucVertex;
     HRESULT hr;
 
-    if (GLI_g_a2_p_stVertexBuffers[0][GLI_g_cCurrentVertexBuffers])
+    if (DAT_007e7d78[GLI_g_cCurrentVertexBuffers])
     {
         for (i = 0; i < 2; i++)
         {
             if (DAT_007e7d70[i])
             {
-                hr = GLI_g_a2_p_stVertexBuffers[0][i]->lpVtbl->Lock(GLI_g_a2_p_stVertexBuffers[0][i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
+                hr = DAT_007e7d78[i]->lpVtbl->Lock(DAT_007e7d78[i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
                 if (FAILED(hr))
                     FUN_00470b30(hr);
                 memcpy(DAT_007e7d70[i], p_ucVertex, DAT_007e7d68[i]);
-                hr = GLI_g_a2_p_stVertexBuffers[0][i]->lpVtbl->Unlock(GLI_g_a2_p_stVertexBuffers[0][i]);
+                hr = DAT_007e7d78[i]->lpVtbl->Unlock(DAT_007e7d78[i]);
                 if (FAILED(hr))
                     FUN_00470b30(hr);
             }
@@ -2476,4 +2477,47 @@ void GLI_vDisplayLifeBars(void)
     DAT_007eb1e8 += ulNbLifeVertices;
     if (bFogIsOn == TRUE)
         GLI_vFogOn();
+}
+
+unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+{
+    short *d_xPoints = (short *)p_stElement->d_stListOfFacesTripled;
+    short *d_xUVs = (short *)p_stElement->d_stListOfFacesTripledIndexUV;
+    short *d_xVertices;
+    unsigned long ulNbVertices, i, j, k;
+    long bFound;
+
+    d_xVertices = (short *)HMU_fn_p_vMalloc((p_stElement->xNbUVStages + 1) * p_stElement->xNbFaces * 3 * sizeof(short), 1);
+    ulNbVertices = 0;
+    for (i = 0; i < (unsigned long)(p_stElement->xNbFaces * 3); i++)
+    {
+        bFound = 0;
+        for (j = 0; j < ulNbVertices; j++)
+        {
+            if (d_xVertices[j * (p_stElement->xNbUVStages + 1)] == d_xPoints[i])
+            {
+                bFound = 1;
+                for (k = 0; k < (unsigned long)p_stElement->xNbUVStages; k++)
+                {
+                    if (d_xVertices[j * (p_stElement->xNbUVStages + 1) + k + 1] != d_xUVs[k * p_stElement->xNbFaces * 3 + i])
+                        bFound = 0;
+                }
+                if (bFound == 1)
+                    break;
+            }
+        }
+        if (!bFound)
+        {
+            if (ulNbVertices >= (unsigned long)(p_stElement->xNbFaces * 3))
+            {
+                __asm int 3
+            }
+            d_xVertices[ulNbVertices * (p_stElement->xNbUVStages + 1)] = d_xPoints[i];
+            for (k = 0; k < (unsigned long)p_stElement->xNbUVStages; k++)
+                d_xVertices[ulNbVertices * (p_stElement->xNbUVStages + 1) + k + 1] = d_xUVs[k * p_stElement->xNbFaces * 3 + i];
+            ulNbVertices++;
+        }
+    }
+    HMU_fn_vFree((void **)&d_xVertices, 1);
+    return ulNbVertices;
 }

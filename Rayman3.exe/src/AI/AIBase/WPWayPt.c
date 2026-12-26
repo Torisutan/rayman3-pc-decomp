@@ -14,6 +14,16 @@ void WPG_fn_vSetAllocMode(void)
     GAM_fn_vPushAllocMode(2);
 }
 
+void fn_vSetDistanceWaypointMin(float xDistWP)
+{
+    g_DistanceWaypointMin = xDistWP;
+}
+
+void fn_vSetDistanceWaypointMax(float xDistWP)
+{
+    g_DistanceWaypointMax = xDistWP;
+}
+
 float fn_xGetDistanceWaypointMin(void)
 {
     return g_DistanceWaypointMin;

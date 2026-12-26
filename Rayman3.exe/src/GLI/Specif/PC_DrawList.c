@@ -60,7 +60,6 @@ extern struct MAT_tdstTransformation_ DAT_007e6340;
 extern void             *DAT_007e6440;
 extern struct ISI_tdstColor_ *DAT_007eb184;
 extern unsigned char     DAT_00637d9c;
-extern unsigned char     DAT_007e758d;
 extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
 extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
@@ -444,7 +443,7 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
     FUN_00496290(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport, 0);
     if (DAT_00637d9c)
         FUN_00496c10();
-    if ((DAT_007e758d == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (DAT_007e758d == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || DAT_007e758d == 3)
+    if ((g_cSinusEffectState == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (g_cSinusEffectState == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || g_cSinusEffectState == 3)
         FUN_00489b50(p_stObj);
     FUN_00492cc0(0, p_stVpt);
     FUN_0049ac90();

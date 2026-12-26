@@ -27,6 +27,7 @@ class CObjectVarType : public CSndVarType
 {
 public:
     CObjectVarType(const char *cz_ObjectTypeName);
+    SND_M_UsndNewDelete
     const char *f_czGetObjectTypeName(void) const;
     virtual CVarData *fv_poCreateVarData(void) const;
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const;
@@ -99,6 +100,7 @@ class CUnknownEnumVarType : public CSndVarType
 {
 public:
     CUnknownEnumVarType(const char *cz_EnumName);
+    SND_M_UsndNewDelete
     const char *f_czGetEnumName(void) const { return m_oEnumName.c_str(); }
     virtual CVarData *fv_poCreateVarData(void) const;
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const;

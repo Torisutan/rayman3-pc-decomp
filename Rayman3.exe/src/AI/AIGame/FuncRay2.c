@@ -63,6 +63,16 @@ void fn_vInitDistanceAct(void)
     g_DistanceActMax = 0.0f;
 }
 
+void fn_vSetDistanceActMin(float xDistACT)
+{
+    g_DistanceActMin = xDistACT;
+}
+
+void fn_vSetDistanceActMax(float xDistACT)
+{
+    g_DistanceActMax = xDistACT;
+}
+
 float FUN_004d1560(void)
 {
     return g_DistanceActMin;
@@ -2075,14 +2085,4 @@ struct tdstNodeInterpret_* fn_p_stEmptyText(struct HIE_tdstSuperObject_* p_Super
         p_stValue->eType = E_vt_String;
     }
     return p_stTree;
-}
-
-void fn_vSetDistanceActMin(float xDistACT)
-{
-    g_DistanceActMin = xDistACT;
-}
-
-void fn_vSetDistanceActMax(float xDistACT)
-{
-    g_DistanceActMax = xDistACT;
 }

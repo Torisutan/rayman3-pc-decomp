@@ -323,7 +323,7 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 				((g_cSinusEffectState == 2) && ((HIE_fn_lGetSuperObjectDrawMask(hTest) & GLI_C_lHasNotSinusEffect) != 0)) ||
 				(g_cSinusEffectState == 3))
 			{
-				stPickedPoint.xZ = MTH_M_xAdd(stPickedPoint.xZ, stSinEffectAmp.xZ);
+				stPickedPoint.xZ = MTH_M_xAdd(stPickedPoint.xZ, stSinEffectAmp.xY);
 				if ((stStartPicking.xZ - stPickedPoint.xZ) < MTH_M_xConstFloatToReal(0.3f))
 					stPickedPoint.xZ = MTH_M_xSub(stStartPicking.xZ, MTH_M_xConstFloatToReal(0.3f));
 			}

@@ -343,6 +343,26 @@ def _run_cl(src, outdir, extra, include):
     return (obj if ok else None), p.stdout + p.stderr
 
 
+class Target(str):
+    """The symbol a relocation names; `call`: the relocation is relative (a call or jump), not an address."""
+    call = False
+
+
+def is_call(code, off, sym=None):
+    """Is the relocation at `off` a call or jump? Its type says so; without it (a name read from a database) the byte before
+    does, less the instructions that end in that byte otherwise (sub ecx, imm32 and mov [ebp-18h], imm32)."""
+    if isinstance(sym, Target):
+        return sym.call
+    return off >= 1 and code[off - 1] in (0xE8, 0xE9) and code[max(off - 2, 0):off] != b"\x81\xe9" and \
+        code[max(off - 3, 0):off] != b"\xc7\x45\xe8"
+
+
+def _target(r):
+    t = Target(r["target"])
+    t.call = r["type"] == 0x14
+    return t
+
+
 def obj_functions(obj):
     """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function."""
     out = {}
@@ -356,7 +376,7 @@ def obj_functions(obj):
             name = sym_name(s["name"])
             end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
             raw = raw[:end]  # drop /Gy alignment padding
-            out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
+            out[name] = (raw, [r["off"] for r in relocs], [(r["off"], _target(r)) for r in relocs])
     return out
 
 
@@ -434,7 +454,7 @@ def _global_differs(code, exe, off, sym, bases):
     """A global of known exe address (`bases`): does the exe operand, less our member offset, name another
     address? (A member at another offset than ours, or a function alike but for the global it reads.)"""
     want = bases.get(sym)
-    return want is not None and off >= 1 and code[off - 1] not in (0xE8, 0xE9) and data_base(code, exe, off) != want
+    return want is not None and not is_call(code, off, sym) and data_base(code, exe, off) != want
 
 
 def masked_diff(code, relocs, pe, va, targets=(), bases=None):
@@ -451,7 +471,7 @@ def masked_diff(code, relocs, pe, va, targets=(), bases=None):
     return d + _base_split(code, exe, targets) + sum(
         4 for off, sym in targets if off + 4 <= len(exe) and
         (_real_differs(pe, exe, off, str(sym)) or _string_differs(pe, code, exe, off, str(sym))
-         or _global_differs(code, exe, off, str(sym), bases)))
+         or _global_differs(code, exe, off, sym, bases)))
 
 
 def _base_split(code, exe, targets):
@@ -460,7 +480,7 @@ def _base_split(code, exe, targets):
     off by one) split the base. Counts 4 for each relocation outside the most common base of its symbol."""
     by_sym = {}
     for off, sym in targets:
-        if off >= 1 and off + 4 <= len(exe) and code[off - 1] not in (0xE8, 0xE9):
+        if off + 4 <= len(exe) and not is_call(code, off, sym):
             by_sym.setdefault(str(sym), []).append(data_base(code, exe, off))
     n = 0
     for b in by_sym.values():
@@ -548,10 +568,10 @@ def read_lines(path, a, b):
 
 
 # ---------------------------------------------------------------- measurement (one path for every tool)
-def retail_target(code, pe, va, off):
+def retail_target(code, pe, va, off, sym=None):
     """The exe address the relocation at `off` of `code`, matched at `va`, names: a call's target or an operand's base."""
     exe = pe.read(va, off + 4)
-    if off >= 1 and code[off - 1] in (0xE8, 0xE9):
+    if is_call(code, off, sym):
         return (va + off + 4 + struct.unpack_from("<i", exe, off)[0]) & 0xFFFFFFFF
     return data_base(code, exe, off)
 
@@ -580,7 +600,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, targets=None):
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
         if d == 0 and targets is not None:
-            targets[name] = {sym_name(sym): retail_target(f[0], pe, va, off) for off, sym in f[2]}
+            targets[name] = {sym_name(sym): retail_target(f[0], pe, va, off, sym) for off, sym in f[2]}
     return out, log
 
 

@@ -12,6 +12,11 @@ void fn_vValidateAllOption(void)
     GAM_fn_vSetVolumeMenu(g_stGameOptions.s32VolumeMenu);
 }
 
+void fn_vChangeDetailsValue(unsigned int _ulValue)
+{
+    g_stGameOptions.ulDetails = _ulValue;
+}
+
 void GAM_fn_vSetVolumeMusic(long s32_Value)
 {
     g_stGameOptions.s32VolumeMusic = M_ClampVolume(s32_Value);

@@ -27,6 +27,7 @@
     }
 
 struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void);
+void MSWay_fn_vInitPath(struct tdstMSWay_* hWay);
 void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay);
 
 unsigned int fn_ulMSSoundSizeOf(void)
@@ -50,7 +51,7 @@ struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void)
     struct tdstMSWay_* h_MSWay;
 
     h_MSWay = (struct tdstMSWay_*)M_p_GameMallocInHLM(fn_ulMSWaySizeOf());
-    fn_vFirstInitMSWay(h_MSWay);
+    MSWay_fn_vInitPath(h_MSWay);
 
     return(h_MSWay);
 }
@@ -83,7 +84,7 @@ void fn_vMSWayInit(struct tdstEngineObject_* p_stObject)
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 15, -1, 255, 255, NULL);
     }
 
-    MSWay_fn_vDesinitPath(hMSWay);
+    MSWay_fn_vInitPath(hMSWay);
 
     GAM_fn_vPopAllocMode();
 }
@@ -94,6 +95,11 @@ void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
 
     memcpy(_p_stObjectDest->h_MSWay, _p_stObjectSrc->h_MSWay, fn_ulMSWaySizeOf());
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
+}
+
+void MSWay_fn_vInitPath(struct tdstMSWay_* hWay)
+{
+    MSWay_fn_vDesinitPath(hWay);
 }
 
 void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay)

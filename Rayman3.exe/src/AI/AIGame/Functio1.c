@@ -2035,6 +2035,12 @@ struct tdstNodeInterpret_* fn_p_stGetNbAvailableResolution(struct HIE_tdstSuperO
     return(p_stTree);
 }
 
+struct tdstNodeInterpret_ *FUN_004d8d70(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue, FUN_00485bd0());
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_ *__cdecl fn_p_stIsDisplayModeAvailable(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {

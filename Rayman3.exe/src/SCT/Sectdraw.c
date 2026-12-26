@@ -23,6 +23,7 @@
 #define SCT_PC_C_xBorderEpsilon 0.01f
 
 static int bNotCreateDefaultMaterial;
+extern unsigned char DAT_00637d9c;
 
 #define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
     { struct SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; struct SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }
@@ -270,10 +271,10 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolute
 				{
 					if (lDrawmaskOfCharacter & GLI_C_lDrawNothing)
 					{
-						unsigned char bWasDrawingShadow = SHW_g_bCurrentlyDrawingShadow;
+						unsigned char bSaved = DAT_00637d9c;
 
 						HIE_fn_vSendCharacterToViewport(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
-						SHW_g_bCurrentlyDrawingShadow = bWasDrawingShadow;
+						DAT_00637d9c = bSaved;
 						SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
 					}
 				}

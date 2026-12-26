@@ -329,6 +329,34 @@ void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, struct DNM_stMecObs
 	}
 }
 
+unsigned char fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind)
+{
+	struct MTH3D_tdstVector_ V1, V2;
+
+	COL_fn_vGetCollidedEgde(i, &V1, &V2, Ind);
+	if (( MTH_M_bEqualWithEpsilon(pV1->xX, V1.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV1->xY, V1.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV1->xZ, V1.xZ, C_xDNM_MTH_EPSILON)
+		&& MTH_M_bEqualWithEpsilon(pV2->xX, V2.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV2->xY, V2.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV2->xZ, V2.xZ, C_xDNM_MTH_EPSILON) )
+		|| ( MTH_M_bEqualWithEpsilon(pV2->xX, V1.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV2->xY, V1.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV2->xZ, V1.xZ, C_xDNM_MTH_EPSILON)
+		&& MTH_M_bEqualWithEpsilon(pV1->xX, V2.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV1->xY, V2.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(pV1->xZ, V2.xZ, C_xDNM_MTH_EPSILON) ))
+		return TRUE;
+	return FALSE;
+}
+
+unsigned char fn_bIsOneEdgeInCommon(int i1, int i2)
+{
+	struct MTH3D_tdstVector_ V11, V12, V21, V22;
+	int Ind;
+
+	COL_fn_vGetCollidedEgde(i1, &V11, &V12, &Ind);
+	COL_fn_vGetCollidedEgde(i2, &V21, &V22, &Ind);
+	if ((MTH_M_bEqualWithEpsilon(V11.xX, V21.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V11.xY, V21.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V11.xZ, V21.xZ, C_xDNM_MTH_EPSILON))
+		|| (MTH_M_bEqualWithEpsilon(V11.xX, V22.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V11.xY, V22.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V11.xZ, V22.xZ, C_xDNM_MTH_EPSILON))
+		|| (MTH_M_bEqualWithEpsilon(V12.xX, V21.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V12.xY, V21.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V12.xZ, V21.xZ, C_xDNM_MTH_EPSILON))
+		|| (MTH_M_bEqualWithEpsilon(V12.xX, V22.xX, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V12.xY, V22.xY, C_xDNM_MTH_EPSILON) && MTH_M_bEqualWithEpsilon(V12.xZ, V22.xZ, C_xDNM_MTH_EPSILON)))
+		return TRUE;
+	return FALSE;
+}
+
 unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle)
 {
 	unsigned char bThereIsAWallGround = FALSE;
