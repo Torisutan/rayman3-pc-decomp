@@ -6,6 +6,7 @@
 #include "PrivErm.h"
 #include <stdio.h>
 #include <windows.h>
+#include "GLI/Specif/PC_Device.h"
 
 #define Erm_M_PrintInfoWindow(szTxt1, szTxt2)
 
@@ -24,8 +25,6 @@ char DAT_00782600[64];
 extern HWND DAT_005cf964;
 
 int FUN_00441d70(char *String, float x, float y, float z, unsigned int ulTextColor);
-void FUN_0046fe20(int, int, int);
-void FUN_0046fed0(void);
 
 void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
 {

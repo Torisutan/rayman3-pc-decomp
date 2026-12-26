@@ -6,6 +6,10 @@
 #include "TMP.h"
 #include "HMU.h"
 #include "FIL/Specif/PC_Pict.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_Surface.h"
 
 #define C_SnapShotPath "SnapShot\\"
 #define C_MaxSnapShot 100
@@ -16,15 +20,8 @@ char DAT_005bf0d8[] = C_SnapShotPath "*.Bmp";
 unsigned long DAT_005e6a04;
 
 extern int DAT_007a77d8;
-extern char DAT_005bf694[];
 
-unsigned char FIL_fn_bIsFileExist(char *p_szFileName);
 void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
-BOOL FUN_004914b0(short hDevice, short hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBitMap);
-void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 
 void FUN_00464a20(void)
 {

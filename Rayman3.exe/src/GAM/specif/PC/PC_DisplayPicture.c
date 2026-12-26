@@ -6,20 +6,12 @@
 #include "FIL/Specif/PC_Pict.h"
 #include "HMU.h"
 #include "TMP.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Surface.h"
 
 void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long p_vSurface, unsigned long ulWidth, unsigned long ulHeight);
-void FUN_0055d140(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c960(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c280(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055bd70(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055af10(struct FIL_tdstGF_ *p_stGF);
-unsigned char FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted);
-unsigned char *FUN_00484fd0(IDirect3DSurface8 *p_stSurface);
-void FUN_00485000(IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
-void FUN_00485020(IDirect3DSurface8 *p_stSurface, struct GLD_stPixelFormat *p_stPixelFormat);
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
-void FUN_00491400(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 void GLD_vSetDefinedPixelFormat(struct GLD_stPixelFormat *p_stPixelFormat, short xFormatNumber);
 void GLD_vBitmapConvert16bPixelFormat(struct GLD_stPixelFormat *p_stDst, struct GLD_stPixelFormat *p_stSrc, unsigned char *p_ucBitMap, long lSize);

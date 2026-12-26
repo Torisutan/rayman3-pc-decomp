@@ -9,6 +9,10 @@ usnd::CIdObjLoader::CIdObjLoader(void)
     m_poFlow = NULL;
 }
 
+usnd::CIdObjLoader::~CIdObjLoader()
+{
+}
+
 CIdObj *usnd::CIdObjLoader::f_poLoadIdObj(const CUUID &ro_Id)
 {
     CIdObjCache::iterator o_Cached = m_oIdObjsCache.find(ro_Id);
@@ -115,4 +119,76 @@ void usnd::CIdObjLoader::f_vClearIndex(void)
 {
     m_oIndex.clear();
     m_oIndex.get_allocator().f_vClearAllBlocks();
+}
+
+void usnd::CIdObjLoader::f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count)
+{
+    typedef smultimap<const char *, CIdObjInfo, CStringIsLess, sallocator<CIdObjInfo> > CFileMap;
+    CFileMap o_Files;
+
+    CUUID *po_Id = d_oIds;
+
+    for (unsigned int ui = 0; ui < ui_Count; ui++)
+    {
+        CIdObjCache::iterator o_Cached = m_oIdObjsCache.find(*po_Id);
+
+        if (o_Cached == m_oIdObjsCache.end())
+        {
+            CIdObjIndex::iterator it = m_oIndex.find(*po_Id);
+
+            if (it != m_oIndex.end())
+            {
+                CIdObjInfo &ro_Info = (*it).second;
+
+                o_Files.insert(CFileMap::V(ro_Info.f_czGetFilename(), CIdObjInfo(ro_Info)));
+                po_Id++;
+            }
+        }
+    }
+
+    const char     *cz_FileName = NULL;
+    CStdFileSrcFlow o_File;
+    CSrcFlow       *po_Flow = m_poFlow;
+
+    CFileMap::iterator it;
+
+    for (it = o_Files.begin(); it != o_Files.end(); ++it)
+    {
+        CIdObjInfo &ro_Info = (*it).second;
+
+        if (!m_poFlow)
+        {
+            if (cz_FileName)
+            {
+                if (strcmp(cz_FileName, ro_Info.f_czGetFilename()))
+                {
+                    cz_FileName = ro_Info.f_czGetFilename();
+                    o_File.f_vClose();
+                    if (!o_File.f_bOpen(cz_FileName))
+                        return;
+                }
+            }
+            else
+            {
+                cz_FileName = ro_Info.f_czGetFilename();
+                if (!o_File.f_bOpen(cz_FileName))
+                    return;
+            }
+            po_Flow = &o_File;
+        }
+        else if (!cz_FileName)
+            cz_FileName = ro_Info.f_czGetFilename();
+        po_Flow->fv_uiSetPos(ro_Info.m_uiOffset, CFlow::E_Begin);
+
+        CConfinedSrcFlow o_ObjFlow(*po_Flow, ro_Info.m_uiSize);
+        CFlowContext     o_Context(false, cz_FileName, o_ObjFlow, po_Flow->fv_uiGetPos());
+        sstring          strClassName;
+
+        ReadFromFlow(o_ObjFlow, strClassName);
+
+        CIdObj *po_Obj = (CIdObj *)CClassFactory::fs_roGetInst().f_poCreateObj(ro_Info.m_strClassName.c_str());
+
+        po_Obj->fv_vReadFromFlow(o_ObjFlow);
+        m_oIdObjsCache.insert(CIdObjCache::V(po_Obj->m_oId, po_Obj));
+    }
 }

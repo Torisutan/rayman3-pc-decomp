@@ -10,6 +10,7 @@
 #include "MTH.h"
 #include "GAM.h"
 #include "GEO.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 unsigned char FUN_00492730(void);
 
@@ -2489,7 +2490,6 @@ void FUN_0047b550(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth)
 }
 
 extern DWORD GLI_g_ulVertexShader;
-void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, void *p_vSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
 __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
 {
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);

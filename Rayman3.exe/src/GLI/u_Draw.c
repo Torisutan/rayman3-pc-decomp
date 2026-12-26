@@ -13,14 +13,12 @@
 
 #include "MTH.h"
 #include "SPO.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 void FUN_0047cc80(MTH_tdxReal xAlpha);
 MTH_tdxReal FUN_0047cd00(void);
-void FUN_0047cdc0(void);
-void FUN_00472310(unsigned long ulNbVertices);
-void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long     DAT_007eb1f0;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 

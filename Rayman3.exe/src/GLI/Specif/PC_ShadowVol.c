@@ -11,6 +11,9 @@
 #include "GAM.h"
 #include "MTH.h"
 #include "GLI/Specif/VisuS_st.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "GLI/Specif/PC_Stencil.h"
 
 extern long              DAT_005bfaf8;
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
@@ -58,16 +61,7 @@ struct MTH3D_tdstVector_ DAT_00637d74;
 struct MTH3D_tdstVector_ DAT_00637d80;
 void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
 extern struct MAT_tdstTransformation_ *g_p_stCurrentMatrix;
-unsigned char FUN_00492730(void);
 void FUN_0048c770(void);
-void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
-void FUN_004943a0(void *p_vUnknown04);
-void FUN_00492720(unsigned char bValue);
-void FUN_00496bf0(void);
-void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
 

@@ -30,6 +30,28 @@ bool CUnknownDirectories::FUN_00419670(CUnknownDirectory &ro_Path, const CUnknow
     return bFound;
 }
 
+bool CUnknownDirectories::FUN_004196c0(CUnknownDirectory &ro_Name)
+{
+    CUnknownDirectory o_Path("");
+    bool              bReturn = false;
+    char              cLast = ro_Name.c_str()[ro_Name.length() - 1];
+
+    if (cLast != '.')
+    {
+        if (cLast != '\\')
+            ro_Name += "\\";
+        ro_Name += ".";
+    }
+    if (f_bFindFile(ro_Name, o_Path))
+    {
+        o_Path.m_pcData[o_Path.length() - 1] = 0;
+        if (!f_bIsDirectory(o_Path))
+            m_o_poDirectories.push_back(new CUnknownDirectory(o_Path));
+        bReturn = true;
+    }
+    return bReturn;
+}
+
 void CUnknownDirectories::FUN_004199a0(void)
 {
     for (tdoList::iterator it = m_o_poDirectories.begin(); it != m_o_poDirectories.end(); it++)

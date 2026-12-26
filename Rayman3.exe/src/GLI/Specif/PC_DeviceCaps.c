@@ -2,16 +2,16 @@
 #include "GLI.h"
 #include "GLI/Specif/d3d8.h"
 #include "ENG.h"
+#include "GLI/Specif/Init_Gli.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
+#include "GLI/Specif/PC_HeatFx.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 BOOL                     DAT_0063be48;
 BOOL                     DAT_0063be4c;
 struct tdstGliCaps_      GLI_g_stCaps;
 extern IDirect3D8       *GLI_g_p_stD3D;
 extern unsigned long     GLI_g_ulAdapter;
-
-void FUN_00470b60(unsigned long ulMask, BOOL bSet);
-BOOL FUN_00491510(D3DCAPS8 *p_stCaps);
-BOOL FUN_00499fe0(D3DCAPS8 *p_stCaps);
 
 BOOL FUN_00496a90(D3DCAPS8 *p_stCaps)
 {

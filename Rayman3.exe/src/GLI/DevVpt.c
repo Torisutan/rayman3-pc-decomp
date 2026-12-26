@@ -7,6 +7,9 @@
 #include "MMG.h"
 #include "TMR.h"
 #include "RM3.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawMat.h"
 
 typedef int     BOOL;
 
@@ -53,12 +56,7 @@ struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 extern unsigned long DAT_005e6afc;
 
-void FUN_0046fe20(long lClearZBuffer, long lClearTarget, unsigned long ulColor);
-void FUN_0046fed0(void);
-long FUN_0047d390(void);
 long GLI_DRV_bEndScene(void);
-long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
-void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
 
 BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
@@ -526,7 +524,6 @@ BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
     struct GLD_stViewport* pstView;
 
     hDev = M_GLD_ParentDeviceHandle(hVP);
-
 
     hOldVP = M_GLD_OldViewportHandle(hVP);
     pstView = (struct GLD_stViewport*)GLD_pGetViewport(hDev, hOldVP);

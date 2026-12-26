@@ -6,11 +6,11 @@
 #include "GLI/Specif/cache.h"
 
 #include "ago.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_Surface.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
-void __cdecl FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
-void __cdecl FUN_00470b30(HRESULT hr);
 struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth);
-void __cdecl TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil;
 IDirect3DSurface8        *GLI_g_p_stRenderSurface;
 struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
@@ -19,7 +19,6 @@ void TEX_vSetTextureTilingMode (struct GLI_tdstTexture_ *p_stTexture, BOOL bTili
 
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
 IDirect3DSurface8        *GLI_g_p_stDepthStencil;
 extern D3DFORMAT          GLI_g_eAdapterFormat;
 extern IDirect3D8        *GLI_g_p_stD3D;

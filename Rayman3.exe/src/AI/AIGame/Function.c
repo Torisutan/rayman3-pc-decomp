@@ -27,9 +27,8 @@
 #include "SND.h"
 #include "POS.h"
 #include "GLI/GLI_BigGlobals.h"
-
-BOOL FUN_00491510(struct _D3DCAPS8 *p_stCaps);
-BOOL FUN_00496a90(struct _D3DCAPS8 *p_stCaps);
+#include "GLI/Specif/PC_DeviceCaps.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 extern char g_szCDRomPath[];
 

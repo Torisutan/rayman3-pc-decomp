@@ -6,11 +6,9 @@
 #include <stddef.h>
 
 #include "TMP.h"
+#include "GLI/Specif/PC_DrawList.h"
 
 ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
-void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
-void FUN_00492940(void *p_vValue);
-void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, int lDrawModeMask, unsigned int ulSuperObjectFlag);
 
 struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
 {

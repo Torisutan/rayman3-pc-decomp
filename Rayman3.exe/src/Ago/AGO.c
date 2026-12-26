@@ -15,6 +15,7 @@
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat);
 void CreateType158AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter);
@@ -30,9 +31,6 @@ MTH_tdxReal AGO_fGetTimeInSeconds(void);
 
 void FUN_004a2430(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
 void FUN_004a2790(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
-void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
-void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
-void FUN_0047b550(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth);
 void __stdcall SND_fn_vSetNearestMicro(long bNearest);
 void FUN_00499690(struct MTH3D_tdstVector_ *p_stPosition, float parameter);
 void FUN_004996c0(struct MTH3D_tdstVector_ *p_stPosition, int lValue, float parameter);

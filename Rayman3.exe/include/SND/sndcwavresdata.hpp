@@ -80,10 +80,10 @@ public:
     struct sNode
     {
         SND_M_UsndNewDelete
-        sNode(unsigned int uiSize) : m_poNext(NULL), m_pvData(usnd_malloc(uiSize)) {}
-        ~sNode() { usnd_free(m_pvData); }
+        sNode(unsigned int uiSize) : m_poNext(NULL), m_poData((T *)usnd_malloc(uiSize)) {}
+        ~sNode() { usnd_free(m_poData); }
         sNode *m_poNext;
-        void  *m_pvData;
+        T     *m_poData;
     };
     CUnknownPool(void) : m_poFree(NULL), m_poUsed(NULL) {}
     ~CUnknownPool()
@@ -118,7 +118,7 @@ public:
         po_Node->m_poNext = m_poUsed;
         m_poUsed = po_Node;
         m_oMutex.f_vLeave();
-        return po_Node->m_pvData;
+        return po_Node->m_poData;
     }
     void f_vFree(void *pv_Data)
     {
@@ -127,7 +127,7 @@ public:
         m_oMutex.f_vEnter();
         po_Node = m_poUsed;
         m_poUsed = m_poUsed->m_poNext;
-        po_Node->m_pvData = pv_Data;
+        po_Node->m_poData = (T *)pv_Data;
         po_Node->m_poNext = m_poFree;
         m_poFree = po_Node;
         m_oMutex.f_vLeave();
@@ -226,7 +226,15 @@ public:
             m_p_ucData = (unsigned char *)usnd_malloc(m_uiNbSamples * m_stFormat.nBlockAlign);
         return m_p_ucData;
     }
-    void f_vAddBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiFlags);
+    void f_vAddBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiFlags)
+    {
+        sUnknownWav10 *po_Buffer = new sUnknownWav10(p_stBuffer, uiFlags);
+
+        if (m_poBuffers)
+            m_poBuffers->m_poPrev = po_Buffer;
+        po_Buffer->m_poNext = m_poBuffers;
+        m_poBuffers = po_Buffer;
+    }
     IDirectSoundBuffer *f_p_stGetBuffer(unsigned int uiFlags)
     {
         IDirectSoundBuffer *p_stBuffer = NULL;

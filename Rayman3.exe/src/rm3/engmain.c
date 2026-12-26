@@ -14,7 +14,7 @@ int DAT_0077d0b4;
 int DAT_0077d0b8;
 
 BOOL GLD_bClearDevice(short hDev);
-void GLD_bFlipDeviceWithSynchro(short _hDevice, unsigned char _ucSynchro);
+BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 void FUN_00401320(void);
 void FUN_004013a0(void);

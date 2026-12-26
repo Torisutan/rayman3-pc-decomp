@@ -7,25 +7,24 @@
 #include "ENG.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/Init_Gli.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
+#include "GLI/Specif/PC_Surface.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
 extern float DAT_007eb220[512];
 long FUN_00471260(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer);
-void FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 
 long                     g_lGliInit;
 long                     DAT_005bf71c = 1;
 unsigned long            GLI_g_ulFrameLength;
-extern struct tdstGliCaps_ GLI_g_stCaps;
 extern struct GLI_tdstTexture_ *DAT_007eba20;
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 HWND FUN_00401300(void);
 void FUN_00401100(void);
-void FUN_0046f6f0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
-void FUN_0046fd60(void);
 void FUN_00471100(void);
-void FUN_00485180(void);
-void FUN_004852f0(void);
 
 long GLI_xIsGliInit(void)
 {

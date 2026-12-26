@@ -29,14 +29,18 @@
 #include "SND.h"
 
 #include "DPT.h"
+#include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI/Specif/PC_DrawObj.h"
+
+extern ACP_tdxHandleOfObject *DAT_005f5e74;
+extern long DAT_005f5e78;
+extern long *DAT_005f5e7c;
 
 extern unsigned char DAT_007db015;
 extern void* DAT_007db020[512];
 extern void* DAT_007db820[512];
 extern struct GEO_tdstGeometricObject_* DAT_007dc020[512];
 void FUN_00486a30(struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long lNbObjects, void* pvUnknown, long lUnknown);
-long FUN_00488210(struct GEO_tdstGeometricObject_* hObject, void* hRadiosity, void* p_vUnknown2, void* p_vUnknown3);
-void FUN_004fb410(struct HIE_tdstSuperObject_* hSprObj, struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long* p_lNbObjects, long lMaxObjects);
 
 extern unsigned long DAT_005d2690;
 
@@ -137,6 +141,56 @@ void fn_vInitGameLoop(void)
     fn_vTestUnusedComport();
     TFMT_vInitTextAfficheStructure();
     GAM_MultiVP_fn_vInitMultiPlayerMode();
+}
+
+void FUN_00442f70(long _lPass)
+{
+    struct tdstFamilyList_* hFamily;
+    struct tdstFamilyList_* hNextFamily;
+    struct tdstObjectsTablesList_* hTable;
+    struct PO_tdstPhysicalObject_* hPhysicalObject;
+    struct GEO_tdstVisualSet_* hVisualSet;
+    struct GEO_tdstGeometricObject_* hObject;
+    float xThreshold;
+    long lNbObjects;
+    long i, lFamily;
+    unsigned long ulObject;
+
+    lNbObjects = 0;
+    DAT_007db015 = 1;
+    LST2_M_DynamicForEachMovingElementOf(&g_stEngineStructure.hFamilyList, hFamily, hNextFamily, lFamily)
+    {
+        lNbObjects = 0;
+        FUN_004fb380(hFamily, NULL, DAT_007dc020, DAT_007db020, &lNbObjects, 512);
+        if ((_lPass && DAT_007db020[0] != NULL) || (!_lPass && DAT_007db020[0] == NULL))
+        {
+            for (i = 0; i < lNbObjects; i++)
+                DAT_007db820[i] = NULL;
+            for (hTable = hFamily->hForObjectsTablesList.hFirstElementSLk; hTable; hTable = hTable->hNextBrotherSLk)
+            {
+                for (i = 0; i < hTable->wNumberOfElement; i++)
+                {
+                    if (hTable->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hTable->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
+                    {
+                        hPhysicalObject = hTable->d_stObjectsTable[i].h_Target;
+                        hVisualSet = PO_fn_hGetVisualSet(hPhysicalObject);
+                        GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
+                        for (ulObject = 0; hObject != DAT_005f5e74[ulObject] && ulObject < DAT_005f5e78; ulObject++)
+                            ;
+                        if (ulObject != DAT_005f5e78)
+                            DAT_005f5e7c[ulObject] = (long)GLI_hGetRLI(hVisualSet, 0);
+                    }
+                }
+            }
+            for (i = 0; i < lNbObjects; i++)
+            {
+                FUN_00486a30(&DAT_007dc020[i], &DAT_007db820[i], &DAT_007db020[i], 1, DAT_007db020[0], 0);
+                if ((void*)_lPass == DAT_007db020[i])
+                    FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], (void*)1);
+                FUN_004870e0();
+            }
+        }
+    }
 }
 
 void FUN_00443120(long _lPass)

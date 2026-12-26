@@ -10,13 +10,11 @@
 #include "ERM.h"
 #include "GEO.h"
 #include "SPO.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 int FUN_004012e0(void);
-void FUN_0047a6e0(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent);
-void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00494a30(void);
-void GLI_RefreshUiSurfaceUnsynchronized(void);
 
 
 void GLI_vRemoveScissors(void);

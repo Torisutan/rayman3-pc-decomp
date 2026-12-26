@@ -5,6 +5,7 @@
 #include <io.h>
 #include "SVG.h"
 #include "FIL/Specif/PC_Pict.h"
+#include "FIL/Specif/PC_Directory.h"
 
 #define FIL_g_szSearchPathPrefix ("")
 

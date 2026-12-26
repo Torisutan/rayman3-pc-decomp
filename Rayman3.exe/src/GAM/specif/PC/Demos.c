@@ -12,6 +12,7 @@
 #include "MTH.h"
 #include "GLI.h"
 #include "TXT.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
 
@@ -53,7 +54,6 @@ extern char g_szMapNameToLoadWhenDemoFinished[20];
 
 #define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag) ? OutputDebugStringA(#_eFlag "\n"), 1 : 0)
 
-struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex);
 void GLI_fn_SinusEffect_vSetFreq( long _lXFreq, long _lYFreq, long _lZFreq );
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
 

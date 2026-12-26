@@ -13,6 +13,10 @@
 #include "MTH.h"
 
 #include "ISI.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_HeatFx.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 extern unsigned long     DAT_007e5adc;
 extern unsigned long     DAT_007e7d04;
@@ -26,9 +30,6 @@ extern long              DAT_007e7d2c;
 extern void *DAT_007e7d70[2];
 extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
 extern float             DAT_007eb220[];
-void FUN_00486710(void);
-unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
 extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
@@ -40,27 +41,19 @@ void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p
 void FUN_0048abf0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor);
 void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;
 extern unsigned char DAT_007d7c58;
 void FUN_00488260(ACP_tdxHandleOfObject hObject, long lFirstPoint, short xElement, long lNbPoints, long bShared);
-unsigned char FUN_00470670(void);
-void FUN_00470b30(HRESULT hr);
 long FUN_004863a0(struct GLI_tdstMaterial_* p_stMaterial);
-void FUN_00491810(void);
-long FUN_00492580(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00497980(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00499630(ACP_tdxHandleOfObject hObject, struct GEO_tdstElementIndexedTriangles_* p_stElement, long lFirstPoint);
 long FUN_004997b0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-void FUN_0049a250(void);
-long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 
-long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
 
 long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, void *p_vUnknown2, void *p_vUnknown3)

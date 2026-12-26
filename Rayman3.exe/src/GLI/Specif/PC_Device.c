@@ -17,6 +17,11 @@
 
 #include "TMR.h"
 #include "MTH.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Surface.h"
 
 #define GLI_C_lNbFrameRates 60
 static unsigned char         DAT_005bf690 = 1;
@@ -32,8 +37,6 @@ short __stdcall TMR_fn_wGetTimerFrequency(short wTimerHandle, unsigned long *p_u
 
 static __inline long GLI_lGetTextureEffect(char* p_szName);
 
-unsigned char FIL_fn_bIsFileExist(char *_szFileName);
-
 extern char DAT_007edb40[512];
 
 extern unsigned char DAT_007edd64;
@@ -47,26 +50,16 @@ GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 DAT_005bf694[] = "Bmp";
 struct FIL_tdstGF_   DAT_007edb20;
-BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 extern IDirect3D8   *GLI_g_p_stD3D;
 extern HWND          GLI_g_hWindow;
 
-extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
 extern unsigned long  GLI_g_ulVertexShader;
 extern unsigned char  DAT_0063be50;
 extern unsigned long  DAT_007eafa8;
 extern IDirect3DTexture8 *DAT_007eb048;
 extern IDirect3DTexture8 *DAT_007eb074;
 
-void FUN_004852f0(void);
-void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-
 void FUN_0046f870(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
-void FUN_00472430(void);
-void FUN_00494a30(void);
 
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;

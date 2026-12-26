@@ -9,6 +9,9 @@
 #include "FIL/Specif/PC_Pict.h"
 #include "FIL/Specif/jpeglib.h"
 #include "FIL/Specif/png.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_Directory.h"
+#include "FIL/Specif/PC_File.h"
 
 struct FIL_tdstJPGError_
 {
@@ -51,14 +54,7 @@ struct FIL_tdstPNG_
     png_bytepp d_p_ucLine;
     png_bytep p_ucBitMap;
 };
-void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF);
 
-void FUN_0055e1c0(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory);
-void FUN_0055e200(struct FIL_tdstPictureFile_ *p_stFile);
-unsigned long FUN_0055e220(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile);
-
-void FUN_0055af40(struct FIL_tdstGF_ *p_stGF);
-unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF);
 unsigned char DAT_00755ee4;
 extern struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile;
 
@@ -109,7 +105,6 @@ struct FIL_tdstConcatFile_
 };
 
 void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c070(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile( struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFilename);

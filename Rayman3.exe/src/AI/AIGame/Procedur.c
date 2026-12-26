@@ -28,11 +28,8 @@
 #include "GLI.h"
 #include "POS.h"
 #include "ago/Tobies.h"
-
-void FUN_00470b60(unsigned long ulMask, BOOL bSet);
-void FUN_00491c00(struct MTH3D_tdstVector_ *p_stPosition);
-void FUN_00491da0(unsigned long ulUnknown1, unsigned long ulUnknown2);
-void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float xUnknown, unsigned long ulUnknown);
+#include "GLI/Specif/Init_Gli.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2

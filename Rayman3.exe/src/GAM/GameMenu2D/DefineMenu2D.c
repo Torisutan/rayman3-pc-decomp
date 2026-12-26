@@ -25,6 +25,8 @@
 #include "VID.h"
 #include "ago.h"
 #include "LDR/Specif/u_string.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Device.h"
 
 extern struct IPT_tdstEntryElement_* DAT_005e6a24;
 extern struct IPT_tdstEntryElement_* DAT_005e6a28;
@@ -39,11 +41,8 @@ extern int DAT_007a9d24;
 extern int DAT_007a9d28;
 
 int FUN_00464c40(char* p_szLevelName, char* p_szSnapShotName);
-int FUN_004709b0(char* szName);
 char* FUN_0055a930(void);
-unsigned char FIL_fn_bIsFileExist(char* p_szFileName);
 void FUN_00468580(void);
-void FUN_00470ad0(void);
 
 unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 

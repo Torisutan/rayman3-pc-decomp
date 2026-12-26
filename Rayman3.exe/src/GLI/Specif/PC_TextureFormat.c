@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "MTH.h"
 #include "GLI/Specif/cache.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
 char DAT_007e7c00[256];
 extern struct GLI_tdstMaterial_ **DAT_005bfad4;

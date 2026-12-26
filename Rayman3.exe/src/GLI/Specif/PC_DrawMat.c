@@ -7,13 +7,15 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Camera.h"
 #include "MAT.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 extern BOOL DAT_005f5e30;
 extern unsigned char DAT_005f5e3a;
-void FUN_00492090(void);
 BOOL FUN_00497aa0(void);
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
 extern D3DMATRIX         DAT_005bf9d0;
@@ -26,7 +28,6 @@ unsigned char            DAT_005bfa11;
     ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
 
 void FUN_00494fb0(void);
-unsigned char FUN_00492730(void);
 void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
 
 void FUN_0047d3a0(void);

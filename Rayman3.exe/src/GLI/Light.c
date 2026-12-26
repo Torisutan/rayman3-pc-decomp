@@ -6,16 +6,12 @@
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "MTH.h"
+#include "GLI/Specif/PC_HatchLines.h"
 
 __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 
 extern unsigned char g_ucTableOfActiveLightsForChar[];
-extern unsigned char DAT_0063bebc;
 
-unsigned char FUN_00492730(void);
-void FUN_00494e50(void);
-void FUN_00494f60(struct GLI_tdstLight_ *p_stLight);
-void FUN_00494f90(unsigned long ulColor);
 MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);

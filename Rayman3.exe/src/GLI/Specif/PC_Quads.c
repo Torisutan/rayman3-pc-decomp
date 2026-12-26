@@ -17,9 +17,9 @@
 #include "GMT.h"
 #include "ISI.h"
 #include "MTH.h"
-
-unsigned char FUN_00470670(void);
-void FUN_00470b30(HRESULT hr);
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_Quads.h"
 
 #define C_HatchLines 8192
 #define GLI_M_vGetVertexColor(_i) \
@@ -69,8 +69,6 @@ unsigned long FUN_0049a650(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long
 
 #define C_Quads 2000
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-
 struct GLI_tdstQuadParticle_
 {
     struct MTH3D_tdstVector_ stPosition;
@@ -97,12 +95,7 @@ struct MTH3D_tdstVector_ GLI_g_stYVect;
 struct GLI_tdstCamera_  *GLI_g_p_stCurrentCam;
 struct GLD_tdstViewportAttributes_ *DAT_007e6440;
 
-void FUN_0047fe10(void);
-
 void GLI_v_StopDrawingRain(void);
-
-IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices);
-IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads);
 
 void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lUnused)
 {

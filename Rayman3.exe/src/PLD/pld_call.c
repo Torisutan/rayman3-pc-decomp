@@ -47,6 +47,8 @@
 #include "LDR/Specif/u_string.h"
 #include "SAI/Sai_str.h"
 #include "cdapfn.h"
+#include "GLI/Specif/Init_Gli.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 CDAPFN_DECLARE_GLOBAL(PLD_fn_vLoadFix);
 void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
@@ -80,7 +82,6 @@ struct GLI_PC_stProgressUi
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];
 };
-extern struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long              DAT_005f5e78;
 extern long             *DAT_005f5e7c;
@@ -93,13 +94,7 @@ extern unsigned long     DAT_005f5e80;
 extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern long              DAT_005d2c8c;
 extern unsigned char     g_bFrozenWhenStart;
-void FUN_00470de0(struct GLI_tdstTexture_ *p_stTexture);
 void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
-void VIG_fn_vLoadVignetteInStructure(char *p_szName);
-void VIG_fn_vDisplayVignette(unsigned char bFade);
-void VIG_fn_vAddBarToVignette(void);
-void VIG_fn_vAddToProgressBar(long lIncrement);
-void VIG_fn_vRefreshActualVignette(void);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #define PLD_M_vRead(_xType, _xDest) \

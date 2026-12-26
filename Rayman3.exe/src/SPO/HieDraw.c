@@ -23,6 +23,8 @@
 #include "POS.h"
 
 #include "ISI.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_HatchLines.h"
 
 extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, float xRadiusOfSphere, int lDrawModeMask);
@@ -31,8 +33,6 @@ struct GEO_tdstBoundingSphere_* PO_fn_hGetBoundingVolume(struct PO_tdstPhysicalO
 
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 struct HIE_tdstSuperObject_ *g_hFakeInstance;
-void FUN_00492720(unsigned char bValue);
-void FUN_0049ac70(long a, unsigned long b, float c);
 #define HIE_C_InheritableFlags  \
 	(GLI_C_lIsNotVisibleInRealWorld|\
 	 GLI_C_lIsNotVisibleInSymetricWorld|\

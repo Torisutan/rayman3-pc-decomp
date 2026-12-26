@@ -4,17 +4,12 @@
 #include "DPT.h"
 
 #include "INO.h"
+#include "GLI/Specif/PC_Device.h"
 
 extern long DAT_005d29bc;
 extern long DAT_005d29c0;
 extern unsigned char DAT_007d9df0;
 void FUN_00401100();
-void FUN_004704e0(char *p_szMode);
-void FUN_00470570(char *p_szIdentifier);
-void FUN_00470630(unsigned char ucValue);
-void FUN_00470640(unsigned char ucValue);
-void FUN_00470650(unsigned long ulAdapter);
-void FUN_00470660(unsigned char ucValue);
 void GLI_PC_fn_vParseTexturesMemIni(char *p_szTexturesMem);
 
 extern char *DAT_005bdb38[];

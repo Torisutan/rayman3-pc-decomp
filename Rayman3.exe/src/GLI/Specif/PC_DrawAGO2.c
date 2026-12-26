@@ -11,6 +11,11 @@
 #include "MTH.h"
 #include "MAT.h"
 #include "AGO.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawAGO2.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Quads.h"
 
 struct AGO2_RainParticle_
 {
@@ -49,20 +54,6 @@ struct AGO2_BeeParticle_
 
 #define C_Quads 2000
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-extern unsigned long     DAT_00637dbc;
-extern IDirect3DVertexBuffer8  *DAT_00637dc0;
-extern IDirect3DIndexBuffer8   *DAT_00637dc4;
-extern struct GLI_tdstMaterial_ *DAT_00637dc8;
-extern GLI_tdstSpriteVertex    *DAT_007e6410;
-extern GLI_tdstSpriteVertex    *DAT_007e6414;
-extern struct MTH3D_tdstVector_ GLI_g_stXVect;
-extern struct MTH3D_tdstVector_ GLI_g_stYVect;
-
-IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices);
-IDirect3DIndexBuffer8 *FUN_0048f020(long lNbVertices);
-void GLI_v_CalculateInverseCamMat(struct MAT_tdstTransformation_ *p_stInverse, struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_0047fe10(void);
 void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
 
 __inline float GLI_xRandom(float xMin, float xMax)

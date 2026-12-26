@@ -5,6 +5,7 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "MTH.h"
+#include "GLI/Specif/PC_HatchLines.h"
 
 extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 

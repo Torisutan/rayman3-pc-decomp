@@ -9,9 +9,12 @@
 
 #include "GLD.h"
 #include "GLI.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Surface.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
-void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched);
 
@@ -21,8 +24,6 @@ CDAPFN_DECLARE_GLOBAL(VIG_fn_vAddBarToVignette);
 CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
 
 extern unsigned char DAT_005c4b0c;
-
-void __cdecl VIG_fn_vFreeVignette(void);
 
 extern char g_szCDRomPath[];
 
@@ -45,24 +46,8 @@ struct FIL_tdstConcatFile_
     struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
 };
 static struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
-struct FIL_tdstConcatFile_* FIL_fn_vOpenConcatFile(char *p_szFilename);
-void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
-
-void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c280(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c960(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055d140(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055af10(struct FIL_tdstGF_ *p_stGF);
-
-unsigned char FUN_00484f00(struct IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted);
-unsigned char *FUN_00484fd0(struct IDirect3DSurface8 *p_stSurface);
-void FUN_00485000(struct IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
-void FUN_00485020(struct IDirect3DSurface8 *p_stSurface, struct GLD_stPixelFormat *p_stPixelFormat);
-void FUN_00491400(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched);
-void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
 struct GLI_PC_stProgressUi
 {
     char                szName[0x208];

@@ -9,6 +9,8 @@
 #include "IPT.h"
 #include "GLI/PixFmt.h"
 #include "VID/Specif/bink.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Specif/PC_Surface.h"
 
 #define BINKSURFACE32		3
 #define BINKSURFACE565		10
@@ -20,13 +22,6 @@
 
 struct IDirect3DTexture8;
 
-unsigned char FUN_00485320(struct IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP);
-void FUN_00485390(struct IDirect3DTexture8 **pp_stTexture);
-void *FUN_004853a0(struct IDirect3DTexture8 *p_stTexture, long *p_lPitch);
-void FUN_004853e0(struct IDirect3DTexture8 *p_stTexture, void **pp_vBuffer);
-void FUN_00485400(struct IDirect3DTexture8 *p_stTexture, struct GLD_stPixelFormat *p_stPixelFormat);
-void FUN_004854f0(struct IDirect3DTexture8 *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom, unsigned long ulUnknown);
-void FUN_0047c000(void);
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 unsigned char fn_bIsEngineInPause(void);
 

@@ -6,17 +6,15 @@
 #include "GLI/Specif/cache.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawMat.h"
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern D3DMATRIX         DAT_005c0338;
 extern float             DAT_007e3a60[4], DAT_007e3a70[4];
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 void GLI_vEndWorldSprites(void);
-void FUN_0047cdc0(void);
-void FUN_0047e9b0(void);
-void FUN_0047ea10(void);
-void FUN_00494e50(void);
 void FUN_00590b20(struct _Toby_Part_ *p_stSegment);
 
 void GLI_vPrepareDisplayingAGOs(struct GLD_tdstViewportAttributes_ *_p_stViewport)

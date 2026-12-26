@@ -9,8 +9,8 @@
 #include "SPO.h"
 
 #include "GLI.h"
+#include "GLI/Specif/PC_LinearOp.h"
 
-void GLI_xSerialLinearOp(long lNbPoints, struct MTH3D_tdstVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest, void* p_stMatrix);
 void GLI_xSerialProjection(void* p_stCamera, long lNbPoints, struct GLI_tdstAligned3DVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest);
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter

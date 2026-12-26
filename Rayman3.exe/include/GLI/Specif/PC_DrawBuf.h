@@ -2,6 +2,7 @@
 #define __GLI_SPECIF_PC_DRAWBUF_H__
 
 #include "GLI/Specif/d3d8.h"
+#include "HDL.h"
 
 typedef struct GLI_tdstElementBuffers_ {
     unsigned long ulUnknown00;
@@ -18,5 +19,15 @@ typedef struct GLI_tdstElementBuffers_ {
     long lUnknown3C;
     short a_xIndex[1];
 } GLI_tdstElementBuffers;
+
+struct GEO_tdstGeometricObject_;
+
+long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
+long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3);
+long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
+void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask);
+void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
+void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
+void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
 
 #endif

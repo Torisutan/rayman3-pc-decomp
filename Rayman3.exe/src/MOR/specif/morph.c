@@ -21,6 +21,7 @@
 #include "PLD.h"
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate);
 
@@ -49,7 +50,6 @@ struct MOR_stMorphStruct_ {
 
 struct MOR_stMorphStruct_ g_MorphTasksList[50];
 
-void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp);
 
 struct MOR_DEntry_ {

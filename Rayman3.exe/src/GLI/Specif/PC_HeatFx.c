@@ -9,8 +9,8 @@
 #include "GLI/Specif/cache.h"
 
 #include "ago.h"
-
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_HeatFx.h"
 
 BOOL                      DAT_0063be8c;
 BOOL                      DAT_0063be90;
@@ -28,7 +28,6 @@ signed char              *DAT_007e3a88;
 unsigned long             DAT_005c0514 = 32;
 
 void FUN_0049a150(void);
-void FUN_0049a250(void);
 
 void FUN_00499fd0(unsigned long ulSize)
 {
@@ -149,6 +148,44 @@ void FUN_0049a300(void)
 {
     DAT_0063be98->lpVtbl->UnlockRect(DAT_0063be98, 0);
     DAT_007e3a88 = NULL;
+}
+
+void FUN_0049a320(void)
+{
+    signed char   *p_cTexel;
+    signed char   *p_cStep;
+    signed char    cStep;
+    signed char    cTexel;
+    unsigned long  i;
+    unsigned long  ulTime;
+
+    if (FUN_0049a2c0())
+    {
+        ulTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        if (!DAT_0063bea0 || DAT_0063bea0 > ulTime)
+            DAT_0063bea0 = ulTime;
+        while (DAT_0063bea0 < g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+        {
+            DAT_0063beac++;
+            p_cStep = DAT_0063bea8;
+            p_cTexel = DAT_007e3a88;
+            for (i = DAT_005c0514 * DAT_005c0514; i != 0; i--)
+            {
+                cTexel = *p_cTexel;
+                cStep = *p_cStep;
+                if (cTexel == cStep * 10)
+                {
+                    cStep = -cStep;
+                    *p_cStep = cStep;
+                }
+                *p_cTexel = cStep + cTexel;
+                p_cTexel++;
+                p_cStep++;
+            }
+            DAT_0063bea0 += DAT_0063bea4;
+        }
+        FUN_0049a300();
+    }
 }
 
 long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement)

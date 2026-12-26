@@ -13,6 +13,10 @@
 #include "RM3.h"
 #include "SND.h"
 #include "SPO.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DllInterface.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "VIG/Specif/PC_Vignette.h"
 
 HINSTANCE GAM_PC_g_hInstance;
 HWND g_hWnd;
@@ -37,17 +41,11 @@ void FUN_00442c20(void);
 void FUN_00442c50(void);
 void FUN_00442f70(long _lViewport);
 void FUN_00443120(long _lViewport);
-void FUN_00470f20(void);
-void FUN_004725a0(void);
-void FUN_00470410(void);
-void FUN_00470350(void);
 void FUN_00472150(void);
 void FUN_00471760(void);
 void FUN_0051a900(short _hDevice);
 unsigned char fn_eGetEngineMode(void);
-void SHW_fn_vInitShadow(short _hDevice, short _hViewport);
-void VIG_fn_vFreeVignette(void);
-void VIG_fn_vRefreshActualVignette(void);
+void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 void GLI_fn_vCloseBigFileTextures(void);
 int GLD_bCreateViewport(short _hDevice, struct GLD_tdstViewportAttributes_ *_p_stAttrib, short *_p_hViewport);
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);

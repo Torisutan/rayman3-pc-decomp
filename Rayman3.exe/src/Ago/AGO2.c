@@ -10,11 +10,11 @@
 #include "LDR/Specif/u_memory.h"
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 #define COS(a) AGO2_g_pfCosTable[(int)((a) * 81.48733f) & 511]
 #define FRAC(a) (float)(unsigned int)(a)
 #define SIN(a) AGO2_g_pfCosTable[(128 - (int)((a) * -81.48733f)) & 511]
-void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stViewport, float *p1, float *p2, float *p3, float U1, float V1, float U2, float V2, float *p4, float *p5, float *p6, float U3, float V3, float U4, float V4, struct GLI_tdstMaterial_ *pMaterial);
 
 struct AGO2_WallExplosionPart_ {
     struct AGO_V4D_ Vertices[8];

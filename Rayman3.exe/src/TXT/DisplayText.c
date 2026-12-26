@@ -15,10 +15,9 @@
 #include "GLI/Specif/u_draw.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
+#include "GLI/Specif/PC_Device.h"
 
 extern unsigned char DAT_0063be84;
-void FUN_00470ae0(void);
-void FUN_00470b00(void);
 
 struct _JFFTXT_ {
     int pString;

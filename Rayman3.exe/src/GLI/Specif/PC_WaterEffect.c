@@ -10,6 +10,8 @@
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include <stdlib.h>
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 BOOL                     DAT_0063be24;
 extern unsigned long     DAT_007eaf60, DAT_007eaf64, DAT_007eaf8c, DAT_007eaf94, DAT_007eaf98, DAT_007eafa0;
@@ -22,7 +24,6 @@ extern struct MTH3D_tdstVector_ DAT_007e63d8;
 #define GLI_M_fRandom() (rand() * (1.0f / RAND_MAX))
 
 BOOL                      DAT_0063bdf0;
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
 
 BOOL                      DAT_0063bdf4;
 BOOL                      DAT_0063bdf8;
@@ -49,11 +50,6 @@ unsigned long             DAT_005c031c = 256;
 unsigned long             DAT_005c0320 = 127;
 unsigned long             DAT_005c0324 = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
 static const unsigned long DAT_005aa0d4[4] = { D3DFVF_TEX1, D3DFVF_TEX2, D3DFVF_TEX3, D3DFVF_TEX4 };
-
-unsigned char FUN_00470670(void);
-
-void FUN_00491810(void);
-void FUN_00491da0(unsigned long ulUnknown1, unsigned long ulUnknown2);
 
 void FUN_004914f0(unsigned long ulSize)
 {

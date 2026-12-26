@@ -7,10 +7,9 @@
 #include "MMG.h"
 
 #include "FIL.h"
+#include "FIL/Specif/PC_File.h"
 
 extern char DAT_005d2b50[];
-
-struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char* _szFileName, unsigned long ulAttrib);
 
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long DAT_005d2c60;

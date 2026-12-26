@@ -2,6 +2,7 @@
 #define __GLI_SPECIF_PC_DRAWLIST_H__
 
 #include "GLI/GLI_BigGlobals.h"
+#include "GLI/light.h"
 #include "GLI/Specif/d3d8.h"
 
 #define GLI_C_lNbDrawElementsPerBlock	1024
@@ -132,5 +133,31 @@ typedef struct GLI_tdstSpriteVertex_ {
     float xU;
     float xV;
 } GLI_tdstSpriteVertex;
+
+struct GEO_tdstElementIndexedTriangles_;
+struct GEO_tdstGeometricObject_;
+struct GEO_tdstTripledIndex_;
+struct GLD_tdstViewportAttributes_;
+struct GLI_tdstCamera_;
+struct GLI_tdstLight_;
+struct ISI_tdstColor_;
+struct MTH3D_tdstVector_;
+struct MTH4D_tdstMatrix_;
+
+void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+void FUN_00494a30(void);
+void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00492720(unsigned char bValue);
+unsigned char FUN_00492730(void);
+long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
+void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
+void FUN_00492940(void *p_vValue);
+void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag);
+void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00494e50(void);
+void FUN_00494f60(struct GLI_tdstLight_ *p_stLight);
+void FUN_00494f90(unsigned long ulColor);
+void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
 
 #endif

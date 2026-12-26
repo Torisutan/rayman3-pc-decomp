@@ -12,33 +12,26 @@
 #include "ERM.h"
 #include "ENG.h"
 #include "FIL/Specif/PC_Pict.h"
+#include "FIL/Specif/PC_ConcatFile.h"
+#include "FIL/Specif/PC_File.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
+#include "GLI/Specif/PC_Surface.h"
+#include "GLI/Specif/PC_TextureCompression.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
-char *FUN_00489fd0(void);
-unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055af10(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055b8c0(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat);
-void FUN_0055c070(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-
-struct FIL_tdstConcatFile_ *FIL_fn_vOpenConcatFile(char *p_szFilename);
 extern char g_szCDRomPath[];
-
-long FUN_00496b90(char cPixelSize, char cNumberOfLod, long lHeight, long lWidth);
 
 void FUN_00447860(void);
 void FUN_00447890(void);
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-long TEX_lComputeCompression(unsigned char ucChannel);
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
-long GLI_lGetBigestSizeOfTexture(void);
-long FUN_00499960(unsigned char ucChannel);
 extern unsigned char DAT_007d7c58;
 
 unsigned long         GLI_gsCurrentMemoryChannel;
-void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 
 unsigned long         GLI_g_ulNumberOfLoadedTexture;
@@ -50,9 +43,6 @@ long FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_t
 struct GLI_tdstTexture_ *FUN_00486300(struct GLI_tdstMaterial_ *hMaterial, long lIndex);
 void FUN_0045dc00(void *p_vBlock);
 void GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
-void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
-void GLI_fn_vUnallocAllTextures(void);
-extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
 
 void GLI_vUnloadTexture(unsigned char ucChannel);
 void FUN_00471720(unsigned char ucChannel, int bReload);
@@ -505,8 +495,6 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
 
 extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern unsigned long DAT_005f5e80;
-extern struct tdstGliCaps_ GLI_g_stCaps;
-void FUN_00470b30(HRESULT hr);
 extern unsigned char DAT_007edd65;
 unsigned char FUN_00496b60(D3DFORMAT eFormat);
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)

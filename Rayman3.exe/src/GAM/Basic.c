@@ -28,13 +28,11 @@
 #include "SND.h"
 
 #include "SVG.h"
+#include "FIL/Specif/PC_File.h"
 
 extern char DAT_007d9e80[150][30];
 extern unsigned char DAT_007db014;
 
-unsigned char FIL_fn_bIsFileExist(char *_szFileName);
-struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName,unsigned long ulAttrib);
-void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 char *__cdecl fn_szGetLevelsDataPath(void);
 extern char g_szCDRomPath[];
 

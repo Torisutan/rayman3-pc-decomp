@@ -15,6 +15,7 @@
 #include "SPO.h"
 #include "PLD.h"
 #include "Tmr/Specif/TimerPrv.h"
+#include "GLI/Specif/Init_Gli.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 extern long DAT_005d2ccc;
@@ -24,8 +25,6 @@ extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
-
-extern unsigned long GLI_g_ulFrameLength;
 
 void fn_vReinitEngineClock(void)
 {

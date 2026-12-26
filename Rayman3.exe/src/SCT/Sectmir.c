@@ -15,10 +15,9 @@
 #include "SPO.h"
 
 #include "ago.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
 
-void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
-void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00494a30(void);
 ACP_tdxBool GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *, struct MAT_tdstTransformation_ *, struct MAT_tdstTransformation_ *, struct GLI_tdstCamera_ *, struct GLD_tdstViewportAttributes_ *, long);
 void GLI_vCopyCamera(struct GLI_tdstCamera_ *p_stDst, struct GLI_tdstCamera_ *p_stSrc);
 void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stNormal, MTH_tdxReal xDistance);

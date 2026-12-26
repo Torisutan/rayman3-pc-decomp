@@ -55,28 +55,28 @@ public:
     {
     public:
         SND_M_UsndNewDelete
-        CAllocBlock(unsigned int uiNbNodes, CAllocBlock *po_Next) : m_poNext(po_Next), m_uiSize(uiNbNodes * I_NodeSize)
+        CAllocBlock(unsigned int uiNbNodes, CAllocBlock *po_Next) : m_poNextBlock(po_Next), m_uiBufferSize(uiNbNodes * I_NodeSize)
         {
-            m_pcBuffer = (char *)usnd_malloc(m_uiSize);
-            m_pcFree = m_pcBuffer;
+            m_pcBuffer = (char *)salloc::allocate(m_uiBufferSize);
+            m_pcBufferPos = m_pcBuffer;
         }
         char *_Charalloc(unsigned int uiSize)
         {
-            char *pc_Mem = m_pcFree;
+            char *pc_Mem = m_pcBufferPos;
 
-            m_pcFree += uiSize;
+            m_pcBufferPos += uiSize;
             return pc_Mem;
         }
         ~CAllocBlock()
         {
-            usnd_free(m_pcBuffer);
-            if (m_poNext != NULL)
-                delete m_poNext;
+            salloc::deallocate(m_pcBuffer, m_uiBufferSize);
+            if (m_poNextBlock != NULL)
+                delete m_poNextBlock;
         }
-        CAllocBlock *m_poNext;
-        unsigned int m_uiSize;
+        CAllocBlock *m_poNextBlock;
+        unsigned int m_uiBufferSize;
         char        *m_pcBuffer;
-        char        *m_pcFree;
+        char        *m_pcBufferPos;
     };
 
     CIndexAllocator(void) : m_poAllocBlocks(NULL), m_uiNbAllocs(0) {}
@@ -121,7 +121,7 @@ public:
     ~CIdObjLoader();
     virtual CIdObj *f_poLoadIdObj(const CUUID &ro_Id);
     virtual bool f_bLoadBank(const char *cz_FileName);
-    void f_vPreloadObjects(const CUUID *d_oIds, unsigned int ui_Count);
+    void f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count);
     void f_vClearIndex(void);
     void fv_FlushCache(void);
     CIdObjIndex m_oIndex;

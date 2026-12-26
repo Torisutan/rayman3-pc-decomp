@@ -5,9 +5,9 @@
 #include <stddef.h>
 #include "GLD.h"
 #include "GLI/PixFmt.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
 
 struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev);
-extern struct tdstGliCaps_ GLI_g_stCaps;
 
 #define GLI_PC_C_lMaxDefinedPixelFormat 16
 static struct GLD_stPixelFormat GLD_g_aDEFstDefinedPixelFormats[GLI_PC_C_lMaxDefinedPixelFormat] = {

@@ -18,12 +18,12 @@
 #include "SHW.h"
 #include "SPO.h"
 #include "ago.h"
+#include "GLI/Specif/PC_ShadowVol.h"
 
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 #define SCT_PC_C_xBorderEpsilon 0.01f
 
 static int bNotCreateDefaultMaterial;
-extern unsigned char GLI_g_bDynShadowIsOn;
 
 #define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
     { struct SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; struct SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }

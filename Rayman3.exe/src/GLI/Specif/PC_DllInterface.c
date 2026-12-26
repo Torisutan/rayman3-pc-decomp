@@ -2,6 +2,7 @@
 #include "TEX.H"
 
 #include <stddef.h>
+#include "GLI/Specif/PC_DllInterface.h"
 
 void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 

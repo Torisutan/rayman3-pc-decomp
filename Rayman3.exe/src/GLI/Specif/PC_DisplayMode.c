@@ -4,6 +4,10 @@
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "GLI/Specif/PC_Surface.h"
 
 GLI_tdstDisplayMode      GLI_g_stDisplayMode;
 unsigned long            GLI_g_ulFadeCurrentFrameOut;
@@ -11,10 +15,7 @@ unsigned long            GLI_g_ulFadeNumberOfFrameOut;
 unsigned long            GLI_g_ulFadeCurrentFrameIn;
 unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
-extern struct GLI_tdstMaterial_ *GLI_g_hShadowMaterial;
 extern IDirect3D8       *GLI_g_p_stD3D;
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
 extern HWND              GLI_g_hWindow;
 extern HANDLE            DAT_007d83a8;
 
@@ -22,14 +23,12 @@ short fn_hGetGLDDevice(long lDevice);
 void FUN_00401180(void);
 void FUN_00402560(void);
 void FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
-unsigned char FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted);
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
 void GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
-void GLD_bFlipDeviceWithSynchro(short _hDevice, unsigned char _ucSynchro);
+BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 void FUN_0047bce0(unsigned long ulNumberOfFrame);
 void FUN_0047bd00(void);
-void FUN_0047c000(void);
 
 long GLI_fn_lIsFullScreenMode(void)
 {

@@ -15,14 +15,146 @@ static volatile bool gs_bStopThread = false;
 
 void FUN_00425250(void *pv_Param);
 
-void usnd::CUnknownWav11::f_vAddBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiFlags)
+void FUN_00425250(void *pv_Param)
 {
-    sUnknownWav10 *po_Buffer = new sUnknownWav10(p_stBuffer, uiFlags);
+    CUnknownWav13 *po_Stopped = NULL;
+    CUnknownWav13 *po_ToStart = NULL;
+    CUnknownWav13 *po_ToPause = NULL;
+    CUnknownWav13 *po_ToUpdate = NULL;
+    CUnknownWav13 *po_ToStop = NULL;
 
-    if (m_poBuffers)
-        m_poBuffers->m_poPrev = po_Buffer;
-    po_Buffer->m_poNext = m_poBuffers;
-    m_poBuffers = po_Buffer;
+    while (true)
+    {
+        if (gs_bStopThread)
+            break;
+        EnterCriticalSection(&CUnknownWav13::ms_stCritSect);
+        while (po_Stopped)
+        {
+            po_Stopped->f_vSetState(CUnknownWav13::ms_iUnknown20);
+            po_Stopped->f_vReleaseProc();
+            po_Stopped = po_Stopped->m_poNextWork;
+        }
+
+        CUnknownWav13 *po_Prev = NULL;
+
+        for (CUnknownWav13 *po_Sound = CUnknownWav13::ms_poFirst; po_Sound; )
+        {
+            CUnknownWav13 *po_Next = po_Sound->m_poNextSound;
+            if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)0x20, (void *)0x20) == (void *)0x20)
+            {
+                if (po_Sound->m_bUnknown10)
+                {
+                    if (!po_Prev)
+                        CUnknownWav13::ms_poFirst = po_Next;
+                    else
+                        po_Prev->m_poNextSound = po_Next;
+                    po_Sound->m_poNextSound = CUnknownWav13::ms_poToDelete;
+                    CUnknownWav13::ms_poToDelete = po_Sound;
+                }
+                else
+                    po_Prev = po_Sound;
+            }
+            else
+            {
+                po_Prev = po_Sound;
+                if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)2, (void *)2) == (void *)2)
+                {
+                    po_Sound->m_poNextWork = po_ToUpdate;
+                    po_ToUpdate = po_Sound;
+                }
+                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)2, (void *)1) == (void *)1)
+                {
+                    po_Sound->m_poNextWork = po_ToStart;
+                    po_ToStart = po_Sound;
+                }
+                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)0x10, (void *)0x10) == (void *)0x10)
+                {
+                    po_Sound->f_vReleaseProc();
+                    po_Sound->m_poNextWork = po_ToStop;
+                    po_ToStop = po_Sound;
+                }
+                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)4, (void *)4) == (void *)4)
+                {
+                    po_Sound->m_poNextWork = po_ToPause;
+                    po_ToPause = po_Sound;
+                }
+                else
+                    InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)8, (void *)8);
+            }
+            po_Sound = po_Next;
+        }
+        CUnknownWav13::ms_poProcsToDelete = CUnknownWav13::ms_poOldProcs;
+        CUnknownWav13::ms_poOldProcs = NULL;
+        LeaveCriticalSection(&CUnknownWav13::ms_stCritSect);
+        while (po_Stopped)
+        {
+            po_Stopped->f_vReleaseBuffer();
+            po_Stopped->m_uiPos = 0;
+            po_Stopped = po_Stopped->m_poNextWork;
+        }
+        while (po_ToStop)
+        {
+            po_ToStop->f_vFadeOut();
+            CUnknownWav13 *po_Next = po_ToStop->m_poNextWork;
+            if (!po_ToStop->fv_bUnknownC(false) || po_ToStop->m_fUnknown1C == 0.0f)
+            {
+                po_ToStop->f_vSetState(CUnknownWav13::ms_iUnknown20);
+                po_ToStop->f_vReleaseBuffer();
+                po_ToStop->m_uiPos = 0;
+                po_ToStop->m_poNextWork = po_Stopped;
+                po_Stopped = po_ToStop;
+            }
+            po_ToStop = po_Next;
+        }
+        while (po_ToPause)
+        {
+            po_ToPause->f_vFadeOut();
+            CUnknownWav13 *po_Next = po_ToPause->m_poNextWork;
+            if (!po_ToPause->fv_bUnknownC(false))
+            {
+                po_ToPause->f_vSetState(CUnknownWav13::ms_iUnknown20);
+                po_ToPause->f_vReleaseBuffer();
+                po_ToPause->m_uiPos = 0;
+                po_ToPause->m_poNextWork = po_Stopped;
+                po_Stopped = po_ToPause;
+            }
+            else if (po_ToPause->m_fUnknown1C == 0.0f)
+            {
+                po_ToPause->f_vSetState(CUnknownWav13::ms_iUnknown8);
+                po_ToPause->f_vReleaseBuffer();
+            }
+            po_ToPause = po_Next;
+        }
+        while (po_ToStart)
+        {
+            po_ToStart->f_vFadeIn();
+            CUnknownWav13 *po_Next = po_ToStart->m_poNextWork;
+            if (!po_ToStart->fv_bUnknown8())
+            {
+                po_ToStart->f_vSetState(CUnknownWav13::ms_iUnknown20);
+                if (po_ToStart->m_p_stBuffer)
+                    po_ToStart->f_vReleaseBuffer();
+                po_ToStart->m_poNextWork = po_Stopped;
+                po_Stopped = po_ToStart;
+            }
+            po_ToStart = po_Next;
+        }
+        while (po_ToUpdate)
+        {
+            po_ToUpdate->f_vFadeIn();
+            CUnknownWav13 *po_Next = po_ToUpdate->m_poNextWork;
+            if (!po_ToUpdate->fv_bUnknownC(false))
+            {
+                po_ToUpdate->f_vSetState(CUnknownWav13::ms_iUnknown20);
+                po_ToUpdate->f_vReleaseBuffer();
+                po_ToUpdate->m_poNextWork = po_Stopped;
+                po_Stopped = po_ToUpdate;
+            }
+            po_ToUpdate = po_Next;
+        }
+        Sleep(20);
+    }
+    SetEvent(gs_hThreadEnd);
 }
 
 DWORD WINAPI FUN_00425020(void *pv_Param)

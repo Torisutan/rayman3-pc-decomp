@@ -1,9 +1,9 @@
 #include "GLI.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_Stencil.h"
 
 #define C_StencilStart 0x7F
-
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
 
 extern unsigned long     DAT_007eaf60;
 extern unsigned long     DAT_007eaf64;

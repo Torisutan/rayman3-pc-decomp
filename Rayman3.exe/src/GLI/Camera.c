@@ -5,8 +5,8 @@
 
 #include "MTH.h"
 #include "AI.h"
+#include "GLI/Specif/PC_LinearOp.h"
 
-void GLI_xSerialLinearOp(long lNbPoints, struct MTH3D_tdstVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest, void* p_stMatrix);
 void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, long lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest);
 
 static struct GLI_tdstCamera_ *p_stCamAntiBug;

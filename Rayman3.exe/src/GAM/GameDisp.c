@@ -23,20 +23,17 @@
 #include "TXT.h"
 
 #include "SHW.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 unsigned char fn_bDisplaySky(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_0048ca60(void);
-void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00494a30(void);
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
-extern int DAT_0063be24;
 void FUN_00447130(void);
-void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4);
 
 extern char DAT_007d9e80[150][30];
-void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
 static int p_stGeoCurr4Gendoors;
 

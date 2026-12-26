@@ -14,6 +14,15 @@
 
 #include "MTH.h"
 #include "GEO.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_HatchLines.h"
+#include "GLI/Specif/PC_Quads.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "GLI/Specif/PC_Stencil.h"
+#include "GLI/Specif/PC_WaterEffect.h"
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
     if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \
@@ -43,9 +52,7 @@
 }
 extern unsigned long     GLI_g_ulVertexShader;
 extern unsigned long     DAT_007e5adc;
-long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
 void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
-void FUN_00492090(void);
 void FUN_004974f0(void *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
 void FUN_004979e0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void FUN_00497a10(D3DMATRIX *p_stMatrix);
@@ -53,12 +60,9 @@ BOOL FUN_00497a40(void);
 void FUN_00497a70(void);
 void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern D3DMATRIX         DAT_005c0338;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
-extern void             *DAT_007e6440;
 extern struct ISI_tdstColor_ *DAT_007eb184;
-extern unsigned char     GLI_g_bDynShadowIsOn;
 extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
 extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
@@ -74,31 +78,16 @@ unsigned char            DAT_0063be3c;
 IDirect3DVertexBuffer8  *DAT_0063be40;
 IDirect3DIndexBuffer8   *DAT_0063be44;
 
-void FUN_00472420(void);
-void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, D3DMATRIX *p_stMatrix);
 void GLI_vEndWorldSprites(void);
 int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stVpt, char bUnknown);
 void GLI_vSetGlobalAlpha(float Alpha);
-void FUN_0047cd10(void);
-void FUN_0047cdc0(void);
-void FUN_004834a0(unsigned long ulFunction);
 long FUN_004863a0(struct GLI_tdstMaterial_ *p_stMaterial);
-unsigned char FUN_0048b170(void *p_vElement, long lUnknown);
-void FUN_0048e1f0(void *p_vElement);
 void GEO_vGetVisualMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_ **p_hMaterial);
-void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
-void FUN_0047d320(void);
-void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_0048c770(void);
 void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown);
-void FUN_00496c10(void);
-void FUN_00496c90(void);
-void FUN_0049ac90(void);
 
 long FUN_004928a0(struct GLI_tdstCamera_ *p_stCam);
 void FUN_00492980(ACP_tdxIndex xElement);
-void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-void FUN_00494a30(void);
 void FUN_00494ad0(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stList, long lUnknown);
 void FUN_00494d40(void *p_vElement, long lType, long lUnknown);
 void FUN_00494d70(D3DMATRIX *p_stMatrix);
@@ -572,7 +561,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
     }
 }
 
-void FUN_00493250(void)
+void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstDrawList_ *p_stList;
