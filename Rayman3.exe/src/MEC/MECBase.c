@@ -288,6 +288,30 @@ void MEC_vTurnAroundZAxis
 	POS_fn_vSetTranslationVector ( hCurrentMatrix, &stMove );
 }
 
+void MEC_vTurnAbsolute(struct DNM_stDynamics *p_stDynamic,
+                               struct MTH3D_tdstVector_ *p_stVector)
+{
+    struct MAT_tdstTransformation_ *hCurrentMatrix;
+    struct MTH3D_tdstMatrix_ stMatrix;
+
+    if (DNM_M_bDynamicsIsInit(p_stDynamic)) return;
+    if (MTH3D_M_bIsNullVector(p_stVector)) return;
+
+    hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic);
+
+    MAT_fn_vGetRotationMatrix(hCurrentMatrix, &stMatrix);
+
+    MTH3D_M_vNormalizeVector(&stMatrix.stCol_1, p_stVector);
+    MTH3D_M_vNegVector(&stMatrix.stCol_1, &stMatrix.stCol_1);
+    MTH3D_M_vCrossProductVector(&stMatrix.stCol_0, &stMatrix.stCol_1, &stMatrix.stCol_2);
+    MTH3D_M_vCrossProductVector(&stMatrix.stCol_1, &stMatrix.stCol_2, &stMatrix.stCol_0);
+    MAT_fn_vInitTransformationAndType(hCurrentMatrix, MAT_eTransform_Rotation, &stMatrix.stCol_0, &stMatrix.stCol_1, &stMatrix.stCol_2, POS_fn_p_stGetTranslationVector(hCurrentMatrix));
+    MAT_fn_vSetScale(hCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale);
+
+    if (DNM_M_bDynamicsIsComplexSize(p_stDynamic))
+        MEC_fn_vCancelTilt(p_stDynamic);
+}
+
 void __cdecl DNM_fn_vSetHangingLimit(struct DNM_stDynamics *p_stDynamic,
                                      MTH_tdxReal xValue)
 {
@@ -303,4 +327,48 @@ void __cdecl DNM_fn_vSetHangingLimit(struct DNM_stDynamics *p_stDynamic,
     {
         DNM_M_vDynamicsSetHangingLimit(p_stDynamic, xValue);
     }
+}
+
+void MEC_fn_vUpdateSpeed(struct HIE_tdstSuperObject_ *hSupObj)
+{
+    struct tdstDynam_ *h_Dynam;
+    struct DNM_stDynamics *p_stDynamic;
+    struct MTH3D_tdstVector_ *p_stSpeed;
+    struct MAT_tdstTransformation_ *hPreviousMatrix;
+    struct MTH3D_tdstVector_ stCurrentY;
+    struct MTH3D_tdstVector_ stPreviousY;
+    struct MTH3D_tdstVector_ stAxis;
+    struct MTH3D_tdstVector_  stCrossProduct;
+    struct MTH_stMove* p_stMove;
+    MTH_tdxReal xDotProd, xAngle;
+
+    h_Dynam = M_GetMSHandle(hSupObj,Dynam);
+    if (!h_Dynam) return;
+    p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+    if ( !DNM_M_bDynamicsIsComplexSize(p_stDynamic) || !DNM_M_bDynamicsIsCollisionReport(p_stDynamic) ) return;
+
+    p_stSpeed = DNM_M_pDynamicsGetPreviousSpeed (p_stDynamic);
+    hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+
+    MAT_fn_vGetRotationVectorBaseJ ( hPreviousMatrix, &stCurrentY );
+
+    p_stMove = DNM_M_p_stReportGetAbsoluteCurrSpeed ( DNM_M_p_stDynamicsGetReport (p_stDynamic) );
+    MTH3D_M_vCopyVector (&stPreviousY,MTH_M_p_stRotationGetAxis(MTH_M_p_stMoveGetAngular(p_stMove)));
+
+    xDotProd = MTH3D_M_xDotProductVector (&stPreviousY,&stCurrentY);
+    MTH3D_M_vCrossProductVectorWithoutBuffer (&stCrossProduct, &stPreviousY, &stCurrentY);
+
+    xDotProd = MTH_M_xMin ( MTH_M_xMax ( xDotProd, MTH_C_MinusONE ), MTH_C_ONE );
+
+    if (MTH_M_bGreater(MTH3D_M_xGetZofVector(&stCrossProduct),MTH_C_ZERO))
+    {
+        xAngle = MTH_M_xACos (xDotProd);
+    }
+    else
+    {
+        xAngle = MTH_M_xNeg (MTH_M_xACos(xDotProd));
+    }
+
+    MTH3D_M_vSetBaseKVector (&stAxis);
+    MTH_M_MoveSetAngularPosition ( p_stMove, xAngle, &stAxis );
 }

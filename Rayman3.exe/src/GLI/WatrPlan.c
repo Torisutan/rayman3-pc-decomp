@@ -40,6 +40,16 @@ char GLI_fn_SinusEffect_vGetFlag(void)
     return g_cSinusEffectFlag;
 }
 
+char GLI_fn_SinusEffect_vGetState(void)
+{
+    return g_cSinusEffectState;
+}
+
+void GLI_fn_SinusEffect_vSetFlag(char _cFlag)
+{
+    g_cSinusEffectFlag = _cFlag;
+}
+
 char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
 {
     return g_cSinusEffectFlag & 1;

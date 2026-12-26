@@ -272,7 +272,7 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
     }
 }
 
-void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)
 {
     long lSubMapNumber;
     char szLevelName[80];

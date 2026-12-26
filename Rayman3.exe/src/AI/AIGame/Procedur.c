@@ -368,6 +368,110 @@ struct tdstNodeInterpret_* fn_p_stKillPersoAndClearVariableProcedure(struct HIE_
     return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stMiscProcedure(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct tdstGetSetParam_ stValue;
+    struct tdstEngineObject_ *p_stObj;
+    ACP_tdxBool bFreeze;
+    struct tdstStandardGame_ *hStdGame;
+    ACP_tdxBool bPlatform;
+    struct HIE_tdstSuperObject_ *hChild;
+    struct DNM_stDynamics *p_stDynamic;
+    struct tdstDynam_ *hDynam;
+    long lIndex;
+    char *pMapName;
+    M_EvalNextParameter(&stValue);
+    switch (eProcedureId)
+    {
+    case eProc_ForcePersoHandling:
+        p_stObj = M_GetSetParam_p_stEngineObjValue(&stValue);
+        if (p_stObj->h_StandardGame->ulLastTrame == g_stEngineStructure.stEngineTimer.ulTrameNumber)
+        {
+            p_stObj->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
+            HIE_fn_vInvalidateHierarchy(fn_h_StandardGameGetSuperObject(p_stObj->h_StandardGame));
+        }
+        return p_stTree;
+    case eProc_HierFreezeEngine:
+        bFreeze = M_GetSetParam_ucValue(&stValue);
+        if (bFreeze)
+            fn_vSaveEngineClock();
+        else if (g_stEngineStructure.bEngineFrozen)
+            fn_vLoadEngineClock();
+        g_stEngineStructure.bEngineFrozen = bFreeze;
+        return p_stTree;
+    case eProc_HierSetPlatformType:
+        hStdGame = M_GetMSHandle(p_SuperObjPerso, StandardGame);
+        bPlatform = M_GetSetParam_ucValue(&stValue);
+        if (hStdGame->ucPlatFormType != bPlatform)
+        {
+            if (hStdGame->ucPlatFormType)
+            {
+                LST2_M_DynamicForEachElementOf(p_SuperObjPerso, hChild, lIndex)
+                {
+                    if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+                    {
+                        hDynam = M_GetMSHandle(hChild, Dynam);
+                        if (hDynam)
+                        {
+                            p_stDynamic = fn_p_stDynamGetDynamics(hDynam);
+                            if (p_stDynamic)
+                            {
+                                if (MEC_fn_bIsBaseMechanic(p_stDynamic))
+                                    MEC_fn_vFreePlatformLink(p_stDynamic, hChild);
+                            }
+                        }
+                        fn_vReputCharacterSuperObjectAtTheWorld(hChild);
+                    }
+                }
+            }
+            hStdGame->ucPlatFormType = bPlatform;
+            HIE_fn_vChangeFather(p_SuperObjPerso, HIE_M_hGetSuperObjectFather(p_SuperObjPerso), bPlatform);
+        }
+        return p_stTree;
+    case eProc_SetMainActor:
+        MC_fn_vSetNewMainCharacter(MC_fn_hGetFirstMainCharNode(), fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stValue)->h_StandardGame));
+        return p_stTree;
+    case eProc_ActivateObject:
+        fn_vForceActiveAnObject(M_GetSetParam_p_stEngineObjValue(&stValue));
+        return p_stTree;
+    case eProc_DesactivateObject:
+        fn_vDesactiveAnObject(M_GetSetParam_p_stEngineObjValue(&stValue));
+        return p_stTree;
+    case eProc_ChangeMap:
+    case eProc_ChangeMapWithTransition:
+    case eProc_ChangeMapNoAutosave:
+        pMapName = fn_szGetStringFromTextOrStringParam(&stValue);
+        if (!_stricmp(pMapName, "menumap"))
+        {
+            GAM_fn_vAskToChangeLevel(SAV2_g_LevelNameToSave, FALSE);
+            fn_vR3ReInitScore();
+        }
+        else
+        {
+            GAM_fn_vAskToChangeLevel(pMapName, eProcedureId == eProc_ChangeMap);
+            if (!_stricmp(pMapName, "staff"))
+                strcpy(SAV2_g_LevelNameToSave, "endgame");
+            else
+                strcpy(SAV2_g_LevelNameToSave, pMapName);
+            if (g_DoAutoSaveWhenChangeMap == 1)
+            {
+                fn_vR3StoreInitScore();
+                FUN_0044b440(g_CurrentSaveName);
+            }
+        }
+        return p_stTree;
+    case eProc_SetActionReturn:
+        g_ucUseDefaultActionReturn = 1;
+        g_ucNewActionReturn = M_GetSetParam_cValue(&stValue);
+        return p_stTree;
+    case eProc_SetGlobalAccelerationFactorForAnims:
+        fn_v3dDataSetGlobalAccelerationFactor(M_GetSetParam_xValue(&stValue));
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stMiscMoreProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;

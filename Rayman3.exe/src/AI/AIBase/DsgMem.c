@@ -7,6 +7,8 @@
 #include "ago.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+#include "SPO.h"
+
 unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
 
 typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
@@ -21,6 +23,16 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struc
     p_stGetSetParam->uDummy.uParam.xValue = xValue;
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
+}
+
+unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,struct tdstGetSetParam_ *p_stGetSetParam)
+{
+    struct HIE_tdstSuperObject_ *hSuperObjectPerso =*(struct HIE_tdstSuperObject_ **)pMyVarAddr;
+    ucIndex=ucIndex;
+	M_Full_GetSetParam_Perso(p_stGetSetParam,hSuperObjectPerso);
+	if (hSuperObjectPerso==NULL)
+		return(C_INVALID_GET);
+	return(C_VALID_GET);
 }
 
 unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)

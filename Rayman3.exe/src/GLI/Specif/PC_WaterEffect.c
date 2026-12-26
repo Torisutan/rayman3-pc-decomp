@@ -11,6 +11,12 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include <stdlib.h>
 
+BOOL                     DAT_0063be24;
+extern unsigned long     DAT_007eaf60, DAT_007eaf64, DAT_007eaf8c, DAT_007eaf94, DAT_007eaf98, DAT_007eafa0;
+extern unsigned long     DAT_007eb020, DAT_007eb024, DAT_007eb028, DAT_007eb02c, DAT_007eb030, DAT_007eb034, DAT_007eb038, DAT_007eb03c;
+extern unsigned long     DAT_007eb04c, DAT_007eb050, DAT_007eb054, DAT_007eb058, DAT_007eb05c, DAT_007eb060;
+void FUN_00491eb0(void);
+
 extern struct MTH3D_tdstVector_ DAT_007e63c0;
 extern struct MTH3D_tdstVector_ DAT_007e63d8;
 #define GLI_M_fRandom() (rand() * (1.0f / RAND_MAX))
@@ -333,6 +339,61 @@ void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigne
             stImpulse.xZ = p_stPosition->xZ;
             FUN_00491c00(&stImpulse);
         }
+    }
+}
+
+void FUN_00492090(void)
+{
+    if (FUN_00491550() && DAT_0063be0c[0] != NULL)
+    {
+        FUN_00491b60();
+        if (DAT_0063be24)
+        {
+            FUN_00491eb0();
+            DAT_0063be24 = FALSE;
+        }
+        GLI_M_vSetRenderState(DAT_007eaf94, D3DRS_ALPHABLENDENABLE, TRUE);
+        GLI_M_vSetRenderState(DAT_007eaf8c, D3DRS_FOGENABLE, FALSE);
+        GLI_M_vSetRenderState(DAT_007eaf98, D3DRS_LIGHTING, FALSE);
+        GLI_M_vSetRenderState(DAT_007eafa0, D3DRS_ZENABLE, TRUE);
+        GLI_M_vSetTextureStageState(DAT_007eb038, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
+        GLI_M_vSetTextureStageState(DAT_007eb03c, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, DAT_007e63a0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 0);
+        GLI_M_vSetTextureStageState(DAT_007eb02c, 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        GLI_M_vSetTextureStageState(DAT_007eb030, 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb034, 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetTextureStageState(DAT_007eb020, 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        GLI_M_vSetTextureStageState(DAT_007eb024, 0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb028, 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetTextureStageState(DAT_007eb058, 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+        GLI_M_vSetTextureStageState(DAT_007eb05c, 1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb060, 1, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetTextureStageState(DAT_007eb04c, 1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+        GLI_M_vSetTextureStageState(DAT_007eb050, 1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb054, 1, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetRenderState(DAT_007eaf60, D3DRS_SRCBLEND, D3DBLEND_ONE);
+        GLI_M_vSetRenderState(DAT_007eaf64, D3DRS_DESTBLEND, D3DBLEND_ONE);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_0063be14, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, DAT_005c0324);
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_0063be18, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, DAT_007e63b0, 0, DAT_007e63a8, 0, DAT_007e63ac);
+
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, DAT_007e63a0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 1);
+        GLI_M_vSetTextureStageState(DAT_007eb02c, 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+        GLI_M_vSetTextureStageState(DAT_007eb030, 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb034, 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetTextureStageState(DAT_007eb020, 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        GLI_M_vSetTextureStageState(DAT_007eb024, 0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        GLI_M_vSetTextureStageState(DAT_007eb028, 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+        GLI_M_vSetRenderState(DAT_007eaf60, D3DRS_SRCBLEND, D3DBLEND_ONE);
+        GLI_M_vSetRenderState(DAT_007eaf64, D3DRS_DESTBLEND, D3DBLEND_ONE);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_0063be14, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, DAT_005c0324);
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, DAT_007e63b0, 0, DAT_007e63a8, 0, DAT_007e63ac);
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_ADD);
     }
 }
 

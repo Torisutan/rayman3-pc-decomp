@@ -301,6 +301,108 @@ void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic)
     }
 }
 
+ACP_tdxBool MEC_fn_vComputeAdjustVector (struct MTH3D_tdstVector_ *p_stAdjustVector, struct DNM_stDynamics *p_stDynamic,
+                                                 long lObstacle, struct DNM_stMecObstacle *p_stObstacle, long lObstacleMin)
+{
+	long lCounter;
+	long xObstacleType;
+	ACP_tdxBool bAdjustVector = (ACP_tdxBool)0;
+	ACP_tdxBool bContinue;
+	ACP_tdxBool bConflict = (ACP_tdxBool)0;
+
+	struct DNM_stMecObstacle *p_stTmpObstacle, *p_stWaterObstacle;
+	MTH_tdxReal xDotProd;
+	struct MTH3D_tdstVector_ stNormalAdjustVector, stTangentAdjustVector, stVector;
+	struct MTH3D_tdstVector_ stAdjustAxis;
+	struct HIE_tdstSuperObject_ *hTmp;
+
+	p_stWaterObstacle = NULL;
+	MTH3D_M_vNullVector (p_stAdjustVector);
+
+	for (lCounter=0; lCounter<lObstacle && !p_stWaterObstacle; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle+lCounter;
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle) && MEC_fn_bIsWater(p_stTmpObstacle))
+			p_stWaterObstacle = p_stTmpObstacle;
+	}
+
+	for (xObstacleType=DNM_ObsType_Scenery; xObstacleType<=DNM_ObsType_Mobile; xObstacleType++)
+	{
+		bContinue = (ACP_tdxBool)1;
+
+		for (lCounter=0; lCounter<lObstacle && bContinue; lCounter++)
+		{
+			p_stTmpObstacle = p_stObstacle+lCounter;
+
+			if ( (DNM_M_eObstacleGetType(p_stTmpObstacle) & xObstacleType) == xObstacleType )
+			{
+				hTmp = DNM_M_p_stObstacleGetObject(p_stTmpObstacle);
+				while ( hTmp && HIE_fn_ulGetSuperObjectType(hTmp) != HIE_C_ulActor )
+					hTmp = HIE_fn_hGetSuperObjectFather(hTmp);
+
+				if ( xObstacleType==DNM_ObsType_Mobile && MEC_bSoftActorCollision && (!hTmp || MEC_fn_bMainActor(hTmp)) )
+					bContinue = (ACP_tdxBool)0;
+				else if ( lCounter<=lObstacleMin || MEC_fn_bIsCollide(p_stTmpObstacle) )
+				{
+					if ( MEC_fn_bIsObstacleValid(p_stTmpObstacle) && !MEC_fn_bIsWater(p_stTmpObstacle) )
+					{
+						if (bAdjustVector)
+						{
+							MTH3D_M_vCopyVector (&stVector,DNM_M_xObstacleGetTranslation(p_stTmpObstacle));
+							MTH3D_M_vMulScalarVector (&stVector,MTH_M_xConstFloatToReal(0.99f),&stVector);
+							if (!MEC_fn_bIsNullVector(p_stAdjustVector)) { MTH3D_M_vNormalizeVector (&stAdjustAxis,p_stAdjustVector); }
+							else MTH3D_M_vCopyVector (&stAdjustAxis,p_stAdjustVector);
+
+							xDotProd = MTH3D_M_xDotProductVector (&stAdjustAxis,&stVector);
+
+							if (MTH_M_bGreater(xDotProd,MTH_C_ZERO))
+							{
+								if (MTH_M_bLess(xDotProd,MTH3D_M_xNormVector(p_stAdjustVector)))
+								{
+									MTH3D_M_vMulScalarVector (&stNormalAdjustVector,xDotProd,&stAdjustAxis);
+									MTH3D_M_vSubVector (&stTangentAdjustVector,&stVector,&stNormalAdjustVector);
+									MTH3D_M_vAddVector (p_stAdjustVector, p_stAdjustVector, &stTangentAdjustVector );
+								}
+								else
+								{
+									MTH3D_M_vCopyVector (p_stAdjustVector,&stVector);
+								}
+							}
+							else
+							{
+								bConflict = (ACP_tdxBool)1;
+								if (xObstacleType==DNM_ObsType_Scenery)
+								{
+									MTH3D_M_vMulScalarVector (&stNormalAdjustVector,xDotProd,&stAdjustAxis);
+									MTH3D_M_vSubVector (&stTangentAdjustVector,&stVector,&stNormalAdjustVector);
+									MTH3D_M_vAddVector (p_stAdjustVector, p_stAdjustVector, &stTangentAdjustVector );
+								}
+							}
+						}
+						else
+						{
+							MTH3D_M_vCopyVector (p_stAdjustVector,DNM_M_xObstacleGetTranslation(p_stTmpObstacle));
+							MTH3D_M_vMulScalarVector (p_stAdjustVector,MTH_M_xConstFloatToReal(0.99f),p_stAdjustVector);
+							bAdjustVector = (ACP_tdxBool)1;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (p_stWaterObstacle)
+	{
+		MTH3D_M_vNormalizeVector (&stAdjustAxis,DNM_M_p_stObstacleGetNorm(p_stWaterObstacle));
+		xDotProd = MTH3D_M_xDotProductVector ( &stAdjustAxis, p_stAdjustVector );
+		MTH3D_M_vMulScalarVector (&stNormalAdjustVector,MTH_M_xSub(xDotProd,MTH_M_xConstFloatToReal(0.01f)),&stAdjustAxis);
+		MTH3D_M_vSubVector (p_stAdjustVector,p_stAdjustVector,&stNormalAdjustVector);
+		MTH3D_M_vAddVector (p_stAdjustVector,p_stAdjustVector,DNM_M_xObstacleGetTranslation(p_stWaterObstacle));
+	}
+
+	return !bConflict;
+}
+
 void __cdecl MEC_fn_vEdgeAnalysis ( struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGround )
 {
 	long lCounter;

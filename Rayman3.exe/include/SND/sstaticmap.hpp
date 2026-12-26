@@ -66,11 +66,13 @@ public:
 protected:
     void _Init(void)
     {
+        sTreeNode *_pNode = &m_oHead;
+
         m_oHead.m_oKey = 0;
         m_oHead.m_oValue = 0;
-        _Parent(&m_oHead) = &_NilElmt;
-        _Color(&m_oHead) = _Red;
-        _HeadLink = &m_oHead;
+        _Parent(_pNode) = &_NilElmt;
+        _Color(_pNode) = _Red;
+        _HeadLink = _pNode;
         _Size = 0;
         _Lmost() = _GetHead(), _Rmost() = _GetHead();
     }

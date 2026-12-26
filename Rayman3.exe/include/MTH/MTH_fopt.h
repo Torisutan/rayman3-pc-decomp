@@ -79,5 +79,14 @@ __inline float MTH_fn_fInvSquareRootOpt(float f)
 }
 
 #define MTH_M_xDivOpt MTH_M_xDivLow
+#define MTH_M_xInvMedium( A )           \
+                (  MTH_C_ONE / (A) )
+#define MTH_M_xInvOpt MTH_M_xInvMedium
+#define MTH_M_xInvSqrtMedium( A )           \
+                ( MTH_C_ONE / (float) sqrt((double) (A)) )
+#define MTH_M_xInvSqrtOpt MTH_M_xInvSqrtMedium
+#define MTH_M_xSqrtMedium( A )           \
+                ( (float) sqrt((double) (A)) )
+#define MTH_M_xSqrtOpt MTH_M_xSqrtMedium
 
 #endif

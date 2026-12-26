@@ -60,6 +60,27 @@ unsigned int usnd::CUnknownSmp7::fv_uiSetPos(unsigned int uiPos)
     return m_uiPos;
 }
 
+usnd::CUnknownSmp6::CUnknownSmp6(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiSize, int iUnknown)
+    : m_poDecoder(NULL), m_uiNbSamples(uiNbSamples), m_uiPos(0), m_oFormat(ro_Format), m_poReader(NULL), m_poFlow(po_Flow)
+{
+    m_poReader = new CUnknownAdpcm0(m_poFlow, iUnknown);
+    m_poDecoder = new CUnknownAdpcm1(m_poReader);
+    m_poDecoder->FUN_00426240();
+
+    sUnknownAdpcm2 st_Format;
+
+    st_Format.m_uiFrequency = m_oFormat.m_uiFrequency;
+    st_Format.m_uwNbChannels = (unsigned short)m_oFormat.m_uiNbChannels;
+    st_Format.m_uwNbBits = m_oFormat.m_ucNbBits;
+    if (!m_poDecoder->FUN_004261e0(&st_Format))
+    {
+        delete m_poDecoder;
+        m_poDecoder = NULL;
+        delete m_poReader;
+        m_poReader = NULL;
+    }
+}
+
 usnd::CUnknownSmp6::~CUnknownSmp6()
 {
     if (m_poDecoder)

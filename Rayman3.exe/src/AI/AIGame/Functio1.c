@@ -19,6 +19,8 @@
 #include "LDR/Specif/u_script.h"
 #include "PCS.h"
 
+#define AI_VPAX_xEpsilon (1.0e-4f)
+
 #define C_ucPlanxOy 0
 #define C_ucPlanyOz 1
 #define C_ucPlanzOx 2
@@ -265,6 +267,112 @@ struct tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(struct HIE_tdstSuperObject_* p_
     MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stAxisVector);
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
+}
+
+struct tdstNodeInterpret_ *fn_p_stCode4VecteurPointAxe(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    struct tdstGetSetParam_    stParam1, stParam2, stParam3;
+    struct MTH3D_tdstVector_      stvVector, stdVector, stOMVector, *p_stMVector, *p_stOVector, *p_stuVector;
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter( &stParam1 );
+    p_stMVector = &M_GetSetParam_stVectorValue( &stParam1 );
+
+    M_EvalNextParameter( &stParam2 );
+    p_stOVector = &M_GetSetParam_stVectorValue( &stParam2 );
+
+    M_EvalNextParameter( &stParam3 );
+    p_stuVector = &M_GetSetParam_stVectorValue( &stParam3 );
+    switch( eFuncId )
+    {
+    case eFunc_VecteurPointSegment:
+        {
+            MTH_tdxReal xNormOP, xNormV;
+            struct MTH3D_tdstVector_ stPVector = *p_stuVector;
+
+            MTH3D_M_vSubVector( &stOMVector, p_stMVector, p_stOVector );
+
+            MTH3D_M_vSubVector(p_stuVector, p_stuVector, p_stOVector);
+            if
+            (
+                MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(p_stuVector), AI_VPAX_xEpsilon)
+                && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(p_stuVector), AI_VPAX_xEpsilon)
+                && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetZofVector(p_stuVector), AI_VPAX_xEpsilon)
+            )
+            {
+
+                MTH3D_M_vNegVector(&stdVector, &stOMVector);
+            }
+            else
+            {
+
+                xNormOP = MTH3D_M_xNormVector(p_stuVector);
+                MTH3D_M_vNormalizeVector(p_stuVector, p_stuVector);
+
+                xNormV = MTH3D_M_xDotProductVector(&stOMVector, p_stuVector);
+
+                if ( MTH_M_bLessZero(xNormV) )
+                {
+
+                    MTH3D_M_vNegVector(&stdVector, &stOMVector);
+                }
+                else
+                {
+
+                    MTH3D_M_vMulScalarVector(&stvVector, xNormV, p_stuVector);
+
+                    if ( MTH_M_bGreater(xNormV, xNormOP))
+                    {
+
+                        MTH3D_M_vSubVector( &stdVector, &stPVector, p_stMVector);
+                    }
+                    else
+                    {
+
+                        MTH3D_M_vSubVector( &stdVector, &stvVector, &stOMVector);
+                    }
+                }
+            }
+        }
+        break;
+    case eFunc_VecteurPointAxe:
+        {
+
+            MTH3D_M_vSubVector( &stOMVector, p_stMVector, p_stOVector );
+
+            if
+            (
+                MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetXofVector(p_stuVector), AI_VPAX_xEpsilon)
+                && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetYofVector(p_stuVector), AI_VPAX_xEpsilon)
+                && MTH_M_bIsNullWithEpsilon(MTH3D_M_xGetZofVector(p_stuVector), AI_VPAX_xEpsilon)
+            )
+            {
+
+                MTH3D_M_vNullVector(&stdVector);
+            }
+            else
+            {
+                MTH_tdxReal xTmp;
+                MTH3D_M_vNormalizeVector(p_stuVector, p_stuVector);
+                xTmp = MTH3D_M_xDotProductVector(&stOMVector, p_stuVector);
+                MTH3D_M_vMulScalarVector(&stvVector, xTmp, p_stuVector);
+
+                MTH3D_M_vSubVector( &stdVector, &stvVector, &stOMVector);
+            }
+        }
+        break;
+    default:
+        {
+
+            M_AIFatalError(E_uwAIFatalNotValidFunction);
+            return(p_stTree);
+            break;
+        }
+    }
+
+    M_Full_GetSetParam_p_stVertex( p_stValue, &stdVector );
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stCode4LitPositionZDx(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

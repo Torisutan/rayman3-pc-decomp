@@ -7,6 +7,7 @@
 #include "IPT.h"
 #include "MEC.h"
 #include "PLD.h"
+#include "SPO.h"
 
 #include "TEX.H"
 

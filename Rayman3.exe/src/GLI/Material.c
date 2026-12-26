@@ -3,6 +3,9 @@
 
 #include "GEO.h"
 #include "ago.h"
+#include "MTH.h"
+
+extern float DAT_007e5ad8;
 
 extern float DAT_007eaf54;
 extern float DAT_005f5e54;
@@ -262,6 +265,131 @@ void FUN_00485e20(float xValue)
         DAT_007eaf54 = 167.0f;
     DAT_005f5e58++;
     DAT_005f5e54 += xValue;
+}
+
+void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
+{
+    struct GLI_tdstMultiMaterial_ *p_stStage;
+    unsigned long ulSavedMaterialType;
+    unsigned long ulNbSteps;
+    float xCos, xSin, xTmp;
+    float xDisplayTime;
+    float xElapsedTime;
+    float xNbLoops;
+    unsigned char c_Flags;
+
+    if (hMaterial->dwActualRefreshNumber != DAT_005f5e58)
+    {
+        p_stStage = hMaterial->a_stMultiMaterial - 1;
+        do
+        {
+            c_Flags = (++p_stStage)->c_Flags;
+            if (c_Flags & 2)
+                p_stStage->a2_fDynamicTrans[0] += DAT_007eaf54 * p_stStage->a2_fSpeedTrans[0];
+            if (c_Flags & 4)
+                p_stStage->a2_fDynamicTrans[1] += DAT_007eaf54 * p_stStage->a2_fSpeedTrans[1];
+            if (c_Flags & 8)
+            {
+                ulNbSteps = (long)(DAT_007eaf54 + 0.5f);
+                switch (ulNbSteps)
+                {
+                    default:
+                        xCos = 1.0f;
+                        xSin = 0.0f;
+                        while (ulNbSteps >= 2)
+                        {
+                            float xC = p_stStage->a2_fSpeedRot2[0];
+                            float xS = p_stStage->a2_fSpeedRot2[1];
+
+                            xTmp = xC * xCos - xS * xSin;
+                            xSin = xC * xSin + xS * xCos;
+                            xCos = xTmp;
+                            ulNbSteps -= 2;
+                        }
+                        while (ulNbSteps >= 1)
+                        {
+                            float xC = p_stStage->a2_fSpeedRot[0];
+                            float xS = p_stStage->a2_fSpeedRot[1];
+                            float xT = xC * xCos - xS * xSin;
+                            xSin = xC * xSin + xS * xCos;
+                            xCos = xT;
+                            ulNbSteps -= 1;
+                        }
+                        break;
+                    case 2:
+                        xCos = p_stStage->a2_fSpeedRot2[0];
+                        xSin = p_stStage->a2_fSpeedRot2[1];
+                        break;
+                    case 1:
+                        xCos = p_stStage->a2_fSpeedRot[0];
+                        xSin = p_stStage->a2_fSpeedRot[1];
+                        break;
+                }
+                xTmp = xCos * p_stStage->a2_fDynamicRot[0] - xSin * p_stStage->a2_fDynamicRot[1];
+                p_stStage->a2_fDynamicRot[1] = xSin * p_stStage->a2_fDynamicRot[0] + xCos * p_stStage->a2_fDynamicRot[1];
+                p_stStage->a2_fDynamicRot[0] = xTmp;
+            }
+        } while (c_Flags & 0x40);
+
+        if (hMaterial->a_stMultiMaterial[0].pst_Texture && hMaterial->uwNumberOfDisplayNode > 1 && !(hMaterial->uwFlags & 1))
+        {
+            g_bHasTextureAnimationFinished = 0;
+            if (g_bTakeCareOfAnimationCoordination)
+            {
+                hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8 * g_AGO_AnimTimeScale;
+                xElapsedTime = DAT_005f5e54 - g_BaseTimeForParticleAnimation;
+                if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
+                {
+                    xElapsedTime /= hMaterial->uwNumberOfDisplayNode * xDisplayTime;
+                    xNbLoops = (float)floor(xElapsedTime);
+                    g_BaseTimeForParticleAnimation += hMaterial->uwNumberOfDisplayNode * xNbLoops * xDisplayTime;
+                }
+                while (DAT_005f5e54 - g_BaseTimeForParticleAnimation > xDisplayTime)
+                {
+                    g_BaseTimeForParticleAnimation += xDisplayTime;
+                    if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
+                    else
+                    {
+                        if (g_bOneShotAnim)
+                        {
+                            g_bHasTextureAnimationFinished = 1;
+                            break;
+                        }
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                    }
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8 * g_AGO_AnimTimeScale * 0.75f;
+                }
+            }
+            else if (MTH_M_bGreaterZero(hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime))
+            {
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8;
+                xElapsedTime = DAT_005f5e54 - hMaterial->xActualDisplayTimeSinceStartOfLastTexture;
+                if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
+                {
+                    xElapsedTime /= hMaterial->uwNumberOfDisplayNode * xDisplayTime;
+                    xNbLoops = (float)floor(xElapsedTime);
+                    hMaterial->xActualDisplayTimeSinceStartOfLastTexture += hMaterial->uwNumberOfDisplayNode * xNbLoops * xDisplayTime;
+                }
+                while (DAT_005f5e54 - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > xDisplayTime)
+                {
+                    hMaterial->xActualDisplayTimeSinceStartOfLastTexture += xDisplayTime;
+                    if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
+                    else
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8;
+                }
+            }
+
+            GLI_xGetMaterialType(hMaterial, &ulSavedMaterialType);
+            GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
+            GLI_xSetMaterialType(hMaterial, ulSavedMaterialType);
+        }
+    }
+    if (!g_bTakeCareOfAnimationCoordination)
+        hMaterial->dwActualRefreshNumber = DAT_005f5e58;
 }
 
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)

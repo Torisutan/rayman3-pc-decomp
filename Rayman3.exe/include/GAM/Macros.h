@@ -1,7 +1,6 @@
 #ifndef __GAM_MACROS_H__
 #define __GAM_MACROS_H__
 
-#define M_GetEngineObject(h) ((h)->ulTypeOfLinkedObject != 2 ? (struct tdstEngineObject_*)0 : (h)->hLinkedObject.p_stCharacter)
 
 #define GAM_M_MakeSubMapNumber(_lSubMap,_lEntry)	( ( ( (_lSubMap)   & 0x0000FFFF ) << 16 ) + ( (_lEntry) & 0x0000FFFF ) )
 #define M_ActivateObject(p_stObject) (fn_vStandardGameSetIsActive((p_stObject)->h_StandardGame,1))
@@ -46,6 +45,7 @@
   M_GameFatalError(E_uwGameWarningErrorIsNotAWarningError); \
  } \
 }
+#define M_GetEngineObject(p_stSuperObject) ((HIE_fn_ulGetSuperObjectType(p_stSuperObject) != HIE_C_ulActor)?NULL:((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject))))
 #define M_GetMSHandle(p_stSuperObject,Name) ((MS_tdxHandleTo##Name) ((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSuperObject)))->h_##Name)
 #define M_GetSuperObject(p_stObject) (fn_h_StandardGameGetSuperObject((p_stObject)->h_StandardGame))
 #define M_ObjectGetPersonalType(p_stObject) fn_otStandardGameGetPersonalType((p_stObject)->h_StandardGame)

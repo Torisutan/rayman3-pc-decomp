@@ -178,6 +178,8 @@ public:
     SND_M_UsndNewDelete
     CUnknownAdpcm1(CUnknownAdpcm0 *po_Reader);
     ~CUnknownAdpcm1();
+    bool FUN_004261e0(sUnknownAdpcm2 *p_stFormat);
+    void FUN_00426240(void);
     void FUN_004263a0(unsigned int uiPos);
     unsigned int FUN_004263e0(void);
     int FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p_uiNbDone, int iUnknown);

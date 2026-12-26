@@ -6,6 +6,8 @@
 
 using namespace usnd;
 
+CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
+
 static int DAT_005cfd04;
 
 SndReal fn_s32GhostObjectCoordinate(long l_Object);
@@ -30,6 +32,11 @@ int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_V
         b_Answer = 1;
     }
     return b_Answer;
+}
+
+int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
+{
+    return 1;
 }
 
 int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)

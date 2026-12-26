@@ -154,12 +154,8 @@ __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 
 #include <math.h>
 #define MTH_M_xATan(X) (float)atan(X)
-
-__inline MTH_tdxReal MTH_M_xACosOpt( MTH_tdxReal xA )
-{
-    return (float) acos((double) (xA));
-}
-#define MTH_M_xACos(a) (MTH_M_xACosOpt(a))
+#define MTH_M_xACos( X )                       \
+                (float) acos((double) (X) )
 
 __inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
 {

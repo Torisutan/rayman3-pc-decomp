@@ -1652,6 +1652,77 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_t
     }
 }
 
+struct tdstNodeInterpret_ *fn_p_stSPORotate(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	struct tdstGetSetParam_ stParam;
+	struct HIE_tdstSuperObject_ *hSpo;
+	struct MAT_tdstTransformation_ *hMatrix;
+	struct MAT_tdstTransformation_ stRotation;
+	unsigned char ucNbArrays;
+	float xAngle;
+	struct MTH3D_tdstVector_ stAxis;
+	M_EvalNextParameter(&stParam);
+	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	xAngle = M_ReturnParam_xValue(&stParam) * 0.017453292f;
+	HIE_fn_vUpdateGlobalMatrix(hSpo);
+	hMatrix = hSpo->hGlobalMatrix;
+	switch (eProcedureId)
+	{
+	case eProc_RotateSPOAroundAxis:
+	case eProc_RotateSPOAroundAxisType1:
+	case eProc_RotateSPOAroundAxisType2:
+	case eProc_RotateSPOAroundAxisType3:
+	case eProc_RotateSPOAroundAxisType4:
+		M_EvalNextParameter(&stParam);
+		stAxis = M_GetSetParam_stVectorValue(&stParam);
+		MTH3D_M_vQuickNormalizeVector(&stAxis, &stAxis);
+		break;
+	}
+	fn_vComputeRotationMatrix(eProcedureId, xAngle, &stAxis, &stRotation);
+	MAT_fn_vCompose(hMatrix, hMatrix, &stRotation);
+	MAT_fn_vNormalize(hMatrix);
+	hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+	HIE_fn_vComputeNewRelativeMatrix(hSpo);
+	switch (eProcedureId)
+	{
+	case eProc_RotateSPOAroundX:
+	case eProc_RotateSPOAroundY:
+	case eProc_RotateSPOAroundZ:
+	case eProc_RotateSPOAroundAxis:
+		return p_stTree;
+	case eProc_RotateSPOAroundXType1:
+	case eProc_RotateSPOAroundYType1:
+	case eProc_RotateSPOAroundZType1:
+	case eProc_RotateSPOAroundAxisType1:
+		ucNbArrays = 1;
+		break;
+	case eProc_RotateSPOAroundXType2:
+	case eProc_RotateSPOAroundYType2:
+	case eProc_RotateSPOAroundZType2:
+	case eProc_RotateSPOAroundAxisType2:
+		ucNbArrays = 2;
+		break;
+	case eProc_RotateSPOAroundXType3:
+	case eProc_RotateSPOAroundYType3:
+	case eProc_RotateSPOAroundZType3:
+	case eProc_RotateSPOAroundAxisType3:
+		ucNbArrays = 3;
+		break;
+	case eProc_RotateSPOAroundXType4:
+	case eProc_RotateSPOAroundYType4:
+	case eProc_RotateSPOAroundZType4:
+	case eProc_RotateSPOAroundAxisType4:
+		ucNbArrays = 4;
+		break;
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return p_stTree;
+	}
+	return fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotation, hSpo, ucNbArrays);
+}
+
 struct tdstNodeInterpret_* fn_p_stSPORotateToIdentity(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
 	struct tdstGetSetParam_ stParam;

@@ -430,6 +430,92 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct
     }
 }
 
+void COL_fn_vCollideStaticSphereWithStaticSphere(struct COL_tdstGVForCollision_ *p_stGV)
+{
+    MTH_tdxReal xRadiusSum;
+
+    p_stGV->p_stStaticCenter = p_stGV->p_stStaticColObj->d_stListOfPoints + p_stGV->p_stStaticIndexedSphere->xCenterPoint;
+
+    xRadiusSum = MTH_M_xAdd(p_stGV->xDynamicRadius, p_stGV->p_stStaticIndexedSphere->xRadius);
+
+    if (INT_fn_bGetInclusionPointInSphere(&p_stGV->stDinST0Point, p_stGV->p_stStaticCenter, xRadiusSum))
+    {
+
+        struct MTH3D_tdstVector_ stMovementVector;
+
+        MTH3D_M_vNegVector(&stMovementVector, &p_stGV->stDinST01Vector);
+
+        COL_fn_vUseInitialSphere(p_stGV);
+        xRadiusSum = MTH_M_xAdd(p_stGV->xDynamicRadius, p_stGV->p_stStaticIndexedSphere->xRadius);
+
+        if (INT_fn_bGetInclusionPointInSphere(&p_stGV->stDinST1Point, p_stGV->p_stStaticCenter, xRadiusSum))
+        {
+
+            struct MTH3D_tdstVector_ stCenterToCenter;
+            struct MTH3D_tdstVector_ stTempNormal;
+            struct MTH3D_tdstVector_ stTempHit;
+            struct MTH3D_tdstVector_ stTempDistance;
+            struct MTH3D_tdstVector_ stEndPosition;
+
+            MTH3D_M_vSubVector(&stCenterToCenter, &p_stGV->stDinST0Point, p_stGV->p_stStaticCenter);
+            if (MTH3D_M_bIsNullVector(&stCenterToCenter))
+                return;
+            MAT_fn_vApplyOnVector(&stCenterToCenter, p_stGV->p_stStaticGeomObjMatrix, &stCenterToCenter);
+            MTH3D_M_vNormalizeVector(&stTempNormal, &stCenterToCenter);
+
+            MAT_fn_vApplyOnVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, p_stGV->p_stStaticCenter);
+            MTH3D_M_vMulAddVector(&stTempHit, p_stGV->p_stStaticIndexedSphere->xRadius, &stTempNormal, &stTempHit);
+
+            MTH3D_M_vMulScalarVector(&stTempDistance, MTH_M_xAdd(xRadiusSum, MTH_M_xConstFloatToReal(0.001f)), &stTempNormal);
+            MTH3D_M_vSubVector(&stTempDistance, &stTempDistance, &stCenterToCenter);
+
+            MAT_fn_vApplyOnVector(&stMovementVector, p_stGV->p_stStaticGeomObjMatrix, &stMovementVector);
+            MAT_fn_vApplyOnVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
+
+            COL_fn_vAddInStaticCollisionTable(MTH_C_MinusONE, &stTempDistance, &stTempHit, &stTempNormal,
+                                              p_stGV->hDynamicMaterial, p_stGV->hStaticMaterial,
+                                              COL_C_xSphereEntity, COL_C_xSphereEntity,
+                                              p_stGV->p_vParameter1, p_stGV->sParameter2,
+                                              &stMovementVector, p_stGV->p_stDynamicIndexedSphere->xRadius, &stEndPosition);
+        }
+        else
+        {
+
+            MTH_tdxReal      xT;
+            struct MTH3D_tdstVector_ stHit;
+            struct MTH3D_tdstVector_ stNormal;
+
+            struct MTH3D_tdstVector_ stTempHit;
+            struct MTH3D_tdstVector_ stTempNormal;
+            struct MTH3D_tdstVector_ stTempDistance;
+            struct MTH3D_tdstVector_ stEndPosition;
+
+            MAT_fn_vApplyOnVertex(&stEndPosition, p_stGV->p_stStaticGeomObjMatrix, &p_stGV->stDinST0Point);
+
+            if (INT_fn_bIntersectSegmentWithSphere(&p_stGV->stDinST1Point, &stMovementVector,
+                                                   p_stGV->p_stStaticCenter, xRadiusSum, &xT, &stHit, &stNormal))
+            {
+
+                MTH3D_M_vLinearInterpolVector(&stHit, &stHit, p_stGV->p_stStaticCenter,
+                                              MTH_M_xDiv(p_stGV->xDynamicRadius, xRadiusSum));
+                MAT_fn_vApplyOnVertex(&stTempHit, p_stGV->p_stStaticGeomObjMatrix, &stHit);
+
+                MAT_fn_vRotateVector(&stTempNormal, p_stGV->p_stStaticGeomObjMatrix, &stNormal);
+
+                MTH3D_M_vNullVector(&stTempDistance);
+
+                MAT_fn_vApplyOnVector(&stMovementVector, p_stGV->p_stStaticGeomObjMatrix, &stMovementVector);
+
+                COL_fn_vAddInStaticCollisionTable(xT, &stTempDistance, &stTempHit, &stTempNormal,
+                                                  p_stGV->hDynamicMaterial, p_stGV->hStaticMaterial,
+                                                  COL_C_xSphereEntity, COL_C_xSphereEntity,
+                                                  p_stGV->p_vParameter1, p_stGV->sParameter2,
+                                                  &stMovementVector, p_stGV->p_stDynamicIndexedSphere->xRadius, &stEndPosition);
+            }
+        }
+    }
+}
+
 void COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(struct COL_tdstGVForCollision_* p_stGV)
 {
     short xDynamicIndexedSphereIndex;

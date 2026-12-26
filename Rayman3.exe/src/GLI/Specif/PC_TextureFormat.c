@@ -4,6 +4,9 @@
 #include "MTH.h"
 #include "GLI/Specif/cache.h"
 
+char DAT_007e7c00[256];
+extern struct GLI_tdstMaterial_ **DAT_005bfad4;
+
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
@@ -46,6 +49,11 @@ void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilin
     }
 }
 
+void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode)
+{
+    _p_stTexture->ucCyclingMode = _ucNewCyclingMode;
+}
+
 void __cdecl TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown5 = ucValue;
@@ -59,6 +67,16 @@ unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture)
 void __cdecl FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
 {
     p_stTexture->ucUnknown6 = ucValue;
+}
+
+char *FUN_00489fd0(void)
+{
+    return DAT_007e7c00;
+}
+
+struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex)
+{
+    return DAT_005bfad4[uwIndex];
 }
 
 void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)

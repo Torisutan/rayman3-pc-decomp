@@ -2,6 +2,10 @@
 
 using namespace usnd;
 
+usnd::CClassFactory::CClassFactory(void)
+{
+}
+
 CClassFactory &usnd::CClassFactory::fs_roGetInst(void)
 {
     static CClassFactory o_Inst;

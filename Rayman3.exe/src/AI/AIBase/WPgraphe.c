@@ -272,6 +272,154 @@ struct WP_tdstGraph_* WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos
     }
 }
 
+struct WP_tdstGraph_* WPG_fn_lShortestPath(struct WP_tdstGraph_* hGraph,
+                                                struct WP_tdstWayPoint_* hSrcWayPoint,
+                                                struct WP_tdstWayPoint_* hDstWayPoint,
+                                                unsigned long ulCapability)
+{
+    struct WP_tdstGraphNode_ *hCurrentNode;
+    struct WP_tdstGraphNode_ *hNeighbor;
+    struct WP_tdstArc_ *hArc;
+    struct WP_tdstGraphNode_ **d_hExplored;
+    struct WP_tdstGraphNode_ **d_hReached;
+    int *d_iWayOfExplored, *d_iWayOfReached;
+    int *d_iValuationOfExplored, *d_iValuationOfReached;
+    int iCurrentWayPointInExplored, iNbElementInExplored;
+    int iCurrentWayPointInReached, iNbElementInReached;
+    int iNbElementInTheGraph;
+    int iDone, iIndex, iValuation, i;
+    struct WP_tdstGraph_ *tdhShortestPath;
+    long lWeight;
+
+    iNbElementInTheGraph = LST2_M_DynamicGetNumberOfElements(&hGraph->m_hListOfNode);
+    d_hExplored = (struct WP_tdstGraphNode_* *)TMP_M_p_Malloc(sizeof(struct WP_tdstGraphNode_*) * iNbElementInTheGraph);
+    d_hReached = (struct WP_tdstGraphNode_* *)TMP_M_p_Malloc(sizeof(struct WP_tdstGraphNode_*) * iNbElementInTheGraph);
+    d_iWayOfExplored = (int *)TMP_M_p_Malloc(sizeof(int) * iNbElementInTheGraph);
+    d_iValuationOfExplored = (int *)TMP_M_p_Malloc(sizeof(int) * iNbElementInTheGraph);
+    d_iWayOfReached = (int *)TMP_M_p_Malloc(sizeof(int) * iNbElementInTheGraph);
+    d_iValuationOfReached = (int *)TMP_M_p_Malloc(sizeof(int) * iNbElementInTheGraph);
+    iCurrentWayPointInExplored = 0;
+    iCurrentWayPointInReached = 0;
+    iNbElementInExplored = 0;
+    iNbElementInReached = 1;
+    d_hReached[0] = NULL;
+    LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, i) {
+        if (hCurrentNode->m_hWayPoint == hSrcWayPoint) {
+            d_hReached[0] = hCurrentNode;
+            d_iWayOfReached[0] = -1;
+            d_iValuationOfReached[0] = 0;
+            break;
+        }
+    }
+    if (d_hReached[0] == NULL) {
+        tdhShortestPath = NULL;
+
+    } else {
+        iDone = 0;
+
+        while (iNbElementInReached
+               && !iDone) {
+
+            iValuation = 0x7FFFFFFF;
+            for (iIndex = 0; iIndex < iNbElementInReached; iIndex++) {
+                if (iValuation > d_iValuationOfReached[iIndex]) {
+                    iValuation = d_iValuationOfReached[iIndex];
+                    iCurrentWayPointInReached = iIndex;
+                }
+            }
+
+            d_hExplored[iNbElementInExplored] = d_hReached[iCurrentWayPointInReached];
+            d_iValuationOfExplored[iNbElementInExplored] = d_iValuationOfReached[iCurrentWayPointInReached];
+            d_iWayOfExplored[iNbElementInExplored] = d_iWayOfReached[iCurrentWayPointInReached];
+            iCurrentWayPointInExplored = iNbElementInExplored;
+            iNbElementInExplored++;
+            memmove(d_iValuationOfReached + iCurrentWayPointInReached,
+                    d_iValuationOfReached + iCurrentWayPointInReached + 1,
+                    sizeof(int) * (iNbElementInReached - iCurrentWayPointInReached));
+            memmove(d_iWayOfReached + iCurrentWayPointInReached,
+                    d_iWayOfReached + iCurrentWayPointInReached + 1,
+                    sizeof(int) * (iNbElementInReached - iCurrentWayPointInReached));
+            memmove(d_hReached + iCurrentWayPointInReached,
+                    d_hReached + iCurrentWayPointInReached + 1,
+                    sizeof(struct WP_tdstWayPoint_* *) * (iNbElementInReached - iCurrentWayPointInReached));
+            iNbElementInReached--;
+
+            hCurrentNode = d_hExplored[iCurrentWayPointInExplored];
+            if (hCurrentNode->m_hWayPoint == hDstWayPoint) {
+                iDone = 1;
+            }
+
+            LST2_M_DynamicForEachElementOf(&hCurrentNode->m_hListOfArc->m_hArc, hArc, iIndex) {
+                hNeighbor = hArc->m_hNode;
+
+                if (!(hArc->m_ulCapability & ulCapability)) {
+                    continue;
+                }
+
+                for (i = 0; i < iNbElementInExplored; i++) {
+                    if (d_hExplored[i] == hNeighbor) {
+                        break;
+                    }
+                }
+                if (i == iNbElementInExplored) {
+
+                    for (i = 0; i < iNbElementInReached; i++) {
+                        if (d_hReached[i] == hNeighbor) {
+                            break;
+                        }
+                    }
+                    if (i == iNbElementInReached) {
+
+                        d_hReached[iNbElementInReached] = hNeighbor;
+                        d_iValuationOfReached[iNbElementInReached] =
+                            d_iValuationOfExplored[iCurrentWayPointInExplored] + hArc->m_lWeight;
+                        d_iWayOfReached[iNbElementInReached] = iCurrentWayPointInExplored;
+                        iNbElementInReached++;
+                    } else {
+
+                        if (d_iValuationOfReached[i] >
+                            (d_iValuationOfExplored[iCurrentWayPointInExplored] + hArc->m_lWeight)) {
+                            d_iValuationOfReached[i] =
+                                d_iValuationOfExplored[iCurrentWayPointInExplored] + hArc->m_lWeight;
+                            d_iWayOfReached[i] = iCurrentWayPointInExplored;
+                        }
+                    }
+                }
+            }
+        }
+
+        tdhShortestPath = NULL;
+        if (iDone) {
+            tdhShortestPath = WPG_fn_hCreateGraph("Generated by ShortestPath", "@");
+            i = iCurrentWayPointInExplored;
+
+            while (i != -1) {
+                WPG_fn_lAddWayPoint(tdhShortestPath,
+                                    d_hExplored[i]->m_hWayPoint, d_hExplored[i]->m_lTypeOfWP);
+                i = d_iWayOfExplored[i];
+            }
+
+            i = iCurrentWayPointInExplored;
+            while (i != 0) {
+                WPG_fn_lGetLinkCapabilities ( hGraph, d_hExplored[d_iWayOfExplored[i]]->m_hWayPoint, d_hExplored[i]->m_hWayPoint, &ulCapability ) ;
+                WPG_fn_lGetLinkWeight ( hGraph, d_hExplored[d_iWayOfExplored[i]]->m_hWayPoint, d_hExplored[i]->m_hWayPoint, &lWeight ) ;
+                WPG_fn_lAddArcToWayPoint(tdhShortestPath,
+                                         d_hExplored[d_iWayOfExplored[i]]->m_hWayPoint,
+                                         d_hExplored[i]->m_hWayPoint,
+                                         lWeight, ulCapability);
+                i = d_iWayOfExplored[i];
+            }
+        }
+    }
+    TMP_M_Free(d_hExplored);
+    TMP_M_Free(d_hReached);
+    TMP_M_Free(d_iWayOfExplored);
+    TMP_M_Free(d_iValuationOfExplored);
+    TMP_M_Free(d_iWayOfReached);
+    TMP_M_Free(d_iValuationOfReached);
+    return (tdhShortestPath);
+}
+
 int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(struct WP_tdstGraphNode_* _hStartingNode, struct WP_tdstGraphNode_* _hEndingNode, struct WP_tdstGraphNode_** _p_hListOfUsefulNodes, int _iNbOfElementInTheGraph, struct WP_tdstGraphNode_** _p_hListOfResultNodes, int bIsRandom)
 {
     struct WP_tdstArc_* hElement;

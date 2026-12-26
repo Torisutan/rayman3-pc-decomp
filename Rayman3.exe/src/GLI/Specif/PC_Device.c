@@ -15,6 +15,21 @@
 #include "GLI/Specif/mater_st.h"
 #include <string.h>
 
+#include "TMR.h"
+#include "MTH.h"
+
+#define GLI_C_lNbFrameRates 60
+static unsigned char         DAT_005bf690 = 1;
+static unsigned long         DAT_005e6b28;
+static float                 DAT_005e6b2c;
+static float                 DAT_005e6b30[GLI_C_lNbFrameRates];
+static struct _stTimerCount  DAT_005e6c34;
+static struct _stTimerCount  DAT_005e6c3c;
+static unsigned char         DAT_005e6c44;
+static short                 DAT_005e6c46;
+static long                  DAT_005e6c48;
+short __stdcall TMR_fn_wGetTimerFrequency(short wTimerHandle, unsigned long *p_ulFrequency);
+
 static __inline long GLI_lGetTextureEffect(char* p_szName);
 
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
@@ -167,6 +182,77 @@ void FUN_0046fe20(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
 void FUN_0046fec0(long lParam1, long lParam2, long lParam3, long lParam4)
 {
     FUN_0046fe20(TRUE, FALSE, 0);
+}
+
+void FUN_0046fed0(void)
+{
+    float xMaxRate = 60.0f;
+    struct _D3DDISPLAYMODE stMode;
+
+    if (!GLI_xIsGliInit())
+        return;
+    if (DAT_005bf690)
+    {
+        long i;
+
+        DAT_005bf690 = FALSE;
+        GLI_g_p_stD3DDevice->lpVtbl->GetDisplayMode(GLI_g_p_stD3DDevice, &stMode);
+        DAT_005e6b30[0] = DAT_005e6b2c = (stMode.RefreshRate == 0) ? 60.0f : (float)stMode.RefreshRate;
+        for (i = 1; i < GLI_C_lNbFrameRates - 1; i++)
+            DAT_005e6b30[i] = DAT_005e6b30[i - 1];
+        DAT_005e6c46 = TMR_fn_wCreateTimer(C_wTimerFrequencyMedium);
+        TMR_fn_wGetTimerFrequency(DAT_005e6c46, &DAT_005e6b28);
+        TMR_fn_wResetTimer(DAT_005e6c46);
+        TMR_fn_wStartTimer(DAT_005e6c46);
+        TMR_fn_wReadTimer(DAT_005e6c46, &DAT_005e6c3c);
+        DAT_005e6c34 = DAT_005e6c3c;
+    }
+    else
+    {
+        float xFrameTime;
+
+        TMR_fn_wReadTimer(DAT_005e6c46, &DAT_005e6c3c);
+        DAT_005e6c44 = FALSE;
+        xFrameTime = (float)(DAT_005e6c3c.m_ulLowPart - DAT_005e6c34.m_ulLowPart) / DAT_005e6b28;
+        if (g_stEngineStructure.eEngineMode == EM_ModePlaying)
+        {
+            float xMinRate = DAT_005e6b2c;
+            float xHalfRate;
+            unsigned long i;
+
+            for (i = 0; i < GLI_C_lNbFrameRates - 1; i++)
+                xMinRate = MTH_M_xMin(xMinRate, DAT_005e6b30[i]);
+            xMaxRate = xMinRate * 1.2f;
+            xHalfRate = DAT_005e6b2c * 0.5f;
+            if (xMaxRate < xHalfRate)
+                xMaxRate = xHalfRate * 1.2f;
+            if (xMaxRate > xHalfRate && xMaxRate < DAT_005e6b2c)
+                xMaxRate = xHalfRate * 1.2f;
+            if (xFrameTime != 0.0)
+            {
+                float xRate = 1.0f / xFrameTime;
+
+                if (xRate > DAT_005e6b2c * 0.1f)
+                {
+                    DAT_005e6b30[DAT_005e6c48++] = xRate;
+                    if (DAT_005e6c48 > GLI_C_lNbFrameRates - 1)
+                        DAT_005e6c48 = 0;
+                }
+            }
+        }
+        while (1.0f / xFrameTime > xMaxRate && g_stEngineStructure.eEngineMode == EM_ModePlaying)
+        {
+            TMR_fn_wReadTimer(DAT_005e6c46, &DAT_005e6c3c);
+            DAT_005e6c44 = TRUE;
+            xFrameTime = (float)(DAT_005e6c3c.m_ulLowPart - DAT_005e6c34.m_ulLowPart) / DAT_005e6b28;
+        }
+        DAT_005e6c34 = DAT_005e6c3c;
+    }
+    GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
+    GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
+    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
+    GLI_g_p_stD3DDevice->lpVtbl->Present(GLI_g_p_stD3DDevice, NULL, NULL, NULL, NULL);
+    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 
 unsigned long FUN_004701c0(ACP_tdxHandleOfObject hObject)
@@ -350,6 +436,11 @@ void __cdecl FUN_00470660(unsigned char ucValue)
 unsigned char __cdecl FUN_00470670(void)
 {
     return DAT_007edd64;
+}
+
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
+{
+    FUN_00472ba0(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
 }
 
 void GLI_vAskToTakePicture(void)

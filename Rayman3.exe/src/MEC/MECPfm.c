@@ -86,6 +86,60 @@ void MEC_fn_vFreePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tds
 	MEC_fn_vCutPlatformLink ( p_stDynamic, hSupObj );
 }
 
+void MEC_fn_vDynamicComputeAbsoluteMatrix (
+	struct DNM_stDynamics *p_stDynamic,
+	struct HIE_tdstSuperObject_* hSupObj,
+	struct MAT_tdstTransformation_* hPreviousMatrix,
+	struct MAT_tdstTransformation_* hInvPreviousMatrix,
+	struct MAT_tdstTransformation_* hCurrentMatrix )
+{
+	struct MAT_tdstTransformation_ stMatrix;
+	struct MAT_tdstTransformation_ *hMatrix;
+	struct MAT_tdstTransformation_ *hPreviousDynamicMatrix, *hCurrentDynamicMatrix;
+	struct MTH3D_tdstVector_ stVector;
+	struct MTH3D_tdstVector_ stI, stJ, stK;
+	struct MTH3D_tdstVector_ *p_stContact;
+
+	hPreviousDynamicMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+	hCurrentDynamicMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+
+	hMatrix = &stMatrix;
+	MAT_fn_vCompose ( hMatrix, hCurrentMatrix, hInvPreviousMatrix );
+
+	p_stContact = DNM_M_pDynamicsGetContact (p_stDynamic);
+	MTH3D_M_vCopyVector ( &stVector, POS_fn_p_stGetTranslationVector(hCurrentDynamicMatrix) );
+	MTH3D_M_vSubVector ( &stVector, &stVector, p_stContact );
+	MTH3D_M_vSetXofVector ( &stVector, MTH_C_ZERO );
+	MTH3D_M_vSetYofVector ( &stVector, MTH_C_ZERO );
+
+	MAT_fn_vCompose ( hPreviousDynamicMatrix, hMatrix, hPreviousDynamicMatrix );
+	MAT_fn_vCompose ( hCurrentDynamicMatrix, hMatrix, hCurrentDynamicMatrix );
+
+	if (!DNM_M_bDynamicsIsStickOnPlatform(p_stDynamic) && !MAT_fn_bAreRotationEquivalent (hPreviousMatrix,hCurrentMatrix) )
+	{
+		MAT_fn_vGetRotationVectors ( hPreviousDynamicMatrix, &stI, &stJ, &stK );
+		MTH3D_M_vSetZofVector ( &stJ, MTH_C_ZERO );
+		MTH3D_M_vNormalizeVector ( &stJ, &stJ );
+		MTH3D_M_vSetBaseKVector( &stK );
+		MTH3D_M_vCrossProductVectorWithoutBuffer ( &stI, &stJ, &stK );
+		MTH3D_M_vNormalizeVector ( &stI, &stI );
+		MAT_fn_vInitTransformationAndType ( hPreviousDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK, POS_fn_p_stGetTranslationVector(hPreviousDynamicMatrix) );
+		MAT_fn_vSetScale ( hPreviousDynamicMatrix, &DNM_M_pstGetBaseBlock(p_stDynamic)->m_stScale );
+
+		MAT_fn_vGetRotationVectors ( hCurrentDynamicMatrix, &stI, &stJ, &stK );
+		MTH3D_M_vSetZofVector ( &stJ, MTH_C_ZERO );
+		MTH3D_M_vNormalizeVector ( &stJ, &stJ );
+		MTH3D_M_vSetBaseKVector( &stK );
+		MTH3D_M_vCrossProductVectorWithoutBuffer ( &stI, &stJ, &stK );
+		MTH3D_M_vNormalizeVector ( &stI, &stI );
+		MAT_fn_vInitTransformationAndType ( hCurrentDynamicMatrix, MAT_eTransform_Rotation, &stI, &stJ, &stK, POS_fn_p_stGetTranslationVector(hCurrentDynamicMatrix) );
+		MAT_fn_vSetScale ( hCurrentDynamicMatrix, &DNM_M_pstGetBaseBlock(p_stDynamic)->m_stScale );
+	}
+
+	POS_fn_vCopyMatrix ( HIE_fn_hGetSuperObjectGlobalMatrix(hSupObj), hCurrentDynamicMatrix );
+	HIE_fn_vComputeNewRelativeMatrix (hSupObj);
+}
+
 void MEC_fn_vInertiaCoeff(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT,
 MTH_tdxReal xInertiaX, MTH_tdxReal xInertiaY, MTH_tdxReal xInertiaZ,
 struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix)

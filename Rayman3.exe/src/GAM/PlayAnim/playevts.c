@@ -24,6 +24,16 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent);
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
 
+static __inline
+void fn_v3dDataFreeEventActivation(struct tdst3dData_* h_3dData)
+{
+	if (h_3dData->d_ucEventActivation)
+	{
+		TMP_M_Free(h_3dData->d_ucEventActivation);
+		h_3dData->d_ucEventActivation = NULL;
+	}
+}
+
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned short uwFirstFrame)
 {
@@ -82,6 +92,112 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned sh
         else
             HMU_fn_vSetMemoriesInTransition2Mode();
     }
+}
+
+void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,struct tdstState_* hNextState,BOOL bStopEvents)
+{
+	struct tdst3dData_ *h_3dData;
+	struct tdstState_ *h_State;
+	struct tdstAnim3d_ * p_stAnim;
+	struct tdstEvent_ * p_stEvent;
+	int i,j;
+	unsigned short uwFrameNumber;
+
+	h_3dData = M_GetMSHandle( p_stSuperObject, 3dData );
+	h_State  = fn_h3dDataGetCurrentState(h_3dData);
+	if ( h_State == NULL )
+		return;
+	p_stAnim = fn_p_stGetAnimInState(h_State);
+	if ((p_stAnim)&&(p_stAnim->ucNumberOfEvents!=0))
+	{
+		uwFrameNumber=h_3dData->xCurrentFrame;
+		if ( uwFrameNumber >= p_stAnim -> uwNumberOfFrames )
+			uwFrameNumber = ( unsigned short ) ( p_stAnim -> uwNumberOfFrames - 1 );
+
+		p_stEvent=	fn_p_GetEventsAddress( p_stAnim,uwFrameNumber,fn_h3dDataGetCurrentObjectsTable(h_3dData) );
+
+		if ( p_stEvent != NULL )
+		{
+			if ( bStopEvents )
+			{
+				struct tdstAnim3d_ * p_stNextAnim = NULL;
+				struct tdstEvent_ * p_stNextEvent = NULL;
+				struct tdstEvent_ * p_stNextEvent2;
+
+				if (hNextState)
+				{
+					p_stNextAnim = fn_p_stGetAnimInState(hNextState);
+					if ((p_stNextAnim)&&(p_stNextAnim->ucNumberOfEvents!=0))
+					{
+						p_stNextEvent = fn_p_GetEventsAddress(p_stNextAnim,0,fn_h3dDataGetCurrentObjectsTable(h_3dData));
+						if(p_stNextEvent!=NULL)
+						{
+							p_stNextEvent2 = p_stNextEvent;
+
+							p_stEvent = fn_p_GetEventsAddress(p_stAnim,uwFrameNumber,fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+							for (i = 0; i < p_stAnim->ucNumberOfEvents;i++,p_stEvent++)
+							{
+								int bNeverPlayFound = FALSE;
+								if (GAM_fn_ucGetFirstCallOfEvent(p_stEvent) == C_ucNeverPlay )
+								{
+
+									p_stNextEvent=p_stNextEvent2;
+									for (j = 0;j < p_stNextAnim->ucNumberOfEvents;j++,p_stNextEvent++)
+									{
+
+										if (GAM_fn_ucGetFirstCallOfEvent(p_stNextEvent) == C_ucNeverPlay)
+										{
+
+											if (GAM_fn_p_xGetEventOfEvent(p_stEvent) == GAM_fn_p_xGetEventOfEvent(p_stNextEvent))
+											{
+												bNeverPlayFound = TRUE;
+												break;
+											}
+										}
+
+										else
+											break;
+									}
+
+									if (!bNeverPlayFound)
+										fn_vPlayEvent(p_stEvent,C_ucStopEvent,p_stSuperObject);
+								}
+
+								else
+									break;
+							}
+						}
+						else
+						{
+
+							p_stEvent = fn_p_GetEventsAddress(p_stAnim,0,fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+							for (i = 0; i < p_stAnim->ucNumberOfEvents;i++,p_stEvent++)
+							{
+								if (GAM_fn_ucGetFirstCallOfEvent(p_stEvent) == C_ucNeverPlay )
+									fn_vPlayEvent(p_stEvent,C_ucStopEvent,p_stSuperObject);
+							}
+						}
+					}
+					else
+					{
+
+						p_stEvent = fn_p_GetEventsAddress(p_stAnim,0,fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+						for (i = 0; i < p_stAnim->ucNumberOfEvents;i++,p_stEvent++)
+						{
+							if (GAM_fn_ucGetFirstCallOfEvent(p_stEvent) == C_ucNeverPlay )
+								fn_vPlayEvent(p_stEvent,C_ucStopEvent,p_stSuperObject);
+						}
+					}
+				}
+			}
+		}
+	}
+	fn_v3dDataSetNextEvent(h_3dData,0);
+
+	fn_v3dDataFreeEventActivation(h_3dData);
 }
 
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);

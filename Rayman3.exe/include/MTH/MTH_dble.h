@@ -35,8 +35,8 @@
 #define MTH_M_xDegToRad( X )            \
                 (float) ( ( X ) *( MTH_C_PiBy180 ) )
 #define MTH_M_xDiv MTH_M_xDivOpt
-#define MTH_M_xInv(A) (  MTH_C_ONE / (A) )
-#define MTH_M_xInvSqrt( A ) (  MTH_C_ONE / MTH_M_xSqrt( A ) )
+#define MTH_M_xInv MTH_M_xInvOpt
+#define MTH_M_xInvSqrt MTH_M_xInvSqrtOpt
 #define MTH_M_xMax( A, B)                       \
                 (( (A)>(B) ) ? (A) : (B))
 #define MTH_M_xMin( A, B)                       \
@@ -56,7 +56,7 @@
                 ((a)*(a) + (b)*(b))
 #define MTH_M_xSqrAddSqrAddSqr(a, b, c)                         \
                 (MTH_M_xSqr(a) + MTH_M_xSqr(b) + MTH_M_xSqr(c))
-#define MTH_M_xSqrt(A) ( (float) sqrt((double) (A)) )
+#define MTH_M_xSqrt MTH_M_xSqrtOpt
 #define MTH_M_xTan( X )                                \
                 (float) tan((double) (X) )
 #define MTH_M_xTrinomeDelta( a, b, c)                                   \

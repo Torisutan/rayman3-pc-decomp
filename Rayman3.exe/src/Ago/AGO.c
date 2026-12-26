@@ -1613,7 +1613,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             fNorm = MTH_M_xSqrt(stV2.xX * stV2.xX + stV2.xY * stV2.xY);
             if (fNorm >= 0.01f)
             {
-                fNorm = 1.0f / fNorm;
+                fNorm = MTH_M_xInv(fNorm);
                 stV1.xX = -(p->a3_fDirection[1] * fNorm);
                 stV1.xY = p->a3_fDirection[0] * fNorm;
                 stV1.xZ = 0.0f;
@@ -2398,6 +2398,34 @@ void CreateType1203AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdst
             p->fAnimTimeScale = FLOAT_RANGED_RANDOM(50.0f, 130.0f);
             p->a3_fAdditionnalVector[0] = Direction[0];
             p->a3_fAdditionnalVector[1] = 20.0f;
+        }
+    }
+}
+
+void CreateType1204AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)
+{
+    struct AGO_Part_ *p;
+    int i;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+
+    LIMIT_AGO_TO_EVERY(0.5f)
+    for (i = 0; i < 1; i++)
+    {
+        Copy_a3f_Array(Pos, p_stPosition);
+        Pos[2] = FLOAT_RANGED_RANDOM(0.0f, 0.3f);
+        Direction[0] = FLOAT_RANGED_RANDOM(0.0f, 0.3f);
+        Direction[1] = FLOAT_RANGED_RANDOM(32.0f, 40.0f);
+        Direction[2] = FLOAT_RANGED_RANDOM(0.5f, 0.6f);
+        scale = FLOAT_RANGED_RANDOM(0.4f, 0.5f);
+        p = AGO_vCreatePart(0x3014, Pos, Direction, 0.5f, scale, 0.5f * scale, hVisualMaterial);
+        if (p)
+        {
+            p->a2_fScaleSpeed[0] = 0.5f;
+            p->AdditionnalMaterial = AGO_gExtraMaterial;
+            p->a3_fAdditionnalVector[0] = Direction[0];
+            p->a3_fAdditionnalVector[1] = 40.0f;
         }
     }
 }

@@ -64,6 +64,77 @@ MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	return (xAngle);
 }
 
+MTH_tdxReal CAM_fn_xComputeVerticalAngle(
+	struct MTH3D_tdstVector_	*_p_stOrgVector,
+	struct MTH3D_tdstVector_	*_p_stDestVector,
+	struct MTH3D_tdstVector_	*_p_stAxisZ)
+{
+	struct MTH3D_tdstVector_	stVector, stAxisZ, stProj;
+	MTH_tdxReal			xOrgAngle, xDestAngle;
+	struct MTH_stRotation	stRotation;
+	MTH_tdxReal			xAngle;
+	MTH3D_M_vCopyVector(&stAxisZ,_p_stAxisZ);
+
+	MTH3D_M_vCopyVector(&stVector, _p_stOrgVector);
+
+	if(MTH_M_bIsNullWithEpsilon(MTH3D_M_xDotProductVector(&stVector, &stAxisZ), MTH_M_xConstFloatToReal(0.001f)))
+		xOrgAngle = MTH_C_ZERO;
+	else
+	{
+		MTH_fn_vVectorPlaneProjection(&stProj, &stVector, &stAxisZ, &stAxisZ);
+
+		if (!MEC_fn_bIsNullVector(&stProj))
+		{
+			MTH3D_M_vNormalizeVector(&stVector, &stVector);
+
+			MTH3D_M_vNormalizeVector(&stProj, &stProj);
+
+			MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stProj);
+			xOrgAngle = MTH_M_xRotationGetAngle(&stRotation);
+
+			MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stAxisZ);
+			xAngle = MTH_M_xRotationGetAngle(&stRotation);
+			if (MTH_M_bGreater(xAngle, MTH_C_PiBy2))
+				xOrgAngle = MTH_M_xNeg(xOrgAngle);
+		}
+		else
+		{
+			xOrgAngle = MTH_C_ZERO;
+		}
+	}
+
+	MTH3D_M_vCopyVector(&stVector,_p_stDestVector);
+
+	if(MTH_M_bEqualZero(MTH3D_M_xDotProductVector(&stVector, &stAxisZ)))
+		xDestAngle = MTH_C_ZERO;
+	else
+	{
+		MTH_fn_vVectorPlaneProjection(&stProj, &stVector, &stAxisZ, &stAxisZ);
+
+		if (!MEC_fn_bIsNullVector(&stProj))
+		{
+			MTH3D_M_vNormalizeVector(&stVector, &stVector);
+
+			MTH3D_M_vNormalizeVector(&stProj, &stProj);
+
+			MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stProj);
+			xDestAngle = MTH_M_xRotationGetAngle(&stRotation);
+
+			MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stVector, &stAxisZ);
+			xAngle = MTH_M_xRotationGetAngle(&stRotation);
+			if (MTH_M_bGreater(xAngle, MTH_C_PiBy2))
+				xDestAngle = MTH_M_xNeg(xDestAngle);
+		}
+		else
+		{
+			xDestAngle = MTH_C_ZERO;
+		}
+	}
+
+	xAngle = MTH_M_xSub(xDestAngle, xOrgAngle);
+	return (xAngle);
+}
+
 void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (struct MTH3D_tdstVector_ *_p_stShiftingResult, struct MTH3D_tdstVector_ *_p_stLastShifting, MTH_tdxReal _xCutAngleFactor)
 {
 	struct MTH3D_tdstVector_ stTempVector, stTempVector1;

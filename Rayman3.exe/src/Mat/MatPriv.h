@@ -23,7 +23,7 @@ __inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
 
 __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
-    MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
+    MTH3D_M_vMulScalarVectorORG(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
 }
 

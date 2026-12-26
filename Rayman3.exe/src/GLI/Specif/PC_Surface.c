@@ -210,6 +210,11 @@ unsigned char __cdecl FUN_00485320(IDirect3DTexture8 **pp_stTexture, unsigned lo
     return ucBitsPerPixel;
 }
 
+void __cdecl FUN_00485390(IDirect3DTexture8 **pp_stTexture)
+{
+    *pp_stTexture = NULL;
+}
+
 void *__cdecl FUN_004853a0(IDirect3DTexture8 *p_stTexture, long *p_lPitch)
 {
     struct _D3DLOCKED_RECT stLockedRect;

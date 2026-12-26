@@ -6,6 +6,10 @@
 #define MTH3D_M_vDivScalarVectorC( VectDest, VectA, a)                          \
         {  register MTH_tdxReal xTempMTH3D_M_vDivScalarVectorC=MTH_M_xDiv(MTH_C_ONE, (a));				\
 		   MTH3D_M_vMulScalarVector( VectDest ,xTempMTH3D_M_vDivScalarVectorC, VectA);	}
+#define MTH3D_M_vMulScalarVectorORG( VectDest, a, VectA)                        \
+        {       (VectDest)->xX = MTH_M_xMul((a), (VectA)->xX);                  \
+                (VectDest)->xY = MTH_M_xMul((a), (VectA)->xY);                  \
+                (VectDest)->xZ = MTH_M_xMul((a), (VectA)->xZ); }
 #define MTH3D_M_vNegVectorASM    MTH3D_M_vNegVectorC
 #define MTH3D_M_vNegVectorC( VectDest, VectA)                                        \
 		{		long register NegMask=0x80000000;								     \

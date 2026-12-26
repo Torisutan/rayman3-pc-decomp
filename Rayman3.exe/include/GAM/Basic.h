@@ -2,19 +2,20 @@
 #define __GAM_BASIC_H__
 
 #include "GAM/transition.h"
+#include "acp_base.h"
 
 extern unsigned short GAM_g_uwLoadingLevel;
 extern enum GAM_eLoadingMode g_a_cAllocModeStack[10];
 extern int g_iAllocModePos;
 extern int g_lCurrentFrameSave;
 
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame);
 void AskForLevelStart(void);
 unsigned char GAM_fn_bIsEngineInFixMode(void);
 unsigned char GAM_fn_bIsEngineInLevelMode(void);
 unsigned char GAM_fn_bIsEngineInTransitionMode(void);
 unsigned char GAM_fn_bLoadBitmapForAGO(void);
 unsigned short GAM_fn_uwGetEngineLoading(void);
-void GAM_fn_vAskToChangeLevel(char* szNewLevelName);
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName);
 void GAM_fn_vPopAllocMode(void);
