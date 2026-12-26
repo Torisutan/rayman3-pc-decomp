@@ -7,7 +7,7 @@
 struct MAT_tdstTransformation_;
 
 extern int HIE_g_lNbMatrixInStack;
-extern int g_p_stCurrentInCamCoordsMatrix;
+extern struct MAT_tdstTransformation_* g_p_stCurrentInCamCoordsMatrix;
 extern struct MAT_tdstTransformation_ HIE_g_a_stCameraMatrixStack[51];
 extern unsigned int HIE_g_lNbMatrixInCameraStack;
 extern struct MAT_tdstTransformation_* HIE_g_a_hMatrixStack[50];

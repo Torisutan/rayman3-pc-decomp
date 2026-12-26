@@ -47,6 +47,8 @@ void FUN_00470ad0(void);
 
 unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 
+long FUN_00464ce0(void);
+
 void fn_vR3StoreInitScore(void);
 void FUN_00459450(char* szLevelName);
 void FUN_004595b0(void);
@@ -121,6 +123,11 @@ void FUN_00458c80(char* p_szLevelName, char* p_szSnapShotName)
 unsigned char fn_bIsSaveOK(void)
 {
     return g_IsSaveOK;
+}
+
+void FUN_00458cc0(void)
+{
+    FUN_00464ce0();
 }
 
 void FUN_00458cd0(void)

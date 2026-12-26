@@ -9,7 +9,6 @@ class CBoolRefParam
 {
 public:
     CBoolRefParam(void);
-    CBoolRefParam(int *p_iValue);
     bool f_bGetValue(void);
     void f_vSetValue(bool bValue);
     int uiRefType;

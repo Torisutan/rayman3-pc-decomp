@@ -75,12 +75,6 @@ void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
-MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
-static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
-{
-	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
-}
-
 __inline void HIE_fn_vFastPS2PopMatrix(void)
 {
     if (PS2_MatStackIndex)
@@ -115,6 +109,12 @@ __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAt
             }
         }
     }
+}
+
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
+{
+	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
 }
 
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
@@ -170,6 +170,11 @@ void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
 
     HMU_fn_vSetActualNormalMemoryBlock(ucOldHMUNormalBloc);
     HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
+}
+
+struct MAT_tdstTransformation_* HIE_hRetrieveCurrentMatrix(void)
+{
+	return HIE_fn_pGetCurrentInCamCoordsMatrix();
 }
 
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,

@@ -9,9 +9,16 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
+unsigned long fn_ulStateSizeOf();
+
 void fn_vSetAnimInState(struct tdstState_* h_State, struct tdstAnim3d_* p_stAnim)
 {
     h_State->p_stAnim = p_stAnim;
+}
+
+unsigned long fn_ulStateSizeOf()
+{
+	return (sizeof(struct tdstState_));
 }
 
 struct tdstState_* fn_hGetNextStateInState(struct tdstState_* h_State)

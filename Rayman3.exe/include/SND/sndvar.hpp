@@ -24,10 +24,11 @@ inline int SwapSigned(int i)
 
 inline float SwapFloat(float f)
 {
-    int *p = (int *)&f;
-    int  i = *p;
+    float f2 = f;
+    int  *p = (int *)&f2;
+    int   i = *p;
 
-    *p = ((i & 0xFF0000) | (i >> 16)) >> 8 | ((i & 0xFF00) | (i << 16)) << 8;
+    *(int *)&f2 = ((i & 0xFF0000) | (i >> 16)) >> 8 | ((i & 0xFF00) | (i << 16)) << 8;
     return *(float *)p;
 }
 

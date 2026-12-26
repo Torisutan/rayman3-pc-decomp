@@ -114,6 +114,53 @@ void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
     IPO_g_cBlockingTransitions = _cBlocking;
 }
 
+void IPO_fn_vSetChangeOfRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, char _cIncrementOrJump)
+{
+    if (IPO_g_ucNumberOfRLITables == 0)
+        return;
+
+    if ((_cIndexToReach >= IPO_g_ucNumberOfRLITables) || (_cIndexToReach < 0))
+        return;
+
+    if (IPO_g_cBlockingTransitions && IPO_g_cTransitionInProgress)
+        return;
+
+    if (_cIncrementOrJump == 0)
+        IPO_g_ucRadiosityIndexToReach = (unsigned char)((IPO_g_ucCurrentRadiosityIndex + _cIndexToReach) % IPO_g_ucNumberOfRLITables);
+    else
+        IPO_g_ucRadiosityIndexToReach = (unsigned char)_cIndexToReach;
+
+    if (_ulChangeDuration == 0)
+    {
+        IPO_g_ucNextRadiosityIndex = IPO_g_ucRadiosityIndexToReach;
+        IPO_g_fCurrentIncrementRatio = 0.0f;
+        IPO_g_ucCurrentRadiosityIndex = IPO_g_ucRadiosityIndexToReach;
+        IPO_g_fCurrentGlobalRatio = 1.0f;
+    }
+    else
+    {
+        IPO_g_ucNextRadiosityIndex = (unsigned char)((IPO_g_ucCurrentRadiosityIndex + 1) % IPO_g_ucNumberOfRLITables);
+
+        IPO_g_ulChangeDuration = _ulChangeDuration;
+        IPO_g_ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - 1;
+
+        IPO_g_fCurrentIncrementRatio = 0.0f;
+        IPO_g_fCurrentGlobalRatio = 0.0f;
+
+        if (IPO_g_ucRadiosityIndexToReach > IPO_g_ucCurrentRadiosityIndex)
+            IPO_g_fIncrementByMilliSecond = (float)(IPO_g_ucRadiosityIndexToReach - IPO_g_ucCurrentRadiosityIndex) / (float)_ulChangeDuration;
+        else
+            IPO_g_fIncrementByMilliSecond = (float)(IPO_g_ucRadiosityIndexToReach + (IPO_g_ucNumberOfRLITables - IPO_g_ucCurrentRadiosityIndex)) / (float)_ulChangeDuration;
+
+        if (IPO_g_fIncrementByMilliSecond == 0.0f)
+            IPO_g_fIncrementByMilliSecond = 1e-9f;
+    }
+
+    IPO_g_cTransitionInProgress = 1;
+    IPO_g_cChangeMode = 1;
+    IPO_g_ulCurrentTransitionID++;
+}
+
 void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio)
 {
     if (IPO_g_ucNumberOfRLITables == 0)

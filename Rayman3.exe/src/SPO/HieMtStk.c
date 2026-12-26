@@ -68,7 +68,7 @@ ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVp
     HIE_g_lNbMatrixInCameraStack = 0;
     HIE_g_a_stCameraMatrixStack[0] = ((struct GLI_tdstSpecificAttributesFor3D_*)_hVpt->p_vSpecificToXD)->p_stCam->stMatrix;
     HIE_g_lNbMatrixInCameraStack++;
-    g_p_stCurrentInCamCoordsMatrix = (int)((unsigned char *)&HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack - 1]);
+    HIE_M_vUpdateCameraMatrixStack();
     return 1;
 }
 
@@ -94,4 +94,9 @@ ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void)
 	HIE_M_vUpdateCameraMatrixStack();
 
 	return 1;
+}
+
+struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrix(void)
+{
+	return g_p_stCurrentInCamCoordsMatrix;
 }

@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+CIdObjLoader usnd::DAT_005d0818;
+
 CIdObj *CBankDesc::mfn_poAddCResData(const CUUID &ro_cuuid)
 {
     CIdObj *po_Answer;

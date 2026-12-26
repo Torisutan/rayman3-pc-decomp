@@ -129,6 +129,24 @@ void usnd::CSwitchResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     }
 }
 
+void usnd::CSwitchResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
+{
+    CResData::fv_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_fVolume);
+    WriteToFlow(ro_Flow, m_uiUnknown1C);
+    WriteToFlow(ro_Flow, m_uiDefault);
+    WriteToFlow(ro_Flow, m_uiNbElements);
+
+    CSwitchElement *po_Element = m_poElements;
+
+    for (unsigned int ui = 0; ui < m_uiNbElements; ui++)
+    {
+        WriteToFlow(ro_Flow, po_Element->m_uiValue);
+        po_Element->m_pTarget.f_vWriteToFlow(ro_Flow);
+        po_Element++;
+    }
+}
+
 usnd::CSwitchResType::CSwitchResType(void) : CResType("CSwitchResData", "SwitchRes")
 {
     CCmdInterface *po_Interface;

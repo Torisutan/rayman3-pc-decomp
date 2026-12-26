@@ -111,3 +111,27 @@ int Jingle::fs_uGetOldVolume(int uVol, int iVolumeLine)
         return pList->m_uOldVol;
     return uVol;
 }
+
+void *JingleList::operator new(size_t uiSize)
+{
+    if (ms_pFree)
+    {
+        JingleList *pList = ms_pFree;
+
+        ms_pFree = pList->m_pNext;
+        return pList;
+    }
+    return usnd_malloc(uiSize);
+}
+
+void *JingleElt::operator new(size_t uiSize)
+{
+    if (ms_pFree)
+    {
+        JingleElt *pElt = ms_pFree;
+
+        ms_pFree = pElt->m_pNext;
+        return pElt;
+    }
+    return usnd_malloc(uiSize);
+}

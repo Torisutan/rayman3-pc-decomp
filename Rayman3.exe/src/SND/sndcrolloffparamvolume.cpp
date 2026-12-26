@@ -22,6 +22,11 @@ static float gs_afStepToDb[128] =
     -0.5f, -0.43f, -0.35f, -0.28f, -0.21f, -0.14f, -0.07f, 0.0f
 };
 
+float FUN_0040dc20(int i_Step)
+{
+    return gs_afStepToDb[i_Step];
+}
+
 int FUN_0040dc30(float f_Volume)
 {
     int i_Step = 127;

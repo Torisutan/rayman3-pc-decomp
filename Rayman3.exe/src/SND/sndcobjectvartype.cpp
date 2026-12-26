@@ -47,7 +47,7 @@ void usnd::CObjectVarType::fv_vWriteVarValueToFlow(const CVar &ro_Var, CDestFlow
     CResObj *const &rpo_Value = ((const CObjectVar &)ro_Var).m_poValue;
 
     if (rpo_Value == NULL)
-        WriteToFlow(ro_Flow, DAT_005d07fc);
+        WriteToFlow(ro_Flow, CUUID::ms_NULL);
     else
     {
         CResData &ro_Data = rpo_Value->f_roGetResData();

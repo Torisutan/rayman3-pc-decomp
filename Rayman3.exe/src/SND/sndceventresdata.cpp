@@ -76,7 +76,7 @@ void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
 void usnd::CEventResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
 {
-    if (m_oTargetRes.f_roGetId() == DAT_005d07fc)
+    if (m_oTargetRes.f_roGetId() == CUUID::ms_NULL)
     {
         rui_NbIds = 0;
         rui_NbObjs = 0;

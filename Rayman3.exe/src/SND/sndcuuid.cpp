@@ -51,7 +51,7 @@ bool usnd::CUUID::f_bSetIdFromString(const char *cz_Id)
     return false;
 }
 
-CUUID DAT_005d07fc(0, 0);
+CUUID usnd::CUUID::ms_NULL(0, 0);
 
 void usnd::CUUID::f_vGenerate(void)
 {

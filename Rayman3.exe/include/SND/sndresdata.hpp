@@ -10,6 +10,7 @@ namespace usnd
 
 struct CUUID
 {
+    static CUUID ms_NULL;
     CUUID(void);
     CUUID(const CUUID &ro_Id);
     CUUID(const char *cz_Id) { f_bSetIdFromString(cz_Id); }
@@ -154,28 +155,23 @@ public:
     tdoElements m_oElements;
     bool        m_bUnknown18;
 };
-}
-
-extern usnd::CUUID DAT_005d07fc;
-
-namespace usnd
-{
 
 class CLookupElement
 {
 public:
     void FUN_0041e1f0(void)
     {
-        if (!(m_oId == DAT_005d07fc) && --m_iNbReferences == 0 && m_poObj == NULL)
+        if (!(m_oId == CUUID::ms_NULL) && --m_iNbReferences == 0 && m_poObj == NULL)
             CIdObjPtrMgr::fs_roGetInst().f_vRemoveElement(*this);
     }
 
     void f_vAddReference(void)
     {
-        if (!(m_oId == DAT_005d07fc))
+        if (!(m_oId == CUUID::ms_NULL))
             ++m_iNbReferences;
     }
     CLookupElement(void) { f_vReset(); }
+    CLookupElement(const CUUID &ro_Id, CIdObj *po_Obj, int iNbReferences);
     void f_vReset(void);
     void f_vSetId(const CUUID &ro_Id) { m_oId = ro_Id; }
     static CLookupElement ms_NULL;

@@ -22,6 +22,8 @@
     *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
 } while (0)
 
+MS_tdxHandleToCineinfo CAM_fn_hCineinfoRealAlloc(void);
+struct tdstInternalStructurCineinfo_* CAM_fn_hCineinfoInternalRealAlloc(void);
 void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);
 void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_* _hCineinfo);
 void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera);
@@ -96,6 +98,16 @@ void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
 	_p_stObject->h_Cineinfo->fTransparency = 128.0f;
 	_p_stObject->h_Cineinfo->fTransparencySpeed = 1.0f;
 	_p_stObject->h_Cineinfo->bLightComputation = 0;
+}
+
+MS_tdxHandleToCineinfo CAM_fn_hCineinfoRealAlloc(void)
+{
+	return((MS_tdxHandleToCineinfo)M_p_GameMallocInHLM(sizeof(struct tdstCineinfo_)));
+}
+
+struct tdstInternalStructurCineinfo_* CAM_fn_hCineinfoInternalRealAlloc(void)
+{
+	return((struct tdstInternalStructurCineinfo_*)M_p_GameMallocInHLM(sizeof(struct tdstInternalStructurCineinfo_)));
 }
 
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject)

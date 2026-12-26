@@ -67,7 +67,6 @@ BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvR
 int INO_PC_g_lDInputVersion;
 short INO_PC_g_wEnumDeviceCount = 0;
 short __cdecl INO_PC_ReadKeyboard(struct stDevice *pDevice);
-BOOL __stdcall FUN_005849d0(LPCDIEFFECTINFOA _p_stEffectInfo, LPVOID _p_vRef);
 typedef struct DIDEVCAPS_DX3 DIDEVCAPS_DX3;
 struct DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
 typedef struct DIDEVCAPS DIDEVCAPS;
@@ -541,6 +540,12 @@ short __cdecl INO_fn_wGetNbDevices(unsigned short uwType)
             iCount++;
     }
     return (short)iCount;
+}
+
+BOOL __stdcall FUN_005849d0(LPCDIEFFECTINFOA _p_stEffectInfo, LPVOID _p_vRef)
+{
+    *(BOOL *)_p_vRef = TRUE;
+    return DIENUM_STOP;
 }
 
 long __cdecl INO_PC_wAcquireDeviceAndGetCaps(struct stDevice *pDevice)

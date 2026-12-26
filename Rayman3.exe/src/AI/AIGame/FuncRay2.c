@@ -1,3 +1,4 @@
+#define ONLY4DEBUG
 #include <windows.h>
 #include <stddef.h>
 #include <string.h>
@@ -31,6 +32,12 @@ struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char uc
 void fn_vInternGetZDxCenter( struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_ *_p_stReturnVector );
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
 
+__inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
+
+__inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
+
+__inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
+
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
 	__asm
@@ -50,12 +57,6 @@ INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3
 		fstp dword ptr [ecx+8]
 	}
 }
-
-__inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
-
-__inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
-
-__inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
 
 void fn_vInitDistanceAct(void)
 {
@@ -527,6 +528,278 @@ void fn_vSetCharacterMaskedForResearch(struct HIE_tdstSuperObject_* hCharacter)
 int FUN_004d2290(struct HIE_tdstSuperObject_ *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
+}
+
+struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, struct HIE_tdstSuperObject_* _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, struct HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, float _xXWeight, float _x2DWeight, float _x3DWeight, GMT_tdxMask _xMask, float _xCosXoY, float _xCosYoZ, struct tdstFamilyList_* _hFamily, enum tdeFuncId_ _eFuncId)
+{
+    struct SECT_tdstListOfSOCharacters_* hCharacterElement;
+    struct HIE_tdstSuperObject_* hCharacterSO;
+    int j;
+    MTH_tdxReal xTmp;
+    struct MTH3D_tdstVector_ stVector;
+    struct tdstStandardGame_* hStdGame;
+    unsigned long ulCustomBits;
+#ifdef ONLY4DEBUG
+    char *cName, *cCloserName;
+    MS_tdxHandleToBrain hBrain;
+#endif
+    unsigned int bAICustomBits, bFieldOfVision;
+
+    switch (_eFuncId)
+    {
+    case eFunc_PersoLePlusProcheExtended:
+    case eFunc_NearerActorInFieldOfVisionExtended:
+    case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
+    case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+    case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
+    case eFunc_CibleLaPlusProcheExtended:
+    case eFunc_CibleLaPlusProcheAvecAnglesExtended:
+        bAICustomBits = TRUE;
+        break;
+    default:
+        bAICustomBits = FALSE;
+        break;
+    }
+    bFieldOfVision = (_eFuncId == eFunc_NearerActorInFieldOfVision
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionExtended
+        || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVision
+        || _eFuncId == eFunc_NearerActorOfFamilyInFieldOfVisionExtended
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset
+        || _eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended
+        || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset
+        || _eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended);
+
+    SECT_M_ForEachCharListInSector(_hSector, hCharacterElement, j)
+    {
+        hCharacterSO = SECT_GetCharacterInList(hCharacterElement);
+        if (hCharacterSO != _hMe
+            && (_hFamily == NULL || _hFamily == fn_h3dDataGetFamily(M_GetMSHandle(hCharacterSO, 3dData)))
+            && !FUN_004d2290(hCharacterSO))
+        {
+#ifdef ONLY4DEBUG
+            hBrain = M_GetMSHandle(hCharacterSO, Brain);
+            if (hBrain)
+                cName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+            hStdGame = M_GetMSHandle(hCharacterSO, StandardGame);
+            if (hStdGame)
+            {
+                if (bAICustomBits)
+                    ulCustomBits = fn_ulStandardGameGetAICustomBits(hStdGame);
+                else
+                    ulCustomBits = fn_ulStandardGameGetCustomBits(hStdGame);
+                if (!fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame) && ((ulCustomBits & _ulFilterCustomBits) == _ulFilterCustomBits))
+                {
+                    POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCharacterSO), &stVector);
+
+                    if (_eFuncId == eFunc_PersoLePlusProche || _eFuncId == eFunc_PersoLePlusProcheExtended)
+                    {
+
+                        xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
+                        if (MTH_M_bLess(xTmp, *_p_xBestDist)
+                            && (MTH_M_bGreater(xTmp, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
+                            && (MTH_M_bLess(xTmp, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                        {
+                            *_p_xBestDist = xTmp;
+                            _hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+                            hBrain = M_GetMSHandle(hCharacterSO, Brain);
+                            if (hBrain)
+                                cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+                        }
+                    }
+
+                    else if (bFieldOfVision)
+                    {
+                        MTH3D_M_vSubVector(&stVector, _p_stMyVector, &stVector);
+                        MTH3D_M_vNormalizeVector(&stVector, &stVector);
+                        xTmp = MTH3D_M_xDotProductVector(_p_stActorSighting, &stVector);
+                        if (MTH_M_bGreater(xTmp, 0.5f))
+                        {
+                            xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
+                            if (MTH_M_bLess(xTmp, *_p_xBestDist)
+                                && (MTH_M_bGreater(xTmp, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
+                                && (MTH_M_bLess(xTmp, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                            {
+                                *_p_xBestDist = xTmp;
+                                _hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+                                hBrain = M_GetMSHandle(hCharacterSO, Brain);
+                                if (hBrain)
+                                    cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+                            }
+                        }
+                    }
+
+                    else
+                    {
+                        struct MTH3D_tdstVector_ stTargetPosition;
+                        MTH_tdxReal xNorm, xX, xY, xZ, xWeight;
+                        MTH_tdxReal xNormXoY, xNormYoZ;
+
+                        MAT_fn_vApplyOnVertex(&stTargetPosition, _p_stGlobToPerso, &stVector);
+                        MTH3D_M_vGetVectorElements(&xX, &xY, &xZ, &stTargetPosition);
+                        stTargetPosition.xZ = MTH_C_ZERO;
+                        xNormXoY = MTH3D_M_xNormVector(&stTargetPosition);
+                        stTargetPosition.xZ = xZ;
+                        stTargetPosition.xX = MTH_C_ZERO;
+                        xNormYoZ = MTH3D_M_xNormVector(&stTargetPosition);
+                        stTargetPosition.xX = xX;
+
+                        if (MTH_M_bGreater(MTH_M_xNeg(xY), MTH_M_xMul(_xCosXoY, xNormXoY))
+                            && MTH_M_bGreater(MTH_M_xNeg(xY), MTH_M_xMul(_xCosYoZ, xNormYoZ)))
+                        {
+
+                            xNorm = MTH3D_M_xNormVector(&stTargetPosition);
+                            xTmp = MTH_M_xAbs(xX);
+                            if (MTH_M_bLess(xTmp, MTH_C_ONE))
+                                xTmp = MTH_C_ONE;
+                            xWeight = MTH_M_xDiv(_xXWeight, xTmp);
+                            xTmp = MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)));
+                            if (MTH_M_bLess(xTmp, MTH_C_ONE))
+                                xTmp = MTH_C_ONE;
+                            xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x2DWeight, xTmp));
+                            xTmp = xNorm;
+                            if (MTH_M_bLess(xTmp, MTH_C_ONE))
+                                xTmp = MTH_C_ONE;
+                            xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x3DWeight, xTmp));
+
+                            if (MTH_M_bGreater(xWeight, *_p_xPrevWeight)
+                                && (MTH_M_bGreater(xNorm, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
+                                && (MTH_M_bLess(xNorm, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                            {
+                                *_p_xPrevWeight = xWeight;
+                                _hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+                                hBrain = M_GetMSHandle(hCharacterSO, Brain);
+                                if (hBrain)
+                                    cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return(_hCloserSO);
+}
+
+struct tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct tdstGetSetParam_ stParam;
+    struct HIE_tdstSuperObject_ *hCurrentSectorPerso, *hGraphicSectorSO, *hCloserSO = NULL;
+    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;
+    struct MTH3D_tdstVector_ stMyVector;
+    struct MAT_tdstTransformation_ stGlobToPerso;
+    float xBestDist = MTH_C_InfinitPlus;
+    unsigned long ulCustomBitValue;
+    float xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
+    float xPrevWeight = -1.70141102e38f;
+    struct MTH3D_tdstVector_ stActorSighting, stDirection;
+    GMT_tdxMask xMask = 0;
+    float xCosXoY = 0.8944f, xCosYoZ = 0.8944f;
+    struct tdstFamilyList_* hFamily = NULL;
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    int i;
+    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    M_EvalNextParameter(&stParam);
+    ulCustomBitValue = M_ReturnParam_lValue(&stParam);
+    switch (eFuncId)
+    {
+    case eFunc_CibleLaPlusProche:
+    case eFunc_CibleLaPlusProcheExtended:
+    case eFunc_CibleLaPlusProcheAvecAngles:
+    case eFunc_CibleLaPlusProcheAvecAnglesExtended:
+        {
+            struct MTH3D_tdstVector_ vI, vJ, vK;
+            struct MAT_tdstTransformation_ stGlobPerso;
+
+            M_EvalNextParameter(&stParam);
+            xXWeight = M_ReturnParam_xValue(&stParam);
+            M_EvalNextParameter(&stParam);
+            x2DWeight = M_ReturnParam_xValue(&stParam);
+            M_EvalNextParameter(&stParam);
+            x3DWeight = M_ReturnParam_xValue(&stParam);
+            M_EvalNextParameter(&stParam);
+            stDirection = M_GetSetParam_stVectorValue(&stParam);
+            xMask = 0x0001;
+            if (eFuncId == eFunc_CibleLaPlusProcheAvecAngles || eFuncId == eFunc_CibleLaPlusProcheAvecAnglesExtended)
+            {
+                M_EvalNextParameter(&stParam);
+                xCosXoY = M_ReturnParam_xValue(&stParam);
+                xCosXoY = MTH_M_xCos(MTH_M_xDegToRad(xCosXoY));
+                M_EvalNextParameter(&stParam);
+                xCosYoZ = M_ReturnParam_xValue(&stParam);
+                xCosYoZ = MTH_M_xCos(MTH_M_xDegToRad(xCosYoZ));
+            }
+            POS_fn_vCopyMatrix(&stGlobPerso, HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso));
+            if (!MTH3D_M_bIsNullVector(&stDirection))
+            {
+                MAT_fn_vGetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+                MTH3D_M_vNegVector(&stDirection, &stDirection);
+                MTH3D_M_vNormalizeVector(&vJ, &stDirection);
+                if (MTH_M_bEqualWithEpsilon(MTH3D_M_xDotProductVector(&vJ, &vK), MTH_C_ONE, 0.002f))
+                {
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&vK, &vI, &vJ);
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&vI, &vJ, &vK);
+                }
+                else
+                {
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&vI, &vJ, &vK);
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&vK, &vI, &vJ);
+                }
+                MAT_fn_vSetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+            }
+            MAT_fn_vInvertRotation(&stGlobToPerso, &stGlobPerso);
+        }
+        break;
+    case eFunc_PersoLePlusProche:
+    case eFunc_PersoLePlusProcheExtended:
+        POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso), &stMyVector);
+        break;
+    case eFunc_NearerActorOfFamilyInFieldOfVision:
+    case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+    case eFunc_NearerActorOfFamilyInFOVWithOffset:
+    case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
+        M_EvalNextParameter(&stParam);
+        hFamily = M_GetSetParam_hFamily(&stParam);
+    case eFunc_NearerActorInFieldOfVision:
+    case eFunc_NearerActorInFieldOfVisionExtended:
+    case eFunc_NearerActorInFieldOfVisionWithOffset:
+    case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
+        {
+            struct MAT_tdstTransformation_* hActorMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
+            POS_fn_vGetTranslationVector(hActorMatrix, &stMyVector);
+            MAT_fn_vGetRotationVectorBaseJ(hActorMatrix, &stActorSighting);
+            if (eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset || eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended
+                || eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset || eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended)
+            {
+                struct MTH3D_tdstVector_ stOffSet;
+                M_EvalNextParameter(&stParam);
+                stOffSet = M_GetSetParam_stVectorValue(&stParam);
+                MAT_fn_vApplyOnVector(&stOffSet, hActorMatrix, &stOffSet);
+                MTH3D_M_vAddVector(&stMyVector, &stMyVector, &stOffSet);
+            }
+        }
+        break;
+    default:
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
+        return(p_stTree);
+    }
+    hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo));
+    hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hCurrentSectorPerso, ulCustomBitValue, xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xCosYoZ, hFamily, eFuncId);
+    for (i = LST2_M_StaticGetNumberOfElements(&hCurrentSectorPerso->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction), hGraphicElement = LST2_M_StaticGetFirstElement(&hCurrentSectorPerso->hLinkedObject.p_stSector->stListOfSectorsInGraphicInteraction); i > 0; i--, hGraphicElement = LST2_M_StaticGetNextElement(hGraphicElement))
+    {
+        hGraphicSectorSO = hGraphicElement->hPointerOfSectorSO;
+        hCloserSO = fn_hGetClosestPersoInSector(hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector, &stActorSighting, &stGlobToPerso, hGraphicSectorSO, ulCustomBitValue, xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xCosYoZ, hFamily, eFuncId);
+    }
+    M_Full_GetSetParam_Perso(p_stValue, hCloserSO);
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_* fn_p_stGraphFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

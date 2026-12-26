@@ -1,5 +1,12 @@
 #include "SND/sndclink.hpp"
 
+CBoolRefParam::CBoolRefParam(void)
+{
+    uiRefType = 1;
+    m_uValue.p_iValue = &m_uiValue;
+    m_uiValue = 0;
+}
+
 void CBoolRefParam::f_vSetValue(bool bValue)
 {
     switch (uiRefType)

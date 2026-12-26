@@ -10,11 +10,11 @@
 #include "AI.h"
 
 #include "MTH.h"
+#include "GLI.h"
+#include "TXT.h"
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
 
-void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag);
-void fn_vDemoReadCompressedTransform(struct tdstDemoCompressedTransform_* _p_stCompressedTransform);
 extern unsigned char *g_aRemindedMoveModule[];
 extern int g_iNbMoveModule;
 extern int gl_DEMO_ConstantSpeed;
@@ -53,44 +53,14 @@ extern char g_szMapNameToLoadWhenDemoFinished[20];
 
 #define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag) ? OutputDebugStringA(#_eFlag "\n"), 1 : 0)
 
+struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex);
+void GLI_fn_SinusEffect_vSetFreq( long _lXFreq, long _lYFreq, long _lZFreq );
+void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
+
 struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject);
 void FUN_0044e8c0(void);
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
-{
-    _p_stDest->xX = _xX;
-    _p_stDest->xY = _xY;
-    _p_stDest->xZ = _xZ;
-    _p_stDest->xW = _xW;
-}
-
-__inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
-{
-    float xX, xY, xZ;
-    float xResult;
-
-    xX = _p_stVector->xX;
-    xY = _p_stVector->xY;
-    xZ = _p_stVector->xZ;
-    xResult = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
-    return xResult;
-}
-
-__inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
-{
-    _p_stDest->xX = MTH_M_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
-    _p_stDest->xY = MTH_M_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
-    _p_stDest->xZ = MTH_M_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
-    _p_stDest->xW = 1.0f;
-}
-
-__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
-{
-    MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
-    _p_stDest->xW = 1.0f;
-}
-
-short fn_sCompressNumber(float xValue)
+__inline short fn_sCompressNumber(float xValue)
 {
     char szBuffer[80];
     unsigned int ulValue;
@@ -169,6 +139,158 @@ __inline float fn_fUncompressNumber(short sValue)
     ulValue |= expf;
     ulValue |= sign_bit;
     return *(float *)&ulValue;
+}
+
+__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+{
+    MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
+
+void fn_vDemoReadCompressedTransform(struct tdstDemoCompressedTransform_* _p_stCompressedTransform)
+{
+    short *p_coef;
+
+    memset(_p_stCompressedTransform, 0, sizeof(struct tdstDemoCompressedTransform_));
+    p_coef = _p_stCompressedTransform->a_sCoef;
+    memcpy(&_p_stCompressedTransform->uwType, gp_DEMO_CurrentPosInMemory, 2);
+    gp_DEMO_CurrentPosInMemory += 2;
+    switch (_p_stCompressedTransform->uwType)
+    {
+    case 1:
+        p_coef[0] = p_coef[5] = p_coef[10] = p_coef[15] = p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = 0x3C00;
+        break;
+    case 2:
+        p_coef[0] = p_coef[5] = p_coef[10] = p_coef[15] = p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = 0x3C00;
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        break;
+    case 3:
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        p_coef[0] = p_coef[5] = p_coef[10] = p_coef[15] = p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = p_coef[0];
+        break;
+    case 4:
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(&p_coef[16], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        p_coef[0] = p_coef[16];
+        p_coef[5] = p_coef[17];
+        p_coef[10] = p_coef[18];
+        break;
+    case 5:
+    {
+        struct MTH4D_tdstMatrix_ stMatrix;
+        struct MTH4D_tdstVector_ *p_stVector;
+        float xTemp;
+
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        gp_DEMO_CurrentPosInMemory += 8;
+        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_stVector = &stMatrix.stCol_0;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_1;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_2;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = 0x3C00;
+        break;
+    }
+    case 6:
+    {
+        struct MTH4D_tdstMatrix_ stMatrix;
+        float xScale;
+        struct MTH4D_tdstVector_ *p_stVector;
+        float xTemp;
+
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(&_p_stCompressedTransform->a_sCoef[16], gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        gp_DEMO_CurrentPosInMemory += 8;
+        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+        xScale = fn_fUncompressNumber(_p_stCompressedTransform->a_sCoef[16]);
+        MTH4D_vMulScalarVector(&stMatrix.stCol_0, xScale, &stMatrix.stCol_0);
+        stMatrix.stCol_0.xW = 0.0f;
+        MTH4D_vMulScalarVector(&stMatrix.stCol_1, xScale, &stMatrix.stCol_1);
+        stMatrix.stCol_1.xW = 0.0f;
+        MTH4D_vMulScalarVector(&stMatrix.stCol_2, xScale, &stMatrix.stCol_2);
+        stMatrix.stCol_2.xW = 0.0f;
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_stVector = &stMatrix.stCol_0;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_1;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_2;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_coef[17] = p_coef[18] = p_coef[16];
+        p_coef[19] = 0x3C00;
+        break;
+    }
+    case 7:
+        memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, sizeof(struct tdstDemoCompressedTransform_));
+        gp_DEMO_CurrentPosInMemory += sizeof(struct tdstDemoCompressedTransform_);
+        break;
+    case 8:
+        memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, sizeof(struct tdstDemoCompressedTransform_));
+        gp_DEMO_CurrentPosInMemory += sizeof(struct tdstDemoCompressedTransform_);
+        break;
+    }
 }
 
 void fn_vDecompressVector(struct MTH3D_tdstVector_ *_p_stVector, signed char *_p_cCompressedVector, struct MTH3D_tdstVector_ *_p_stPreviousVector)
@@ -268,436 +390,6 @@ struct tdstState_ *FUN_0044c780(struct HIE_tdstSuperObject_ *hSO, int lIndex)
     }
     return NULL;
 }
-
-void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
-{
-    unsigned short wSO_Number;
-    unsigned short Demo_Flag;
-    struct tdstEngineObject_* p_stObj;
-    unsigned char ucChannelNumber;
-    struct HIE_tdstSuperObject_* hChannelSO;
-
-    wSO_Number = 0;
-    Demo_Flag = 0;
-    if (g_DEMO_KeybTest == 2)
-    {
-        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        p_stObj = hSO->hLinkedObject.p_stCharacter;
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE))
-        {
-            p_stObj->h_StandardGame->ucMiscFlags |= 4;
-            PLA_fn_bDoAnimPlayerForCharacter(hSO, 0, 0);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE))
-        {
-            p_stObj->h_StandardGame->ucMiscFlags &= ~4;
-            PLA_fn_vDesInitAllChildOfCharacter(hSO, p_stObj);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE_CANAL))
-        {
-            memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
-            gp_DEMO_CurrentPosInMemory += 1;
-            hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
-            if (hChannelSO)
-                hChannelSO->ulFlags &= ~0x83;
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE_CANAL))
-        {
-            memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
-            gp_DEMO_CurrentPosInMemory += 1;
-            hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
-            if (hChannelSO)
-                hChannelSO->ulFlags |= 0x83;
-        }
-    }
-}
-
-void DEMO_fn_vReadAlwaysActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
-{
-    unsigned short wSO_Number;
-    struct MAT_tdstTransformation_ p_stPosMatrix;
-    struct MTH3D_tdstVector_ stTempVector;
-    int otObjectModelType;
-    unsigned short Demo_Flag;
-    short wAlwaysNumber;
-
-    wSO_Number = 0;
-    Demo_Flag = 0;
-    MAT_fn_vSetIdentity(&p_stPosMatrix);
-    printf("DEMO_fn_vReadAlwaysActivationDesactivation(0x%08x)\n", hSO);
-    if (g_DEMO_KeybTest == 2)
-    {
-        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&wAlwaysNumber, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE))
-        {
-            memcpy(&otObjectModelType, gp_DEMO_CurrentPosInMemory, 4);
-            gp_DEMO_CurrentPosInMemory += 4;
-            memcpy(&stTempVector, gp_DEMO_CurrentPosInMemory, 12);
-            gp_DEMO_CurrentPosInMemory += 12;
-            printf("activate\n");
-            MAT_M_vSetTranslation(&p_stPosMatrix, &stTempVector);
-            fn_p_stDemoAllocateAlways(otObjectModelType, gp_stDynamicWorld, MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), 0, &p_stPosMatrix, wAlwaysNumber);
-            hSO->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= 2;
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE))
-        {
-            printf("desactivate\n");
-            fn_vKillEngineObjectOrAlwaysByPointer(hSO->hLinkedObject.p_stCharacter);
-        }
-    }
-}
-
-void FUN_0044de70(struct MTH4D_tdstMatrix_ *p_stMatrix)
-{
-    MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, 1.0f / MTH_M_xSqrt(MTH4D_fn_xSqrVector(&p_stMatrix->stCol_0)), &p_stMatrix->stCol_0);
-    MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, 1.0f / MTH_M_xSqrt(MTH4D_fn_xSqrVector(&p_stMatrix->stCol_1)), &p_stMatrix->stCol_1);
-    MTH4D_vCrossProductVector(&p_stMatrix->stCol_2, &p_stMatrix->stCol_0, &p_stMatrix->stCol_1);
-    MTH4D_vCrossProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2, &p_stMatrix->stCol_0);
-}
-
-void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
-{
-    unsigned short wSO_Number;
-    unsigned short Demo_Flag;
-    unsigned char ucSO_Number;
-    unsigned short uwDelta;
-    short wStateNumber;
-    unsigned short uwForcedFrame;
-    signed char a3_cCoef[3];
-    struct MTH3D_tdstVector_ stTranslation;
-    struct tdstDemoCompressedTransform_ stCompressedTransform;
-    struct tdstDemoSOList_ *p_stListElement;
-    struct tdst3dData_ *h3dData;
-    struct MAT_tdstTransformation_ *hMatrix;
-    struct tdstState_ *p_stTmpState;
-    unsigned char bNoDisplay;
-    unsigned char bIsCamera;
-    int lOldConstantSpeed;
-    long i;
-
-    h3dData = hSO->hLinkedObject.p_stCharacter->h_3dData;
-    if (g_DEMO_KeybTest == 2 && g_iNbFramesToWaitBeforePlaying == 0)
-    {
-        p_stListElement = DEMO_p_stFindSO(hSO);
-        hMatrix = hSO->hLocalMatrix;
-        bIsCamera = CAM_fn_bSuperObjectIsACamera(hSO);
-        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_COMPRESS_ACTOR_NUMBER))
-        {
-            memcpy(&ucSO_Number, gp_DEMO_CurrentPosInMemory, 1);
-            gp_DEMO_CurrentPosInMemory += 1;
-            wSO_Number = ucSO_Number;
-        }
-        else
-        {
-            memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
-            gp_DEMO_CurrentPosInMemory += 2;
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME))
-        {
-            char szOutputMsg[8];
-
-            memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
-            gp_DEMO_CurrentPosInMemory += 2;
-            g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
-            gl_DEMO_CurrentFrame++;
-            sprintf(szOutputMsg, "CF:%4d\n", gl_DEMO_CurrentFrame);
-            OutputDebugStringA(szOutputMsg);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_COMPLETE))
-        {
-            memcpy(&p_stListElement->_stTrs, gp_DEMO_CurrentPosInMemory, 12);
-            gp_DEMO_CurrentPosInMemory += 12;
-            POS_fn_vSetTranslationVector(hMatrix, &p_stListElement->_stTrs);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_DELTA))
-        {
-            memcpy(a3_cCoef, gp_DEMO_CurrentPosInMemory, 3);
-            gp_DEMO_CurrentPosInMemory += 3;
-            fn_vDecompressVector(&p_stListElement->_stTrs, a3_cCoef, &p_stListElement->_stTrs);
-            POS_fn_vSetTranslationVector(hMatrix, &p_stListElement->_stTrs);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_4DXFORM_COMPLETE))
-        {
-            memcpy(&stTranslation, gp_DEMO_CurrentPosInMemory, 12);
-            gp_DEMO_CurrentPosInMemory += 12;
-            fn_vDemoReadCompressedTransform(&stCompressedTransform);
-            memcpy(&p_stListElement->stCompressedTransform, &stCompressedTransform, 42);
-            fn_vDecompressTransform(hMatrix, &stCompressedTransform);
-            POS_fn_vSetTranslationVector(hMatrix, &stTranslation);
-            MTH3D_M_vCopyVector(&p_stListElement->_stTrs, &stTranslation);
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_4DXFORM_DELTA))
-        {
-            fn_vDemoReadCompressedTransform(&stCompressedTransform);
-            memcpy(&p_stListElement->stCompressedTransform, &stCompressedTransform, 42);
-            fn_vDecompressTransform(hMatrix, &stCompressedTransform);
-            MAT_fn_vTranslate(hMatrix, &p_stListElement->_stTrs);
-            p_stListElement->_stTrs.xX = hMatrix->stTransformMatrix.stCol_3.xX;
-            p_stListElement->_stTrs.xY = hMatrix->stTransformMatrix.stCol_3.xY;
-            p_stListElement->_stTrs.xZ = hMatrix->stTransformMatrix.stCol_3.xZ;
-        }
-        if (bIsCamera)
-            FUN_0044de70(&hMatrix->stTransformMatrix);
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_STATE_CHANGE))
-        {
-            memcpy(&wStateNumber, gp_DEMO_CurrentPosInMemory, 2);
-            gp_DEMO_CurrentPosInMemory += 2;
-            p_stListElement->wStateNumber = wStateNumber;
-        }
-        else
-            wStateNumber = p_stListElement->wStateNumber;
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_FRAME_CHANGE))
-        {
-            char szOutputMsg[8];
-
-            memcpy(&uwForcedFrame, gp_DEMO_CurrentPosInMemory, 2);
-            gp_DEMO_CurrentPosInMemory += 2;
-            sprintf(szOutputMsg, "%4d\n", uwForcedFrame);
-            OutputDebugStringA(szOutputMsg);
-            p_stListElement->uwCurrentFrame = uwForcedFrame;
-        }
-        else
-            uwForcedFrame = p_stListElement->uwCurrentFrame;
-        *hSO->hGlobalMatrix = *hSO->hLocalMatrix;
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_FRAME_CHANGE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_STATE_CHANGE))
-        {
-            bNoDisplay = FALSE;
-            if (wStateNumber == 0x7FFF)
-                p_stTmpState = h3dData->h_CurrentState;
-            else if (wStateNumber >= 0)
-            {
-                LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForStateArray, p_stTmpState, wStateNumber, i);
-            }
-            else
-            {
-                wStateNumber = -1 - wStateNumber;
-                printf("switch to interm state # %d\n", wStateNumber);
-                p_stTmpState = (struct tdstState_ *)FUN_0044c760(wStateNumber);
-                if (p_stTmpState == NULL)
-                {
-                    printf("interm state is null : ignore it !\n");
-                    p_stTmpState = h3dData->h_CurrentState;
-                }
-            }
-            if (p_stTmpState != h3dData->h_CurrentState || uwForcedFrame == 0)
-            {
-                PLA_fn_bSetNewState(hSO, p_stTmpState, TRUE, FALSE, TRUE, FALSE, 0.0f, FALSE);
-                if (hSO->hLinkedObject.p_stCharacter->h_Micro == NULL)
-                    PLA_fn_vSetCurrFrame(hSO, uwForcedFrame);
-            }
-            else
-            {
-                lOldConstantSpeed = g_bAnimConstantSpeed;
-                if (h3dData->h_CurrentState->p_stAnim)
-                {
-                    if (uwForcedFrame > *(unsigned short *)h3dData->h_CurrentState->p_stAnim)
-                    {
-                        uwForcedFrame = 1;
-                        printf("forcing to %d\n", uwForcedFrame);
-                        bNoDisplay = TRUE;
-                    }
-                }
-                h3dData->xCurrentFrame = (float)(unsigned short)(uwForcedFrame - 1);
-                g_bAnimConstantSpeed = 1;
-                PLA_fn_bDoAnimPlayerForCharacter(hSO, bNoDisplay, FALSE);
-                g_bAnimConstantSpeed = lOldConstantSpeed;
-            }
-        }
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSPARENCY_CHANGE))
-        {
-            memcpy(&p_stListElement->ucTransparence, gp_DEMO_CurrentPosInMemory, 1);
-            gp_DEMO_CurrentPosInMemory += 1;
-            hSO->fTransparenceLevel = p_stListElement->ucTransparence;
-            if (p_stListElement->ucTransparence == 0xFF)
-                hSO->lDrawModeMask |= 8;
-            else
-            {
-                hSO->lDrawModeMask &= ~8;
-                PLA_fn_vUpdateTransparencyForModules(hSO);
-            }
-        }
-    }
-}
-
-struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject)
-{
-    struct tdstDemoSOList_ *p_stListElement;
-
-    for (p_stListElement = g_hDemoSOList->hFirstElementSLk; p_stListElement != NULL; p_stListElement = p_stListElement->hNextBrotherSLk)
-        if (p_stListElement->hCharacterSupObject == _hSuperObject)
-            return p_stListElement;
-    return NULL;
-}
-
-unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
-{
-    unsigned long ulDEMO_ElapsedEngineTimerCount;
-    int iEndOfUpdate;
-    int iNewFrameInRecord;
-    int iLate;
-    unsigned short Demo_Flag;
-    unsigned short wSO_Number;
-    unsigned char ucSO_Number;
-    unsigned char ucChannelNumber;
-    int bSuperimposedSO;
-    int i;
-    int ii;
-    unsigned char *p_cCurrentDemoPosition;
-    struct tdstDemoSOList_ *p_stListElement;
-    struct tdstEngineObject_ *p_stObj;
-    struct tdstDemoCompressedTransform_ stCompressedTransform;
-    struct MTH3D_tdstVector_ stTranslationVector;
-    struct HIE_tdstSuperObject_ *hChild;
-    struct MAT_tdstTransformation_ *hMatrix;
-
-    if (g_iNbFramesToWaitBeforePlaying)
-    {
-        if (--g_iNbFramesToWaitBeforePlaying == 0)
-            DEMO_fn_vPrepareForReadNow();
-        return 1;
-    }
-
-    if (gl_DEMO_CurrentFrame >= gl_DEMO_NumberOfFrames || (g_bTestInputDuringDemo && gl_DEMO_CurrentFrame > 60))
-    {
-        FUN_0044e8c0();
-        if (g_szMapNameToLoadWhenDemoFinished[0])
-        {
-            GAM_fn_vAskToChangeLevel(g_szMapNameToLoadWhenDemoFinished, 0);
-            g_szMapNameToLoadWhenDemoFinished[0] = 0;
-        }
-        return 0;
-    }
-
-    ulDEMO_ElapsedEngineTimerCount = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - g_ulDEMO_StartDEMO_EngineTimerCount;
-    if (!gl_DEMO_ConstantSpeed && g_ulDEMO_ElapsedDemoTimerCount > ulDEMO_ElapsedEngineTimerCount)
-        TMR_fn_wWait(g_ulDEMO_ElapsedDemoTimerCount - ulDEMO_ElapsedEngineTimerCount);
-    do
-    {
-        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
-        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_EXTENDED))
-        {
-            DEMO_fn_vReadAndTreatAllExtendedFlag(Demo_Flag);
-        }
-        else
-        {
-            if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_COMPRESS_ACTOR_NUMBER))
-            {
-                memcpy(&ucSO_Number, gp_DEMO_CurrentPosInMemory + 2, 1);
-                wSO_Number = ucSO_Number;
-            }
-            else
-                memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory + 2, 2);
-            if (wSO_Number < 0x4000)
-                bSuperimposedSO = 0;
-            else
-            {
-                bSuperimposedSO = 1;
-                wSO_Number -= 0x4000;
-            }
-            LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
-            if (bSuperimposedSO)
-                HIE_fn_SO_vSetSuperimposedFlag(p_stListElement->hCharacterSupObject);
-            if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE_CANAL) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE_CANAL))
-            {
-                if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_IS_AN_ALWAYS))
-                    DEMO_fn_vReadAlwaysActivationDesactivation(p_stListElement->hCharacterSupObject);
-                else
-                    DEMO_fn_vReadAndChangeActivationDesactivation(p_stListElement->hCharacterSupObject);
-            }
-            else if (p_stListElement->hCharacterSupObject->ulTypeOfLinkedObject == 2)
-            {
-                p_stObj = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter;
-                p_stObj->h_StandardGame->ucMiscFlags |= 4;
-                p_stObj->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
-                fn_vTreatCharactersInSector(p_stListElement->hCharacterSupObject);
-            }
-        }
-        if (gl_DEMO_CurrentFrame >= gl_DEMO_NumberOfFrames)
-            break;
-        iNewFrameInRecord = !DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_EXTENDED) && DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME);
-        iLate = !gl_DEMO_ConstantSpeed && g_ulDEMO_ElapsedDemoTimerCount < ulDEMO_ElapsedEngineTimerCount;
-        iEndOfUpdate = iNewFrameInRecord && !iLate;
-        if (iNewFrameInRecord && !iEndOfUpdate)
-        {
-            AGO_vClearUnwanted110AGOsForDemos();
-            SND_fn_vSynchroSound();
-            g_iNbMoveModule = 0;
-        }
-    } while (!iEndOfUpdate);
-
-    memset(&stTranslationVector, 0, 12);
-    p_cCurrentDemoPosition = gp_DEMO_CurrentPosInMemory;
-    for (ii = 0; ii < g_iNbMoveModule; ii++)
-    {
-        gp_DEMO_CurrentPosInMemory = g_aRemindedMoveModule[ii];
-        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        Demo_Flag &= 0x7FFF;
-        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
-        gp_DEMO_CurrentPosInMemory += 2;
-        memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
-        gp_DEMO_CurrentPosInMemory += 1;
-        if (Demo_Flag == 8)
-        {
-            memcpy(&stTranslationVector, gp_DEMO_CurrentPosInMemory, 12);
-            gp_DEMO_CurrentPosInMemory += 12;
-        }
-        else if (Demo_Flag == 0x1A)
-            fn_vDemoReadCompressedTransform(&stCompressedTransform);
-        LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
-        hChild = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
-        if (hChild)
-        {
-            hMatrix = hChild->hLocalMatrix;
-            if (Demo_Flag != 9)
-            {
-                if (Demo_Flag == 0x1A)
-                    fn_vDecompressTransform(hMatrix, &stCompressedTransform);
-                else
-                    MAT_M_vSetTranslation(hMatrix, &stTranslationVector);
-            }
-            HIE_fn_vInvalidateOneGlobalMatrix(hChild);
-            for (hChild = p_stListElement->hCharacterSupObject->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
-                HIE_fn_vInvalidateHierarchy(hChild);
-            HIE_fn_vRefreshHierarchy(p_stListElement->hCharacterSupObject);
-        }
-    }
-    gp_DEMO_CurrentPosInMemory = p_cCurrentDemoPosition;
-    g_iNbMoveModule = 0;
-    OutputDebugStringA("------------\n");
-    return 1;
-}
-
-void FUN_0044e8c0(void)
-{
-    g_DEMO_KeybTest = 0;
-    OutputDebugStringA("DEMO STOP    NORMAL PLAY\n");
-    if (g_DEMO_AutoPlay == 1)
-        FUN_0044c6c0();
-    fn_vReinitTheMap();
-}
-
-void DEMO_fn_vDesInitGame(void)
-{
-    g_hDemoSOList = NULL;
-}
-
-#include "GLI.h"
-#include "TXT.h"
-
-struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex);
-void GLI_fn_SinusEffect_vSetFreq( long _lXFreq, long _lYFreq, long _lZFreq );
-void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
 
 void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
 {
@@ -1515,4 +1207,460 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         printf("unknown extended demo flag:0x%04x\n", Demo_Flag);
         break;
     }
+}
+
+void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
+{
+    unsigned short wSO_Number;
+    unsigned short Demo_Flag;
+    struct tdstEngineObject_* p_stObj;
+    unsigned char ucChannelNumber;
+    struct HIE_tdstSuperObject_* hChannelSO;
+
+    wSO_Number = 0;
+    Demo_Flag = 0;
+    if (g_DEMO_KeybTest == 2)
+    {
+        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        p_stObj = hSO->hLinkedObject.p_stCharacter;
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE))
+        {
+            p_stObj->h_StandardGame->ucMiscFlags |= 4;
+            PLA_fn_bDoAnimPlayerForCharacter(hSO, 0, 0);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE))
+        {
+            p_stObj->h_StandardGame->ucMiscFlags &= ~4;
+            PLA_fn_vDesInitAllChildOfCharacter(hSO, p_stObj);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE_CANAL))
+        {
+            memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
+            gp_DEMO_CurrentPosInMemory += 1;
+            hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
+            if (hChannelSO)
+                hChannelSO->ulFlags &= ~0x83;
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE_CANAL))
+        {
+            memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
+            gp_DEMO_CurrentPosInMemory += 1;
+            hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
+            if (hChannelSO)
+                hChannelSO->ulFlags |= 0x83;
+        }
+    }
+}
+
+void DEMO_fn_vReadAlwaysActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
+{
+    unsigned short wSO_Number;
+    struct MAT_tdstTransformation_ p_stPosMatrix;
+    struct MTH3D_tdstVector_ stTempVector;
+    int otObjectModelType;
+    unsigned short Demo_Flag;
+    short wAlwaysNumber;
+
+    wSO_Number = 0;
+    Demo_Flag = 0;
+    MAT_fn_vSetIdentity(&p_stPosMatrix);
+    printf("DEMO_fn_vReadAlwaysActivationDesactivation(0x%08x)\n", hSO);
+    if (g_DEMO_KeybTest == 2)
+    {
+        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(&wAlwaysNumber, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE))
+        {
+            memcpy(&otObjectModelType, gp_DEMO_CurrentPosInMemory, 4);
+            gp_DEMO_CurrentPosInMemory += 4;
+            memcpy(&stTempVector, gp_DEMO_CurrentPosInMemory, 12);
+            gp_DEMO_CurrentPosInMemory += 12;
+            printf("activate\n");
+            MAT_M_vSetTranslation(&p_stPosMatrix, &stTempVector);
+            fn_p_stDemoAllocateAlways(otObjectModelType, gp_stDynamicWorld, MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), 0, &p_stPosMatrix, wAlwaysNumber);
+            hSO->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= 2;
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE))
+        {
+            printf("desactivate\n");
+            fn_vKillEngineObjectOrAlwaysByPointer(hSO->hLinkedObject.p_stCharacter);
+        }
+    }
+}
+
+__inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
+{
+    float xX, xY, xZ;
+    float xResult;
+
+    xX = _p_stVector->xX;
+    xY = _p_stVector->xY;
+    xZ = _p_stVector->xZ;
+    xResult = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)), MTH_M_xSqr(xZ));
+    return xResult;
+}
+
+__inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
+{
+    _p_stDest->xX = MTH_M_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
+    _p_stDest->xY = MTH_M_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
+    _p_stDest->xZ = MTH_M_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
+    _p_stDest->xW = 1.0f;
+}
+
+void FUN_0044de70(struct MTH4D_tdstMatrix_ *p_stMatrix)
+{
+    MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, 1.0f / MTH_M_xSqrt(MTH4D_fn_xSqrVector(&p_stMatrix->stCol_0)), &p_stMatrix->stCol_0);
+    MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, 1.0f / MTH_M_xSqrt(MTH4D_fn_xSqrVector(&p_stMatrix->stCol_1)), &p_stMatrix->stCol_1);
+    MTH4D_vCrossProductVector(&p_stMatrix->stCol_2, &p_stMatrix->stCol_0, &p_stMatrix->stCol_1);
+    MTH4D_vCrossProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2, &p_stMatrix->stCol_0);
+}
+
+void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
+{
+    unsigned short wSO_Number;
+    unsigned short Demo_Flag;
+    unsigned char ucSO_Number;
+    unsigned short uwDelta;
+    short wStateNumber;
+    unsigned short uwForcedFrame;
+    signed char a3_cCoef[3];
+    struct MTH3D_tdstVector_ stTranslation;
+    struct tdstDemoCompressedTransform_ stCompressedTransform;
+    struct tdstDemoSOList_ *p_stListElement;
+    struct tdst3dData_ *h3dData;
+    struct MAT_tdstTransformation_ *hMatrix;
+    struct tdstState_ *p_stTmpState;
+    unsigned char bNoDisplay;
+    unsigned char bIsCamera;
+    int lOldConstantSpeed;
+    long i;
+
+    h3dData = hSO->hLinkedObject.p_stCharacter->h_3dData;
+    if (g_DEMO_KeybTest == 2 && g_iNbFramesToWaitBeforePlaying == 0)
+    {
+        p_stListElement = DEMO_p_stFindSO(hSO);
+        hMatrix = hSO->hLocalMatrix;
+        bIsCamera = CAM_fn_bSuperObjectIsACamera(hSO);
+        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_COMPRESS_ACTOR_NUMBER))
+        {
+            memcpy(&ucSO_Number, gp_DEMO_CurrentPosInMemory, 1);
+            gp_DEMO_CurrentPosInMemory += 1;
+            wSO_Number = ucSO_Number;
+        }
+        else
+        {
+            memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+            gp_DEMO_CurrentPosInMemory += 2;
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME))
+        {
+            char szOutputMsg[8];
+
+            memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
+            gp_DEMO_CurrentPosInMemory += 2;
+            g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
+            gl_DEMO_CurrentFrame++;
+            sprintf(szOutputMsg, "CF:%4d\n", gl_DEMO_CurrentFrame);
+            OutputDebugStringA(szOutputMsg);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_COMPLETE))
+        {
+            memcpy(&p_stListElement->_stTrs, gp_DEMO_CurrentPosInMemory, 12);
+            gp_DEMO_CurrentPosInMemory += 12;
+            POS_fn_vSetTranslationVector(hMatrix, &p_stListElement->_stTrs);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_DELTA))
+        {
+            memcpy(a3_cCoef, gp_DEMO_CurrentPosInMemory, 3);
+            gp_DEMO_CurrentPosInMemory += 3;
+            fn_vDecompressVector(&p_stListElement->_stTrs, a3_cCoef, &p_stListElement->_stTrs);
+            POS_fn_vSetTranslationVector(hMatrix, &p_stListElement->_stTrs);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_4DXFORM_COMPLETE))
+        {
+            memcpy(&stTranslation, gp_DEMO_CurrentPosInMemory, 12);
+            gp_DEMO_CurrentPosInMemory += 12;
+            fn_vDemoReadCompressedTransform(&stCompressedTransform);
+            memcpy(&p_stListElement->stCompressedTransform, &stCompressedTransform, 42);
+            fn_vDecompressTransform(hMatrix, &stCompressedTransform);
+            POS_fn_vSetTranslationVector(hMatrix, &stTranslation);
+            MTH3D_M_vCopyVector(&p_stListElement->_stTrs, &stTranslation);
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_4DXFORM_DELTA))
+        {
+            fn_vDemoReadCompressedTransform(&stCompressedTransform);
+            memcpy(&p_stListElement->stCompressedTransform, &stCompressedTransform, 42);
+            fn_vDecompressTransform(hMatrix, &stCompressedTransform);
+            MAT_fn_vTranslate(hMatrix, &p_stListElement->_stTrs);
+            p_stListElement->_stTrs.xX = hMatrix->stTransformMatrix.stCol_3.xX;
+            p_stListElement->_stTrs.xY = hMatrix->stTransformMatrix.stCol_3.xY;
+            p_stListElement->_stTrs.xZ = hMatrix->stTransformMatrix.stCol_3.xZ;
+        }
+        if (bIsCamera)
+            FUN_0044de70(&hMatrix->stTransformMatrix);
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_STATE_CHANGE))
+        {
+            memcpy(&wStateNumber, gp_DEMO_CurrentPosInMemory, 2);
+            gp_DEMO_CurrentPosInMemory += 2;
+            p_stListElement->wStateNumber = wStateNumber;
+        }
+        else
+            wStateNumber = p_stListElement->wStateNumber;
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_FRAME_CHANGE))
+        {
+            char szOutputMsg[8];
+
+            memcpy(&uwForcedFrame, gp_DEMO_CurrentPosInMemory, 2);
+            gp_DEMO_CurrentPosInMemory += 2;
+            sprintf(szOutputMsg, "%4d\n", uwForcedFrame);
+            OutputDebugStringA(szOutputMsg);
+            p_stListElement->uwCurrentFrame = uwForcedFrame;
+        }
+        else
+            uwForcedFrame = p_stListElement->uwCurrentFrame;
+        *hSO->hGlobalMatrix = *hSO->hLocalMatrix;
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_FRAME_CHANGE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_STATE_CHANGE))
+        {
+            bNoDisplay = FALSE;
+            if (wStateNumber == 0x7FFF)
+                p_stTmpState = h3dData->h_CurrentState;
+            else if (wStateNumber >= 0)
+            {
+                LST2_M_StaticGetElementNumber(&h3dData->h_Family->hForStateArray, p_stTmpState, wStateNumber, i);
+            }
+            else
+            {
+                wStateNumber = -1 - wStateNumber;
+                printf("switch to interm state # %d\n", wStateNumber);
+                p_stTmpState = (struct tdstState_ *)FUN_0044c760(wStateNumber);
+                if (p_stTmpState == NULL)
+                {
+                    printf("interm state is null : ignore it !\n");
+                    p_stTmpState = h3dData->h_CurrentState;
+                }
+            }
+            if (p_stTmpState != h3dData->h_CurrentState || uwForcedFrame == 0)
+            {
+                PLA_fn_bSetNewState(hSO, p_stTmpState, TRUE, FALSE, TRUE, FALSE, 0.0f, FALSE);
+                if (hSO->hLinkedObject.p_stCharacter->h_Micro == NULL)
+                    PLA_fn_vSetCurrFrame(hSO, uwForcedFrame);
+            }
+            else
+            {
+                lOldConstantSpeed = g_bAnimConstantSpeed;
+                if (h3dData->h_CurrentState->p_stAnim)
+                {
+                    if (uwForcedFrame > *(unsigned short *)h3dData->h_CurrentState->p_stAnim)
+                    {
+                        uwForcedFrame = 1;
+                        printf("forcing to %d\n", uwForcedFrame);
+                        bNoDisplay = TRUE;
+                    }
+                }
+                h3dData->xCurrentFrame = (float)(unsigned short)(uwForcedFrame - 1);
+                g_bAnimConstantSpeed = 1;
+                PLA_fn_bDoAnimPlayerForCharacter(hSO, bNoDisplay, FALSE);
+                g_bAnimConstantSpeed = lOldConstantSpeed;
+            }
+        }
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSPARENCY_CHANGE))
+        {
+            memcpy(&p_stListElement->ucTransparence, gp_DEMO_CurrentPosInMemory, 1);
+            gp_DEMO_CurrentPosInMemory += 1;
+            hSO->fTransparenceLevel = p_stListElement->ucTransparence;
+            if (p_stListElement->ucTransparence == 0xFF)
+                hSO->lDrawModeMask |= 8;
+            else
+            {
+                hSO->lDrawModeMask &= ~8;
+                PLA_fn_vUpdateTransparencyForModules(hSO);
+            }
+        }
+    }
+}
+
+struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject)
+{
+    struct tdstDemoSOList_ *p_stListElement;
+
+    for (p_stListElement = g_hDemoSOList->hFirstElementSLk; p_stListElement != NULL; p_stListElement = p_stListElement->hNextBrotherSLk)
+        if (p_stListElement->hCharacterSupObject == _hSuperObject)
+            return p_stListElement;
+    return NULL;
+}
+
+unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
+{
+    unsigned long ulDEMO_ElapsedEngineTimerCount;
+    int iEndOfUpdate;
+    int iNewFrameInRecord;
+    int iLate;
+    unsigned short Demo_Flag;
+    unsigned short wSO_Number;
+    unsigned char ucSO_Number;
+    unsigned char ucChannelNumber;
+    int bSuperimposedSO;
+    int i;
+    int ii;
+    unsigned char *p_cCurrentDemoPosition;
+    struct tdstDemoSOList_ *p_stListElement;
+    struct tdstEngineObject_ *p_stObj;
+    struct tdstDemoCompressedTransform_ stCompressedTransform;
+    struct MTH3D_tdstVector_ stTranslationVector;
+    struct HIE_tdstSuperObject_ *hChild;
+    struct MAT_tdstTransformation_ *hMatrix;
+
+    if (g_iNbFramesToWaitBeforePlaying)
+    {
+        if (--g_iNbFramesToWaitBeforePlaying == 0)
+            DEMO_fn_vPrepareForReadNow();
+        return 1;
+    }
+
+    if (gl_DEMO_CurrentFrame >= gl_DEMO_NumberOfFrames || (g_bTestInputDuringDemo && gl_DEMO_CurrentFrame > 60))
+    {
+        FUN_0044e8c0();
+        if (g_szMapNameToLoadWhenDemoFinished[0])
+        {
+            GAM_fn_vAskToChangeLevel(g_szMapNameToLoadWhenDemoFinished, 0);
+            g_szMapNameToLoadWhenDemoFinished[0] = 0;
+        }
+        return 0;
+    }
+
+    ulDEMO_ElapsedEngineTimerCount = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - g_ulDEMO_StartDEMO_EngineTimerCount;
+    if (!gl_DEMO_ConstantSpeed && g_ulDEMO_ElapsedDemoTimerCount > ulDEMO_ElapsedEngineTimerCount)
+        TMR_fn_wWait(g_ulDEMO_ElapsedDemoTimerCount - ulDEMO_ElapsedEngineTimerCount);
+    do
+    {
+        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_EXTENDED))
+        {
+            DEMO_fn_vReadAndTreatAllExtendedFlag(Demo_Flag);
+        }
+        else
+        {
+            if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_COMPRESS_ACTOR_NUMBER))
+            {
+                memcpy(&ucSO_Number, gp_DEMO_CurrentPosInMemory + 2, 1);
+                wSO_Number = ucSO_Number;
+            }
+            else
+                memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory + 2, 2);
+            if (wSO_Number < 0x4000)
+                bSuperimposedSO = 0;
+            else
+            {
+                bSuperimposedSO = 1;
+                wSO_Number -= 0x4000;
+            }
+            LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
+            if (bSuperimposedSO)
+                HIE_fn_SO_vSetSuperimposedFlag(p_stListElement->hCharacterSupObject);
+            if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE_CANAL) || DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE_CANAL))
+            {
+                if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_IS_AN_ALWAYS))
+                    DEMO_fn_vReadAlwaysActivationDesactivation(p_stListElement->hCharacterSupObject);
+                else
+                    DEMO_fn_vReadAndChangeActivationDesactivation(p_stListElement->hCharacterSupObject);
+            }
+            else if (p_stListElement->hCharacterSupObject->ulTypeOfLinkedObject == 2)
+            {
+                p_stObj = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter;
+                p_stObj->h_StandardGame->ucMiscFlags |= 4;
+                p_stObj->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
+                fn_vTreatCharactersInSector(p_stListElement->hCharacterSupObject);
+            }
+        }
+        if (gl_DEMO_CurrentFrame >= gl_DEMO_NumberOfFrames)
+            break;
+        iNewFrameInRecord = !DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_EXTENDED) && DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME);
+        iLate = !gl_DEMO_ConstantSpeed && g_ulDEMO_ElapsedDemoTimerCount < ulDEMO_ElapsedEngineTimerCount;
+        iEndOfUpdate = iNewFrameInRecord && !iLate;
+        if (iNewFrameInRecord && !iEndOfUpdate)
+        {
+            AGO_vClearUnwanted110AGOsForDemos();
+            SND_fn_vSynchroSound();
+            g_iNbMoveModule = 0;
+        }
+    } while (!iEndOfUpdate);
+
+    memset(&stTranslationVector, 0, 12);
+    p_cCurrentDemoPosition = gp_DEMO_CurrentPosInMemory;
+    for (ii = 0; ii < g_iNbMoveModule; ii++)
+    {
+        gp_DEMO_CurrentPosInMemory = g_aRemindedMoveModule[ii];
+        memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        Demo_Flag &= 0x7FFF;
+        memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);
+        gp_DEMO_CurrentPosInMemory += 1;
+        if (Demo_Flag == 8)
+        {
+            memcpy(&stTranslationVector, gp_DEMO_CurrentPosInMemory, 12);
+            gp_DEMO_CurrentPosInMemory += 12;
+        }
+        else if (Demo_Flag == 0x1A)
+            fn_vDemoReadCompressedTransform(&stCompressedTransform);
+        LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
+        hChild = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
+        if (hChild)
+        {
+            hMatrix = hChild->hLocalMatrix;
+            if (Demo_Flag != 9)
+            {
+                if (Demo_Flag == 0x1A)
+                    fn_vDecompressTransform(hMatrix, &stCompressedTransform);
+                else
+                    MAT_M_vSetTranslation(hMatrix, &stTranslationVector);
+            }
+            HIE_fn_vInvalidateOneGlobalMatrix(hChild);
+            for (hChild = p_stListElement->hCharacterSupObject->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
+                HIE_fn_vInvalidateHierarchy(hChild);
+            HIE_fn_vRefreshHierarchy(p_stListElement->hCharacterSupObject);
+        }
+    }
+    gp_DEMO_CurrentPosInMemory = p_cCurrentDemoPosition;
+    g_iNbMoveModule = 0;
+    OutputDebugStringA("------------\n");
+    return 1;
+}
+
+void FUN_0044e8c0(void)
+{
+    g_DEMO_KeybTest = 0;
+    OutputDebugStringA("DEMO STOP    NORMAL PLAY\n");
+    if (g_DEMO_AutoPlay == 1)
+        FUN_0044c6c0();
+    fn_vReinitTheMap();
+}
+
+void FUN_0044e8f0(void)
+{
+    g_hDemoSOList = NULL;
+}
+
+void DEMO_fn_vDesInitGame(void)
+{
+    FUN_0044e8f0();
+}
+
+__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
+{
+    _p_stDest->xX = _xX;
+    _p_stDest->xY = _xY;
+    _p_stDest->xZ = _xZ;
+    _p_stDest->xW = _xW;
 }

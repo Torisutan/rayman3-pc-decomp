@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "SND/sndtype.h"
 
 extern "C"
 {
@@ -69,5 +70,25 @@ unsigned int FUN_00424c20(void *pv_Data, unsigned int uiSize, unsigned int uiCou
 int FUN_00424c30(FILE *p_File)
 {
     return feof(p_File);
+}
+
+SndBool SND_CALL SND_fn_bLoadDataInMemAndSwap(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset, SndBool bSwap)
+{
+    return 0;
+}
+
+SndBool SND_CALL SND_fn_bLoadDataInMem(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset)
+{
+    return 0;
+}
+
+SndBool SND_CALL SND_fn_bLoadBinaryBank(int _iBankNum)
+{
+    return 0;
+}
+
+SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)
+{
+    return 0;
 }
 }

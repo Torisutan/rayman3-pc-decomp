@@ -120,7 +120,7 @@ usnd::CIdObjInfo::CIdObjInfo(const CIdObjInfo &ro_Info)
 }
 
 usnd::CIdObjInfo::CIdObjInfo(void)
-    : m_oId(DAT_005d07fc), m_uiOffset(0), m_bPreload(false), m_bUnknownD(false), m_uiSize(0)
+    : m_oId(CUUID::ms_NULL), m_uiOffset(0), m_bPreload(false), m_bUnknownD(false), m_uiSize(0)
 {
 }
 

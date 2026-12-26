@@ -9,6 +9,7 @@
 #include "GLI/Camera.h"
 #include "MTH.h"
 #include "GAM.h"
+#include "GEO.h"
 
 unsigned char FUN_00492730(void);
 
@@ -54,6 +55,8 @@ float                    g_BaseTimeForParticleAnimation;
 unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
+extern unsigned char     DAT_0063be84;
+extern unsigned char     DAT_007e3a8c[3];
 extern float             g_ffFrameTime;
 
 #define C_SpriteVertices 4000
@@ -451,6 +454,46 @@ void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite)
             break;
     }
     p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType;
+}
+
+static __inline void GLI_fn_vTransformVertexUnknownInlined(struct MTH3D_tdstVector_ *_p_stVertex, struct MTH4D_tdstMatrix_ *_p_stMatrix, struct MTH3D_tdstVector_ *_p_stDest)
+{
+    _p_stDest->xX = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xX, _p_stVertex->xY, _p_stMatrix->stCol_1.xX, _p_stVertex->xZ, _p_stMatrix->stCol_2.xX), _p_stMatrix->stCol_3.xX);
+    _p_stDest->xY = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xY, _p_stVertex->xY, _p_stMatrix->stCol_1.xY, _p_stVertex->xZ, _p_stMatrix->stCol_2.xY), _p_stMatrix->stCol_3.xY);
+    _p_stDest->xZ = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xZ, _p_stVertex->xY, _p_stMatrix->stCol_1.xZ, _p_stVertex->xZ, _p_stMatrix->stCol_2.xZ), _p_stMatrix->stCol_3.xZ);
+}
+
+void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix)
+{
+    struct MTH4D_tdstMatrix_ *p_stWorld = (struct MTH4D_tdstMatrix_ *)GLI_BIG_GLOBALS->a4_a4_fUnknown_5A674;
+
+    if (p_stSprite->hSprite != NULL && !(p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawDisable))
+    {
+        GLI_vEndWorldSprites();
+        FUN_0047ea10();
+        GLI_M_vTestSpriteVertices(4);
+        GLI_fn_vTransformVertexUnknownInlined(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix);
+        GLI_M_vLockSpriteVertices(4);
+        DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = -(DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX);
+        DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = -(DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY);
+        DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = 0.0f;
+        DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
+        DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
+        DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+        if (p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawMode2DScaled)
+            DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = 0xFFFFFFFF;
+        else
+            DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
+        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+        GLI_M_vResetTextureTransform();
+        GLI_M_vDrawSpriteQuad();
+    }
 }
 
 void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
@@ -1441,6 +1484,41 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     GLI_BIG_GLOBALS->lDrawModeMask = lSavedMask;
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
+}
+
+void FUN_00477190(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, float *p_xTop, float *p_xRight, float *p_xBottom, struct GLI_tdstMaterial_ *hMaterial)
+{
+    float xRatio;
+
+    xRatio = (float)p_stVpt->dwWidth / (float)p_stVpt->dwHeight * 0.75f;
+    *p_xRight = MTH_M_xMul(MTH_M_xMul(*p_xRight, 0.01f), (float)p_stVpt->dwWidth) + (float)p_stVpt->iOffsetPosX;
+    *p_xTop = MTH_M_xMul(MTH_M_xMul(*p_xTop, 0.01f), (float)p_stVpt->dwHeight) + (float)p_stVpt->iOffsetPosY;
+    *p_xLeft = MTH_M_xMul(MTH_M_xMul(*p_xLeft, 0.01f), (float)p_stVpt->dwWidth) + (float)p_stVpt->iOffsetPosX;
+    *p_xBottom = MTH_M_xMul(MTH_M_xMul(*p_xBottom, 0.01f), (float)p_stVpt->dwHeight) + (float)p_stVpt->iOffsetPosY;
+    *p_xTop *= xRatio;
+    *p_xBottom *= xRatio;
+    GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBF7;
+    FUN_00494e50();
+    GLI_BIG_GLOBALS->p_stObj = NULL;
+    FUN_0047cdc0();
+    GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
+    GLI_M_vLockScreenVertices(4);
+    if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
+    {
+        FUN_0047e9b0();
+        FUN_0047ea10();
+    }
+    if (DAT_0063be84)
+    {
+        unsigned long ulAlpha = GLI_BIG_GLOBALS->ulColorInitForSprite & 0xFF000000;
+        unsigned long ulColor = (((DAT_007e3a8c[0] << 8) | DAT_007e3a8c[1]) << 8) | DAT_007e3a8c[2] | ulAlpha;
+
+        DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = ulAlpha | 0xFFFFFF;
+        DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = ulColor;
+    }
+    else
+        DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
 }
 
 void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, struct GLI_tdstMaterial_ *hMaterial)

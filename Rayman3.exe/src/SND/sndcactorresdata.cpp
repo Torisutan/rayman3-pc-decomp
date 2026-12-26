@@ -51,6 +51,11 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
     return po_Obj;
 }
 
+void usnd::CActorResData::FUN_0041e7f0(CVarAccess *po_VarAccess)
+{
+    m_poVarAccess = po_VarAccess;
+}
+
 void usnd::CActorResData::FUN_0041e8a0(const CUUID &ro_Id)
 {
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));

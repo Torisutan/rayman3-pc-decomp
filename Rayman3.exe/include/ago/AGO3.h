@@ -9,8 +9,8 @@ struct AGO3_Part {
     C_Vector m_Position;
     GLI_tdstMaterial_* m_pMat1;
     unsigned char m_Finished;
-    virtual void DesInit(void);
-    virtual int Kill_Enabled(void);
+    virtual void DesInit(void) {}
+    virtual int Kill_Enabled(void) { return 1; }
     virtual void Process(void);
     virtual void Display(GLD_tdstViewportAttributes_* hVp);
 };
