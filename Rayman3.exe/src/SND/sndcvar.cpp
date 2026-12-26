@@ -29,7 +29,7 @@ usnd::CVar::~CVar()
         (*it)->fv_vVarDestroyed(*this);
 }
 
-void usnd::CVar::FUN_00415a20(CVarNotifTarget &ro_Target)
+void usnd::CVar::f_vRemoveNotifTarget(CVarNotifTarget &ro_Target)
 {
     m_oTargets.erase(&ro_Target);
 }

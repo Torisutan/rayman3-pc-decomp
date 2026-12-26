@@ -9,12 +9,12 @@
 namespace usnd
 {
 
-class CUnknownEdi0
+class CWaveFile
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownEdi0(void);
-    virtual ~CUnknownEdi0();
+    CWaveFile(void);
+    virtual ~CWaveFile();
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad) = 0;
     virtual bool fv_bRead(const sstring &ro_Name, bool bLoad) = 0;
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow) = 0;
@@ -29,7 +29,7 @@ struct tdstMpegInfo
     unsigned int m_uiNbSamples;
 };
 
-class CEdiWaveFile : public CUnknownEdi0
+class CEdiWaveFile : public CWaveFile
 {
 public:
 
@@ -69,8 +69,8 @@ public:
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
     virtual bool fv_bRead(const sstring &ro_Name, bool bLoad);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual bool fv_bUnknown10(CSrcFlow &ro_Flow) = 0;
-    virtual void fv_vUnknown14(void) = 0;
+    virtual bool fv_bReadData(CSrcFlow &ro_Flow) = 0;
+    virtual void fv_vUnloadWaveData(void) = 0;
     void f_vReinit(void);
     unsigned int f_uiReadPaddingBytes(CSrcFlow &ro_Flow);
     void f_vWriteMarkerInfo(CDestFlow &ro_Flow);

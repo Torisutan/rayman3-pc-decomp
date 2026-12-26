@@ -8,19 +8,19 @@
 
 using namespace usnd;
 
-usnd::CUnknownReg0::CUnknownReg0(void)
+usnd::CResInitMgr::CResInitMgr(void)
     : m_bUnknown0(false)
 {
 }
 
-CUnknownReg0 &usnd::CUnknownReg0::fs_roGetInst(void)
+CResInitMgr &usnd::CResInitMgr::fs_roGetInst(void)
 {
-    static CUnknownReg0 sro_Inst;
+    static CResInitMgr sro_Inst;
 
     return sro_Inst;
 }
 
-bool usnd::CUnknownReg0::FUN_00413af0(void)
+bool usnd::CResInitMgr::f_bInit(void)
 {
     if (m_bUnknown0)
     {

@@ -37,8 +37,8 @@ CResObj *usnd::CPCWavResData::fv_poCreateResObj(void)
     }
     else
         po_Obj = new CPCStreamWavResObj(*this);
-    if (DAT_005d214c)
-        DAT_005d214c->fv_vUnknown8(*this, po_Obj);
+    if (ms_poResObjCreationNotifTarget)
+        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
     return po_Obj;
 }
 

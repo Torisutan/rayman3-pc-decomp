@@ -22,6 +22,59 @@ CMicroManager &usnd::CMicroManager::fs_roGetInst(void)
     return o_Inst;
 }
 
+void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff)
+{
+    if (m_oMicrophones.m_oMicrophones.size() == 0)
+    {
+        ro_2D.m_fPan = 0.5f;
+        ro_2D.m_fVol = 0.0f;
+        ro_2D.m_fPitch = 1.0f;
+        ro_2D.m_fSpace = 0.5f;
+        return;
+    }
+    if (m_oMicrophones.m_oMicrophones.size() == 1)
+    {
+        f_vConvertParams3Dto2DFor1Micro(ro_2D, ro_3D, ro_Rolloff, **m_oMicrophones.m_oMicrophones.begin());
+        return;
+    }
+
+    float f_Volume = -100.0f;
+    float f_Sum = 0.0f;
+    float f_Pan = 0.0f;
+    float f_Space = 0.0f;
+    float f_Pitch = 0.0f;
+
+    for (sset<CMicrophone *>::iterator it = m_oMicrophones.m_oMicrophones.begin(); it != m_oMicrophones.m_oMicrophones.end(); it++)
+    {
+        f_vConvertParams3Dto2DFor1Micro(ro_2D, ro_3D, ro_Rolloff, **it);
+        if (f_Volume < ro_2D.m_fVol)
+            f_Volume = ro_2D.m_fVol;
+
+        float f_Weight = exp(ro_2D.m_fVol);
+
+        f_Sum += f_Weight;
+        f_Pan += f_Weight * ro_2D.m_fPan;
+        f_Space += f_Weight * ro_2D.m_fSpace;
+        f_Pitch += f_Weight * ro_2D.m_fPitch;
+    }
+    if (f_Sum != 0.0f)
+    {
+        float f_Inverse = 1.0f / f_Sum;
+
+        ro_2D.m_fPan = f_Pan * f_Inverse;
+        ro_2D.m_fSpace = f_Space * f_Inverse;
+        ro_2D.m_fPitch = f_Pitch * f_Inverse;
+    }
+    else
+    {
+        ro_2D.m_fVol = -100.0f;
+        ro_2D.m_fPan = 0.5f;
+        ro_2D.m_fPitch = 1.0f;
+        ro_2D.m_fSpace = 0.5f;
+    }
+    ro_2D.m_fVol = f_Volume;
+}
+
 unsigned int usnd::CMicroManager::fv_uiGetNbMicrophones(void)
 {
     return m_oMicrophones.m_oMicrophones.size();

@@ -8,7 +8,7 @@ usnd::CUnknownWav9::CUnknownWav9(void)
 
 usnd::CUnknownWav9::~CUnknownWav9()
 {
-    fv_vUnknown14();
+    fv_vUnloadWaveData();
 }
 
 void usnd::CUnknownWav9::fv_vWriteToFlow(CDestFlow &ro_Flow)
@@ -16,7 +16,7 @@ void usnd::CUnknownWav9::fv_vWriteToFlow(CDestFlow &ro_Flow)
     CEdiWaveFile::fv_vWriteToFlow(ro_Flow);
 }
 
-void usnd::CUnknownWav9::fv_vUnknown14(void)
+void usnd::CUnknownWav9::fv_vUnloadWaveData(void)
 {
     if (m_pvData)
     {
@@ -25,7 +25,7 @@ void usnd::CUnknownWav9::fv_vUnknown14(void)
     }
 }
 
-bool usnd::CUnknownWav9::fv_bUnknown10(CSrcFlow &ro_Flow)
+bool usnd::CUnknownWav9::fv_bReadData(CSrcFlow &ro_Flow)
 {
     bool bOk = false;
 
@@ -46,7 +46,7 @@ bool usnd::CUnknownWav9::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 
     if (bLoad)
     {
-        if (bOk && fv_bUnknown10(ro_Flow))
+        if (bOk && fv_bReadData(ro_Flow))
             return true;
         return false;
     }

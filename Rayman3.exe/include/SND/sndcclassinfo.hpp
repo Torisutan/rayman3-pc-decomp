@@ -33,13 +33,13 @@ public:
     const CClassInfo        *m_poBase;
 };
 
-class CUnknownReg0
+class CResInitMgr
 {
 public:
-    CUnknownReg0(void);
-    ~CUnknownReg0(void) {}
-    static CUnknownReg0 &fs_roGetInst(void);
-    bool FUN_00413af0(void);
+    CResInitMgr(void);
+    ~CResInitMgr(void) {}
+    static CResInitMgr &fs_roGetInst(void);
+    bool f_bInit(void);
     bool m_bUnknown0;
 };
 

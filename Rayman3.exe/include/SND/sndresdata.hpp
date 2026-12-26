@@ -77,6 +77,7 @@ public:
 
 class CResObj;
 class CResType;
+class CUnknownResTarget;
 
 class CResData : public CRefIdObj
 {
@@ -91,6 +92,7 @@ public:
     virtual void fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
+    static CUnknownResTarget *ms_poResObjCreationNotifTarget;
     unsigned int m_uiVersion;
     sstring      m_oUnknown14;
 };

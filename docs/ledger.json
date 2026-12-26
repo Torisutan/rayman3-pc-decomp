@@ -755,6 +755,30 @@
   "len": 3,
   "status": "EXACT"
  },
+ "0040c8d0": {
+  "name": "SND_fn_p_stGetMusicMarkerSlots",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0040c8e0": {
+  "name": "SND_fn_iGetNbMusicMarkerSlots",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 6,
+  "status": "EXACT"
+ },
+ "0040c8f0": {
+  "name": "SND_fn_p_stSetMusicMarkerSlots",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 10,
+  "status": "EXACT"
+ },
+ "0040c900": {
+  "name": "SND_fn_iSetNbMusicMarkerSlots",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0040c910": {
   "name": "??0CResObjParams@CExtraEventActor@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
@@ -911,6 +935,12 @@
   "len": 1,
   "status": "EXACT"
  },
+ "0040d460": {
+  "name": "SND_fn_vSetSwitchMaterial",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0040d6e0": {
   "name": "?mfn_bExecute@CExtraEventActor@@QAEEHABUCUUID@usnd@@@Z",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
@@ -918,43 +948,43 @@
   "status": "EXACT"
  },
  "0040d7e0": {
-  "name": "$E68",
+  "name": "$E69",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0040d7f0": {
-  "name": "$E71",
+  "name": "$E72",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0040d800": {
-  "name": "$E69",
+  "name": "$E70",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 31,
   "status": "EXACT"
  },
  "0040d820": {
-  "name": "$E77",
+  "name": "$E78",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0040d830": {
-  "name": "$E74",
+  "name": "$E75",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0040d840": {
-  "name": "$E76",
+  "name": "$E77",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0040d850": {
-  "name": "$E75",
+  "name": "$E76",
   "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
   "len": 31,
   "status": "EXACT"
@@ -1764,19 +1794,19 @@
   "status": "EXACT"
  },
  "00412370": {
-  "name": "$E62",
+  "name": "$E63",
   "src": "Rayman3.exe/src/SND/sndclinkactor.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00412380": {
-  "name": "$E65",
+  "name": "$E66",
   "src": "Rayman3.exe/src/SND/sndclinkactor.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00412390": {
-  "name": "$E63",
+  "name": "$E64",
   "src": "Rayman3.exe/src/SND/sndclinkactor.cpp",
   "len": 31,
   "status": "EXACT"
@@ -1818,25 +1848,25 @@
   "status": "EXACT"
  },
  "00412510": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00412520": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00412530": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00412540": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 31,
   "status": "EXACT"
@@ -1860,13 +1890,13 @@
   "status": "EXACT"
  },
  "00412870": {
-  "name": "??_GCUnknownSmp4@usnd@@UAEPAXI@Z",
+  "name": "??_GCBaseSource@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "00412890": {
-  "name": "?fv_uiSetPos@CUnknownSmp4@usnd@@UAEII@Z",
+  "name": "?fv_uiSetPos@CBaseSource@usnd@@UAEII@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 5,
   "status": "EXACT"
@@ -1878,7 +1908,7 @@
   "status": "EXACT"
  },
  "004128d0": {
-  "name": "?fv_vGetData@CUnknownSmp12@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp12@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 7,
   "status": "EXACT"
@@ -1902,13 +1932,13 @@
   "status": "EXACT"
  },
  "00412ad0": {
-  "name": "?fv_vUnknown0@CUnknownSmp11@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownSmp11@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 7,
   "status": "EXACT"
  },
  "00412ae0": {
-  "name": "?fv_vGetData@CUnknownSmp11@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp11@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 10,
   "status": "EXACT"
@@ -1980,13 +2010,13 @@
   "status": "EXACT"
  },
  "004136c0": {
-  "name": "?FUN_004136c0@CPCStreamWavResObj@usnd@@QAEPAUsUnknownWav17@2@H@Z",
+  "name": "?f_pGetNextNotif@CPCStreamWavResObj@usnd@@QAEPAUsUnknownWav17@2@H@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 26,
   "status": "EXACT"
  },
  "004136e0": {
-  "name": "?FUN_004136e0@CPCStreamWavResObj@usnd@@QAEXPAUsUnknownWav17@2@@Z",
+  "name": "?f_vInsertNotif@CPCStreamWavResObj@usnd@@QAEXPAUsUnknownWav17@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
   "len": 116,
   "status": "EXACT"
@@ -2028,19 +2058,19 @@
   "status": "EXACT"
  },
  "00413a90": {
-  "name": "??0CUnknownReg0@usnd@@QAE@XZ",
+  "name": "??0CResInitMgr@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcunknownreg0.cpp",
   "len": 6,
   "status": "EXACT"
  },
  "00413aa0": {
-  "name": "?fs_roGetInst@CUnknownReg0@usnd@@SAAAV12@XZ",
+  "name": "?fs_roGetInst@CResInitMgr@usnd@@SAAAV12@XZ",
   "src": "Rayman3.exe/src/SND/sndcunknownreg0.cpp",
   "len": 51,
   "status": "EXACT"
  },
  "00413af0": {
-  "name": "?FUN_00413af0@CUnknownReg0@usnd@@QAE_NXZ",
+  "name": "?f_bInit@CResInitMgr@usnd@@QAE_NXZ",
   "src": "Rayman3.exe/src/SND/sndcunknownreg0.cpp",
   "len": 172,
   "status": "EXACT"
@@ -2094,7 +2124,7 @@
   "status": "EXACT"
  },
  "00414070": {
-  "name": "$E20",
+  "name": "$E21",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 390,
   "status": "EXACT"
@@ -2298,7 +2328,7 @@
   "status": "EXACT"
  },
  "004151d0": {
-  "name": "$E63",
+  "name": "$E64",
   "src": "Rayman3.exe/src/SND/sndclinkmicrocont.cpp",
   "len": 10,
   "status": "EXACT"
@@ -2346,9 +2376,15 @@
   "status": "EXACT"
  },
  "00415430": {
-  "name": "$E63",
+  "name": "$E64",
   "src": "Rayman3.exe/src/SND/sndcmicromanager.cpp",
   "len": 10,
+  "status": "EXACT"
+ },
+ "00415440": {
+  "name": "?fv_vConvertParams3Dto2D@CMicroManager@usnd@@UAEXAAVC2DParams@2@ABUC3DParam@2@AAVCRolloffParam@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcmicromanager.cpp",
+  "len": 402,
   "status": "EXACT"
  },
  "004155e0": {
@@ -2400,7 +2436,7 @@
   "status": "EXACT"
  },
  "00415a20": {
-  "name": "?FUN_00415a20@CVar@usnd@@QAEXAAVCVarNotifTarget@2@@Z",
+  "name": "?f_vRemoveNotifTarget@CVar@usnd@@QAEXAAVCVarNotifTarget@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcvar.cpp",
   "len": 312,
   "status": "EXACT"
@@ -2742,7 +2778,7 @@
   "status": "EXACT"
  },
  "004174d0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcwavrestype.cpp",
   "len": 390,
   "status": "EXACT"
@@ -2760,25 +2796,25 @@
   "status": "EXACT"
  },
  "00417690": {
-  "name": "$E17",
+  "name": "$E18",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "004176a0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "004176c0": {
-  "name": "$E16",
+  "name": "$E17",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004176d0": {
-  "name": "$E14",
+  "name": "$E15",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -2856,7 +2892,7 @@
   "status": "EXACT"
  },
  "00417dd0": {
-  "name": "$E20",
+  "name": "$E21",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
   "len": 390,
   "status": "EXACT"
@@ -3300,13 +3336,13 @@
   "status": "EXACT"
  },
  "00419f00": {
-  "name": "?fv_vUnknown0@CUnknownSmp8@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownSmp8@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplering.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "00419f20": {
-  "name": "?fv_vGetData@CUnknownSmp8@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp8@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplering.cpp",
   "len": 150,
   "status": "EXACT"
@@ -3354,7 +3390,7 @@
   "status": "EXACT"
  },
  "0041a1f0": {
-  "name": "??0CUnknownSmp9@usnd@@QAE@ABUsUnknownWav0@1@IPAVCUnknownSmp4@1@@Z",
+  "name": "??0CUnknownSmp9@usnd@@QAE@ABUsUnknownWav0@1@IPAVCBaseSource@1@@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplethread.cpp",
   "len": 242,
   "status": "EXACT"
@@ -3378,7 +3414,7 @@
   "status": "EXACT"
  },
  "0041a360": {
-  "name": "?fv_vGetData@CUnknownSmp9@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp9@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplethread.cpp",
   "len": 176,
   "status": "EXACT"
@@ -3438,7 +3474,7 @@
   "status": "EXACT"
  },
  "0041a750": {
-  "name": "?fv_vGetData@CUnknownSmp7@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp7@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplereaders.cpp",
   "len": 39,
   "status": "EXACT"
@@ -3468,7 +3504,7 @@
   "status": "EXACT"
  },
  "0041a9f0": {
-  "name": "?fv_vGetData@CUnknownSmp6@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp6@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplereaders.cpp",
   "len": 215,
   "status": "EXACT"
@@ -3498,7 +3534,7 @@
   "status": "EXACT"
  },
  "0041aba0": {
-  "name": "?fv_vGetData@CUnknownSmp5@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp5@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplereaders.cpp",
   "len": 115,
   "status": "EXACT"
@@ -3612,25 +3648,25 @@
   "status": "EXACT"
  },
  "0041b0e0": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcwavefileidobj.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041b0f0": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcwavefileidobj.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041b110": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcwavefileidobj.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041b120": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcwavefileidobj.cpp",
   "len": 31,
   "status": "EXACT"
@@ -3810,31 +3846,31 @@
   "status": "EXACT"
  },
  "0041c3b0": {
-  "name": "??0CUnknownSmp10@usnd@@QAE@XZ",
+  "name": "??0CSimpleTriggerBox@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 44,
   "status": "EXACT"
  },
  "0041c3e0": {
-  "name": "??1CUnknownSmp10@usnd@@QAE@XZ",
+  "name": "??1CSimpleTriggerBox@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 14,
   "status": "EXACT"
  },
  "0041c640": {
-  "name": "?fv_vUnknown0@CUnknownSmp10@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CSimpleTriggerBox@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "0041c660": {
-  "name": "?FUN_0041c660@CUnknownSmp10@usnd@@QAEXI@Z",
+  "name": "?f_vSetCurPos@CSimpleTriggerBox@usnd@@QAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041c670": {
-  "name": "?FUN_0041c670@CUnknownSmp10@usnd@@QAEIXZ",
+  "name": "?f_uiGetCurPos@CSimpleTriggerBox@usnd@@QAEIXZ",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 4,
   "status": "EXACT"
@@ -3846,13 +3882,13 @@
   "status": "EXACT"
  },
  "0041c690": {
-  "name": "?FUN_0041c690@CUnknownSmp10@usnd@@QAEXPAVCNotifTarget@2@PAX@Z",
+  "name": "?f_vSetEndNotif@CSimpleTriggerBox@usnd@@QAEXPAVCNotifTarget@2@PAX@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "0041c6b0": {
-  "name": "?FUN_0041c6b0@CUnknownSmp10@usnd@@QAEXIPAVCNotifTarget@2@PAX@Z",
+  "name": "?f_vSetNotifPos@CSimpleTriggerBox@usnd@@QAEXIPAVCNotifTarget@2@PAX@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplemarkers.cpp",
   "len": 24,
   "status": "EXACT"
@@ -3894,19 +3930,19 @@
   "status": "EXACT"
  },
  "0041c8b0": {
-  "name": "?fv_bUnknown10@CUnknownWav1@usnd@@UAE_NPAXP6AX0@Z0@Z",
+  "name": "?fv_bSetEopCB@CBaseRenderer@usnd@@UAE_NIP6AXPAX@Z0@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 5,
   "status": "EXACT"
  },
  "0041c8c0": {
-  "name": "??_GCUnknownWav1@usnd@@UAEPAXI@Z",
+  "name": "??_GC2DRenderer@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041c8e0": {
-  "name": "?fv_vUnknown40@CUnknownWav2@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetSpace@C2DRenderer@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 3,
   "status": "EXACT"
@@ -3930,13 +3966,13 @@
   "status": "EXACT"
  },
  "0041ca00": {
-  "name": "?fv_vUnknown0@CUnknownWav15@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownWav15@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "0041ca20": {
-  "name": "?fv_pvUnknown8@CUnknownWav15@usnd@@UAEPAXXZ",
+  "name": "?fv_uiOpenChannel@CUnknownWav15@usnd@@UAEIXZ",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 381,
   "status": "EXACT"
@@ -3978,103 +4014,103 @@
   "status": "EXACT"
  },
  "0041cdf0": {
-  "name": "?fv_vUnknownC@CUnknownWav15@usnd@@UAEXPAX@Z",
+  "name": "?fv_vCloseChannel@CUnknownWav15@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 200,
   "status": "EXACT"
  },
  "0041cec0": {
-  "name": "?fv_bUnknown14@CUnknownWav15@usnd@@UAE_NPAX@Z",
+  "name": "?fv_bPlay@CUnknownWav15@usnd@@UAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 66,
   "status": "EXACT"
  },
  "0041cf10": {
-  "name": "?fv_bUnknown10@CUnknownWav15@usnd@@UAE_NPAXP6AX0@Z0@Z",
+  "name": "?fv_bSetEopCB@CUnknownWav15@usnd@@UAE_NIP6AXPAX@Z0@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 146,
   "status": "EXACT"
  },
  "0041cfb0": {
-  "name": "?fv_vUnknown18@CUnknownWav15@usnd@@UAEXPAX@Z",
+  "name": "?fv_vStop@CUnknownWav15@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 128,
   "status": "EXACT"
  },
  "0041d030": {
-  "name": "?fv_vUnknown1C@CUnknownWav15@usnd@@UAEXPAX@Z",
+  "name": "?fv_vPause@CUnknownWav15@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041d040": {
-  "name": "?fv_vUnknown20@CUnknownWav15@usnd@@UAEXPAX@Z",
+  "name": "?fv_vResume@CUnknownWav15@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041d050": {
-  "name": "?fv_bUnknown24@CUnknownWav15@usnd@@UAE_NPAX@Z",
+  "name": "?fv_bIsPlaying@CUnknownWav15@usnd@@UAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 44,
   "status": "EXACT"
  },
  "0041d080": {
-  "name": "?fv_vUnknown28@CUnknownWav15@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetVol@CUnknownWav15@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 69,
   "status": "EXACT"
  },
  "0041d0d0": {
-  "name": "?fv_fUnknown2C@CUnknownWav15@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetVol@CUnknownWav15@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 9,
   "status": "EXACT"
  },
  "0041d0e0": {
-  "name": "?fv_vUnknown30@CUnknownWav15@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetPitch@CUnknownWav15@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 13,
   "status": "EXACT"
  },
  "0041d0f0": {
-  "name": "?fv_fUnknown34@CUnknownWav15@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetPitch@CUnknownWav15@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 9,
   "status": "EXACT"
  },
  "0041d100": {
-  "name": "?fv_vUnknown38@CUnknownWav15@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetPan@CUnknownWav15@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 13,
   "status": "EXACT"
  },
  "0041d110": {
-  "name": "?fv_fUnknown3C@CUnknownWav15@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetPan@CUnknownWav15@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
   "len": 9,
   "status": "EXACT"
  },
  "0041d150": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcpcwavresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041d160": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcpcwavresdata.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041d180": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcpcwavresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041d190": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcpcwavresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4134,25 +4170,25 @@
   "status": "EXACT"
  },
  "0041d400": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcpcwavefileidobj.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041d410": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcpcwavefileidobj.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041d430": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcpcwavefileidobj.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041d440": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcpcwavefileidobj.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4212,31 +4248,31 @@
   "status": "EXACT"
  },
  "0041d790": {
-  "name": "?FUN_0041d790@CPCWaveFileIdObj@usnd@@QAEPAVCUnknownWav2@2@XZ",
+  "name": "?FUN_0041d790@CPCWaveFileIdObj@usnd@@QAEPAVC2DRenderer@2@XZ",
   "src": "Rayman3.exe/src/SND/sndcpcwavefileidobj.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041d7b0": {
-  "name": "$E17",
+  "name": "$E18",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041d7c0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041d7e0": {
-  "name": "$E16",
+  "name": "$E17",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041d7f0": {
-  "name": "$E14",
+  "name": "$E15",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4296,19 +4332,19 @@
   "status": "EXACT"
  },
  "0041de40": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041de60": {
-  "name": "$E15",
+  "name": "$E16",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041de70": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4380,25 +4416,25 @@
   "status": "EXACT"
  },
  "0041e530": {
-  "name": "$E66",
+  "name": "$E67",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041e540": {
-  "name": "$E62",
+  "name": "$E63",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 32,
   "status": "EXACT"
  },
  "0041e560": {
-  "name": "$E65",
+  "name": "$E66",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041e570": {
-  "name": "$E63",
+  "name": "$E64",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4554,25 +4590,25 @@
   "status": "EXACT"
  },
  "0041f7b0": {
-  "name": "$E16",
+  "name": "$E17",
   "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0041f7c0": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
   "len": 35,
   "status": "EXACT"
  },
  "0041f7f0": {
-  "name": "$E15",
+  "name": "$E16",
   "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0041f800": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -4776,7 +4812,7 @@
   "status": "EXACT"
  },
  "00421890": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcstdcmdinterfaces.cpp",
   "len": 10,
   "status": "EXACT"
@@ -5172,7 +5208,7 @@
   "status": "EXACT"
  },
  "00423f90": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcactorrestype.cpp",
   "len": 390,
   "status": "EXACT"
@@ -5244,25 +5280,25 @@
   "status": "EXACT"
  },
  "004247a0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "004247b0": {
-  "name": "$E9",
+  "name": "$E10",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
   "len": 29,
   "status": "EXACT"
  },
  "004247d0": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004247e0": {
-  "name": "$E10",
+  "name": "$E11",
   "src": "Rayman3.exe/src/SND/sndcresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -5310,25 +5346,25 @@
   "status": "EXACT"
  },
  "00424970": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcrefidobj.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00424980": {
-  "name": "$E9",
+  "name": "$E10",
   "src": "Rayman3.exe/src/SND/sndcrefidobj.cpp",
   "len": 29,
   "status": "EXACT"
  },
  "004249a0": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndcrefidobj.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004249b0": {
-  "name": "$E10",
+  "name": "$E11",
   "src": "Rayman3.exe/src/SND/sndcrefidobj.cpp",
   "len": 31,
   "status": "EXACT"
@@ -5490,19 +5526,19 @@
   "status": "EXACT"
  },
  "00425c40": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcunknownwav12.cpp",
   "len": 22,
   "status": "EXACT"
  },
  "00425c60": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcunknownwav12.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00425c70": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcunknownwav12.cpp",
   "len": 129,
   "status": "EXACT"
@@ -5514,19 +5550,19 @@
   "status": "EXACT"
  },
  "00425e30": {
-  "name": "?fv_vUnknown0@CUnknownSmp13@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownSmp13@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "00425e50": {
-  "name": "?fv_vGetData@CUnknownSmp13@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp13@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 176,
   "status": "EXACT"
  },
  "00425f00": {
-  "name": "?fv_vUnknown0@CUnknownSmp14@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownSmp14@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 17,
   "status": "EXACT"
@@ -5544,7 +5580,7 @@
   "status": "EXACT"
  },
  "00425ff0": {
-  "name": "?fv_vGetData@CUnknownMpeg4@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownMpeg4@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
   "len": 8,
   "status": "EXACT"
@@ -5664,19 +5700,19 @@
   "status": "EXACT"
  },
  "00427070": {
-  "name": "$E9",
+  "name": "$E10",
   "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
   "len": 29,
   "status": "EXACT"
  },
  "00427090": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004270a0": {
-  "name": "$E10",
+  "name": "$E11",
   "src": "Rayman3.exe/src/SND/sndcidobj.cpp",
   "len": 31,
   "status": "EXACT"
@@ -5724,25 +5760,25 @@
   "status": "EXACT"
  },
  "00427190": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsound.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "004271a0": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsound.cpp",
   "len": 22,
   "status": "EXACT"
  },
  "004271c0": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsound.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004271d0": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsound.cpp",
   "len": 129,
   "status": "EXACT"
@@ -5778,43 +5814,43 @@
   "status": "EXACT"
  },
  "00427670": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcunknownwav10.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00427680": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcunknownwav10.cpp",
   "len": 22,
   "status": "EXACT"
  },
  "004276a0": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcunknownwav10.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "004276b0": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcunknownwav10.cpp",
   "len": 129,
   "status": "EXACT"
  },
  "00427750": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
   "len": 29,
   "status": "EXACT"
  },
  "00427770": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00427780": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
   "len": 31,
   "status": "EXACT"
@@ -5964,13 +6000,13 @@
   "status": "EXACT"
  },
  "00428690": {
-  "name": "?fv_vUnknown14@CUnknownWav9@usnd@@UAEXXZ",
+  "name": "?fv_vUnloadWaveData@CUnknownWav9@usnd@@UAEXXZ",
   "src": "Rayman3.exe/src/SND/sndcpcediwavefile.cpp",
   "len": 28,
   "status": "EXACT"
  },
  "004286b0": {
-  "name": "?fv_bUnknown10@CUnknownWav9@usnd@@UAE_NAAVCSrcFlow@2@@Z",
+  "name": "?fv_bReadData@CUnknownWav9@usnd@@UAE_NAAVCSrcFlow@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcpcediwavefile.cpp",
   "len": 122,
   "status": "EXACT"
@@ -5988,13 +6024,13 @@
   "status": "EXACT"
  },
  "00428afc": {
-  "name": "?FUN_00428afc@CUnknownWav4@usnd@@QAE_NPAX@Z",
+  "name": "?FUN_00428afc@CUnknownWav4@usnd@@QAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 56,
   "status": "EXACT"
  },
  "00428b34": {
-  "name": "?fv_vUnknown0@CUnknownWav4@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownWav4@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 31,
   "status": "EXACT"
@@ -6006,85 +6042,85 @@
   "status": "EXACT"
  },
  "00428c75": {
-  "name": "?fv_pvUnknown8@CUnknownWav4@usnd@@UAEPAXXZ",
+  "name": "?fv_uiOpenChannel@CUnknownWav4@usnd@@UAEIXZ",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 448,
   "status": "EXACT"
  },
  "00428e35": {
-  "name": "?fv_vUnknownC@CUnknownWav4@usnd@@UAEXPAX@Z",
+  "name": "?fv_vCloseChannel@CUnknownWav4@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 396,
   "status": "EXACT"
  },
  "00428fc1": {
-  "name": "?fv_bUnknown14@CUnknownWav4@usnd@@UAE_NPAX@Z",
+  "name": "?fv_bPlay@CUnknownWav4@usnd@@UAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 88,
   "status": "EXACT"
  },
  "00429019": {
-  "name": "?fv_bUnknown10@CUnknownWav4@usnd@@UAE_NPAXP6AX0@Z0@Z",
+  "name": "?fv_bSetEopCB@CUnknownWav4@usnd@@UAE_NIP6AXPAX@Z0@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 232,
   "status": "EXACT"
  },
  "00429101": {
-  "name": "?fv_vUnknown18@CUnknownWav4@usnd@@UAEXPAX@Z",
+  "name": "?fv_vStop@CUnknownWav4@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 330,
   "status": "EXACT"
  },
  "0042924b": {
-  "name": "?fv_vUnknown1C@CUnknownWav4@usnd@@UAEXPAX@Z",
+  "name": "?fv_vPause@CUnknownWav4@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 116,
   "status": "EXACT"
  },
  "004292bf": {
-  "name": "?fv_vUnknown20@CUnknownWav4@usnd@@UAEXPAX@Z",
+  "name": "?fv_vResume@CUnknownWav4@usnd@@UAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 116,
   "status": "EXACT"
  },
  "00429333": {
-  "name": "?fv_bUnknown24@CUnknownWav4@usnd@@UAE_NPAX@Z",
+  "name": "?fv_bIsPlaying@CUnknownWav4@usnd@@UAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 46,
   "status": "EXACT"
  },
  "00429361": {
-  "name": "?fv_vUnknown28@CUnknownWav4@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetVol@CUnknownWav4@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 88,
   "status": "EXACT"
  },
  "004293b9": {
-  "name": "?fv_fUnknown2C@CUnknownWav4@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetVol@CUnknownWav4@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 33,
   "status": "EXACT"
  },
  "004293da": {
-  "name": "?fv_vUnknown30@CUnknownWav4@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetPitch@CUnknownWav4@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 30,
   "status": "EXACT"
  },
  "004293f8": {
-  "name": "?fv_fUnknown34@CUnknownWav4@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetPitch@CUnknownWav4@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 33,
   "status": "EXACT"
  },
  "00429419": {
-  "name": "?fv_vUnknown38@CUnknownWav4@usnd@@UAEXMPAX@Z",
+  "name": "?fv_vSetPan@CUnknownWav4@usnd@@UAEXMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 30,
   "status": "EXACT"
  },
  "00429437": {
-  "name": "?fv_fUnknown3C@CUnknownWav4@usnd@@UAEMPAX@Z",
+  "name": "?fv_fGetPan@CUnknownWav4@usnd@@UAEMI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 33,
   "status": "EXACT"
@@ -6510,25 +6546,25 @@
   "status": "EXACT"
  },
  "0042b8f0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0042b900": {
-  "name": "$E9",
+  "name": "$E10",
   "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 26,
   "status": "EXACT"
  },
  "0042b920": {
-  "name": "$E12",
+  "name": "$E13",
   "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0042b930": {
-  "name": "$E10",
+  "name": "$E11",
   "src": "Rayman3.exe/src/SND/sndcrtticlass.cpp",
   "len": 31,
   "status": "EXACT"
@@ -6564,7 +6600,7 @@
   "status": "EXACT"
  },
  "0042b9a0": {
-  "name": "?fv_vGetData@CUnknownSmp14@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp14@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsampleskip.cpp",
   "len": 125,
   "status": "EXACT"
@@ -6612,7 +6648,7 @@
   "status": "EXACT"
  },
  "0042bb90": {
-  "name": "?fv_vGetData@CUnknownMpeg3@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownMpeg3@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegsamples.cpp",
   "len": 236,
   "status": "EXACT"
@@ -6636,7 +6672,7 @@
   "status": "EXACT"
  },
  "0042bdc0": {
-  "name": "?FUN_0042bdc0@CUnknownSmp3@usnd@@QAEXAAUsUnknownSmp0@2@I@Z",
+  "name": "?FUN_0042bdc0@CUnknownSmp3@usnd@@QAEXAAUCWaveBlock@2@I@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
   "len": 126,
   "status": "EXACT"
@@ -6648,13 +6684,13 @@
   "status": "EXACT"
  },
  "0042bed0": {
-  "name": "?fv_vUnknown0@CUnknownSmp3@usnd@@UAEXPAVCUnknownSmp0@2@IH@Z",
+  "name": "?fv_vConnectIn@CUnknownSmp3@usnd@@UAEXPAVCPulledBox@2@II@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
   "len": 17,
   "status": "EXACT"
  },
  "0042bef0": {
-  "name": "?fv_vGetData@CUnknownSmp3@usnd@@UAEXAAUsUnknownSmp0@2@IPAH@Z",
+  "name": "?fv_vPull@CUnknownSmp3@usnd@@UAEXAAUCWaveBlock@2@IPAH@Z",
   "src": "Rayman3.exe/src/SND/sndcsamplebuffer.cpp",
   "len": 152,
   "status": "EXACT"
@@ -6678,13 +6714,13 @@
   "status": "EXACT"
  },
  "0042d9e0": {
-  "name": "?FUN_0042d9e0@CUnknownWav6@usnd@@SAP6AXPAX@ZXZ",
+  "name": "?fs_pfnGetCallback@CConvertNotifToCB@usnd@@SAP6AXPAX@ZXZ",
   "src": "Rayman3.exe/src/SND/sndcpcwavresobj.cpp",
   "len": 6,
   "status": "EXACT"
  },
  "0042d9f0": {
-  "name": "?FUN_0042d9f0@CUnknownWav6@usnd@@SAXPAX@Z",
+  "name": "?fs_vCallback@CConvertNotifToCB@usnd@@SAXPAX@Z",
   "src": "Rayman3.exe/src/SND/sndcpcwavresobj.cpp",
   "len": 14,
   "status": "EXACT"
@@ -6774,25 +6810,25 @@
   "status": "EXACT"
  },
  "0042ea50": {
-  "name": "$E48",
+  "name": "$E49",
   "src": "Rayman3.exe/src/SND/sndcunknownwav3.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "0042ea60": {
-  "name": "$E44",
+  "name": "$E45",
   "src": "Rayman3.exe/src/SND/sndcunknownwav3.cpp",
   "len": 22,
   "status": "EXACT"
  },
  "0042ea80": {
-  "name": "$E47",
+  "name": "$E48",
   "src": "Rayman3.exe/src/SND/sndcunknownwav3.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "0042ea90": {
-  "name": "$E45",
+  "name": "$E46",
   "src": "Rayman3.exe/src/SND/sndcunknownwav3.cpp",
   "len": 129,
   "status": "EXACT"
@@ -6816,7 +6852,7 @@
   "status": "EXACT"
  },
  "0042ecd0": {
-  "name": "$E13",
+  "name": "$E14",
   "src": "Rayman3.exe/src/SND/sndunknown42EBA0.cpp",
   "len": 10,
   "status": "EXACT"
@@ -7788,7 +7824,7 @@
   "status": "EXACT"
  },
  "004331d0": {
-  "name": "?FUN_004331d0@CProgExecContext@usnd@@QAE_NAAV12@I@Z",
+  "name": "?f_bSetForFn@CProgExecContext@usnd@@QAE_NAAV12@I@Z",
   "src": "Rayman3.exe/src/SND/sndcprogexeccontext.cpp",
   "len": 188,
   "status": "EXACT"
@@ -7860,19 +7896,19 @@
   "status": "EXACT"
  },
  "00433ad0": {
-  "name": "??0CUnknownEdi0@usnd@@QAE@XZ",
+  "name": "??0CWaveFile@usnd@@QAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcunknownedi0.cpp",
   "len": 20,
   "status": "EXACT"
  },
  "00433af0": {
-  "name": "??_GCUnknownEdi0@usnd@@UAEPAXI@Z",
+  "name": "??_GCWaveFile@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcunknownedi0.cpp",
   "len": 30,
   "status": "EXACT"
  },
  "00433b10": {
-  "name": "??1CUnknownEdi0@usnd@@UAE@XZ",
+  "name": "??1CWaveFile@usnd@@UAE@XZ",
   "src": "Rayman3.exe/src/SND/sndcunknownedi0.cpp",
   "len": 7,
   "status": "EXACT"
@@ -8259,6 +8295,12 @@
   "name": "?f_bWriteAccess@CBoolPtr@usnd@@QAE_NXZ",
   "src": "Rayman3.exe/src/SND/sndcboolptr.cpp",
   "len": 516,
+  "status": "EXACT"
+ },
+ "00436aa0": {
+  "name": "?f_bWriteAccess@CEnumPtr@usnd@@QAE_NXZ",
+  "src": "Rayman3.exe/src/SND/sndcenumptr.cpp",
+  "len": 192,
   "status": "EXACT"
  },
  "00436b60": {
@@ -10299,6 +10341,12 @@
   "name": "SAV2_fn_vSetAValueAtIndex",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 696,
+  "status": "EXACT"
+ },
+ "0044a0b0": {
+  "name": "SAV2_fn_xGetAValueAtIndex",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 460,
   "status": "EXACT"
  },
  "0044a280": {
@@ -16343,6 +16391,12 @@
   "len": 88,
   "status": "EXACT"
  },
+ "0047ea10": {
+  "name": "FUN_0047ea10",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 5120,
+  "status": "EXACT"
+ },
  "0047fe10": {
   "name": "FUN_0047fe10",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
@@ -16365,6 +16419,12 @@
   "name": "FUN_004834a0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
   "len": 698,
+  "status": "EXACT"
+ },
+ "00483760": {
+  "name": "FUN_00483760",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 5948,
   "status": "EXACT"
  },
  "00484ea0": {
@@ -29688,49 +29748,49 @@
   "status": "EXACT"
  },
  "00552c80": {
-  "name": "$E68",
+  "name": "$E69",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00552c90": {
-  "name": "$E65",
+  "name": "$E66",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 23,
   "status": "EXACT"
  },
  "00552cb0": {
-  "name": "$E67",
+  "name": "$E68",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00552cc0": {
-  "name": "$E66",
+  "name": "$E67",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00552d70": {
-  "name": "$E73",
+  "name": "$E74",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 10,
   "status": "EXACT"
  },
  "00552d80": {
-  "name": "$E70",
+  "name": "$E71",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 23,
   "status": "EXACT"
  },
  "00552da0": {
-  "name": "$E72",
+  "name": "$E73",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 12,
   "status": "EXACT"
  },
  "00552db0": {
-  "name": "$E71",
+  "name": "$E72",
   "src": "Rayman3.exe/src/SND/sndldbin.cpp",
   "len": 10,
   "status": "EXACT"
@@ -31293,6 +31353,12 @@
   "name": "ISI_fn_dGetVertexRLILODLightMapU",
   "src": "Rayman3.exe/src/ISI/ISI.c",
   "len": 20,
+  "status": "EXACT"
+ },
+ "00588100": {
+  "name": "ISI_fn_xGetNbVertexRLI",
+  "src": "Rayman3.exe/src/ISI/ISI.c",
+  "len": 11,
   "status": "EXACT"
  },
  "00588110": {

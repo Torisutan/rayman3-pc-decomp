@@ -3,38 +3,38 @@
 
 using namespace usnd;
 
-usnd::CUnknownSmp10::CUnknownSmp10(void)
+usnd::CSimpleTriggerBox::CSimpleTriggerBox(void)
     : m_poEndTarget(NULL), m_poMarkerTarget(NULL), m_uiPos(0), m_uiNbGiven(0), m_uiMarkerPos(0xFFFFFFFF)
 {
 }
 
-usnd::CUnknownSmp10::~CUnknownSmp10()
+usnd::CSimpleTriggerBox::~CSimpleTriggerBox()
 {
 }
 
-void usnd::CUnknownSmp10::fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CSimpleTriggerBox::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown = uiUnknown;
 }
 
-void usnd::CUnknownSmp10::FUN_0041c660(unsigned int uiPos)
+void usnd::CSimpleTriggerBox::f_vSetCurPos(unsigned int uiPos)
 {
     m_uiPos = uiPos;
 }
 
-unsigned int usnd::CUnknownSmp10::FUN_0041c670(void)
+unsigned int usnd::CSimpleTriggerBox::f_uiGetCurPos(void)
 {
     return m_uiPos;
 }
 
-void usnd::CUnknownSmp10::FUN_0041c690(CNotifTarget *po_Target, void *pv_Param)
+void usnd::CSimpleTriggerBox::f_vSetEndNotif(CNotifTarget *po_Target, void *pv_Param)
 {
     m_poEndTarget = po_Target;
     m_pvEndParam = pv_Param;
 }
 
-void usnd::CUnknownSmp10::FUN_0041c6b0(unsigned int uiPos, CNotifTarget *po_Target, void *pv_Param)
+void usnd::CSimpleTriggerBox::f_vSetNotifPos(unsigned int uiPos, CNotifTarget *po_Target, void *pv_Param)
 {
     m_uiMarkerPos = uiPos;
     m_poMarkerTarget = po_Target;

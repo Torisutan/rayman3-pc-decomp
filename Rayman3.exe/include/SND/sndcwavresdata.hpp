@@ -23,8 +23,8 @@ public:
     virtual ~CUnknownWav9();
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
-    virtual bool fv_bUnknown10(CSrcFlow &ro_Flow);
-    virtual void fv_vUnknown14(void);
+    virtual bool fv_bReadData(CSrcFlow &ro_Flow);
+    virtual void fv_vUnloadWaveData(void);
 };
 
 class CWaveFileIdObj : public CRefIdObj
@@ -142,33 +142,33 @@ public:
     void operator delete(void *pv_Ptr) { ms_oPool.f_vFree(pv_Ptr); } \
     static CUnknownPool<Class> ms_oPool;
 
-class CUnknownWav1 : public CUnknownSmp1
+class CBaseRenderer : public CPullingBox
 {
 public:
     SND_M_UsndNewDelete
-    virtual ~CUnknownWav1() {}
-    virtual void *fv_pvUnknown8(void) = 0;
-    virtual void fv_vUnknownC(void *pv_Handle) = 0;
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User) { return false; }
-    virtual bool fv_bUnknown14(void *pv_Handle) = 0;
-    virtual void fv_vUnknown18(void *pv_Handle) = 0;
-    virtual void fv_vUnknown1C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown20(void *pv_Handle) = 0;
-    virtual bool fv_bUnknown24(void *pv_Handle) = 0;
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle) = 0;
-    virtual float fv_fUnknown2C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle) = 0;
-    virtual float fv_fUnknown34(void *pv_Handle) = 0;
+    virtual ~CBaseRenderer() {}
+    virtual unsigned int fv_uiOpenChannel(void) = 0;
+    virtual void fv_vCloseChannel(unsigned int uiChannel) = 0;
+    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User) { return false; }
+    virtual bool fv_bPlay(unsigned int uiChannel) = 0;
+    virtual void fv_vStop(unsigned int uiChannel) = 0;
+    virtual void fv_vPause(unsigned int uiChannel) = 0;
+    virtual void fv_vResume(unsigned int uiChannel) = 0;
+    virtual bool fv_bIsPlaying(unsigned int uiChannel) = 0;
+    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel) = 0;
+    virtual float fv_fGetVol(unsigned int uiChannel) = 0;
+    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel) = 0;
+    virtual float fv_fGetPitch(unsigned int uiChannel) = 0;
 };
 
-class CUnknownWav2 : public CUnknownWav1
+class C2DRenderer : public CBaseRenderer
 {
 public:
-    virtual ~CUnknownWav2() {}
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle) = 0;
-    virtual float fv_fUnknown3C(void *pv_Handle) = 0;
-    virtual void fv_vUnknown40(float f_Unknown, void *pv_Handle) {}
-    virtual float fv_fUnknown44(void *pv_Handle) { return 0.5f; }
+    virtual ~C2DRenderer() {}
+    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel) = 0;
+    virtual float fv_fGetPan(unsigned int uiChannel) = 0;
+    virtual void fv_vSetSpace(float f_Unknown, unsigned int uiChannel) {}
+    virtual float fv_fGetSpace(unsigned int uiChannel) { return 0.5f; }
 };
 
 struct sUnknownWav10
@@ -500,60 +500,60 @@ public:
     volatile bool    m_bSilent;
 };
 
-class CUnknownWav15 : public CUnknownWav2
+class CUnknownWav15 : public C2DRenderer
 {
 public:
     CUnknownWav15(const sUnknownWav0 &ro_Format, unsigned int uiMilliSeconds);
-    virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual ~CUnknownWav15();
-    virtual void *fv_pvUnknown8(void);
-    virtual void fv_vUnknownC(void *pv_Handle);
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bUnknown14(void *pv_Handle);
-    virtual void fv_vUnknown18(void *pv_Handle);
-    virtual void fv_vUnknown1C(void *pv_Handle);
-    virtual void fv_vUnknown20(void *pv_Handle);
-    virtual bool fv_bUnknown24(void *pv_Handle);
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
-    virtual float fv_fUnknown2C(void *pv_Handle);
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
-    virtual float fv_fUnknown34(void *pv_Handle);
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
-    virtual float fv_fUnknown3C(void *pv_Handle);
+    virtual unsigned int fv_uiOpenChannel(void);
+    virtual void fv_vCloseChannel(unsigned int uiChannel);
+    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(unsigned int uiChannel);
+    virtual void fv_vStop(unsigned int uiChannel);
+    virtual void fv_vPause(unsigned int uiChannel);
+    virtual void fv_vResume(unsigned int uiChannel);
+    virtual bool fv_bIsPlaying(unsigned int uiChannel);
+    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel);
+    virtual float fv_fGetVol(unsigned int uiChannel);
+    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel);
+    virtual float fv_fGetPitch(unsigned int uiChannel);
+    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
+    virtual float fv_fGetPan(unsigned int uiChannel);
     unsigned int FUN_0041c940(void *pv_Data);
     sUnknownWav0   m_oFormat;
     unsigned int   m_uiUnknown14;
     unsigned int   m_uiNbSamples;
     CUnknownWav14 *m_poSound;
-    CUnknownSmp0  *m_poSource;
+    CPulledBox  *m_poSource;
     CUnknownWav11 *m_poSamples;
 };
 
-class CUnknownWav4 : public CUnknownWav2
+class CUnknownWav4 : public C2DRenderer
 {
 public:
     CUnknownWav4(unsigned int uiNbSamples, const sUnknownWav0 &ro_Format, bool bLoop);
-    virtual void fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual ~CUnknownWav4();
-    virtual void *fv_pvUnknown8(void);
-    virtual void fv_vUnknownC(void *pv_Handle);
-    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bUnknown14(void *pv_Handle);
-    virtual void fv_vUnknown18(void *pv_Handle);
-    virtual void fv_vUnknown1C(void *pv_Handle);
-    virtual void fv_vUnknown20(void *pv_Handle);
-    virtual bool fv_bUnknown24(void *pv_Handle);
-    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
-    virtual float fv_fUnknown2C(void *pv_Handle);
-    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
-    virtual float fv_fUnknown34(void *pv_Handle);
-    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
-    virtual float fv_fUnknown3C(void *pv_Handle);
+    virtual unsigned int fv_uiOpenChannel(void);
+    virtual void fv_vCloseChannel(unsigned int uiChannel);
+    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(unsigned int uiChannel);
+    virtual void fv_vStop(unsigned int uiChannel);
+    virtual void fv_vPause(unsigned int uiChannel);
+    virtual void fv_vResume(unsigned int uiChannel);
+    virtual bool fv_bIsPlaying(unsigned int uiChannel);
+    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel);
+    virtual float fv_fGetVol(unsigned int uiChannel);
+    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel);
+    virtual float fv_fGetPitch(unsigned int uiChannel);
+    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
+    virtual float fv_fGetPan(unsigned int uiChannel);
     virtual bool fv_bUnknown48(void);
-    bool FUN_00428afc(void *pv_Handle);
+    bool FUN_00428afc(unsigned int uiChannel);
     void FUN_00429458(bool bLoop);
     unsigned int   m_uiUnknown4;
-    CUnknownSmp0  *m_poSource;
+    CPulledBox  *m_poSource;
     CUnknownWav11 *m_poSamples;
     CUnknownWav3  *m_poSounds;
 };
@@ -570,8 +570,8 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_0041d590(void);
-    CUnknownWav2 *FUN_0041d790(void);
-    CUnknownWav2 *m_poSample;
+    C2DRenderer *FUN_0041d790(void);
+    C2DRenderer *m_poSample;
 };
 
 class CPCWavResData : public CWavResData
@@ -632,8 +632,8 @@ public:
     void FUN_0041c350(unsigned int uiSlot, bool bUsed);
     bool FUN_0041c390(unsigned int uiSlot);
     C2DParams      m_o2DParams;
-    void          *m_pvHandle;
-    CUnknownWav2  *m_poSample;
+    unsigned int           m_uiChannel;
+    C2DRenderer  *m_poSample;
 
     float          m_a3_fVolume[3];
     unsigned short m_uwNbVolumes;
@@ -649,13 +649,13 @@ public:
     virtual ~CUnknownWav5();
 };
 
-class CUnknownWav6
+class CConvertNotifToCB
 {
 public:
     typedef void (*tdfnProc)(void *);
-    static void *FUN_00458cf0(CNotifTarget *po_Target);
-    static tdfnProc FUN_0042d9e0(void);
-    static void FUN_0042d9f0(void *pv_This);
+    static void *fs_pvGetParam(CNotifTarget *po_Target);
+    static tdfnProc fs_pfnGetCallback(void);
+    static void fs_vCallback(void *pv_This);
 };
 
 class CUnknownWav7 : public CUnknownWav5
@@ -711,13 +711,13 @@ public:
     static void FUN_00412af0(unsigned int uiTime);
     static void FUN_00412b00(unsigned int uiTime);
     void FUN_00413100(CPCStreamWavResObj *po_Other);
-    void FUN_004133b0(void);
+    void f_vNotifyTargets(void);
     void FUN_004135a0(unsigned int uiPos);
     void FUN_004135d0(int iPos);
     void FUN_00413630(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags);
     void FUN_00413680(sUnknownWav17 *po_Wait);
-    sUnknownWav17 *FUN_004136c0(int iPos);
-    void FUN_004136e0(sUnknownWav17 *po_Wait);
+    sUnknownWav17 *f_pGetNextNotif(int iPos);
+    void f_vInsertNotif(sUnknownWav17 *po_Wait);
     void FUN_00413760(void);
     typedef smultimap<unsigned int, sstring, less<unsigned int> > tdoMarkers;
     typedef sset<CTimer *, less<CTimer *> > tdoTimers;
@@ -726,7 +726,7 @@ public:
     unsigned int   m_uiPos;
     CNotifTarget  *m_poEndTarget;
     sUnknownWav17 *m_poFirstWait;
-    CUnknownSmp10 *m_poMarkerSource;
+    CSimpleTriggerBox *m_poMarkerSource;
     CUnknownSmp11 *m_poAhead;
     CUnknownMutex  m_oMutex;
     CUnknownSmp12 *m_poSource;

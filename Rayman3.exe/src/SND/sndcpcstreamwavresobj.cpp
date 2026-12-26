@@ -64,7 +64,7 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
 
     const WAVEFORMATEX *p_stFormat = po_Edi->m_p_stFormat;
     sUnknownWav0        st_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->wBitsPerSample / 8 * p_stFormat->nChannels);
-    CUnknownSmp4       *po_Source = NULL;
+    CBaseSource       *po_Source = NULL;
 
     if (po_Edi->m_p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown1)
     {
@@ -92,9 +92,9 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
 usnd::CPCStreamWavResObj::~CPCStreamWavResObj()
 {
     m_oMutex.f_vEnter();
-    if (m_pvHandle)
-        m_poSample->fv_vUnknownC(m_pvHandle);
-    m_pvHandle = NULL;
+    if (m_uiChannel)
+        m_poSample->fv_vCloseChannel(m_uiChannel);
+    m_uiChannel = 0;
     for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
         delete *o_It;
     m_oTimers.clear();
@@ -141,17 +141,17 @@ void usnd::CPCStreamWavResObj::fv_vNotify(void *pv_Sender, void *pv_Param)
     CUnknownMutexUser o_User(m_oMutex);
 
     if (pv_Param)
-        FUN_004133b0();
+        f_vNotifyTargets();
     else
     {
-    unsigned int uiPos = m_poMarkerSource->FUN_0041c670();
+    unsigned int uiPos = m_poMarkerSource->f_uiGetCurPos();
 
     if (m_poEndTarget)
         m_poEndTarget->fv_vNotify(this, NULL);
 
     CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
-    if (m_poMarkerSource && uiPos == m_poMarkerSource->FUN_0041c670() && (ro_ResData.m_ucUnknown3C & 1))
+    if (m_poMarkerSource && uiPos == m_poMarkerSource->f_uiGetCurPos() && (ro_ResData.m_ucUnknown3C & 1))
         FUN_004135a0(0);
     }
 }
@@ -159,14 +159,14 @@ void usnd::CPCStreamWavResObj::fv_vNotify(void *pv_Sender, void *pv_Param)
 void usnd::CPCStreamWavResObj::FUN_00413100(CPCStreamWavResObj *po_Other)
 {
     m_poSample = po_Other->m_poSample;
-    m_pvHandle = po_Other->m_pvHandle;
+    m_uiChannel = po_Other->m_uiChannel;
     m_o2DParams = po_Other->m_o2DParams;
     m_poMarkerSource = po_Other->m_poMarkerSource;
     m_poAhead = po_Other->m_poAhead;
     m_poMarkerSource->f_vConnect(m_poSource);
-    m_poMarkerSource->FUN_0041c660(m_uiPos);
+    m_poMarkerSource->f_vSetCurPos(m_uiPos);
     FUN_004135d0(m_uiPos);
-    m_poMarkerSource->FUN_0041c690(this, NULL);
+    m_poMarkerSource->f_vSetEndNotif(this, NULL);
 }
 
 void usnd::CPCStreamWavResObj::fv_vPlay(void)
@@ -175,22 +175,22 @@ void usnd::CPCStreamWavResObj::fv_vPlay(void)
 
     m_poSample = new CUnknownWav15(m_poSource->f_roGetFormat(), DAT_005b9c18);
     m_poAhead = new CUnknownSmp11(m_poSource->f_roGetFormat(), m_poSource->f_roGetFormat().m_uiFrequency * DAT_005b9c14 / 1000);
-    m_poMarkerSource = new CUnknownSmp10;
-    m_poMarkerSource->FUN_0041c690(this, NULL);
-    m_poMarkerSource->FUN_0041c660(m_uiPos);
+    m_poMarkerSource = new CSimpleTriggerBox;
+    m_poMarkerSource->f_vSetEndNotif(this, NULL);
+    m_poMarkerSource->f_vSetCurPos(m_uiPos);
     FUN_004135d0(m_uiPos);
     m_poMarkerSource->f_vConnect(m_poSource);
     m_poAhead->f_vConnect(m_poMarkerSource);
     m_poSample->f_vConnect(m_poAhead);
-    m_pvHandle = m_poSample->fv_pvUnknown8();
+    m_uiChannel = m_poSample->fv_uiOpenChannel();
     fv_vSetVol(m_o2DParams.m_fVol);
 
     CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
     if (ro_ResData.m_ucUnknown3C & 0x10)
-        m_poSample->fv_vUnknown38(m_o2DParams.m_fPan, m_pvHandle);
+        m_poSample->fv_vSetPan(m_o2DParams.m_fPan, m_uiChannel);
     m_poAhead->m_poBuffer->FUN_00419fc0();
-    m_poSample->fv_bUnknown14(m_pvHandle);
+    m_poSample->fv_bPlay(m_uiChannel);
 }
 
 bool usnd::CPCStreamWavResObj::fv_bIsPlaying(void)
@@ -198,8 +198,8 @@ bool usnd::CPCStreamWavResObj::fv_bIsPlaying(void)
     CUnknownMutexUser o_User(m_oMutex);
     bool              bPlaying = false;
 
-    if (m_pvHandle)
-        bPlaying = m_poSample->fv_bUnknown24(m_pvHandle);
+    if (m_uiChannel)
+        bPlaying = m_poSample->fv_bIsPlaying(m_uiChannel);
     if (!bPlaying)
     {
         tdoTimers::iterator o_End = m_oTimers.end();
@@ -216,20 +216,20 @@ bool usnd::CPCStreamWavResObj::fv_bIsPlaying(void)
 void usnd::CPCStreamWavResObj::FUN_004135a0(unsigned int uiPos)
 {
     if (m_poMarkerSource)
-        m_poMarkerSource->FUN_0041c660(uiPos);
+        m_poMarkerSource->f_vSetCurPos(uiPos);
     m_uiPos = uiPos;
     m_poSource->fv_uiSetPos(uiPos);
-    FUN_004133b0();
+    f_vNotifyTargets();
 }
 
 void usnd::CPCStreamWavResObj::FUN_004135d0(int iPos)
 {
-    sUnknownWav17 *po_Wait = FUN_004136c0(iPos);
+    sUnknownWav17 *po_Wait = f_pGetNextNotif(iPos);
 
     if (po_Wait)
-        m_poMarkerSource->FUN_0041c6b0(po_Wait->m_iPos, this, (void *)1);
+        m_poMarkerSource->f_vSetNotifPos(po_Wait->m_iPos, this, (void *)1);
     else
-        m_poMarkerSource->FUN_0041c6b0(0xFFFFFFFF, NULL, (void *)1);
+        m_poMarkerSource->f_vSetNotifPos(0xFFFFFFFF, NULL, (void *)1);
 }
 
 void usnd::CPCStreamWavResObj::FUN_00413630(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
@@ -237,7 +237,7 @@ void usnd::CPCStreamWavResObj::FUN_00413630(int iPos, CNotifTarget *po_Target, s
     sUnknownWav17 *po_Wait = new sUnknownWav17(iPos, po_Target, po_Name, ucFlags);
 
     po_Target->fv_vAddRef();
-    FUN_004136e0(po_Wait);
+    f_vInsertNotif(po_Wait);
 }
 
 void usnd::CPCStreamWavResObj::FUN_00413680(sUnknownWav17 *po_Wait)
@@ -251,7 +251,7 @@ void usnd::CPCStreamWavResObj::FUN_00413680(sUnknownWav17 *po_Wait)
     delete po_Wait;
 }
 
-sUnknownWav17 *usnd::CPCStreamWavResObj::FUN_004136c0(int iPos)
+sUnknownWav17 *usnd::CPCStreamWavResObj::f_pGetNextNotif(int iPos)
 {
     sUnknownWav17 *po_Wait = m_poFirstWait;
 
@@ -260,7 +260,7 @@ sUnknownWav17 *usnd::CPCStreamWavResObj::FUN_004136c0(int iPos)
     return po_Wait;
 }
 
-void usnd::CPCStreamWavResObj::FUN_004136e0(sUnknownWav17 *po_Wait)
+void usnd::CPCStreamWavResObj::f_vInsertNotif(sUnknownWav17 *po_Wait)
 {
     if (!m_poFirstWait)
     {

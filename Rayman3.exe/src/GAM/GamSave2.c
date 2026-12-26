@@ -384,6 +384,84 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
     }
 }
 
+void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam)
+{
+    char* p_szString;
+    struct tdstGetSetParam_* p_stParamAI = (struct tdstGetSetParam_*)p_stParam;
+    struct SAV2_tdstElement_* p_stElement;
+
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
+    if (p_stElement == NULL || ulElementNumber >= p_stElement->ucNumberOfData)
+        return;
+
+    if (p_stElement->ucNumberOfData == 1)
+    {
+        switch (p_stElement->ucDataInformation & 0x0F)
+        {
+        case SAV2_eU8:
+            p_stParamAI->uDummy.uParam.ucValue = p_stElement->uData.u8Data;
+            p_stParamAI->eType = E_vt_0To255;
+            return;
+        case SAV2_eU16:
+            p_stParamAI->uDummy.uParam.uwValue = p_stElement->uData.u16Data;
+            p_stParamAI->eType = E_vt_0To65535;
+            return;
+        case SAV2_eU32:
+            p_stParamAI->uDummy.uParam.ulValue = p_stElement->uData.u32Data;
+            p_stParamAI->eType = E_vt_Integer;
+            return;
+        case SAV2_eFloat:
+            p_stParamAI->uDummy.uParam.xValue = p_stElement->uData.fFloat;
+            p_stParamAI->eType = E_vt_Float;
+            return;
+        case SAV2_eVector:
+            p_stParamAI->uDummy.uParam.vValue = *p_stElement->uData.p_stVector;
+            p_stParamAI->eType = E_vt_Vector;
+            return;
+        case SAV2_eString:
+            if (p_stParamAI->eType == E_vt_Text && p_stElement->uData.p_szString != 0)
+            {
+                p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
+                strcpy(p_szString, (char*)p_stElement->uData.p_szString);
+            }
+            return;
+        }
+    }
+    else
+    {
+        switch (p_stElement->ucDataInformation & 0x0F)
+        {
+        case SAV2_eU8:
+            p_stParamAI->uDummy.uParam.ucValue = ((unsigned char*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->eType = E_vt_0To255;
+            return;
+        case SAV2_eU16:
+            p_stParamAI->uDummy.uParam.uwValue = ((unsigned short*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->eType = E_vt_0To65535;
+            return;
+        case SAV2_eU32:
+            p_stParamAI->uDummy.uParam.ulValue = ((unsigned int*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->eType = E_vt_Integer;
+            return;
+        case SAV2_eFloat:
+            p_stParamAI->uDummy.uParam.xValue = ((float*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->eType = E_vt_Float;
+            return;
+        case SAV2_eVector:
+            p_stParamAI->uDummy.uParam.vValue = *((struct MTH3D_tdstVector_**)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->eType = E_vt_Vector;
+            return;
+        case SAV2_eString:
+            if (p_stParamAI->eType == E_vt_Text && ((char**)p_stElement->uData.p_vArray)[ulElementNumber] != NULL)
+            {
+                p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
+                strcpy(p_szString, ((char**)p_stElement->uData.p_vArray)[ulElementNumber]);
+            }
+            return;
+        }
+    }
+}
+
 void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);

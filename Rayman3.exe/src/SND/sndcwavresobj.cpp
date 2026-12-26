@@ -5,7 +5,7 @@
 using namespace usnd;
 
 usnd::CWavResObj::CWavResObj(CWavResData &ro_ResData)
-    : CResObj(ro_ResData, CWavResType::fs_roGetInst()), m_pvHandle(NULL), m_poSample(NULL), m_uwNbVolumes(1), m_uwNbPitches(1), m_uwUsedSlots(0x101)
+    : CResObj(ro_ResData, CWavResType::fs_roGetInst()), m_uiChannel(0), m_poSample(NULL), m_uwNbVolumes(1), m_uwNbPitches(1), m_uwUsedSlots(0x101)
 {
     unsigned int i;
 
@@ -24,10 +24,10 @@ usnd::CWavResObj::CWavResObj(CWavResData &ro_ResData)
 
 usnd::CWavResObj::~CWavResObj()
 {
-    if (m_pvHandle)
+    if (m_uiChannel)
     {
-        m_poSample->fv_vUnknownC(m_pvHandle);
-        m_pvHandle = NULL;
+        m_poSample->fv_vCloseChannel(m_uiChannel);
+        m_uiChannel = 0;
     }
 }
 
@@ -41,25 +41,25 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         fv_vPlay();
         break;
     case 1:
-        if ((ro_ResData.m_ucUnknown3C & 4) && m_pvHandle)
+        if ((ro_ResData.m_ucUnknown3C & 4) && m_uiChannel)
         {
-            m_poSample->fv_vUnknown18(m_pvHandle);
-            m_poSample->fv_vUnknownC(m_pvHandle);
-            m_pvHandle = NULL;
+            m_poSample->fv_vStop(m_uiChannel);
+            m_poSample->fv_vCloseChannel(m_uiChannel);
+            m_uiChannel = 0;
         }
         break;
     case 2:
-        if (m_pvHandle)
+        if (m_uiChannel)
         {
             if (!(ro_ResData.m_ucUnknown3C & 4))
-                m_poSample->fv_vUnknown18(m_pvHandle);
+                m_poSample->fv_vStop(m_uiChannel);
             else
-                m_poSample->fv_vUnknown1C(m_pvHandle);
+                m_poSample->fv_vPause(m_uiChannel);
         }
         break;
     case 3:
-        if (m_pvHandle)
-            m_poSample->fv_vUnknown20(m_pvHandle);
+        if (m_uiChannel)
+            m_poSample->fv_vResume(m_uiChannel);
         break;
     case 4:
         ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
@@ -107,8 +107,8 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         float fValue = *(float *)pv_Param;
 
         m_o2DParams.m_fPan = fValue;
-        if (m_pvHandle && (ro_ResData.m_ucUnknown3C & 0x10))
-            m_poSample->fv_vUnknown38(fValue, m_pvHandle);
+        if (m_uiChannel && (ro_ResData.m_ucUnknown3C & 0x10))
+            m_poSample->fv_vSetPan(fValue, m_uiChannel);
         break;
     }
     case 19:
@@ -119,8 +119,8 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         float fValue = *(float *)pv_Param;
 
         m_o2DParams.m_fSpace = fValue;
-        if (m_pvHandle)
-            m_poSample->fv_vUnknown40(fValue, m_pvHandle);
+        if (m_uiChannel)
+            m_poSample->fv_vSetSpace(fValue, m_uiChannel);
         break;
     }
     case 21:
@@ -140,15 +140,15 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
 void usnd::CWavResObj::fv_vPlay(void)
 {
-    if (m_pvHandle)
-        m_poSample->fv_bUnknown14(m_pvHandle);
+    if (m_uiChannel)
+        m_poSample->fv_bPlay(m_uiChannel);
 }
 
 bool usnd::CWavResObj::fv_bIsPlaying(void)
 {
-    if (!m_pvHandle)
+    if (!m_uiChannel)
         return false;
-    return m_poSample->fv_bUnknown24(m_pvHandle);
+    return m_poSample->fv_bIsPlaying(m_uiChannel);
 }
 
 void usnd::CWavResObj::fv_vSetVol(float f_Volume)
@@ -156,11 +156,11 @@ void usnd::CWavResObj::fv_vSetVol(float f_Volume)
     CWavResData &ro_ResData = (CWavResData &)f_roGetResData();
 
     m_o2DParams.m_fVol = f_Volume;
-    if (m_pvHandle)
+    if (m_uiChannel)
     {
         CWaveFileIdObj *po_File = ro_ResData.m_oWaveFile;
 
-        m_poSample->fv_vUnknown28((float)exp((po_File->m_fUnknown10 + ro_ResData.m_fUnknown18 + f_Volume) * 0.15), m_pvHandle);
+        m_poSample->fv_vSetVol((float)exp((po_File->m_fUnknown10 + ro_ResData.m_fUnknown18 + f_Volume) * 0.15), m_uiChannel);
     }
 }
 
@@ -172,10 +172,10 @@ void usnd::CWavResObj::f_vSet2DParams(const C2DParams &ro_Params)
     else
         f_vUpdateVolume();
     FUN_0041c0c0(1, ro_Params.m_fPitch);
-    if (m_pvHandle && (((CWavResData &)f_roGetResData()).m_ucUnknown3C & 0x10))
+    if (m_uiChannel && (((CWavResData &)f_roGetResData()).m_ucUnknown3C & 0x10))
     {
-        m_poSample->fv_vUnknown38(ro_Params.m_fPan, m_pvHandle);
-        m_poSample->fv_vUnknown40(ro_Params.m_fSpace, m_pvHandle);
+        m_poSample->fv_vSetPan(ro_Params.m_fPan, m_uiChannel);
+        m_poSample->fv_vSetSpace(ro_Params.m_fSpace, m_uiChannel);
     }
 }
 
@@ -279,8 +279,8 @@ void usnd::CWavResObj::f_vUpdatePitch(void)
         if (FUN_0041c390(i))
             m_o2DParams.m_fPitch *= m_a3_fPitch[i];
     }
-    if (m_pvHandle)
-        m_poSample->fv_vUnknown30(m_o2DParams.m_fPitch, m_pvHandle);
+    if (m_uiChannel)
+        m_poSample->fv_vSetPitch(m_o2DParams.m_fPitch, m_uiChannel);
 }
 
 void usnd::CWavResObj::FUN_0041c2f0(unsigned int uiSlot, bool bUsed)

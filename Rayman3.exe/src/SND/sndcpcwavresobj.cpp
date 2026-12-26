@@ -5,19 +5,19 @@ using namespace usnd;
 
 usnd::CUnknownWav8::CUnknownWav8(CPCWavResData &ro_ResData) : CUnknownWav5(ro_ResData)
 {
-    m_pvHandle = m_poSample->fv_pvUnknown8();
+    m_uiChannel = m_poSample->fv_uiOpenChannel();
     fv_vSetVol(m_o2DParams.m_fVol);
-    m_poSample->fv_vUnknown30(ro_ResData.m_fUnknown1C, m_pvHandle);
+    m_poSample->fv_vSetPitch(ro_ResData.m_fUnknown1C, m_uiChannel);
 }
 
 usnd::CUnknownWav8::~CUnknownWav8()
 {
     CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
-    if (m_pvHandle)
+    if (m_uiChannel)
     {
-        m_poSample->fv_vUnknownC(m_pvHandle);
-        m_pvHandle = NULL;
+        m_poSample->fv_vCloseChannel(m_uiChannel);
+        m_uiChannel = 0;
     }
     ro_ResData.FUN_0041d340(this);
 }
@@ -33,7 +33,7 @@ void usnd::CUnknownWav8::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     {
     case 1003:
         m_poUnknown48 = *(CNotifTarget **)pv_Param;
-        m_poSample->fv_bUnknown10(m_pvHandle, CUnknownWav6::FUN_0042d9e0(), CUnknownWav6::FUN_00458cf0(this));
+        m_poSample->fv_bSetEopCB(m_uiChannel, CConvertNotifToCB::fs_pfnGetCallback(), CConvertNotifToCB::fs_pvGetParam(this));
         break;
     default:
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
@@ -62,12 +62,12 @@ usnd::CUnknownWav5::~CUnknownWav5()
 {
 }
 
-CUnknownWav6::tdfnProc usnd::CUnknownWav6::FUN_0042d9e0(void)
+CConvertNotifToCB::tdfnProc usnd::CConvertNotifToCB::fs_pfnGetCallback(void)
 {
-    return FUN_0042d9f0;
+    return fs_vCallback;
 }
 
-void usnd::CUnknownWav6::FUN_0042d9f0(void *pv_This)
+void usnd::CConvertNotifToCB::fs_vCallback(void *pv_This)
 {
     ((CNotifTarget *)pv_This)->fv_vNotify(NULL, 0);
 }

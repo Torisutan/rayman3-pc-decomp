@@ -70,7 +70,7 @@ public:
         m_poVarAccess4C = ro_Context.m_poGlobVarAcc;
     }
     void FUN_004332d0(CProgExecContext &ro_Context);
-    bool FUN_004331d0(CProgExecContext &ro_Context, unsigned int uiFn);
+    bool f_bSetForFn(CProgExecContext &ro_Context, unsigned int uiFn);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn, CVarAccess *poVarAccess4C = NULL, CVarAccess *poVarAccess50 = NULL)
         : m_ro_pfnGetFn(ro_pfnGetFn), m_poHdlrMgr(0), m_uiStackPos(0), m_uiCodePos(0), m_uiCallerBasePos(0), m_p_ucStack(0), m_czStrings(0),
           m_p_ucGlobals(0), m_p_ucCode(0), m_p_ucProgram(0), m_uiCodeSize(0), m_uiStackSize(0), m_poContext(0), m_poResObj(&ro_ResObj),

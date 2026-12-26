@@ -24,10 +24,10 @@ usnd::CUnknownSmp7::~CUnknownSmp7()
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp7::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp7::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     if (m_poDecoder)
-        m_poDecoder->fv_vGetData(ro_Data, uiUnknown, pi_End);
+        m_poDecoder->fv_vPull(ro_Data, uiUnknown, pi_End);
     else
     {
         ro_Data.m_uiNbSamples = 0;
@@ -92,7 +92,7 @@ usnd::CUnknownSmp6::~CUnknownSmp6()
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp6::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp6::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiNbDone = 0;
 
@@ -150,7 +150,7 @@ usnd::CUnknownSmp5::~CUnknownSmp5()
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp5::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp5::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiNb = 0;
     unsigned int uiRest = m_uiNbSamples - m_uiPos;

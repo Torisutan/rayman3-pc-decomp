@@ -118,7 +118,7 @@ void usnd::CEdiWaveFile::f_vReinit(void)
         m_poCues = NULL;
     }
     m_oMarkers.clear();
-    fv_vUnknown14();
+    fv_vUnloadWaveData();
 }
 
 void usnd::CEdiWaveFile::fv_vWriteToFlow(CDestFlow &ro_Flow)

@@ -160,6 +160,14 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
     return ((int*)pcLOD)[iIndex = (int)_xNumISILOD * 3];
 }
 
+short ISI_fn_xGetNbVertexRLI(void* _hISI)
+{
+    struct ISI_tdstISI_* hISI;
+
+    hISI = (struct ISI_tdstISI_*)_hISI;
+    return hISI->d_stISILOD->xNbVertexRLI;
+}
+
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
 {
     return ((struct ISI_tdstISI_*)_hISI)->d_stISILOD->d_stVertexRLI;

@@ -67,13 +67,13 @@ void usnd::CUnknownSmp8::FUN_00419ee0(void)
     usnd_vLeaveCritSect(m_uiCritSect);
 }
 
-void usnd::CUnknownSmp8::fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CUnknownSmp8::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown8 = uiUnknown;
 }
 
-void usnd::CUnknownSmp8::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp8::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     usnd_vEnterCritSect(m_uiCritSect);
 
@@ -147,9 +147,9 @@ void usnd::CUnknownSmp8::FUN_0041a0c0(unsigned int uiSize)
     if (uiSize > uiRest)
         uiPart = uiRest;
 
-    sUnknownSmp0 st_Data(m_p_ucWrite, m_oFormat, uiPart / m_oFormat.m_uwNbBlockBytes);
+    CWaveBlock st_Data(m_p_ucWrite, m_oFormat, uiPart / m_oFormat.m_uwNbBlockBytes);
 
-    m_poSource->fv_vGetData(st_Data, m_uiUnknown8, &iEnd);
+    m_poSource->fv_vPull(st_Data, m_uiUnknown8, &iEnd);
 
     unsigned int uiDone = st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
 

@@ -173,6 +173,6 @@ public:
 };
 }
 
-extern usnd::CUnknownResTarget *DAT_005d214c;
+extern usnd::CUnknownResTarget *ms_poResObjCreationNotifTarget;
 
 #endif

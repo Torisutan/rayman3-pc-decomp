@@ -168,7 +168,7 @@ void usnd::CProgExecContext::FUN_004332d0(CProgExecContext &ro_Context)
     m_p_ucProgram = ro_Context.m_p_ucProgram;
 }
 
-bool usnd::CProgExecContext::FUN_004331d0(CProgExecContext &ro_Context, unsigned int uiFn)
+bool usnd::CProgExecContext::f_bSetForFn(CProgExecContext &ro_Context, unsigned int uiFn)
 {
     tdstHandlerHdr *p_stHdr = &ro_Context.m_p_stFnHdrs[uiFn];
 

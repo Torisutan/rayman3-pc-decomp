@@ -38,8 +38,8 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
 {
     CActorResObj *po_Obj = new CActorResObj(*this);
 
-    if (DAT_005d214c)
-        DAT_005d214c->fv_vUnknown8(*this, po_Obj);
+    if (ms_poResObjCreationNotifTarget)
+        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
     for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
     {
         CResObj *po_Program = (*it)->fv_poCreateResObj();

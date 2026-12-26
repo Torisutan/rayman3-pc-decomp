@@ -47,7 +47,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
         CEdiWaveFile *po_File = f_poGetEdiWaveFile();
         const WAVEFORMATEX *p_stFormat = po_File->m_p_stFormat;
         CSrcFlow *po_Flow = new CMemSrcFlow(po_File->m_pvData, po_File->m_uiSize);
-        CUnknownSmp4 *po_Source = NULL;
+        CBaseSource *po_Source = NULL;
         CUnknownWav4 *po_Sample = NULL;
 
         if (p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown1)
@@ -75,16 +75,16 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
             po_Source = new CUnknownSmp7(st_Format, po_Flow, uiNbSamples, 0, po_File->m_p_stMpegInfo->m_uiOffset);
             po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
         }
-        po_Sample->fv_vUnknown0(po_Source, 0, 0);
+        po_Sample->fv_vConnectIn(po_Source, 0, 0);
         po_Sample->fv_bUnknown48();
         m_poSample = po_Sample;
-        po_File->fv_vUnknown14();
+        po_File->fv_vUnloadWaveData();
         if (po_Source)
             delete po_Source;
     }
 }
 
-CUnknownWav2 *usnd::CPCWaveFileIdObj::FUN_0041d790(void)
+C2DRenderer *usnd::CPCWaveFileIdObj::FUN_0041d790(void)
 {
     if (m_ucUnknown2C & 2)
         return NULL;

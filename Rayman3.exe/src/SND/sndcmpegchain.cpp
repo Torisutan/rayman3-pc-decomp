@@ -14,25 +14,25 @@ usnd::CUnknownMpeg4::CUnknownMpeg4(CSrcFlow *po_Flow, const sUnknownWav0 &ro_For
     m_oBuffer.f_vConnect(&m_oMpeg);
 }
 
-void usnd::CUnknownSmp13::fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CUnknownSmp13::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown8 = uiUnknown;
 }
 
-void usnd::CUnknownSmp13::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp13::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiNbSamples = ro_Data.m_uiNbSamples;
     unsigned char *p_ucData = (unsigned char *)ro_Data.m_pvData;
 
     while (uiNbSamples > m_uiNbSamples)
     {
-        sUnknownSmp0 st_Data;
+        CWaveBlock st_Data;
 
         st_Data.m_pvData = p_ucData;
         st_Data.m_uiNbSamples = m_uiNbSamples;
         st_Data.m_p_stFormat = ro_Data.m_p_stFormat;
-        m_poSource->fv_vGetData(st_Data, m_uiUnknown8, pi_End);
+        m_poSource->fv_vPull(st_Data, m_uiUnknown8, pi_End);
         if (st_Data.m_uiNbSamples != m_uiNbSamples)
         {
             ro_Data.m_uiNbSamples += st_Data.m_uiNbSamples - uiNbSamples;
@@ -42,17 +42,17 @@ void usnd::CUnknownSmp13::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnkn
         p_ucData += m_uiNbSamples * ro_Data.m_p_stFormat->m_uwNbBlockBytes;
     }
 
-    sUnknownSmp0 st_Data;
+    CWaveBlock st_Data;
 
     st_Data.m_pvData = p_ucData;
     st_Data.m_uiNbSamples = uiNbSamples;
     st_Data.m_p_stFormat = ro_Data.m_p_stFormat;
-    m_poSource->fv_vGetData(st_Data, m_uiUnknown8, pi_End);
+    m_poSource->fv_vPull(st_Data, m_uiUnknown8, pi_End);
     if (st_Data.m_uiNbSamples != uiNbSamples)
         ro_Data.m_uiNbSamples += st_Data.m_uiNbSamples - uiNbSamples;
 }
 
-void usnd::CUnknownSmp14::fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CUnknownSmp14::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown8 = uiUnknown;
@@ -62,12 +62,12 @@ usnd::CUnknownMpeg4::~CUnknownMpeg4()
 {
 }
 
-static inline void fs_vGetData(CUnknownSmp0 *po_Source, sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+static inline void fs_vGetData(CPulledBox *po_Source, CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
-    po_Source->fv_vGetData(ro_Data, uiUnknown, pi_End);
+    po_Source->fv_vPull(ro_Data, uiUnknown, pi_End);
 }
 
-void usnd::CUnknownMpeg4::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownMpeg4::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     fs_vGetData(&m_oBlocks, ro_Data, uiUnknown, pi_End);
 }

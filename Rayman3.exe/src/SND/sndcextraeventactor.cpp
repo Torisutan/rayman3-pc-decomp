@@ -71,6 +71,26 @@ void CMusicMarkerNotifTarget::fv_vVarAccessed(CVar &roVar)
 {
 }
 
+extern "C" stMusicMarkerSlot *SND_fn_p_stGetMusicMarkerSlots(void)
+{
+    return SND_g_a_tdstMusicMarkerSlots;
+}
+
+extern "C" int SND_fn_iGetNbMusicMarkerSlots(void)
+{
+    return SND_g_iNbMusicMarkerSlots;
+}
+
+extern "C" void SND_fn_p_stSetMusicMarkerSlots(stMusicMarkerSlot *p_stPointer)
+{
+    SND_g_a_tdstMusicMarkerSlots = p_stPointer;
+}
+
+extern "C" void SND_fn_iSetNbMusicMarkerSlots(int iNB)
+{
+    SND_g_iNbMusicMarkerSlots = iNB;
+}
+
 CExtraEventActor::CResObjParams::CResObjParams(void) : m_poNext(0), m_poPrevious(0), m_uiNbRefs(0), m_s32Handle(0), m_poResData(0), m_pfn_Proc(0)
 {
 }
@@ -481,6 +501,11 @@ unsigned char CExtraEventActor::fn_bIsSoundPlaying(int s32_Handle)
         }
     }
     return PostponedPlay::fs_bIsSoundPlaying(s32_Handle, this);
+}
+
+extern "C" void SND_fn_vSetSwitchMaterial(int iNB)
+{
+    g_uiNextSwitchValue = iNB;
 }
 
 unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &roId)

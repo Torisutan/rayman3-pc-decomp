@@ -30,7 +30,7 @@ bool DAT_005cfd08;
 
 extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
 {
-    usnd::CUnknownReg0::fs_roGetInst().FUN_00413af0();
+    usnd::CResInitMgr::fs_roGetInst().f_bInit();
     if (!DAT_005cfd08)
     {
         sUnknownDS1 st_Params(pInitStruct->hMainWindow);

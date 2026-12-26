@@ -19,7 +19,7 @@ usnd::CUnknownSmp3::~CUnknownSmp3()
     usnd_free(m_p_ucBuffer);
 }
 
-void usnd::CUnknownSmp3::FUN_0042bdc0(sUnknownSmp0 &ro_Data, unsigned int uiSize)
+void usnd::CUnknownSmp3::FUN_0042bdc0(CWaveBlock &ro_Data, unsigned int uiSize)
 {
     unsigned int uiRest = m_p_ucEnd - m_p_ucRead;
 
@@ -41,12 +41,12 @@ void usnd::CUnknownSmp3::FUN_0042bdc0(sUnknownSmp0 &ro_Data, unsigned int uiSize
 bool usnd::CUnknownSmp3::FUN_0042be40(void)
 {
     int iEnd = 0;
-    sUnknownSmp0 st_Data;
+    CWaveBlock st_Data;
 
     st_Data.m_pvData = m_p_ucWrite;
     st_Data.m_uiNbSamples = m_uiNbSamples;
     st_Data.m_p_stFormat = &m_oFormat;
-    m_poSource->fv_vGetData(st_Data, m_uiUnknown8, &iEnd);
+    m_poSource->fv_vPull(st_Data, m_uiUnknown8, &iEnd);
     m_uiNbBytes += st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
     m_p_ucWrite += st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
     if (m_p_ucWrite == m_p_ucEnd)
@@ -54,13 +54,13 @@ bool usnd::CUnknownSmp3::FUN_0042be40(void)
     return iEnd == 1;
 }
 
-void usnd::CUnknownSmp3::fv_vUnknown0(CUnknownSmp0 *po_Source, unsigned int uiUnknown, int iUnknown)
+void usnd::CUnknownSmp3::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown8 = uiUnknown;
 }
 
-void usnd::CUnknownSmp3::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp3::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
 

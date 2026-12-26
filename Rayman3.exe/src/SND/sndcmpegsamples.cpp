@@ -34,7 +34,7 @@ usnd::CUnknownMpeg3::~CUnknownMpeg3()
     }
 }
 
-void usnd::CUnknownMpeg3::fv_vGetData(sUnknownSmp0 &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownMpeg3::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     if (m_poDecoder)
     {

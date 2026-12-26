@@ -1366,7 +1366,7 @@ void usnd::CProgInstrs::fs_vProcCall(CProgExecContext &ro_Context)
     unsigned int uiFn = *(unsigned int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
     ro_Context.m_uiCodePos += 6;
-    if (oContext.FUN_004331d0(ro_Context, uiFn))
+    if (oContext.f_bSetForFn(ro_Context, uiFn))
     {
         while (true)
         {
