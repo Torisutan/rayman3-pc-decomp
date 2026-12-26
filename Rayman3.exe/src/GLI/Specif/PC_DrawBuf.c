@@ -1102,6 +1102,27 @@ void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj)
     }
 }
 
+IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices)
+{
+    IDirect3DVertexBuffer8 *p_stVertexBuffer;
+    struct _D3DVERTEXBUFFER_DESC stDesc;
+    HRESULT hr;
+
+    stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
+    if (!FUN_00470670())
+        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
+    stDesc.Size = lNbVertices * sizeof(struct MTH3D_tdstVector_);
+    stDesc.FVF = D3DFVF_XYZ;
+    stDesc.Pool = D3DPOOL_DEFAULT;
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
+    if (FAILED(hr))
+    {
+        FUN_00470b30(hr);
+        return NULL;
+    }
+    return p_stVertexBuffer;
+}
+
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer)
 {
     while (p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer) != 0)

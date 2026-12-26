@@ -3947,6 +3947,12 @@
   "len": 3,
   "status": "EXACT"
  },
+ "0041c8f0": {
+  "name": "?fv_fGetSpace@C2DRenderer@usnd@@UAEMI@Z",
+  "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
+  "len": 9,
+  "status": "EXACT"
+ },
  "0041c900": {
   "name": "??_GCUnknownWav15@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamsample.cpp",
@@ -12185,6 +12191,12 @@
   "len": 115,
   "status": "EXACT"
  },
+ "0045a970": {
+  "name": "fn_vManageMenu2D",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
+  "len": 3864,
+  "status": "EXACT"
+ },
  "0045b890": {
   "name": "fn_hIsThisZoneActive",
   "src": "Rayman3.exe/src/GAM/ZdxStuff.c",
@@ -16685,6 +16697,12 @@
   "len": 6,
   "status": "EXACT"
  },
+ "00485be0": {
+  "name": "GLI_xSetMaterialTextureScrollingCoef",
+  "src": "Rayman3.exe/src/GLI/Material.c",
+  "len": 79,
+  "status": "EXACT"
+ },
  "00485c30": {
   "name": "GLI_xSetMaterialTextureDecalage",
   "src": "Rayman3.exe/src/GLI/Material.c",
@@ -16959,6 +16977,12 @@
   "name": "FUN_00489b50",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
   "len": 722,
+  "status": "EXACT"
+ },
+ "00489e30": {
+  "name": "FUN_00489e30",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
+  "len": 80,
   "status": "EXACT"
  },
  "00489e80": {
@@ -17309,6 +17333,18 @@
   "len": 3533,
   "status": "EXACT"
  },
+ "0048efc0": {
+  "name": "FUN_0048efc0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 83,
+  "status": "EXACT"
+ },
+ "0048f020": {
+  "name": "FUN_0048f020",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Quads.c",
+  "len": 274,
+  "status": "EXACT"
+ },
  "0048f140": {
   "name": "GLI_v_StartDrawingRain",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawAGO2.c",
@@ -17565,6 +17601,12 @@
   "name": "GLI_xSendObjectToViewportWithLightsFlag",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
   "len": 24,
+  "status": "EXACT"
+ },
+ "00493250": {
+  "name": "FUN_00493250",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
+  "len": 4012,
   "status": "EXACT"
  },
  "00494200": {
@@ -19689,6 +19731,12 @@
   "name": "?Init@AGO3_TurningFistSmoke@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 1059,
+  "status": "EXACT"
+ },
+ "004aa480": {
+  "name": "?Process@AGO3_TurningFistSmoke@@UAEXXZ",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 706,
   "status": "EXACT"
  },
  "004aa750": {

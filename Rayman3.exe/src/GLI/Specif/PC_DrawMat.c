@@ -4,28 +4,14 @@
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DeviceState.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Camera.h"
 #include "MAT.h"
 
-#define D3DCMP_EQUAL            3
 extern BOOL DAT_005f5e30;
 extern unsigned char DAT_005f5e3a;
 void FUN_00492090(void);
 BOOL FUN_00497aa0(void);
-struct GLI_tdstElementBuffers_
-{
-    unsigned long           ulUnknown00;
-    unsigned long           ulUnknown04;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
-    IDirect3DVertexBuffer8 *a5_p_stUVBuffer[5];
-    long                    lNbVertices;
-    unsigned long           ulVertexSize;
-    unsigned long           ulVertexFormat;
-    IDirect3DIndexBuffer8  *p_stIndexBuffer;
-    long                    lFirstVertex;
-    unsigned long           ulUnknown34;
-    short                   a_xIndex[1];
-};
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;

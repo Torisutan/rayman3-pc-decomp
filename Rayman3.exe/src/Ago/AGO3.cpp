@@ -1074,6 +1074,7 @@ void AGO3_TurningFistSmoke::Process(void)
     AGO3_TFS_SpriteData* pSpriteData;
     unsigned int iSprite;
     unsigned int i;
+    float fAngle;
     float fSpeed;
 
     for (ulFist = 0; ulFist < 2; ulFist++)
@@ -1101,7 +1102,8 @@ void AGO3_TurningFistSmoke::Process(void)
                     pSpriteData->fTransparency = 255.0f;
                 else
                     pSpriteData->fTransparency -= FLOAT_RANGED_RANDOM(0.5f, 1.7f) * g_fTimeDifference * 500.0f;
-                fSpeed = AGO3_xFastCos(1.5707964f * (pSpriteData->fTransparency / 255.0f)) + 1.0f;
+                fAngle = pSpriteData->fTransparency / 255.0f * 1.5707964f;
+                fSpeed = AGO3_xFastCos(fAngle) + 1.0f;
                 a_stSpriteDirection[0] = pSpriteData->a_stSpriteDirection[0];
                 a_stSpriteDirection[0] *= fTimeDifference * fSpeed;
                 a_stSpriteDirection[1] = pSpriteData->a_stSpriteDirection[1];

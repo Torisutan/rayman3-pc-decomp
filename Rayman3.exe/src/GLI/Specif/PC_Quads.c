@@ -17,6 +17,10 @@
 #include "GMT.h"
 #include "ISI.h"
 #include "MTH.h"
+
+unsigned char FUN_00470670(void);
+void FUN_00470b30(HRESULT hr);
+
 #define C_HatchLines 8192
 #define GLI_M_vGetVertexColor(_i) \
 { \
@@ -94,10 +98,11 @@ struct GLI_tdstCamera_  *GLI_g_p_stCurrentCam;
 struct GLD_tdstViewportAttributes_ *DAT_007e6440;
 
 void FUN_0047fe10(void);
-IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices);
-IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads);
 
 void GLI_v_StopDrawingRain(void);
+
+IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices);
+IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads);
 
 void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lUnused)
 {
@@ -729,4 +734,71 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             FUN_0048ccd0(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
     }
     DAT_007e6418 = FALSE;
+}
+
+IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)
+{
+    IDirect3DVertexBuffer8 *p_stVertexBuffer;
+    struct _D3DVERTEXBUFFER_DESC stDesc;
+    HRESULT hr;
+
+    stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
+    if (!FUN_00470670())
+        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
+    stDesc.Size = lNbVertices * sizeof(struct GLI_tdstSpriteVertex_);
+    stDesc.FVF = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
+    stDesc.Pool = D3DPOOL_DEFAULT;
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
+    if (FAILED(hr))
+    {
+        FUN_00470b30(hr);
+        return NULL;
+    }
+    return p_stVertexBuffer;
+}
+
+IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads)
+{
+    IDirect3DIndexBuffer8 *p_stIndexBuffer;
+    unsigned short *p_uwIndex = NULL;
+    struct _D3DINDEXBUFFER_DESC stDesc;
+    unsigned long ulNbVertices;
+    unsigned long i;
+    HRESULT hr;
+
+    ulNbVertices = lNbQuads * 4;
+    stDesc.Usage = D3DUSAGE_DYNAMIC;
+    if (!FUN_00470670())
+        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
+    stDesc.Format = D3DFMT_INDEX16;
+    stDesc.Pool = D3DPOOL_SYSTEMMEM;
+    stDesc.Size = ulNbVertices * 6 / 4 * sizeof(short);
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.Format, stDesc.Pool, &p_stIndexBuffer);
+    if (FAILED(hr))
+    {
+        FUN_00470b30(hr);
+        return NULL;
+    }
+    if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_uwIndex, D3DLOCK_DISCARD)))
+    {
+        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        return NULL;
+    }
+    if (p_uwIndex == NULL)
+        return NULL;
+    for (i = 0; i < ulNbVertices * 6 / 24; i++)
+    {
+        p_uwIndex[i * 6] = (unsigned short)(i * 4);
+        p_uwIndex[i * 6 + 1] = (unsigned short)(i * 4 + 1);
+        p_uwIndex[i * 6 + 2] = (unsigned short)(i * 4 + 2);
+        p_uwIndex[i * 6 + 3] = (unsigned short)(i * 4);
+        p_uwIndex[i * 6 + 4] = (unsigned short)(i * 4 + 2);
+        p_uwIndex[i * 6 + 5] = (unsigned short)(i * 4 + 3);
+    }
+    if (FAILED(p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer)))
+    {
+        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        return NULL;
+    }
+    return p_stIndexBuffer;
 }

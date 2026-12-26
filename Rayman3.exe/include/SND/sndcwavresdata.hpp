@@ -168,7 +168,7 @@ public:
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel) = 0;
     virtual float fv_fGetPan(unsigned int uiChannel) = 0;
     virtual void fv_vSetSpace(float f_Unknown, unsigned int uiChannel) {}
-    virtual float fv_fGetSpace(unsigned int uiChannel) { return 0.5f; }
+    virtual float fv_fGetSpace(unsigned int uiChannel) { return 1.0f; }
 };
 
 struct sUnknownWav10

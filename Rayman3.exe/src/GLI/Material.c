@@ -146,6 +146,32 @@ long FUN_00485bd0(void)
 	return 1;
 }
 
+void __cdecl GLI_xSetMaterialTextureScrollingCoef( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
+{
+	if (fUSpeed != MTH_C_ZERO)
+	{
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 2;
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = fUSpeed;
+	}
+	else
+	{
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~2;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = fUSpeed;
+	}
+	if (fVSpeed != MTH_C_ZERO)
+	{
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 4;
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = fVSpeed;
+	}
+	else
+	{
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~4;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = fVSpeed;
+	}
+}
+
 void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
 {
 	if (bSwitch)

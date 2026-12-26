@@ -212,6 +212,7 @@ typedef struct _D3DVIEWPORT8
 #define D3DCOLORWRITEENABLE_RED   (1L<<0)
 #define D3DCOLORWRITEENABLE_GREEN (1L<<1)
 #define D3DCOLORWRITEENABLE_BLUE  (1L<<2)
+#define D3DCOLORWRITEENABLE_ALPHA (1L<<3)
 #define D3DSHADE_FLAT           1
 #define D3DSHADE_GOURAUD        2
 #define D3DBLEND_ZERO           1
@@ -219,10 +220,12 @@ typedef struct _D3DVIEWPORT8
 #define D3DBLEND_SRCCOLOR       3
 #define D3DBLEND_SRCALPHA       5
 #define D3DBLEND_INVSRCALPHA    6
+#define D3DBLEND_DESTALPHA      7
 #define D3DBLEND_DESTCOLOR      9
 #define D3DCULL_NONE            1
 #define D3DCULL_CW              2
 #define D3DCULL_CCW             3
+#define D3DCMP_EQUAL            3
 #define D3DCMP_LESSEQUAL        4
 #define D3DCMP_GREATEREQUAL     7
 #define D3DCMP_ALWAYS           8
@@ -233,6 +236,9 @@ typedef struct _D3DVIEWPORT8
 #define D3DTS_VIEW              2
 #define D3DTS_PROJECTION        3
 #define D3DTS_TEXTURE0          16
+#define D3DTS_TEXTURE1          17
+#define D3DTS_TEXTURE2          18
+#define D3DTS_TEXTURE3          19
 #define D3DTS_WORLD             256
 #define D3DPT_TRIANGLELIST      4
 #define D3DPT_TRIANGLESTRIP     5
