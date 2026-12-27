@@ -21,8 +21,6 @@ IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 IDirect3DSurface8        *GLI_g_p_stDepthStencil;
 extern D3DFORMAT          GLI_g_eAdapterFormat;
-extern IDirect3D8        *GLI_g_p_stD3D;
-extern unsigned long      GLI_g_ulAdapter;
 
 void __cdecl GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU1, float xU0, float xV1, float xV0, ACP_tdxHandleOfMaterial hMaterial);
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;

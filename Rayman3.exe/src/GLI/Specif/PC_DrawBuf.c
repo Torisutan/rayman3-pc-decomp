@@ -17,8 +17,8 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_HeatFx.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "GLI/Specif/PC_DrawList.h"
 
-extern unsigned long     DAT_007e5adc;
 extern unsigned long     DAT_007e7d04;
 extern long              DAT_007e7d08;
 extern long              DAT_007e7d0c;
@@ -27,23 +27,14 @@ extern unsigned long     DAT_007e7d20;
 extern long              DAT_007e7d24;
 extern long              DAT_007e7d28;
 extern long              DAT_007e7d2c;
-extern void *DAT_007e7d70[2];
-extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
-extern float             DAT_007eb220[];
 void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
-extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
-extern char GLI_g_cCurrentVertexBuffers;
-extern long GLI_g_lNbVertexBuffers;
 short ISI_fn_xGetNbVertexRLI(void* _hISI);
 
 void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 void FUN_0048abf0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor);
 void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 
-extern ACP_tdxHandleOfObject *DAT_005f5e74;
-extern long              DAT_005f5e78;
-extern unsigned char DAT_007d7c58;
 void FUN_00488260(ACP_tdxHandleOfObject hObject, long lFirstPoint, short xElement, long lNbPoints, long bShared);
 long FUN_004863a0(struct GLI_tdstMaterial_* p_stMaterial);
 void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);

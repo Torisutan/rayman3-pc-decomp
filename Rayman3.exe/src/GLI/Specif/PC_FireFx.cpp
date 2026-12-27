@@ -14,15 +14,16 @@ extern "C" {
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
 }
+#include "ago/C_Vector.h"
 
 struct tdstFireParticle
 {
-    MTH4D_tdstVector_ stPosition;
-    MTH4D_tdstVector_ stSpeed;
-    float             fAlpha;
-    float             fAlphaSpeed;
-    float             fSize;
-    float             fUnknown2C;
+    C_Vector stPosition;
+    C_Vector stSpeed;
+    float    fAlpha;
+    float    fAlphaSpeed;
+    float    fSize;
+    float    fUnknown2C;
 };
 
 class CUnknownFireBase
@@ -42,7 +43,7 @@ public:
     void FUN_00497400(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
-    MTH4D_tdstVector_                 m_stPosition;
+    C_Vector                          m_stPosition;
     float                             m_fUnknown18;
     tdstFireParticle                 *m_d_stParticles;
     unsigned long                     m_ulNbParticles;
@@ -90,10 +91,7 @@ void CUnknownFire::FUN_004970d0(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMateria
 {
     unsigned long i, ulNb;
 
-    m_stPosition.xX = p_stPosition->xX;
-    m_stPosition.xY = p_stPosition->xY;
-    m_stPosition.xZ = p_stPosition->xZ;
-    m_stPosition.xW = 1.0f;
+    m_stPosition = *p_stPosition;
     p_stMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = p_stMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] =
         p_stMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[0] = p_stMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
     ulNb = m_ulNbParticles;
@@ -106,21 +104,55 @@ void CUnknownFire::FUN_004970d0(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMateria
 
 void CUnknownFire::FUN_00497150(tdstFireParticle *p_stParticle)
 {
-    MTH4D_tdstVector_ *p_stSpeed = &p_stParticle->stSpeed;
+    C_Vector *p_stSpeed = &p_stParticle->stSpeed;
 
-    p_stSpeed->xX = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
-    p_stSpeed->xY = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
-    p_stSpeed->xZ = FLOAT_RANGED_RANDOM(4.3f, 7.2f);
-    p_stSpeed->xW = 0.0f;
-    p_stParticle->stPosition.xX = m_stPosition.xX;
-    p_stParticle->stPosition.xY = m_stPosition.xY;
-    p_stParticle->stPosition.xZ = m_stPosition.xZ;
-    p_stParticle->stPosition.xW = m_stPosition.xW;
-    p_stParticle->stPosition.xX += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
-    p_stParticle->stPosition.xY += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+    p_stSpeed->Vector[0] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+    p_stSpeed->Vector[1] = FLOAT_RANGED_RANDOM(-2.0f, 2.0f);
+    p_stSpeed->Vector[2] = FLOAT_RANGED_RANDOM(4.3f, 7.2f);
+    p_stSpeed->Vector[3] = 0.0f;
+    p_stParticle->stPosition = m_stPosition;
+    p_stParticle->stPosition.Vector[0] += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
+    p_stParticle->stPosition.Vector[1] += FLOAT_RANGED_RANDOM(-0.2f, 0.2f);
     p_stParticle->fAlpha = FLOAT_RANGED_RANDOM(50.0f, 80.0f);
     p_stParticle->fAlphaSpeed = FLOAT_RANGED_RANDOM(50.0f, 100.0f);
     p_stParticle->fSize = FLOAT_RANGED_RANDOM(0.6f, 0.85f);
+}
+
+void CUnknownFire::FUN_00497290(float fTime)
+{
+    tdstFireParticle *d_stParticles;
+    C_Vector          stMove;
+    unsigned long     i, ulNb;
+    float             fUp, fShrink, fCentre;
+
+    if (g_stEngineStructure.bEngineFrozen)
+        return;
+    if (fTime > g_stEngineStructure.stEngineTimer.xFrameLength * 2.0f || fTime < 0.0f)
+        fTime = g_stEngineStructure.stEngineTimer.xFrameLength;
+    fUp = fTime * 50.0f;
+    fShrink = fTime * 1.95f;
+    m_fLastTime = (float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    fCentre = (fTime / 0.032f) * 0.6f;
+    ulNb = m_ulNbParticles;
+    d_stParticles = m_d_stParticles;
+    for (i = 0; i != ulNb; i++)
+    {
+        stMove = d_stParticles[i].stSpeed;
+        stMove *= fTime;
+        d_stParticles[i].stPosition += stMove;
+        d_stParticles[i].stSpeed[2] += fUp;
+        stMove = m_stPosition;
+        stMove[0] -= d_stParticles[i].stPosition[0];
+        stMove[1] -= d_stParticles[i].stPosition[1];
+        stMove[2] = 0.0f;
+        stMove[0] *= fCentre;
+        stMove[1] *= fCentre;
+        d_stParticles[i].stSpeed += stMove;
+        d_stParticles[i].fAlpha -= d_stParticles[i].fAlphaSpeed * fTime;
+        d_stParticles[i].fSize -= fShrink;
+        if (d_stParticles[i].fAlpha <= 0.0f || d_stParticles[i].fSize <= 0.0f)
+            FUN_00497150(&d_stParticles[i]);
+    }
 }
 
 void CUnknownFire::FUN_00497400(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial)

@@ -32,10 +32,6 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-extern ACP_tdxHandleOfObject *DAT_005f5e74;
-extern long DAT_005f5e78;
-extern long *DAT_005f5e7c;
-
 extern unsigned char DAT_007db015;
 extern void* DAT_007db020[512];
 extern void* DAT_007db820[512];

@@ -130,3 +130,32 @@ void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     m_oRolloff.f_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_b3D);
 }
+
+void usnd::CActorResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
+{
+    unsigned int uiNbIds = 0;
+    unsigned int uiNbObjs = 0;
+
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+    {
+        CRefIdObj *po_Obj = *it;
+
+        if (po_Obj)
+        {
+            if (uiNbObjs < rui_NbObjs)
+                *ppo_Objs++ = po_Obj;
+            uiNbObjs++;
+        }
+        else
+        {
+            if (uiNbIds < rui_NbIds)
+            {
+                *po_Ids = (*it).f_roGetId();
+                po_Ids++;
+            }
+            uiNbIds++;
+        }
+    }
+    rui_NbObjs = uiNbObjs;
+    rui_NbIds = uiNbIds;
+}

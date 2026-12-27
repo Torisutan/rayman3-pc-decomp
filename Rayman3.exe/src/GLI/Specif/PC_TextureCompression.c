@@ -11,9 +11,6 @@
 
 unsigned char TEX_ucGetTextureQualityLevel (struct GLI_tdstTexture_ *p_stTexture);
 
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-
 long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat);
 
 long GLI_lCompressTexturesSizeInX(struct GLI_tdstTexture_ *hTexture, long lFormat)

@@ -15,8 +15,6 @@ unsigned long            GLI_g_ulFadeNumberOfFrameOut;
 unsigned long            GLI_g_ulFadeCurrentFrameIn;
 unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
-extern IDirect3D8       *GLI_g_p_stD3D;
-extern HWND              GLI_g_hWindow;
 extern HANDLE            DAT_007d83a8;
 
 short fn_hGetGLDDevice(long lDevice);

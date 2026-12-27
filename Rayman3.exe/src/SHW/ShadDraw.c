@@ -14,8 +14,7 @@
 #include "ago.h"
 
 #include "GLI.h"
-
-extern unsigned char DAT_0063be50;
+#include "GLI/Specif/PC_Device.h"
 
 void SHW_fn_vInitShadowCounter(void);
 void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);

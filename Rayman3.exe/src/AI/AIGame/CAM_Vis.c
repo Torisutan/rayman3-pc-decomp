@@ -19,7 +19,7 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
-char CAM_fn_cFindCorrectPosWithDir ( struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stDir, struct MTH3D_tdstVector_ *_p_stCompute, char _cMode );
+#define CONSTANT_NOBETTERPOS	(CAM_g_stCameraConstants.wFlags & 0x0020)
 
 unsigned short guw_NbVectorArrayCpt = 0;
 
@@ -827,6 +827,102 @@ void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
     }
 }
 
+void CAM_fn_vTestBadVisibility(struct CAM_tdstUpdateCamera_	*_p_stStruct)
+{
+
+    struct MTH3D_tdstVector_	stComputeVector, stTempVector;
+
+    if
+    (
+    (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+    &&	(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
+    )
+    return;
+
+    if
+    (
+    (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+
+    ||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+    )
+    return;
+
+        _p_stStruct->hCineinfo->xCounter2 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter2,g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
+
+        if(MTH_M_bLess(_p_stStruct->hCineinfo->xCounter2 , CAM_C_xTickTimeTestVisibility))
+            return;
+
+        _p_stStruct->hCineinfo->xCounter2 = MTH_C_ZERO;
+
+        if(MTH_M_bIsNull(_p_stStruct->hCineinfo->xCounter3))
+        {
+
+            if(MTH_M_bGreater(_p_stStruct->hCineinfo->xCounter4 , MTH_M_xMul(MTH_M_xLongToReal(10000),g_stEngineStructure.stEngineTimer.xFrameLength)))
+
+            cCanTestStatic = 0;
+            else
+            {
+                struct MTH3D_tdstVector_ stVectorNull;
+
+                MTH3D_M_vNullVector(&stVectorNull);
+
+                MTH3D_M_vCopyVector(&stComputeVector, DNM_M_p_stReportGetLastMove(_p_stStruct->p_stReport));
+                MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stTargetedPersoRealPos, &_p_stStruct->stCurrentCameraPos);
+
+                if
+                (
+                (!CAM_fn_bEqualVectorWithEpsilon(&stComputeVector, &stVectorNull, MTH_C_EpsilonPlus))
+                &&	(!CAM_fn_bEqualVectorWithEpsilon(&stTempVector, &stVectorNull, MTH_C_EpsilonPlus))
+                )
+                {
+                    MTH3D_M_vNormalizeVector(&stComputeVector, &stComputeVector);
+                    MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+                    if(MTH_M_bGreater(MTH_M_xAbs(MTH3D_M_xDotProductVector(&stTempVector, &stComputeVector)), MTH_M_xConstFloatToReal(0.9f)))
+                        cCanTestStatic = 0;
+                }
+            }
+
+    }
+
+        if(!CAM_fn_cCameraCantSee(_p_stStruct, &_p_stStruct->stTargetedPersoRealPos, &_p_stStruct->stCurrentCameraPos))
+        {
+
+            _p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
+            return;
+        }
+
+        _p_stStruct->hCineinfo->xCounter3 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter3,g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
+
+        if(MTH_M_bGreater(_p_stStruct->hCineinfo->xCounter3 , CAM_C_xTickTimeFailureCantSee))
+        {
+
+            _p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
+            CAM_fn_vForceFailureVisibility(_p_stStruct);
+            return;
+        }
+
+    if
+    (
+    (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+    ||	(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+    ||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+    )
+    return;
+    if(!CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &_p_stStruct->stWantedCameraPos, C_mode_MUSTGO|C_mode_MUSTSEE))
+        return;
+
+        _p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+        _p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
+
+    if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, C_mode_MUSTGO|C_mode_MUSTSEE))
+        CAM_fn_vForceFailureVisibility(_p_stStruct);
+    else
+    {
+        CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stComputeVector);
+        _p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_ConstraintMoveVisFailure;
+    }
+}
+
 void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     char cMode;
@@ -969,4 +1065,38 @@ void CAM_fn_vRestoreNormalState(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 	_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
 
 	CAM_fn_vComputeMovePosWithDynTheta(_p_stStruct);
+}
+
+void CAM_fn_vCheckForABetterPos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+    struct MTH3D_tdstVector_	stComputeVector;
+    char				cRes;
+
+        _p_stStruct->hCineinfo->xCounter1 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter1,g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
+
+        if(MTH_M_bGreaterEqual(_p_stStruct->hCineinfo->xCounter1 , CAM_C_xTickTimeFindBetterPos) && (!(CONSTANT_NOBETTERPOS)) && _p_stStruct->hCineinfo->bCanDoBestPos)
+        {
+
+            _p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+
+        cRes = CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, C_mode_MUSTGO|C_mode_MUSTSEE|C_mode_MORE_CORRECT);
+        if(cRes)
+        {
+            if(cRes == 1)
+            {
+                CAM_fn_vRestoreNormalState(_p_stStruct);
+            }
+            else
+            {
+                CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stComputeVector);
+                if(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_ConstraintMoveVisFailure)
+                    cJustBetterPos = 1;
+                else
+                    cJustBetterPos = 0;
+                _p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
+            }
+            _p_stStruct->hCineinfo->bCanDoBestPos = FALSE;
+        }
+    }
 }

@@ -6,10 +6,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 char DAT_007e7c00[256];
-extern struct GLI_tdstMaterial_ **DAT_005bfad4;
-
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
 long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
 {

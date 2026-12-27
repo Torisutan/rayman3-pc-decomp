@@ -15,6 +15,12 @@ struct CUUID
     CUUID(const CUUID &ro_Id);
     CUUID(const char *cz_Id) { f_bSetIdFromString(cz_Id); }
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
+    CUUID &operator=(const CUUID &ro_Id)
+    {
+        m_uiHighWord = ro_Id.m_uiHighWord;
+        m_uiLowWord = ro_Id.m_uiLowWord;
+        return *this;
+    }
     bool operator==(const CUUID &ro_Id) const { return ro_Id.m_uiHighWord == m_uiHighWord && ro_Id.m_uiLowWord == m_uiLowWord; }
     bool operator<(const CUUID &ro_Id) const
     {

@@ -50,8 +50,6 @@
     if (!(ulFVF & D3DFVF_NORMAL)) \
         (_ucSize) -= 3; \
 }
-extern unsigned long     GLI_g_ulVertexShader;
-extern unsigned long     DAT_007e5adc;
 void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
 void FUN_004974f0(void *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
 void FUN_004979e0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
@@ -60,19 +58,15 @@ BOOL FUN_00497a40(void);
 void FUN_00497a70(void);
 void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
 
-extern D3DMATRIX         DAT_005c0338;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
-extern struct ISI_tdstColor_ *DAT_007eb184;
 extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
 extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
 extern struct GEO_tdstColor_ DAT_007e6020[50];
-extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
 extern unsigned int      SCT_g_DrawingMirrored;
 extern unsigned int      g_lNbListOfCheapCharacterList;
 extern long              DAT_005bf684;
 extern long              DAT_005e6c28;
-extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 
 unsigned char            DAT_0063be3c;
 IDirect3DVertexBuffer8  *DAT_0063be40;
@@ -495,7 +489,6 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, (_lStage), D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2); \
         DAT_007eb020[_lStage].xTextureTransformFlags = (float)D3DTTFF_COUNT2; \
     }
-extern D3DMATRIX DAT_005bf9d0;
 static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_tdstMultiMaterial_ *p_stMaterial)
 {
     unsigned long eTransform;

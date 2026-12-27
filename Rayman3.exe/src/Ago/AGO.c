@@ -17,6 +17,9 @@
 #include "GLI.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
+__inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
+__inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
+
 void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat);
 void CreateType158AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter);
 void FUN_004a1580(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
@@ -254,19 +257,24 @@ __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struc
     if (p_stDst == p_stA || p_stDst == p_stB)
     {
         struct MTH4D_tdstVector_ stTmp;
-        stTmp.xX = p_stA->xY * p_stB->xZ - p_stA->xZ * p_stB->xY;
-        stTmp.xY = p_stA->xZ * p_stB->xX - p_stA->xX * p_stB->xZ;
-        stTmp.xZ = p_stA->xX * p_stB->xY - p_stA->xY * p_stB->xX;
+        stTmp.xX = (p_stA->xY) * (p_stB->xZ) - (p_stA->xZ) * (p_stB->xY);
+        stTmp.xY = (p_stA->xZ) * (p_stB->xX) - (p_stA->xX) * (p_stB->xZ);
+        stTmp.xZ = (p_stA->xX) * (p_stB->xY) - (p_stA->xY) * (p_stB->xX);
         stTmp.xW = 1.0f;
         *p_stDst = stTmp;
     }
     else
     {
-        p_stDst->xX = p_stA->xY * p_stB->xZ - p_stA->xZ * p_stB->xY;
-        p_stDst->xY = p_stA->xZ * p_stB->xX - p_stA->xX * p_stB->xZ;
-        p_stDst->xZ = p_stA->xX * p_stB->xY - p_stA->xY * p_stB->xX;
+        p_stDst->xX = (p_stA->xY) * (p_stB->xZ) - (p_stA->xZ) * (p_stB->xY);
+        p_stDst->xY = (p_stA->xZ) * (p_stB->xX) - (p_stA->xX) * (p_stB->xZ);
+        p_stDst->xZ = (p_stA->xX) * (p_stB->xY) - (p_stA->xY) * (p_stB->xX);
         p_stDst->xW = 1.0f;
     }
+}
+
+__inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
+{
+    return MTH3D_M_xDotProductVector(p_stA, p_stB);
 }
 
 static __inline float AGO_MTH_xSqrt(float xValue)
@@ -4422,6 +4430,48 @@ void FUN_004a7c30(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 void FUN_004a7ca0(void)
 {
     AGO_g_NbFootSteps = 0;
+}
+
+void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ Normal, void* hVisualMaterial)
+{
+    unsigned long i;
+    unsigned long Mini;
+    struct MTH4D_tdstVector_ Temp;
+    struct tdstFootStep_* p;
+
+    if (AGO_g_NbFootSteps == 100)
+    {
+        p = AGO_g_FootSteps;
+        Mini = 0;
+        for (i = 1; i < 100; i++)
+            if (p[i].fAlpha < p[Mini].fAlpha)
+                Mini = i;
+        p = &AGO_g_FootSteps[Mini];
+    }
+    else
+        p = &AGO_g_FootSteps[AGO_g_NbFootSteps++];
+
+    p->Position.xX = Pos[0]; p->Position.xY = Pos[1]; p->Position.xZ = Pos[2]; p->Position.xW = 1.0f;
+    p->Direction1.xX = Direction[0]; p->Direction1.xY = Direction[1]; p->Direction1.xZ = Direction[2]; p->Direction1.xW = 0.0f;
+
+    AGO_vCrossProductVector4D(&p->Direction2, &p->Direction1, &Normal);
+    AGO_vCrossProductVector4D(&Temp, &p->Direction2, &Normal);
+
+    if (AGO_xDotProductVector4D(&Temp, &p->Direction1) > 0.0f)
+    {
+        p->Direction1.xX = Temp.xX;
+        p->Direction1.xY = Temp.xY;
+        p->Direction1.xZ = Temp.xZ;
+    }
+    else
+    {
+        p->Direction1.xX = -Temp.xX;
+        p->Direction1.xY = -Temp.xY;
+        p->Direction1.xZ = -Temp.xZ;
+    }
+
+    p->fAlpha = 1.0f;
+    p->hVisualMaterial = hVisualMaterial;
 }
 
 void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport)

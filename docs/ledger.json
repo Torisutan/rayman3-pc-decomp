@@ -4661,6 +4661,12 @@
   "len": 410,
   "status": "EXACT"
  },
+ "0041dd90": {
+  "name": "?fv_vGetReferencedObjects@CRandomResData@usnd@@UAEXPAPAVCRefIdObj@2@AAIPAUCUUID@2@1@Z",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 149,
+  "status": "EXACT"
+ },
  "0041de30": {
   "name": "$E18",
   "src": "Rayman3.exe/src/SND/sndceventresdata.cpp",
@@ -4877,6 +4883,12 @@
   "len": 79,
   "status": "EXACT"
  },
+ "0041f120": {
+  "name": "?fv_vGetReferencedObjects@CActorResData@usnd@@UAEXPAPAVCRefIdObj@2@AAIPAUCUUID@2@1@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 160,
+  "status": "EXACT"
+ },
  "0041f1c0": {
   "name": "?erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
@@ -5049,6 +5061,12 @@
   "name": "?FUN_00420760@CProgramResData@usnd@@QAEXABUCUUID@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
   "len": 161,
+  "status": "EXACT"
+ },
+ "00420810": {
+  "name": "?fv_vGetReferencedObjects@CProgramResData@usnd@@UAEXPAPAVCRefIdObj@2@AAIPAUCUUID@2@1@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogramresdata.cpp",
+  "len": 145,
   "status": "EXACT"
  },
  "004208b0": {
@@ -18587,6 +18605,12 @@
   "len": 319,
   "status": "EXACT"
  },
+ "00497290": {
+  "name": "?FUN_00497290@CUnknownFire@@QAEXM@Z",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_FireFx.cpp",
+  "len": 362,
+  "status": "EXACT"
+ },
  "00497400": {
   "name": "?FUN_00497400@CUnknownFire@@QAEXPAUGLD_tdstViewportAttributes_@@PAUGLI_tdstMaterial_@@@Z",
   "src": "Rayman3.exe/src/GLI/Specif/PC_FireFx.cpp",
@@ -20031,6 +20055,12 @@
   "name": "FUN_004a7ca0",
   "src": "Rayman3.exe/src/Ago/AGO.c",
   "len": 11,
+  "status": "EXACT"
+ },
+ "004a7cb0": {
+  "name": "AGO_vCreateFootStep",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 590,
   "status": "EXACT"
  },
  "004a7f00": {
@@ -25625,6 +25655,12 @@
   "len": 86,
   "status": "EXACT"
  },
+ "004e58a0": {
+  "name": "CAM_fn_vTestBadVisibility",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 816,
+  "status": "EXACT"
+ },
  "004e5bd0": {
   "name": "CAM_fn_vTestOppositeCollision",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
@@ -25659,6 +25695,12 @@
   "name": "CAM_fn_vRestoreNormalState",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
   "len": 63,
+  "status": "EXACT"
+ },
+ "004e5f70": {
+  "name": "CAM_fn_vCheckForABetterPos",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 212,
   "status": "EXACT"
  },
  "004e6050": {

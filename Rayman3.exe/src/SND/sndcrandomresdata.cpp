@@ -77,6 +77,36 @@ CResType &usnd::CRandomResData::fv_roGetResType(void)
     return CRandomResType::fs_roGetInst();
 }
 
+void usnd::CRandomResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
+{
+    CRandomElement *po_Element = m_poElements;
+    unsigned int uiNbIds = 0;
+    unsigned int uiNbObjs = 0;
+
+    for (unsigned int ui = 0; ui < m_uiNbElements; ui++)
+    {
+        CRefIdObj *po_Obj = po_Element->m_oResData;
+
+        if (po_Obj)
+        {
+            if (uiNbObjs < rui_NbObjs)
+                *ppo_Objs++ = po_Obj;
+            uiNbObjs++;
+        }
+        else
+        {
+            if (uiNbIds < rui_NbIds)
+            {
+                *po_Ids = po_Element->m_oResData.f_roGetId();
+                po_Ids++;
+            }
+            uiNbIds++;
+        }
+    }
+    rui_NbObjs = uiNbObjs;
+    rui_NbIds = uiNbIds;
+}
+
 void usnd::CRandomResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CResData::fv_vReadFromFlow(ro_Flow);

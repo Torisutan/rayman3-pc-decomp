@@ -4,6 +4,13 @@
 #include "GLI/Specif/d3d8.h"
 #include "HDL.h"
 
+extern HWND GLI_g_hWindow;
+extern IDirect3D8 *GLI_g_p_stD3D;
+extern unsigned long GLI_g_ulAdapter;
+extern unsigned long GLI_g_ulVertexShader;
+extern unsigned char DAT_0063be50;
+extern unsigned char DAT_007edd65;
+
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern char DAT_005bf694[];
 

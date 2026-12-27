@@ -20,6 +20,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/Specif/PC_Quads.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
 #define C_HatchLines 8192
 #define GLI_M_vGetVertexColor(_i) \
@@ -51,8 +52,6 @@
 unsigned long            DAT_005bfb14 = 1;
 unsigned long            DAT_00637db4;
 unsigned long            DAT_00637db8;
-extern float             DAT_007eb220[];
-extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 long FUN_00486340(struct GLI_tdstMaterial_ *hMaterial);
 long FUN_00486370(struct GLI_tdstMaterial_ *hMaterial);
 struct tdstHatchTriangle_

@@ -198,6 +198,35 @@ void usnd::CProgramResData::FUN_00420760(const CUUID &ro_Id)
     m_oUnknown118.push_back(CIdObjPtr<CResData>(ro_Id));
 }
 
+void usnd::CProgramResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
+{
+    unsigned int uiNbIds = 0;
+    unsigned int uiNbObjs = 0;
+
+    for (slist< CIdObjPtr<CResData> >::iterator it = m_oUnknown118.begin(); it != m_oUnknown118.end(); it++)
+    {
+        CRefIdObj *po_Obj = *it;
+
+        if (po_Obj)
+        {
+            if (uiNbObjs < rui_NbObjs)
+                *ppo_Objs++ = po_Obj;
+            uiNbObjs++;
+        }
+        else
+        {
+            if (uiNbIds < rui_NbIds)
+            {
+                *po_Ids = (*it).f_roGetId();
+                po_Ids++;
+            }
+            uiNbIds++;
+        }
+    }
+    rui_NbObjs = uiNbObjs;
+    rui_NbIds = uiNbIds;
+}
+
 void usnd::CProgramResData::FUN_004208b0(void)
 {
     if (m_p_ucData)

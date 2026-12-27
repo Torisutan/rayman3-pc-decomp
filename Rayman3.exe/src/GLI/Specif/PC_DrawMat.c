@@ -17,8 +17,6 @@ extern unsigned char DAT_005f5e3a;
 BOOL FUN_00497aa0(void);
 
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
-extern D3DMATRIX         DAT_005bf9d0;
 
 float                    DAT_005f5e20;
 unsigned long            DAT_005f5e2c;

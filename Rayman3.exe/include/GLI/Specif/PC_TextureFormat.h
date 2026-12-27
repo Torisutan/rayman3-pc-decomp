@@ -4,6 +4,10 @@
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 
+extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
+extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+extern struct GLI_tdstMaterial_ **DAT_005bfad4;
+
 void TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 void FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 char *FUN_00489fd0(void);

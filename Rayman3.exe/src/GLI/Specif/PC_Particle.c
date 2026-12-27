@@ -10,7 +10,6 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DrawMat.h"
 
-extern D3DMATRIX         DAT_005c0338;
 extern float             DAT_007e3a60[4], DAT_007e3a70[4];
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 

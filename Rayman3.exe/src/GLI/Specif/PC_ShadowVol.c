@@ -14,13 +14,12 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_ShadowVol.h"
 #include "GLI/Specif/PC_Stencil.h"
+#include "GLI/Specif/PC_Device.h"
 
 extern long              DAT_005bfaf8;
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
-extern unsigned char     DAT_0063be50;
 extern unsigned char     DAT_00637d8c;
-extern struct ISI_tdstColor_ *DAT_007eb184;
 unsigned long            GLI_g_ulDynShadowCpt;
 unsigned long            DAT_005f5ea0;
 unsigned long            DAT_005f5ea4;

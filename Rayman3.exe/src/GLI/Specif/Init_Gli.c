@@ -12,8 +12,8 @@
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
-extern float DAT_007eb220[512];
 long FUN_00471260(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer);
 
 long                     g_lGliInit;

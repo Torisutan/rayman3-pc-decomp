@@ -22,6 +22,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Surface.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
 #define GLI_C_lNbFrameRates 60
 static unsigned char         DAT_005bf690 = 1;
@@ -41,8 +42,6 @@ extern char DAT_007edb40[512];
 
 extern unsigned char DAT_007edd64;
 extern unsigned char GLI_g_bTrilinear;
-extern unsigned long GLI_g_ulAdapter;
-extern unsigned char DAT_007edd65;
 
 float                DAT_007edd80;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
@@ -50,24 +49,13 @@ GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 DAT_005bf694[] = "Bmp";
 struct FIL_tdstGF_   DAT_007edb20;
-extern IDirect3D8   *GLI_g_p_stD3D;
-extern HWND          GLI_g_hWindow;
 
-extern unsigned long  GLI_g_ulVertexShader;
-extern unsigned char  DAT_0063be50;
 extern unsigned long  DAT_007eafa8;
 extern IDirect3DTexture8 *DAT_007eb048;
 extern IDirect3DTexture8 *DAT_007eb074;
 
 void FUN_0046f870(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
 
-extern ACP_tdxHandleOfObject *DAT_005f5e74;
-extern long              DAT_005f5e78;
-extern long             *DAT_005f5e7c;
-extern unsigned char    *DAT_005f5e8c;
-extern ACP_tdxHandleOfObject *DAT_007efbbc;
-extern long              DAT_007eeeec;
-extern char             *DAT_007eeee0;
 unsigned char fn_bDoTransition(void);
 void FUN_00499620(void);
 void FUN_00497ab0(void);

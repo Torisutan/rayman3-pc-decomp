@@ -6,12 +6,11 @@
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GLI/Specif/PC_HeatFx.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "GLI/Specif/PC_Device.h"
 
 BOOL                     DAT_0063be48;
 BOOL                     DAT_0063be4c;
 struct tdstGliCaps_      GLI_g_stCaps;
-extern IDirect3D8       *GLI_g_p_stD3D;
-extern unsigned long     GLI_g_ulAdapter;
 
 BOOL FUN_00496a90(D3DCAPS8 *p_stCaps)
 {

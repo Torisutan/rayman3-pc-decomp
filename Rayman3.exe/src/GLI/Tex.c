@@ -19,17 +19,15 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_TextureCompression.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
 extern char g_szCDRomPath[];
 
 void FUN_00447860(void);
 void FUN_00447890(void);
 
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
-extern unsigned char DAT_007d7c58;
 
 unsigned long         GLI_gsCurrentMemoryChannel;
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
@@ -493,9 +491,7 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
         FUN_00401100(szMessage, "Unknown texture name");
 }
 
-extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern unsigned long DAT_005f5e80;
-extern unsigned char DAT_007edd65;
 unsigned char FUN_00496b60(D3DFORMAT eFormat);
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {

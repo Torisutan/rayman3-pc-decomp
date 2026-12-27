@@ -49,6 +49,8 @@
 #include "cdapfn.h"
 #include "GLI/Specif/Init_Gli.h"
 #include "VIG/Specif/PC_Vignette.h"
+#include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI/Specif/PC_TextureFormat.h"
 
 CDAPFN_DECLARE_GLOBAL(PLD_fn_vLoadFix);
 void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
@@ -82,16 +84,8 @@ struct GLI_PC_stProgressUi
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];
 };
-extern ACP_tdxHandleOfObject *DAT_005f5e74;
-extern long              DAT_005f5e78;
-extern long             *DAT_005f5e7c;
-extern unsigned char    *DAT_005f5e8c;
-extern ACP_tdxHandleOfObject *DAT_007efbbc;
-extern long              DAT_007eeeec;
-extern char             *DAT_007eeee0;
 extern struct GLI_tdstTexture_ *DAT_007eba20;
 extern unsigned long     DAT_005f5e80;
-extern struct GLI_tdstMaterial_ **DAT_005bfad4;
 extern long              DAT_005d2c8c;
 extern unsigned char     g_bFrozenWhenStart;
 void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
@@ -103,8 +97,6 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 
 void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest);
 
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 extern struct GLI_tdstTexture_ *DAT_007f0be0[1024];
 extern unsigned long DAT_007efbe0[1024];
 

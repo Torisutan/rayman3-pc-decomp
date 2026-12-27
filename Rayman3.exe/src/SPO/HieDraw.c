@@ -26,7 +26,6 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_HatchLines.h"
 
-extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, float xRadiusOfSphere, int lDrawModeMask);
 void GLI_vSetLensFlareRef(struct HIE_tdstSuperObject_ *hSprObj);
 struct GEO_tdstBoundingSphere_* PO_fn_hGetBoundingVolume(struct PO_tdstPhysicalObject_* _hPhysicalObject);

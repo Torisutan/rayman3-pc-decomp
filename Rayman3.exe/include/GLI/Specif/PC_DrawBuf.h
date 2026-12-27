@@ -22,6 +22,21 @@ typedef struct GLI_tdstElementBuffers_ {
 
 struct GEO_tdstGeometricObject_;
 
+extern ACP_tdxHandleOfObject *DAT_005f5e74;
+extern long DAT_005f5e78;
+extern long *DAT_005f5e7c;
+extern unsigned char *DAT_005f5e8c;
+extern char *DAT_007eeee0;
+extern long DAT_007eeeec;
+extern ACP_tdxHandleOfObject *DAT_007efbbc;
+extern void *DAT_007e7d70[2];
+extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
+extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
+extern char GLI_g_cCurrentVertexBuffers;
+extern long GLI_g_lNbVertexBuffers;
+extern float DAT_007eb220[512];
+extern unsigned char DAT_007d7c58;
+
 long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3);
 long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
