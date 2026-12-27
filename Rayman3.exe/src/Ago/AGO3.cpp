@@ -1695,7 +1695,7 @@ void AGO3_HurricaneUpper::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* 
             fLength = 1.0f / MTH_M_xSqrt(fLength);
             pDirection->xX *= fLength;
             pDirection->xY *= fLength;
-            fDirAngle = (float)acos(pDirection->xX);
+            fDirAngle = acosf(pDirection->xX);
             if (pDirection->xY < 0.0f)
             {
                 if (pDirection->xX < 0.0f)
@@ -3363,6 +3363,87 @@ void AGO3_OrientedTarget::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* 
     m_fSize = fSize;
     if (AGO_bPrevAGOWasExtraParam)
         m_fTiltedAngle = AGO_gExtraFloatParameter * 0.017453292f;
+}
+
+void AGO3_OrientedTarget::Display(GLD_tdstViewportAttributes_* hVp)
+{
+    MTH3D_tdstVector_ stCameraPosition;
+    MTH3D_tdstVector_ stToTarget;
+    MTH3D_tdstVector_ stToCamera;
+    MAT_tdstTransformation_ stTargetTransMat;
+    MAT_tdstTransformation_ stInvCameraMatrix;
+    MAT_tdstTransformation_ stCameraMatrix;
+    MTH3D_tdstVector_ stX;
+    MTH3D_tdstVector_ stY;
+    float fLength1;
+    float fLength2;
+    float fZAngle;
+    float fCos;
+
+    GLI_xGetCameraMatrix(*(GLI_tdstCamera_**)hVp->p_vSpecificToXD, &stCameraMatrix);
+    MAT_fn_vInvert(&stInvCameraMatrix, &stCameraMatrix);
+    MTH3D_M_vCopyVector(&stCameraPosition, &stInvCameraMatrix.stTransformMatrix.stCol_3);
+    AGO_GetMainCharacterPosition(&m_stDirection);
+    MTH3D_M_vSubVector(&stToTarget, &m_stDirection, (MTH3D_tdstVector_*)&m_Position);
+    MTH3D_M_vSubVector(&stToCamera, &stCameraPosition, (MTH3D_tdstVector_*)&m_Position);
+    {
+        MTH3D_tdstVector_ v0;
+        MTH3D_tdstVector_ v1;
+        MTH3D_tdstVector_ v2;
+
+        MTH3D_M_vNormalizeVector(&v0, &stToCamera);
+        AGO_Define_OrthogonalVectorsV1Flat(&v0, &v1, &v2);
+        v1.xX = -v1.xX;
+        v1.xY = -v1.xY;
+        v1.xZ = -v1.xZ;
+        v2.xX = -v2.xX;
+        v2.xY = -v2.xY;
+        v2.xZ = -v2.xZ;
+        MAT_fn_vInitTransformationAndType(&stTargetTransMat, (MAT_tdeTranformationType_)5, &v1, &v2, &v0, 0);
+    }
+    fn_vTurnMatrixX(&stTargetTransMat, 1.5707964f - m_fTiltedAngle);
+    fLength1 = stToCamera.xX * stToCamera.xX + stToCamera.xY * stToCamera.xY;
+    if (fLength1)
+    {
+        fLength1 = MTH_M_xSqrt(fLength1);
+        fLength2 = stToTarget.xX * stToTarget.xX + stToTarget.xY * stToTarget.xY;
+        if (fLength2)
+        {
+            fLength2 = MTH_M_xSqrt(fLength2);
+            fCos = (stToTarget.xX * stToCamera.xX + stToTarget.xY * stToCamera.xY) / (fLength2 * fLength1);
+            if (fCos >= 0.9999989867f)
+                fZAngle = 0.0f;
+            else if (fCos <= -0.9999989867f)
+                fZAngle = 3.1415927f;
+            else
+                fZAngle = acosf(fCos);
+            if (stToCamera.xX * stToTarget.xY - stToCamera.xY * stToTarget.xX > 0.0f)
+                fZAngle = -fZAngle;
+            fn_vTurnMatrixZ(&stTargetTransMat, -fZAngle);
+        }
+    }
+    stX.xX = stTargetTransMat.stTransformMatrix.stCol_0.xX * m_fSize;
+    stX.xY = stTargetTransMat.stTransformMatrix.stCol_0.xY * m_fSize;
+    stX.xZ = stTargetTransMat.stTransformMatrix.stCol_0.xZ * m_fSize;
+    stY.xX = stTargetTransMat.stTransformMatrix.stCol_1.xX * m_fSize;
+    stY.xY = stTargetTransMat.stTransformMatrix.stCol_1.xY * m_fSize;
+    stY.xZ = stTargetTransMat.stTransformMatrix.stCol_1.xZ * m_fSize;
+    m_a_fSpriteVertex[1][0] = m_Position.Vector[0] + stX.xX + stY.xX;
+    m_a_fSpriteVertex[2][0] = m_Position.Vector[0] + stX.xX - stY.xX;
+    m_a_fSpriteVertex[0][0] = m_Position.Vector[0] - stX.xX + stY.xX;
+    m_a_fSpriteVertex[3][0] = m_Position.Vector[0] - stX.xX - stY.xX;
+    m_a_fSpriteVertex[2][2] = m_Position.Vector[2] + stX.xZ - stY.xZ;
+    m_a_fSpriteVertex[3][2] = m_Position.Vector[2] - stX.xZ - stY.xZ;
+    m_a_fSpriteVertex[0][2] = m_Position.Vector[2] - stX.xZ + stY.xZ;
+    m_a_fSpriteVertex[1][2] = m_Position.Vector[2] + stX.xZ + stY.xZ;
+    m_a_fSpriteVertex[0][1] = m_Position.Vector[1] - stX.xY + stY.xY;
+    m_a_fSpriteVertex[1][1] = m_Position.Vector[1] + stX.xY + stY.xY;
+    m_a_fSpriteVertex[2][1] = m_Position.Vector[1] + stX.xY - stY.xY;
+    m_a_fSpriteVertex[3][1] = m_Position.Vector[1] - stX.xY - stY.xY;
+    GLI_vSetGlobalAlpha(255.0f);
+    GLI_vDisableDepthTest();
+    GLI_vDrawWorldQuadWithUVsOpt(hVp, m_a_fSpriteVertex[0], m_a_fSpriteVertex[1], m_a_fSpriteVertex[2], m_a_fSpriteVertex[3], 0.0f, 1.0f, 1.0f, 0.0f, m_pMat1);
+    GLI_vEnableDepthTest();
 }
 
 void AGO3_DisplayTransitionMessage(GLD_tdstViewportAttributes_* hVp)

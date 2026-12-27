@@ -72,29 +72,29 @@ struct streebase
         void _Dec(void)
         {
             if (_Color(_Ptr) == _Red && _Parent(_Parent(_Ptr)) == _Ptr)
-                _Ptr = _Right(_Ptr);
-            else if (_Left(_Ptr) != &_NilElmt)
-                _Ptr = _Max(_Left(_Ptr));
+                _Ptr = _Ptr->m_poRight;
+            else if (_Ptr->m_poLeft != &_NilElmt)
+                _Ptr = _Max(_Ptr->m_poLeft);
             else
             {
                 sTreeLink *_pLink;
 
-                while (_Ptr == _Left(_pLink = _Parent(_Ptr)))
+                while (_Ptr == (_pLink = _Parent(_Ptr))->m_poLeft)
                     _Ptr = _pLink;
                 _Ptr = _pLink;
             }
         }
         void _Inc(void)
         {
-            if (_Right(_Ptr) != &_NilElmt)
-                _Ptr = _Min(_Right(_Ptr));
+            if (_Ptr->m_poRight != &_NilElmt)
+                _Ptr = _Min(_Ptr->m_poRight);
             else
             {
                 sTreeLink *_pLink;
 
-                while (_Ptr == _Right(_pLink = _Parent(_Ptr)))
+                while (_Ptr == (_pLink = _Parent(_Ptr))->m_poRight)
                     _Ptr = _pLink;
-                if (_Right(_Ptr) != _pLink)
+                if (_Ptr->m_poRight != _pLink)
                     _Ptr = _pLink;
             }
         }
@@ -107,14 +107,14 @@ struct streebase
     static sTreeLink *&_Right(sTreeLink *_pLink) { return _pLink->m_poRight; }
     static sTreeLink *_Min(sTreeLink *_pLink)
     {
-        while (_Left(_pLink) != &_NilElmt)
-            _pLink = _Left(_pLink);
+        while (_pLink->m_poLeft != &_NilElmt)
+            _pLink = _pLink->m_poLeft;
         return _pLink;
     }
     static sTreeLink *_Max(sTreeLink *_pLink)
     {
-        while (_Right(_pLink) != &_NilElmt)
-            _pLink = _Right(_pLink);
+        while (_pLink->m_poRight != &_NilElmt)
+            _pLink = _pLink->m_poRight;
         return _pLink;
     }
 
@@ -122,36 +122,36 @@ struct streebase
 
     void _Lrotate(sTreeLink *_X)
     {
-        sTreeLink *_Y = _Right(_X);
+        sTreeLink *_Y = _X->m_poRight;
 
-        _Right(_X) = _Left(_Y);
-        if (_Left(_Y) != &_NilElmt)
-            _Parent(_Left(_Y)) = _X;
+        _X->m_poRight = _Y->m_poLeft;
+        if (_Y->m_poLeft != &_NilElmt)
+            _Parent(_Y->m_poLeft) = _X;
         _Parent(_Y) = _Parent(_X);
         if (_X == _Root())
             _Root() = _Y;
-        else if (_X == _Left(_Parent(_X)))
-            _Left(_Parent(_X)) = _Y;
+        else if (_X == _Parent(_X)->m_poLeft)
+            _Parent(_X)->m_poLeft = _Y;
         else
-            _Right(_Parent(_X)) = _Y;
-        _Left(_Y) = _X;
+            _Parent(_X)->m_poRight = _Y;
+        _Y->m_poLeft = _X;
         _Parent(_X) = _Y;
     }
     void _Rrotate(sTreeLink *_X)
     {
-        sTreeLink *_Y = _Left(_X);
+        sTreeLink *_Y = _X->m_poLeft;
 
-        _Left(_X) = _Right(_Y);
-        if (_Right(_Y) != &_NilElmt)
-            _Parent(_Right(_Y)) = _X;
+        _X->m_poLeft = _Y->m_poRight;
+        if (_Y->m_poRight != &_NilElmt)
+            _Parent(_Y->m_poRight) = _X;
         _Parent(_Y) = _Parent(_X);
         if (_X == _Root())
             _Root() = _Y;
-        else if (_X == _Right(_Parent(_X)))
-            _Right(_Parent(_X)) = _Y;
+        else if (_X == _Parent(_X)->m_poRight)
+            _Parent(_X)->m_poRight = _Y;
         else
-            _Left(_Parent(_X)) = _Y;
-        _Right(_Y) = _X;
+            _Parent(_X)->m_poLeft = _Y;
+        _Y->m_poRight = _X;
         _Parent(_X) = _Y;
     }
 
@@ -159,9 +159,9 @@ struct streebase
     void base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z);
     sTreeLink *base_erase(sTreeLink *_pLink);
 
-    sTreeLink *&_Lmost(void) { return _Left(_HeadLink); }
+    sTreeLink *&_Lmost(void) { return _HeadLink->m_poLeft; }
     sTreeLink *&_Root(void) { return _Parent(_HeadLink); }
-    sTreeLink *&_Rmost(void) { return _Right(_HeadLink); }
+    sTreeLink *&_Rmost(void) { return _HeadLink->m_poRight; }
 
     static sTreeLink _NilElmt;
 
@@ -176,9 +176,9 @@ inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
     std::_Lockit _Lk;
 
     for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red;)
-        if (_Parent(_X) == _Left(_Parent(_Parent(_X))))
+        if (_Parent(_X) == _Parent(_Parent(_X))->m_poLeft)
         {
-            _Y = _Right(_Parent(_Parent(_X)));
+            _Y = _Parent(_Parent(_X))->m_poRight;
             if (_Color(_Y) == _Red)
             {
                 _Color(_Parent(_X)) = _Black;
@@ -188,7 +188,7 @@ inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
             }
             else
             {
-                if (_X == _Right(_Parent(_X)))
+                if (_X == _Parent(_X)->m_poRight)
                 {
                     _X = _Parent(_X);
                     _Lrotate(_X);
@@ -200,7 +200,7 @@ inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
         }
         else
         {
-            _Y = _Left(_Parent(_Parent(_X)));
+            _Y = _Parent(_Parent(_X))->m_poLeft;
             if (_Color(_Y) == _Red)
             {
                 _Color(_Parent(_X)) = _Black;
@@ -210,7 +210,7 @@ inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
             }
             else
             {
-                if (_X == _Left(_Parent(_X)))
+                if (_X == _Parent(_X)->m_poLeft)
                 {
                     _X = _Parent(_X);
                     _Rrotate(_X);
@@ -228,34 +228,34 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Y)
     sTreeLink *_X;
     sTreeLink *_Z = _Y;
 
-    if (_Left(_Y) == &_NilElmt)
-        _X = _Right(_Y);
-    else if (_Right(_Y) == &_NilElmt)
-        _X = _Left(_Y);
+    if (_Y->m_poLeft == &_NilElmt)
+        _X = _Y->m_poRight;
+    else if (_Y->m_poRight == &_NilElmt)
+        _X = _Y->m_poLeft;
     else
-        _Y = _Min(_Right(_Y)), _X = _Right(_Y);
+        _Y = _Min(_Y->m_poRight), _X = _Y->m_poRight;
     {
         _Lockit _Lk;
 
         if (_Y != _Z)
         {
-            _Parent(_Left(_Z)) = _Y;
-            _Left(_Y) = _Left(_Z);
-            if (_Y == _Right(_Z))
+            _Parent(_Z->m_poLeft) = _Y;
+            _Y->m_poLeft = _Z->m_poLeft;
+            if (_Y == _Z->m_poRight)
                 _Parent(_X) = _Y;
             else
             {
                 _Parent(_X) = _Parent(_Y);
-                _Left(_Parent(_Y)) = _X;
-                _Right(_Y) = _Right(_Z);
-                _Parent(_Right(_Z)) = _Y;
+                _Parent(_Y)->m_poLeft = _X;
+                _Y->m_poRight = _Z->m_poRight;
+                _Parent(_Z->m_poRight) = _Y;
             }
             if (_Root() == _Z)
                 _Root() = _Y;
-            else if (_Left(_Parent(_Z)) == _Z)
-                _Left(_Parent(_Z)) = _Y;
+            else if (_Parent(_Z)->m_poLeft == _Z)
+                _Parent(_Z)->m_poLeft = _Y;
             else
-                _Right(_Parent(_Z)) = _Y;
+                _Parent(_Z)->m_poRight = _Y;
             _Parent(_Y) = _Parent(_Z);
             _Redbl _Tmp = _Color(_Y);
             _Color(_Y) = _Color(_Z);
@@ -267,19 +267,19 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Y)
             _Parent(_X) = _Parent(_Y);
             if (_Root() == _Z)
                 _Root() = _X;
-            else if (_Left(_Parent(_Z)) == _Z)
-                _Left(_Parent(_Z)) = _X;
+            else if (_Parent(_Z)->m_poLeft == _Z)
+                _Parent(_Z)->m_poLeft = _X;
             else
-                _Right(_Parent(_Z)) = _X;
+                _Parent(_Z)->m_poRight = _X;
             if (_Lmost() != _Z)
                 ;
-            else if (_Right(_Z) == &_NilElmt)
+            else if (_Z->m_poRight == &_NilElmt)
                 _Lmost() = _Parent(_Z);
             else
                 _Lmost() = _Min(_X);
             if (_Rmost() != _Z)
                 ;
-            else if (_Left(_Z) == &_NilElmt)
+            else if (_Z->m_poLeft == &_NilElmt)
                 _Rmost() = _Parent(_Z);
             else
                 _Rmost() = _Max(_X);
@@ -287,66 +287,66 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Y)
         if (_Color(_Y) == _Black)
         {
             while (_X != _Root() && _Color(_X) == _Black)
-                if (_X == _Left(_Parent(_X)))
+                if (_X == _Parent(_X)->m_poLeft)
                 {
-                    sTreeLink *_W = _Right(_Parent(_X));
+                    sTreeLink *_W = _Parent(_X)->m_poRight;
 
                     if (_Color(_W) == _Red)
                     {
                         _Color(_W) = _Black;
                         _Color(_Parent(_X)) = _Red;
                         _Lrotate(_Parent(_X));
-                        _W = _Right(_Parent(_X));
+                        _W = _Parent(_X)->m_poRight;
                     }
-                    if (_Color(_Left(_W)) == _Black && _Color(_Right(_W)) == _Black)
+                    if (_Color(_W->m_poLeft) == _Black && _Color(_W->m_poRight) == _Black)
                     {
                         _Color(_W) = _Red;
                         _X = _Parent(_X);
                     }
                     else
                     {
-                        if (_Color(_Right(_W)) == _Black)
+                        if (_Color(_W->m_poRight) == _Black)
                         {
-                            _Color(_Left(_W)) = _Black;
+                            _Color(_W->m_poLeft) = _Black;
                             _Color(_W) = _Red;
                             _Rrotate(_W);
-                            _W = _Right(_Parent(_X));
+                            _W = _Parent(_X)->m_poRight;
                         }
                         _Color(_W) = _Color(_Parent(_X));
                         _Color(_Parent(_X)) = _Black;
-                        _Color(_Right(_W)) = _Black;
+                        _Color(_W->m_poRight) = _Black;
                         _Lrotate(_Parent(_X));
                         break;
                     }
                 }
                 else
                 {
-                    sTreeLink *_W = _Left(_Parent(_X));
+                    sTreeLink *_W = _Parent(_X)->m_poLeft;
 
                     if (_Color(_W) == _Red)
                     {
                         _Color(_W) = _Black;
                         _Color(_Parent(_X)) = _Red;
                         _Rrotate(_Parent(_X));
-                        _W = _Left(_Parent(_X));
+                        _W = _Parent(_X)->m_poLeft;
                     }
-                    if (_Color(_Right(_W)) == _Black && _Color(_Left(_W)) == _Black)
+                    if (_Color(_W->m_poRight) == _Black && _Color(_W->m_poLeft) == _Black)
                     {
                         _Color(_W) = _Red;
                         _X = _Parent(_X);
                     }
                     else
                     {
-                        if (_Color(_Left(_W)) == _Black)
+                        if (_Color(_W->m_poLeft) == _Black)
                         {
-                            _Color(_Right(_W)) = _Black;
+                            _Color(_W->m_poRight) = _Black;
                             _Color(_W) = _Red;
                             _Lrotate(_W);
-                            _W = _Left(_Parent(_X));
+                            _W = _Parent(_X)->m_poLeft;
                         }
                         _Color(_W) = _Color(_Parent(_X));
                         _Color(_Parent(_X)) = _Black;
-                        _Color(_Left(_W)) = _Black;
+                        _Color(_W->m_poLeft) = _Black;
                         _Rrotate(_Parent(_X));
                         break;
                     }
@@ -416,7 +416,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
         {
             _pNode2 = _pNode;
             _Ans = key_compare(KFN::_Get(_roValue), _Key(_pNode));
-            _pNode = _Ans ? (sTreeNode *)_Left(_pNode) : (sTreeNode *)_Right(_pNode);
+            _pNode = (sTreeNode *)(_Ans ? _pNode->m_poLeft : _pNode->m_poRight);
         }
         if (_Multi)
             return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
@@ -425,7 +425,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
 
         if (!_Ans)
             ;
-        else if (_oIt._Ptr == begin()._Ptr)
+        else if (_oIt == begin())
             return spair<iterator, bool>(_Insert(_pNode, _pNode2, _roValue), true);
         else
             --_oIt;
@@ -519,26 +519,26 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
     {
         sTreeNode *_R = _X;
 
-        for (; _X != &_NilElmt; _X = (sTreeNode *)_Left(_X))
+        for (; _X != &_NilElmt; _X = (sTreeNode *)_X->m_poLeft)
         {
             sTreeNode *_Y = _Buynode(_P, _Color(_X));
 
             if (_R == _X)
                 _R = _Y;
-            _Right(_Y) = _Copy((sTreeNode *)_Right(_X), _Y);
+            _Y->m_poRight = _Copy((sTreeNode *)_X->m_poRight, _Y);
             _Consval(&_Y->m_oValue, _X->m_oValue);
-            _Left(_P) = _Y;
+            _P->m_poLeft = _Y;
             _P = _Y;
         }
-        _Left(_P) = &_NilElmt;
+        _P->m_poLeft = &_NilElmt;
         return _R;
     }
     void _Erase(sTreeNode *_pNode)
     {
         for (sTreeNode *_pNode2 = _pNode; _pNode2 != &_NilElmt; _pNode = _pNode2)
         {
-            _Erase((sTreeNode *)_Right(_pNode2));
-            _pNode2 = (sTreeNode *)_Left(_pNode2);
+            _Erase((sTreeNode *)_pNode2->m_poRight);
+            _pNode2 = (sTreeNode *)_pNode2->m_poLeft;
             _Destval(&_pNode->m_oValue);
             _Freenode(_pNode);
         }
@@ -553,25 +553,25 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
     {
         sTreeNode *_Z = _Buynode(_Y, _Red);
 
-        _Left(_Z) = &_NilElmt, _Right(_Z) = &_NilElmt;
+        _Z->m_poLeft = &_NilElmt, _Z->m_poRight = &_NilElmt;
         _Consval(&_Z->m_oValue, _roValue);
         ++_Size;
-        if (_Y == _HeadLink || _X != &_NilElmt || key_compare(KFN::_Get(_roValue), _Key(_Y)))
+        if (_Y == _GetHead() || _X != &_NilElmt || key_compare(KFN::_Get(_roValue), _Key(_Y)))
         {
-            _Left(_Y) = _Z;
-            if (_Y == _HeadLink)
+            _Y->m_poLeft = _Z;
+            if (_Y == _GetHead())
             {
                 _Root() = _Z;
-                _Rmost() = _Z;
+                _GetHead()->m_poRight = _Z;
             }
             else if (_Y == _Lmost())
                 _Lmost() = _Z;
         }
         else
         {
-            _Right(_Y) = _Z;
-            if (_Y == _Rmost())
-                _Rmost() = _Z;
+            _Y->m_poRight = _Z;
+            if (_Y == _GetHead()->m_poRight)
+                _GetHead()->m_poRight = _Z;
         }
         base_insert(_X, _Y, _Z);
         return iterator(_Z);
@@ -601,12 +601,12 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
         return _pNode2;
     }
     static const K &_Key(sTreeNode *_pNode) { return KFN::_Get(_pNode->m_oValue); }
-    sTreeNode *&_Lmost(void) { return (sTreeNode *&)_Left(_HeadLink); }
-    sTreeNode *&_Lmost(void) const { return (sTreeNode *&)_Left(_HeadLink); }
+    sTreeNode *&_Lmost(void) { return (sTreeNode *&)_HeadLink->m_poLeft; }
+    sTreeNode *&_Lmost(void) const { return (sTreeNode *&)_HeadLink->m_poLeft; }
     sTreeNode *&_Root(void) { return (sTreeNode *&)_Parent(_HeadLink); }
     sTreeNode *&_Root(void) const { return (sTreeNode *&)_Parent(_HeadLink); }
-    sTreeNode *&_Rmost(void) { return (sTreeNode *&)_Right(_HeadLink); }
-    sTreeNode *&_Rmost(void) const { return (sTreeNode *&)_Right(_HeadLink); }
+    sTreeNode *&_Rmost(void) { return (sTreeNode *&)_HeadLink->m_poRight; }
+    sTreeNode *&_Rmost(void) const { return (sTreeNode *&)_HeadLink->m_poRight; }
     sTreeNode *_Buynode(sTreeNode *_pParent, _Redbl _eColor)
     {
         sTreeNode *_pNode = (sTreeNode *)allocator._Charalloc(sizeof(sTreeNode));

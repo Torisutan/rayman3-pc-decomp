@@ -121,6 +121,138 @@ void usnd::CEdiWaveFile::f_vReinit(void)
     fv_vUnloadWaveData();
 }
 
+bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
+{
+    sRiff st_Riff;
+    sChunk st_Chunk;
+    unsigned int uiNbRead;
+
+    f_vReinit();
+    m_oMarkers.clear();
+    ro_Flow.fv_uiRead(&st_Riff, sizeof(st_Riff), 1);
+    if (st_Riff.m_uiId != SND_C_RiffId)
+        return false;
+    if (st_Riff.m_uiType != SND_C_WaveId)
+        return false;
+
+    unsigned int uiPos = 4;
+
+    while (uiPos < st_Riff.m_uiSize)
+    {
+        usnd_memset(&st_Chunk, 0, sizeof(st_Chunk));
+        uiNbRead = ro_Flow.fv_uiRead(&st_Chunk, 1, sizeof(st_Chunk));
+        if (!uiNbRead)
+            break;
+        uiPos += uiNbRead;
+        switch (st_Chunk.m_uiId)
+        {
+        case SND_C_FormatId:
+            m_uiFormatSize = st_Chunk.m_uiSize;
+            m_p_stFormat = (WAVEFORMATEX *)usnd_malloc(st_Chunk.m_uiSize);
+            ro_Flow.fv_uiRead(m_p_stFormat, m_uiFormatSize, 1);
+            uiPos += st_Chunk.m_uiSize;
+            uiPos += f_uiReadPaddingBytes(ro_Flow);
+            break;
+        case SND_C_CueId:
+            uiNbRead = ro_Flow.fv_uiRead(&m_iNbCues, 1, sizeof(m_iNbCues));
+            uiPos += uiNbRead;
+            m_poCues = new CCueDescriptor[m_iNbCues];
+            {
+                for (int i = 0; i < m_iNbCues; i++)
+                {
+                    uiNbRead = ro_Flow.fv_uiRead(&m_poCues[i].m_stPoint, 1, sizeof(sCuePoint));
+                    uiPos += uiNbRead;
+                }
+            }
+            break;
+        case SND_C_MpegId:
+            m_p_stMpegInfo = (tdstMpegInfo *)usnd_malloc(st_Chunk.m_uiSize);
+            ro_Flow.fv_uiRead(m_p_stMpegInfo, st_Chunk.m_uiSize, 1);
+            uiPos += st_Chunk.m_uiSize;
+            break;
+        case SND_C_ListId:
+        {
+            unsigned int uiType;
+
+            uiNbRead = ro_Flow.fv_uiRead(&uiType, 1, sizeof(uiType));
+            uiPos += uiNbRead;
+            break;
+        }
+        case SND_C_DataId:
+            m_uiSize = st_Chunk.m_uiSize;
+            m_uiDataPos = uiPos + 8;
+            ro_Flow.fv_uiSetPos(st_Chunk.m_uiSize, CFlow::E_Current);
+            uiPos += st_Chunk.m_uiSize;
+            uiPos += f_uiReadPaddingBytes(ro_Flow);
+            break;
+        case SND_C_DataPosId:
+            uiNbRead = ro_Flow.fv_uiRead(&m_uiSize, 1, sizeof(m_uiSize));
+            uiPos += uiNbRead;
+            uiNbRead = ro_Flow.fv_uiRead(&m_uiDataPos, 1, sizeof(m_uiDataPos));
+            uiPos += uiNbRead;
+            break;
+        case SND_C_TextId:
+        {
+            sCueText *p_stText = new sCueText;
+
+            uiNbRead = ro_Flow.fv_uiRead(p_stText, 1, sizeof(sCueText));
+            uiPos += uiNbRead;
+            if (p_stText->m_uiCueId <= (unsigned int)m_iNbCues)
+                m_poCues[p_stText->m_uiCueId - 1].m_p_stText = p_stText;
+            else
+                delete p_stText;
+            break;
+        }
+        case SND_C_LabelId:
+        {
+            unsigned int uiCueId;
+
+            uiNbRead = ro_Flow.fv_uiRead(&uiCueId, 1, sizeof(uiCueId));
+            uiPos += uiNbRead;
+            if (uiCueId <= (unsigned int)m_iNbCues)
+            {
+                CCueDescriptor &ro_Cue = m_poCues[uiCueId - 1];
+
+                if (st_Chunk.m_uiSize & 1)
+                    st_Chunk.m_uiSize++;
+                uiNbRead = ro_Flow.fv_uiRead(gs_a1024_cName, 1, st_Chunk.m_uiSize - 4);
+                uiPos += uiNbRead;
+
+                char *pcChar = gs_a1024_cName;
+
+                for (int i = st_Chunk.m_uiSize - 4; i > 0; i--, pcChar++)
+                {
+                    if (*pcChar == (char)0xA0)
+                        *pcChar = ' ';
+                }
+                ro_Cue.m_strName = gs_a1024_cName;
+            }
+            else
+                ro_Flow.fv_uiSetPos(st_Chunk.m_uiSize - 4, CFlow::E_Current);
+            break;
+        }
+        default:
+            ro_Flow.fv_uiSetPos(st_Chunk.m_uiSize, CFlow::E_Current);
+            uiPos += st_Chunk.m_uiSize;
+            uiPos += f_uiReadPaddingBytes(ro_Flow);
+            break;
+        }
+    }
+
+    unsigned int uiNbSamples = m_uiSize / (m_p_stFormat->wBitsPerSample / 8 * m_p_stFormat->nChannels);
+
+    if (m_p_stFormat->wFormatTag != WAVE_FORMAT_PCM)
+        uiNbSamples = m_p_stMpegInfo->m_uiNbSamples;
+    for (unsigned int uiCue = 0; uiCue < (unsigned int)m_iNbCues; uiCue++)
+    {
+        CCueDescriptor &ro_Cue = m_poCues[uiCue];
+
+        if (ro_Cue.m_stPoint.m_uiSampleOffset <= uiNbSamples)
+            m_oMarkers.insert(smultimap<unsigned int, sstring, less<unsigned int> >::V(ro_Cue.m_stPoint.m_uiSampleOffset, ro_Cue.m_strName));
+    }
+    return true;
+}
+
 void usnd::CEdiWaveFile::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     sRiff st_Riff;
