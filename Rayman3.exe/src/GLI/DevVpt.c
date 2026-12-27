@@ -515,6 +515,34 @@ BOOL GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     return TRUE;
 }
 
+BOOL GLD_bDeleteDevice(GLD_tdhDevice hDev)
+{
+    struct GLD_stDevice *p_stDev;
+    GLD_tdhViewport hVP;
+
+    p_stDev = GLD_pGetDevice(hDev);
+
+    if (!g_bGLDSwapInProgress)
+    {
+        for (hVP = 0; hVP < C_NB_MAX_VPT_IN_DEV; hVP++)
+        {
+            if (p_stDev->pstViewports[hVP])
+            {
+                memset(p_stDev->pstViewports[hVP], 0xCC, sizeof(struct GLD_stViewport));
+                p_stDev->pstViewports[hVP] = NULL;
+            }
+        }
+    }
+
+    memset(p_stDev, 0xCC, sizeof(struct GLD_stDevice));
+
+    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+    fn_vGenFree(p_stDev, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+
+    g_pstGLDDevices[hDev] = NULL;
+    return TRUE;
+}
+
 BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
                                                     GLD_tdhViewport hVP,
                                                     void          *p_vSpecAttrib)
@@ -537,6 +565,15 @@ int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
     (void)hDevice;
     GLI_gs_lBackGroundColor = crRGB;
     return 1;
+}
+
+BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
+{
+    GLD_bDeleteViewport(hDev, hVP);
+    g_bGLDBlockSwaping = 1;
+    while (g_bGLDSwapInProgress);
+    GLD_bDeleteDevice(hDev);
+    return TRUE;
 }
 
 void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib)

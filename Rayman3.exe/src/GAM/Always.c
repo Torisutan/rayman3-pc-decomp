@@ -24,6 +24,7 @@
 static int g_swAlwaysNumber;
 
 struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix);
+struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_* _hAlways);
 
 static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
 {
@@ -398,6 +399,25 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         p_hGenerator++;
         hAlwaysSuperObject++;
     }
+}
+
+unsigned char fn_ucIsAlwaysGeneratedByMe(struct HIE_tdstSuperObject_* _hAlways, struct HIE_tdstSuperObject_* _hGenerator)
+{
+    if (_hGenerator == NULL)
+        return 0;
+    return (unsigned char)(fn_hGetAlwaysGenerator(_hAlways) == _hGenerator);
+}
+
+struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_* _hAlways)
+{
+    if (_hAlways != NULL && M_GetMSHandle(_hAlways, StandardGame) != NULL)
+    {
+        struct tdstEngineObject_* p_stEngineObject = (struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(_hAlways);
+
+        if (p_stEngineObject != NULL)
+            return g_stAlways.d_hAlwaysGenerator[M_ObjectGetPersonalType(p_stEngineObject) - C_AlwaysObjectType];
+    }
+    return NULL;
 }
 
 void fn_vClearUnusedAlwaysInDemoMode(void)

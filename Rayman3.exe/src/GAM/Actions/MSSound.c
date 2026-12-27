@@ -118,6 +118,11 @@ struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h
     return *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC);
 }
 
+void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
+{
+    memcpy(_p_stObjectDest->h_MSSound, _p_stObjectSrc->h_MSSound, fn_ulMSSoundSizeOf());
+}
+
 void fn_vMSSoundSetMechaCharacter(struct tdstMSSound_* h_MSSound, struct HIE_tdstSuperObject_* _hMechaCharacter)
 {
     *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;

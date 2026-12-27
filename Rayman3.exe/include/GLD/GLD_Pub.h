@@ -77,4 +77,6 @@ int GLD_bEndWriteToDevice(short hDevice, struct GLD_tdstViewportAttributes_* p_s
 typedef short GLD_tdhDevice;
 typedef short GLD_tdhViewport;
 
+int GLD_bDeleteDevice(short hDev);
+
 #endif

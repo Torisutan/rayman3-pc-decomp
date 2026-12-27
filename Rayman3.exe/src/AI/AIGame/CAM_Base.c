@@ -20,6 +20,8 @@
 #include "PLD.h"
 #include "POS.h"
 
+#define CONSTANT_NORMALIFJOIN	(CAM_g_stCameraConstants.wFlags & 0x0010)
+
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
 #define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & 0x0008)
 #define C_mode_MUSTGO					2
@@ -855,4 +857,179 @@ void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
         CAM_fn_vConstraintMoveCutAngles(_p_stStruct);
     else
         _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
+}
+
+void CAM_fn_vTakeCareOfFather(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+	struct HIE_tdstSuperObject_			*hFather;
+
+	hFather = CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
+}
+
+void CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	struct MTH3D_tdstVector_	stMoveVector;
+
+recom:
+
+	cCanTestStatic = 1;
+
+	CAM_fn_vTakeCareOfFather(_p_stStruct);
+
+	MTH3D_M_vCopyVector(&stMoveVector, DNM_M_p_stReportGetLastMove(_p_stStruct->p_stReport));
+	if(MTH_M_bLess(MTH3D_M_xNormVector(&stMoveVector), CAM_C_xMinLinearSpeedCamera))
+	{
+		_p_stStruct->hCineinfo->ucVolIAFlags |= C_VolIAFlags_CameraNotMove;
+
+		if(MTH_M_bLess(_p_stStruct->hCineinfo->xCounter4,CAM_C_xTickTimeFindBetterPosIfNoMove))
+		{
+			_p_stStruct->hCineinfo->xCounter4 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter4,MTH_M_xLongToReal(g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime));
+		}
+	}
+	else
+	{
+		_p_stStruct->hCineinfo->xCounter4 = MTH_C_ZERO;
+	}
+
+	if (g_ucIsEdInGhostMode)
+	{
+		CAM_fn_vInitCompleteCineinfo(_p_stStruct->hCineinfo);
+		*_p_stStruct->hCineinfo->hWork = *_p_stStruct->hCineinfo->hCurrent;
+		_p_stStruct->hCineinfoWork->xDistMin = MTH_C_2;
+		_p_stStruct->hCineinfoWork->xDistMax = MTH_C_2;
+		_p_stStruct->hCineinfoWork->xAngleAlpha = MTH_C_ZERO;
+		_p_stStruct->hCineinfoWork->xAngleShiftAlpha = MTH_C_ZERO;
+		_p_stStruct->hCineinfoWork->xAngleTheta = MTH_C_ZERO;
+		_p_stStruct->hCineinfoWork->xAngleShiftTheta = MTH_C_ZERO;
+		_p_stStruct->hCineinfoWork->uwDNMFlags = DNM_CAM_C_NoLinearParsing|DNM_CAM_C_NoAngularParsing|DNM_CAM_C_NoTargetParsing|DNM_CAM_C_NoObstacle;
+		_p_stStruct->hCineinfoWork->uwIAFlags = C_IAFlags_NoVisibility|C_IAFlags_NoAverageMoveTgtPerso;
+		_p_stStruct->hCineinfo->ucPerIAFlags = 0;
+		_p_stStruct->hCineinfo->ucVolIAFlags = 0;
+		_p_stStruct->hCineinfo->eState = CAM_e_TempState_GhostMode;
+	}
+
+	if ((_p_stStruct->hCineinfoWork->hSuperObjectTargeted) &&
+		(_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted))
+	{
+		_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
+		_p_stStruct->hCineinfoWork->uwIAFlags |= C_IAFlags_NoVisibility;
+		_p_stStruct->hCineinfo->eState = CAM_e_TempState_ApexMode;
+	}
+
+	cRefAxisIsAlreadyComputed = _p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed ? 1 : 0;
+	cNoDynChangeTheta = _p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoDynChangeTheta ? 1 : 0;
+
+	CAM_fn_vComputeReferencePoint(_p_stStruct);
+	CAM_fn_vComputeTarget(_p_stStruct);
+	CAM_fn_vComputeRealWantedPos(_p_stStruct);
+
+	CAM_fn_vComputeMovePos(_p_stStruct);
+
+	if ((!((_p_stStruct)->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)) &&
+		((_p_stStruct)->hCineinfoWork->hSuperObjectTargeted) &&
+		(!cNoDynChangeTheta) &&
+		(!(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_ConstraintMoveVisFailure)) &&
+		(!(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)))
+	{
+		if(CAM_fn_cDynChangeTheta(_p_stStruct, &_p_stStruct->stWantedCameraPos))
+			CAM_fn_vComputeMovePos(_p_stStruct);
+	}
+
+	if ((_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_NoShift) ||
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoShiftUntilPosReached))
+	{
+		if ((_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed) ||
+			(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed) ||
+			(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent) ||
+			CAM_fn_bEqualVectorWithEpsilon(&_p_stStruct->stCurrentCameraPos,
+												&_p_stStruct->stWantedCameraPos,
+												CAM_C_xEpsilonForEqualVectors))
+		{
+			_p_stStruct->hCineinfoCurrent->uwIAFlags &= ~C_IAFlags_NoShiftUntilPosReached;
+			_p_stStruct->hCineinfoWork->uwIAFlags &= ~C_IAFlags_NoShiftUntilPosReached;
+			_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_NoShift;
+			_p_stStruct->hCineinfo->cLastCutAngleSens = 0;
+		}
+	}
+
+	if ((CONSTANT_NORMALIFJOIN) &&
+		(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal) &&
+		(_p_stStruct->cTgtPersoIsMovingRelative))
+	{
+		if (CAM_fn_bEqualVectorWithEpsilon(
+				&_p_stStruct->stCurrentCameraPos,
+				&_p_stStruct->stWantedCameraPos,
+				CAM_C_xEpsilonForEqualVectors))
+		{
+			if (_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
+				CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
+
+			_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
+			_p_stStruct->hCineinfo->ucVolIAFlags &= ~C_VolIAFlags_CurrentAlreadyCopiedInWork;
+			_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
+
+			goto recom;
+		}
+	}
+
+	switch(_p_stStruct->hCineinfo->eState)
+	{
+		case CAM_e_State_GoToOptimal:
+		case CAM_e_State_GoToComputedOptimal:
+
+			CAM_fn_vTestBadVisibility(_p_stStruct);
+			CAM_fn_vTestBadDistance(_p_stStruct);
+			CAM_fn_vTestOppositeCollision(_p_stStruct);
+			break;
+		default:
+		  break;
+	}
+
+	switch(_p_stStruct->hCineinfo->eState)
+	{
+		case CAM_e_State_GoToOptimal:
+
+			CAM_fn_vConstraintMove(_p_stStruct);
+			break;
+
+		case CAM_e_State_GoToComputedOptimal:
+
+			CAM_fn_vCheckForABetterPos(_p_stStruct);
+			CAM_fn_vConstraintMove(_p_stStruct);
+			break;
+
+		case CAM_e_State_FailureVisibility:
+			CAM_fn_vComputeFailureVisibility(_p_stStruct);
+			break;
+
+		case CAM_e_TempState_ApexMode:
+
+			_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
+			break;
+
+		case CAM_e_TempState_GhostMode:
+
+			_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
+			break;
+
+		default:
+			break;
+	}
+
+	CAM_fn_vComputeSpeed(_p_stStruct);
+
+	if ((_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed) ||
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed) ||
+		(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent) ||
+		(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal))
+	{
+		MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedOrigin);
+		MTH3D_M_vNullVector(&_p_stStruct->hCineinfo->stLastFailedWanted);
+		_p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+		_p_stStruct->hCineinfo->xCounter3 = MTH_C_ZERO;
+		_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
+	}
+
+	cJustBetterPos = 0;
 }

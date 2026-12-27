@@ -63,10 +63,8 @@ short INO_PC_g_bInited;
 unsigned short INO_PC_g_uwActiveKeyCount;
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 
-BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvRef);
 int INO_PC_g_lDInputVersion;
 short INO_PC_g_wEnumDeviceCount = 0;
-short __cdecl INO_PC_ReadKeyboard(struct stDevice *pDevice);
 typedef struct DIDEVCAPS_DX3 DIDEVCAPS_DX3;
 struct DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
 typedef struct DIDEVCAPS DIDEVCAPS;
@@ -113,6 +111,10 @@ void __cdecl INO_PC_fn_vAccumulateMouseAxes(struct stDevice *pDevice);
 void __cdecl INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice);
 float __cdecl INO_PC_xGetMouseAxis(struct stDevice *pDevice);
 short __cdecl INO_PC_wSetupKeyboardDI(struct stDevice *pDevice);
+short __cdecl INO_PC_ReadKeyboard(struct stDevice *pDevice);
+short __cdecl INO_PC_wFlipBufferIndex(struct stDevice *pDevice);
+short __cdecl INO_fn_wReadKeyboard(struct stDevice *hDevice);
+short __cdecl INO_PC_fn_wReadKeyboardFrame(struct stDevice *pDevice);
 short INO_PC_wSetupJoystickDI(struct stDevice *pDevice);
 short __cdecl INO_PC_ReadJoystick(struct stDevice *pDevice);
 short __cdecl INO_PC_wReadJoystickDemo(struct stDevice *pDevice);
@@ -401,6 +403,51 @@ short __cdecl INO_fn_wDeactivateDevice(struct stDevice* hDev)
         return 1;
     }
     return 0;
+}
+
+BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvRef)
+{
+    LPDIRECTINPUTDEVICE8A pDev;
+    LPCDIDATAFORMAT       pFmt;
+    DWORD                 dwFlags;
+
+    if (IDirectInput8_CreateDevice(INO_PC_g_pDirectInput, &lpddi->guidInstance, &pDev, NULL) != DI_OK)
+        return DIENUM_STOP;
+    switch (GET_DIDEVICE_TYPE(lpddi->dwDevType))
+    {
+    case DI8DEVTYPE_MOUSE:
+        pFmt = &c_dfDIMouse;
+        dwFlags = DISCL_NONEXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    case DI8DEVTYPE_KEYBOARD:
+        pFmt = &c_dfDIKeyboard;
+        dwFlags = DISCL_NONEXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    case DI8DEVTYPE_JOYSTICK:
+    case DI8DEVTYPE_GAMEPAD:
+    case DI8DEVTYPE_DRIVING:
+    case DI8DEVTYPE_FLIGHT:
+        pFmt = &c_dfDIJoystick;
+        dwFlags = DISCL_EXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    default:
+        return DIENUM_STOP;
+    }
+    IDirectInputDevice8_Unacquire(pDev);
+    if (IDirectInputDevice8_SetDataFormat(pDev, pFmt) != DI_OK)
+    {
+        IDirectInputDevice8_Release(pDev);
+        return DIENUM_STOP;
+    }
+    if (IDirectInputDevice8_SetCooperativeLevel(pDev, INO_PC_g_hWnd, dwFlags) != DI_OK)
+    {
+        IDirectInputDevice8_Release(pDev);
+        return DIENUM_STOP;
+    }
+    INO_PC_g_aSlotTable[INO_PC_g_wEnumDeviceCount].stInstance = *lpddi;
+    INO_PC_SLOT_DIDEV(INO_PC_g_wEnumDeviceCount) = pDev;
+    INO_PC_g_wEnumDeviceCount++;
+    return DIENUM_CONTINUE;
 }
 
 short __cdecl INO_PC_bInitDirectInput(HINSTANCE hInstance, HWND hWindow)
@@ -1457,6 +1504,19 @@ short __cdecl INO_PC_wSetupKeyboardDI(struct stDevice *pDevice)
         INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = 0;
     }
     return 1;
+}
+
+short __cdecl INO_PC_ReadKeyboard(struct stDevice *pDevice)
+{
+    short sRead;
+
+    if ((INO_PC_lGetStoredValue() & 0x9) == 0x9)
+        sRead = INO_PC_wFlipBufferIndex(pDevice);
+    else
+        sRead = INO_fn_wReadKeyboard(pDevice);
+    if (sRead != 0)
+        INO_PC_fn_wReadKeyboardFrame(pDevice);
+    return sRead;
 }
 
 short __cdecl INO_PC_wFlipBufferIndex(struct stDevice *pDevice)

@@ -74,6 +74,11 @@ void __cdecl GLI_fn_SinusEffect_vSetAmplitude(struct MTH3D_tdstVector_ *_p_stAmp
     MTH3D_M_vCopyVector(&stSinEffectAmp, _p_stAmpVector);
 }
 
+void GLI_vSetSinEffetBase(MTH_tdxReal xBase)
+{
+    GLI_fSinEffectBase = xBase;
+}
+
 void GLI_vSaveSinusContext(void)
 {
     a3_lSinEffectFreqRLISaved[0] = a3_lSinEffectFreqRLI[0];
@@ -114,6 +119,13 @@ void GLI_vRestoreSinusContext(void)
     xSinusEffectDepthStart = xSinusEffectDepthStartSaved;
     g_cSinusEffectState = g_cSinusEffectStateSaved;
     g_cSinusEffectFlag = g_cSinusEffectFlagSaved;
+}
+
+void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
+{
+    g_xSinusSizeMulx = X;
+    g_xSinusSizeMuly = Y;
+    g_xSinusSizeMulz = Z;
 }
 
 void GLI_vUpdateEffectData(unsigned long _ulDeltaT)

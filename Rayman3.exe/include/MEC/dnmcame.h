@@ -20,7 +20,7 @@ void DNM_fn_vDynamicsCameraPositionParsing(float _xSpeed, float _xIncSpeed, floa
 void DNM_fn_vDynamicsTakeCareOfLastMove(struct MTH3D_tdstVector_* _p_stShiftingResult, struct MTH3D_tdstVector_* _p_stLastShifting, float _xCutAngleFactor);
 float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, char _cIgnoreParsing, char _cIgnoreInertia);
 struct DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _hSupObj, struct DNM_stParsingDatas* _p_stParsingDatas, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, float _xDT);
-struct DNM_stDynamics* DNM_p_stDynamicsCameraParsing(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct DNM_stParsingDatas* _p_stExternData, float _xDT);
+struct DNM_stDynamics* DNM_p_stDynamicsCameraParsing(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct DNM_stParsingDatas* _p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, float _xDT);
 struct DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(struct DNM_stMecObstacle* _p_stObstacle, struct DNM_stDynamics* _p_stDynamics, struct DNM_stParsingDatas* _p_stExternData, struct HIE_tdstSuperObject_* _hSupObj, struct MTH3D_tdstVector_* _p_stWantedPosition, struct MTH3D_tdstVector_* _p_stNewPosition, float _xDT);
 float CAM_fn_xComputeHorizontalAngle(struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stAxisZ);
 

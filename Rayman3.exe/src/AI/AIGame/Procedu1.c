@@ -21,6 +21,14 @@
 #include "PCS.h"
 #include "POS.h"
 
+#define CHEAT_CODE_INVERT_PAD	2
+#define CHEAT_CODE_RANDOM_PAD	3
+extern long AI_PAD_lCurXValue;
+long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
+#define PRF_C_lMaxNbCheatCodeVariable 3
+extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
+extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
+
 void fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucType, unsigned short uwIndex, struct HIE_tdstSuperObject_ *hPerso);
@@ -2819,6 +2827,453 @@ struct tdstNodeInterpret_* fn_p_LinkControl(struct HIE_tdstSuperObject_* p_Super
     else
         pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags = pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & ~0x40000000;
     pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
+    return p_stTree;
+}
+
+struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+{
+    struct tdstGetSetParam_             stParam;
+    enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    struct HIE_tdstSuperObject_ * hCamera;
+    MTH_tdxReal                 xAnalogForce = MTH_C_ZERO;
+    MTH_tdxReal                 xTrueAnalogForce;
+    MTH_tdxReal                 xOldAnalogForce;
+    MTH_tdxReal                 xAngleRotation = MTH_C_ZERO;
+    MTH_tdxReal                 xCenterValue;
+    MTH_tdxReal                 xMinimumAngle;
+    MTH_tdxReal                 xRotationSpeed;
+    MTH_tdxReal                 xTmp;
+    MTH_tdxReal                 xJoystickInertia;
+    MTH_tdxReal                 xDt;
+    struct MTH3D_tdstVector_            stJoyVector;
+    struct MTH3D_tdstVector_            stSightVector;
+    struct MTH3D_tdstVector_            stTmpV0, stTmpV1, stTmpV2;
+    int                         iXValue, iYValue;
+    int                         iDt, iDeltaFrame;
+    int                         iRotationAsked, iMovementPlane, iComputeStrafeSector;
+    unsigned char                        bWithKeyboard = 0;
+    MTH_tdxReal                 xKeyboardInertia;
+    MTH_tdxReal                 xKeyXValue = MTH_C_ZERO, xKeyYValue = MTH_C_ZERO;
+    static MTH_tdxReal s_xPrevKeyXValue[16];
+    static MTH_tdxReal s_xPrevKeyYValue[16];
+    struct tdstCineinfo_        *hCineinfo;
+    unsigned char               ucPadNumber;
+    struct IPT_tdstEntryElement_        *hJoystickAxeX, *hJoystickAxeY;
+    struct IPT_tdstEntryElement_        *hKeyUp, *hKeyDown, *hKeyLeft, *hKeyRight, *hKeySpeedUp;
+    unsigned char               bCancelKeyboardInertia;
+    signed char                 cJoystickXmin, cJoystickXmax, cJoystickYmin, cJoystickYmax;
+    signed char                 cJoystickXcenter, cJoystickYcenter;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    GAM_fn_vCheckIfDebugCamera(&hCamera);
+    hCineinfo = M_GetMSHandle(hCamera, Cineinfo);
+    M_EvalNextParameter(&stParam);
+    ucPadNumber = (unsigned char)MTH_M_xRealToLong(M_ReturnParam_xValue(&stParam));
+    AI_g_ucLastMarioPadUsed = ucPadNumber;
+    if (ucPadNumber > 15)
+        ucPadNumber = 0;
+    IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
+    IPT_fn_vGetKeyboardAxesForPadNumber(ucPadNumber, &hKeyLeft, &hKeyRight, &hKeyUp, &hKeyDown, &hKeySpeedUp);
+    IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
+    IPT_fn_vGetMinMaxAxeYForPadNumber(ucPadNumber, &cJoystickYmin, &cJoystickYmax);
+    IPT_fn_vGetCenterForPadNumber(ucPadNumber, &cJoystickXcenter, &cJoystickYcenter);
+    bCancelKeyboardInertia = IPT_fn_bGetKeyboardCancelInertiaForPadNumber(ucPadNumber);
+    M_EvalNextParameter(&stParam);
+    xCenterValue = M_ReturnParam_xValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    xMinimumAngle = MTH_M_xDegToRad(M_ReturnParam_xValue(&stParam));
+    M_EvalNextParameter(&stParam);
+    xRotationSpeed = M_ReturnParam_xValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    xJoystickInertia = M_ReturnParam_xValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    iMovementPlane = M_ReturnParam_lValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    iRotationAsked = M_GetSetParam_lValue(&stParam);
+    M_EvalNextParameter(&stParam);
+    iComputeStrafeSector = M_GetSetParam_lValue(&stParam);
+    if (iMovementPlane)
+    {
+        iDt = g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+        iDeltaFrame = MTH_M_xRealToLong(
+            MTH_M_xAdd(
+                MTH_M_xDiv(
+                    MTH_M_xLongToReal(iDt),
+                    MTH_M_xMul(M_xGetFrameLength(g_stEngineStructure.stEngineTimer), MTH_M_xLongToReal(1000))
+                ),
+                MTH_C_Inv2
+            )
+        );
+        if (hKeyUp    && IPT_fn_bIsValidated(hKeyUp))    { bWithKeyboard = 1; xKeyYValue = -100.0f; }
+        if (hKeyDown  && IPT_fn_bIsValidated(hKeyDown))  { bWithKeyboard = 1; xKeyYValue += 100.0f; }
+        if (hKeyRight && IPT_fn_bIsValidated(hKeyRight))
+        {
+            bWithKeyboard = 1;
+            if (CAM_fn_bGetMirrorFlag(hCineinfo))
+                xKeyXValue = -100.0f;
+            else
+                xKeyXValue = 100.0f;
+        }
+        if (hKeyLeft  && IPT_fn_bIsValidated(hKeyLeft))
+        {
+            bWithKeyboard = 1;
+            if (CAM_fn_bGetMirrorFlag(hCineinfo))
+                xKeyXValue += 100.0f;
+            else
+                xKeyXValue -= 100.0f;
+        }
+        if (bWithKeyboard)
+        {
+            if (hKeySpeedUp && IPT_fn_bIsValidated(hKeySpeedUp))
+            {
+                xKeyboardInertia = 0.95f;
+                xKeyXValue *= 0.5f;
+                xKeyYValue *= 0.5f;
+            }
+            else
+                xKeyboardInertia = 0.6f;
+            if (xKeyXValue != 0.0f && xKeyYValue != 0.0f)
+            {
+                xKeyXValue *= 0.70710677f;
+                xKeyYValue *= 0.70710677f;
+            }
+            if (!bCancelKeyboardInertia)
+            {
+                switch (iDeltaFrame)
+                {
+                case 1:
+                    xTmp = xKeyboardInertia;
+                    break;
+                case 2:
+                    xTmp = MTH_M_xMul(xKeyboardInertia, xKeyboardInertia);
+                    break;
+                case 3:
+                    xTmp = MTH_M_xMul(MTH_M_xMul(xKeyboardInertia, xKeyboardInertia), xKeyboardInertia);
+                    break;
+                default:
+                    xTmp = MTH_M_xMul(xKeyboardInertia, xKeyboardInertia);
+                    xTmp = MTH_M_xMul(xTmp, xTmp);
+                    break;
+                }
+                xKeyXValue = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(s_xPrevKeyXValue[ucPadNumber], xKeyXValue), xTmp), xKeyXValue);
+                xKeyYValue = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(s_xPrevKeyYValue[ucPadNumber], xKeyYValue), xTmp), xKeyYValue);
+            }
+            iXValue = (int)xKeyXValue;
+            iYValue = (int)xKeyYValue;
+        }
+        else
+        {
+            if (hJoystickAxeX)
+                iXValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
+            else
+                iXValue = 0;
+            if (hJoystickAxeY)
+                iYValue = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
+            else
+                iYValue = 0;
+            if (CAM_fn_bGetMirrorFlag(hCineinfo))
+                iXValue = -iXValue;
+        }
+        s_xPrevKeyXValue[ucPadNumber] = xKeyXValue;
+        s_xPrevKeyYValue[ucPadNumber] = xKeyYValue;
+        if (iMovementPlane == 2)
+        {
+            xRotationSpeed = MTH_C_ZERO;
+            iRotationAsked = 0;
+        }
+        if (!bWithKeyboard)
+        {
+            MTH_tdxReal xSquare;
+            if ( (short) iYValue > cJoystickYmax )
+                cJoystickYmax = (signed char) iYValue;
+            else if ( (short) iYValue < cJoystickYmin )
+                cJoystickYmin = (signed char) iYValue;
+            if ( (short) iXValue > cJoystickXmax)      cJoystickXmax = (signed char)iXValue;
+            else if ( (short) iXValue < cJoystickXmin ) cJoystickXmin = (signed char)iXValue;
+            IPT_fn_vSetMinMaxAxeXForPadNumber(ucPadNumber, cJoystickXmin, cJoystickXmax);
+            IPT_fn_vSetMinMaxAxeYForPadNumber(ucPadNumber, cJoystickYmin, cJoystickYmax);
+            iXValue -= cJoystickXcenter;
+            iYValue -= cJoystickYcenter;
+            if (iXValue > 0)      iXValue = (iXValue * 100)  / ((int)cJoystickXmax - cJoystickXcenter);
+            else if (iXValue < 0) iXValue = (iXValue * -100) / ((int)cJoystickXmin - cJoystickXcenter);
+            if (iYValue > 0)      iYValue = (iYValue * 100)  / ((int)cJoystickYmax - cJoystickYcenter);
+            else if (iYValue < 0) iYValue = (iYValue * -100) / ((int)cJoystickYmin - cJoystickYcenter);
+            AI_PAD_lCurXValue = iXValue;
+            AI_PAD_lCurYValue = iYValue;
+            if (a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
+            if (a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
+            if (AI_PAD_lCurXValue != iXValue) iXValue = AI_PAD_lCurXValue;
+            if (AI_PAD_lCurYValue != iYValue) iYValue = AI_PAD_lCurYValue;
+            xSquare = MTH_M_xLongToReal(iXValue * iXValue + iYValue * iYValue);
+            if (MTH_M_bGreater(xSquare, MTH_M_xLongToReal(8100)))
+            {
+                xSquare = MTH_M_xSqrt(xSquare);
+                iXValue = MTH_M_xRealToLong(MTH_M_xDiv(MTH_M_xLongToReal(iXValue * 100), xSquare));
+                iYValue = MTH_M_xRealToLong(MTH_M_xDiv(MTH_M_xLongToReal(iYValue * 100), xSquare));
+            }
+        }
+        stJoyVector.xX = MTH_M_xLongToReal(-iXValue);
+        if ( iMovementPlane == 2 )
+        {
+            stJoyVector.xY = MTH_C_ZERO;
+            stJoyVector.xZ = MTH_M_xLongToReal(-iYValue);
+        }
+        else
+        {
+            stJoyVector.xY = MTH_M_xLongToReal(iYValue);
+            stJoyVector.xZ = MTH_C_ZERO;
+        }
+        xTrueAnalogForce = MTH3D_M_xNormVector(&stJoyVector);
+        xOldAnalogForce = IPT_fn_xGetAnalogForceForPadNumber(ucPadNumber);
+        if ( MTH_M_bLessEqual(xTrueAnalogForce, xCenterValue) )
+        {
+            xTrueAnalogForce = MTH_C_ZERO;
+            iRotationAsked = 0;
+            stJoyVector.xX = stJoyVector.xY = stJoyVector.xZ = MTH_C_ZERO;
+        }
+        if ( MTH_M_bGreaterZero(xJoystickInertia) )
+        {
+            switch (iDeltaFrame)
+            {
+            case 1:
+                xTmp = xJoystickInertia;
+                break;
+            case 2:
+                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
+                break;
+            case 3:
+                xTmp = MTH_M_xMul(MTH_M_xMul(xJoystickInertia, xJoystickInertia), xJoystickInertia);
+                break;
+            default:
+                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
+                xTmp = MTH_M_xMul(xTmp, xTmp);
+                break;
+            }
+            xAnalogForce = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xOldAnalogForce, xTrueAnalogForce), xTmp), xTrueAnalogForce);
+            if ( MTH_M_bGreater(MTH_M_xSub(xAnalogForce, xTrueAnalogForce), xCenterValue) )
+            {
+                iRotationAsked = 0;
+                stJoyVector.xX = stJoyVector.xY = stJoyVector.xZ = MTH_C_ZERO;
+            }
+        }
+        else
+            xAnalogForce = xTrueAnalogForce;
+        if ( MTH_M_bGreaterEqual(xAnalogForce, xCenterValue) )
+        {
+            if (iMovementPlane == 2)
+            {
+                struct MTH3D_tdstVector_ stV1, stV2;
+                MTH_tdxReal xDotX, xDotZ;
+                struct MTH3D_tdstVector_ stCamV0, stCamV1, stCamV2;
+                if ( ! MTH3D_M_bIsNullVector(&stJoyVector) )
+                {
+                    MTH3D_M_vNormalizeVector(&stJoyVector, &stJoyVector);
+                    MTH3D_M_vMulScalarVector(&stJoyVector, xAnalogForce, &stJoyVector);
+                }
+                MAT_fn_vGetRotationVectors(p_SuperObjPerso->hGlobalMatrix, &stTmpV0, &stTmpV1, &stTmpV2);
+                MAT_fn_vGetRotationVectors(hCamera->hGlobalMatrix, &stCamV0, &stCamV1, &stCamV2);
+                xDotX = MTH3D_M_xDotProductVector(&stTmpV0, &stCamV0);
+                xDotX = MTH_M_xMul(
+                    MTH_M_xSign(xDotX),
+                    MTH_M_xMin(
+                        MTH_C_ONE,
+                        MTH_M_xMul(
+                            MTH_M_xFloatToReal(1.5f),
+                            MTH_M_xDoubleToReal(pow(
+                                MTH_M_xRealToDouble(MTH_M_xAbs(xDotX)),
+                                0.3
+                            )
+                        )
+                    )
+                ));
+                xDotZ = MTH3D_M_xDotProductVector(&stTmpV2, &stCamV2);
+                xDotZ = MTH_M_xMul(
+                    MTH_M_xSign(xDotZ),
+                    MTH_M_xMin(
+                        MTH_C_ONE,
+                        MTH_M_xMul(
+                            MTH_M_xFloatToReal(1.5f),
+                            MTH_M_xDoubleToReal(pow(
+                                MTH_M_xRealToDouble(MTH_M_xAbs(xDotZ)),
+                                0.3
+                            )
+                        )
+                    )
+                ));
+                MTH3D_M_vMulScalarVector(&stV1, MTH_M_xMul(xDotX, stJoyVector.xX), &stTmpV0);
+                MTH3D_M_vMulScalarVector(&stV2, MTH_M_xMul(xDotZ, stJoyVector.xZ), &stTmpV2);
+                MTH3D_M_vAddVector(&stJoyVector, &stV1, &stV2);
+                xAngleRotation = MTH_C_ZERO ;
+            }
+            else
+            {
+                struct MTH3D_tdstVector_ stI, stJ, stK = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE };
+                struct MTH3D_tdstMatrix_ stSystem;
+                ACP_tdxBool bVectorToTargetIsNull;
+                POS_fn_vGetTranslationVector(hCamera->hGlobalMatrix, &stI);
+                POS_fn_vGetTranslationVector(p_SuperObjPerso->hGlobalMatrix, &stJ);
+                MTH3D_M_vSubVector(&stJ, &stI, &stJ);
+                if (MTH3D_M_bIsNullVector(&stJ))
+                {
+                    bVectorToTargetIsNull = TRUE;
+                }
+                else
+                {
+                    bVectorToTargetIsNull = FALSE;
+                    MTH3D_M_vNormalizeVector(&stJ, &stJ);
+                }
+                if (bVectorToTargetIsNull || (iYValue < 0) || MTH_M_bGreater(MTH_M_xAbs(stJ.xZ), MTH_M_xFloatToReal(0.8f)))
+                {
+                    MAT_fn_vGetRotationVectorBaseJ(hCamera->hGlobalMatrix, &stJ);
+                    stJ.xZ = MTH_C_ZERO;
+                    if (MTH3D_M_bIsNullVector(&stJ))
+                    {
+                        MAT_fn_vGetRotationVectorBaseK(hCamera->hGlobalMatrix, &stJ);
+                        stJ.xZ = MTH_C_ZERO;
+                    }
+                    MTH3D_M_vNormalizeVector(&stJ, &stJ);
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&stI, &stJ, &stK);
+                    MTH3D_M_vSetVectorsInMatrix(&stSystem, &stI, &stJ, &stK);
+                    MTH3D_M_vMulMatrixVector(&stJoyVector, &stSystem, &stJoyVector);
+                }
+                else
+                {
+                    stJ.xZ = MTH_C_ZERO;
+                    if (MTH3D_M_bIsNullVector(&stJ))
+                    {
+                        MAT_fn_vGetRotationVectorBaseK(hCamera->hGlobalMatrix, &stJ);
+                        stJ.xZ = MTH_C_ZERO;
+                        if (MTH3D_M_bIsNullVector(&stJ))
+                        {
+                            goto fin;
+                        }
+                    }
+                    MTH3D_M_vNormalizeVector(&stJ, &stJ);
+                    MTH3D_M_vCrossProductVectorWithoutBuffer(&stI, &stJ, &stK);
+                    MTH3D_M_vSetVectorsInMatrix(&stSystem, &stI, &stJ, &stK);
+                    MTH3D_M_vMulMatrixVector(&stJoyVector, &stSystem, &stJoyVector);
+                }
+                if (MTH3D_M_bIsNullVector(&stJoyVector))
+                {
+                    goto fin;
+                }
+                MTH3D_M_vNormalizeVector(&stJoyVector, &stJoyVector);
+                MAT_fn_vGetRotationVectorBaseJ(p_SuperObjPerso->hGlobalMatrix, &stTmpV1);
+                MTH3D_M_vNegVector(&stSightVector, &stTmpV1);
+                stSightVector.xZ = MTH_C_ZERO;
+                if (MTH3D_M_bIsNullVector(&stSightVector))
+                {
+                    goto fin;
+                }
+                MTH3D_M_vNormalizeVector(&stSightVector, &stSightVector);
+                xTmp = MTH3D_M_xDotProductVector(&stSightVector, &stJoyVector);
+                if (MTH_M_bGreater(xTmp, MTH_C_ONE))
+                    xTmp = MTH_C_ONE;
+                else if (MTH_M_bLess(xTmp, MTH_C_MinusONE))
+                    xTmp = MTH_C_MinusONE;
+                xAngleRotation = MTH_M_xACos(xTmp);
+                xTmp = MTH_M_xSub(MTH_M_xMul(stSightVector.xX, stJoyVector.xY), MTH_M_xMul(stSightVector.xY, stJoyVector.xX));
+                if (MTH_M_bLessZero(xTmp))
+                    xAngleRotation = MTH_M_xNeg(xAngleRotation);
+                MTH3D_M_vMulScalarVector(&stJoyVector, xAnalogForce, &stJoyVector);
+                if ( iRotationAsked && MTH_M_bDifferentZero(xRotationSpeed) )
+                {
+                    MTH_tdxReal xDynamicRotation;
+                    xDt = MTH_M_xMul(MTH_M_xLongToReal(iDt), MTH_M_xConstFloatToReal(0.0001f));
+                    xDynamicRotation = MTH_M_xMul4(xDt, xRotationSpeed, xAngleRotation, xAnalogForce);
+                    if ( MTH_M_bGreater(MTH_M_xAbs(xDynamicRotation), MTH_M_xAbs(xAngleRotation)) )
+                        xDynamicRotation = xAngleRotation;
+                    if ( MTH_M_bLessEqual(MTH_M_xAbs(xDynamicRotation), xMinimumAngle) )
+                    {
+                        xDynamicRotation = MTH_C_ZERO;
+                    }
+                    else
+                    {
+                        if MTH_M_bDifferentZero(xTrueAnalogForce)
+                        {
+                            if ( iRotationAsked == 1 )
+                            {
+                                struct tdstDynam_ *hDynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
+                                struct MAT_tdstTransformation_ *hGlobalMatrix = p_SuperObjPerso->hGlobalMatrix;
+                                if ( hGlobalMatrix )
+                                {
+                                    struct MAT_tdstTransformation_ stTransform;
+                                    MAT_fn_vSetZRotation(&stTransform, xDynamicRotation);
+                                    MAT_fn_vComposeWithoutTranslation(hGlobalMatrix, &stTransform, hGlobalMatrix);
+                                    HIE_fn_vComputeNewRelativeMatrix(p_SuperObjPerso);
+                                    if ( hDynam && fn_p_stDynamGetDynamics(hDynam) )
+                                    {
+                                        MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hGlobalMatrix);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                xAngleRotation = MTH_M_xRadToDeg(xAngleRotation);
+            }
+            if ( iComputeStrafeSector )
+            {
+                if (iMovementPlane == 2)
+                {
+                    if ( iXValue > iYValue )
+                    {
+                        if ( iXValue > -iYValue )
+                            iComputeStrafeSector = 2;
+                        else
+                            iComputeStrafeSector = 1;
+                    }
+                    else
+                    {
+                        if ( iXValue > -iYValue )
+                            iComputeStrafeSector = 3;
+                        else
+                            iComputeStrafeSector = 4;
+                    }
+                }
+                else
+                {
+                    MTH_tdxReal xAbsAngle = MTH_M_xAbs(xAngleRotation);
+                    if ( MTH_M_bLessEqual(xAbsAngle, MTH_M_xConstFloatToReal(45.0f)) )
+                    {
+                        iComputeStrafeSector = 1;
+                    }
+                    else if ( MTH_M_bGreaterEqual(xAbsAngle, MTH_M_xConstFloatToReal(135.0f)) )
+                    {
+                        iComputeStrafeSector = 3;
+                    }
+                    else if ( MTH_M_bGreaterZero(xAngleRotation) )
+                    {
+                        iComputeStrafeSector = 4;
+                    }
+                    else
+                    {
+                        iComputeStrafeSector = 2;
+                    }
+                }
+            }
+        }
+        else
+        {
+            iXValue = 0;
+            iYValue = 0;
+            stJoyVector.xX = stJoyVector.xY = stJoyVector.xZ = MTH_C_ZERO;
+            xAngleRotation = MTH_C_ZERO;
+            iComputeStrafeSector = 0;
+        }
+    }
+    else
+    {
+        iXValue = 0;
+        iYValue = 0;
+        stJoyVector.xX = stJoyVector.xY = stJoyVector.xZ = MTH_C_ZERO;
+        xAnalogForce = MTH_C_ZERO;
+        xTrueAnalogForce = MTH_C_ZERO;
+        xAngleRotation = MTH_C_ZERO;
+        iComputeStrafeSector = 0;
+    }
+fin:
+    IPT_fn_vSetAllOutputValueForPadNumber(ucPadNumber, &stJoyVector, (short)iXValue, (short)iYValue, xAnalogForce, xTrueAnalogForce, xAngleRotation, iComputeStrafeSector);
     return p_stTree;
 }
 

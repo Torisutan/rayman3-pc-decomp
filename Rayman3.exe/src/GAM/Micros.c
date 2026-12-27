@@ -54,6 +54,7 @@ int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _RollOffParam* pst_RollOff);
 int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
+int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
 int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
 int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
@@ -598,6 +599,45 @@ int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
             SND_fn_vGetDefaultRollOff(pst_RollOff);
         }
         b_Answer = 1;
+    }
+    return b_Answer;
+}
+
+int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
+{
+    struct tdstEngineObject_* pst_Character;
+    int b_Answer;
+    struct HIE_tdstSuperObject_* h_Link;
+    char* pch_PersoName;
+
+    b_Answer = 0;
+    h_Link = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+    if (h_Link != NULL)
+    {
+        if (h_Link->hLinkedObject.p_stCharacter->h_3dData != NULL)
+        {
+            pst_Character = h_Link->hLinkedObject.p_stCharacter;
+            if (pst_Character != NULL)
+            {
+                if (strncpy(pch_String, "Perso:", s32_Size) != 0)
+                {
+                    pch_PersoName = "Always";
+                    if (!fn_ucIsAnAlwaysObject(pst_Character))
+                    {
+                        if (pst_Character->h_Brain != NULL)
+                            pch_PersoName = "";
+                        else
+                            pch_PersoName = "No intelligence";
+                    }
+                    if (strncat(pch_String, pch_PersoName, s32_Size - strlen(pch_String)) != 0)
+                        b_Answer = 1;
+                }
+            }
+        }
+    }
+    else if (s32_ObjectId == -1)
+    {
+        b_Answer = (strncpy(pch_String, "Ghost Object", s32_Size) != 0);
     }
     return b_Answer;
 }

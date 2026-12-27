@@ -392,6 +392,16 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
 #define MTH3D_M_vSetBaseIVector( VectDest )     { (VectDest)->xX = MTH_C_ONE; (VectDest)->xZ = (VectDest)->xY = MTH_C_ZERO; }
 #define MTH3D_M_vSetBaseJVector( VectDest )     { (VectDest)->xX = MTH_C_ZERO; (VectDest)->xY = MTH_C_ONE; (VectDest)->xZ = MTH_C_ZERO; }
 #define MTH3D_M_vSetBaseKVector( VectDest )     { (VectDest)->xY = (VectDest)->xX = MTH_C_ZERO; (VectDest)->xZ = MTH_C_ONE; }
+#define MTH3D_M_vSetVectorsInMatrix( MatDest, VectA, VectB, VectC)              \
+  {          (MatDest)->stCol_0.xX=(VectA)->xX;                                 \
+             (MatDest)->stCol_0.xY=(VectA)->xY;                                 \
+             (MatDest)->stCol_0.xZ=(VectA)->xZ;                                 \
+             (MatDest)->stCol_1.xX=(VectB)->xX;                                 \
+             (MatDest)->stCol_1.xY=(VectB)->xY;                                 \
+             (MatDest)->stCol_1.xZ=(VectB)->xZ;                                 \
+             (MatDest)->stCol_2.xX=(VectC)->xX;                                 \
+             (MatDest)->stCol_2.xY=(VectC)->xY;                                 \
+             (MatDest)->stCol_2.xZ=(VectC)->xZ; }
 #define MTH3D_M_vSubScalarVector( VectDest, a, VectA)   \
   {                                                     \
     (VectDest)->xX = MTH_M_xSub((VectA)->xX, (a));      \

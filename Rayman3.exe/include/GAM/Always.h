@@ -48,4 +48,6 @@ void fn_vKillAllAlwaysSDLs(void);
 void fn_vKillAlwaysByPersonalType(int otPersonalType);
 void fn_vLastDesinitAlwaysStructure(void);
 
+struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_* _hAlways);
+
 #endif

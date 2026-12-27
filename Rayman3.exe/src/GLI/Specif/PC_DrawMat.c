@@ -1032,6 +1032,111 @@ void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     }
 }
 
+void FUN_004831a0(unsigned long ulFunction)
+{
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    long bAlpha;
+
+    DAT_007eafac = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
+    GLI_BIG_GLOBALS->pvUnknown_5A590 = NULL;
+    if (DAT_007eafac->pst_Texture && DAT_007eafac->pst_Texture->ucIsLoaded)
+        bAlpha = 1;
+    else
+        bAlpha = 0;
+    p_stGlobals->xTextureDontAcceptFog = 0;
+    if (p_stGlobals->lAMirrorIsDetected)
+        p_stGlobals->lAMirrorIsDetected = 3;
+    if ((bAlpha && (GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator == 3 || GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator == 1
+        || GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator == 0 || GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator == 5))
+        || (!(p_stGlobals->lCurrentDrawMask & 8) && p_stGlobals->xGlobalAlpha < 0.98f))
+    {
+        p_stGlobals->lClippingModeMask |= 0x8000;
+        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+            p_stGlobals->xTextureDontAcceptFog = 1;
+        return;
+    }
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction]
+        && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
+    {
+        p_stGlobals->lClippingModeMask |= 0x8000;
+        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+            p_stGlobals->xTextureDontAcceptFog = 1;
+        return;
+    }
+    FUN_00494fb0();
+    p_stGlobals->lClippingModeMask &= ~0x8000;
+    if (p_stGlobals->xFogIsOn)
+    {
+        if (p_stGlobals->p_stActiveFog)
+        {
+            FUN_0047d090(p_stGlobals->p_stActiveFog);
+            p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
+            GLI_M_vSetRenderState(DAT_007eaf60.ulFogEnable, D3DRS_FOGENABLE, TRUE);
+        }
+    }
+    else
+    {
+        GLI_M_vSetRenderState(DAT_007eaf60.ulFogEnable, D3DRS_FOGENABLE, FALSE);
+    }
+    if (p_stGlobals->p_stCurrentCamera != NULL && p_stGlobals->p_stCurrentCamera->bCameraIsMirrored)
+    {
+        if (p_stGlobals->lCurrentDrawMask & 0x400)
+        {
+            if ((p_stGlobals->lDrawModeMask & 0x2000000) ? (p_stGlobals->lCurrentDrawMask & 0x80000) : !(p_stGlobals->lCurrentDrawMask & 0x80000))
+            {
+                GLI_M_vSetCullMode(D3DCULL_CCW);
+            }
+            else
+            {
+                GLI_M_vSetCullMode(D3DCULL_CW);
+            }
+        }
+        else
+        {
+            GLI_M_vSetCullMode(D3DCULL_NONE);
+        }
+    }
+    else
+    {
+        if (p_stGlobals->lCurrentDrawMask & 0x400)
+        {
+            if ((p_stGlobals->lDrawModeMask & 0x2000000) ? (p_stGlobals->lCurrentDrawMask & 0x80000) : !(p_stGlobals->lCurrentDrawMask & 0x80000))
+            {
+                GLI_M_vSetCullMode(D3DCULL_CW);
+            }
+            else
+            {
+                GLI_M_vSetCullMode(D3DCULL_CCW);
+            }
+        }
+        else
+        {
+            GLI_M_vSetCullMode(D3DCULL_NONE);
+        }
+    }
+    switch (ulFunction)
+    {
+    case 3:
+        FUN_00480c60();
+        break;
+    case 4:
+        FUN_00481450();
+        break;
+    case 5:
+        FUN_00481c40();
+        break;
+    case 6:
+        FUN_00482420();
+        break;
+    case 7:
+        FUN_00482d60();
+        break;
+    default:
+        __asm int 3
+        break;
+    }
+}
+
 void FUN_004834a0(unsigned long ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;

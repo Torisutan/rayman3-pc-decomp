@@ -15,6 +15,7 @@
 #include "SPO.h"
 #include "Safe.h"
 #include "POS.h"
+
 #define CAM_C_MaxDNMNormals 5
 #define	MYH_C_PiMinusPiBy6		   MTH_M_xSub(MTH_C_Pi, MTH_C_PiBy6)
 void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
@@ -817,6 +818,54 @@ struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
 	POS_fn_vSetTranslationVector(hMatrix, _p_stNewPosition);
 
 	*HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj) = *hMatrix;
+
+	return _p_stDynamics;
+}
+
+struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
+    struct DNM_stDynamics *_p_stDynamics,
+    struct HIE_tdstSuperObject_ *_hSupObj,
+    struct DNM_stParsingDatas *_p_stParsingDatas,
+    DNM_tdxHandleToMecIdentityCard _h_MecIdCard,
+    MTH_tdxReal _xDT)
+{
+	struct DNM_stMecObstacle		stObstacle;
+	struct MTH3D_tdstVector_		stPosition, stTarget, stPosition1;
+
+	DNM_p_stDynamicsCameraParsing(
+		_p_stDynamics,
+		_hSupObj,
+		_p_stParsingDatas,
+		_h_MecIdCard,
+		_xDT
+	);
+
+	MTH3D_M_vCopyVector(&stPosition1, DNM_M_p_stCPDGetPosition(_p_stParsingDatas));
+	if (DNM_p_stObstacleCameraObstacle(
+			&stObstacle,
+			_p_stDynamics,
+			_p_stParsingDatas,
+			_hSupObj,
+			&stPosition1,
+			&stPosition,
+			_xDT
+			) == NULL)
+		return NULL;
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetPosition(_p_stParsingDatas), &stPosition1);
+
+	MTH3D_M_vCopyVector(&stTarget, DNM_M_p_stCPDGetTarget(_p_stParsingDatas));
+	if (DNM_p_stDynamicsCameraUpdate(
+			_p_stDynamics,
+			_p_stParsingDatas,
+			_hSupObj,
+			&stObstacle,
+			&stPosition,
+			&stTarget
+		) == NULL)
+		return NULL;
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetTarget(_p_stParsingDatas), &stTarget);
 
 	return _p_stDynamics;
 }

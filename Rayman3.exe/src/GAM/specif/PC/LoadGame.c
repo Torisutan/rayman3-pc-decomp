@@ -6,6 +6,11 @@
 #include "INO.h"
 #include "GLI/Specif/PC_Device.h"
 
+extern char *DAT_005bdc40[];
+extern char *DAT_005bdc4c[];
+extern char *DAT_005bdc70[];
+extern long DAT_007d9cc4;
+
 extern long DAT_005d29bc;
 extern long DAT_005d29c0;
 extern unsigned char DAT_007d9df0;
@@ -97,6 +102,37 @@ int FUN_00445880(void)
     if (strlen(g_stEngineStructure.szLevelName))
         return FUN_00445740(g_stEngineStructure.szLevelName);
     return 0;
+}
+
+int FUN_004458d0(char *szVideoName)
+{
+    char *szCDVideoName;
+    int i;
+
+    if (DAT_007d9cc4)
+        return 0;
+    i = 0;
+    while (DAT_005bdc40[i])
+    {
+        szCDVideoName = DAT_005bdc40[i++];
+        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+            return 0;
+    }
+    i = 0;
+    while (DAT_005bdc4c[i])
+    {
+        szCDVideoName = DAT_005bdc4c[i++];
+        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+            return 1;
+    }
+    i = 0;
+    while (DAT_005bdc70[i])
+    {
+        szCDVideoName = DAT_005bdc70[i++];
+        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+            return 2;
+    }
+    return 3;
 }
 
 char *FUN_00445db0(void)

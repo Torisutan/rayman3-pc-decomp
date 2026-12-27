@@ -195,6 +195,38 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeI
 	return p_stTree;
 }
 
+struct tdstNodeInterpret_ *fn_p_stIfDebug(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeKeyWordId_	eKeyId=M_eKeyWordIdInterpret(p_stTree-1);
+
+	p_SuperObjPerso=p_SuperObjPerso;
+	p_stValue=p_stValue;
+
+	if((eKeyId == eKeyWord_IfDebug) && (gcSimulateRelease))
+	{
+		p_stTree = fn_p_stSkipThenElseParameter(p_stTree-1, p_stTree-1);
+	}
+
+	M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+    return(p_stTree);
+}
+
+struct tdstNodeInterpret_ *fn_p_stIfNotU64(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+	enum tdeKeyWordId_	eKeyId=M_eKeyWordIdInterpret(p_stTree-1);
+
+	p_SuperObjPerso=p_SuperObjPerso;
+	p_stValue=p_stValue;
+
+	if((eKeyId == eKeyWord_IfNotU64) && (gcSimulateNotU64))
+	{
+		p_stTree = fn_p_stSkipThenElseParameter(p_stTree-1, p_stTree-1);
+	}
+
+	M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+    return(p_stTree);
+}
+
 struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_	*p_stTreeInit=p_stTree-1;

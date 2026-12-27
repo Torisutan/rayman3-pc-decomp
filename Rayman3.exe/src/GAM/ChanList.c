@@ -9,6 +9,7 @@
 #include "MEC.h"
 
 #include "TMP.h"
+#include "SPO.h"
 
 __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
@@ -134,6 +135,44 @@ void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOC
             _hSOChannel->ulFlags = ulSpoFlags & ~0x83;
         else
             _hSOChannel->ulFlags = ulSpoFlags | 0x83;
+    }
+}
+
+void fn_vActivateChannel(struct HIE_tdstSuperObject_* _hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
+{
+    struct tdst3dData_* h_3dData = M_GetMSHandle(_hPerso, 3dData);
+    struct tdstAChannel_* p_stChannel;
+    struct HIE_tdstSuperObject_* hModule;
+
+    unsigned long ulNbChannels;
+    struct tdstAChannel_* hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
+
+    if (hChannelArray == NULL)
+    {
+        return;
+    }
+
+    ulNbChannels = h_3dData->ulNumberOfChannels;
+
+    if (_uwChannel != 0xffff)
+    {
+
+        p_stChannel = &hChannelArray[_uwChannel];
+        p_stChannel->bActiveChannel = _bActivate;
+        hModule = p_stChannel->hZoomSupObject ? p_stChannel->hZoomSupObject : p_stChannel->hSupObject;
+        fn_vUpdateSPOFlagsOfChannelForActivation(hModule, _bActivate);
+    }
+    else
+    {
+
+        unsigned long ulI;
+        for (ulI = 0; ulI < ulNbChannels; ulI++)
+        {
+            p_stChannel = &hChannelArray[ulI];
+            p_stChannel->bActiveChannel = _bActivate;
+            hModule = p_stChannel->hZoomSupObject ? p_stChannel->hZoomSupObject : p_stChannel->hSupObject;
+            fn_vUpdateSPOFlagsOfChannelForActivation(hModule, _bActivate);
+        }
     }
 }
 

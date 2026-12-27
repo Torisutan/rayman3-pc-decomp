@@ -1398,6 +1398,81 @@ void AGO3_FistSmoke::Process(void)
     }
 }
 
+void AGO3_FistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
+{
+    unsigned int ulFist;
+    unsigned int ulNbAGOs;
+    unsigned int ulEntry;
+    AGO3_FS_SpriteData* pSpriteData;
+    float fTransparency;
+    float fSize;
+    unsigned int i;
+    unsigned int iSprite;
+    AGO3_FS_SpriteData* pPreviousSpriteData;
+    float fTransparencyInterval;
+    float fSizeInterval;
+
+    for (ulFist = 0; ulFist < 2; ulFist++)
+    {
+        ulNbAGOs = m_a_ulNbAGOs[ulFist];
+        if (ulNbAGOs)
+        {
+            ulEntry = m_a_ulFirstSet[ulFist];
+            pSpriteData = &m_stSprite[ulFist][ulEntry];
+            fTransparency = pSpriteData->fTransparency;
+            fSize = pSpriteData->fSize;
+            while (ulNbAGOs--)
+            {
+                GLI_vSetGlobalAlpha(fTransparency);
+                for (i = 0; i < 6; i++)
+                {
+                    if (fSize > 0.0f)
+                    {
+                        if (pSpriteData->a_ulType[i] == 0)
+                            GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[0][i], m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+                        else
+                            GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[0][i], m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+                    }
+                }
+                if (pSpriteData->ulNbIntermediates)
+                {
+                    pPreviousSpriteData = &m_stSprite[ulFist][ulEntry == 0 ? 63 : ulEntry - 1];
+                    fTransparencyInterval = pPreviousSpriteData->fTransparency;
+                    fSizeInterval = pPreviousSpriteData->fSize;
+                    fTransparencyInterval = (fTransparencyInterval - fTransparency) / (float)pSpriteData->ulNbIntermediates;
+                    fSizeInterval = (fSizeInterval - fSize) / (float)pSpriteData->ulNbIntermediates;
+                    for (iSprite = 1; iSprite < pSpriteData->ulNbIntermediates + 1; iSprite++)
+                    {
+                        fTransparency += fTransparencyInterval;
+                        GLI_vSetGlobalAlpha(fTransparency);
+                        fSize += fSizeInterval;
+                        if (fSize > 0.0f)
+                        {
+                            for (i = 0; i < 6; i++)
+                            {
+                                if (pSpriteData->a_ulType[i] == 0)
+                                    GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+                                else
+                                    GLI_vDrawWorldSpriteWithUVsOpt(&pSpriteData->a_stSpritePosition[iSprite][i], m_pMat1, fSize, fSize, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+                            }
+                        }
+                    }
+                }
+                ulEntry++;
+                if (ulEntry == 50)
+                {
+                    ulEntry = 0;
+                    pSpriteData = &m_stSprite[ulFist][0];
+                }
+                else
+                {
+                    pSpriteData++;
+                }
+            }
+        }
+    }
+}
+
 void AGO3_SpriteDurationFade::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fFadeInDuration)
 {
     m_Finished = 0;

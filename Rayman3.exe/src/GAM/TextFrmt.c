@@ -688,6 +688,148 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
     return _pszCurrentChar;
 }
 
+void fn_vImplementFirstTimeChannelCreation(struct tdst3dData_* h_Current3dData, unsigned short uwNbChannels)
+{
+    struct tdstAChannel_* hChannelArray;
+
+    h_Current3dData->ulNumberOfChannels = uwNbChannels;
+    fn_vInitCSOList(&hChannelArray, uwNbChannels);
+    fn_v3dDataSetChannelSOList(h_Current3dData, hChannelArray);
+    fn_v3dDataSetFirstActiveChannel(h_Current3dData, hChannelArray);
+}
+
+void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, float _xBaseCharX, float _xBaseCharZ, float _xCurCharWidth, float _xRandomPosRadius, float _xCurCharZoom)
+{
+    struct tdst3dData_* h_Current3dData;
+    struct tdstAChannel_* hChannelArray;
+    struct tdstAChannel_* p_stChannel;
+    struct HIE_tdstSuperObject_* p_stSO_Child;
+    struct MAT_tdstTransformation_* hChannelLocalMatrix;
+    struct MTH3D_tdstVector_ stTransformation;
+    struct tdstObjectsTableElement_* d_stCurrentObjectsTable;
+
+    h_Current3dData = M_GetMSHandle(_hSuperObjPerso, 3dData);
+    d_stCurrentObjectsTable = fn_h3dDataGetCurrentObjectsTable(h_Current3dData)->d_stObjectsTable;
+    hChannelArray = fn_h3dDataGetChannelSOList(h_Current3dData);
+
+    p_stSO_Child = PLA_fn_hFindNextFreeSupObj();
+    HIE_fn_vSuperObjectAddTail(_hSuperObjPerso, p_stSO_Child);
+
+    p_stChannel = &hChannelArray[_wCurrentChar4Channels];
+    p_stChannel->bControlledChannel = TRUE;
+    MAT_fn_vSetIdentity(HIE_fn_hGetSuperObjectMatrix(p_stSO_Child));
+    p_stChannel->hSupObject = p_stSO_Child;
+
+    HIE_M_vSetSuperObjectMember(p_stSO_Child, ulTypeOfLinkedObject, d_stCurrentObjectsTable[_wSourceObject].h_Target ? HIE_C_ulPO : HIE_C_ulSuperObject);
+    HIE_M_vSetSuperObjectMember(p_stSO_Child, hLinkedObject.p_Void, d_stCurrentObjectsTable[_wSourceObject].h_Target);
+    HIE_fn_vSetSuperObjectTransparenceLevel(p_stSO_Child, MTH_M_xLongToReal(255));
+
+    if (_wCurrentChar4Channels)
+    {
+        hChannelArray[_wCurrentChar4Channels - 1].p_stNextActiveChannel = p_stChannel;
+    }
+
+    if (p_stSO_Child != NULL)
+    {
+
+        hChannelLocalMatrix = HIE_fn_hGetSuperObjectMatrix(p_stSO_Child);
+
+        MTH3D_M_vSetVectorElements(&stTransformation,
+            MTH_M_xAdd(MTH_M_xAdd(_xBaseCharX, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(_xRandomPosRadius), _xRandomPosRadius)),
+                       MTH_M_xMul(_xCurCharWidth, MTH_M_xConstFloatToReal(0.5f))),
+            MTH_C_ZERO,
+            MTH_M_xAdd(_xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(_xRandomPosRadius), _xRandomPosRadius)));
+        POS_fn_vSetTranslationVectorInlined(hChannelLocalMatrix, &stTransformation);
+
+        if (MTH_M_xAbs(_xCurCharZoom - MTH_C_ONE) > 0.0001f)
+        {
+            MTH3D_M_vSetVectorElements(&stTransformation, _xCurCharZoom, _xCurCharZoom, _xCurCharZoom);
+            MAT_fn_vSetScale(hChannelLocalMatrix, &stTransformation);
+        }
+    }
+}
+
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned int* ulDelay)
+{
+    struct tdst3dData_* h_Current3dData;
+    short wCurrentChar = 0, wCurrentChar4Channels = 0;
+    unsigned short uwLenOfString = 0, uwIndexOfChar;
+    unsigned int ulEvent = 0;
+    BOOL bDisplayFullString = FALSE;
+    char *pszEndText = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
+
+    if (*bFirstTimeZ == TRUE)
+    {
+        uwLenOfString = (unsigned short)strlen(_pszText);
+    }
+
+    wCurrentChar = *pwCurrentChar;
+
+    if (wCurrentChar == -1)
+    {
+        bDisplayFullString = TRUE;
+        wCurrentChar = 0;
+    }
+
+    _pszText += _lStart;
+    uwIndexOfChar = (unsigned short)_lStart;
+
+    TFMT_vInitFormatterStatus(_p_stStatus, _hSuperObjPerso, MTH_C_ZERO);
+
+    h_Current3dData = M_GetMSHandle(_hSuperObjPerso, 3dData);
+
+    while ((_pszText < pszEndText) && *_pszText)
+    {
+
+        while (_pszText < pszEndText)
+        {
+            unsigned char bLineBreak;
+            unsigned char ucChar;
+            short wSourceObject, wNbObjectsInSourceTable;
+
+            _pszText = TFMT_pszReadNextChar2(_p_stStatus, _hSuperObjPerso, _pszText, &ucChar, &bLineBreak,
+                                             bDisplayFullString, &wCurrentChar, &ulEvent, &ulDelay,
+                                             &wCurrentChar4Channels, &uwIndexOfChar);
+
+            wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(_p_stStatus->hSourceObjectTable);
+
+            if (ucChar < ' ')
+            {
+                wSourceObject = -1;
+            }
+            else
+            {
+                unsigned char ucTemp = fn_ucToTableElement(ucChar);
+                wSourceObject = (short)(ucTemp + OffsetObjectTable);
+            }
+
+            if (wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable)
+            {
+                *pwCurrentChar = wCurrentChar;
+                return ulEvent;
+            }
+            else
+            {
+
+                if (*bFirstTimeZ == TRUE)
+                {
+                    fn_vImplementFirstTimeChannelCreation(h_Current3dData, uwLenOfString);
+                    *bFirstTimeZ = FALSE;
+                }
+
+                fn_vImplementChannelUpdate(_hSuperObjPerso, wCurrentChar4Channels, wSourceObject,
+                                           _p_stStatus->xBaseCharX, _p_stStatus->xBaseCharZ,
+                                           _p_stStatus->xCurCharWidth, _p_stStatus->xRandomPosRadius,
+                                           _p_stStatus->xCurCharZoom);
+            }
+            wCurrentChar4Channels++;
+            *pwCurrentChar = ++wCurrentChar;
+        }
+    }
+
+    return ulEvent;
+}
+
 void TFMT_vChangeLetter(struct HIE_tdstSuperObject_* hSuperObjPerso, unsigned char ucPosLetter, unsigned char ucLetter)
 {
     struct tdst3dData_* h_Current3dData;

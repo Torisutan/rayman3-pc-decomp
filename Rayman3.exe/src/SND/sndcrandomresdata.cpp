@@ -10,6 +10,11 @@ const CClassInfo &usnd::CRandomResData::fs_roGetPrivateClassInfo(void)
     return ms_oClassInfo;
 }
 
+CRTTIClass *usnd::CRandomResData::fs_poCreateObj(void)
+{
+    return new CRandomResData;
+}
+
 usnd::CRandomResData::CRandomElement::CRandomElement(float fProbability, const CUUID &ro_Id) : m_fProbability(fProbability), m_oResData(ro_Id)
 {
 }

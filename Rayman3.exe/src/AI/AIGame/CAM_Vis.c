@@ -827,6 +827,57 @@ void CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct)
     }
 }
 
+void CAM_fn_vTestBadDistance(struct CAM_tdstUpdateCamera_ *_p_stStruct)
+{
+
+	struct MTH3D_tdstVector_	stTempVector, stComputeVector;
+	char				cMode;
+
+	if
+	(
+		(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+	&&	(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
+	)
+		return;
+
+	if
+	(
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+	)
+		return;
+
+	MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stCurrentCameraPos, &_p_stStruct->stTargetedPersoRealPos);
+
+	if
+	(
+		(MTH_M_bGreater(MTH3D_M_xNormVector(&stTempVector), CAM_C_xMinDistPerso))
+	||	(
+			(!(DNM_M_bReportCollision(_p_stStruct->p_stReport)))
+		&&	(!(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_CameraNotMove))
+		)
+	)
+		return;
+
+	if(!CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &_p_stStruct->stWantedCameraPos, C_mode_MUSTGO|C_mode_MUSTSEE))
+		return;
+
+	_p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+
+	cMode = C_mode_MUSTGO|C_mode_MUSTSEE;
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+		cMode &= ~C_mode_MUSTSEE;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
+		CAM_fn_vForceFailureVisibility(_p_stStruct);
+	else
+	{
+		CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stComputeVector);
+		_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_ConstraintMoveVisFailure;
+	}
+}
+
 void CAM_fn_vTestBadVisibility(struct CAM_tdstUpdateCamera_	*_p_stStruct)
 {
 

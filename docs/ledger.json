@@ -2177,6 +2177,12 @@
   "len": 10,
   "status": "EXACT"
  },
+ "00412b10": {
+  "name": "?fv_vExecCmd@CPCStreamWavResObj@usnd@@UAEXIPAX@Z",
+  "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
+  "len": 1264,
+  "status": "EXACT"
+ },
  "00413000": {
   "name": "?FUN_00413000@sstring@usnd@@QBE_NABU12@@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
@@ -3095,6 +3101,12 @@
   "len": 6,
   "status": "EXACT"
  },
+ "00417700": {
+  "name": "?fs_poCreateObj@CSwitchResData@usnd@@SAPAVCRTTIClass@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
+  "len": 24,
+  "status": "EXACT"
+ },
  "00417720": {
   "name": "??0CSwitchElement@CSwitchResData@usnd@@QAE@IABUCUUID@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcswitchresdata.cpp",
@@ -3405,6 +3417,12 @@
   "name": "??_ECStdFileSrcFlow@usnd@@$4PPPPPPPM@A@AEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
   "len": 8,
+  "status": "EXACT"
+ },
+ "00418a60": {
+  "name": "??_GCStdFileSrcFlow@usnd@@UAEPAXI@Z",
+  "src": "Rayman3.exe/src/SND/sndcstdfilesrcflow.cpp",
+  "len": 45,
   "status": "EXACT"
  },
  "00418a90": {
@@ -4623,6 +4641,12 @@
   "name": "?fs_roGetPrivateClassInfo@CRandomResData@usnd@@SAABVCClassInfo@2@XZ",
   "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
   "len": 6,
+  "status": "EXACT"
+ },
+ "0041d820": {
+  "name": "?fs_poCreateObj@CRandomResData@usnd@@SAPAVCRTTIClass@2@XZ",
+  "src": "Rayman3.exe/src/SND/sndcrandomresdata.cpp",
+  "len": 24,
   "status": "EXACT"
  },
  "0041d840": {
@@ -10181,6 +10205,12 @@
   "len": 69,
   "status": "EXACT"
  },
+ "004458d0": {
+  "name": "FUN_004458d0",
+  "src": "Rayman3.exe/src/GAM/specif/PC/LoadGame.c",
+  "len": 318,
+  "status": "EXACT"
+ },
  "00445db0": {
   "name": "FUN_00445db0",
   "src": "Rayman3.exe/src/GAM/specif/PC/LoadGame.c",
@@ -10625,6 +10655,12 @@
   "len": 70,
   "status": "EXACT"
  },
+ "004486a0": {
+  "name": "fn_bObjectTypeAnimationInfo",
+  "src": "Rayman3.exe/src/GAM/Micros.c",
+  "len": 198,
+  "status": "EXACT"
+ },
  "00448770": {
   "name": "fn_bObjectTypeMusicInfo",
   "src": "Rayman3.exe/src/GAM/Micros.c",
@@ -10899,6 +10935,12 @@
   "name": "SAV2_fn_p_stFindElementByName",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 49,
+  "status": "EXACT"
+ },
+ "00449bc0": {
+  "name": "SAV2_fn_bIsExist",
+  "src": "Rayman3.exe/src/GAM/GamSave2.c",
+  "len": 20,
   "status": "EXACT"
  },
  "00449be0": {
@@ -11489,6 +11531,24 @@
   "len": 1089,
   "status": "EXACT"
  },
+ "00450880": {
+  "name": "fn_vImplementFirstTimeChannelCreation",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 52,
+  "status": "EXACT"
+ },
+ "004508c0": {
+  "name": "fn_vImplementChannelUpdate",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 504,
+  "status": "EXACT"
+ },
+ "00450ac0": {
+  "name": "TFMT_wPositionModulesAccordingToText2",
+  "src": "Rayman3.exe/src/GAM/TextFrmt.c",
+  "len": 458,
+  "status": "EXACT"
+ },
  "00450c90": {
   "name": "TFMT_vChangeLetter",
   "src": "Rayman3.exe/src/GAM/TextFrmt.c",
@@ -11871,6 +11931,18 @@
   "name": "fn_vKillAllAlwaysInNonActiveSectors",
   "src": "Rayman3.exe/src/GAM/Always.c",
   "len": 129,
+  "status": "EXACT"
+ },
+ "00453680": {
+  "name": "fn_ucIsAlwaysGeneratedByMe",
+  "src": "Rayman3.exe/src/GAM/Always.c",
+  "len": 33,
+  "status": "EXACT"
+ },
+ "004536b0": {
+  "name": "fn_hGetAlwaysGenerator",
+  "src": "Rayman3.exe/src/GAM/Always.c",
+  "len": 44,
   "status": "EXACT"
  },
  "004536e0": {
@@ -13205,6 +13277,12 @@
   "len": 41,
   "status": "EXACT"
  },
+ "0045db40": {
+  "name": "fn_vActivateChannel",
+  "src": "Rayman3.exe/src/GAM/ChanList.c",
+  "len": 159,
+  "status": "EXACT"
+ },
  "0045dbe0": {
   "name": "fn_p_stCreateMorphListElement",
   "src": "Rayman3.exe/src/GAM/ChanList.c",
@@ -13737,6 +13815,12 @@
   "name": "fn_vMSSoundDesinit",
   "src": "Rayman3.exe/src/GAM/Actions/MSSound.c",
   "len": 98,
+  "status": "EXACT"
+ },
+ "00460740": {
+  "name": "fn_vMSSoundCopyClone",
+  "src": "Rayman3.exe/src/GAM/Actions/MSSound.c",
+  "len": 40,
   "status": "EXACT"
  },
  "00460770": {
@@ -15095,6 +15179,18 @@
   "len": 180,
   "status": "EXACT"
  },
+ "004664a0": {
+  "name": "fn_vDrawVideoOptionPage",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 387,
+  "status": "EXACT"
+ },
+ "00466630": {
+  "name": "fn_vDrawScrollArrows",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 209,
+  "status": "EXACT"
+ },
  "00466710": {
   "name": "FUN_00466710",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
@@ -15207,6 +15303,12 @@
   "name": "fn_vDrawCinematicPage",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
   "len": 755,
+  "status": "EXACT"
+ },
+ "00467e80": {
+  "name": "fn_vDrawXTraPage",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 439,
   "status": "EXACT"
  },
  "00468040": {
@@ -16121,6 +16223,12 @@
   "len": 170,
   "status": "EXACT"
  },
+ "0046f5a0": {
+  "name": "GLD_bDeleteDevice",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 160,
+  "status": "EXACT"
+ },
  "0046f640": {
   "name": "GLD_bGiveSpecificAttributesToViewport",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
@@ -16131,6 +16239,12 @@
   "name": "GLD_bSetBackgroundColorForDevice",
   "src": "Rayman3.exe/src/GLI/DevVpt.c",
   "len": 15,
+  "status": "EXACT"
+ },
+ "0046f690": {
+  "name": "FUN_0046f690",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 54,
   "status": "EXACT"
  },
  "0046f6d0": {
@@ -17105,6 +17219,12 @@
   "len": 56,
   "status": "EXACT"
  },
+ "004831a0": {
+  "name": "FUN_004831a0",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 756,
+  "status": "EXACT"
+ },
  "004834a0": {
   "name": "FUN_004834a0",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
@@ -17813,6 +17933,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "0048a710": {
+  "name": "GLI_vSetSinEffetBase",
+  "src": "Rayman3.exe/src/GLI/WatrPlan.c",
+  "len": 10,
+  "status": "EXACT"
+ },
  "0048a720": {
   "name": "GLI_vSaveSinusContext",
   "src": "Rayman3.exe/src/GLI/WatrPlan.c",
@@ -17823,6 +17949,12 @@
   "name": "GLI_vRestoreSinusContext",
   "src": "Rayman3.exe/src/GLI/WatrPlan.c",
   "len": 239,
+  "status": "EXACT"
+ },
+ "0048a900": {
+  "name": "GLI_fn_vSetSinusPreMultiplier",
+  "src": "Rayman3.exe/src/GLI/WatrPlan.c",
+  "len": 30,
   "status": "EXACT"
  },
  "0048a920": {
@@ -20543,6 +20675,12 @@
   "len": 628,
   "status": "EXACT"
  },
+ "004ab0c0": {
+  "name": "?Display@AGO3_FistSmoke@@UAEXPAUGLD_tdstViewportAttributes_@@@Z",
+  "src": "Rayman3.exe/src/Ago/AGO3.cpp",
+  "len": 672,
+  "status": "EXACT"
+ },
  "004ab360": {
   "name": "?Init@AGO3_SpriteDurationFade@@QAEXPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
@@ -22185,6 +22323,12 @@
   "name": "fn_p_LinkControl",
   "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
   "len": 135,
+  "status": "EXACT"
+ },
+ "004c24e0": {
+  "name": "fn_p_stReadAnalogJoystickMario",
+  "src": "Rayman3.exe/src/AI/AIGame/Procedu1.c",
+  "len": 6099,
   "status": "EXACT"
  },
  "004c3cc0": {
@@ -25655,6 +25799,18 @@
   "len": 107,
   "status": "EXACT"
  },
+ "004e3d70": {
+  "name": "CAM_fn_vTakeCareOfFather",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Base.c",
+  "len": 19,
+  "status": "EXACT"
+ },
+ "004e3d90": {
+  "name": "CAM_fn_vUpdateGeneralCamera",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Base.c",
+  "len": 908,
+  "status": "EXACT"
+ },
  "004e4120": {
   "name": "CAM_fn_cIsSectorInCollisionList",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
@@ -25749,6 +25905,12 @@
   "name": "CAM_fn_vComputeFailureVisibility",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
   "len": 86,
+  "status": "EXACT"
+ },
+ "004e5770": {
+  "name": "CAM_fn_vTestBadDistance",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Vis.c",
+  "len": 292,
   "status": "EXACT"
  },
  "004e58a0": {
@@ -25887,6 +26049,12 @@
   "name": "LNK_fn_p_SetAgo",
   "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
   "len": 81,
+  "status": "EXACT"
+ },
+ "004e64c0": {
+  "name": "LNK_fn_p_DoBehaviour",
+  "src": "Rayman3.exe/src/AI/AIGame/LNK_Proc.c",
+  "len": 912,
   "status": "EXACT"
  },
  "004e6850": {
@@ -26387,10 +26555,22 @@
   "len": 312,
   "status": "EXACT"
  },
+ "004eeb40": {
+  "name": "FUN_004eeb40",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 494,
+  "status": "EXACT"
+ },
  "004eed30": {
   "name": "FUN_004eed30",
   "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
   "len": 579,
+  "status": "EXACT"
+ },
+ "004eef80": {
+  "name": "FUN_004eef80",
+  "src": "Rayman3.exe/src/AI/AIGame/CAM_Shooter.c",
+  "len": 3074,
   "status": "EXACT"
  },
  "004efb90": {
@@ -26893,6 +27073,18 @@
  },
  "004f4ee0": {
   "name": "fn_p_stSkipThenElseParameter",
+  "src": "Rayman3.exe/src/AI/AIGame/Keyword.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "004f4f20": {
+  "name": "fn_p_stIfDebug",
+  "src": "Rayman3.exe/src/AI/AIGame/Keyword.c",
+  "len": 53,
+  "status": "EXACT"
+ },
+ "004f4f60": {
+  "name": "fn_p_stIfNotU64",
   "src": "Rayman3.exe/src/AI/AIGame/Keyword.c",
   "len": 53,
   "status": "EXACT"
@@ -28379,6 +28571,12 @@
   "len": 338,
   "status": "EXACT"
  },
+ "00502360": {
+  "name": "MOR_fn_xPrepareMorph",
+  "src": "Rayman3.exe/src/MOR/specif/morph.c",
+  "len": 894,
+  "status": "EXACT"
+ },
  "005026e0": {
   "name": "MOR_fn_xStopMorph",
   "src": "Rayman3.exe/src/MOR/specif/morph.c",
@@ -29823,6 +30021,12 @@
   "name": "DNM_p_stDynamicsCameraUpdate",
   "src": "Rayman3.exe/src/MEC/DNMCame.c",
   "len": 169,
+  "status": "EXACT"
+ },
+ "0050db60": {
+  "name": "DNM_p_stDynamicsCameraMechanics",
+  "src": "Rayman3.exe/src/MEC/DNMCame.c",
+  "len": 233,
   "status": "EXACT"
  },
  "0050dc50": {
@@ -32009,6 +32213,12 @@
   "len": 50,
   "status": "EXACT"
  },
+ "005845e0": {
+  "name": "INO_PC_bEnumDeviceCallback",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 256,
+  "status": "EXACT"
+ },
  "005846e0": {
   "name": "INO_PC_bInitDirectInput",
   "src": "Rayman3.exe/src/Ino/INO.c",
@@ -32235,6 +32445,12 @@
   "name": "INO_PC_wSetupKeyboardDI",
   "src": "Rayman3.exe/src/Ino/INO.c",
   "len": 504,
+  "status": "EXACT"
+ },
+ "005868a0": {
+  "name": "INO_PC_ReadKeyboard",
+  "src": "Rayman3.exe/src/Ino/INO.c",
+  "len": 56,
   "status": "EXACT"
  },
  "005868e0": {

@@ -22,6 +22,7 @@
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
 #include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI.h"
 
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate);
 
@@ -72,6 +73,104 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometr
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate)
 {
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
+}
+
+ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float *_axStart, float *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
+{
+    ACP_tdxIndex xMorphListIndex;
+    ACP_tdxIndex xFreePosition = -1;
+    struct MOR_stMorphStruct_ *mp;
+    struct PO_tdstPhysicalObject_ *pStartPhysicalObject;
+    struct PO_tdstPhysicalObject_ *pEndPhysicalObject;
+    struct PO_tdstPhysicalObject_ *pNewPhysicalObject;
+    short j;
+    unsigned char uc;
+
+    _xStartIndexInObjectTable--;
+    for (uc = 0; uc < _ucNbTarget; uc++)
+        _axEndIndexInObjectTable[uc]--;
+
+    xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
+    if (xMorphListIndex != -1 && g_MorphTasksList[xMorphListIndex].bInUse == TRUE)
+        return -1;
+
+    for (j = 0; j < 50; j++)
+    {
+        if (g_MorphTasksList[j].bInUse == FALSE)
+        {
+            xFreePosition = j;
+            break;
+        }
+    }
+    if (xFreePosition == -1)
+        return -1;
+
+    pStartPhysicalObject = _hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xStartIndexInObjectTable].h_Target;
+    for (uc = 0; uc < _ucNbTarget; uc++)
+    {
+        pEndPhysicalObject = _hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[uc]].h_Target;
+        if (GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet) != GLI_lGetVisualSetNumbertOfLOD(pEndPhysicalObject->_hVisualSet))
+            return -1;
+        for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet); j++)
+        {
+            if (GLI_hGetVisualSetGeometricForADistance(pStartPhysicalObject->_hVisualSet, (float)j)->xNbPoints !=
+                GLI_hGetVisualSetGeometricForADistance(pEndPhysicalObject->_hVisualSet, (float)j)->xNbPoints)
+                return -1;
+        }
+    }
+
+    mp = g_MorphTasksList + xFreePosition;
+    mp->bInUse = TRUE;
+    mp->xChannelIndex = _xChannelIndex;
+    mp->hActorSuperObject = _hActorSuperObject;
+    mp->xStartIndexInObjectTable = _xStartIndexInObjectTable;
+    mp->iNbMillisecond = _iNbMillisecond;
+    mp->ucNbTarget = _ucNbTarget;
+    for (uc = 0; uc < mp->ucNbTarget; uc++)
+    {
+        mp->axEndIndexInObjectTable[uc] = _axEndIndexInObjectTable[uc];
+        mp->axStart[uc] = _axStart[uc];
+        mp->axEnd[uc] = _axEnd[uc];
+        mp->axCurrent[uc] = _axStart[uc];
+    }
+    mp->ucMorphType = _ucMorphType;
+    mp->pOriginalPhysicalObject = pStartPhysicalObject;
+    fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+    pNewPhysicalObject = (struct PO_tdstPhysicalObject_ *)HMU_fn_p_vMalloc(sizeof(struct PO_tdstPhysicalObject_), 1);
+    mp->pMorphedPhysicalObject = pNewPhysicalObject;
+    pNewPhysicalObject->_hVisualSet = GLI_p_stCreateTMPVisualSet(GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet));
+    pNewPhysicalObject->_hVisualSet->xLastDistance = pStartPhysicalObject->_hVisualSet->xLastDistance;
+    pNewPhysicalObject->_hVisualSet->xNbLodDefinitions = (ACP_tdxIndex)GLI_lGetVisualSetNumbertOfLOD(pStartPhysicalObject->_hVisualSet);
+    GAM_fn_vPopAllocMode();
+    pNewPhysicalObject->_hCollideSet = pStartPhysicalObject->_hCollideSet;
+    pEndPhysicalObject = _hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_axEndIndexInObjectTable[0]].h_Target;
+    if (pEndPhysicalObject->_hCollideBoundingVolume != NULL && pStartPhysicalObject->_hCollideBoundingVolume != NULL)
+    {
+        if (pEndPhysicalObject->_hCollideBoundingVolume->xRadius < pStartPhysicalObject->_hCollideBoundingVolume->xRadius)
+            pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
+        else
+            pNewPhysicalObject->_hCollideBoundingVolume = pEndPhysicalObject->_hCollideBoundingVolume;
+    }
+    else if (pStartPhysicalObject->_hCollideBoundingVolume != NULL)
+        pNewPhysicalObject->_hCollideBoundingVolume = pStartPhysicalObject->_hCollideBoundingVolume;
+    else if (pEndPhysicalObject->_hCollideBoundingVolume != NULL)
+        pNewPhysicalObject->_hCollideBoundingVolume = pEndPhysicalObject->_hCollideBoundingVolume;
+
+    if (pEndPhysicalObject->_hVisualBoundingVolume->xRadius < pStartPhysicalObject->_hVisualBoundingVolume->xRadius)
+        pNewPhysicalObject->_hVisualBoundingVolume = pStartPhysicalObject->_hVisualBoundingVolume;
+    else
+        pNewPhysicalObject->_hVisualBoundingVolume = pEndPhysicalObject->_hVisualBoundingVolume;
+
+    fn_vPushAllocModeAccordingToObject(_hActorSuperObject);
+    for (j = 0; j < GLI_lGetVisualSetNumbertOfLOD(pNewPhysicalObject->_hVisualSet); j++)
+    {
+        pNewPhysicalObject->_hVisualSet->d_xThresholdsTable[j] = mp->pOriginalPhysicalObject->_hVisualSet->d_xThresholdsTable[j];
+        pNewPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject = MOR_fn_xCopyGeometricObjectForMorph(mp->pOriginalPhysicalObject->_hVisualSet->d_p_stLodDefinitions[j].p_stGeometricObject);
+    }
+    fn_vPutMorphElementInChannel(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex, xFreePosition);
+    GAM_fn_vPopAllocMode();
+
+    return xFreePosition;
 }
 
 short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)

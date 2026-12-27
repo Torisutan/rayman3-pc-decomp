@@ -121,11 +121,22 @@ struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 void fn_StateConstructor(struct LinkActorType_* p_link);
 void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void FUN_004e71e0(struct LinkActorType_* p_link);
 void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);
 void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k);
+void FUN_004e8130(struct LinkActorType_* p_link);
+void FUN_004e8170(struct LinkActorType_* p_link);
 void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k);
+void fn_Mechanics(struct LinkActorType_ * p_link);
+int fn_DeleteLoops(struct LinkActorType_* p_link);
+void FUN_004e8ea0(struct LinkActorType_* p_link);
+unsigned char fn_Launch(struct LinkActorType_* p_link);
+int fn_CrunchLink(struct LinkActorType_* p_link);
+void fn_NetReceiveEvents(struct LinkActorType_* p_link);
 void fn_NetSendEvent(struct LinkActorType_* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, struct MTH3D_tdstVector_* vV, float fV);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
+int FUN_004e9bc0(struct LinkActorType_* p_link);
+void fn_DisplayLink(struct LinkActorType_* p_link, int displayMode);
 
 __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
 {
@@ -387,6 +398,149 @@ struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperO
     agoXParam = stValue.uDummy.uParam.xValue;
 
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* LNK_fn_p_DoBehaviour(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    struct LinkActorType_* p_link;
+    enum LinkState_ OldState;
+    unsigned short cp;
+    unsigned char k;
+
+    p_link = fn_p_SPO2Link(p_SuperObjPerso);
+    if (p_link)
+    {
+        OldState = p_link->State;
+        p_link->ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        if (!p_link->bIsGhost)
+        {
+            if (p_link->ulCurrentTime - p_link->ulLastSendDataTime > p_link->ulSendDataPeriod)
+            {
+                p_link->ulLastSendDataTime = p_link->ulCurrentTime;
+                p_link->bIsMessageSent = (rand() % 10) < 9;
+            }
+            else
+                p_link->bIsMessageSent = 0;
+            if (p_link->ulCurrentTime - p_link->ulLastSendStatusTime > p_link->ulSendStatusPeriod)
+            {
+                p_link->ulLastSendStatusTime = p_link->ulCurrentTime;
+                bSendStatus = (rand() % 10) < 9;
+            }
+            else
+                bSendStatus = 0;
+        }
+        else
+        {
+            p_link->bIsMessageSent = 0;
+            bSendStatus = 0;
+        }
+        bSendData = p_link->bIsMessageSent;
+        p_link->ui_BCPTimeWrite++;
+        cp = p_link->ui_CutPointNb;
+        switch (p_link->State)
+        {
+        case LS_CheckCollision:
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[cp - 1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[cp - 1].Position.xZ += 0.05f;
+            if (!p_link->bIsGhost)
+            {
+                if (p_link->bStraightLink)
+                    FUN_004e71e0(p_link);
+                else
+                {
+                    fn_DeleteLoops(p_link);
+                    FUN_004e8130(p_link);
+                    FUN_004e8170(p_link);
+                    fn_Mechanics(p_link);
+                }
+            }
+            else
+                fn_NetReceiveEvents(p_link);
+            FUN_004e8ea0(p_link);
+            fn_DisplayLink(p_link, DM_CheckCollision);
+            break;
+        case LS_Launch:
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[1].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[1].Position.xZ += 0.05f;
+            switch (fn_Launch(p_link))
+            {
+            case 0:
+                fn_DisplayLink(p_link, DM_Launch);
+                break;
+            case 1:
+                if (!FUN_004e9bc0(p_link))
+                    FUN_004e7090(p_link, LS_CheckCollision, 1);
+                else
+                    FUN_004e7090(p_link, LS_Destroying, 1);
+                break;
+            case 2:
+                FUN_004e7090(p_link, LS_Destroying, 1);
+                break;
+            }
+            fn_DisplayLink(p_link, DM_Launch);
+            break;
+        case LS_Unlaunch:
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFisher->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 1.2f;
+            if (fn_CrunchLink(p_link))
+            {
+                p_link->ui_CutPointNb = 0;
+                FUN_004e7090(p_link, LS_Sleep, 1);
+            }
+            else
+                fn_DisplayLink(p_link, DM_Unlaunch);
+            break;
+        case LS_Destroying:
+            MTH3D_M_vCopyVector(&p_link->a_Cutpoint[0].Position, &p_link->p_RefFish->hGlobalMatrix->stTransformMatrix.stCol_3);
+            p_link->a_Cutpoint[0].Position.xZ += 0.05f;
+            if (fn_CrunchLink(p_link))
+            {
+                p_link->ui_CutPointNb = 0;
+                FUN_004e7090(p_link, LS_Sleep, 1);
+            }
+            else
+                fn_DisplayLink(p_link, DM_Destroying);
+            break;
+        }
+        p_link->ulLastFrameDuration = p_link->ulCurrentTime - p_link->ulPrevFrameTime;
+        p_link->ulPrevFrameTime = p_link->ulCurrentTime;
+        switch (p_link->State)
+        {
+        case LS_Sleep:
+            if (OldState == LS_Unlaunch)
+                k = 3;
+            else if (OldState == LS_Destroying)
+                k = 4;
+            else
+                k = 0;
+            break;
+        case LS_Launch:
+            k = 2;
+            break;
+        default:
+            if (p_link->bStraightLink && p_link->xEnergy >= 60.0f)
+            {
+                p_link->xEnergy = 0;
+                k = 5;
+            }
+            else
+                k = 1;
+            break;
+        }
+        p_stValue->uDummy.uParam.lValue = k;
+        p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
+    else
+    {
+        p_stValue->uDummy.uParam.lValue = 0;
+        p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
 }
 
 struct tdstNodeInterpret_* LNK_fn_p_Kill(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

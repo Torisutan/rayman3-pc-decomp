@@ -189,6 +189,11 @@ struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
     return NULL;
 }
 
+unsigned char SAV2_fn_bIsExist(char* p_szElementName)
+{
+    return (SAV2_fn_p_stFindElementByName(p_szElementName) != NULL) ? 1 : 0;
+}
+
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave)
 {
     struct SAV2_tdstElement_* p_stElement;

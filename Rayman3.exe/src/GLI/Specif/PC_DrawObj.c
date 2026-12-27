@@ -9,21 +9,18 @@
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI/Specif/PC_DrawAGO2.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "TXT.h"
 #include "GLI/Camera.h"
 #include "MTH.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-unsigned char FUN_00492730(void);
-
-extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
-extern long GLI_g_lNbVertexBuffers;
-extern char GLI_g_cCurrentVertexBuffers;
 extern unsigned long DAT_007e7d68[2];
-extern void *DAT_007e7d70[2];
-extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
 
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -70,13 +67,11 @@ void                    *DAT_007eb1dc;
 GLI_tdstScreenVertex    *DAT_007eb1e0;
 unsigned long            DAT_007eb1e4;
 unsigned long            DAT_007eb1e8;
-extern D3DMATRIX         DAT_005c0338;
 extern unsigned char     DAT_007e6418;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
 struct GLI_tdstMaterial_ DAT_005e6c58;
-void FUN_0047fe10(void);
 void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 typedef struct GLI_tdstSpriteToDraw_ {
@@ -94,12 +89,7 @@ typedef struct GLI_tdstSpriteToDraw_ {
     } u;
     long  lColor;
 } GLI_tdstSpriteToDraw;
-void FUN_0047ea10(void);
-void FUN_00494e50(void);
-void FUN_0047cdc0(void);
-void FUN_0047e9b0(void);
 float FUN_0047cd00(void);
-void GLI_v_CalculateVectorsFor3DRain(struct MAT_tdstTransformation_ *p_stInvertedCam, struct MTH3D_tdstVector_ *pDirection, float sx, float sy);
 extern struct MTH3D_tdstVector_ GLI_g_stXVect;
 extern struct MTH3D_tdstVector_ GLI_g_stYVect;
 extern BOOL              DAT_005f5e30;
@@ -183,11 +173,6 @@ IDirect3DIndexBuffer8   *FUN_0048f020(long lNbQuads);
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1); \
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
     DAT_007eb1e8 += 4
-
-void FUN_0047cdc0(void);
-long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
-long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
-void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask);
 
 struct GLI_tdstDrawMatrix_
 {

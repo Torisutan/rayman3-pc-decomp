@@ -171,9 +171,21 @@ void fn_v3dDataAllocateEventActivation(struct tdst3dData_* h_3dData,unsigned lon
 }
 
 static __inline
+void fn_v3dDataSetChannelSOList(MS_tdxHandleTo3dData h_3dData, struct tdstAChannel_* hArray)
+{
+	h_3dData->hArrayOfChannels = hArray;
+}
+
+static __inline
 void fn_v3dDataSetEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,unsigned char ucValue)
 {
 	h_3dData->d_ucEventActivation[ulIndex] = ucValue;
+}
+
+static __inline
+void fn_v3dDataSetFirstActiveChannel(MS_tdxHandleTo3dData h_3dData, struct tdstAChannel_* hFirstActiveChannel)
+{
+	h_3dData->hFirstActiveChannel = hFirstActiveChannel;
 }
 
 static __inline void fn_v3dDataSetFirstStateOfAction(struct tdst3dData_ *h_3dData, struct tdstState_ *h_FirstStateOfAction)

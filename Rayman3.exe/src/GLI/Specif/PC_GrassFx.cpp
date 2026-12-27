@@ -13,6 +13,7 @@ extern "C" {
 #include "GLI/Specif/cache.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 }
 
 class CUnknownGrass
@@ -53,7 +54,6 @@ public:
 
 extern "C" {
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-extern unsigned long     DAT_007eaf9c;
 }
 
 CUnknownGrass::CUnknownGrass(void)
@@ -76,11 +76,11 @@ void CUnknownGrass::FUN_00497660(D3DMATRIX *p_stMatrix)
 {
     if (m_bLast)
     {
-        m_ulZWrite = DAT_007eaf9c;
-        if (DAT_007eaf9c != FALSE)
+        m_ulZWrite = DAT_007eaf60.ulZWriteEnable;
+        if (DAT_007eaf60.ulZWriteEnable != FALSE)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
-            DAT_007eaf9c = FALSE;
+            DAT_007eaf60.ulZWriteEnable = FALSE;
         }
     }
     else
@@ -98,10 +98,10 @@ BOOL CUnknownGrass::FUN_004976e0(void)
 
     if (m_bLast)
     {
-        if (DAT_007eaf9c != m_ulZWrite)
+        if (DAT_007eaf60.ulZWriteEnable != m_ulZWrite)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, m_ulZWrite);
-            DAT_007eaf9c = m_ulZWrite;
+            DAT_007eaf60.ulZWriteEnable = m_ulZWrite;
         }
         return FALSE;
     }

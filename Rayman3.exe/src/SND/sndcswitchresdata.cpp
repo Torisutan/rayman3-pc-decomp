@@ -10,6 +10,11 @@ const CClassInfo &usnd::CSwitchResData::fs_roGetPrivateClassInfo(void)
     return ms_oClassInfo;
 }
 
+CRTTIClass *usnd::CSwitchResData::fs_poCreateObj(void)
+{
+    return new CSwitchResData;
+}
+
 usnd::CSwitchResData::CSwitchElement::CSwitchElement(unsigned int uiValue, const CUUID &ro_Id) : m_pTarget(ro_Id), m_uiValue(uiValue)
 {
 }

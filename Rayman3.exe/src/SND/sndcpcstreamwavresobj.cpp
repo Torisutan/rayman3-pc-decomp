@@ -127,6 +127,201 @@ void usnd::CPCStreamWavResObj::FUN_00412b00(unsigned int uiTime)
     DAT_005b9c14 = uiTime;
 }
 
+void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
+{
+    CUnknownMutexUser o_User(m_oMutex);
+    unsigned char ucFlags = 0;
+    tdoMarkers::iterator o_It;
+    CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
+
+    switch (uiCmd)
+    {
+    case 1:
+    {
+        if (m_poEndTarget)
+        {
+            m_poEndTarget->fv_vRelease();
+            m_poEndTarget = NULL;
+        }
+        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
+            (*o_It)->f_vKill();
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    }
+    case 2:
+    {
+        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
+        {
+            if ((*o_It)->f_bIsSet())
+                (*o_It)->f_vPause();
+        }
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    }
+    case 3:
+    {
+        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
+        {
+            if ((*o_It)->f_bIsSet())
+                (*o_It)->f_vResume();
+        }
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    }
+    case 1000:
+    case 1001:
+        break;
+    case 1002:
+        (*(CPCStreamWavResObj **)pv_Param)->FUN_00413100(this);
+        m_poSample = NULL;
+        m_uiChannel = 0;
+        m_poMarkerSource = NULL;
+        m_poAhead = NULL;
+        break;
+    case 1003:
+        if (m_poEndTarget)
+            m_poEndTarget->fv_vRelease();
+        m_poEndTarget = *(CNotifTarget **)pv_Param;
+        break;
+    case 1004:
+        if (m_poMarkers)
+        {
+            o_It = m_poMarkers->begin();
+
+            sstring *po_Name = *(sstring **)pv_Param;
+
+            while (o_It != m_poMarkers->end() && !(*o_It).second.FUN_00413000(*po_Name))
+                o_It++;
+            if (o_It != m_poMarkers->end())
+            {
+                FUN_00413760();
+                FUN_004135a0((*o_It).first);
+            }
+        }
+        break;
+    case 1005:
+        FUN_00413760();
+        FUN_004135a0(0);
+        break;
+    case 1012:
+        ucFlags |= 1;
+    case 1008:
+    {
+        tdstWaitMarkerName *p_stWait = (tdstWaitMarkerName *)pv_Param;
+        CNotifTarget       *po_Target = p_stWait->m_poTarget;
+
+        if (po_Target)
+        {
+            sstring *po_Name = p_stWait->m_poName;
+
+            if (m_poMarkers)
+            {
+                for (o_It = m_poMarkers->begin(); o_It != m_poMarkers->end(); o_It++)
+                {
+                    tdoMarkers::V &ro_Marker = *o_It;
+
+                    if (!strncmp(ro_Marker.second.c_str(), po_Name->c_str(), po_Name->length()))
+                        FUN_00413630(ro_Marker.first, po_Target, &ro_Marker.second, ucFlags);
+                }
+            }
+            po_Target->fv_vRelease();
+        }
+        if (m_poMarkerSource)
+            FUN_004135d0(m_poMarkerSource->f_uiGetCurPos());
+        break;
+    }
+    case 1011:
+        ucFlags |= 1;
+    case 1007:
+    {
+        ucFlags |= 2;
+
+        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+
+        if (po_Target)
+        {
+            int iPos = m_poMarkerSource ? m_poMarkerSource->f_uiGetCurPos() : m_uiPos;
+
+            if (m_poMarkers)
+            {
+                o_It = m_poMarkers->upper_bound(iPos);
+
+                if (o_It != m_poMarkers->end())
+                {
+                    tdoMarkers::V &ro_Marker = *o_It;
+
+                    FUN_00413630(ro_Marker.first, po_Target, &ro_Marker.second, ucFlags);
+                }
+            }
+            po_Target->fv_vRelease();
+        }
+        if (m_poMarkerSource)
+            FUN_004135d0(m_poMarkerSource->f_uiGetCurPos());
+        break;
+    }
+    case 1010:
+        ucFlags |= 1;
+    case 1006:
+    {
+        tdstWaitMarkerName *p_stWait = (tdstWaitMarkerName *)pv_Param;
+
+        ucFlags |= 2;
+
+        CNotifTarget *po_Target = p_stWait->m_poTarget;
+
+        if (po_Target)
+        {
+            sstring *po_Name = p_stWait->m_poName;
+            int iPos = m_poMarkerSource ? m_poMarkerSource->f_uiGetCurPos() : m_uiPos;
+
+            if (m_poMarkers)
+            {
+                o_It = m_poMarkers->upper_bound(iPos);
+
+                for (; o_It != m_poMarkers->end() && strncmp((*o_It).second.c_str(), po_Name->c_str(), po_Name->length()); o_It++)
+                    ;
+                if (o_It != m_poMarkers->end())
+                {
+                    tdoMarkers::V &ro_Marker = *o_It;
+
+                    FUN_00413630(ro_Marker.first, po_Target, &ro_Marker.second, ucFlags);
+                }
+            }
+            po_Target->fv_vRelease();
+        }
+        if (m_poMarkerSource)
+            FUN_004135d0(m_poMarkerSource->f_uiGetCurPos());
+        break;
+    }
+    case 1013:
+        ucFlags |= 1;
+    case 1009:
+    {
+        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+
+        if (po_Target)
+        {
+            if (m_poMarkers)
+            {
+                for (o_It = m_poMarkers->begin(); o_It != m_poMarkers->end(); ++o_It)
+                {
+                    tdoMarkers::V &ro_Marker = *o_It;
+
+                    FUN_00413630(ro_Marker.first, po_Target, &ro_Marker.second, ucFlags);
+                }
+            }
+            po_Target->fv_vRelease();
+        }
+        if (m_poMarkerSource)
+            FUN_004135d0(m_poMarkerSource->f_uiGetCurPos());
+        break;
+    }
+    default:
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    }
+}
+
 bool usnd::sstring::FUN_00413000(const sstring &roString) const
 {
     if (m_pcData == ms_szEmpty)

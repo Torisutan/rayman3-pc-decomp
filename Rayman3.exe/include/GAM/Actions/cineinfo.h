@@ -196,6 +196,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define CAM_C_xEpsilonForEqualVectors						(CAM_g_stCameraConstants.xEpsilonForEqualVectors)
 #define CAM_C_xMinDistPerso									(_p_stStruct->hCineinfoWork->xBoundDistMin)
 #define CAM_C_xMinDistPersoToComputePos						(MTH_M_xAdd(CAM_C_xMinDistPerso, CAM_g_stCameraConstants.xOffsetMinDistPerso))
+#define CAM_C_xMinLinearSpeedCamera							(CAM_g_stCameraConstants.xMinLinearSpeedCamera)
 #define CAM_C_xMinLinearSpeedTgtPerso 						(CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
 #define CAM_C_xNumRayCameraCanGo							(CAM_g_stCameraConstants.xNumRayCameraCanGo)
 #define CAM_C_xRayCameraSphereToGo1							(CAM_g_stCameraConstants.xRayCameraSphereToGo1)
@@ -207,6 +208,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define CAM_C_xTickTimeFindBetterPosIfNoMove				(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickFindBetterPosIfNoMove),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define		CAM_C_xTickTimeTestVisibility						(MTH_M_xMul(MTH_M_xMul(MTH_M_xLongToReal(CAM_g_stCameraConstants.xTickTestVisibility),MTH_M_xConstFloatToReal(1000)),g_stEngineStructure.stEngineTimer.xFrameLength))
 #define C_IAFlags_NoAverageMoveTgtPerso          0x0002
+#define C_IAFlags_NoDynChangeTheta               0x0020
 #define C_IAFlags_NoDynSpeed                     0x0080
 #define C_IAFlags_NoDynamicTarget                0x0001
 #define C_IAFlags_NoShiftUntilPosReached         0x0040
@@ -218,6 +220,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08
 #define C_PerIAFlags_NoShift                     0x04
 #define C_PerIAFlags_VisibilityCopied            0x02
+#define C_VolIAFlags_CameraNotMove               0x04
 #define C_VolIAFlags_CurrentAlreadyCopiedInWork  0x01
 #define C_VolIAFlags_InitJustCopiedInCurrent     0x02
 #define C_ucNbOfCheckedSpeeds 8
