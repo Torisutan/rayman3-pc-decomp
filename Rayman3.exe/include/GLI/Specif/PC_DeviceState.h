@@ -22,9 +22,9 @@ typedef struct GLI_tdstRenderStates_
     unsigned long ulFogEnable;
     unsigned long ulAlphaTestEnable;
     unsigned long ulAlphaBlendEnable;
-    unsigned long ulUnknown38;
+    unsigned long ulLighting;
     unsigned long ulZWriteEnable;
-    unsigned long ulUnknown40;
+    unsigned long ulZEnable;
     unsigned long ulNormalizeNormals;
     unsigned long ulColorWriteEnable;
 } GLI_tdstRenderStates;

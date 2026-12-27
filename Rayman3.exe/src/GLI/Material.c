@@ -508,6 +508,86 @@ unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lI
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }
 
+void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
+{
+    long i;
+    struct GLI_tdstMultiMaterial_ *p_stStage;
+    MTH_tdxReal fUSpeed;
+    MTH_tdxReal fVSpeed;
+    MTH_tdxReal fAngle;
+    MTH_tdxReal fSin;
+    unsigned long ulU;
+    unsigned long ulV;
+    unsigned long ulR;
+
+    p_stStage = p_stMaterial->a_stMultiMaterial;
+    for (i = 0; i < 4; i++, p_stStage++)
+    {
+        fUSpeed = p_stStage->a2_fSpeedTrans[0];
+        ulU = (unsigned long)p_stStage->a2_fDynamicTrans[0];
+        fVSpeed = p_stStage->a2_fSpeedTrans[1];
+        ulV = (unsigned long)p_stStage->a2_fDynamicTrans[1];
+        ulR = (unsigned long)p_stStage->a2_fSpeedRot[0];
+        fAngle = p_stStage->a2_fSpeedRot[1];
+        p_stStage->a2_fSpeedTrans[0] = 0.0f;
+        p_stStage->a2_fDynamicTrans[0] = 0.0f;
+        p_stStage->a2_fSpeedTrans[1] = 0.0f;
+        p_stStage->a2_fDynamicTrans[1] = 0.0f;
+        p_stStage->a2_fSpeedRot[0] = 1.0f;
+        p_stStage->a2_fSpeedRot[1] = 0.0f;
+        if (fUSpeed != 0.0f)
+        {
+            if ((float)ulU != 0.0f)
+            {
+                fUSpeed = fUSpeed / DAT_007e5ad8 * 0.001f;
+                p_stStage->c_Flags |= 2;
+            }
+            else
+                p_stStage->c_Flags |= 0x10;
+            p_stStage->a2_fSpeedTrans[0] = p_stStage->a2_fDynamicTrans[0] = fUSpeed;
+        }
+        if (fVSpeed != 0.0f)
+        {
+            if ((float)ulV != 0.0f)
+            {
+                fVSpeed = fVSpeed / DAT_007e5ad8 * 0.001f;
+                p_stStage->c_Flags |= 4;
+            }
+            else
+                p_stStage->c_Flags |= 0x10;
+            p_stStage->a2_fSpeedTrans[1] = p_stStage->a2_fDynamicTrans[1] = fVSpeed;
+        }
+        if (fAngle != 0.0f)
+        {
+            fAngle *= MTH_C_Pi;
+            p_stStage->a2_fSpeedRot[1] = fSin = (float)sin(fAngle);
+            if (fSin != 0.0f)
+            {
+                if ((float)ulR != 0.0f)
+                {
+                    fAngle = fAngle / DAT_007e5ad8 * 0.001f;
+                    p_stStage->a2_fDynamicRot[0] = 1.0f;
+                    p_stStage->a2_fDynamicRot[1] = 0.0f;
+                    p_stStage->c_Flags |= 8;
+                    p_stStage->a2_fSpeedRot[0] = (float)cos(fAngle);
+                    p_stStage->a2_fSpeedRot[1] = (float)sin(fAngle);
+                    fAngle += fAngle;
+                    p_stStage->a2_fSpeedRot2[0] = (float)cos(fAngle);
+                    p_stStage->a2_fSpeedRot2[1] = (float)sin(fAngle);
+                }
+                else
+                {
+                    p_stStage->a2_fDynamicRot[0] = p_stStage->a2_fSpeedRot[0] = (float)cos(fAngle);
+                    p_stStage->a2_fDynamicRot[1] = fSin;
+                    p_stStage->c_Flags |= 0x10;
+                }
+            }
+        }
+        if (!(p_stStage->c_Flags & 0x40))
+            break;
+    }
+}
+
 void fn_RemoveTextureFromMaterial(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;

@@ -18,6 +18,11 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
 
+extern HWND DAT_005cf964;
+extern int DAT_0077d0a4;
+void Erm_fn_vSetWndHdl4Request(HWND hWin);
+LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
+
 HINSTANCE GAM_PC_g_hInstance;
 HWND g_hWnd;
 HANDLE DAT_0077d4c8;
@@ -51,6 +56,8 @@ int GLD_bCreateViewport(short _hDevice, struct GLD_tdstViewportAttributes_ *_p_s
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);
 
 HWND GAM_fn_hGetWindowHandle(void);
+BOOL fn_bCreateMainDisplayScreen(void);
+HBITMAP FUN_00402450(HWND hWnd);
 void FUN_00402470(HWND hWnd);
 
 void fn_v_EngMain_EmptyFunction__Fv(void)
@@ -244,6 +251,69 @@ int FUN_00401490(int _iReason)
         FUN_00401320();
     }
     return 0;
+}
+
+BOOL GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd, BOOL bFullScreen)
+{
+    WNDCLASS stWndClass;
+    HWND hWnd;
+    int iWidth;
+    int iHeight;
+
+    DAT_0077d0a4 = 1;
+    stWndClass.style = CS_BYTEALIGNCLIENT | CS_BYTEALIGNWINDOW | CS_HREDRAW | CS_VREDRAW;
+    stWndClass.lpfnWndProc = GAM_fn_WndProc;
+    stWndClass.cbClsExtra = 0;
+    stWndClass.cbWndExtra = 0;
+    stWndClass.hInstance = hInstance;
+    stWndClass.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(101));
+    stWndClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+    stWndClass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    stWndClass.lpszMenuName = NULL;
+    stWndClass.lpszClassName = GAM_PC_g_szWindowTitle;
+    if (!RegisterClass(&stWndClass))
+        return 0;
+
+    if (bFullScreen)
+        hWnd = CreateWindow(GAM_PC_g_szWindowTitle, GAM_PC_g_szWindowTitle, WS_POPUP | WS_VISIBLE | WS_MAXIMIZE, 0, 0, 320, 240, NULL, NULL, hInstance, NULL);
+    else
+    {
+        iWidth = 320 + 2 * GetSystemMetrics(SM_CXFRAME);
+        iHeight = 240 + 2 * GetSystemMetrics(SM_CYFRAME) + GetSystemMetrics(SM_CYCAPTION);
+        hWnd = CreateWindow(GAM_PC_g_szWindowTitle, GAM_PC_g_szWindowTitle, WS_POPUP | WS_VISIBLE | WS_OVERLAPPEDWINDOW, 1, 1, iWidth, iHeight, NULL, NULL, hInstance, NULL);
+    }
+    DAT_005cf964 = hWnd;
+    if (hWnd == NULL)
+        return 0;
+
+    g_hWnd = hWnd;
+    SetWindowText(hWnd, "Rayman III");
+    if (bFullScreen)
+    {
+        ShowWindow(hWnd, SW_SHOWMAXIMIZED);
+        SetWindowPos(hWnd, NULL, 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+    }
+    else
+    {
+        ShowWindow(hWnd, SW_SHOWNORMAL);
+        SetWindowPos(hWnd, NULL, 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+    }
+    EnableWindow(hWnd, TRUE);
+    SetFocus(hWnd);
+    UpdateWindow(hWnd);
+    SetForegroundWindow(hWnd);
+    while (GetFocus() != hWnd)
+    {
+        SetWindowPos(hWnd, NULL, 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+        EnableWindow(hWnd, TRUE);
+        SetFocus(hWnd);
+        UpdateWindow(hWnd);
+        SetForegroundWindow(hWnd);
+    }
+    Erm_fn_vSetWndHdl4Request(hWnd);
+    FUN_00402450(hWnd);
+    DAT_0077d0a4 = 1;
+    return fn_bCreateMainDisplayScreen();
 }
 
 BOOL fn_bCreateMainDisplayScreen(void)

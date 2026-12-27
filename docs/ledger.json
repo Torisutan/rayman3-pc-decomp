@@ -161,6 +161,12 @@
   "len": 405,
   "status": "EXACT"
  },
+ "00402140": {
+  "name": "GAM_fn_bCreateMainWindow",
+  "src": "Rayman3.exe/src/rm3/gameitf.c",
+  "len": 428,
+  "status": "EXACT"
+ },
  "004022f0": {
   "name": "fn_bCreateMainDisplayScreen",
   "src": "Rayman3.exe/src/rm3/gameitf.c",
@@ -16091,6 +16097,12 @@
   "len": 374,
   "status": "EXACT"
  },
+ "0046f870": {
+  "name": "FUN_0046f870",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 1256,
+  "status": "EXACT"
+ },
  "0046fd60": {
   "name": "FUN_0046fd60",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
@@ -17439,6 +17451,12 @@
   "name": "FUN_004863c0",
   "src": "Rayman3.exe/src/GLI/Material.c",
   "len": 20,
+  "status": "EXACT"
+ },
+ "004863e0": {
+  "name": "FUN_004863e0",
+  "src": "Rayman3.exe/src/GLI/Material.c",
+  "len": 450,
   "status": "EXACT"
  },
  "004865b0": {

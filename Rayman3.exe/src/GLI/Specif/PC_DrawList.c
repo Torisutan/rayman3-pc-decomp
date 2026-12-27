@@ -700,7 +700,7 @@ void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt)
     {
         ((struct GLI_tdstDrawList_ *)p_stGlobals->pvUnknown_5A668)->stStates.p_stCurrent = NULL;
         GLI_M_vSetRenderState(DAT_007eaf60.ulColorWriteEnable, D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
-        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown40, D3DRS_ZENABLE, FALSE);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulZEnable, D3DRS_ZENABLE, FALSE);
         GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
         if (DAT_007eaf60.ulAlphaTestEnable == TRUE)
         {
@@ -767,7 +767,7 @@ void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt)
             }
             p_stElement = p_stElement->p_stNext;
         } while (p_stElement != NULL);
-        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown40, D3DRS_ZENABLE, TRUE);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulZEnable, D3DRS_ZENABLE, TRUE);
         GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
     }
     FUN_00494a30();

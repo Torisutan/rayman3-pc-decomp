@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 92.1025,
-"totalCode": "1164475",
-"matchedCode": "1072133",
-"matchedCodePercent": 92.0701,
+"fuzzyMatchPercent": 92.2861,
+"totalCode": "1164471",
+"matchedCode": "1074267",
+"matchedCodePercent": 92.2536,
 "totalFunctions": 5786,
-"matchedFunctions": 5538,
-"matchedFunctionsPercent": 95.7138,
+"matchedFunctions": 5541,
+"matchedFunctionsPercent": 95.7656,
 "completeCode": "0",
 "totalUnits": 404,
 "completeUnits": 404
@@ -18220,13 +18220,13 @@
 "name": "Rayman3.exe/src/GLI/Material.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2703",
-"matchedCode": "2703",
+"totalCode": "3153",
+"matchedCode": "3153",
 "matchedCodePercent": 100.0,
-"totalFunctions": 34,
-"matchedFunctions": 34,
+"totalFunctions": 35,
+"matchedFunctions": 35,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2703"
+"completeCode": "3153"
 },
 "functions": [
 {
@@ -18428,6 +18428,12 @@
 "address": "4744128"
 },
 {
+"name": "FUN_004863e0",
+"size": "450",
+"fuzzyMatchPercent": 100.0,
+"address": "4744160"
+},
+{
 "name": "fn_RemoveTextureFromMaterial",
 "size": "248",
 "fuzzyMatchPercent": 100.0,
@@ -18589,13 +18595,13 @@
 "name": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3764",
-"matchedCode": "3764",
+"totalCode": "5020",
+"matchedCode": "5020",
 "matchedCodePercent": 100.0,
-"totalFunctions": 28,
-"matchedFunctions": 28,
+"totalFunctions": 29,
+"matchedFunctions": 29,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3764"
+"completeCode": "5020"
 },
 "functions": [
 {
@@ -18603,6 +18609,12 @@
 "size": "374",
 "fuzzyMatchPercent": 100.0,
 "address": "4650736"
+},
+{
+"name": "FUN_0046f870",
+"size": "1256",
+"fuzzyMatchPercent": 100.0,
+"address": "4651120"
 },
 {
 "name": "FUN_0046fd60",
@@ -39163,13 +39175,13 @@
 "name": "Rayman3.exe/src/rm3/gameitf.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1532",
-"matchedCode": "1532",
+"totalCode": "1960",
+"matchedCode": "1960",
 "matchedCodePercent": 100.0,
-"totalFunctions": 21,
-"matchedFunctions": 21,
+"totalFunctions": 22,
+"matchedFunctions": 22,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1532"
+"completeCode": "1960"
 },
 "functions": [
 {
@@ -39275,6 +39287,12 @@
 "address": "4199568"
 },
 {
+"name": "GAM_fn_bCreateMainWindow",
+"size": "428",
+"fuzzyMatchPercent": 100.0,
+"address": "4202816"
+},
+{
 "name": "fn_bCreateMainDisplayScreen",
 "size": "348",
 "fuzzyMatchPercent": 100.0,
@@ -39303,11 +39321,11 @@
 {
 "name": "unplaced",
 "measures": {
-"fuzzyMatchPercent": 0.4093,
-"totalCode": "92342",
+"fuzzyMatchPercent": 0.4191,
+"totalCode": "90204",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 248,
+"totalFunctions": 245,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -39318,12 +39336,6 @@
 "size": "2828",
 "fuzzyMatchPercent": 0.0,
 "address": "4199984"
-},
-{
-"name": "FUN_00402140",
-"size": "432",
-"fuzzyMatchPercent": 0.0,
-"address": "4202816"
 },
 {
 "name": "FUN_0040a4f0",
@@ -39632,22 +39644,10 @@
 "address": "4622768"
 },
 {
-"name": "FUN_0046f870",
-"size": "1256",
-"fuzzyMatchPercent": 0.0,
-"address": "4651120"
-},
-{
 "name": "FUN_004831a0",
 "size": "10256",
 "fuzzyMatchPercent": 0.0,
 "address": "4731296"
-},
-{
-"name": "FUN_004863e0",
-"size": "450",
-"fuzzyMatchPercent": 0.0,
-"address": "4744160"
 },
 {
 "name": "FUN_00486a30",

@@ -16,6 +16,8 @@ typedef enum _D3DFORMAT
     D3DFMT_A1R5G5B5 = 25,
     D3DFMT_A4R4G4B4 = 26,
     D3DFMT_P8       = 41,
+    D3DFMT_D32      = 71,
+    D3DFMT_D24S8    = 75,
     D3DFMT_D16      = 80,
     D3DFMT_INDEX16  = 101,
     D3DFMT_DXT1     = 0x31545844,
@@ -26,12 +28,24 @@ typedef enum _D3DFORMAT
 #define D3DCOLOR_ARGB(a,r,g,b) \
     ((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define D3DDEVTYPE_HAL          1
+#define D3D_SDK_VERSION         220
+#define D3DADAPTER_DEFAULT      0
+#define D3DRTYPE_SURFACE        1
 #define D3DPTEXTURECAPS_PERSPECTIVE 0x00000001L
 #define D3DRTYPE_TEXTURE        3
 #define D3DPOOL_DEFAULT         0
 #define D3DPOOL_MANAGED         1
 #define D3DPOOL_SYSTEMMEM       2
+#define D3DSWAPEFFECT_FLIP      2
+#define D3DSWAPEFFECT_COPY_VSYNC 4
+#define D3DPRESENTFLAG_LOCKABLE_BACKBUFFER 0x00000001
+#define D3DPRESENT_INTERVAL_DEFAULT 0x00000000L
+#define D3DPRESENT_INTERVAL_ONE 0x00000001L
+#define D3DCREATE_MULTITHREADED 0x00000004L
+#define D3DCREATE_SOFTWARE_VERTEXPROCESSING 0x00000020L
+#define D3DCREATE_HARDWARE_VERTEXPROCESSING 0x00000040L
 #define D3DUSAGE_RENDERTARGET   0x00000001L
+#define D3DUSAGE_DEPTHSTENCIL   0x00000002L
 #define D3DUSAGE_WRITEONLY      0x00000008L
 #define D3DUSAGE_SOFTWAREPROCESSING 0x00000010L
 #define D3DUSAGE_DYNAMIC        0x00000200L
@@ -192,8 +206,11 @@ typedef struct _D3DVIEWPORT8
 #define D3DRS_CULLMODE          22
 #define D3DRS_ZFUNC             23
 #define D3DRS_ALPHAREF          24
+#define D3DRS_ALPHAFUNC         25
+#define D3DRS_DITHERENABLE      26
 #define D3DRS_ALPHABLENDENABLE  27
 #define D3DRS_FOGENABLE         28
+#define D3DRS_SPECULARENABLE    29
 #define D3DRS_FOGCOLOR          34
 #define D3DRS_FOGSTART          36
 #define D3DRS_FOGEND            37
@@ -205,12 +222,15 @@ typedef struct _D3DVIEWPORT8
 #define D3DRS_STENCILREF        57
 #define D3DRS_STENCILMASK       58
 #define D3DRS_STENCILWRITEMASK  59
+#define D3DRS_CLIPPING          136
 #define D3DRS_LIGHTING          137
+#define D3DRS_FOGVERTEXMODE     140
 #define D3DRS_NORMALIZENORMALS  143
 #define D3DRS_COLORWRITEENABLE  168
 #define D3DRS_BLENDOP           171
 #define D3DBLENDOP_ADD          1
 #define D3DBLENDOP_REVSUBTRACT  3
+#define D3DFOG_LINEAR           3
 #define D3DCOLORWRITEENABLE_RED   (1L<<0)
 #define D3DCOLORWRITEENABLE_GREEN (1L<<1)
 #define D3DCOLORWRITEENABLE_BLUE  (1L<<2)
@@ -269,6 +289,8 @@ typedef struct _D3DVIEWPORT8
 #define D3DTA_DIFFUSE           0
 #define D3DTA_TEXTURE           2
 #define D3DTSS_TEXTURETRANSFORMFLAGS 24
+#define D3DTSS_MAGFILTER        16
+#define D3DTSS_MINFILTER        17
 #define D3DTSS_MIPFILTER        18
 #define D3DTEXF_NONE            0
 #define D3DTEXF_POINT           1
@@ -289,6 +311,7 @@ typedef DWORD D3DPOOL;
 typedef DWORD D3DPRIMITIVETYPE;
 typedef DWORD D3DRENDERSTATETYPE;
 typedef DWORD D3DSTATEBLOCKTYPE;
+typedef DWORD D3DSWAPEFFECT;
 typedef DWORD D3DTEXTURESTAGESTATETYPE;
 typedef DWORD D3DTRANSFORMSTATETYPE;
 
@@ -359,8 +382,37 @@ typedef struct _D3DGAMMARAMP
     WORD blue[256];
 } D3DGAMMARAMP;
 typedef struct _D3DLIGHT8 D3DLIGHT8;
-typedef struct _D3DMATERIAL8 D3DMATERIAL8;
-typedef struct _D3DPRESENT_PARAMETERS D3DPRESENT_PARAMETERS;
+typedef struct _D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+} D3DCOLORVALUE;
+typedef struct _D3DMATERIAL8
+{
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Ambient;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Emissive;
+    float         Power;
+} D3DMATERIAL8;
+typedef struct _D3DPRESENT_PARAMETERS
+{
+    UINT                BackBufferWidth;
+    UINT                BackBufferHeight;
+    D3DFORMAT           BackBufferFormat;
+    UINT                BackBufferCount;
+    D3DMULTISAMPLE_TYPE MultiSampleType;
+    D3DSWAPEFFECT       SwapEffect;
+    HWND                hDeviceWindow;
+    BOOL                Windowed;
+    BOOL                EnableAutoDepthStencil;
+    D3DFORMAT           AutoDepthStencilFormat;
+    DWORD               Flags;
+    UINT                FullScreen_RefreshRateInHz;
+    UINT                FullScreen_PresentationInterval;
+} D3DPRESENT_PARAMETERS;
 typedef struct _D3DRASTER_STATUS D3DRASTER_STATUS;
 typedef struct _D3DRECTPATCH_INFO D3DRECTPATCH_INFO;
 typedef struct _D3DTRIPATCH_INFO D3DTRIPATCH_INFO;
@@ -573,6 +625,7 @@ struct IDirect3DIndexBuffer8 { struct IDirect3DIndexBuffer8Vtbl *lpVtbl; };
 
 #undef D3D_METHOD
 
+IDirect3D8 * WINAPI Direct3DCreate8(UINT);
 HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, const void *, D3DFORMAT, UINT,
                                          const PALETTEENTRY *, const RECT *, DWORD, D3DCOLOR);
 HRESULT WINAPI D3DXCreateTexture(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
