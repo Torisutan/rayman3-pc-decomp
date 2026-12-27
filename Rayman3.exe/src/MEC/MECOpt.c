@@ -11,6 +11,7 @@
 #include "IPT.h"
 #include "MEC.h"
 #include "POS.h"
+#include "SPO.h"
 
 void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
@@ -535,4 +536,163 @@ void __cdecl MEC_fn_vAdjustScaleData
 	MEC_fn_vAdjustScaleVector ( p_stDynamic, &stTranslation );
 	if (!DNM_M_bDynamicsIsRelativeImposeSpeed(p_stDynamic)) MAT_fn_vRotateVector ( &stTranslation, hMatrix, &stTranslation );
 	DNM_M_vDynamicsSetAddSpeed (p_stDynamic,&stTranslation);
+}
+
+ACP_tdxBool MEC_fn_bCollision ( int* p_lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *p_stSupObj, struct MAT_tdstTransformation_ *p_stStartPosition, struct MAT_tdstTransformation_ *p_stEndPosition, ACP_tdxBool bBackFace )
+{
+	int lCounter;
+	struct DNM_stMecObstacle *p_stTmpObstacle;
+	struct DNM_stMecObstacle stHandObstacle;
+	struct MTH3D_tdstVector_ stMove, stVector, stTmpHandVector;
+	struct MTH3D_tdstVector_ *p_stStartTranslation, *p_stEndTranslation;
+	struct MTH3D_tdstVector_ stY;
+	ACP_tdxBool bObstacleOk = FALSE;
+	MTH_tdxReal xDotProd;
+	ACP_tdxBool bWaterFace = FALSE;
+	int lNbHandObstacle = 0;
+
+	*p_lObstacle = 0;
+
+	COL_fn_vResetNbCollidedEdges();
+	*p_lObstacle = COL_lHaveITakeSThgIntoTheMug (p_stObstacle, p_stSupObj, p_stStartPosition, p_stEndPosition);
+
+	p_stStartTranslation = POS_fn_vGetTranslationVectorReadOnly(DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic));
+	p_stEndTranslation = POS_fn_vGetTranslationVectorReadOnly(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic));
+	MTH3D_M_vSubVector ( &g_stPersoMoveForCollision, p_stEndTranslation, p_stStartTranslation );
+
+	MEC_fn_EdgeAnalysisForCliff (p_stDynamic, *p_lObstacle, p_stObstacle);
+
+	if (!bBackFace)
+		MEC_fn_vDeleteBaseBackFace ( *p_lObstacle, p_stObstacle, p_stDynamic );
+
+	MEC_fn_vDeleteNoCollidedGroundFace (*p_lObstacle, p_stObstacle, p_stDynamic);
+
+	if (*p_lObstacle <= 0)
+		return FALSE;
+
+	if (DNM_M_bDynamicsIsHanging(p_stDynamic))
+		MEC_fn_vDeleteHangingObstacle (*p_lObstacle, p_stObstacle, p_stDynamic);
+
+	p_stStartTranslation = POS_fn_vGetTranslationVectorReadOnly(p_stStartPosition);
+	p_stEndTranslation = POS_fn_vGetTranslationVectorReadOnly(p_stEndPosition);
+	MTH3D_M_vSubVector ( &stMove, p_stStartTranslation, p_stEndTranslation );
+
+	MEC_fn_vComputeCollisionTranslation (*p_lObstacle, p_stObstacle, &stMove);
+
+	MAT_fn_vGetRotationVectorBaseJ ( p_stSupObj->hGlobalMatrix, &stY );
+
+	for (lCounter = 0 ; lCounter < *p_lObstacle ; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle+lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			ACP_tdxBool bCollisionOk = TRUE;
+
+			if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetMyMaterial(p_stTmpObstacle),C_xDNM_HAND_TYPE_GAME_MATERIAL))
+			{
+				bCollisionOk = FALSE;
+
+				if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_HANG_TYPE_GAME_MATERIAL)
+					&& MEC_fn_bGroundObstacle(p_stDynamic,p_stTmpObstacle)
+					&& !MEC_fn_bIsEdge(p_stTmpObstacle))
+				{
+					if (!lNbHandObstacle)
+					{
+						DNM_M_MecObstacleCopyClone ( &stHandObstacle, p_stTmpObstacle );
+					}
+					else
+					{
+						MTH3D_M_vAddVector ( &stTmpHandVector, DNM_M_p_stObstacleGetContact(&stHandObstacle), DNM_M_p_stObstacleGetContact(p_stTmpObstacle) );
+						DNM_M_ObstacleSetContact ( &stHandObstacle, &stTmpHandVector );
+					}
+					lNbHandObstacle++;
+				}
+			}
+
+			else if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_WATER_TYPE_GAME_MATERIAL))
+			{
+				g_xZWater = MTH3D_M_xGetZofVector(DNM_M_p_stObstacleGetContact(p_stTmpObstacle));
+				lZWaterValidity = 0;
+
+				if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetMyMaterial(p_stTmpObstacle),C_xDNM_WATER_TYPE_GAME_MATERIAL))
+				{
+					if (!bWaterFace)
+					{
+
+						xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stTmpObstacle),DNM_M_pObstacleGetZoneMove(p_stTmpObstacle) );
+
+						if ( MTH_M_bGreater ( MTH_M_xAbs ( MTH3D_M_xGetZofVector (DNM_M_pObstacleGetZoneMove(p_stTmpObstacle))), MTH_M_xConstFloatToReal(0.03f) ) )
+						{
+							if ( MTH_M_bLess(xDotProd, MTH_C_ZERO) )
+							{
+								MEC_fn_vReportCollision (p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
+
+								bCollisionOk = fn_bBrainWaterCollideSO(p_stSupObj);
+								bWaterFace = TRUE;
+							}
+							else
+								bCollisionOk = FALSE;
+						}
+						else
+						{
+							MTH3D_M_vSubVector ( &stVector, DNM_M_p_stObstacleGetContact(p_stTmpObstacle), DNM_M_pObstacleGetZonePosition(p_stTmpObstacle) );
+							MTH3D_M_vAddVector ( &stVector, &stVector, DNM_M_pObstacleGetZoneMove(p_stTmpObstacle) );
+
+							xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stTmpObstacle),&stVector );
+
+							if (MTH_M_bLessEqual(xDotProd,MTH_C_ZERO))
+							{
+								MEC_fn_vReportCollision (p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
+								bCollisionOk = fn_bBrainWaterCollideSO(p_stSupObj);
+								bWaterFace = TRUE;
+							}
+							else
+								bCollisionOk = FALSE;
+						}
+
+						if (MTH_M_bGreater(MTH3D_M_xGetZofVector(DNM_M_p_stObstacleGetNorm(p_stTmpObstacle)),MTH_C_ZERO))
+							bCollisionOk = FALSE;
+					}
+					else
+						bCollisionOk = FALSE;
+				}
+				else
+					bCollisionOk = FALSE;
+			}
+
+			else if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL))
+			{
+
+				if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_CLIMB_TYPE_GAME_MATERIAL))
+					bCollisionOk = (ACP_tdxBool)DNM_M_bDynamicsIsClimb(p_stDynamic);
+
+				else if (MEC_fn_bTypeOfGameMaterial (DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_GI_TYPE_GAME_MATERIAL))
+					bCollisionOk = (ACP_tdxBool)DNM_M_bDynamicsIsGi(p_stDynamic);
+
+				else if (MEC_fn_bTestMaskGameMaterial(DNM_M_hObstacleGetCollidedMaterial(p_stTmpObstacle),C_xDNM_COLLISION_REPORT_MASK))
+				{
+					bCollisionOk = FALSE;
+					MEC_fn_vReportCollision (p_stDynamic, p_stSupObj, 1, p_stTmpObstacle, 0);
+				}
+
+				else
+					bCollisionOk = FALSE;
+			}
+
+			if (!bCollisionOk)
+				MEC_fn_vInvalidateObstacle(p_stTmpObstacle);
+			else
+				bObstacleOk = TRUE;
+		}
+	}
+
+	if (lNbHandObstacle)
+	{
+		MTH3D_M_vDivScalarVector ( &stTmpHandVector, DNM_M_p_stObstacleGetContact(&stHandObstacle), (MTH_tdxReal)lNbHandObstacle );
+		DNM_M_ObstacleSetContact ( &stHandObstacle, &stTmpHandVector );
+		MEC_fn_vReportCollision (p_stDynamic, p_stSupObj, 1, &stHandObstacle, 0);
+	}
+
+	return bObstacleOk;
 }

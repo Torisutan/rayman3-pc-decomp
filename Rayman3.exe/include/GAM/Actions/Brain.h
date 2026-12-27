@@ -17,6 +17,12 @@ typedef struct tdstBrain_ *MS_tdxHandleToBrain;
 #define M_pstGetMindOfBrain(h_Brain) fn_p_stBrainGetMind(h_Brain)
 #define M_vSetLastCollidedGoThroughMaterialOfBrain(h_Brain, hGameMaterial) fn_vBrainSetLastCollidedGoThroughMaterial((h_Brain),(hGameMaterial))
 #define M_vSetWarnMechanicsFlagOfBrain(h_Brain, bFlag) fn_vBrainSetWarnMechanicsFlag((h_Brain),(bFlag))
+#define fn_bBrainWaterCollideSO(hSupObj)	fn_bBrainGetWarnMechanicsFlag(M_GetMSHandle(hSupObj,Brain))
+
+static __inline ACP_tdxBool fn_bBrainGetWarnMechanicsFlag(struct tdstBrain_* h_Brain)
+{
+	return(h_Brain->bWarnMechanicsFlag);
+}
 
 __inline struct AI_tdstMind_ *fn_p_stBrainGetMind(struct tdstBrain_ *h_Brain)
 	{ return(h_Brain->p_stMind); }

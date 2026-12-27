@@ -151,6 +151,12 @@ static __inline ACP_tdxBool MEC_fn_bIsWater (struct DNM_stMecObstacle *o)
         && MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL));
 }
 
+static __inline ACP_tdxBool MEC_fn_bTestMaskGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
+{
+    struct GMT_tdstCollideMaterial_* hCollMat;
+    return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)!=MTH_C_ZERO );
+}
+
 static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *o)
 { return MEC_fn_bWallNormal(p_stDynamic, DNM_M_p_stObstacleGetNorm(o)); }
 

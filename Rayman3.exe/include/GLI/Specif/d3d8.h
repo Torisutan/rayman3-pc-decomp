@@ -3,6 +3,7 @@
 
 #include <windows.h>
 #include <objbase.h>
+#include <limits.h>
 
 typedef enum _D3DFORMAT
 {
@@ -71,6 +72,7 @@ typedef enum _D3DFORMAT
 #define D3DVSDE_DIFFUSE             5
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
+#define D3DX_DEFAULT            ULONG_MAX
 #define D3DX_FILTER_POINT       2
 #define D3DX_FILTER_LINEAR      3
 

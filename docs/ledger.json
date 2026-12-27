@@ -16199,6 +16199,18 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00470690": {
+  "name": "FUN_00470690",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 389,
+  "status": "EXACT"
+ },
+ "00470820": {
+  "name": "FUN_00470820",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
+  "len": 304,
+  "status": "EXACT"
+ },
  "00470950": {
   "name": "GLI_vAskToTakePicture",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
@@ -30195,6 +30207,12 @@
   "name": "MEC_fn_vAdjustScaleData",
   "src": "Rayman3.exe/src/MEC/MECOpt.c",
   "len": 635,
+  "status": "EXACT"
+ },
+ "00518f40": {
+  "name": "MEC_fn_bCollision",
+  "src": "Rayman3.exe/src/MEC/MECOpt.c",
+  "len": 1341,
   "status": "EXACT"
  },
  "00519480": {
