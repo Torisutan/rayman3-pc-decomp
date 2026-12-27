@@ -10211,6 +10211,12 @@
   "len": 318,
   "status": "EXACT"
  },
+ "00445a10": {
+  "name": "FUN_00445a10",
+  "src": "Rayman3.exe/src/GAM/specif/PC/LoadGame.c",
+  "len": 925,
+  "status": "EXACT"
+ },
  "00445db0": {
   "name": "FUN_00445db0",
   "src": "Rayman3.exe/src/GAM/specif/PC/LoadGame.c",
@@ -11177,6 +11183,12 @@
   "len": 84,
   "status": "EXACT"
  },
+ "0044c470": {
+  "name": "DEMO_fn_vAllocateMemory",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 34,
+  "status": "EXACT"
+ },
  "0044c4a0": {
   "name": "DEMO_fn_vPrepareForReadNow",
   "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
@@ -11199,6 +11211,12 @@
   "name": "DEMO_fn_pcBuildDemoPath",
   "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
   "len": 99,
+  "status": "EXACT"
+ },
+ "0044c580": {
+  "name": "DEMO_fn_vLoadFromFile",
+  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "len": 313,
   "status": "EXACT"
  },
  "0044c6c0": {
@@ -11427,6 +11445,12 @@
   "name": "GAM_fn_vCreateGameDeviceAndViewPorts",
   "src": "Rayman3.exe/src/GAM/MultiVP.c",
   "len": 5,
+  "status": "EXACT"
+ },
+ "0044f1b0": {
+  "name": "fn_vCreateViewPort",
+  "src": "Rayman3.exe/src/GAM/MultiVP.c",
+  "len": 359,
   "status": "EXACT"
  },
  "0044f320": {
@@ -16089,6 +16113,12 @@
   "name": "fn_vTurnMatrixZ",
   "src": "Rayman3.exe/src/GAM/ToolMatr.c",
   "len": 263,
+  "status": "EXACT"
+ },
+ "0046ebd0": {
+  "name": "GLD_vCloseErr",
+  "src": "Rayman3.exe/src/GLI/DevVpt.c",
+  "len": 19,
   "status": "EXACT"
  },
  "0046ebf0": {

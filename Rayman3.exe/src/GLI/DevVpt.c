@@ -42,7 +42,6 @@ struct GLD_stViewport
 };
 
 #define _szPersonalMsg_ "V5.9.0 - August 11th 1997"
-void __cdecl GLD_vCloseErr(void);
 
 struct GLD_stDevice
 {
@@ -62,6 +61,13 @@ BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
 static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
+BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
+
+void __cdecl GLD_vCloseErr(void)
+{
+    FUN_0046f690(0, 0);
+    exit(-4);
+}
 
 long __cdecl GLD_fn_bInitGLD(void)
 {

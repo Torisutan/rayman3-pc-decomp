@@ -135,6 +135,90 @@ int FUN_004458d0(char *szVideoName)
     return 3;
 }
 
+void FUN_00445a10(char *szVideoName)
+{
+    char szIniFile[260];
+    char szLanguage[256];
+    char szTitle[256];
+    char szMessage[256];
+    char *szVolumeName;
+
+    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
+    strcat(szIniFile, "/UbiSoft/Ubi.ini");
+    GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+    switch (FUN_004458d0(szVideoName))
+    {
+    case 1:
+        szVolumeName = FUN_004464b0();
+        if (_stricmp(szLanguage, "French") == 0)
+        {
+            sprintf(szMessage, "Veuillez insérer le CD 2 dans votre lecteur CD-ROM.");
+            sprintf(szTitle, "Impossible de trouver le CD de %s", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "Spanish") == 0)
+        {
+            sprintf(szMessage, "Introduce el CD 2 de Rayman 3 en la unidad de CD-ROM.");
+            sprintf(szTitle, "CD de %s no válido", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "Italian") == 0)
+        {
+            sprintf(szMessage, "Inserisci il CD 2 di Rayman 3 nel lettore CD-ROM.");
+            sprintf(szTitle, "Impossibile trovare il CD di %s", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "German") == 0)
+        {
+            sprintf(szMessage, "Bitte legen Sie CD 2 von Rayman 3 in Ihr CD-ROM Laufwerk ein.");
+            sprintf(szTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
+        }
+        else
+        {
+            sprintf(szMessage, "Please insert the CD 2 in the CD-ROM drive.");
+            sprintf(szTitle, "%s CD not found", "Rayman III");
+        }
+        while (_stricmp(szVolumeName, "R3_CD2") != 0)
+        {
+            if (Erm_fn_iMessageBox(szMessage, szTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                exit(-1);
+            szVolumeName = FUN_004464b0();
+        }
+        break;
+    case 2:
+        szVolumeName = FUN_004464b0();
+        if (_stricmp(szLanguage, "French") == 0)
+        {
+            sprintf(szMessage, "Veuillez insérer le CD 3 dans votre lecteur CD-ROM.");
+            sprintf(szTitle, "Impossible de trouver le CD de %s", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "Spanish") == 0)
+        {
+            sprintf(szMessage, "Introduce el CD 3 de Rayman 3 en la unidad de CD-ROM.");
+            sprintf(szTitle, "CD de %s no válido", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "Italian") == 0)
+        {
+            sprintf(szMessage, "Inserisci il CD 3 di Rayman 3 nel lettore CD-ROM.");
+            sprintf(szTitle, "Impossibile trovare il CD di %s", "Rayman III");
+        }
+        else if (_stricmp(szLanguage, "German") == 0)
+        {
+            sprintf(szMessage, "Bitte legen Sie CD 3 von Rayman 3 in Ihr CD-ROM Laufwerk ein.");
+            sprintf(szTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
+        }
+        else
+        {
+            sprintf(szMessage, "Please insert the CD 3 in the CD-ROM drive.");
+            sprintf(szTitle, "%s CD not found", "Rayman III");
+        }
+        while (_stricmp(szVolumeName, "R3_CD3") != 0)
+        {
+            if (Erm_fn_iMessageBox(szMessage, szTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                exit(-1);
+            szVolumeName = FUN_004464b0();
+        }
+        break;
+    }
+}
+
 char *FUN_00445db0(void)
 {
     static char szTexturesFile[256];

@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "GAM.h"
 #include "MAT.h"
 #include "POS.h"
@@ -13,6 +14,8 @@
 #include "GLI.h"
 #include "TXT.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+
+extern char g_szCDRomPath[];
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
 
@@ -300,6 +303,16 @@ void fn_vDecompressVector(struct MTH3D_tdstVector_ *_p_stVector, signed char *_p
     _p_stVector->xZ = _p_stPreviousVector->xZ + _p_cCompressedVector[2] / 128.0f;
 }
 
+void DEMO_fn_vAllocateMemory(void)
+{
+    gp_DEMO_AllocatedMemory = HMU_fn_p_vMalloc(0x1F4000, 1);
+    if (gp_DEMO_AllocatedMemory == NULL)
+    {
+        __asm int 3
+    }
+    g_szMapNameToLoadWhenDemoFinished[0] = 0;
+}
+
 void DEMO_fn_vPrepareForReadNow(void)
 {
     gp_DEMO_CurrentPosInMemory = gp_DEMO_AllocatedMemory;
@@ -332,6 +345,36 @@ char *DEMO_fn_pcBuildDemoPath(char *szFilename)
     else
         sprintf(szFilename, "Demos\\%s\\%02d\\", fn_p_szGetLevelName(), lSubMapNumber);
     return szFilename + strlen(szFilename);
+}
+
+void DEMO_fn_vLoadFromFile(char *szDemoName)
+{
+    char szFileName[260];
+    char szName[256];
+    unsigned long ulSize;
+    FILE *p_stFile;
+
+    DEMO_fn_pcBuildDemoPath(szFileName);
+    strcat(szFileName, szDemoName);
+    p_stFile = fopen(szFileName, "rb");
+    if (p_stFile == NULL)
+    {
+        strcpy(szName, szFileName);
+        sprintf(szFileName, "%s\\%s", g_szCDRomPath, szName);
+        while ((p_stFile = fopen(szFileName, "rb")) == NULL)
+        {
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                exit(-1);
+        }
+        strcpy(szFileName, szName);
+    }
+    if (p_stFile != NULL)
+    {
+        fread(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
+        fread(&ulSize, 4, 1, p_stFile);
+        fread(gp_DEMO_AllocatedMemory, ulSize, 1, p_stFile);
+        fclose(p_stFile);
+    }
 }
 
 void FUN_0044c6c0(void)

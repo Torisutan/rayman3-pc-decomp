@@ -23,6 +23,9 @@
 
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1, unsigned char _ucIndex2);
+void fn_vCreateViewPort(unsigned char _ucIndex);
+void fn_vCreateGameViewPort(unsigned char _ucIndex);
+void FUN_0044f430(unsigned char _ucIndex);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
 void FUN_0044f580(void);
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
@@ -257,6 +260,29 @@ void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1,
 void GAM_fn_vCreateGameDeviceAndViewPorts(void)
 {
     FUN_0044ea30();
+}
+
+void fn_vCreateViewPort(unsigned char _ucIndex)
+{
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwWidthInPercent = 100;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwHeightInPercent = 100;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipTopInPerMille = 0;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipBottomInPerMille = 1000;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipLeftInPerMille = 0;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].dwClipRightInPerMille = 1000;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosX = 0;
+    g_stEngineStructure.a_stFixViewportAttr[_ucIndex].iOffsetPosY = 0;
+    if (!GLD_bCreateViewport(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stFixViewportAttr[_ucIndex], &g_stEngineStructure.a_hGLDFixViewport[_ucIndex]))
+        M_GameFatalError(E_uwGameCantCreateFixViewPort);
+    if (!GLD_bGiveSpecificAttributesToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixAttributes3D[_ucIndex]))
+        M_GameFatalError(E_uwGameCantCreateFixViewPort);
+    GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
+    if (g_stEngineStructure.a_p_stFixCamera[_ucIndex] == NULL)
+        FUN_0044f430(_ucIndex);
+    GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
+    GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
+    GLI_fn_vSetCameraMirrorMode(g_stEngineStructure.a_p_stFixCamera[_ucIndex], 0);
+    fn_vCreateGameViewPort(_ucIndex);
 }
 
 void fn_vCreateGameViewPort(unsigned char _ucIndex)

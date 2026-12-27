@@ -5,7 +5,7 @@
 extern "C"
 {
 extern int  DAT_005be748;
-extern char DAT_005d26a8[];
+extern char g_szCDRomPath[];
 extern char DAT_005d28b8[];
 unsigned char FUN_004475a0(void);
 void FUN_00447860(void);
@@ -28,10 +28,10 @@ FILE *FUN_00424aa0(const char *czName, const char *czMode)
         if (DAT_005d28b8[0] && strstr(a260_cName, DAT_005d28b8) == a260_cName)
             szName = a260_cName + strlen(DAT_005d28b8) + 1;
         p_File = fopen(szName, czMode);
-        if (!p_File && DAT_005d26a8[0])
+        if (!p_File && g_szCDRomPath[0])
         {
             strcpy(a256_cName, szName);
-            sprintf(szName, "%s\\%s", DAT_005d26a8, a256_cName);
+            sprintf(szName, "%s\\%s", g_szCDRomPath, a256_cName);
             p_File = fopen(szName, czMode);
             strcpy(szName, a256_cName);
         }
