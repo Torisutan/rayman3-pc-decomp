@@ -21,6 +21,7 @@ int usnd_uiDesinitTimers(void);
 void usnd_vUpdateTimers(void);
 unsigned int usnd_uiGetTime(void);
 
+void *FUN_00414260(void);
 void FUN_004142a0(void);
 }
 

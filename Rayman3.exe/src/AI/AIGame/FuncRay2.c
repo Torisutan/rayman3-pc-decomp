@@ -31,12 +31,53 @@ struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char uc
 
 void fn_vInternGetZDxCenter( struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_ *_p_stReturnVector );
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
+LONG FUN_004d57b0(HKEY hKey, LPCTSTR szSubKey, LPTSTR szData);
 
 __inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
 
 __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
 
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
+
+extern long DAT_00754f2c;
+void FUN_00459210(void);
+int FUN_004ff000(void);
+void FUN_004ff390(void);
+long FUN_004ff4b0(void);
+__inline HINSTANCE GotoURL(LPCTSTR url, int showcmd)
+{
+    char key[MAX_PATH + MAX_PATH];
+    HINSTANCE hinst = ShellExecute(NULL, "open", url, NULL, NULL, showcmd);
+
+    if ((UINT)hinst <= HINSTANCE_ERROR)
+    {
+        if (FUN_004d57b0(HKEY_CLASSES_ROOT, ".htm", key) == ERROR_SUCCESS)
+        {
+            lstrcat(key, "\\shell\\open\\command");
+            if (FUN_004d57b0(HKEY_CLASSES_ROOT, key, key) == ERROR_SUCCESS)
+            {
+                char *pos;
+
+                pos = strstr(key, "\"%1\"");
+                if (pos == NULL)
+                {
+                    pos = strstr(key, "%1");
+                    if (pos == NULL)
+                        pos = key + lstrlen(key) - 1;
+                    else
+                        *pos = '\0';
+                }
+                else
+                    *pos = '\0';
+
+                lstrcat(pos, " ");
+                lstrcat(pos, url);
+                hinst = (HINSTANCE)WinExec(key, showcmd);
+            }
+        }
+    }
+    return hinst;
+}
 
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
@@ -2309,6 +2350,103 @@ LONG FUN_004d57b0(HKEY hKey, LPCTSTR szSubKey, LPTSTR szData)
         RegCloseKey(hSubKey);
     }
     return lResult;
+}
+
+struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+{
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+    unsigned int Val1;
+    unsigned int ulValue;
+    static int SAV2_NotInitialized = 1;
+
+    switch (eFuncId)
+    {
+    case eFunc_GetDefaultLanguage:
+        ulValue = 0;
+        break;
+
+    case eFunc_FormatMemCard:
+        M_EvalNextParameter(p_stValue);
+        ulValue = 0;
+        break;
+
+    case eFunc_PS2DemoGetParameter:
+        M_EvalNextParameter(p_stValue);
+        ulValue = 0;
+        break;
+
+    case eFunc_PS2_MagicBox:
+        M_EvalNextParameter(p_stValue);
+        Val1 = M_GetSetParam_lValue(p_stValue);
+        M_EvalNextParameter(p_stValue);
+        M_EvalNextParameter(p_stValue);
+        if (Val1 > 1807000)
+        {
+            ulValue = 0;
+            break;
+        }
+        ulValue = 0;
+
+        switch (Val1)
+        {
+        case 1000:
+            ulValue = SHW_bDidCharacterHaveAShadowLastFrame((struct HIE_tdstSuperObject_ *)COLANTIBUG_hHandleOfCharacter);
+            break;
+        case 1530:
+            break;
+        case 1531:
+            ulValue = 1;
+            break;
+        case 1532:
+            if (FUN_004ff000())
+            {
+                FUN_004ff390();
+                if (FUN_004ff4b0() < DAT_00754f2c + 15166600)
+                    ulValue = 1;
+            }
+            break;
+        case 1612:
+            ulValue = 1;
+            break;
+        case 1615:
+            ulValue = 1;
+            break;
+        case 2101:
+            GotoURL("www.raymanzone.com", SW_SHOW);
+            break;
+        case 4000:
+            ulValue = SAV2_NotInitialized;
+            SAV2_NotInitialized = 0;
+            break;
+        case 4001:
+            ulValue = 1;
+            break;
+        case 6000:
+            ulValue = 1;
+            break;
+        case 6001:
+            ulValue = 0;
+            M2D_fn_vForbidExitFromMenu();
+            break;
+        case 6002:
+            ulValue = M2D_fn_ulGetRevisitEnvironmentNumber();
+            break;
+        case 6003:
+            ulValue = 0;
+            FUN_00459210();
+            break;
+        default:
+            ulValue = 0;
+            break;
+        }
+        break;
+
+    default:
+        return p_stTree;
+    }
+
+    M_Full_GetSetParam_Integer(p_stValue, ulValue);
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSAV2_DoVarsNeedToBeSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

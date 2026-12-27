@@ -2375,6 +2375,12 @@
   "len": 30,
   "status": "EXACT"
  },
+ "00414260": {
+  "name": "FUN_00414260",
+  "src": "Rayman3.exe/src/SND/sndthread.cpp",
+  "len": 49,
+  "status": "EXACT"
+ },
  "004142a0": {
   "name": "FUN_004142a0",
   "src": "Rayman3.exe/src/SND/sndthread.cpp",
@@ -19967,6 +19973,12 @@
   "len": 122,
   "status": "EXACT"
  },
+ "004a24b0": {
+  "name": "CreateType6AGO",
+  "src": "Rayman3.exe/src/Ago/AGO.c",
+  "len": 538,
+  "status": "EXACT"
+ },
  "004a26d0": {
   "name": "CreateType13AGO",
   "src": "Rayman3.exe/src/Ago/AGO.c",
@@ -23685,6 +23697,12 @@
   "name": "FUN_004d57b0",
   "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
   "len": 108,
+  "status": "EXACT"
+ },
+ "004d5820": {
+  "name": "fn_p_stFunctPS2",
+  "src": "Rayman3.exe/src/AI/AIGame/FuncRay2.c",
+  "len": 1190,
   "status": "EXACT"
  },
  "004d5cd0": {

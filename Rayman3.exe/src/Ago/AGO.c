@@ -20,36 +20,13 @@
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 
-void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat);
-void CreateType158AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter);
-void FUN_004a1580(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
-int __cdecl AGO_CompareVector(struct MTH3D_tdstVector_ *v1, struct MTH3D_tdstVector_ *v2);
-void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance);
-
-void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction);
-
-MTH_tdxReal AGO_fGetTimeInSeconds(void);
-
 #define EXPLOSION_SPEED MTH_M_xLongToReal(3)
 
-void FUN_004a2430(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
-void FUN_004a2790(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
 void __stdcall SND_fn_vSetNearestMicro(long bNearest);
 void FUN_00499690(struct MTH3D_tdstVector_ *p_stPosition, float parameter);
 void FUN_004996c0(struct MTH3D_tdstVector_ *p_stPosition, int lValue, float parameter);
 void FUN_00499700(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection);
 void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stPosition, struct GEO_tdstColor_ *_p_stColor, float _xFar);
-void FUN_004a7f00(void);
-
-void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport);
-void FUN_004a7c30(struct GLD_tdstViewportAttributes_ *_p_stViewport);
-
-void __cdecl InitGauges(void);
-void __cdecl InitIcones(void);
-void FUN_0049dde0(void);
-void AGO_vTrianglesInit(void);
-void LUM_vInit(void);
-void FUN_004a7ca0(void);
 
 #define MAX_GAUGES 40
 #define MAX_ICONES 200
@@ -147,7 +124,6 @@ void FUN_004a7ca0(void);
 	if (NextBubble > g_ffFrameTime) return;			 \
 	NextBubble = g_ffFrameTime + timelimit;				 \
 }
-MTH_tdxReal AGO_fGetTimeInSeconds(void);
 
 #define AGO_PC_M_vCopyVector(VectDest, VectA) \
 { \
@@ -250,7 +226,52 @@ struct AGO_Part_ g_AGO[AGO_MAX_NUMBER_OF_AGOS + 1];
         _xRoot = (float)sqrt((double)(_x)); _x = _xOne / _xRoot;         \
     }
 
+#define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
+
+#define AGO_TRI_FADE 0x00002
+
+MTH_tdxReal AGO_fGetTimeInSeconds(void);
+void __cdecl InitGauges(void);
+void __cdecl InitIcones(void);
+void FUN_0049dde0(void);
+void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport);
+void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport);
+void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
+void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter);
 void AGO_Define_OrthogonalVectors(struct MTH3D_tdstVector_ *p_stDirection, struct MTH3D_tdstVector_ *p_stV1, struct MTH3D_tdstVector_ *p_stV2);
+void AGO_vTrianglesInit(void);
+void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter);
+void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void LUM_vInit(void);
+void LUM_vAddLum(float *pPosition, void *hVisualMaterial, float fDistance);
+unsigned int LUM_TestPosition(float* pPosition);
+void FUN_004a7c30(struct GLD_tdstViewportAttributes_ *_p_stViewport);
+void FUN_004a7ca0(void);
+void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ Normal, void* hVisualMaterial);
+void FUN_004a7f00(void);
+void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport);
+
+static __inline float AGO_MTH_xSqrt(float xValue)
+{
+    float xResult;
+    xResult = (float)sqrt((double)(xValue));
+    return xResult;
+}
+
+static __inline float AGO_MTH_xAbs(float xValue)
+{
+    float xResult;
+    xResult = (float)fabs((double)(xValue));
+    return xResult;
+}
+
+__inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
+{
+    struct MTH4D_tdstVector_* p_stTrans = &MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hGlobalMatrix->stTransformMatrix.stCol_3;
+    p_stPos->xX = p_stTrans->xX;
+    p_stPos->xY = p_stTrans->xY;
+    p_stPos->xZ = p_stTrans->xZ;
+}
 
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
@@ -275,28 +296,6 @@ __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struc
 __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
     return MTH3D_M_xDotProductVector(p_stA, p_stB);
-}
-
-static __inline float AGO_MTH_xSqrt(float xValue)
-{
-    float xResult;
-    xResult = (float)sqrt((double)(xValue));
-    return xResult;
-}
-
-static __inline float AGO_MTH_xAbs(float xValue)
-{
-    float xResult;
-    xResult = (float)fabs((double)(xValue));
-    return xResult;
-}
-
-__inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
-{
-    struct MTH4D_tdstVector_* p_stTrans = &MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hGlobalMatrix->stTransformMatrix.stCol_3;
-    p_stPos->xX = p_stTrans->xX;
-    p_stPos->xY = p_stTrans->xY;
-    p_stPos->xZ = p_stTrans->xZ;
 }
 
 void AGO_vInit(void)
@@ -806,6 +805,13 @@ void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
         ProcessOldMovieEffect();
 }
 
+static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
+{
+	pfdest[0] += pfsrc[0] * mul;
+	pfdest[1] += pfsrc[1] * mul;
+	pfdest[2] += pfsrc[2] * mul;
+}
+
 void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     int i;
@@ -823,84 +829,6 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
                                                    0);
         }
     }
-}
-
-static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
-{
-	pfdest[0] += pfsrc[0] * mul;
-	pfdest[1] += pfsrc[1] * mul;
-	pfdest[2] += pfsrc[2] * mul;
-}
-
-#define AGO_vVectorMulAdd(pfdest, pfsrc, mul) AGO_vVectorMulAddInternal((MTH_tdxReal *)(pfdest), (MTH_tdxReal *)(pfsrc), (MTH_tdxReal)(mul))
-
-void AGO_vReDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
-{
-    unsigned long i;
-    MTH_tdxReal AlphaTemp;
-    long Start;
-    long CurrentTexture;
-    long NextTexture;
-
-    GLI_vPrepareDisplayingAGOs(_p_stViewport);
-    if (SCT_g_DrawingMirrored == 0 && !fn_bIsEngineInPause() && !EngineIsFrozen())
-        GLI_vRemoveLights();
-    GLI_g_AnimatedTextureToUse = 0;
-    FUN_004a7f50(_p_stViewport);
-    GLI_g_AnimatedTextureToUse = 0;
-    AGO2_vDisplayAllParts(_p_stViewport);
-    AGO3_vDisplayAll(_p_stViewport);
-    FUN_00401100(_p_stViewport);
-    GLI_v_DisplayTobies(_p_stViewport);
-    FUN_00401100(_p_stViewport);
-    FUN_004a7c30(_p_stViewport);
-
-    if (g_ulNumberOfAgos == 0)
-    {
-        AGO_vDisplayTriangles(_p_stViewport);
-        return;
-    }
-
-    AlphaTemp = GLI_vGetGlobalAlpha();
-    g_bTakeCareOfAnimationCoordination = 1;
-    AGO_g_b_DisplayingAGOs = 1;
-    AGO_g_pCurrentMaterial = NULL;
-    if (g_ulNumberOfAgos != 0)
-    {
-        for (i = 0; i < g_ulNumberOfAgos; i++)
-            g_AGO[i].Displayed = 0;
-        Start = 0;
-        do
-        {
-            CurrentTexture = g_AGO[Start].pTempTexture;
-            NextTexture = -1;
-            GLI_vEndWorldSprites();
-            GLI_g_AnimatedTextureToUse = CurrentTexture;
-            for (i = Start; i < g_ulNumberOfAgos; i++)
-            {
-                if (g_AGO[i].pTempTexture == CurrentTexture)
-                {
-                    AGO_vDisplayPart(i, _p_stViewport);
-                    g_AGO[i].Displayed = 1;
-                }
-                else if ((NextTexture == -1) && !g_AGO[i].Displayed)
-                {
-                    NextTexture = g_AGO[i].pTempTexture;
-                    Start = i;
-                }
-            }
-        }
-        while (NextTexture != -1);
-    }
-
-    GLI_vEndWorldSprites();
-    g_bTakeCareOfAnimationCoordination = 0;
-    AGO_g_pCurrentMaterial = NULL;
-    AGO_vDisplayTriangles(_p_stViewport);
-    AGO_g_b_DisplayingAGOs = 0;
-    AGO_g_pCurrentMaterial = NULL;
-    GLI_vSetGlobalAlpha(AlphaTemp);
-    g_AGO_MustReinitStaticVars = 0;
 }
 
 void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
@@ -1112,6 +1040,475 @@ void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
     AGO_g_pCurrentMaterial = NULL;
     GLI_vSetGlobalAlpha(AlphaTemp);
     g_AGO_MustReinitStaticVars = 0;
+}
+
+void AGO_vReDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
+{
+    unsigned long i;
+    MTH_tdxReal AlphaTemp;
+    long Start;
+    long CurrentTexture;
+    long NextTexture;
+
+    GLI_vPrepareDisplayingAGOs(_p_stViewport);
+    if (SCT_g_DrawingMirrored == 0 && !fn_bIsEngineInPause() && !EngineIsFrozen())
+        GLI_vRemoveLights();
+    GLI_g_AnimatedTextureToUse = 0;
+    FUN_004a7f50(_p_stViewport);
+    GLI_g_AnimatedTextureToUse = 0;
+    AGO2_vDisplayAllParts(_p_stViewport);
+    AGO3_vDisplayAll(_p_stViewport);
+    FUN_00401100(_p_stViewport);
+    GLI_v_DisplayTobies(_p_stViewport);
+    FUN_00401100(_p_stViewport);
+    FUN_004a7c30(_p_stViewport);
+
+    if (g_ulNumberOfAgos == 0)
+    {
+        AGO_vDisplayTriangles(_p_stViewport);
+        return;
+    }
+
+    AlphaTemp = GLI_vGetGlobalAlpha();
+    g_bTakeCareOfAnimationCoordination = 1;
+    AGO_g_b_DisplayingAGOs = 1;
+    AGO_g_pCurrentMaterial = NULL;
+    if (g_ulNumberOfAgos != 0)
+    {
+        for (i = 0; i < g_ulNumberOfAgos; i++)
+            g_AGO[i].Displayed = 0;
+        Start = 0;
+        do
+        {
+            CurrentTexture = g_AGO[Start].pTempTexture;
+            NextTexture = -1;
+            GLI_vEndWorldSprites();
+            GLI_g_AnimatedTextureToUse = CurrentTexture;
+            for (i = Start; i < g_ulNumberOfAgos; i++)
+            {
+                if (g_AGO[i].pTempTexture == CurrentTexture)
+                {
+                    AGO_vDisplayPart(i, _p_stViewport);
+                    g_AGO[i].Displayed = 1;
+                }
+                else if ((NextTexture == -1) && !g_AGO[i].Displayed)
+                {
+                    NextTexture = g_AGO[i].pTempTexture;
+                    Start = i;
+                }
+            }
+        }
+        while (NextTexture != -1);
+    }
+
+    GLI_vEndWorldSprites();
+    g_bTakeCareOfAnimationCoordination = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    AGO_vDisplayTriangles(_p_stViewport);
+    AGO_g_b_DisplayingAGOs = 0;
+    AGO_g_pCurrentMaterial = NULL;
+    GLI_vSetGlobalAlpha(AlphaTemp);
+    g_AGO_MustReinitStaticVars = 0;
+}
+
+void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport)
+{
+    struct AGO_Part_ *p;
+    float AddX = 0.0f;
+    float AddY = 0.0f;
+    float AddZ = 0.0f;
+
+    p = &g_AGO[ulPartNumber];
+    switch (p->ulType & AGO_TYPEMASK)
+    {
+    case AGO_MOVINGSINXY:
+    case AGO_MOVINGSINXYUP:
+        {
+            float timet = (g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2];
+            AddX = MTH_M_xSin(timet) * p->a3_fInitialPosition[0];
+            AddY = MTH_M_xCos(timet) * p->a3_fInitialPosition[0];
+            p->a3_fPosition[0] += AddX;
+            p->a3_fPosition[1] += AddY;
+            p->a3_fPosition[2] += AddY + AddX;
+        }
+        break;
+    case AGO_SPIRALE:
+        {
+            float *pp2 = p->a3_fPosition;
+            float *pp = p->a3_fInitialPosition;
+            float timet = (g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2] + p->a3_fDirection[2];
+            AddY = MTH_M_xCos(timet) * pp[0];
+            AddX = MTH_M_xSin(timet) * pp[0] + MTH_M_xCos(timet) * pp[1];
+            AddZ = MTH_M_xSin(timet) * pp[1];
+            pp2[0] += AddX;
+            pp2[1] += AddY;
+            pp2[2] += AddZ;
+        }
+        break;
+    case 33:
+        p->Transparency = p->a3_fDirection[0] * 255.0f;
+        break;
+    }
+
+    g_bOneShotAnim = (p->ulType & AGO_LOOPANIM) ? 0 : 1;
+    if ((p->ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
+        g_AGO_AnimTimeScale = 1.0f;
+    else
+        g_AGO_AnimTimeScale = p->fAnimTimeScale;
+
+    if (p->Transparency >= 255.0f)
+        GLI_vSetGlobalAlpha(255.0f);
+    else
+        GLI_vSetGlobalAlpha(p->Transparency);
+
+    if (p->VisualMaterial == 0)
+        return;
+
+    if (!(p->ulType & AGO_MUSTDIE))
+    {
+        if ((p->ulType & AGO_TYPEMASK) == AGO_FRAME)
+        {
+            GLI_vDisplayFrame((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct MTH3D_tdstVector_ *)p->a3_fDirection, p->Transparency, _p_stViewport);
+            if (SCT_g_DrawingMirrored == 0)
+                p->ulType |= AGO_MUSTDIE;
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORIENTEDXYPLAN)
+        {
+            struct MTH3D_tdstVector_ stV1, stV2;
+            float fNorm;
+
+            stV2.xX = -p->a3_fDirection[0];
+            stV2.xY = -p->a3_fDirection[1];
+            stV2.xZ = 0.0f;
+            fNorm = MTH_M_xSqrt(stV2.xX * stV2.xX + stV2.xY * stV2.xY);
+            if (fNorm >= 0.01f)
+            {
+                fNorm = MTH_M_xInv(fNorm);
+                stV1.xX = -(p->a3_fDirection[1] * fNorm);
+                stV1.xY = p->a3_fDirection[0] * fNorm;
+                stV1.xZ = 0.0f;
+                stV2.xX *= fNorm;
+                stV2.xY *= fNorm;
+                if (GLI_vDrawWorldOrthoPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2, 0))
+                    p->ulType |= AGO_MUSTDIE;
+            }
+            else
+                p->ulType |= AGO_MUSTDIE;
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == 0x70000000)
+        {
+            GLI_vDrawWorldSemiLookatSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], _p_stViewport, (float)p->AnimTime, 1, 0.0f, 0.0f);
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == 0x80000000)
+        {
+            if (GLI_vDrawWorldSpriteWithUVAnimation((struct GLI_tdstMaterial_ *)p->VisualMaterial, (struct MTH3D_tdstVector_ *)p->a3_fPosition, p->fScale[0], p->fScale[1], (float)p->AnimTime))
+                p->ulType |= AGO_MUSTDIE;
+        }
+        else if ((p->ulType & AGO_TYPEMASK) == 0x20)
+        {
+            struct MTH3D_tdstVector_ OldRegularPos, NewPos, vDir, vDir2, VX, VY;
+            float Scale, Alpha, dPos, Time;
+            int i;
+
+            MTH3D_M_vSubVector(&vDir, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
+            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
+            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
+            MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
+            MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
+            Time = g_ffFrameTime * 50.0f;
+            dPos = (float)(unsigned long)Time;
+            dPos = Time - dPos;
+            OldRegularPos.xX += vDir.xX * dPos;
+            OldRegularPos.xY += vDir.xY * dPos;
+            OldRegularPos.xZ += vDir.xZ * dPos;
+            rand();
+            for (i = 0; i < 10; i++)
+            {
+                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
+                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
+                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
+                if (i < 5)
+                {
+                    Alpha = 30.0f * (float)i;
+                    Scale = p->fScale[0] * (1.0f + (float)i * 0.2f);
+                }
+                else
+                {
+                    Alpha = 150.0f - 30.0f * (float)(i - 5);
+                    Scale = p->fScale[0] * 2.0f - (float)(i - 5) * p->fScale[0] * 0.2f;
+                }
+                GLI_vSetGlobalAlpha(Alpha);
+                GLI_vDrawWorldOrthoPlanarSprite(&NewPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, Scale, Scale, _p_stViewport, p->AnimTime, &VX, &VY, 0);
+            }
+        }
+        else if ((p->ulType & AGO_TYPEMASK) == 0x19)
+        {
+            struct MTH3D_tdstVector_ OldModifiedPos, OldRegularPos, NewPos, vDir, vDir2, VX, VY;
+            float scale, dx, dy, A2, Alpha;
+            int i;
+
+            MTH3D_M_vSubVector(&vDir, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
+            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
+            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
+            MTH3D_M_vCopyVector(&OldModifiedPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
+            MTH3D_M_vMulScalarVector(&vDir, 0.2f, &vDir);
+            scale = MTH3D_M_xNormVector(&vDir) * 0.2f;
+            MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
+            Alpha = FLOAT_RANGED_RANDOM(20.0f, 200.0f);
+            for (i = 0; i < 5; i++)
+            {
+                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
+                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
+                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
+                if (i == 4)
+                {
+                    dx = 0.0f;
+                    dy = 0.0f;
+                    A2 = 0.0f;
+                }
+                else
+                {
+                    dx = FLOAT_RANGED_RANDOM(-scale, scale);
+                    dy = FLOAT_RANGED_RANDOM(-scale, scale);
+                    A2 = Alpha;
+                }
+                NewPos.xX += VX.xX * dx + VY.xX * dy;
+                NewPos.xY += VX.xY * dx + VY.xY * dy;
+                NewPos.xZ += VX.xZ * dx + VY.xZ * dy;
+                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], _p_stViewport, (float)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
+                MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
+            }
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE || (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2 || (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+        {
+            struct MTH3D_tdstVector_ stV1, stV2, stV3;
+            float Val1, Val2;
+            struct MTH3D_tdstVector_ TempPos;
+
+            stV1.xX = p->a3_fPosition[0] - p->a3_fInitialPosition[0];
+            stV1.xY = p->a3_fPosition[1] - p->a3_fInitialPosition[1];
+            stV1.xZ = p->a3_fPosition[2] - p->a3_fInitialPosition[2];
+            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                stV1.xZ = 0.0f;
+            TempPos.xX = p->a3_fInitialPosition[0] + stV1.xX * 0.5f;
+            TempPos.xY = p->a3_fInitialPosition[1] + stV1.xY * 0.5f;
+            TempPos.xZ = p->a3_fInitialPosition[2] + stV1.xZ * 0.5f;
+            stV2.xX = -stV1.xY;
+            stV2.xY = stV1.xZ;
+            stV2.xZ = 0.0f;
+            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                stV2.xY = stV1.xX;
+            Val1 = stV1.xX * stV1.xX + stV1.xY * stV1.xY;
+            if (Val1 >= 0.05f)
+            {
+                Val2 = Val1 + stV1.xZ * stV1.xZ;
+                Val1 = MTH_M_xSqrt(Val1);
+                Val2 = MTH_M_xSqrt(Val2);
+                p->fScale[0] = Val2 * 0.5f;
+                Val1 = 1.0f / Val1;
+                Val2 = 1.0f / Val2;
+                stV2.xX *= Val1;
+                stV2.xY *= Val1;
+                stV1.xX *= Val2;
+                stV1.xY *= Val2;
+                stV1.xZ *= Val2;
+                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
+                {
+                    if (!g_bInGameMenu)
+                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.4f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                }
+                else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2)
+                {
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
+                    stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
+                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
+                }
+                else if (AGO_g_OddFrame)
+                {
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
+                }
+                else
+                {
+                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
+                    stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
+                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
+                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
+                }
+            }
+        }
+        else if ((p->ulType & AGO_TYPEMASK) == 0x14)
+        {
+            float FragTransparency, Z, Scale, xx2, zz2, dt, Angle;
+            float x1[3], x2[3], x3[3], x4[3];
+            struct MTH3D_tdstVector_ Position;
+            int i;
+
+            Position = AGO_g_stMainCharacterCurrentPosition;
+            Position.xZ += p->a3_fPosition[2];
+            xx2 = p->a3_fDirection[2] / 10.0f;
+            zz2 = p->fScale[1];
+            Angle = p->a3_fDirection[0];
+            Z = Position.xZ;
+            Z += (p->a3_fDirection[0] / 0.6283185f) * xx2;
+            FragTransparency = p->Transparency;
+            dt = FragTransparency / p->a3_fAdditionnalVector[1];
+            Scale = p->fScale[0];
+            x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
+            x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
+            x3[2] = Z;
+            i = (int)p->a3_fAdditionnalVector[1];
+            while (Angle - 0.6283185f >= p->a3_fAdditionnalVector[0] && i != 0)
+            {
+                x1[0] = x3[0];
+                x1[1] = x3[1];
+                x1[2] = x3[2];
+                Angle -= 0.6283185f;
+                Z -= xx2;
+                x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
+                x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
+                x3[2] = Z;
+                x2[0] = x1[0];
+                x2[1] = x1[1];
+                x2[2] = x1[2] - zz2;
+                x4[0] = x3[0];
+                x4[1] = x3[1];
+                x4[2] = x3[2] - zz2;
+                GLI_vSetGlobalAlpha(FragTransparency);
+                FragTransparency -= dt;
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
+                i--;
+            }
+            GLI_vSetGlobalAlpha(p->Transparency * (float)rand() / (float)RAND_MAX);
+            p->a3_fDirection[0] += p->a3_fDirection[1] * g_fTimeDifference;
+            p->fScale[0] += p->a2_fScaleSpeed[0] * g_fTimeDifference;
+            p->a3_fDirection[1] += 3.0f * g_fTimeDifference;
+        }
+        else if ((p->ulType & AGO_TYPEMASK) == 0x16)
+        {
+            float FragTransparency, Z, Scale, xx2, zz2, dt, Angle;
+            float x1[3], x2[3], x3[3], x4[3];
+            int i;
+
+            xx2 = p->a3_fDirection[2] / 12.0f;
+            zz2 = p->fScale[1];
+            Angle = p->a3_fDirection[0];
+            Z = p->a3_fPosition[2] + (p->a3_fDirection[0] / 0.52359873f) * xx2;
+            FragTransparency = p->Transparency;
+            dt = FragTransparency / p->a3_fAdditionnalVector[1];
+            Scale = p->fScale[0];
+            x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
+            x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
+            x3[2] = Z;
+            i = (int)p->a3_fAdditionnalVector[1];
+            while (Angle - 0.52359873f >= p->a3_fAdditionnalVector[0] && i != 0)
+            {
+                x1[0] = x3[0];
+                x1[1] = x3[1];
+                x1[2] = x3[2];
+                Angle -= 0.52359873f;
+                Z -= xx2;
+                x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
+                x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
+                x3[2] = Z;
+                Scale += 0.2f;
+                x2[0] = x1[0];
+                x2[1] = x1[1];
+                x2[2] = x1[2] - zz2;
+                x4[0] = x3[0];
+                x4[1] = x3[1];
+                x4[2] = x3[2] - zz2;
+                GLI_vSetGlobalAlpha(FragTransparency);
+                FragTransparency -= dt;
+                GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
+                i--;
+            }
+            p->a3_fDirection[0] += 2.0f * (p->a3_fDirection[1] * g_fTimeDifference);
+            p->fScale[0] += 3.0f * (p->a2_fScaleSpeed[0] * g_fTimeDifference);
+            p->a3_fDirection[1] += 6.0f * g_fTimeDifference;
+            for (i = 0; i < 3; i++)
+                p->a3_fPosition[i] += p->fAnimTimeScale * g_a3f_WindDirection[i] * g_fTimeDifference;
+        }
+        else if ((p->ulType & AGO_TYPEMASK) == 0x17)
+        {
+            float v1[3];
+            float v2[3];
+            float x1[3];
+            float x2[3];
+            float x3[3];
+            float x4[3];
+            int i;
+
+            v1[0] = p->a3_fDirection[0];
+            v1[1] = p->a3_fDirection[1];
+            v1[2] = p->a3_fDirection[2];
+            v2[0] = -v1[1];
+            v2[1] = v1[0];
+            v2[2] = 0.0f;
+            for (i = 0; i < 3; i++)
+            {
+                x1[i] = p->a3_fPosition[i];
+                x2[i] = x1[i] + p->fScale[0] * v1[i];
+                x3[i] = x2[i] + p->fScale[1] * v2[i];
+                x4[i] = x1[i] + p->fScale[1] * v2[i];
+            }
+            GLI_vSetGlobalAlpha(p->Transparency);
+            GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
+            p->a3_fPosition[0] += p->a3_fAdditionnalVector[0] * p->a3_fDirection[0] * g_fTimeDifference;
+            p->a3_fPosition[1] += p->a3_fDirection[1] * (p->a3_fAdditionnalVector[0] * g_fTimeDifference);
+            if (p->a3_fAdditionnalVector[1] == 1.0f)
+            {
+                p->Transparency += 700.0f * g_fTimeDifference;
+                if (p->Transparency >= p->a3_fAdditionnalVector[2])
+                {
+                    p->a3_fAdditionnalVector[1] = 0.0f;
+                    p->Transparency = p->a3_fAdditionnalVector[2];
+                }
+            }
+            else
+            {
+                p->Transparency -= 400.0f * g_fTimeDifference;
+                if (p->Transparency <= 0.0f)
+                {
+                    p->ulType |= AGO_MUSTDIE;
+                    p->Transparency = 0.0f;
+                }
+            }
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORTHOPLAN)
+        {
+            if (GLI_vDrawWorldOrthoPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (struct MTH3D_tdstVector_ *)p->a3_fInitialPosition, (struct MTH3D_tdstVector_ *)p->a3_fAdditionnalVector, 0))
+                p->ulType |= AGO_MUSTDIE;
+        }
+        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_XYPLAN)
+        {
+            if (GLI_vDrawWorldPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+                p->ulType |= AGO_MUSTDIE;
+        }
+        else
+        {
+            if (p->ulType & AGO_BASEDSCALE)
+                p->a3_fPosition[2] += p->fScale[1];
+            if (GLI_vDrawWorldSpriteOpt((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
+                p->ulType |= AGO_MUSTDIE;
+            if (p->ulType & AGO_BASEDSCALE)
+                p->a3_fPosition[2] -= p->fScale[1];
+        }
+    }
+
+    if ((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXY || (p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXYUP)
+    {
+        p->a3_fPosition[0] -= AddX;
+        p->a3_fPosition[1] -= AddY;
+        p->a3_fPosition[2] -= AddY + AddX;
+    }
+    if ((p->ulType & AGO_TYPEMASK) == AGO_SPIRALE)
+    {
+        p->a3_fPosition[0] -= AddX;
+        p->a3_fPosition[1] -= AddY;
+        p->a3_fPosition[2] -= AddZ;
+    }
 }
 
 void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport)
@@ -1545,406 +1942,6 @@ void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
 
     if (!(p->ulType & AGO_MUSTDIE))
         AGO_vDisplayPart(ulPartNumber, _p_stViewport);
-}
-
-void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport)
-{
-    struct AGO_Part_ *p;
-    float AddX = 0.0f;
-    float AddY = 0.0f;
-    float AddZ = 0.0f;
-
-    p = &g_AGO[ulPartNumber];
-    switch (p->ulType & AGO_TYPEMASK)
-    {
-    case AGO_MOVINGSINXY:
-    case AGO_MOVINGSINXYUP:
-        {
-            float timet = (g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2];
-            AddX = MTH_M_xSin(timet) * p->a3_fInitialPosition[0];
-            AddY = MTH_M_xCos(timet) * p->a3_fInitialPosition[0];
-            p->a3_fPosition[0] += AddX;
-            p->a3_fPosition[1] += AddY;
-            p->a3_fPosition[2] += AddY + AddX;
-        }
-        break;
-    case AGO_SPIRALE:
-        {
-            float *pp2 = p->a3_fPosition;
-            float *pp = p->a3_fInitialPosition;
-            float timet = (g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2] + p->a3_fDirection[2];
-            AddY = MTH_M_xCos(timet) * pp[0];
-            AddX = MTH_M_xSin(timet) * pp[0] + MTH_M_xCos(timet) * pp[1];
-            AddZ = MTH_M_xSin(timet) * pp[1];
-            pp2[0] += AddX;
-            pp2[1] += AddY;
-            pp2[2] += AddZ;
-        }
-        break;
-    case 33:
-        p->Transparency = p->a3_fDirection[0] * 255.0f;
-        break;
-    }
-
-    g_bOneShotAnim = (p->ulType & AGO_LOOPANIM) ? 0 : 1;
-    if ((p->ulType & AGO_TYPEMASK) == AGO_2DSPIRALE)
-        g_AGO_AnimTimeScale = 1.0f;
-    else
-        g_AGO_AnimTimeScale = p->fAnimTimeScale;
-
-    if (p->Transparency >= 255.0f)
-        GLI_vSetGlobalAlpha(255.0f);
-    else
-        GLI_vSetGlobalAlpha(p->Transparency);
-
-    if (p->VisualMaterial == 0)
-        return;
-
-    if (!(p->ulType & AGO_MUSTDIE))
-    {
-        if ((p->ulType & AGO_TYPEMASK) == AGO_FRAME)
-        {
-            GLI_vDisplayFrame((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct MTH3D_tdstVector_ *)p->a3_fDirection, p->Transparency, _p_stViewport);
-            if (SCT_g_DrawingMirrored == 0)
-                p->ulType |= AGO_MUSTDIE;
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORIENTEDXYPLAN)
-        {
-            struct MTH3D_tdstVector_ stV1, stV2;
-            float fNorm;
-
-            stV2.xX = -p->a3_fDirection[0];
-            stV2.xY = -p->a3_fDirection[1];
-            stV2.xZ = 0.0f;
-            fNorm = MTH_M_xSqrt(stV2.xX * stV2.xX + stV2.xY * stV2.xY);
-            if (fNorm >= 0.01f)
-            {
-                fNorm = MTH_M_xInv(fNorm);
-                stV1.xX = -(p->a3_fDirection[1] * fNorm);
-                stV1.xY = p->a3_fDirection[0] * fNorm;
-                stV1.xZ = 0.0f;
-                stV2.xX *= fNorm;
-                stV2.xY *= fNorm;
-                if (GLI_vDrawWorldOrthoPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, &stV1, &stV2, 0))
-                    p->ulType |= AGO_MUSTDIE;
-            }
-            else
-                p->ulType |= AGO_MUSTDIE;
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == 0x70000000)
-        {
-            GLI_vDrawWorldSemiLookatSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], _p_stViewport, (float)p->AnimTime, 1, 0.0f, 0.0f);
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == 0x80000000)
-        {
-            if (GLI_vDrawWorldSpriteWithUVAnimation((struct GLI_tdstMaterial_ *)p->VisualMaterial, (struct MTH3D_tdstVector_ *)p->a3_fPosition, p->fScale[0], p->fScale[1], (float)p->AnimTime))
-                p->ulType |= AGO_MUSTDIE;
-        }
-        else if ((p->ulType & AGO_TYPEMASK) == 0x20)
-        {
-            struct MTH3D_tdstVector_ OldRegularPos, NewPos, vDir, vDir2, VX, VY;
-            float Scale, Alpha, dPos, Time;
-            int i;
-
-            MTH3D_M_vSubVector(&vDir, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
-            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
-            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
-            MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
-            MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
-            Time = g_ffFrameTime * 50.0f;
-            dPos = (float)(unsigned long)Time;
-            dPos = Time - dPos;
-            OldRegularPos.xX += vDir.xX * dPos;
-            OldRegularPos.xY += vDir.xY * dPos;
-            OldRegularPos.xZ += vDir.xZ * dPos;
-            rand();
-            for (i = 0; i < 10; i++)
-            {
-                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
-                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
-                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
-                if (i < 5)
-                {
-                    Alpha = 30.0f * (float)i;
-                    Scale = p->fScale[0] * (1.0f + (float)i * 0.2f);
-                }
-                else
-                {
-                    Alpha = 150.0f - 30.0f * (float)(i - 5);
-                    Scale = p->fScale[0] * 2.0f - (float)(i - 5) * p->fScale[0] * 0.2f;
-                }
-                GLI_vSetGlobalAlpha(Alpha);
-                GLI_vDrawWorldOrthoPlanarSprite(&NewPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, Scale, Scale, _p_stViewport, p->AnimTime, &VX, &VY, 0);
-            }
-        }
-        else if ((p->ulType & AGO_TYPEMASK) == 0x19)
-        {
-            struct MTH3D_tdstVector_ OldModifiedPos, OldRegularPos, NewPos, vDir, vDir2, VX, VY;
-            float scale, dx, dy, A2, Alpha;
-            int i;
-
-            MTH3D_M_vSubVector(&vDir, (struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
-            MTH3D_M_vNormalizeVector(&vDir2, &vDir);
-            AGO_Define_OrthogonalVectors(&vDir2, &VX, &VY);
-            MTH3D_M_vCopyVector(&OldModifiedPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
-            MTH3D_M_vMulScalarVector(&vDir, 0.2f, &vDir);
-            scale = MTH3D_M_xNormVector(&vDir) * 0.2f;
-            MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
-            Alpha = FLOAT_RANGED_RANDOM(20.0f, 200.0f);
-            for (i = 0; i < 5; i++)
-            {
-                MTH3D_M_vCopyVector(&NewPos, &OldRegularPos);
-                MTH3D_M_vAddVector(&NewPos, &NewPos, &vDir);
-                MTH3D_M_vCopyVector(&OldRegularPos, &NewPos);
-                if (i == 4)
-                {
-                    dx = 0.0f;
-                    dy = 0.0f;
-                    A2 = 0.0f;
-                }
-                else
-                {
-                    dx = FLOAT_RANGED_RANDOM(-scale, scale);
-                    dy = FLOAT_RANGED_RANDOM(-scale, scale);
-                    A2 = Alpha;
-                }
-                NewPos.xX += VX.xX * dx + VY.xX * dy;
-                NewPos.xY += VX.xY * dx + VY.xY * dy;
-                NewPos.xZ += VX.xZ * dx + VY.xZ * dy;
-                GLI_vDrawWorldSemiLookatSprite(&OldModifiedPos, &NewPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], _p_stViewport, (float)p->AnimTime, 0, (i == 0) ? 0.0f : Alpha, A2);
-                MTH3D_M_vCopyVector(&OldModifiedPos, &NewPos);
-            }
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE || (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2 || (p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-        {
-            struct MTH3D_tdstVector_ stV1, stV2, stV3;
-            float Val1, Val2;
-            struct MTH3D_tdstVector_ TempPos;
-
-            stV1.xX = p->a3_fPosition[0] - p->a3_fInitialPosition[0];
-            stV1.xY = p->a3_fPosition[1] - p->a3_fInitialPosition[1];
-            stV1.xZ = p->a3_fPosition[2] - p->a3_fInitialPosition[2];
-            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                stV1.xZ = 0.0f;
-            TempPos.xX = p->a3_fInitialPosition[0] + stV1.xX * 0.5f;
-            TempPos.xY = p->a3_fInitialPosition[1] + stV1.xY * 0.5f;
-            TempPos.xZ = p->a3_fInitialPosition[2] + stV1.xZ * 0.5f;
-            stV2.xX = -stV1.xY;
-            stV2.xY = stV1.xZ;
-            stV2.xZ = 0.0f;
-            if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                stV2.xY = stV1.xX;
-            Val1 = stV1.xX * stV1.xX + stV1.xY * stV1.xY;
-            if (Val1 >= 0.05f)
-            {
-                Val2 = Val1 + stV1.xZ * stV1.xZ;
-                Val1 = MTH_M_xSqrt(Val1);
-                Val2 = MTH_M_xSqrt(Val2);
-                p->fScale[0] = Val2 * 0.5f;
-                Val1 = 1.0f / Val1;
-                Val2 = 1.0f / Val2;
-                stV2.xX *= Val1;
-                stV2.xY *= Val1;
-                stV1.xX *= Val2;
-                stV1.xY *= Val2;
-                stV1.xZ *= Val2;
-                if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE3)
-                {
-                    if (!g_bInGameMenu)
-                        GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.4f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
-                }
-                else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_REMANANCE2)
-                {
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
-                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
-                    stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
-                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.3f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
-                }
-                else if (AGO_g_OddFrame)
-                {
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV2, &stV1, 0);
-                }
-                else
-                {
-                    stV3.xX = stV1.xY * stV2.xZ - stV1.xZ * stV2.xY;
-                    stV3.xY = stV1.xZ * stV2.xX - stV1.xX * stV2.xZ;
-                    stV3.xZ = stV1.xX * stV2.xY - stV1.xY * stV2.xX;
-                    GLI_vDrawWorldOrthoPlanarSprite(&TempPos, (struct GLI_tdstMaterial_ *)p->VisualMaterial, 0.1f, p->fScale[0], _p_stViewport, p->AnimTime, &stV3, &stV1, 0);
-                }
-            }
-        }
-        else if ((p->ulType & AGO_TYPEMASK) == 0x14)
-        {
-            float FragTransparency, Z, Scale, xx2, zz2, dt, Angle;
-            float x1[3], x2[3], x3[3], x4[3];
-            struct MTH3D_tdstVector_ Position;
-            int i;
-
-            Position = AGO_g_stMainCharacterCurrentPosition;
-            Position.xZ += p->a3_fPosition[2];
-            xx2 = p->a3_fDirection[2] / 10.0f;
-            zz2 = p->fScale[1];
-            Angle = p->a3_fDirection[0];
-            Z = Position.xZ;
-            Z += (p->a3_fDirection[0] / 0.6283185f) * xx2;
-            FragTransparency = p->Transparency;
-            dt = FragTransparency / p->a3_fAdditionnalVector[1];
-            Scale = p->fScale[0];
-            x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
-            x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
-            x3[2] = Z;
-            i = (int)p->a3_fAdditionnalVector[1];
-            while (Angle - 0.6283185f >= p->a3_fAdditionnalVector[0] && i != 0)
-            {
-                x1[0] = x3[0];
-                x1[1] = x3[1];
-                x1[2] = x3[2];
-                Angle -= 0.6283185f;
-                Z -= xx2;
-                x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
-                x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
-                x3[2] = Z;
-                x2[0] = x1[0];
-                x2[1] = x1[1];
-                x2[2] = x1[2] - zz2;
-                x4[0] = x3[0];
-                x4[1] = x3[1];
-                x4[2] = x3[2] - zz2;
-                GLI_vSetGlobalAlpha(FragTransparency);
-                FragTransparency -= dt;
-                GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
-                i--;
-            }
-            GLI_vSetGlobalAlpha(p->Transparency * (float)rand() / (float)RAND_MAX);
-            p->a3_fDirection[0] += p->a3_fDirection[1] * g_fTimeDifference;
-            p->fScale[0] += p->a2_fScaleSpeed[0] * g_fTimeDifference;
-            p->a3_fDirection[1] += 3.0f * g_fTimeDifference;
-        }
-        else if ((p->ulType & AGO_TYPEMASK) == 0x16)
-        {
-            float FragTransparency, Z, Scale, xx2, zz2, dt, Angle;
-            float x1[3], x2[3], x3[3], x4[3];
-            int i;
-
-            xx2 = p->a3_fDirection[2] / 12.0f;
-            zz2 = p->fScale[1];
-            Angle = p->a3_fDirection[0];
-            Z = p->a3_fPosition[2] + (p->a3_fDirection[0] / 0.52359873f) * xx2;
-            FragTransparency = p->Transparency;
-            dt = FragTransparency / p->a3_fAdditionnalVector[1];
-            Scale = p->fScale[0];
-            x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
-            x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
-            x3[2] = Z;
-            i = (int)p->a3_fAdditionnalVector[1];
-            while (Angle - 0.52359873f >= p->a3_fAdditionnalVector[0] && i != 0)
-            {
-                x1[0] = x3[0];
-                x1[1] = x3[1];
-                x1[2] = x3[2];
-                Angle -= 0.52359873f;
-                Z -= xx2;
-                x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
-                x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
-                x3[2] = Z;
-                Scale += 0.2f;
-                x2[0] = x1[0];
-                x2[1] = x1[1];
-                x2[2] = x1[2] - zz2;
-                x4[0] = x3[0];
-                x4[1] = x3[1];
-                x4[2] = x3[2] - zz2;
-                GLI_vSetGlobalAlpha(FragTransparency);
-                FragTransparency -= dt;
-                GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
-                i--;
-            }
-            p->a3_fDirection[0] += 2.0f * (p->a3_fDirection[1] * g_fTimeDifference);
-            p->fScale[0] += 3.0f * (p->a2_fScaleSpeed[0] * g_fTimeDifference);
-            p->a3_fDirection[1] += 6.0f * g_fTimeDifference;
-            for (i = 0; i < 3; i++)
-                p->a3_fPosition[i] += p->fAnimTimeScale * g_a3f_WindDirection[i] * g_fTimeDifference;
-        }
-        else if ((p->ulType & AGO_TYPEMASK) == 0x17)
-        {
-            float v1[3];
-            float v2[3];
-            float x1[3];
-            float x2[3];
-            float x3[3];
-            float x4[3];
-            int i;
-
-            v1[0] = p->a3_fDirection[0];
-            v1[1] = p->a3_fDirection[1];
-            v1[2] = p->a3_fDirection[2];
-            v2[0] = -v1[1];
-            v2[1] = v1[0];
-            v2[2] = 0.0f;
-            for (i = 0; i < 3; i++)
-            {
-                x1[i] = p->a3_fPosition[i];
-                x2[i] = x1[i] + p->fScale[0] * v1[i];
-                x3[i] = x2[i] + p->fScale[1] * v2[i];
-                x4[i] = x1[i] + p->fScale[1] * v2[i];
-            }
-            GLI_vSetGlobalAlpha(p->Transparency);
-            GLI_vDrawWorldQuadOpt(_p_stViewport, (struct MTH3D_tdstVector_ *)x1, (struct MTH3D_tdstVector_ *)x2, (struct MTH3D_tdstVector_ *)x3, (struct MTH3D_tdstVector_ *)x4, (struct GLI_tdstMaterial_ *)p->VisualMaterial);
-            p->a3_fPosition[0] += p->a3_fAdditionnalVector[0] * p->a3_fDirection[0] * g_fTimeDifference;
-            p->a3_fPosition[1] += p->a3_fDirection[1] * (p->a3_fAdditionnalVector[0] * g_fTimeDifference);
-            if (p->a3_fAdditionnalVector[1] == 1.0f)
-            {
-                p->Transparency += 700.0f * g_fTimeDifference;
-                if (p->Transparency >= p->a3_fAdditionnalVector[2])
-                {
-                    p->a3_fAdditionnalVector[1] = 0.0f;
-                    p->Transparency = p->a3_fAdditionnalVector[2];
-                }
-            }
-            else
-            {
-                p->Transparency -= 400.0f * g_fTimeDifference;
-                if (p->Transparency <= 0.0f)
-                {
-                    p->ulType |= AGO_MUSTDIE;
-                    p->Transparency = 0.0f;
-                }
-            }
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_ORTHOPLAN)
-        {
-            if (GLI_vDrawWorldOrthoPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime, (struct MTH3D_tdstVector_ *)p->a3_fInitialPosition, (struct MTH3D_tdstVector_ *)p->a3_fAdditionnalVector, 0))
-                p->ulType |= AGO_MUSTDIE;
-        }
-        else if ((p->ulType & AGO_GEOMETRY_TYPE_MASK) == AGO_XYPLAN)
-        {
-            if (GLI_vDrawWorldPlanarSprite((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
-                p->ulType |= AGO_MUSTDIE;
-        }
-        else
-        {
-            if (p->ulType & AGO_BASEDSCALE)
-                p->a3_fPosition[2] += p->fScale[1];
-            if (GLI_vDrawWorldSpriteOpt((struct MTH3D_tdstVector_ *)p->a3_fPosition, (struct GLI_tdstMaterial_ *)p->VisualMaterial, p->fScale[0], p->fScale[1], _p_stViewport, p->AnimTime))
-                p->ulType |= AGO_MUSTDIE;
-            if (p->ulType & AGO_BASEDSCALE)
-                p->a3_fPosition[2] -= p->fScale[1];
-        }
-    }
-
-    if ((p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXY || (p->ulType & AGO_TYPEMASK) == AGO_MOVINGSINXYUP)
-    {
-        p->a3_fPosition[0] -= AddX;
-        p->a3_fPosition[1] -= AddY;
-        p->a3_fPosition[2] -= AddY + AddX;
-    }
-    if ((p->ulType & AGO_TYPEMASK) == AGO_SPIRALE)
-    {
-        p->a3_fPosition[0] -= AddX;
-        p->a3_fPosition[1] -= AddY;
-        p->a3_fPosition[2] -= AddZ;
-    }
 }
 
 void CreateType5AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
@@ -2524,6 +2521,54 @@ void FUN_004a2430(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVecto
     p = AGO_vCreatePart(0x100705, (struct MTH3D_tdstVector_ *)a3_fPos, (struct MTH3D_tdstVector_ *)a3_fSpeed, parameter, p_stDirection->xX, p_stDirection->xX, hVisualMaterial);
     if (p)
         p->a2_fScaleSpeed[0] = p->a2_fScaleSpeed[1] = p_stDirection->xY;
+}
+
+void CreateType6AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
+{
+    unsigned int ulCpt;
+    struct AGO_Part_* p;
+    float fDist;
+    float fTime;
+    float scale;
+    float Pos[3];
+    float Direction[3];
+    struct MTH3D_tdstVector_ stHit;
+    float fT;
+
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 5.0f;
+        AGO_gExtraParameter1[1] = 0.15f;
+        AGO_gExtraParameter1[2] = 0.75f;
+        AGO_gExtraParameter2[0] = 0.0f;
+        AGO_gExtraParameter2[1] = 5.0f;
+        AGO_gExtraParameter2[2] = 1.0f;
+    }
+
+    ulCpt = (unsigned int)parameter;
+    while (ulCpt--)
+    {
+        Direction[0] = p_stDirection->xX;
+        Direction[1] = p_stDirection->xY;
+        Direction[2] = p_stDirection->xZ;
+        fTime = AGO_gExtraParameter1[0] + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter2[0], AGO_gExtraParameter2[0]));
+        scale = AGO_gExtraParameter1[1];
+        do
+        {
+            Pos[0] = p_stPosition->xX + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+            Pos[1] = p_stPosition->xY + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+            Pos[2] = p_stPosition->xZ + (FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[2], AGO_gExtraParameter1[2]));
+
+            fDist = MTH3D_M_xVectorGap((struct MTH3D_tdstVector_*)Pos, p_stPosition);
+        } while (fDist > AGO_gExtraParameter1[2]);
+
+        fDist = INT_fn_xDistancePointToLine((struct MTH3D_tdstVector_*)Pos, p_stPosition, p_stDirection, &fT, &stHit);
+        fDist = AGO_gExtraParameter2[1] * ((fDist * fDist) / (AGO_gExtraParameter1[2] * AGO_gExtraParameter1[2]));
+        fTime *= 1.0f / (1.0f + fDist);
+        p = AGO_vCreatePart(0xb018, Pos, Direction, fTime, scale, scale, hVisualMaterial);
+        if (p)
+            p->a3_fAdditionnalVector[0] = AGO_gExtraParameter2[2];
+    }
 }
 
 void CreateType13AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
@@ -4230,8 +4275,6 @@ void AGO_vTrianglesInit(void)
     g_NbAGO_Triangles = 0;
 }
 
-#define AGO_TRI_FADE 0x00002
-
 void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float U1, float V1, float U2, float V2, float U3, float V3, float DelayTime, unsigned int Parameter)
 {
     struct AGO_Triangles_* p;
@@ -4474,6 +4517,19 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ 
     p->hVisualMaterial = hVisualMaterial;
 }
 
+void FUN_004a7f00(void)
+{
+    unsigned long i;
+    float fDecrease;
+
+    fDecrease = 0.01f * g_fTimeDifference;
+    for (i = 0; i < AGO_g_NbFootSteps; i++)
+    {
+        if (AGO_g_FootSteps[i].fAlpha > 0.0f)
+            AGO_g_FootSteps[i].fAlpha -= fDecrease;
+    }
+}
+
 void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
     unsigned long i;
@@ -4487,17 +4543,4 @@ void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport)
         }
     }
     GLI_vSetGlobalAlpha(255.0f);
-}
-
-void FUN_004a7f00(void)
-{
-    unsigned long i;
-    float fDecrease;
-
-    fDecrease = 0.01f * g_fTimeDifference;
-    for (i = 0; i < AGO_g_NbFootSteps; i++)
-    {
-        if (AGO_g_FootSteps[i].fAlpha > 0.0f)
-            AGO_g_FootSteps[i].fAlpha -= fDecrease;
-    }
 }
