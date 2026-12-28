@@ -1309,7 +1309,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stNullVector(
   return(p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stDummyCondition(int lUnused, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stDummyCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = 1;
     return p_stTree;

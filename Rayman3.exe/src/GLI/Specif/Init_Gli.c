@@ -20,11 +20,14 @@ long                     g_lGliInit;
 long                     DAT_005bf71c = 1;
 unsigned long            GLI_g_ulFrameLength;
 extern struct GLI_tdstTexture_ *DAT_007eba20;
-extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 HWND FUN_00401300(void);
 void FUN_00401100(void);
 void FUN_00471100(void);
+
+struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
+float DAT_007eb220[512];
+struct GLI_tdstInternalGlobalValuesFor3dEngine_* GLI_BIG_GLOBALS;
 
 long GLI_xIsGliInit(void)
 {

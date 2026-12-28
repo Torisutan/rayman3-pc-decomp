@@ -19,6 +19,8 @@
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj);
+
+struct MTH3D_tdstVector_ g_stPersoMoveForCollision;
 __inline unsigned char MEC_fn_bHasIdentityCardOfType1(struct DNM_stDynamics* p_stDynamic)
 {
     return (p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != 0) && (DNM_fn_eIdentityCardGetType((void*)p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1);

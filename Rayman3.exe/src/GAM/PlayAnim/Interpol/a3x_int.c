@@ -5,6 +5,8 @@
 
 #include "MTH.h"
 
+short ax_SinTab[8192];
+
 void fn_v_InitSinTab(void)
 {
     register long slCnt1;

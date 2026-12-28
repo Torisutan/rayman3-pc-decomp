@@ -123,3 +123,7 @@ void fn_v_EngMain_MainLoop(void)
         FUN_00401120();
     }
 }
+
+void fn_v_EngMain_GlobalInitAfterCreateFrame(void)
+{
+}

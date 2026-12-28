@@ -25,6 +25,8 @@ void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsign
 void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 int fn_bTestSubAnim(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim);
 
+float g_fGlobalAccelerationFactorForAnims = 1.0f;
+
 static __inline
 unsigned short fn_w3dDataGetSizeOfArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
@@ -403,6 +405,11 @@ void fn_v3dDataUpdateLightCounter(struct HIE_tdstSuperObject_* hSprObj)
             }
         }
     }
+}
+
+ACP_tdxBool fn_b3dDataCanComputeLight(struct HIE_tdstSuperObject_* hSprObj)
+{
+    return 1;
 }
 
 int fn_b3dDataGetUserEventFlag(struct tdst3dData_* h_3dData, unsigned char _ucFlagIndex, struct MAT_tdstTransformation_* _p_stPosition)

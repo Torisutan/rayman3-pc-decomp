@@ -8,6 +8,8 @@
 #include "HMU.h"
 #include "AIMacros.h"
 
+int g_a_hPersoInZone[256];
+
 static __inline struct HIE_tdstSuperObject_* fn_p_stGetPersoInListInline(struct tdstList_* p_List, unsigned char ucPosition)
 {
     struct HIE_tdstSuperObject_* pNull;

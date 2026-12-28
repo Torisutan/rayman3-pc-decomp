@@ -19,7 +19,7 @@ struct tdstNodeInterpret_* fn_p_stEvalActionRef(struct HIE_tdstSuperObject_* p_S
 struct tdstNodeInterpret_* fn_p_stEvalBeginMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalButton(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalCaps(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
-struct tdstNodeInterpret_* fn_p_stEvalCineRef(void* p_stContext, struct tdstNodeInterpret_* p_stTree);
+struct tdstNodeInterpret_* fn_p_stEvalCineRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalColor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalComportRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalConstant(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
@@ -39,7 +39,7 @@ struct tdstNodeInterpret_* fn_p_stEvalMask(struct HIE_tdstSuperObject_* p_SuperO
 struct tdstNodeInterpret_* fn_p_stEvalMetaAction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalModelRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalModuleRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
-struct tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, struct tdstNodeInterpret_* p_stTree);
+struct tdstNodeInterpret_* fn_p_stEvalNULL(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalObjectTableRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalParticleGenerator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stEvalPersoRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
@@ -59,7 +59,7 @@ struct tdstNodeInterpret_* fn_p_stSwapNextParameter(struct tdstNodeInterpret_* p
 struct tdstNodeInterpret_* fn_p_stSwapNextParameter2(struct tdstNodeInterpret_* p_stTree);
 unsigned char fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
 unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
-void fn_vSetFieldTypeComport(void);
+void fn_vSetFieldTypeComport(struct tdstGetSetParam_* p_stGetSetParam);
 void fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
 
 #define M_EvalNextParameter(p_stValue) \

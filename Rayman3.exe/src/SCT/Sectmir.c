@@ -31,6 +31,10 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct
 
 static int bNotCreateDefaultMaterial;
 
+unsigned long SCT_g_ulDisplayingAgos = 0;
+unsigned char g_bMirrorOnly = 0;
+unsigned int SCT_g_DrawingMirrored = 0;
+
 __inline void SCT_vSubVec3(struct MTH3D_tdstVector_* _p_stR, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     MTH3D_M_vSubVector(_p_stR, _p_stA, _p_stB);

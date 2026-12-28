@@ -28,7 +28,9 @@ char g_cSinusEffectFlag;
 
 long  a3_lSinEffectFreq[3];
 
-extern int a3_lSinEffectFreqRLI[3];
+char g_cSinusEffectState;
+struct MTH3D_tdstVector_ stSinEffectAmp;
+int a3_lSinEffectFreqRLI[3];
 
 void GLI_fn_SinusEffect_vSetState(char _cState)
 {
@@ -246,6 +248,30 @@ void __cdecl GLI_vInitWaterplaneModule(void)
     xSinusEffectDepthStart = 0x41200000;
     g_cSinusEffectState = 0;
     g_cSinusEffectFlag = 0;
+}
+
+void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue)
+{
+}
+
+void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue)
+{
+}
+
+void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stNormal, MTH_tdxReal xDistance)
+{
+}
+
+void GLI_vSetWaterplaneOn(void)
+{
+}
+
+void GLI_vSetWaterplaneOff(void)
+{
+}
+
+void GLI_vWaterplaneDisable2DSinus(void)
+{
 }
 
 void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal)

@@ -32,13 +32,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-extern unsigned char DAT_007db015;
-extern void* DAT_007db020[512];
-extern void* DAT_007db820[512];
-extern struct GEO_tdstGeometricObject_* DAT_007dc020[512];
 void FUN_00486a30(struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long lNbObjects, void* pvUnknown, long lUnknown);
-
-extern unsigned long DAT_005d2690;
 
 enum tdeDisplayFixMode_
 {
@@ -56,6 +50,8 @@ enum tdeInputMode_
 };
 
 CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
+void fn_vInitDeadLoop(void);
+CDAPFN_DEFINE_RECORDS(fn_vInitDeadLoop);
 
 struct _SND_tdstInitStruct {
     int iNbIrxPath;
@@ -78,6 +74,33 @@ struct stDynSpoInitialPosition {
 };
 
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
+
+int bFirst = TRUE;
+struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
+{
+    { fn_v3dDataCopyClone, fn_ul3dDataSizeOf, fn_v3dDataAlloc, fn_v3dDataFree, fn_v3dDataInit, fn_v3dDataDesinit },
+    { fn_vStdGameCopyClone, fn_ulStdGameSizeOf, fn_vStdGameAlloc, fn_vStdGameFree, fn_vStdGameInit, fn_vStdGameDesinit },
+    { fn_vDynamCopyClone, fn_ulDynamSizeOf, fn_vDynamAlloc, fn_vDynamFree, fn_vDynamInit, fn_vDynamDesinit },
+    { fn_vBrainCopyClone, fn_ulBrainSizeOf, fn_vBrainAlloc, fn_vBrainFree, fn_vBrainInit, fn_vBrainDesinit },
+    { CAM_fn_vCineinfoCopyClone, CAM_fn_ulCineinfoSizeOf, CAM_fn_vCineinfoAlloc, CAM_fn_vCineinfoFree, CAM_fn_vCineinfoInit, CAM_fn_vCineinfoDesinit },
+    { fn_vCollSetCopyClone, fn_ulCollSetSizeOf, fn_vCollSetAlloc, fn_vCollSetFree, fn_vCollSetInit, fn_vCollSetDesinit },
+    { fn_vMSWayCopyClone, fn_ulMSWaySizeOf, fn_vMSWayAlloc, fn_vMSWayFree, fn_vMSWayInit, fn_vMSWayDesinit },
+    { fn_vLightCopyClone, fn_ulLightSizeOf, fn_vLightAlloc, fn_vLightFree, fn_vLightInit, fn_vLightDesinit },
+    { fn_vSectInfoCopyClone, fn_ulSectInfoSizeOf, fn_vSectInfoAlloc, fn_vSectInfoFree, fn_vSectInfoInit, fn_vSectInfoDesinit },
+    { fn_vMicroCopyClone, fn_ulMicroSizeOf, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit },
+    { fn_vMSSoundCopyClone, fn_ulMSSoundSizeOf, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit },
+    { (void*)1, (void*)2, (void*)3, (void*)4, (void*)5, (void*)6 }
+};
+struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot = NULL;
+unsigned char g_bBeginMapSoundEventFlag = FALSE;
+unsigned char g_bFrozenWhenStart = 0;
+unsigned long DAT_005d2690 = 0;
+int g_bMinimalLoading = 0;
+union _SND_tduRefEvt g_stBeginMapSoundEvent;
+unsigned char DAT_007db015;
+void* DAT_007db020[512];
+void* DAT_007db820[512];
+struct GEO_tdstGeometricObject_* DAT_007dc020[512];
 
 void FUN_00442e20(struct HIE_tdstSuperObject_* _hSuperObject)
 {
@@ -170,7 +193,7 @@ void FUN_00442f70(long _lPass)
                         for (ulObject = 0; hObject != DAT_005f5e74[ulObject] && ulObject < DAT_005f5e78; ulObject++)
                             ;
                         if (ulObject != DAT_005f5e78)
-                            DAT_005f5e7c[ulObject] = (long)GLI_hGetRLI(hVisualSet, 0);
+                            DAT_005f5e7c[ulObject] = GLI_hGetRLI(hVisualSet, 0);
                     }
                 }
             }

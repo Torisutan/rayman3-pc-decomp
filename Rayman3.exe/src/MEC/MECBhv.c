@@ -40,6 +40,12 @@ union MEC_tduFloatBits
 void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
 void MEC_fn_vGroundObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT );
 
+int NoTest = 1;
+struct DNM_stMecObstacle* g_a_stObstacle = (struct DNM_stMecObstacle*) COL_g_stCollisionCase;
+float g_xZWater = MTH_C_ZERO;
+int lZWaterValidity = 0;
+struct MTH3D_tdstVector_ g_stFirstMove;
+
 __inline unsigned char MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, float xEps)
 {
     return (MTH_xAbs(p_stVector->xX) < xEps) && (MTH_xAbs(p_stVector->xY) < xEps) && (MTH_xAbs(p_stVector->xZ) < xEps);

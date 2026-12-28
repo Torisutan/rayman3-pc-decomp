@@ -26,7 +26,7 @@ unsigned char fn_ucGetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPe
 unsigned char fn_ucGetFieldSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucGetFieldSystemDate(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucGetFieldSystemTime(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam);
-unsigned char fn_ucSetFieldDefaultFunction(void);
+unsigned char fn_ucSetFieldDefaultFunction(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetFieldOrientation(void);
 unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam);
@@ -37,7 +37,7 @@ unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, struct tdstGetS
 unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
 unsigned char fn_ucSetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
-unsigned char fn_ucSetFieldSystemDate(void);
-unsigned char fn_ucSetFieldSystemTime(void);
+unsigned char fn_ucSetFieldSystemDate(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
+unsigned char fn_ucSetFieldSystemTime(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam);
 
 #endif

@@ -5,6 +5,14 @@
 #include "TMR.h"
 #include "Tmr/Specif/TimerPrv.h"
 
+unsigned char g_ucTmrModuleId = C_ucModuleNotInitialized;
+short wTimerCount;
+short TimerLibOk;
+short TMR_g_wErmOK;
+unsigned int a3_ulTimerFrequency[3];
+unsigned int a3_ulEventFrequency[3];
+struct _tdstTimer a_stTimerTab[16];
+
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
 {
     if (ucNbRLI <= 2 || ucNbRLI >= 0)

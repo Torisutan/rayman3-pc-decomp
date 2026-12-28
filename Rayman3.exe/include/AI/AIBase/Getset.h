@@ -14,6 +14,6 @@ void fn_vGetFieldTypeInteger(struct tdstGetSetParam_* p_stGetSetParam);
 void fn_vSetFieldType0To255(struct tdstGetSetParam_* p_stGetSetParam);
 void fn_vSetFieldTypeFloat(struct tdstGetSetParam_* p_stGetSetParam);
 void fn_vSetFieldTypeInteger(struct tdstGetSetParam_* p_stGetSetParam);
-void fn_vSetFieldTypeVector(void);
+void fn_vSetFieldTypeVector(struct tdstGetSetParam_* p_stGetSetParam);
 
 #endif

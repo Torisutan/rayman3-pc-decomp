@@ -279,6 +279,7 @@ public:
     unsigned int FUN_00426400(unsigned int uiPos);
     int FUN_00426410(sUnknownAdpcm7 *p_stDest, unsigned int *p_uiNbRead, void *pv_Unknown);
     int FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p_uiNbDone, int iUnknown);
+    bool FUN_0042c550(unsigned int uiSize);
     CUnknownAdpcm0 *m_poReader;
     sUnknownAdpcm4  m_stHeader;
     sUnknownAdpcm5 *m_p_stParams;

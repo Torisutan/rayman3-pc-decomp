@@ -936,6 +936,123 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_ *_p_stResul
     _p_stResult->xW = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xW, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xW, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xW, _p_stVertex->xW)), MTH_M_xMul(_p_stMatrix->stCol_0.xW, _p_stVertex->xX));
 }
 
+__inline void MAT_vSetIdentityRotation(struct MAT_tdstTransformation_* _hTransform)
+{
+    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
+    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f, 0.0f);
+    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f, 0.0f);
+}
+
+__inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, float* _p_xX, float* _p_xY, float* _p_xZ, float _xX, float _xY, float _xZ)
+{
+    *_p_xX = _xX;
+    _p_stDest->xX = *_p_xX;
+    *_p_xY = _xY;
+    _p_stDest->xY = *_p_xY;
+    *_p_xZ = _xZ;
+    _p_stDest->xZ = *_p_xZ;
+    _p_stDest->xW = 1.0f;
+}
+
+__inline void MTH4D_vSetZoom(struct MTH4D_tdstVector_* _p_stDest, float _xZoom)
+{
+    _p_stDest->xZ = _p_stDest->xY = _p_stDest->xX = _xZoom;
+    _p_stDest->xW = 1.0f;
+}
+
+void FUN_0058a480(struct MAT_tdstTransformation_* _hTransform)
+{
+    unsigned char bDiagonal;
+    unsigned char bIdentity;
+    unsigned char bNullTranslation;
+    struct MTH4D_tdstMatrix_* p_stMatrix;
+    struct MTH4D_tdstVector_* p_stScale;
+    float xSqrX, xSqrY, xSqrZ, xMax;
+
+    p_stMatrix = &_hTransform->stTransformMatrix;
+    bDiagonal = MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_0.xY, 0.0001f) && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_0.xZ, 0.0001f)
+        && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_1.xX, 0.0001f) && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_1.xZ, 0.0001f)
+        && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_2.xX, 0.0001f) && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_2.xY, 0.0001f);
+    bIdentity = bDiagonal && MTH_M_bEqualWithEpsilon(p_stMatrix->stCol_0.xX, 1.0f, 0.0001f) && MTH_M_bEqualWithEpsilon(p_stMatrix->stCol_1.xY, 1.0f, 0.0001f)
+        && MTH_M_bEqualWithEpsilon(p_stMatrix->stCol_2.xZ, 1.0f, 0.0001f);
+    bNullTranslation = MTH_M_bEqualZero(p_stMatrix->stCol_3.xX) && MTH_M_bEqualZero(p_stMatrix->stCol_3.xY) && MTH_M_bEqualZero(p_stMatrix->stCol_3.xZ);
+
+    if (bIdentity)
+    {
+        if (bNullTranslation)
+            MAT_fn_vSetIdentity(_hTransform);
+        else
+        {
+            _hTransform->eType = MAT_eTransform_Translation;
+            MAT_vSetIdentityRotation(_hTransform);
+        }
+    }
+    else if (bDiagonal)
+    {
+        if (MTH_M_bEqualWithEpsilon(p_stMatrix->stCol_0.xX, p_stMatrix->stCol_1.xY, 0.0001f) && MTH_M_bEqualWithEpsilon(p_stMatrix->stCol_0.xX, p_stMatrix->stCol_2.xZ, 0.0001f))
+        {
+            _hTransform->eType = MAT_eTransform_Zoom;
+            _hTransform->stScaleVector.xZ = _hTransform->stScaleVector.xY = _hTransform->stScaleVector.xX = p_stMatrix->stCol_0.xX;
+            _hTransform->stScaleVector.xW = 1.0f;
+        }
+        else if (MTH_M_bEqualWithEpsilon(MTH_M_xAbs(p_stMatrix->stCol_0.xX), MTH_M_xAbs(p_stMatrix->stCol_1.xY), 0.0001f) && MTH_M_bEqualWithEpsilon(MTH_M_xAbs(p_stMatrix->stCol_1.xY), MTH_M_xAbs(p_stMatrix->stCol_2.xZ), 0.0001f))
+        {
+            xMax = MTH_M_xAbs(p_stMatrix->stCol_0.xX);
+            if (p_stMatrix->stCol_0.xX * p_stMatrix->stCol_1.xY * p_stMatrix->stCol_2.xZ > 0.0f)
+            {
+                if (!MTH_M_bEqualWithEpsilon(xMax, 1.0f, 0.0001f))
+                {
+                    _hTransform->eType = MAT_eTransform_RotationZoom;
+                    MTH4D_vSetVector(&_hTransform->stScaleVector, xMax, xMax, xMax, 1.0f);
+                }
+                else
+                {
+                    _hTransform->eType = MAT_eTransform_Rotation;
+                    MTH4D_vSetVector(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+                }
+            }
+            else
+            {
+                _hTransform->eType = MAT_eTransform_Scale;
+                MTH4D_vSetVector(&_hTransform->stScaleVector, p_stMatrix->stCol_0.xX, p_stMatrix->stCol_1.xY, p_stMatrix->stCol_2.xZ, 1.0f);
+            }
+        }
+    }
+    else
+    {
+        p_stScale = &_hTransform->stScaleVector;
+        MTH4D_vSetScaleAndGet(&_hTransform->stScaleVector, &xSqrX, &xSqrY, &xSqrZ, MTH4D_fn_xSqrVector(&p_stMatrix->stCol_0), MTH4D_fn_xSqrVector(&p_stMatrix->stCol_1), MTH4D_fn_xSqrVector(&p_stMatrix->stCol_2));
+        xMax = MTH_M_xMax(xSqrX, xSqrY);
+        xMax = MTH_M_xMax(xMax, xSqrZ);
+        if (MTH_M_bEqualWithEpsilon(xMax, 1.0f, 0.0001f))
+        {
+            _hTransform->eType = MAT_eTransform_Rotation;
+            MTH4D_vSetVector(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+        }
+        else if (MTH_M_bIsNullWithEpsilon(MTH3D_M_xDotProductVector(&p_stMatrix->stCol_0, &p_stMatrix->stCol_1), 0.0001f)
+            && MTH_M_bIsNullWithEpsilon(MTH3D_M_xDotProductVector(&p_stMatrix->stCol_0, &p_stMatrix->stCol_2), 0.0001f)
+            && MTH_M_bIsNullWithEpsilon(MTH3D_M_xDotProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2), 0.0001f))
+        {
+            if (MTH_M_bEqualWithEpsilon(xSqrX, xSqrY, 0.0001f) && MTH_M_bEqualWithEpsilon(xSqrX, xSqrZ, 0.0001f))
+            {
+                _hTransform->eType = MAT_eTransform_RotationZoom;
+                xMax = MTH_M_xSqrt(p_stScale->xX);
+                MTH4D_vSetZoom(&_hTransform->stScaleVector, xMax);
+            }
+            else
+            {
+                _hTransform->eType = MAT_eTransform_RotationScale;
+                p_stScale->xX = MTH_M_xSqrt(p_stScale->xX);
+                p_stScale->xY = MTH_M_xSqrt(p_stScale->xY);
+                p_stScale->xZ = MTH_M_xSqrt(p_stScale->xZ);
+                p_stScale->xW = 1.0f;
+            }
+        }
+        else
+            _hTransform->eType = MAT_eTransform_ComplexRotationScale;
+    }
+}
+
 void FUN_0058ab20(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_0, &_p_stMatrix->stCol_0);

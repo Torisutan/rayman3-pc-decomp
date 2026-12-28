@@ -628,6 +628,8 @@ void CUnknownWater::FUN_00498d10(MTH3D_tdstVector_ *p_stPosition, float fForce)
     }
 }
 
+#define WATER_C_xScale (1.0f / 1024.0f)
+
 void CUnknownWater::FUN_004993a0(D3DMATRIX *p_stMatrix)
 {
     m_stMatrix.m[3][0] = m_stMove.xX + p_stMatrix->m[3][0];

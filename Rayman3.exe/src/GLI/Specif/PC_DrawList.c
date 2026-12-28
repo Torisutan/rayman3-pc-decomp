@@ -58,11 +58,6 @@ BOOL FUN_00497a40(void);
 void FUN_00497a70(void);
 void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
 
-extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
-extern struct MTH3D_tdstVector_ DAT_007e5c00[50];
-extern long              DAT_007e5e60[50];
-extern long              DAT_007e5f40[50];
-extern struct GEO_tdstColor_ DAT_007e6020[50];
 extern unsigned int      SCT_g_DrawingMirrored;
 extern long              DAT_005bf684;
 extern long              DAT_005e6c28;
@@ -85,6 +80,22 @@ void FUN_00494d40(void *p_vElement, long lType, long lUnknown);
 void FUN_00494d70(D3DMATRIX *p_stMatrix);
 void FUN_00495850(void);
 void FUN_00495890(void);
+
+D3DMATRIX DAT_005c0338 =
+{
+    1.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 1.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 1.0f
+};
+struct MTH3D_tdstVector_ DAT_007e5c00[50];
+long DAT_007e5e60[50];
+long DAT_007e5f40[50];
+struct GEO_tdstColor_ DAT_007e6020[50];
+struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
+struct GLI_tdstMultiMaterial_ *DAT_007eafac;
+struct ISI_tdstColor_ *DAT_007eb184;
+struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 
 void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
@@ -632,7 +643,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
             }
             p_stGlobals->p_stObj = p_stElement->p_stObj;
             if (p_stElement->lUnknown_A0)
-                FUN_00489ad0(p_stGlobals->p_stObj, FALSE);
+                GLI_vApplyChangesToObjectVertices(p_stGlobals->p_stObj, FALSE);
             DAT_00841670 = p_stElement->hIPO;
             DAT_007eb184 = p_stElement->p_stRLI;
             GLI_M_vSetSkin();

@@ -14,6 +14,15 @@
 #include "SPO.h"
 #include "GLI.h"
 
+unsigned char g_ucContext = 0;
+int HIE_g_lNbMatrixInStack = 0;
+short g_xFixIndex = 0;
+short g_xFixIndexSave = 0;
+int gd_hFixSPOSave[32];
+int HIE_gs_lCurrentFrame;
+struct MAT_tdstTransformation_* g_pstMatrix;
+unsigned char gd_ucContextOfSPOSave[32];
+
 #define HIE_M_vInvalidateOneGlobalMatrix(p_stSprObj) \
     if ((p_stSprObj)->lLastComputeFrame != -1) { \
         if (HIE_gs_lCurrentFrame != 0) \

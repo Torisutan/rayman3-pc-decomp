@@ -24,6 +24,9 @@
 
 void __cdecl fn_vInitActionTableEntry(struct tdstIntelligence_ *p_stIntelligence, unsigned char ucNEntry, unsigned char ucNumRule, struct tdstNodeInterpret_ *p_stNode, unsigned char bfUsed);
 
+unsigned char g_ucUseDefaultActionReturn;
+unsigned char g_ucNewActionReturn;
+
 unsigned char fn_ucIsRuleAndNodeInActionTable(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNumRule, struct tdstNodeInterpret_* p_stNode)
 {
     unsigned char ucNbEntries;

@@ -13,6 +13,10 @@
 void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stTranslation);
 
 void FUN_00469b20(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stTranslation);
+
+unsigned char GAM_g_ucNbMovedOnes;
+struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[150];
+int GAM_a_hSolTableOfMovedOnesInTrame[150];
 __inline void MAT_M_vCopyMatrix(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
 {
     *_hDst = *_hSrc;

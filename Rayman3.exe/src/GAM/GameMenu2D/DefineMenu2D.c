@@ -30,14 +30,10 @@
 
 extern struct IPT_tdstEntryElement_* DAT_005e6a24;
 extern struct IPT_tdstEntryElement_* DAT_005e6a28;
-extern char DAT_007a9c20[];
 
 extern int DAT_007a7914;
 extern int DAT_005e6a6c;
-extern int DAT_007a86c8;
 void FUN_00466710(void);
-extern int DAT_007a9d24;
-extern int DAT_007a9d28;
 
 int FUN_00464c40(char* p_szLevelName, char* p_szSnapShotName);
 char* FUN_0055a930(void);
@@ -50,6 +46,95 @@ long FUN_00464ce0(void);
 void FUN_00459450(char* szLevelName);
 void FUN_004595b0(void);
 void FUN_0045a650(void);
+
+int g_CurrentIndSubMenu = -1;
+int g_NbColForSelection = 1;
+int g_NbLineForSelection = 1;
+unsigned char g_NbCharForSaveName = 5;
+int g_MenuVibrationEffect = -1;
+int g_MustCheckMC = 1;
+int g_IndCurrentEnv = 1;
+int g_MaxIndCurrentEnv = 1;
+int g_CurrentEnvInit = 1;
+int g_BonusWithExit = 1;
+int MENU_g_bVibration = 1;
+char* g_aCinematicName[9] = { "Video1", "Video3", "Video7", "Video4", "Video8", "Video5", "Video2", "Video9", "Video10" };
+char* g_aXtraVideoName[9] = { "Video12", "Video13", "Video14", "Video15", "Video16", "Video17", "Video18", "Video19", "Video20" };
+char* g_aBonusMapName[11] =
+{
+    "toudi_00", "ten_map", "crush", "raz_map", "sentinel", "snipe_00", "ballmap", "ship_map", "commando",
+    "toudi_10", "Wood_30"
+};
+char g_szLevelForBonusMenu[9] = "BonusTXT";
+char* g_aMapName[10] =
+{
+    "MenuMap", "Intro_10", "Wood_11", "Swamp_60", "Moor_00", "Knaar_10", "Flash_20", "Sea_10", "Fact_40",
+    "Tower_10"
+};
+int g_InGameMenu2DActivated = 0;
+int g_GotoRight = 0;
+int g_LoadingGame = 0;
+int g_FirstCineNameText = 0;
+int g_FirstArcadeNameText = 0;
+int g_IsSaveOK = 0;
+int g_2DMenuID = 0;
+struct GLI_tdstMaterial_* g_hBGMaterialForMenu2D = NULL;
+struct GLI_tdstMaterial_* g_hFixMaterialForMenu2D = NULL;
+struct GLI_tdstMaterial_* g_hSelectedFrameMaterialForMenu2D = NULL;
+struct GLI_tdstMaterial_* g_hFixMaterialForSelectedFilms = NULL;
+struct GLI_tdstMaterial_* g_hFixMaterialForArcadeAndFilms = NULL;
+struct GLI_tdstMaterial_* g_hFixMaterialForAlbum[2] = { 0 };
+int g_NbMenu2DPages = 0;
+int g_CurrentMenu2DPage = 0;
+int g_NextPage = 0;
+int g_EndRevisit = 0;
+int g_CurrentActionMenu2D = 0;
+unsigned int g_CurrentSelection = 0;
+int g_RevisitMode = 0;
+int g_RevisitEnvScoreAtBeginingOfLevel = 0;
+int g_RevisitCurrentEnvScore = 0;
+int g_RevisitGlobalScoreAtBeginingOfLevel = 0;
+int g_RevisitCurrentGlobalScore = 0;
+int g_RevisitIndCurrentEnv = 0;
+int g_RevisitIndEnvironementFromWhereWeCome = 0;
+int g_GlobalScoreAtBeginingOfLevel = 0;
+int g_CurrentEnvScoreAtBeginingOfLevel = 0;
+int g_ExitForbidden = 0;
+int g_EndOfGameIsDone = 0;
+int g_NotRight = 0;
+int g_NotLeft = 0;
+int g_NoBonusShortcut = 0;
+int g_NoGameShortcut = 0;
+int g_NoValidate = 0;
+int MENU_g_bInversionHor = 0;
+int MENU_g_bInversionVert = 0;
+int MENU_g_bVibrationSaved;
+int MENU_g_bInversionHorSaved;
+int MENU_g_bInversionVertSaved;
+int gStereoMode_Saved;
+unsigned char g_aNbGradOnSaved[3];
+int DAT_007a86c8;
+int g_aSubMenuReturn[4];
+int g_RecapMenuPage;
+int g_PhotoMenuPage;
+int g_VideoOptionPage;
+int g_AudioOptionPage;
+int g_ControlOptionPage;
+struct tdstUnknownFileEntry_ g_aFileEntryArray[100];
+char DAT_007a9c20[260];
+int DAT_007a9d24;
+int DAT_007a9d28;
+int g_HallOfFamePage;
+int g_AlbumPage;
+int g_XTraPage;
+int g_CinematicPage;
+int g_BonusPage;
+int g_ArcadePage;
+int g_GamePage;
+int g_OptionsPage;
+int g_CenterScreenPage;
+int g_SavePage;
+int g_LoadPage;
 
 int __cdecl FUN_00458ab0(const void* p1, const void* p2)
 {

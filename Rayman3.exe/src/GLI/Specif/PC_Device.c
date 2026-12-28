@@ -28,14 +28,27 @@
 
 #define GLI_C_lNbFrameRates 60
 long                         DAT_005bf684 = 1;
+D3DFORMAT GLI_g_eAdapterFormat = D3DFMT_X8R8G8B8;
 static unsigned char         DAT_005bf690 = 1;
 static unsigned long         DAT_005e6b28;
 static float                 DAT_005e6b2c;
 static float                 DAT_005e6b30[GLI_C_lNbFrameRates];
 static long                  DAT_005e6c20;
 static long                  DAT_005e6c24;
+HWND GLI_g_hWindow = NULL;
+IDirect3D8 *GLI_g_p_stD3D = NULL;
 long                         DAT_005e6c28;
-static D3DMATERIAL8          DAT_007eafc0;
+GLI_tdstRenderStates DAT_007eaf60;
+D3DMATERIAL8                 DAT_007eafc0;
+GLI_tdstTextureStage DAT_007eb020[GLI_C_lNbTextureStages];
+char DAT_007edb40[512];
+unsigned long GLI_g_ulAdapter;
+unsigned char DAT_007edd64;
+unsigned char DAT_007edd65;
+unsigned char GLI_g_bTrilinear;
+char *DAT_007eeee0;
+long DAT_007eeeec;
+ACP_tdxHandleOfObject *DAT_007efbbc;
 extern float                 DAT_007e5ad8;
 static struct _stTimerCount  DAT_005e6c34;
 static struct _stTimerCount  DAT_005e6c3c;
@@ -45,11 +58,6 @@ static long                  DAT_005e6c48;
 short __stdcall TMR_fn_wGetTimerFrequency(short wTimerHandle, unsigned long *p_ulFrequency);
 
 static __inline long GLI_lGetTextureEffect(char* p_szName);
-
-extern char DAT_007edb40[512];
-
-extern unsigned char DAT_007edd64;
-extern unsigned char GLI_g_bTrilinear;
 
 float                DAT_007edd80;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
@@ -458,14 +466,14 @@ void FUN_00470350(void)
 {
     ACP_tdxHandleOfObject *p_hObject;
     ACP_tdxHandleOfObject *p_hLast;
-    long          *p_lFirstPoint;
+    void         **p_hRLI;
     unsigned char  ucModeChanged;
     short          i;
 
-    p_lFirstPoint = DAT_005f5e7c;
+    p_hRLI = DAT_005f5e7c;
     p_hLast = DAT_005f5e74 + DAT_005f5e78;
     i = 0;
-    for (p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++, p_lFirstPoint++)
+    for (p_hObject = DAT_005f5e74; p_hObject < p_hLast; i++, p_hObject++, p_hRLI++)
     {
         ucModeChanged = FALSE;
         if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i])
@@ -473,7 +481,7 @@ void FUN_00470350(void)
             GAM_fn_vSetEngineInTransitionMode();
             ucModeChanged = TRUE;
         }
-        FUN_004891c0(*p_hObject, *p_lFirstPoint);
+        FUN_004891c0(*p_hObject, *p_hRLI);
         if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
             FUN_00470200(*p_hObject);
         if (ucModeChanged)

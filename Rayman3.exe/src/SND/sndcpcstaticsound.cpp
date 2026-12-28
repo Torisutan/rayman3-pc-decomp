@@ -9,6 +9,13 @@ const int usnd::CUnknownWav13::ms_iUnknown8 = 8;
 const int usnd::CUnknownWav13::ms_iUnknown10 = 0x10;
 const int usnd::CUnknownWav13::ms_iUnknown20 = 0x20;
 
+CRITICAL_SECTION usnd::CUnknownWav13::ms_stCritSect;
+unsigned int usnd::CUnknownWav13::DAT_005d2230 = 0;
+CUnknownWav13 *usnd::CUnknownWav13::ms_poFirst = NULL;
+CUnknownWav13 *usnd::CUnknownWav13::ms_poToDelete = NULL;
+CUnknownWav12 *usnd::CUnknownWav13::ms_poProcsToDelete = NULL;
+CUnknownWav12 *usnd::CUnknownWav13::ms_poOldProcs = NULL;
+
 static HANDLE        gs_hThread;
 static HANDLE        gs_hThreadEnd;
 static volatile bool gs_bStopThread = false;

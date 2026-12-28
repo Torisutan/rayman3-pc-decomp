@@ -86,6 +86,11 @@
     } while (0)
 
 void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
+
+char cCanTestStatic = 1;
+char cJustBetterPos = 0;
+char cNoDynChangeTheta;
+char cRefAxisIsAlreadyComputed;
 __inline float CAM_xSqr3(float _x, float _y, float _z)
 {
     float _s;

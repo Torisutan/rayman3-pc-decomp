@@ -42,6 +42,18 @@ struct _tdstAllRetObjectSound {
 
 int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
 
+int g_lSoundObjectTypeAnim = -1;
+int g_lSoundObjectTypeVoice = -1;
+int g_lSoundObjectTypeMenu = -1;
+int g_lSoundObjectTypeMusic = -1;
+int g_lSoundObjectTypeAmbiance = -1;
+int g_lSoundVolumeLineVoices = -1;
+int g_lSoundVolumeLineSound = -1;
+int g_lSoundVolumeLineMusic = -1;
+int g_lSoundVolumeLineAmbiance = -1;
+int g_lSoundVolumeLineMenu = -1;
+int ga_pstBlockEventSlotMemory[10];
+
 __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
 {
     struct HIE_tdstSuperObject_* h_Object;

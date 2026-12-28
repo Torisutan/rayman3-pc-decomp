@@ -7,11 +7,10 @@
 #include "GLI.h"
 #include "IPT.h"
 
-extern struct GLI_tdstMaterial_ *DAT_0083bf04;
-
 void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
+struct MTH3D_tdstVector_ gs_stCameraPosInGlobal = { 0 };
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneNear;
 
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneDown;
@@ -21,6 +20,13 @@ static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneUp;
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneRight;
 
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneLeft;
+
+unsigned char g_ucGEOModuleId = C_ucModuleNotInitialized;
+float GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
+float GEO_g_xOoZFarTransparencyZone = MTH_M_xConstFloatToReal(0.1f);
+float GEO_g_xZFarTransparencyLevel = MTH_M_xLongToReal(1);
+float GEO_g_xZFar = MTH_C_ZERO;
+struct GLI_tdstMaterial_ *DAT_0083bf04;
 
 #define M_Min(a, b) (((a) < (b)) ? (a) : (b))
 

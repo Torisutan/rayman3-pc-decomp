@@ -5,6 +5,10 @@
 #include "IPT.h"
 #include "ago.h"
 
+struct _TobyContainer_* Toby_g_Container = NULL;
+unsigned char bIsInitAllDone = 0;
+struct GLI_tdstMaterial_* AGO_g_TobyMaterial = NULL;
+
 void FUN_004a7fd0(void)
 {
     unsigned int i;

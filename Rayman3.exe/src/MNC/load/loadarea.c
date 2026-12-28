@@ -15,10 +15,6 @@
 extern long DAT_007d9cc4;
 int FUN_00445880(void);
 char *FUN_004464b0(void);
-extern long DAT_00754f2c;
-extern char DAT_0083bf20[256];
-extern long DAT_005c4f04;
-extern FILE *DAT_00754f34;
 void FUN_004fefa0(char *szName);
 extern char g_szCDRomPath[];
 
@@ -47,6 +43,13 @@ struct {
 } g_a_stOldLinkPointers[250];
 
 void (*g_MNC_fn_vDefaultDeallocator)(void*);
+
+long DAT_005c4f04 = 62100495;
+long DAT_00754f2c = 0;
+FILE *DAT_00754f34 = NULL;
+char DAT_0083bf20[256];
+char* g_a_pcAreaBasePointers[250];
+char* g_a_pcEndOfArea[250];
 
 __inline unsigned int MNC_fn_ulComputeChecksum(char* _pcBuffer, unsigned int _u32Size)
 {

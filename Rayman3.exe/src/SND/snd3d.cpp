@@ -16,7 +16,7 @@ extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 static SND_tduRefEvt g_oLastTheme;
 static SND_tduRefEvt g_oLastSavedTheme;
 static unsigned int gs_uiCritSect;
-static char g_szMarker[2] = "*";
+extern "C" char g_szMarker[2] = "*";
 static int  g_bInStereo = 1;
 static int  gs_bNearestMicro = 1;
 static char gs_czTargetLabel[] = "SNDHARMONX";

@@ -14,15 +14,20 @@
 
 static __inline void GLI_vUnknownSetTexture(long _lStage);
 
-extern BOOL DAT_005f5e30;
-extern unsigned char DAT_005f5e3a;
 BOOL FUN_00497aa0(void);
 
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 float                    DAT_005f5e20;
 unsigned long            DAT_005f5e2c;
-unsigned char            DAT_005bfa11;
+D3DMATRIX DAT_005bf9d0 =
+{
+    1.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 1.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 1.0f
+};
+unsigned char            DAT_005bfa11 = 0xFF;
 
 #define GLI_M_ulColor(_A, _R, _G, _B) \
     ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
@@ -31,6 +36,9 @@ void FUN_00494fb0(void);
 void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 
 void FUN_0047d3a0(void);
+
+BOOL DAT_005f5e30 = 0;
+unsigned char DAT_005f5e3a = 0;
 
 void FUN_0047cd10(void)
 {

@@ -2451,7 +2451,7 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
 
 struct tdstNodeInterpret_* fn_p_stSAV2_DoVarsNeedToBeSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    static int SAV2_NotInitialized;
+    static int SAV2_NotInitialized = 1;
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     int lValue = 0;
 

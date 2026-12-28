@@ -21,8 +21,6 @@
 #include "COL.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-extern unsigned long DAT_007e7d68[2];
-
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
 IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer;
@@ -40,7 +38,6 @@ float                    g_BaseTimeForParticleAnimation;
 unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
-extern unsigned char     DAT_007e3a8c[3];
 extern float             g_ffFrameTime;
 
 #define C_SpriteVertices 4000
@@ -67,7 +64,6 @@ void                    *DAT_007eb1dc;
 GLI_tdstScreenVertex    *DAT_007eb1e0;
 unsigned long            DAT_007eb1e4;
 unsigned long            DAT_007eb1e8;
-extern unsigned char     DAT_007e6418;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
@@ -244,6 +240,10 @@ void FUN_00473590(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
 void FUN_004739e0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
 void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ);
 void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor);
+
+unsigned char DAT_007e3a8c[3];
+unsigned char DAT_007e6418;
+unsigned long DAT_007e7d68[2];
 
 void GLI_vDisableDepthTest(void)
 {

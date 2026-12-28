@@ -29,6 +29,14 @@ void FUN_00401100(unsigned char);
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
+void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
+void (*p_fn_vEngine)(int) = FUN_00401100;
+void (*p_fn_vDisplayAll)(unsigned char) = FUN_00401100;
+int bChangedGamedataDirectory = 0;
+unsigned char g_ucCurrentViewport = 0;
+unsigned char g_bSectorDisplayPriorityFixed = 0;
+struct tdstDataPath_ g_stDataPath;
+
 __inline unsigned char ENG_bIsModeDeadLoop(void)
 {
     unsigned char b = 0;

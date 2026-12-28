@@ -14,6 +14,8 @@ struct SND_tdstInitStruct
     HANDLE    hMutexDX;
 };
 
+usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd::streebase::_Black };
+
 extern "C" int __stdcall SND_fn_bResolveFileName(const char *czName, char *czPath);
 extern "C" long SND_fn_iTestInitSound(void);
 #include "SND/sndcwavresdata.hpp"

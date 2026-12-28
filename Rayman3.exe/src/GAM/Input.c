@@ -9,7 +9,6 @@
 #include "SND.h"
 #include "SPO.h"
 
-extern unsigned char DAT_005d2b30;
 extern unsigned char DAT_00754e51;
 extern char DAT_007d9e80[150][30];
 extern unsigned char DAT_007db014;
@@ -18,6 +17,15 @@ void FUN_00464a20(void);
 extern unsigned char g_ucDisplayWaypoints;
 
 unsigned char g_ucDebugCamera = 0;
+#define PRF_C_lMaxNbCheatCodeVariable 4
+int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = { FALSE, FALSE, FALSE, FALSE };
+
+void fnIncDeltaTime(void);
+void __cdecl fnInvertPad(void);
+void __cdecl fnRandomPad(void);
+void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void) = { NULL, fnIncDeltaTime, fnInvertPad, fnRandomPad };
+
+unsigned char DAT_005d2b30 = 0;
 unsigned char g_ucDisplayCenters;
 unsigned char g_ucControlFrom2ndViewport;
 unsigned char g_ucDisplayActivatedGendoors;

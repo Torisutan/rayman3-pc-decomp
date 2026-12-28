@@ -348,6 +348,16 @@ unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, stru
     return 1;
 }
 
+unsigned char fn_ucSetDsgVarComport(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct tdstComport_* p_stComport = p_stGetSetParam->uDummy.uParam.pComport;
+
+    *(struct tdstComport_**)pMyVarAddr = p_stComport;
+    if (p_stComport == NULL)
+        return 0;
+    return 1;
+}
+
 unsigned char fn_ucSetDsgVarText(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     int hText;
@@ -397,6 +407,20 @@ unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, str
     return 1;
 }
 
+unsigned char fn_ucSetDsgVar_128To127(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+    *(char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
+    return 1;
+}
+
+unsigned char fn_ucSetDsgVar0To255(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+    *(unsigned char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.ucValue;
+    return 1;
+}
+
 unsigned char fn_ucSetDsgVar_32768To32767(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
@@ -415,6 +439,23 @@ unsigned char fn_ucSetDsgVarInteger(void* pMyVarAddr, unsigned char ucIndex, str
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
     *(int*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.lValue;
+    return 1;
+}
+
+unsigned char fn_ucSetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+    *(unsigned int*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.ulValue;
+    return 1;
+}
+
+unsigned char fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
+{
+    struct GMT_tdstGameMaterial_* hGameMaterial = p_stGetSetParam->uDummy.uParam.hGameMaterial;
+
+    *(struct GMT_tdstGameMaterial_**)pMyVarAddr = hGameMaterial;
+    if (hGameMaterial == NULL)
+        return 0;
     return 1;
 }
 

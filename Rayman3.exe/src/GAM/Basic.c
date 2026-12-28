@@ -30,24 +30,32 @@
 #include "SVG.h"
 #include "FIL/Specif/PC_File.h"
 
-extern char DAT_007d9e80[150][30];
-extern unsigned char DAT_007db014;
 
 char *__cdecl fn_szGetLevelsDataPath(void);
-extern char g_szCDRomPath[];
 
 typedef unsigned char tdeEngineMode;
 
 static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
+int g_iAllocModePos = 0;
+int g_lCurrentFrameSave = 0;
+struct tdstAlways_ g_stAlways = { 0 };
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+char g_szCDRomPath[260] = "";
+char DAT_005d28b8[260] = "";
+long DAT_005d29bc = 0;
+long DAT_005d29c0 = 0;
 unsigned short GAM_g_uwLoadingLevel = 0;
 
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
+
+enum GAM_eLoadingMode g_a_cAllocModeStack[10];
+char DAT_007d9e80[150][30];
+unsigned char DAT_007db014;
 
 void FUN_00444720(void)
 {

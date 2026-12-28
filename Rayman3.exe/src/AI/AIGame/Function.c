@@ -54,6 +54,21 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue( struct HIE_tdstSuperObject_ 
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGBA( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalAlpha( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 
+int g_bReInitAllDynamicActors = 0;
+int g_MaxLinePerChapter = 0;
+float g_DistanceActMin = 0.0f;
+float g_DistanceActMax = 0.0f;
+unsigned char g_ucDisplayWaypoints = 0;
+unsigned char DAT_00754e51 = 0;
+struct HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
+char g_CreditsPath[256];
+char** g_ppCreditsCurrentChapter;
+struct HIE_tdstSuperObject_* g_hSuperObjectHit;
+struct MTH3D_tdstVector_ g_stCollideResultVector;
+struct MTH3D_tdstVector_ g_stCollideResultPoint;
+struct MTH3D_tdstVector_ g_stCollideParameterVector;
+struct MTH3D_tdstVector_ g_stCollideParameterPoint;
+
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
 	__asm
@@ -1051,7 +1066,7 @@ struct tdstNodeInterpret_* fn_p_stLocalToGlobal(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stDummyFunction(int lUnused, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_stDummyFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     return p_stTree;
 }

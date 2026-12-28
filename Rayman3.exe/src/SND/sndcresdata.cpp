@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+CUnknownResTarget *usnd::CResData::ms_poResObjCreationNotifTarget = NULL;
+
 CClassInfo usnd::CResData::ms_oClassInfo("CResData", sizeof(CResData), 2, &CRefIdObj::ms_oClassInfo, 0, 0);
 
 const CClassInfo &usnd::CResData::fs_roGetPrivateClassInfo(void)

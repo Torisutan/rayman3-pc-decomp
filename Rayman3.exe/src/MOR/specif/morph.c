@@ -335,7 +335,7 @@ void FUN_00503320(struct MOR_stMorphStruct_ *mp)
     long i;
 
     for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(mp->pMorphedPhysicalObject->_hVisualSet); i++)
-        FUN_00489ad0(mp->pMorphedPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject, 0);
+        GLI_vApplyChangesToObjectVertices(mp->pMorphedPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject, 0);
 }
 
 void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_ *mp)

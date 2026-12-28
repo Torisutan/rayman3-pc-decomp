@@ -18,6 +18,10 @@ MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
 void GEO_vGetGameMaterialOfIndexedTriangles( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GMT_tdstGameMaterial_* *p_hMaterial);
 
+unsigned int g_xMask = 0;
+int* COL_g_d_lTaggedFacesTable;
+int COL_g_lFacesTagCounter;
+
 void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,
                                            ACP_tdxIndex *p_xNbElements,
                                            GLI_tdstDataOfElement *d_stDataOfElement,

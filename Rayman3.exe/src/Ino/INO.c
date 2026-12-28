@@ -52,8 +52,10 @@ static short    INO_PC_g_bMmgInited;
 int             INO_PC_g_bInputProduced = 0;
 
 HKL             INO_PC_g_hKeyboardLayout;
+unsigned char g_ucINOModuleId = C_ucModuleNotInitialized;
 DWORD           INO_PC_g_a2_dwEffectAxes[2] = { DIJOFS_X, DIJOFS_Y };
 LONG            INO_PC_g_a2_lEffectDirection[2] = { 0, 0 };
+int IPT_PC_g_bMouseEnabled = 0;
 
 short INO_PC_g_wDeviceCount = 0;
 #define INO_PC_M_vReleaseInput()                   INO_PC_fn_vReleaseDirectInput()
@@ -91,7 +93,6 @@ unsigned char INO_PC_ucShiftDown;
 unsigned char INO_PC_aucKeyboardLayoutName[0x20];
 
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
-extern int IPT_PC_g_bMouseEnabled;
 
 BOOL GLD_bIsDeviceHandleValid( GLD_tdhDevice ); extern void GLD_vInvalidateDeviceHandle( GLD_tdhDevice * );
 #define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)

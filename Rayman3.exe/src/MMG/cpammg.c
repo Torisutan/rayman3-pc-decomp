@@ -22,7 +22,7 @@ struct tdstGeneralChannelsInfo_{
 	unsigned char ucMAxNbChannel;
 	struct tdstChannelInfo_ * d_stTabChannelInfo;
 };
-__CPAMMG_EXTERN struct tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
+struct tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
 struct tdstChannelInfo_{
 	unsigned long ulThreadId;
 	unsigned char ucGroupId;
@@ -42,6 +42,11 @@ struct tdstBlockInfoPriv_{
         char * p_cFirstFree;
         char * p_cMaxMem;
 };
+
+unsigned char g_ucMmgModuleId = C_ucModuleNotInitialized;
+unsigned char Mmg_g_bAllocationError = 1;
+unsigned char g_a_ucBlocksNbInModule[255];
+struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
 #define C_ucMallocHeaderSize (1)
 

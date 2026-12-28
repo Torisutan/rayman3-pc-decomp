@@ -24,13 +24,21 @@ struct tdstDefaultValuesForCharacter_ {
     float m_xCharZoom;
 };
 
-static unsigned int gs_hRandomHandleForTFMT;
+static unsigned int gs_hRandomHandleForTFMT = (unsigned int)-1;
 
-struct tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter;
+struct tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter = { MTH_C_ZERO, 2.0f, 0.0f };
 
 #define GetLetterSpacing(n) (TFMT_ga_fLetterSpacing[(n)])
 
 void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue);
+
+int OffsetObjectTable = 0;
+unsigned int TFMT_ga_ulNbScale = 0;
+float TFMT_ga_fLetterScale[50];
+float TFMT_ga_fLetterSpacing[256];
+int g_bFreeTextAfficheBlocs[30];
+int gp_SuperObjPersoGenerated[30];
+struct stInfoTextAffiche_ g_stInfoTextAffiche[30];
 
 __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, float _xScreenWidth)
 {

@@ -16,10 +16,8 @@
 #include "GLI/Specif/PC_Stencil.h"
 #include "GLI/Specif/PC_Device.h"
 
-extern long              DAT_005bfaf8;
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
-extern unsigned char     DAT_00637d8c;
 unsigned long            GLI_g_ulDynShadowCpt;
 unsigned long            DAT_005f5ea0;
 unsigned long            DAT_005f5ea4;
@@ -45,6 +43,7 @@ typedef struct GLI_tdstShadowEdge_ {
 
 unsigned char            GLI_g_bDynShadowClosed;
 unsigned char            GLI_g_bDynShadowIsOn;
+long DAT_005bfaf8 = 100;
 struct MTH3D_tdstVector_ DAT_005bfb00 = { 0.0f, 0.0f, -1.0f };
 float                    GLI_g_fDynShadowLenght = 10.0f;
 
@@ -62,6 +61,11 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
 void FUN_0048c770(void);
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
+
+unsigned char DAT_00637d8c = 0;
+unsigned long DAT_00637da0 = 0;
+int GLI_g_AnimatedTextureToUse = NULL;
+unsigned char DAT_0063be50 = 0;
 
 void GLI_vSetModifierIntensity(long lParam1, long lParam2)
 {

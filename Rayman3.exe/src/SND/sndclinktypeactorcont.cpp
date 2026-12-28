@@ -6,6 +6,7 @@
 
 using namespace usnd;
 
+RollOffParam CLinkTypeActorCont::moACPRolloff;
 CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
 
 static int DAT_005cfd04;

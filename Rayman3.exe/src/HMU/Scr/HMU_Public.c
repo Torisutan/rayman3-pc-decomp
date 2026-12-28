@@ -7,6 +7,9 @@
 #include "MMG.h"
 #include "LDR/Specif/u_memory.h"
 
+unsigned char HMU_g_bInitialized = 0;
+struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;
+
 void HMU_fn_vFirstInit(void)
 {
     HMU_fn_vCreateCriticalSection();

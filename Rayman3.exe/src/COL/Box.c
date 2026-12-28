@@ -4,6 +4,31 @@
 
 typedef struct MTH3D_tdstVector_ COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
 
+struct MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[COL_C_xNbSidesPerBox] =
+{
+    { MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO },
+    { MTH_C_ONE, MTH_C_ZERO, MTH_C_ZERO },
+    { MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO },
+    { MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO },
+    { MTH_C_ZERO, MTH_C_ZERO, MTH_C_MinusONE },
+    { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE }
+};
+struct COL_tdstDoubledIndex_ COL_g_a12_stBoxEdges[COL_C_xNbEdgesPerBox] =
+{
+    { { COL_C_xXMinYMinZMin, COL_C_xXMaxYMinZMin } },
+    { { COL_C_xXMinYMinZMax, COL_C_xXMaxYMinZMax } },
+    { { COL_C_xXMinYMaxZMin, COL_C_xXMaxYMaxZMin } },
+    { { COL_C_xXMinYMaxZMax, COL_C_xXMaxYMaxZMax } },
+    { { COL_C_xXMinYMinZMin, COL_C_xXMinYMaxZMin } },
+    { { COL_C_xXMinYMinZMax, COL_C_xXMinYMaxZMax } },
+    { { COL_C_xXMaxYMinZMin, COL_C_xXMaxYMaxZMin } },
+    { { COL_C_xXMaxYMinZMax, COL_C_xXMaxYMaxZMax } },
+    { { COL_C_xXMinYMinZMin, COL_C_xXMinYMinZMax } },
+    { { COL_C_xXMinYMaxZMin, COL_C_xXMinYMaxZMax } },
+    { { COL_C_xXMaxYMinZMin, COL_C_xXMaxYMinZMax } },
+    { { COL_C_xXMaxYMaxZMin, COL_C_xXMaxYMaxZMax } }
+};
+
 void __cdecl COL_fn_vMinMaxBox2VerticesBox ( COL_tda8st8VerticesBox a8_stBoxDest,
                                      struct MTH3D_tdstVector_ *p_stMinPoint,
                                      struct MTH3D_tdstVector_ *p_stMaxPoint )

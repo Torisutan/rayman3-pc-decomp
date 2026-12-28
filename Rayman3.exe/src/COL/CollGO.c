@@ -14,6 +14,8 @@ void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct M
 void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
 MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
+struct COL_tdstGVForCollision_ COL_g_stGVForCol;
+
 ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
     struct COL_tdstBoundingSphere_ *  _hDynamicGeometricObject,
     struct MAT_tdstTransformation_      *_p_stDynamicGeometricObjectMatrix,

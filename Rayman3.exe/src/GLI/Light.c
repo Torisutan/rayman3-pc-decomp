@@ -10,11 +10,13 @@
 
 __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 
-extern unsigned char g_ucTableOfActiveLightsForChar[];
-
 MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
+
+unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
+int gs_CurrentNumberOfLightInViewport;
+struct GLI_tdstLight_* gs_aDEF_p_CurrentListOfLight[300];
 
 void GLI_vResetTableOfActiveLightsForChar(char _cValue)
 {

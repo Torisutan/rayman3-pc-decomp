@@ -84,8 +84,8 @@ extern char g_szDummyDate[12];
 extern char g_szDummyScore[6];
 extern float xLinkPosThr;
 
-void fn_vGetFieldTypeComport(void);
-void fn_vGetFieldTypeVector(void);
+void fn_vGetFieldTypeComport(struct tdstGetSetParam_* p_stGetSetParam);
+void fn_vGetFieldTypeVector(struct tdstGetSetParam_* p_stGetSetParam);
 struct tdstNodeInterpret_* fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 

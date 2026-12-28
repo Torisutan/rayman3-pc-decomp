@@ -33,7 +33,11 @@ struct _JFFTXT_ {
     unsigned char ucDrawThisStringDuringSaveGame;
 };
 
+float TXT_g_CurrentHeightRatio = 1.0f;
+float TXT_g_CurrentWidthRatio = 1.0f;
+float g_fInterLetterRatio = 1.0f;
 static int TXT_bFirstAlert = 1;
+unsigned char TXT_g_EndCode[2] = { 58, 0 };
 
 struct _JFFTXT_ g_JFFTXT[200];
 
@@ -59,6 +63,29 @@ struct _JFFTXT_ g_JFFTXT[200];
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT_* p);
 void TXT_vReinitStates(void);
+
+int TXT_g_GettingExtents = 0;
+float g_fOOTexWidth = 0.0f;
+float g_fOOTexHeight = 0.0f;
+int g_hMaterialForText = NULL;
+int TXT_g_WeirdThing = 0;
+float TXT_Time = 0.0f;
+unsigned char g_NbFont = 0;
+unsigned char g_ucNbFontBitmap = 0;
+struct _tdstBitmapFont g_TabBitmapFont[50];
+struct _tdstFont g_ListOfFonts[2];
+unsigned char g_ucPreviousChar;
+float g_fCurrentSizeFontH;
+float g_fLetterHeightMax;
+float g_fCurrentSizeFontW;
+unsigned char g_ucCurrentNumFont;
+unsigned char g_ucCurrentNumTextureFont;
+unsigned char g_szTmpStringToDisplay[300];
+struct GLD_tdstViewportAttributes_* g_p_stVpt;
+struct GEO_tdstColor_ g_stColor;
+int g_p_TextData;
+unsigned int TXT_g_ulDefaultColor;
+float TXT_g_StringExtents[4];
 
 static __inline unsigned int TXT_strlen(const char* s)
 {

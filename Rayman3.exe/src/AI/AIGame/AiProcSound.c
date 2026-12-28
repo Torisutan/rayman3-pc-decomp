@@ -21,6 +21,8 @@
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 
+unsigned char g_bUseMarkersForNextRequest = 0;
+
 #define SND_fn_p_stPS2ChangeReverb(_lChannels, _lMode, _lVol, _lDelay, _lFeedBack)
 
 struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

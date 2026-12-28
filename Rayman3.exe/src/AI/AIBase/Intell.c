@@ -23,7 +23,53 @@ struct tdstTypeEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
 };
 
-struct tdstTypeEntry_ a_stTypeTable[44];
+struct tdstTypeEntry_ a_stTypeTable[E_ti_NbTypes] =
+{
+    { fn_p_stEvalKeyWord },
+    { fn_p_stEvalCondition },
+    { fn_p_stEvalOperator },
+    { fn_p_stEvalFunction },
+    { fn_p_stEvalProcedure },
+    { fn_p_stEvalMetaAction },
+    { fn_p_stEvalBeginMacro },
+    { fn_p_stEvalEndMacro },
+    { fn_p_stEvalEndOfTree },
+    { fn_p_stEvalField },
+    { fn_p_stEvalDsgVarRef },
+    { fn_p_stEvalDsgVarRef },
+    { fn_p_stEvalConstant },
+    { fn_p_stEvalReal },
+    { fn_p_stEvalButton },
+    { fn_p_stEvalConstantVector },
+    { fn_p_stEvalVector },
+    { fn_p_stEvalMask },
+    { fn_p_stEvalModuleRef },
+    { fn_p_stEvalDsgVarId },
+    { fn_p_stEvalString },
+    { fn_p_stEvalLipsSynchroRef },
+    { fn_p_stEvalFamilyRef },
+    { fn_p_stEvalPersoRef },
+    { fn_p_stEvalActionRef },
+    { fn_p_stEvalSuperObjectRef },
+    { fn_p_stEvalSOLinksRef },
+    { fn_p_stEvalWayPointRef },
+    { fn_p_stEvalTextRef },
+    { fn_p_stEvalComportRef },
+    { fn_p_stEvalModuleRef },
+    { fn_p_stEvalSoundEventRef },
+    { fn_p_stEvalObjectTableRef },
+    { fn_p_stEvalGameMaterialRef },
+    { fn_p_stEvalVisualMaterialRef },
+    { fn_p_stEvalParticleGenerator },
+    { fn_p_stEvalColor },
+    { fn_p_stEvalModelRef },
+    { fn_p_stEvalLight },
+    { fn_p_stEvalCaps },
+    { fn_p_stEvalGraph },
+    { fn_p_stEvalMacro },
+    { fn_p_stEvalNULL },
+    { fn_p_stEvalCineRef },
+};
 
 static unsigned char fn_ucComputeActionNextPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso, enum tdeMetaActionId_ eMetaActionId);
 struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
@@ -31,6 +77,12 @@ unsigned char __cdecl fn_ucGetActionReturn(struct tdstGetSetParam_ *p_stValue, s
 unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstIntelligence_ *p_stIntelligence);
 unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstIntelligence_* p_stIntelligence);
 void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntelligence);
+
+unsigned char ucIsInSchedule = FALSE;
+unsigned char g_ucIsInMacro = 0;
+struct tdstNodeInterpret_* g_p_stTreeMacro = NULL;
+unsigned char ucProcedureActionReturn = 0;
+unsigned char bSomethingDone;
 
 static __inline void fn_vSetScheduleFromActionTable(struct tdstIntelligence_* p_stIntelligence)
 {
@@ -352,9 +404,8 @@ struct tdstNodeInterpret_* fn_p_stEvalGraph(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stEvalNULL(void* p_stContext, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_stEvalNULL(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    (void)p_stContext;
     p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
     return p_stTree;
 }
@@ -741,9 +792,8 @@ void __cdecl fn_vComputeScheduleInterrupt(struct tdstIntelligence_ *p_stIntellig
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stEvalCineRef(void* p_stContext, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_stEvalCineRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    (void)p_stContext;
     p_stTree = (struct tdstNodeInterpret_*)((char*)p_stTree + 8);
     return p_stTree;
 }

@@ -19,10 +19,7 @@
 #include "SPO.h"
 #include "PLD.h"
 
-extern long DAT_005d2b4c;
-extern volatile long DAT_005be748;
 extern char DAT_005d2b50[];
-extern unsigned long DAT_007d7a98;
 
 CRITICAL_SECTION DAT_007d7a80;
 HANDLE DAT_007d7a9c;
@@ -31,6 +28,24 @@ HANDLE FUN_00401280(void);
 void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 
 void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
+
+int g_lTransitionBloc = 2;
+volatile long DAT_005be748 = 1;
+unsigned char g_bDoTransition = 0;
+unsigned char g_bTransitionIsRunning = 0;
+unsigned char g_bLoadInProgress = 0;
+unsigned char g_bEngineCallOneTrameWhileLoading = 0;
+unsigned char g_bTransitionInProgress = 0;
+unsigned char g_bLoadNewLevel = 0;
+unsigned char g_bLoadingIsFinished = 0;
+unsigned char g_bLevelHasTransitionMemory = 0;
+long DAT_005d2b4c = 0;
+unsigned long DAT_007d7a98;
+struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
+unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;
+unsigned char ucCurrentNormalMemoryBlockBeforePlayingOneTrame;
+unsigned char g_bLevelHadTransitionMemory;
+int g_xTransitionSector;
 
 __inline void TRA_vChangeFather(struct HIE_tdstSuperObject_* hFather, struct HIE_tdstSuperObject_* hChild)
 {

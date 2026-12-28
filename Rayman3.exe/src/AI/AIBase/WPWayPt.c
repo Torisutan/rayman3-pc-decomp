@@ -4,6 +4,9 @@
 #include "GAM.h"
 #include "IPT.h"
 
+float g_DistanceWaypointMin = 0.0f;
+float g_DistanceWaypointMax = 0.0f;
+
 float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
 {
     return _hWayPoint->m_xRadius;

@@ -49,6 +49,9 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload);
 void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int bReload, unsigned char *p_ucState);
 void FUN_00472210(unsigned char ucChannel);
 
+unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
+
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
     if (!_stricmp(szValue, "Vram"))

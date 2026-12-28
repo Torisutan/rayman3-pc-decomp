@@ -3,6 +3,10 @@
 #include "RM3.h"
 #include "SPO.h"
 
+struct MAT_tdstTransformation_ g_aDEF_stMatrixStack[1];
+int g_lNbMatrixInStack;
+struct MAT_tdstTransformation_* g_p_stCurrentMatrix;
+
 void GLI_xInitMatrixStack ( void )
 {
     short i;

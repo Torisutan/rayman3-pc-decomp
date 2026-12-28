@@ -15,10 +15,24 @@ unsigned char IPO_g_ucCurrentRadiosityIndex = 0;
 unsigned char IPO_g_ucNextRadiosityIndex = 0;
 unsigned char IPO_g_ucRadiosityIndexToReach = 0;
 unsigned char IPO_g_ucRadiosityIndexToAdd = 0;
+float IPO_g_fAddWantedRatio = 0.0f;
+struct ISI_tdstColor_ IPO_g_tdstBlack = { 0 };
 unsigned char IPO_g_ucNumberOfRLITables = 0;
+char IPO_g_cChangeMode = 0;
+unsigned int IPO_g_ulCurrentTransitionID = 0;
+char IPO_g_cTransitionInProgress = 0;
+unsigned int IPO_g_ulChangeDuration = 0;
+unsigned int IPO_g_ulCurrentTime = 0;
+float IPO_g_fCurrentIncrementRatio = 0.0f;
+float IPO_g_fCurrentGlobalRatio = 0.0f;
+float IPO_g_fPreviousGlobalRatio = 0.0f;
+float IPO_g_fIncrementByMilliSecond = 0.0f;
 
 static unsigned char IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
+
+char IPO_g_cBlockingTransitions = 1;
+char* IPO_g_a_szAdditionnalRLITables[10];
 
 struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
 {

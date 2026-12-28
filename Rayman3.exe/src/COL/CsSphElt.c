@@ -14,6 +14,7 @@
 #define COL_M_bIsSetBitOfLong( lValue, lBitNumber )		( (lValue) & ( 1 << (lBitNumber) ) )
 
 static float COL_g_xEdgeCoeffForNewComputations;
+struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
 
 #define COL_M_vUseEnlargeSphere(_p_stGV)                         \
     if (!(_p_stGV)->bUseEnlargeSphere)                           \

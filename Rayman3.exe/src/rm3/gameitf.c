@@ -18,8 +18,6 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
 
-extern HWND DAT_005cf964;
-extern int DAT_0077d0a4;
 void Erm_fn_vSetWndHdl4Request(HWND hWin);
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
 
@@ -32,8 +30,9 @@ char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szPauseTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char DAT_0077d5e0[256];
-unsigned char GAM_PC_g_bClipCursor;
-HBITMAP DAT_005cf968;
+unsigned char GAM_PC_g_bClipCursor = 0;
+HWND DAT_005cf964 = NULL;
+HBITMAP DAT_005cf968 = NULL;
 int DAT_0077d0ac;
 extern int DAT_0077d0a8;
 extern int DAT_0077d0b0;
@@ -57,6 +56,13 @@ HWND GAM_fn_hGetWindowHandle(void);
 BOOL fn_bCreateMainDisplayScreen(void);
 HBITMAP FUN_00402450(HWND hWnd);
 void FUN_00402470(HWND hWnd);
+
+int DAT_0077d0a4;
+unsigned int g_ulWidth;
+unsigned int g_ulHeigh;
+short g_h_AllCm_MainDisplayDevice;
+short g_h_AllCm_MainDisplayViewPort;
+struct GLI_tdstSpecificAttributesFor3D_ g_st_AllCm_Attributes3D;
 
 void fn_v_EngMain_EmptyFunction__Fv(void)
 {

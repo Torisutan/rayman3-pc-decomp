@@ -24,7 +24,7 @@ struct GEO_tdstGeometricObject_;
 
 extern ACP_tdxHandleOfObject *DAT_005f5e74;
 extern long DAT_005f5e78;
-extern long *DAT_005f5e7c;
+extern void **DAT_005f5e7c;
 extern unsigned char *DAT_005f5e8c;
 extern char *DAT_007eeee0;
 extern long DAT_007eeeec;
@@ -39,9 +39,9 @@ extern unsigned char DAT_007d7c58;
 
 long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3);
-long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
+long FUN_004891c0(ACP_tdxHandleOfObject hObject, void *hRLI);
 void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask);
-void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
+void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithShadow);
 void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
 

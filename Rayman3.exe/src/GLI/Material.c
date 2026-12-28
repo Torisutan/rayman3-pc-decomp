@@ -5,10 +5,6 @@
 #include "ago.h"
 #include "MTH.h"
 
-extern float DAT_007e5ad8;
-
-extern float DAT_007eaf54;
-
 char GLI_g_a50_szTextureName[50][255];
 unsigned long GLI_g_ulNbTextureNames;
 
@@ -16,6 +12,11 @@ unsigned long gs_lActualRefreshNumberForScolledTextures;
 
 void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
+
+float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
+int g_AlphabetCharacterPointer = NULL;
+float DAT_007e5ad8;
+float DAT_007eaf54;
 
 void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial)
 {
@@ -181,6 +182,11 @@ void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial 
 		if ((fUSpeed != MTH_C_ZERO) || (fVSpeed != MTH_C_ZERO))
 			hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
 	}
+}
+
+ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial hMaterial, long lNumberOfTexture, MTH_tdxReal *p_fUSpeed, MTH_tdxReal *p_fVSpeed)
+{
+	return 1;
 }
 
 void __cdecl GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMaterial, long lNumberOfTexture, long * p_bSwitch, MTH_tdxReal * p_fUSpeed, MTH_tdxReal * p_fVSpeed)

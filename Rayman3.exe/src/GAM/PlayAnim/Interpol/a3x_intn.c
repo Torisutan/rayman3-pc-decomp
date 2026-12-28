@@ -20,6 +20,9 @@ __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix
 
 typedef signed short	tdxSShortQuater4[4];
 
+float a4_xQuater1[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+struct MTH3D_tdstVector_ g_stTempoVector;
+
 __inline unsigned int fn_ulFrameFromFloat(float xFrame)
 {
     return (unsigned int)xFrame;
@@ -1068,5 +1071,36 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
             fn_v_MergePositions(p_stCurrentChannel, &hArrayOfChannels[p_stCurrentChannel->uwChannelNumber], bHierarchized);
         }
         p_stCurrentChannel++;
+    }
+}
+void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d)
+{
+    struct tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
+    struct tdstA3dGENERAL_* p_stPreviousA3dGeneral;
+    struct tdstChannel_* p_stPreviousChannel;
+    unsigned short uwNumOfA3dGENERAL;
+    unsigned short uwPreviousT_NTTO;
+    unsigned short uwCnt1;
+    unsigned char bHierarchized;
+    struct tdstAChannel_* hArrayOfChannels;
+
+    hArrayOfChannels = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels;
+
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(uwNumOfA3dGENERAL);
+    p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwPrevious, p_stA3dGENERAL->uwPreviousFrame);
+    fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwNext, p_stA3dGENERAL->uwNextFrame);
+    p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    uwPreviousT_NTTO = gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwPreviousFrame].uwNumOfSavedFrame;
+
+    for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        if (p_stPreviousChannel->uwChannelNumber != SEB_Invalid && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bControlledChannel && !hArrayOfChannels[p_stPreviousChannel->uwChannelNumber].bLipsChannel)
+        {
+            bHierarchized = (gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject != SEB_Invalid) ? (unsigned char)(gp_stNTTO[gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO]].uwTypeOfObject & SEB_xTypeHierarchized) : 0;
+
+            fn_v_MergePositions(p_stPreviousChannel, &hArrayOfChannels[p_stPreviousChannel->uwChannelNumber], bHierarchized);
+        }
+        p_stPreviousChannel++;
     }
 }

@@ -18,6 +18,10 @@
 MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
+unsigned int g_ulSpoMask = 0;
+struct GEO_tdstGeometricObject_* GeoHandle;
+float VoidReal;
+
 struct MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
 {
     struct MAT_tdstTransformation_* hReturn;

@@ -19,6 +19,16 @@ int FUN_004012e0(void);
 
 void GLI_vRemoveScissors(void);
 
+unsigned int GAM_g_dwClipping_Top = 0;
+unsigned int GAM_g_dwClipping_Left = 0;
+unsigned int GAM_g_dwClipping_Right = 0;
+unsigned int GAM_g_dwClipping_Bottom = 0;
+unsigned int GAM_g_dwOldRight;
+unsigned int GAM_g_dwOldBottom;
+unsigned int GAM_g_dwOldLeft;
+unsigned int GAM_g_dwOldTop;
+struct tdstDisplayVignetteDuringPlaying_ g_stDisplayVignetteDuringPlaying;
+
 void fn_vDisplayFix(unsigned char _ucVPIndex)
 {
     int bWriteEnabled;

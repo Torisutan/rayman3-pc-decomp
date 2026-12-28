@@ -54,6 +54,20 @@ struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void)
     return(h_MSWay);
 }
 
+void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject)
+{
+  struct tdstMSWay_* hMSWay;
+
+  if (p_stObject==NULL)
+    M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+  hMSWay = MSWAY_M_hGetMSWayFromEngineObject(p_stObject);
+  if (hMSWay==MSWAY_M_hInvalidMsWayHandle)
+    M_GameFatalError(E_uwGameMiniStructNull);
+
+  MSWay_fn_vDesinitPath(hMSWay);
+}
+
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
   struct tdstMSWay_* hMSWay;

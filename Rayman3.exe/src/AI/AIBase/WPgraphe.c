@@ -16,6 +16,8 @@ void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
 int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue);
 
+struct tdstEngineStructure_ g_stEngineStructure;
+
 struct WP_tdstGraph_* WPG_fn_hCreateGraph(char *_szName, char *_szOwner)
 {
     struct WP_tdstGraph_* hGraph;

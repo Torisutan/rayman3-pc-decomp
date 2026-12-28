@@ -25,6 +25,8 @@ void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
 void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight);
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
 
+unsigned char g_bShowLight = 0;
+
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;

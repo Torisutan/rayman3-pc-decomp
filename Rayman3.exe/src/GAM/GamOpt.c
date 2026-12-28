@@ -1,6 +1,8 @@
 #include "GAM.h"
 #include "SND.h"
 
+struct tdstGameOptions_ g_stGameOptions;
+
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
 
 void fn_vValidateAllOption(void)

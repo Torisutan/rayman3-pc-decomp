@@ -251,6 +251,52 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ 
 void FUN_004a7f00(void);
 void FUN_004a7f50(struct GLD_tdstViewportAttributes_ *_p_stViewport);
 
+float g_a3f_WindDirection[3] = { -0.5f, 0.5f, 0.0f };
+int g_AGO_MustReinitStaticVars = 1;
+int AGO_g_iIndexOfClippedSprite = -1;
+char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
+int g_pHeatSFXMaterial = NULL;
+unsigned int g_ulNumberOfAgos = 0;
+int AGO_g_OddFrame = 0;
+char AGO_bPrevAGOWasExtraParam = 0;
+int g_AGO_PloufMaterial = NULL;
+int AGO_gExtraMaterial = NULL;
+int AGO_g_BigRainMaterial = 0;
+int AGO_g_WaterLightMaterial = 0;
+unsigned char g_bUsingMapMondeAGOs = 0;
+int AGO_g_b_DisplayingAGOs = 0;
+int AGO_g_pCurrentMaterial = NULL;
+char g_bForceWhiteFog = 0;
+char g_DoSmallPlouf = 0;
+float g_ffFrameTime = MTH_C_ZERO;
+float g_ffLastFrameTime = MTH_C_ZERO;
+float g_fTimeDifference = MTH_C_ZERO;
+int g_NumberOfZeldaAgos = 0;
+float g_fNextPlouf = MTH_C_ZERO;
+char AGO_g_MainCharacterPreviousPositionIsValid = 0;
+int AGO_g_VisualMaterialForAuras = NULL;
+int HasAGO2BeenInit = 0;
+unsigned int g_NbAGO_Triangles = 0;
+unsigned int g_AGO_NbEngineFramesSinceStart = 0;
+unsigned int AGO_g_NbFootSteps = 0;
+int LUM_g_pMaterial;
+struct MTH3D_tdstVector_ AGO_g_stMainCharacterFinalPosition;
+float AGO_gExtraParameter2[3];
+float AGO_gExtraParameter1[3];
+unsigned int LUM_g_NumberOfActiveLums;
+float LUM_g_fSquaredDistance;
+char LUM_g_LumActivity[150];
+float LUM_g_LumPositions[150][4];
+int AGO_g_SuperObjectForAuras;
+float g_AGO_AnimTimeScale;
+unsigned int AGO_g_PreviousCurrentFrame;
+float g_AGO_AnimTimeLag;
+struct MTH3D_tdstVector_ AGO_g_stMainCharacterPreviousPosition;
+unsigned int LUM_g_NumberOfLums;
+struct MTH3D_tdstVector_ AGO_g_stMainCharacterCurrentPosition;
+unsigned int AGO_g_CurrentFrame;
+float AGO_gExtraFloatParameter;
+
 static __inline float AGO_MTH_xSqrt(float xValue)
 {
     float xResult;

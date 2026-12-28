@@ -18,13 +18,17 @@ struct tdstLastErrorInfo_ {
 
 struct tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];
 int DAT_005d2640;
+unsigned char g_ucErmModuleId = C_ucModuleNotInitialized;
 static int DAT_005bd454 = 204;
 static int DAT_005bd458 = TRUE;
+extern HWND DAT_005cf964;
 char DAT_007825c0[64];
 char DAT_00782600[64];
-extern HWND DAT_005cf964;
 
 int FUN_00441d70(char *String, float x, float y, float z, unsigned int ulTextColor);
+
+unsigned char g_ucErmNbOfModule = 0;
+void (*p_fn_ExitAppliCallBack)(void) = NULL;
 
 void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
 {

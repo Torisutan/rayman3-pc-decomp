@@ -8,6 +8,8 @@ struct tdstFogParams_* GLI_gp_stLastFog = GLI_ga_stFogTable + GLI_C_lMaxFog;
 
 extern char g_bForceWhiteFog;
 
+char GLI_cGlobalFogIsOn = 0;
+
 void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,
                   MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, struct GEO_tdstColor_ *p_stFogColor)
 {

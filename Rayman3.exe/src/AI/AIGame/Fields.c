@@ -27,7 +27,7 @@ struct SYSTEMTIME_ {
     unsigned short wMilliseconds;
 };
 
-unsigned char fn_ucSetFieldDefaultFunction(void)
+unsigned char fn_ucSetFieldDefaultFunction(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 0;
 }
@@ -276,12 +276,12 @@ unsigned char fn_ucSetFieldPadSector(void* p_stContext, struct tdstGetSetParam_*
     return 1;
 }
 
-unsigned char fn_ucSetFieldSystemDate(void)
+unsigned char fn_ucSetFieldSystemDate(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 1;
 }
 
-unsigned char fn_ucSetFieldSystemTime(void)
+unsigned char fn_ucSetFieldSystemTime(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 1;
 }

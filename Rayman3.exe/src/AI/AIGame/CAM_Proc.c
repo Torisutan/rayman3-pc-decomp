@@ -19,6 +19,9 @@
 #include "PLD.h"
 #include "POS.h"
 
+struct CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
+struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
+
 #define CAM_PROC_FP_HELPERS
 
 #define CAM_M_vCopyWords(_d, _s) \

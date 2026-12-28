@@ -29,10 +29,12 @@ struct tdstCineinfo_;
 
 extern char cCanTestStatic;
 extern struct tdstInternalStructurCineinfo_ gst_Ideal;
-extern struct {
+typedef struct tdst_PosPound_ {
     struct MTH3D_tdstVector_ stDir;
     float xPound;
-} gast_VectorArrayCpt[256];
+} tdst_PosPound;
+
+extern tdst_PosPound gast_VectorArrayCpt[256];
 extern unsigned short guw_NbVectorArrayCpt;
 
 char CAM_fn_cCameraCantGoFailure(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos);

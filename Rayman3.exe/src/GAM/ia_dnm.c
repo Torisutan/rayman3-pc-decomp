@@ -49,6 +49,8 @@ if (h_Dynam != NULL) \
 } \
 }
 
+char gcGlobAleat = 0;
+
 INLINE
 tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
     { return(h_StdGame->otObjectFamilyType); }

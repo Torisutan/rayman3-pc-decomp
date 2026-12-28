@@ -19,14 +19,6 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_DrawList.h"
 
-extern unsigned long     DAT_007e7d04;
-extern long              DAT_007e7d08;
-extern long              DAT_007e7d0c;
-extern unsigned long     DAT_007e7d18[2];
-extern unsigned long     DAT_007e7d20;
-extern long              DAT_007e7d24;
-extern long              DAT_007e7d28;
-extern long              DAT_007e7d2c;
 void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
 short ISI_fn_xGetNbVertexRLI(void* _hISI);
@@ -35,17 +27,39 @@ void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p
 void FUN_0048abf0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor);
 void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 
-void FUN_00488260(ACP_tdxHandleOfObject hObject, long lFirstPoint, short xElement, long lNbPoints, long bShared);
+long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bShared);
 long FUN_004863a0(struct GLI_tdstMaterial_* p_stMaterial);
 void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00497980(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-void FUN_00499630(ACP_tdxHandleOfObject hObject, struct GEO_tdstElementIndexedTriangles_* p_stElement, long lFirstPoint);
+void FUN_00499630(ACP_tdxHandleOfObject hObject, struct GEO_tdstElementIndexedTriangles_* p_stElement, void *hRLI);
 long FUN_004997b0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 
 long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
+
+char GLI_g_cCurrentVertexBuffers = 0;
+unsigned long GLI_g_ulVertexShader = 0;
+ACP_tdxHandleOfObject *DAT_005f5e74 = NULL;
+long DAT_005f5e78 = 0;
+void **DAT_005f5e7c = NULL;
+unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
+unsigned char *DAT_005f5e8c = NULL;
+unsigned char DAT_007d7c58;
+unsigned long DAT_007e5adc;
+unsigned long DAT_007e7d04;
+long DAT_007e7d08;
+long DAT_007e7d0c;
+long GLI_g_lNbVertexBuffers;
+unsigned long DAT_007e7d18[2];
+unsigned long DAT_007e7d20;
+long DAT_007e7d24;
+long DAT_007e7d28;
+long DAT_007e7d2c;
+IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[5][2];
+void *DAT_007e7d70[2];
+IDirect3DVertexBuffer8 *DAT_007e7d78[2];
 
 long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, void *p_vUnknown2, void *p_vUnknown3)
 {
@@ -775,7 +789,7 @@ long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement)
     return 1;
 }
 
-long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint)
+long FUN_004891c0(ACP_tdxHandleOfObject hObject, void *hRLI)
 {
     short                            xElement;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
@@ -785,13 +799,13 @@ long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint)
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00488260(hObject, lFirstPoint, xElement, hObject->xNbPoints, 1);
+            FUN_00488260(hObject, hRLI, xElement, hObject->xNbPoints, 1);
             p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
             if (p_stElement != NULL)
             {
                 if (FUN_004997b0(p_stElement))
                 {
-                    FUN_00499630(hObject, p_stElement, lFirstPoint);
+                    FUN_00499630(hObject, p_stElement, hRLI);
                     p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= 0x1000;
                 }
                 if (FUN_00497ac0(p_stElement))
@@ -991,7 +1005,7 @@ void FUN_00489aa0(ACP_tdxHandleOfObject hObject)
     }
 }
 
-void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
+void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
 {
     FUN_00489850(hObject, bUnknown);
 }

@@ -21,9 +21,11 @@ char *FUN_004fb290(char *p_szString, char *p_szSearched);
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 
 CDAPFN_DECLARE_GLOBAL(VIG_fn_vAddBarToVignette);
+void __cdecl VIG_fn_vAddBarToVignette(void);
+CDAPFN_DEFINE_RECORDS(VIG_fn_vAddBarToVignette);
 CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
-
-extern unsigned char DAT_005c4b0c;
+void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
+CDAPFN_DEFINE_RECORDS(VIG_fn_vLoadBMPVignette);
 
 extern char g_szCDRomPath[];
 
@@ -75,6 +77,8 @@ static char VIG_gs_szVignettesPath[MAX_PATH];
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
+
+unsigned char DAT_005c4b0c = 0xFF;
 
 void CDAPFN0506_X_VIG_fn_vLoadBMPVignette(void)
 {

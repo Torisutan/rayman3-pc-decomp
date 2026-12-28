@@ -14,6 +14,10 @@ struct sceGsStoreImage {
     unsigned char data[0x60];
 };
 
+unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
+unsigned int HMU_g_ulLastSndDirectAlloc;
+void* HMU_g_p_vSndDirectSoundAlloc[1000];
+
 void* FUN_0049aeb0(void* p_vPointer, unsigned int u32Size, unsigned char bTempMalloc)
 {
     void* p_vReturn = NULL;

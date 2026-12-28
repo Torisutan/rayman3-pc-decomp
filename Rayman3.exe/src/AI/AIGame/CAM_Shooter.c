@@ -189,6 +189,20 @@ void FUN_004efd80(struct CAM_Shooter_* pcs);
 void FUN_004eff40(struct CAM_Shooter_* pcs);
 void FUN_004f0070(struct CAM_Shooter_* pcs);
 
+float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
+float xCameraDelayAlign = 2000.0f;
+int bGCubeVersion = 0;
+struct tdstCineinfo_* hCineInfo;
+int lInputAxisV;
+int lInputAxisZ;
+int lInputAxisY;
+int lInputAxisX;
+int bMovedCameraY;
+int bMovedCameraX;
+int bMovedY;
+int bMovedX;
+struct GMT_tdstCollideMaterial_* g_hColMatHit;
+
 __inline float CSH_MTH_xSign(float _xValue)
 {
     union CSH_tduFloatBits uValue;

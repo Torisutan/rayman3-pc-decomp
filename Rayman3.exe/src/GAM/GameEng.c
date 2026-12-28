@@ -35,6 +35,8 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 
+struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
+
 __inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;

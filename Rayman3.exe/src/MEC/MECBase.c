@@ -28,6 +28,15 @@ void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct M
 void POS_fn_vRotatePositionAroundAxis(struct MAT_tdstTransformation_* _hPos, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
 void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
 void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
+
+float MEC_g_xClimbSpeedLimit = MTH_M_xConstFloatToReal(0.7f);
+float MEC_g_xBaseCoeff = 1.0f;
+float MEC_g_xWalkCoeff = 1.0f;
+int g_iNewImpulseTribe = 0;
+int g_iNewMecaTribe = 0;
+int g_lCallCounter = 0;
+unsigned char g_bHighSpeed = FALSE;
+struct DNM_stMecReport g_stReport;
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)

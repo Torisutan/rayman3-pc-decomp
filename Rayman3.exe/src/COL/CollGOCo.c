@@ -35,7 +35,17 @@ struct COL_tdstCollisionCase_ {
           MTH_M_bEqualWithEpsilon( MTH3D_M_xGetYofVector( VectA ), MTH3D_M_xGetYofVector( VectB ), Eps ) && \
           MTH_M_bEqualWithEpsilon( MTH3D_M_xGetZofVector( VectA ), MTH3D_M_xGetZofVector( VectB ), Eps ) )
 
-struct COL_tdstCollisionCase_ COL_g_stCollisionCase[75];
+struct COL_tdstCollisionCase_ COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions];
+
+struct COL_tdstCollisionCase_* COL_g_stCollisionCaseReal = COL_g_stCollisionCase;
+int COL_g_lNbElementsInTable = COL_C_xMaxNumberOfCollisions;
+int g_NbCollidedEdges = 0;
+struct COL_tdstGVForCollision_* g_pstGV = NULL;
+struct {
+    struct MTH3D_tdstVector_ A;
+    struct MTH3D_tdstVector_ B;
+    int Ind;
+} g_aCollidedEdges[50];
 
 void COL_fn_vResetNbCollidedEdges(void)
 {

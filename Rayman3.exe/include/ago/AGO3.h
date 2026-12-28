@@ -172,7 +172,7 @@ struct AGO3_ScoreDisplay : AGO3_Part {
     float m_fCurrentFadeTime;
     unsigned int m_dwScoreID;
     static const float m_a_fUV[12][2];
-    static const float m_a_fSize[4];
+    static const float m_a_fSize[2];
     static int m_a_dwScore[12];
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);

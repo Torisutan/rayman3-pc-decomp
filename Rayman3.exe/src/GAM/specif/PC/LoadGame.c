@@ -6,28 +6,53 @@
 #include "INO.h"
 #include "GLI/Specif/PC_Device.h"
 
-extern char *DAT_005bdc40[];
-extern char *DAT_005bdc4c[];
-extern char *DAT_005bdc70[];
-extern long DAT_007d9cc4;
-
 extern long DAT_005d29bc;
 extern long DAT_005d29c0;
-extern unsigned char DAT_007d9df0;
 void FUN_00401100();
 void GLI_PC_fn_vParseTexturesMemIni(char *p_szTexturesMem);
-
-extern char *DAT_005bdb38[];
-extern char *DAT_005bdb70[];
-extern char *DAT_005bdbd0[];
-extern unsigned char DAT_005bdc9c;
-extern long DAT_005bdca0;
-extern long DAT_005bdca4;
-extern char DAT_007d9e70[];
 
 #pragma optimize("", on)
 
 char *FUN_004464b0(void);
+
+char *DAT_005bdb38[] =
+{
+    "MenuMap", "toudi_00", "snipe_00", "raz_map", "crush", "sentinel", "ballmap", "commando",
+    "ship_map", "BonusTXT", "menumap", "ten_map", NULL
+};
+char *DAT_005bdb70[] =
+{
+    "intro_10", "intro_15", "intro_17", "intro_20", "menu_00", "sk8_00", "wood_11", "wood_10",
+    "wood_19", "wood_50", "menu_10", "sk8_10", "swamp_60", "swamp_82", "swamp_81", "swamp_83",
+    "swamp_50", "swamp_51", "moor_00", "moor_30", "moor_60", "moor_19", "menu_20", NULL
+};
+char *DAT_005bdbd0[] =
+{
+    "sk8_20", "knaar_10", "knaar_20", "knaar_30", "knaar_45", "knaar_60", "knaar_69", "knaar_70",
+    "menu_30", "flash_20", "flash_30", "flash_10", "sea_10", "mount_50", "mount_4x", "fact_40",
+    "fact_50", "fact_55", "fact_34", "fact_22", "tower_10", "tower_20", "tower_30", "tower_40",
+    "lept_15", "staff", "endgame", NULL
+};
+char *DAT_005bdc40[] =
+{
+    "ubi.bik", "trailer.bik", NULL
+};
+char *DAT_005bdc4c[] =
+{
+    "intro.bik", "menu10.bik", "swamp51.bik", "balloon.bik", "bulb.bik", "harry.bik", "james.bik",
+    "toilet.bik", NULL
+};
+char *DAT_005bdc70[] =
+{
+    "fact22.bik", "kna60.bik", "menu20.bik", "menu30.bik", "mount4x.bik", "outro.bik",
+    "brkplier.bik", "crzplier.bik", "hammer.bik", "satyr.bik", NULL
+};
+unsigned char DAT_005bdc9c = 32;
+long DAT_005bdca0 = -1;
+long DAT_005bdca4 = -2;
+long DAT_007d9cc4;
+unsigned char DAT_007d9df0;
+char DAT_007d9e70[4];
 
 void GAM_fn_vTreatExeParameters(void)
 {

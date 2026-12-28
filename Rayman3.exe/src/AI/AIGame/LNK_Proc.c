@@ -138,6 +138,15 @@ struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fis
 int FUN_004e9bc0(struct LinkActorType_* p_link);
 void fn_DisplayLink(struct LinkActorType_* p_link, int displayMode);
 
+int bSendStatus;
+int bSendData;
+float agoXParam;
+volatile int agoType;
+unsigned short ui_BCPindexWrite;
+unsigned short ui_BCPindexRead;
+struct GLI_tdstMaterial_* hVisualMaterial[3];
+struct MTH3D_tdstVector_ vNullVector;
+
 __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
 {
     struct MTH3D_tdstVector_ stDiff;

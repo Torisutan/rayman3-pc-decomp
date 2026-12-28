@@ -13,9 +13,38 @@ struct tdstFieldEntry_ {
     unsigned char (*p_fn_cSetFieldFunction)(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*);
 };
 
-struct tdstFieldEntry_ a_stFieldTable[20];
+struct tdstFieldEntry_ a_stFieldTable[eNbField] =
+{
+    { eFieldType_Vector, fn_ucGetFieldPosition, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Vector, fn_ucGetFieldOrientation, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Vector, fn_ucGetFieldSpeed, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Float, fn_ucGetFieldNormSpeed, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisX, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisY, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Vector, fn_ucGetFieldAbsoluteAxisZ, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Comport, fn_ucGetFieldPrevComportIntell, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Comport, fn_ucGetFieldPrevComportReflex, fn_ucSetFieldDefaultFunction },
+    { eFieldType_Float, fn_ucGetFieldShadowScaleX, fn_ucSetFieldShadowScaleX },
+    { eFieldType_Float, fn_ucGetFieldShadowScaleY, fn_ucSetFieldShadowScaleY },
+    { eFieldType_Vector, fn_ucGetFieldPadGlobalVector, fn_ucSetFieldPadGlobalVector },
+    { eFieldType_Integer, fn_ucGetFieldPadHorizontalAxis, fn_ucSetFieldPadHorizontalAxis },
+    { eFieldType_Integer, fn_ucGetFieldPadVerticalAxis, fn_ucSetFieldPadVerticalAxis },
+    { eFieldType_Float, fn_ucGetFieldPadAnalogForce, fn_ucSetFieldPadAnalogForce },
+    { eFieldType_Float, fn_ucGetFieldPadTrueAnalogForce, fn_ucSetFieldPadTrueAnalogForce },
+    { eFieldType_Float, fn_ucGetFieldPadRotationAngle, fn_ucSetFieldPadRotationAngle },
+    { eFieldType_Integer, fn_ucGetFieldPadSector, fn_ucSetFieldPadSector },
+    { eFieldType_Integer, fn_ucGetFieldSystemDate, fn_ucSetFieldSystemDate },
+    { eFieldType_Integer, fn_ucGetFieldSystemTime, fn_ucSetFieldSystemTime },
+};
 
-struct tdstFieldTypeEntry_ a_stFieldTypeTable[5];
+struct tdstFieldTypeEntry_ a_stFieldTypeTable[eNbFieldType] =
+{
+    { E_vt_Integer, fn_vGetFieldTypeInteger, fn_vSetFieldTypeInteger },
+    { E_vt_Float, fn_vGetFieldTypeFloat, fn_vSetFieldTypeFloat },
+    { E_vt_Vector, fn_vGetFieldTypeVector, fn_vSetFieldTypeVector },
+    { E_vt_Comport, fn_vGetFieldTypeComport, fn_vSetFieldTypeComport },
+    { E_vt_0To255, fn_vGetFieldType0To255, fn_vSetFieldType0To255 },
+};
 
 void (*fn_p_fn_pGetFieldTypeGetFunctionPtr(enum tdeFieldTypeId_ eFieldTypeId))(struct tdstGetSetParam_*)
 {

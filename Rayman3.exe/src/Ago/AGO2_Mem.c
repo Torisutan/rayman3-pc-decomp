@@ -6,17 +6,15 @@
 #include "IPT.h"
 #include "ago.h"
 
-static unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
+unsigned int g_AGO2_MEM_CurrentHandle = 1;
+unsigned int g_AGO2_MEM_NumberOfFreeZones = 1;
 
-static unsigned int g_AGO2_MEM_CurrentHandle;
-
-static unsigned int g_AGO2_MEM_NumberOfFreeZones;
-
-static struct AGO2_MEM_HandleDescriptors_ g_AGO2_MEM_HandleDescriptors[5000];
+unsigned int g_AGO2_MEM_NbOfAllocatedBlocs = 0;
 
 static char g_AGO2_Main_Memory[1048576];
+struct AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000] = { 0 };
 
-static struct AGO2_MEM_FreeZone_ g_AGO2_MEM_FreeZones[1000];
+struct AGO2_MEM_HandleDescriptors_ g_AGO2_MEM_HandleDescriptors[5000] = { 0 };
 
 void AGO_GetMainCharacterPosition(struct MTH3D_tdstVector_* pPos)
 {

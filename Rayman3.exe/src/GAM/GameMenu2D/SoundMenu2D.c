@@ -3,6 +3,13 @@
 #include "SND.h"
 #include "PLD.h"
 
+unsigned int g_aSoundEventID[11] =
+{
+    6553615, 6553614, 6553616, 6553613, 6553617, 5570560, 5570560, 5570560, 0xFFFFFFFF, 0xFFFFFFFF, 6553610
+};
+unsigned int g_uiInitialised = 0;
+struct _SND_tdstBlockEvent* g_aSoundEvent[11] = { 0 };
+
 void fn_vInitSoundInGameMenu2D(unsigned int uiPause)
 {
     int i;

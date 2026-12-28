@@ -9,8 +9,6 @@
 #include "FIL.h"
 #include "FIL/Specif/PC_File.h"
 
-extern char DAT_005d2b50[];
-
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long DAT_005d2c60;
 unsigned char DAT_005d2c64;
@@ -24,6 +22,16 @@ void FUN_00466c50(int lControl, short wKey);
 void FUN_00466cd0(int lControl, short wButton);
 
 void FUN_0044b240(void);
+
+char DAT_005d2b50[256] = "";
+struct tdstUnknownEnvValue_ g_aEnvValue[10];
+unsigned char SAV2_ExitCode = 0;
+struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk = NULL;
+unsigned int g_UserWarnedAboutAutoSave = 0;
+struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
+unsigned char SAV2_g_ulSizeByType[7];
+char SAV2_g_LevelNameAfterReinitToSave[20];
+struct SAV2_tdstList_ SAV2_g_stList;
 
 void SAV2_fn_vFirstInit(void)
 {

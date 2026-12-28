@@ -30,6 +30,9 @@ unsigned short guw_NbVectorArrayCpt = 0;
 	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
 }
 
+struct tdstInternalStructurCineinfo_ gst_Ideal;
+tdst_PosPound gast_VectorArrayCpt[256];
+
 #define C_mode_MUSTGO					2
 #define CONSTANT_NODISTVIS		(CAM_g_stCameraConstants.wFlags & 0x0040)
 

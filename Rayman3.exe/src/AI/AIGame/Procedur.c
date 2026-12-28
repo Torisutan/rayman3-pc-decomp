@@ -80,6 +80,35 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stSetHitPointsMax( struct HIE_tdstSuperO
 struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 
+unsigned char g_DoAutoSaveWhenChangeMap = 1;
+char TEXT_gc_ViewportFixed = 1;
+unsigned int g_ulMode = 0xFFFFFFFF;
+unsigned int g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
+int GLI_g_50_or_60_HzMode = 50;
+unsigned char AI_g_ucLastMarioPadUsed = 0;
+unsigned int g_bNoInterpolationForThisSPOMove = 0;
+unsigned int g_lNbListOfCheapCharacterList = 0;
+unsigned char g_bNoSpeedForIntermAnim = 0;
+int iNumLoop = 0;
+int AGO_g_SuperObjectForAGOs = NULL;
+unsigned char g_bInGameMenu = FALSE;
+char SAV2_g_LevelNameToSave[20];
+unsigned char g_a4_ucSectorDisplayPriority[4];
+struct GEO_tdstColor_ GLI_stFogColor;
+float GLI_xFogBlendFar;
+float GLI_xFogBlendNear;
+float GLI_xFogInfinite;
+float GLI_xFogFar;
+float GLI_xFogNear;
+unsigned char GLI_g_bSaveFog;
+struct tdstFogParams_ GLI_g_stSaveFog;
+int GlobalLoopInit[50];
+int GlobalLoopTree[50];
+int GlobalLoopCpt[50];
+float TEXT_gaf_FloatParameters[10];
+int TEXT_gai_IntParameters[10];
+struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
+
 void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
 {
     struct HIE_tdstSuperObject_ *p_stNode;
@@ -298,9 +327,9 @@ struct tdstNodeInterpret_* fn_p_stMiscNoProcedure(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stDeletePersoFromGameProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
+struct tdstNodeInterpret_* fn_p_stDeletePersoFromGameProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    return p_stTree2;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stKillPersoAndClearVariableProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -1392,9 +1421,9 @@ struct tdstNodeInterpret_* fn_p_stKeyboardProcedure(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stNoneProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
+struct tdstNodeInterpret_* fn_p_stNoneProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    return p_stTree2;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stTraceProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -2571,6 +2600,11 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stDummy(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stTakePictureProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
@@ -2617,12 +2651,7 @@ struct tdstNodeInterpret_* fn_p_stInGameMenuProcedure(struct HIE_tdstSuperObject
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stCheatCodeProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
-{
-    return p_stTree2;
-}
-
-struct tdstNodeInterpret_ * FUN_004cb790(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+struct tdstNodeInterpret_ * fn_p_stCheatCodeProcedure(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
     struct tdstGetSetParam_ stParam;
 
@@ -3195,10 +3224,10 @@ struct tdstNodeInterpret_* fn_p_stDisplaySegment(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stEndTransitionProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
+struct tdstNodeInterpret_* fn_p_stEndTransitionProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     fn_vStopTransition();
-    return p_stTree2;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stStartCine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -3527,9 +3556,9 @@ struct tdstNodeInterpret_* fn_p_stPortalActivationProcedure(struct HIE_tdstSuper
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stLogFileProcedure(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
+struct tdstNodeInterpret_* fn_p_stLogFileProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    return p_stTree2;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stFFBProcedures(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -3652,6 +3681,15 @@ struct tdstNodeInterpret_* fn_p_stCreateToby(struct HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stMonitoringStop(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_bBbStopMonitoring((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue);
+    return p_stTree;
+}
+
 struct tdstNodeInterpret_* fn_p_stAddSegmentToToby(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct MTH3D_tdstVector_ stPt1;
@@ -3724,6 +3762,12 @@ struct tdstNodeInterpret_* fn_p_stAddMemoryCardString(struct HIE_tdstSuperObject
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     fn_szGetStringFromTextOrStringParam(&stParam);
     return p_stTree;
+}
+
+struct tdstNodeInterpret_* fn_p_stValidateMemoryCard(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
 struct tdstNodeInterpret_* fn_p_stScreenProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -3886,9 +3930,9 @@ struct tdstNodeInterpret_* fn_p_stGcSetActiveMcSlot(struct HIE_tdstSuperObject_*
     return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
 }
 
-struct tdstNodeInterpret_* fn_p_stGcResetToIpl(struct tdstNodeInterpret_* p_stTree, struct tdstNodeInterpret_* p_stTree2)
+struct tdstNodeInterpret_* fn_p_stGcResetToIpl(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    return p_stTree2;
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_st2DMenuProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

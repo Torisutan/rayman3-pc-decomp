@@ -111,6 +111,8 @@ struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile( struct F
 void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile);
 long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, struct FIL_tdstFileInConcatFile_ *hHandleToFile);
 
+unsigned char g_ucFILModuleId = C_ucModuleNotInitialized;
+
 void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
 {
     FILE *pFile;

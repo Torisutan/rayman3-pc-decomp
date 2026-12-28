@@ -53,13 +53,12 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 CDAPFN_DECLARE_GLOBAL(PLD_fn_vLoadFix);
+void PLD_fn_vLoadFix(void);
+CDAPFN_DEFINE_RECORDS(PLD_fn_vLoadFix);
 void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
 void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stSlots);
-extern unsigned long DAT_0078f694;
-extern unsigned long DAT_007f1be0;
-extern unsigned long *DAT_007efbc0;
 void FUN_00401100(void);
 __declspec(dllimport) int __stdcall MessageBoxA(void *hWnd, char *szText, char *szCaption, unsigned int uiType);
 struct GLI_PC_stProgressUi
@@ -94,11 +93,6 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 
 void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest);
 
-extern struct GLI_tdstTexture_ *DAT_007f0be0[1024];
-extern unsigned long DAT_007efbe0[1024];
-
-extern char DAT_006152F8[];
-extern char DAT_005AF33C[];
 #define PLD_M_vReadBank(_a_lTable, _iStack) \
     if (g_tdstStackInfos[i][_iStack].ulMaxPos > 0) \
     { \
@@ -180,9 +174,77 @@ struct _stSPOLinks {
     struct HIE_tdstSuperObject_* hFatherDyn;
 };
 
-struct stStructDef_ g_stStructArray[228];
+struct stStructDef_ g_stStructArray[228] =
+{
+         1,    1,  128,   12,   44,  164,   16,   24,  436,  400,   12,   12,
+        20,  100,   12,  288,    8,   40,   12,   12,   52,   12,   16,   12,
+        12,   12,    8,   38,   16,    8,   12,   12,   60,   16,   16,   12,
+        20,   24,    4,    2,   92,   76,   76,   12,    8,   56,    4,    4,
+         8,    8,   12,    8,   16,  112,   44,   36,    8,   12,   16,    8,
+         8,    8,  392,  204,   12,   72,   24,   16,    8,   24,    6,    6,
+         4,   36,   32,    2,    2,   16,   80,   16,   12,   36,    4,   36,
+         6,    8,    8,    8,    8,  100,   12,  332,  468,  808,  332,  136,
+       340,  364,   40,   28,   16,  124,   28,   28,   16,    6,  256, 6876,
+        12,  292,   32,    1,    1,   20,   24,  272,   28,   12,   12,   12,
+        12,   32,    8,    8,    8,    4,   16,   16,   16,   24,   12,  104,
+         8,   96,   20,   12,  124,  600,   20,  224,   36,   16,    8,   12,
+        12,   12,   12,   12,   12,   80,    8,   24,   44,   16,   12,    8,
+         8,    8,   28,   24,   24,   16,   12,   64,   24,   12,   16,    8,
+        16,   12,    8,   12,   12,   12,    8,   12,    8,   12,   12,   12,
+        12,   12,   12,   12,   20,   20,   60,    4,   14,   16,   14,   12,
+        28,   12,   20,   36,   20,   12,    8,   12,   20,    8,   40,   12,
+         8,   12,  220,   16,   12,   16,   12,   20,   12,   20,    6,  220,
+         4,    4,    8,   24,    4,   12,   72,   42,   64,   16,   84,   14,
+};
+unsigned int g_ulEngineClass = 2;
+char DAT_005AF33C[] = "I";
 
 struct stCharSettings g_a_SettingsOfPerso[30];
+
+char DAT_006152F8[4] = "";
+unsigned long g_NbPersoWithSettingsInFix = 0;
+int g_iNbPersoOfFixInDynamicHierarchy = 0;
+int COL_g_lMaxNumberOfTaggedFaces;
+unsigned long DAT_0078f694;
+struct FON_tdstGeneral_ FON_g_stGeneral;
+int g_ax_pDeformations[100];
+int g_ax_pMorphData[100];
+int g_ax_pEvents[100];
+int g_ax_pKeyFrames[100];
+int g_ax_pFramesKFIndex[100];
+int g_ax_pFramesNumOfNTTO[100];
+int g_ax_pChannels[100];
+int g_ax_pOnlyFrames[100];
+int g_ax_pNTTO[100];
+int g_ax_pHierarchies[100];
+int g_ax_pQuaternions[100];
+int g_ax_pVectors[100];
+struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
+struct tdstStackInfos_ g_tdstStackInfos[100][13];
+struct CINE_Manager_* g_stNewCineManager;
+struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;
+struct tdstViewportManagement_* g_pstBinaryViewport;
+struct tdst_EntryActions_ g_st_3DOS_EntryActions;
+struct HIE_tdstSuperObject_* gp_stNewActualWorld;
+int gp_stLight;
+struct HIE_tdstSuperObject_* SECT_hFatherSector;
+struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
+struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
+struct HIE_tdstSuperObject_* gp_stNewDynamicWorld;
+struct HIE_tdstSuperObject_* gp_stNewInactiveDynamicWorld;
+struct HIE_tdstSuperObject_* gp_stActualWorld;
+int G_DMM_CurrentAllocMode;
+struct _tdstFixInfo g_stFixInfo;
+struct _stSPOLinks* g_a_LinksOfSuperObjectInFix;
+int g_pcFixTimeStamp;
+char szLastFixLoaded[256];
+int g_pcAnimationsTimeStamp;
+unsigned long *DAT_007efbc0;
+int g_pcLvlTimeStamp;
+unsigned int g_ulFixChecksum;
+unsigned long DAT_007efbe0[1024];
+struct GLI_tdstTexture_ *DAT_007f0be0[1024];
+unsigned long DAT_007f1be0;
 
 #define M_READ(type) (*((type*)pcCMBAddress)++)
 
@@ -539,7 +601,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         PLD_M_vRead(long, DAT_005f5e78);
         PLD_M_vRead(unsigned char *, DAT_005f5e8c);
         PLD_M_vRead(ACP_tdxHandleOfObject *, DAT_005f5e74);
-        PLD_M_vRead(long *, DAT_005f5e7c);
+        PLD_M_vRead(void **, DAT_005f5e7c);
     }
     else
         fn_vSetLevelHasTransitionMemory(FALSE);
@@ -712,7 +774,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     {
         PLD_M_vRead(long, DAT_005f5e78);
         PLD_M_vRead(ACP_tdxHandleOfObject *, DAT_005f5e74);
-        PLD_M_vRead(long *, DAT_005f5e7c);
+        PLD_M_vRead(void **, DAT_005f5e7c);
         PLD_M_vRead(unsigned char *, DAT_005f5e8c);
     }
     PLD_M_vRead(unsigned long, GLI_g_ulNumberOfVisualMaterials);

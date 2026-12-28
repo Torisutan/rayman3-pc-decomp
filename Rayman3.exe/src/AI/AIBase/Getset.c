@@ -14,6 +14,14 @@ void fn_vSetFieldTypeFloat(struct tdstGetSetParam_* p_stGetSetParam)
     }
 }
 
+void fn_vSetFieldTypeVector(struct tdstGetSetParam_* p_stGetSetParam)
+{
+}
+
+void fn_vSetFieldTypeComport(struct tdstGetSetParam_* p_stGetSetParam)
+{
+}
+
 void fn_vSetFieldTypeInteger(struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
@@ -80,6 +88,14 @@ unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, struct HIE_tdstSuper
     p_fn_vSetFieldTypeFunction = fn_p_fn_pGetFieldTypeSetFunctionPtr(eFieldType);
     p_fn_vSetFieldTypeFunction(p_stGetSetParam);
     return p_fn_cSetFieldFunction(hSuperObjPerso, p_stGetSetParam);
+}
+
+void fn_vGetFieldTypeComport(struct tdstGetSetParam_* p_stGetSetParam)
+{
+}
+
+void fn_vGetFieldTypeVector(struct tdstGetSetParam_* p_stGetSetParam)
+{
 }
 
 void fn_vGetFieldTypeFloat(struct tdstGetSetParam_* p_stGetSetParam)

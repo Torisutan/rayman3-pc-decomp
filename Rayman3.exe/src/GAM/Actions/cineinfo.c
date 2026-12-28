@@ -33,6 +33,8 @@ void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,str
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject);
 void FUN_004602e0(struct tdstCineinfo_* _hCineinfo);
 
+unsigned char g_ucIsEdInGhostMode;
+
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
     return(sizeof(struct tdstCineinfo_));

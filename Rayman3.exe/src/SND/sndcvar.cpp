@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+char *usnd::sstring::ms_szEmpty = "";
+
 void usnd::CVar::f_vValueChanged(void)
 {
     for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)

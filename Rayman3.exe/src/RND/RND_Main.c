@@ -5,6 +5,10 @@
 #include "SAI.h"
 #include "VID.h"
 
+unsigned char g_ucRNDModuleId = C_ucModuleNotInitialized;
+unsigned int RND_BaseSeed;
+struct RND_tdstRandom_ RND_g_stRandomStructure;
+
 unsigned int RND_fn_hReserveANewHandleIndex(void)
 {
     if (RND_g_stRandomStructure.hLastUsedIndex > 50)

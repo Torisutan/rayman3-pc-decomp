@@ -21,6 +21,15 @@
 void SHW_fn_vInitShadowCounter(void);
 void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
 
+unsigned char SHW_g_bCurrentlyDrawingShadow = 0;
+struct GLI_tdstMaterial_* g_hShadowPolygonVisualMaterial;
+struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
+struct HIE_tdstSuperObject_* p_hHandleOfShadowedSuperObject[10];
+short g_xIndexOfShadow;
+short g_p_hHandleOfElementForShadow[10];
+struct GLD_tdstDeviceAttributes_ g_stDevAttrib;
+struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
+
 void FUN_0051a900(short hDevice)
 {
     long i;

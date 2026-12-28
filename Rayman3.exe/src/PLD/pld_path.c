@@ -8,6 +8,71 @@
 #include "SVG.h"
 #include "LDR/Specif/u_string.h"
 
+char* (*a_p_fn_szNameFunction[217])(char*) =
+{
+    PLD_szFixName,
+    PLD_szLevelName,
+    PLD_szTransitionName, PLD_szTransitionName,
+    PLD_szVertexBufferName,
+    PLD_szFixKeyFramesName,
+    PLD_szLvlKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName, PLD_szKeyFramesName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName, PLD_szAnimationName,
+    PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName,
+    PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName,
+    PLD_szLanguageName, PLD_szLanguageName
+};
+unsigned char bUseMultiPath = 0;
+char PLD_g_szAreaFileName[256];
+
 char* PLD_szFixName(void)
 {
     return strcpy(PLD_g_szAreaFileName, "fix");

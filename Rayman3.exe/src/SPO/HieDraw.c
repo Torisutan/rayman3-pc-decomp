@@ -68,6 +68,17 @@ void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
+long g_lDisplayPriority = 0;
+unsigned char g_ucNbRLIUse = 0;
+unsigned char g_ucIndex1 = 0;
+unsigned char g_ucIndex2 = 0;
+int g_cDrawAModifier = 0;
+int GLI_g_CurrentSkinMaterial;
+int GLI_g_CurrentSkinIndex;
+unsigned char bViewingInMirror;
+float g_xPercent;
+struct HIE_tdstSuperObject_* gd_hFixSPO[32];
+
 __inline void HIE_fn_vFastPS2PopMatrix(void)
 {
     if (PS2_MatStackIndex)

@@ -62,6 +62,21 @@ extern int IPT_PC_g_bMouseEnabled;
 
 typedef unsigned char (IPT_tdfn_bIsKeyWordValid)(struct IPT_tdstKeyWordElement_ *);
 
+long DAT_005c67c8 = 2;
+long DAT_005c67cc = 5;
+float IPT_g_fNormCorrectionTable[46] =
+{
+    1.0f, 1.000247f, 1.000987f, 1.00222f, 1.003943f, 1.006154f, 1.00885f, 1.012026f, 1.01568f, 1.019804f,
+    1.024394f, 1.029443f, 1.034945f, 1.040892f, 1.047277f, 1.054093f, 1.061329f, 1.068979f, 1.077033f,
+    1.085482f, 1.094318f, 1.10353f, 1.113109f, 1.123047f, 1.133333f, 1.143959f, 1.154914f, 1.16619f, 1.177778f,
+    1.189667f, 1.20185f, 1.214318f, 1.227061f, 1.240072f, 1.253341f, 1.266862f, 1.280625f, 1.294623f,
+    1.308849f, 1.323296f, 1.337955f, 1.352821f, 1.367886f, 1.383144f, 1.398588f, 1.414214f
+};
+unsigned int IPT_g_ulSequenceAnalyseNumber;
+struct IPT_tdstKeyWordElement_* IPT_g_hNextParameter;
+struct IPT_tdstEntryElement_* g_h_ActualEntryInput;
+struct IPT_tdstInput_ IPT_g_hInputStructure;
+
 unsigned char __cdecl IPT_fn_bIsEntryActionValid(struct IPT_tdstEntryElement_ *_hEntryElement)
 {
     unsigned char ucIsValid = IPT_C_FALSE;

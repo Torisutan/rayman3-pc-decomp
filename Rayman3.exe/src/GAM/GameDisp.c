@@ -41,6 +41,12 @@ static int p_stGeoModel4Gendoors;
 
 void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
 
+unsigned char g_ucGameModuleId = C_ucModuleNotInitialized;
+unsigned int g_ulMinSize = 76;
+int g_bCinemascopeOn = 0;
+unsigned int g_a2_ulPos[2];
+unsigned int g_a2_ulSize[2];
+
 void fn_vSetCinemascopeRatio(unsigned int ulRatio)
 {
     if (ulRatio > 0 && ulRatio <= 100)

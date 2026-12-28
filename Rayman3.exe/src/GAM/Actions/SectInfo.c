@@ -26,9 +26,16 @@ struct GAM_PC_tdstMapLinkPos_
 
 struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
 
+struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
+int g_hCharacterLauchingSoundEvents;
+
 unsigned int fn_ulMicroSizeOf(void)
 {
     return sizeof(struct tdstMicro_);
+}
+
+void fn_vSectInfoCopyClone(void)
+{
 }
 
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)

@@ -15,6 +15,9 @@
 #include "MMG.h"
 #include "SPO.h"
 
+unsigned char MEC_bSoftActorCollision = TRUE;
+int g_NbTrameSinceLastCanFall = 0;
+
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);

@@ -4,6 +4,9 @@
 #include "IPT.h"
 #include "MMG.h"
 
+unsigned char HMU_g_bHMU_CS_Created = 0;
+CRITICAL_SECTION g_stHMU_CS;
+
 void HMU_fn_vCreateCriticalSection(void)
 {
     if (!HMU_g_bHMU_CS_Created)

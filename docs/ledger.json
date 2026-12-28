@@ -989,6 +989,24 @@
   "len": 166,
   "status": "EXACT"
  },
+ "0040d410": {
+  "name": "?fv_vNotify@CMarkerNotifTarget@@UAEXPAX0@Z",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 27,
+  "status": "EXACT"
+ },
+ "0040d430": {
+  "name": "$E88",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 5,
+  "status": "EXACT"
+ },
+ "0040d440": {
+  "name": "$E87",
+  "src": "Rayman3.exe/src/SND/sndcextraeventactor.cpp",
+  "len": 11,
+  "status": "EXACT"
+ },
  "0040d450": {
   "name": "??1AGO3Smoke_InternalData_@@QAE@XZ",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
@@ -16097,6 +16115,12 @@
   "len": 231,
   "status": "EXACT"
  },
+ "0046da40": {
+  "name": "fn_vComputeFinalFrameMatrixForInterAnim",
+  "src": "Rayman3.exe/src/GAM/PlayAnim/Interpol/a3x_intn.c",
+  "len": 216,
+  "status": "EXACT"
+ },
  "0046db20": {
   "name": "fn_vInitAllEvents",
   "src": "Rayman3.exe/src/GAM/PlayAnim/playevts.c",
@@ -17952,7 +17976,7 @@
   "status": "EXACT"
  },
  "00489ad0": {
-  "name": "FUN_00489ad0",
+  "name": "GLI_vApplyChangesToObjectVertices",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
   "len": 13,
   "status": "EXACT"
@@ -21659,6 +21683,12 @@
   "len": 28,
   "status": "EXACT"
  },
+ "004b6430": {
+  "name": "AGO2_DisplayFFRing",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 1066,
+  "status": "EXACT"
+ },
  "004b6860": {
   "name": "AGO2_DisplayFFWhirl",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
@@ -21711,6 +21741,12 @@
   "name": "AGO2_DisplayIce",
   "src": "Rayman3.exe/src/Ago/AGO2.c",
   "len": 846,
+  "status": "EXACT"
+ },
+ "004b7c60": {
+  "name": "AGO2_CreateForceField",
+  "src": "Rayman3.exe/src/Ago/AGO2.c",
+  "len": 822,
   "status": "EXACT"
  },
  "004b7fa0": {
@@ -23232,7 +23268,7 @@
   "status": "EXACT"
  },
  "004cb790": {
-  "name": "FUN_004cb790",
+  "name": "fn_p_stCheatCodeProcedure",
   "src": "Rayman3.exe/src/AI/AIGame/Procedur.c",
   "len": 192,
   "status": "EXACT"
@@ -24264,13 +24300,13 @@
   "status": "EXACT"
  },
  "004d8d50": {
-  "name": "fn_p_stGetNbAvailableResolution",
+  "name": "fn_p_stGetCurrentResolution",
   "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 23,
   "status": "EXACT"
  },
  "004d8d70": {
-  "name": "FUN_004d8d70",
+  "name": "fn_p_stSaveCurrentResolution",
   "src": "Rayman3.exe/src/AI/AIGame/Functio1.c",
   "len": 23,
   "status": "EXACT"
@@ -25566,7 +25602,7 @@
   "status": "EXACT"
  },
  "004e0b60": {
-  "name": "fn_ucSetDsgVarBoolean",
+  "name": "fn_ucSetDsgVar0To255",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
   "len": 26,
   "status": "EXACT"
@@ -25578,7 +25614,7 @@
   "status": "EXACT"
  },
  "004e0ba0": {
-  "name": "fn_ucSetDsgVarInteger",
+  "name": "fn_ucSetDsgVarPositiveInteger",
   "src": "Rayman3.exe/src/AI/AIBase/DsgMem.c",
   "len": 26,
   "status": "EXACT"
@@ -32885,9 +32921,15 @@
   "len": 108,
   "status": "EXACT"
  },
+ "0058a480": {
+  "name": "FUN_0058a480",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
+  "len": 1660,
+  "status": "EXACT"
+ },
  "0058ab00": {
   "name": "MTH4D_vSetVector",
-  "src": "Rayman3.exe/src/GAM/specif/PC/Demos.c",
+  "src": "Rayman3.exe/src/Mat/matsp.c",
   "len": 32,
   "status": "EXACT"
  },

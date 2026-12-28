@@ -2,6 +2,7 @@
 #include "SND/sndcwavresdata.hpp"
 
 static CResObjState *gs_d_poFinished[100];
+CUnknownNotifTarget *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
 static const char *gs_czProgramResData = "CProgramResData";
 
 usnd::CActorProgramContext::CActorProgramContext(CActorResObj *po_Actor) : m_pActor(po_Actor)

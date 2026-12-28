@@ -3,6 +3,8 @@
 
 using namespace usnd;
 
+unsigned int usnd::CResObjState::ms_uiNextInstanceId = 0;
+
 usnd::CResObjState::CResObjState(void) : m_poResObj(0), m_bHasPosition(true), m_bAcceptsSet2DParamsCmd(true), m_bOwnerIsAProgram(false), m_bResident(false), m_pvUserData(0), m_iUserDataSize(0), m_poNext(0), m_poPrevious(0), m_uiLockCount(0)
 {
 }

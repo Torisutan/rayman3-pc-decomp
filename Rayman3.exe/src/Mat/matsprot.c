@@ -3,6 +3,8 @@
 #include "MatPriv.h"
 #include "MTH.h"
 
+unsigned char g_ucMATModuleId = C_ucModuleNotInitialized;
+
 #define MTH3D_M_vSetIdentityMatrix(MatDest)                                     \
         {   (MatDest)->stCol_0.xX = MTH_C_ONE;                                  \
             (MatDest)->stCol_0.xY = MTH_C_ZERO;                                 \

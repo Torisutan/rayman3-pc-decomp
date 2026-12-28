@@ -54,6 +54,10 @@ void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
     h_Brain->bWarnMechanicsFlag = 0;
 }
 
+void fn_vBrainFree(void)
+{
+}
+
 void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
     if (fn_bLevelHadTransitionMemory()

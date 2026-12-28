@@ -31,7 +31,7 @@ extern int g_RevisitEnvScoreAtBeginingOfLevel;
 extern int g_RevisitGlobalScoreAtBeginingOfLevel;
 extern int g_RevisitIndCurrentEnv;
 extern int g_RevisitMode;
-extern struct {
+extern struct tdstUnknownEnvValue_ {
     unsigned int ulNbCage;
     unsigned int ulScore;
 } g_aEnvValue[10];

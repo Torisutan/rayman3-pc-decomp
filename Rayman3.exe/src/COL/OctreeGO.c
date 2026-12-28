@@ -3,6 +3,9 @@
 #include "MTH.h"
 #include "COL.h"
 
+short COL_g_xSelectedDepth;
+short COL_g_xDepth;
+
 static __inline void COL_fn_vInsertNodeSortedByT(struct COL_tdstOctreeNode_* p_stNode, float xT, struct COL_tdstOctreeNode_** d_pstSelectedNode, float* d_xSelectedT, short* p_xNumberOfSelectedNodes)
 {
     short i;

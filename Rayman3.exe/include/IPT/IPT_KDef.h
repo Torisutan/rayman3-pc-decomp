@@ -117,7 +117,7 @@ struct IPT_tdstConvertValue_ {
 };
 
 struct IPT_tdstScriptValue_ {
-    int zsKeyName;
+    char* zsKeyName;
     short swKeyValue;
 };
 

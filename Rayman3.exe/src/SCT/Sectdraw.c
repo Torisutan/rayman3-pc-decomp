@@ -23,7 +23,7 @@
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 #define SCT_PC_C_xBorderEpsilon 0.01f
 
-static int bNotCreateDefaultMaterial;
+static int bNotCreateDefaultMaterial = 1;
 
 #define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
     { struct SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; struct SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }

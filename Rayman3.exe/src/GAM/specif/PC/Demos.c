@@ -19,25 +19,6 @@ extern char g_szCDRomPath[];
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
 
-extern unsigned char *g_aRemindedMoveModule[];
-extern int g_iNbMoveModule;
-extern int gl_DEMO_ConstantSpeed;
-extern unsigned long gl_DEMO_NumberOfFrames;
-
-extern unsigned long gl_DEMO_CurrentFrame;
-extern unsigned long g_ulDEMO_ElapsedDemoTimerCount;
-extern unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
-extern unsigned char *gp_DEMO_AllocatedMemory;
-extern unsigned char *gp_DEMO_CurrentPosInMemory;
-extern unsigned short g_DEMO_FirstInitFlag;
-extern unsigned short g_DEMO_LoadDemo;
-extern char g_szDemoToLoad[];
-extern int g_bTestInputDuringDemo;
-extern int g_as32DemoAGOTable[32];
-
-extern int g_iNbFramesToWaitBeforePlaying;
-extern char g_szMapNameToLoadWhenDemoFinished[20];
-
 #define DEMO_FLAG_NEW_ENGINE_FRAME      0x0001
 #define DEMO_FLAG_STATE_CHANGE          0x0002
 #define DEMO_FLAG_FRAME_CHANGE          0x0004
@@ -61,6 +42,27 @@ void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
 
 struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject);
 void FUN_0044e8c0(void);
+
+int gl_DEMO_ConstantSpeed = 0;
+unsigned char *gp_DEMO_AllocatedMemory = NULL;
+unsigned char *gp_DEMO_CurrentPosInMemory = NULL;
+unsigned long gl_DEMO_NumberOfFrames = 0;
+unsigned long gl_DEMO_CurrentFrame = 0;
+unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
+struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt* g_hDemoSOList = NULL;
+int g_iNbMoveModule = 0;
+unsigned short g_DEMO_KeybTest = 0;
+int g_iNbFramesToWaitBeforePlaying = 0;
+unsigned short g_DEMO_FirstInitFlag = 0;
+unsigned short g_DEMO_AutoPlay = 0;
+unsigned short g_DEMO_LoadDemo = 0;
+int g_bTestInputDuringDemo = 0;
+int g_as32DemoAGOTable[32];
+char g_szDemoToLoad[20];
+char g_szMapNameToLoadWhenDemoFinished[20];
+unsigned char *g_aRemindedMoveModule[20];
+unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
+struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 
 __inline short fn_sCompressNumber(float xValue)
 {

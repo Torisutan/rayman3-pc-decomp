@@ -174,6 +174,4 @@ public:
 };
 }
 
-extern usnd::CUnknownResTarget *ms_poResObjCreationNotifTarget;
-
 #endif

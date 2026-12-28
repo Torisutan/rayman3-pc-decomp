@@ -6,7 +6,7 @@ PostponedPlay *PostponedPlay::ms_pFirst;
 PostponedPlay *PostponedPlay::ms_pFree;
 PostponedPlay *PostponedPlay::ms_pLast;
 unsigned int PostponedPlay::ms_uiCount;
-unsigned int PostponedPlay::ms_uiMaxPlay = 1;
+unsigned int PostponedPlay::ms_uiMaxPlay = 4;
 
 unsigned char PostponedPlay::fs_bPlay(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor)
 {

@@ -6,6 +6,8 @@
 #include "LST.h"
 #include "MOR.h"
 
+struct tdstObjectType_ g_stObjectTypes;
+
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     struct tdstObjectTypeElement_* hHandleToObjectTypeElement;

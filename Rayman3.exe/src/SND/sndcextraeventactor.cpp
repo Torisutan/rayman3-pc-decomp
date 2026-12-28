@@ -503,6 +503,12 @@ unsigned char CExtraEventActor::fn_bIsSoundPlaying(int s32_Handle)
     return PostponedPlay::fs_bIsSoundPlaying(s32_Handle, this);
 }
 
+void CMarkerNotifTarget::fv_vNotify(void *pvParams, void *pvValue)
+{
+    if (g_szMarker[0] != '2')
+        g_szMarker[0] = ***(char ***)pvValue;
+}
+
 extern "C" void SND_fn_vSetSwitchMaterial(int iNB)
 {
     g_uiNextSwitchValue = iNB;

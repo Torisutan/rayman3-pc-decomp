@@ -30,6 +30,8 @@
 static __inline struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData);
 
 CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
+void PLA_fn_vCreateAndInitHeaps(void);
+CDAPFN_DEFINE_RECORDS(PLA_fn_vCreateAndInitHeaps);
 
 struct stSwapInfo_ {
     struct GEO_tdstGeometricObject_ stGeoObjTemp;
@@ -68,6 +70,8 @@ static unsigned int PLA_g_ulCurrentPosInSupObjHeap;
 static unsigned short PLA_g_a_wStateOfSupObjHeap[1024];
 
 static struct HIE_tdstSuperObject_* PLA_g_d_stSupObjHeap;
+int g_bAnimConstantSpeed = FALSE;
+struct tdst3dData_* gh_st3dData = NULL;
 
 #define PLA_M_vIsolateSupObj(_hSO) LST2_M_DynamicIsolate((_hSO));
 
@@ -98,6 +102,12 @@ void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _h
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj);
 unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject);
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
+
+struct MTH3D_tdstVector_ stVectorStack[11000];
+unsigned int PLA_g_ulMaxOccupationOfChannels;
+unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
+unsigned int g_Randomhandle;
+struct stMorphData* gp_stMorphData;
 
 __inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, float _xA2, float _xB2)
 {

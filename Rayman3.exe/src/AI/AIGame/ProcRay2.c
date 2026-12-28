@@ -25,6 +25,8 @@
 #include "LDR/Specif/u_string.h"
 #include "POS.h"
 
+tdstExtendDatas4Ray stExtendDatas4Ray;
+
 #define M_EvalNextTwoParameter() \
 	    M_EvalNextParameter(&stParam1); \
 		M_EvalNextParameter(&stParam2);

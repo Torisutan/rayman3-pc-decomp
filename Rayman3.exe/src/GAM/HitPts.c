@@ -9,6 +9,9 @@ struct tdst3DOSLinkTable_ {
 
 struct tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
+char g_cIsLevelOk;
+char g_cChooseLevel;
+
 void fn_vSetHitPointsInit(struct tdstEngineObject_* _p_stObject, unsigned char _ucValue)
 {
     _p_stObject->h_StandardGame->ucSaveHitPoints = _ucValue;

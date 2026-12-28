@@ -85,12 +85,8 @@ extern struct COL_tdstGVForCollision_ COL_g_stGVForCol;
 extern int COL_g_lMaxNumberOfCollisions;
 extern int COL_g_lNbElementsInTable;
 extern struct COL_tdstCollisionCase_* COL_g_stCollisionCaseReal;
+extern struct COL_tdstCollisionCase_ COL_g_stCollisionCase[];
 extern int g_NbCollidedEdges;
-extern struct {
-    struct MTH3D_tdstVector_ A;
-    struct MTH3D_tdstVector_ B;
-    int Ind;
-} g_aCollidedEdges[50];
 
 int COL_fn_iNbCollidedEdges(void);
 void COL_fn_vAddInStaticCollisionTable(float _xT, struct MTH3D_tdstVector_* _p_stTranslation, struct MTH3D_tdstVector_* _p_stHit, struct MTH3D_tdstVector_* _p_stNormal, struct GMT_tdstGameMaterial_* _hDynMat, struct GMT_tdstGameMaterial_* _hStatMat, ACP_tdxIndex _xDynamicGeomEntity, ACP_tdxIndex _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, struct MTH3D_tdstVector_* _p_stMovement, float _xSphereRadius, struct MTH3D_tdstVector_* _p_stEndPosition);

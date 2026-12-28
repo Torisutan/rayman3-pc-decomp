@@ -6,7 +6,10 @@
 void FUN_00441e40(void);
 void FUN_00442070(void);
 
-extern int DAT_005d2680;
+unsigned char g_ucVIDModuleId = C_ucModuleNotInitialized;
+int DAT_005d2680 = 0;
+struct VID_tdstGeneral_ VID_g_stGeneralVideos;
+
 
 void FUN_00442cc0(void)
 {

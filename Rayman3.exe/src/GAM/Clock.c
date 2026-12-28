@@ -18,13 +18,20 @@
 #include "GLI/Specif/Init_Gli.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
-extern long DAT_005d2ccc;
-extern SYSTEMTIME DAT_007d9e50;
 #define PRF_C_lMaxNbCheatCodeVariable 3
 extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
+
+unsigned long GAM_g_ulMatc = 0;
+unsigned long GAM_g_ulMai = 0;
+long DAT_005d2ccc = 0;
+unsigned int g_uiAnotherRandom;
+struct _stTimerCount g_stRealTimerCountPaused;
+struct _stTimerCount g_stRealTimerCount;
+float GAM_g_a_xMat[5];
+SYSTEMTIME DAT_007d9e50;
 
 void fn_vReinitEngineClock(void)
 {

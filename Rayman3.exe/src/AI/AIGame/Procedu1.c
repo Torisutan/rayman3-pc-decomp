@@ -3373,6 +3373,12 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 	return p_stTree;
 }
 
+struct tdstNodeInterpret_* fn_p_stReleaseAnalogJoystick(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+{
+    struct tdstGetSetParam_ stParam;
+    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+}
+
 struct tdstNodeInterpret_* fn_p_stInitKeyBoardDirections(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
@@ -3543,7 +3549,9 @@ struct tdstNodeInterpret_* fn_p_stSelectDriver(struct HIE_tdstSuperObject_* p_Su
 struct tdstNodeInterpret_* fn_p_stSelectResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    GLI_fn_lRequestNewDisplayMode(stParam.uDummy.uParam.lValue);
+    return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stSetBooleanInArray(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

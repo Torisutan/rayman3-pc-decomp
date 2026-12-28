@@ -33,6 +33,10 @@ struct SECT_tdstCharElement_ {
 };
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+
+unsigned int g_ulCollideTimeCounter = 0;
+unsigned int g_ulTypeMode = 0;
+int g_CreditsVariables[5];
 __inline void MTH3D_M_vAbsSubVector(struct MTH3D_tdstVector_* R, struct MTH3D_tdstVector_* A, struct MTH3D_tdstVector_* B)
 {
     R->xX = MTH_M_xAbs(A->xX - B->xX);
@@ -2022,12 +2026,6 @@ struct tdstNodeInterpret_* fn_p_stTextToInt(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stSaveCurrentResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
-{
-    (void)p_SuperObjPerso;
-    return p_stTree;
-}
-
 struct tdstNodeInterpret_* fn_p_stGetNbAvailableResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     M_Full_GetSetParam_Integer(p_stValue, GLI_fn_lGetNumberOfDisplayModes());
@@ -2035,10 +2033,18 @@ struct tdstNodeInterpret_* fn_p_stGetNbAvailableResolution(struct HIE_tdstSuperO
     return(p_stTree);
 }
 
-struct tdstNodeInterpret_ *FUN_004d8d70(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+struct tdstNodeInterpret_* fn_p_stGetCurrentResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    M_Full_GetSetParam_Integer(p_stValue, FUN_00485bd0());
-    return p_stTree;
+    M_Full_GetSetParam_Integer(p_stValue, GLI_fn_lGetCurrentDisplayMode());
+
+    return(p_stTree);
+}
+
+struct tdstNodeInterpret_* fn_p_stSaveCurrentResolution(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+{
+    M_Full_GetSetParam_Integer(p_stValue, GLI_fn_iSaveCurrentDisplayMode());
+
+    return(p_stTree);
 }
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stIsDisplayModeAvailable(

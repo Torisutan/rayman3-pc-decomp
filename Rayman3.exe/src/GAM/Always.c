@@ -21,7 +21,7 @@
 #include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
-static int g_swAlwaysNumber;
+static int g_swAlwaysNumber = -1;
 
 static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
 {

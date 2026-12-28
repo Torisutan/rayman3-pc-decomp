@@ -56,6 +56,8 @@ void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *
 void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct tdstGetSetParam_ *p_stParam, MTH_tdxReal xReal);
 
+struct HIE_tdstSuperObject_ *g_hCurrentSuperObjPerso = NULL;
+
 __inline float MTH_xAbsInPlace(float xValue)
 {
     xValue = (float)fabs((double)(xValue));

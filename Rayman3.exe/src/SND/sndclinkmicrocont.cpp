@@ -1,5 +1,7 @@
 #include "SND/sndclink.hpp"
 
+tdstAllRetMicroSound CLinkMicroCont::mstIMicro;
+
 CLinkMicroCont::CLinkMicroCont()
 {
     mstIMicro.X = NULL;

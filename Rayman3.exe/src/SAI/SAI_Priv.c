@@ -15,6 +15,8 @@
 void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel( struct SAI_tdstInternalStructure_ *p_stInternalStructure, unsigned char ucMemoryLevel);
 unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask);
 
+unsigned char g_ucSAIModuleId = C_ucModuleNotInitialized;
+
 void SAI_fn_vFirstInit(void)
 {
     if (g_ucSAIModuleId == 255)

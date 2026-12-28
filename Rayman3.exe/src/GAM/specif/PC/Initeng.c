@@ -24,10 +24,6 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
 
-extern unsigned char DAT_005bd8cf;
-extern unsigned char DAT_005bd8d0[64];
-extern unsigned char DAT_005bd910[64];
-extern unsigned char DAT_005bd950[64];
 HWND FUN_00401300(void);
 
 extern char DAT_005d28b8[];
@@ -36,7 +32,6 @@ void __stdcall FUN_0043a5a0(void *);
 void SND_fn_iInitSound(void *);
 char *__cdecl fn_szGetEngineDLLPath(void);
 void fn_vInitSoundStruct(void *p_vSndInit);
-extern char gs_szApplicationName[];
 void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
 void __cdecl fn_vSetEngineDLLPath(char *szDirectory);
 void __cdecl fn_vSetLevelsDataPath(char *szDirectory);
@@ -59,8 +54,6 @@ enum tdeInputMode_
  IM_Commands,
  IM_NumberOfMode
 };
-extern unsigned char DAT_005bd8c4;
-extern struct GLI_tdstTexture_* DAT_007eba20;
 void FUN_00401100(long);
 void FUN_00442e80(void);
 void FUN_00442f70(long _lPass);
@@ -77,6 +70,32 @@ void FUN_00454510(void);
 void fn_vStopEngineClock();
 void GAM_fn_vReadUbiIniFileForGame(void);
 void fn_vComputeTempDataPath(void);
+
+char gs_szApplicationName[] = "Rayman3";
+unsigned char DAT_005bd8c4 = 1;
+unsigned char DAT_005bd8cf = 0;
+unsigned char DAT_005bd8d0[64] =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+unsigned char DAT_005bd910[64] =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+unsigned char DAT_005bd950[64] =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+struct MAT_tdstTransformation_ g_hCamLocalMatrix;
+struct MAT_tdstTransformation_ g_hCamMatrix;
+struct MAT_tdstTransformation_ g_hMCLocalMatrix;
+struct MAT_tdstTransformation_ g_hMCMatrix;
+struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
+struct GLI_tdstTexture_* DAT_007eba20;
+struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 
 void FUN_00443730(void)
 {

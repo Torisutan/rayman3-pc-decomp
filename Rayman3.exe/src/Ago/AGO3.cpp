@@ -27,7 +27,7 @@ unsigned int AGO_gProcessTrameCounter;
 unsigned int g_ulNumberOfAgos3;
 unsigned int AGO_g_WasDisplayedInMirror_DoNOT_Burry;
 int AGO_g_WeirdAura;
-float UpMul;
+float UpMul = 0.15f;
 int AGO3_g_Impose_SUB_BlendingMode;
 static const int AGO3_C_WaveEnvelopedFistShape[51] =
 {
@@ -53,7 +53,8 @@ extern "C" void GLI_vDrawWorldOrthoPlanarOrientedSprite(float* param0, void* pMa
 extern "C" int GLI_vDrawWorldSpriteColor(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, unsigned int ulColor);
 extern "C" int GLI_vDrawWorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, unsigned int ulColor);
 
-extern "C" float* p_fCosTable;
+extern "C" float AGO2_g_pfCosTable[];
+extern "C" float* p_fCosTable = AGO2_g_pfCosTable;
 
 inline float AGO3_xFastCos(float xAngle)
 {
@@ -92,13 +93,53 @@ int AGO3_Snowboard_SnowEffect::m_hHandle;
 
 int AGO3_SwirlingBubbles::m_hHandle;
 
-const float AGO3_ScoreDisplay::m_a_fUV[12][2] =
+char AGO3_Transition::m_szThreeDots[4] = "...";
+
+int AGO3_SphericalRadiance::m_a_hHandle[10];
+
+float AGO3_LightExplosion::m_a_fCloudExpansionTrajectory1[] =
 {
-    { 0.5f, 0.8333334f }, { 0.5f, 0.6666667f }, { 0.5f, 0.5f }, { 0.5f, 0.33333334f }, { 0.5f, 0.16666667f }, { 0.5f, 0.0f },
-    { 0.0f, 0.8333334f }, { 0.0f, 0.6666667f }, { 0.0f, 0.5f }, { 0.0f, 0.33333334f }, { 0.0f, 0.16666667f }, { 0.0f, 0.0f }
+    0.28079998f, 0.432f, 0.58320004f, 0.6696f, 0.7128f,
+    0.7344f, 0.756f, 0.756f, 0.77760005f, 0.77760005f
 };
 
-const float AGO3_ScoreDisplay::m_a_fSize[4] = { 0.5f, 0.16666667f };
+float AGO3_LightExplosion::m_a_fCloudExpansionTrajectory2[] =
+{
+    0.072000004f, 0.1728f, 0.36f, 0.47520006f, 0.7056f,
+    0.8496f, 0.9504001f, 1.008f, 1.0368001f, 1.0224f
+};
+
+float AGO3_LightExplosion::m_a_fAnimatedCloud[][4] =
+{
+    { 0.0f, 0.75f, 0.25f, 1.0f },
+    { 0.25f, 0.75f, 0.5f, 1.0f },
+    { 0.5f, 0.75f, 0.75f, 1.0f },
+    { 0.75f, 0.75f, 1.0f, 1.0f },
+    { 0.0f, 0.5f, 0.25f, 0.75f },
+    { 0.25f, 0.5f, 0.5f, 0.75f },
+    { 0.5f, 0.5f, 0.75f, 0.75f },
+    { 0.75f, 0.5f, 1.0f, 0.75f },
+    { 0.0f, 0.25f, 0.25f, 0.5f },
+    { 0.25f, 0.25f, 0.5f, 0.5f },
+    { 0.5f, 0.25f, 0.75f, 0.5f },
+    { 0.75f, 0.25f, 1.0f, 0.5f }
+};
+
+float AGO3_LightExplosion::m_a_fParticleID[][4] =
+{
+    { 0.0f, 0.0f, 0.25f, 0.25f },
+    { 0.25f, 0.0f, 0.5f, 0.25f },
+    { 0.5f, 0.0f, 0.75f, 0.25f },
+    { 0.75f, 0.0f, 1.0f, 0.25f }
+};
+
+const float AGO3_ScoreDisplay::m_a_fUV[12][2] =
+{
+    { 0.5f, 0.8333333f }, { 0.5f, 0.6666667f }, { 0.5f, 0.5f }, { 0.5f, 0.33333334f }, { 0.5f, 0.16666667f }, { 0.5f, 0.0f },
+    { 0.0f, 0.8333333f }, { 0.0f, 0.6666667f }, { 0.0f, 0.5f }, { 0.0f, 0.33333334f }, { 0.0f, 0.16666667f }, { 0.0f, 0.0f }
+};
+
+const float AGO3_ScoreDisplay::m_a_fSize[2] = { 0.5f, 0.16666667f };
 
 int AGO3_ScoreDisplay::m_a_dwScore[12] = { -1, 10, 30, 100, 250, 1500, -2, 20, 60, 200, 500, 3000 };
 
@@ -3419,6 +3460,11 @@ void AGO3_CustomRipple::Display(GLD_tdstViewportAttributes_* hVp)
             ulSprite = 0;
         pSpriteData = &m_a_stSprite[ulSprite];
     }
+}
+
+void AGO3_OrientedTarget::Process(void)
+{
+    m_Finished = 1;
 }
 
 AGO3_OrientedTarget::AGO3_OrientedTarget(void)

@@ -15,8 +15,6 @@ unsigned long            GLI_g_ulFadeNumberOfFrameOut;
 unsigned long            GLI_g_ulFadeCurrentFrameIn;
 unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
-extern HANDLE            DAT_007d83a8;
-
 short fn_hGetGLDDevice(long lDevice);
 void FUN_00401180(void);
 void FUN_00402560(void);
@@ -27,6 +25,8 @@ BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 void FUN_0047bce0(unsigned long ulNumberOfFrame);
 void FUN_0047bd00(void);
+
+HANDLE DAT_007d83a8;
 
 long GLI_fn_lIsFullScreenMode(void)
 {

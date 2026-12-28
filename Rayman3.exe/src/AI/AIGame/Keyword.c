@@ -43,6 +43,12 @@ struct tdst_WhileInfo_ a_stWhileInfo[50];
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeInterpret_ *p_stTree, struct tdstNodeInterpret_ *p_stTreeInit);
 
+char gcSimulateRelease = 1;
+char gcSimulateNotU64 = 0;
+int iNumWhile = 0;
+unsigned char g_ucNRule;
+struct tdstIntelligence_* g_p_stIntelligence;
+
 __inline struct tdstNodeInterpret_* fn_p_stSkipNode(struct tdstNodeInterpret_* p_stNode, struct tdstNodeInterpret_* p_stStart)
 {
     struct tdstNodeInterpret_* p_stNext;
@@ -370,7 +376,7 @@ struct tdstNodeInterpret_* fn_p_stWhileKeyWord(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stEndWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_stEndWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstGetSetParam_ stValue;
     struct tdst_WhileInfo_* p_stWhileInfo;

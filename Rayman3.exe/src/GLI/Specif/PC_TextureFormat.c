@@ -7,6 +7,9 @@
 
 char DAT_007e7c00[256];
 
+struct GLI_tdstMaterial_ *DAT_007e7800[320];
+struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = DAT_007e7800;
+
 long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->uwRealHeight;

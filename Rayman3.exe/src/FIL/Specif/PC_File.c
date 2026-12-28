@@ -7,6 +7,7 @@
 #include "FIL/Specif/PC_Pict.h"
 #include "acp_base.h"
 #include "FIL/Specif/PC_File.h"
+#include "FMN/filemng.h"
 
 struct FIL_tdstPixel_
 {
@@ -15,6 +16,8 @@ struct FIL_tdstPixel_
 };
 
 void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
+
+struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
 
 #define _S_IREAD        0000400
 

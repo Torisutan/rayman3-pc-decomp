@@ -17,8 +17,6 @@
 BOOL                     DAT_0063be24;
 void FUN_00491eb0(void);
 
-extern struct MTH3D_tdstVector_ DAT_007e63c0;
-extern struct MTH3D_tdstVector_ DAT_007e63d8;
 #define GLI_M_fRandom() (rand() * (1.0f / RAND_MAX))
 
 BOOL                      DAT_0063bdf0;
@@ -48,6 +46,9 @@ unsigned long             DAT_005c031c = 256;
 unsigned long             DAT_005c0320 = 127;
 unsigned long             DAT_005c0324 = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
 static const unsigned long DAT_005aa0d4[4] = { D3DFVF_TEX1, D3DFVF_TEX2, D3DFVF_TEX3, D3DFVF_TEX4 };
+
+struct MTH3D_tdstVector_ DAT_007e63c0;
+struct MTH3D_tdstVector_ DAT_007e63d8;
 
 void FUN_004914f0(unsigned long ulSize)
 {

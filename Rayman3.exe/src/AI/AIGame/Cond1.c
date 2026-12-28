@@ -441,7 +441,7 @@ struct tdstNodeInterpret_* fn_p_stAButtonPadJustPressed(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stDemoCondition(void* p_unknown, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stDemoCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
 {
     *p_lValue = g_stEngineStructure.xDemoMode;
     return p_stTree;

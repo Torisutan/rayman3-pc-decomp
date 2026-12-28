@@ -16,6 +16,8 @@ struct GEO_tdstBoundingSphere_
 	struct MTH3D_tdstVector_	stCenterPoint;
 	MTH_tdxReal			xRadius;
 };
+
+int COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
 {
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);

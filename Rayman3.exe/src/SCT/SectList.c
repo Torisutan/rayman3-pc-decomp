@@ -4,6 +4,10 @@
 #include "SCT.h"
 #include "SAI/Sai_str.h"
 
+struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Head = NULL;
+struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Tail = NULL;
+unsigned short SECT_g_uwActiveSectorList_NumberOfElements = 0;
+
 void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
 {
     struct SECT_tdstSector_* hSector;

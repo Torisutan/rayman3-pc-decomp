@@ -6,6 +6,8 @@
 #include "SAI/Sai_str.h"
 #include "SAI/SAI_Priv.h"
 
+struct SAI_tdstInternalStructure_ SAI_g_stInternalStructure;
+
 unsigned char SAI_fn_bInsertCharInTable(void* _p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, 1, 0x1000, _eFlags);

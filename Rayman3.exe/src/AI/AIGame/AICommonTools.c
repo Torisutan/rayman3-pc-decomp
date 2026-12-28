@@ -19,6 +19,8 @@
 #include "SPO.h"
 #include "AI/AIGame/Specif/AITools.h"
 
+struct MTH3D_tdstVector_ vVectorZ = { 0.0f, 0.0f, 1.0f };
+
 #define MTH_SQR3_OF(_result, _v) \
     do { \
         float _mthX = (_v).xX; \
