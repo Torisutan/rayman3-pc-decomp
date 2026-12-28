@@ -65,6 +65,7 @@ public:
     static CClassInfo ms_oClassInfo;
     bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucUnknown3C & uiFlag) != 0; }
     void FUN_00427e10(unsigned int uiFlag, bool bValue);
+    void f_vSetUnknownFlags(bool bValue) { FUN_00427e10(0x10, bValue); FUN_00427e10(8, bValue); }
     float         m_fUnknown18;
     float         m_fUnknown1C;
     CUUID         m_oWaveFileId;

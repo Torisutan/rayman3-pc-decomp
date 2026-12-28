@@ -18,4 +18,10 @@ void FUN_0047fe10(void);
 void FUN_004834a0(unsigned long ulFunction);
 long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
 
+void FUN_00480c60(void);
+void FUN_00481450(void);
+void FUN_00481c40(void);
+void FUN_00482420(void);
+void FUN_00482d60(void);
+
 #endif

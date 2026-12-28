@@ -34,6 +34,8 @@ struct sstring
     }
     unsigned int size(void) const { return (unsigned short)(m_pcData ? strlen(m_pcData) : 0); }
 
+    sstring f_oUnknownSubString(unsigned int uiPos, unsigned int uiNb) const { return sstring(m_pcData + uiPos, uiNb); }
+
     void AttachBuffer(char *szBuffer)
     {
         if (m_pcData != ms_szEmpty)

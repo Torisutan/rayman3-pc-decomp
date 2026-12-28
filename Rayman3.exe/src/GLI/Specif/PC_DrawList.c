@@ -444,27 +444,6 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
     GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
 }
 
-#define GLI_M_vSetAddress(_lStage, _ulTextureProperties) \
-    if (((_ulTextureProperties) & 3) == 0) \
-    { \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP); \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 1) \
-    { \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_WRAP); \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 2) \
-    { \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP); \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_WRAP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 3) \
-    { \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_WRAP); \
-        GLI_M_vSetTextureStageState(DAT_007eb020[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_WRAP); \
-    }
 #define GLI_M_vSetSkin() \
     if (p_stElement->hSkinMaterial) \
     { \

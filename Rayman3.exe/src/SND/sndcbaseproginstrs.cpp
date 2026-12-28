@@ -839,3 +839,125 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
         break;
     }
 }
+
+void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &ro_Value)
+{
+    switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
+    {
+    case 19:
+        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2);
+        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6);
+        ro_Context.m_uiCodePos += 10;
+        return;
+    case eOperandLocal:
+    case 14:
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset);
+        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset + 4);
+        ro_Context.m_uiCodePos += 2;
+        return;
+    }
+    case eOperandProgGlobal:
+    case 8:
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucGlobals, iOffset);
+        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucGlobals, iOffset + 4);
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case eOperandParam:
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucParams, iOffset);
+        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucParams, iOffset + 4);
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case eOperandOutParam:
+    case 18:
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        bool bOk = false;
+
+        switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
+        {
+        case 1:
+
+            ro_Value.m_uiHighWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 4];
+            ro_Value.m_uiLowWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 8];
+            bOk = true;
+            break;
+        case 2:
+        {
+            CResIdVar *poVar = (CResIdVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eResIdVar)
+            {
+                ro_Value = poVar->f_roGetValue();
+                bOk = true;
+            }
+            break;
+        }
+        }
+        if (!bOk)
+            ro_Value = CUUID::ms_NULL;
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case 9:
+    case 10:
+    {
+        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        bool bOk = false;
+
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            const char *czName = ro_Context.m_czStrings + iOffset;
+            CResIdVar  *poVar = (CResIdVar *)poAccess->fv_poGetVar(czName);
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eResIdVar)
+            {
+                ro_Value = poVar->f_roGetValue();
+                bOk = true;
+            }
+        }
+        if (!bOk)
+            ro_Value = CUUID::ms_NULL;
+        return;
+    }
+    case 11:
+    case 12:
+    {
+        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        bool bOk = false;
+
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            const char *czName = ro_Context.m_czStrings + iOffset;
+            CResIdVar  *poVar = (CResIdVar *)poAccess->fv_poGetVar(czName);
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eResIdVar)
+            {
+                ro_Value = poVar->f_roGetValue();
+                bOk = true;
+            }
+        }
+        if (!bOk)
+            ro_Value = CUUID::ms_NULL;
+        return;
+    }
+    default:
+        ro_Context.m_uiCodePos += 6;
+        ro_Value = CUUID::ms_NULL;
+        return;
+    }
+}

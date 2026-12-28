@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 92.8902,
-"totalCode": "1185657",
-"matchedCode": "1101359",
-"matchedCodePercent": 92.8902,
+"fuzzyMatchPercent": 93.8451,
+"totalCode": "1185745",
+"matchedCode": "1112764",
+"matchedCodePercent": 93.8451,
 "totalFunctions": 5835,
-"matchedFunctions": 5593,
-"matchedFunctionsPercent": 95.8526,
+"matchedFunctions": 5611,
+"matchedFunctionsPercent": 96.1611,
 "completeCode": "0",
 "totalUnits": 404,
 "completeUnits": 404
@@ -13747,13 +13747,13 @@
 "name": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "16113",
-"matchedCode": "16113",
+"totalCode": "16333",
+"matchedCode": "16333",
 "matchedCodePercent": 100.0,
-"totalFunctions": 68,
-"matchedFunctions": 68,
+"totalFunctions": 69,
+"matchedFunctions": 69,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "16113"
+"completeCode": "16333"
 },
 "functions": [
 {
@@ -14097,6 +14097,12 @@
 "size": "660",
 "fuzzyMatchPercent": 100.0,
 "address": "4622096"
+},
+{
+"name": "DrawCurrentPage",
+"size": "220",
+"fuzzyMatchPercent": 100.0,
+"address": "4622768"
 },
 {
 "name": "DrawTitle",
@@ -19534,13 +19540,13 @@
 "name": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "23536",
-"matchedCode": "23536",
+"totalCode": "30689",
+"matchedCode": "30689",
 "matchedCodePercent": 100.0,
-"totalFunctions": 15,
-"matchedFunctions": 15,
+"totalFunctions": 19,
+"matchedFunctions": 19,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "23536"
+"completeCode": "30689"
 },
 "functions": [
 {
@@ -19614,6 +19620,30 @@
 "size": "56",
 "fuzzyMatchPercent": 100.0,
 "address": "4721696"
+},
+{
+"name": "FUN_00480c60",
+"size": "2028",
+"fuzzyMatchPercent": 100.0,
+"address": "4721760"
+},
+{
+"name": "FUN_00481450",
+"size": "2031",
+"fuzzyMatchPercent": 100.0,
+"address": "4723792"
+},
+{
+"name": "FUN_00481c40",
+"size": "2016",
+"fuzzyMatchPercent": 100.0,
+"address": "4725824"
+},
+{
+"name": "FUN_00482d60",
+"size": "1078",
+"fuzzyMatchPercent": 100.0,
+"address": "4730208"
 },
 {
 "name": "FUN_004831a0",
@@ -28108,13 +28138,13 @@
 "name": "Rayman3.exe/src/SND/sndcbaseproginstrs.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3306",
-"matchedCode": "3306",
+"totalCode": "3854",
+"matchedCode": "3854",
 "matchedCodePercent": 100.0,
-"totalFunctions": 10,
-"matchedFunctions": 10,
+"totalFunctions": 11,
+"matchedFunctions": 11,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3306"
+"completeCode": "3854"
 },
 "functions": [
 {
@@ -28176,6 +28206,12 @@
 "size": "278",
 "fuzzyMatchPercent": 100.0,
 "address": "4412592"
+},
+{
+"name": "?fs_vReadResId@CBaseProgInstrs@usnd@@SAXAAVCProgExecContext@2@AAUCUUID@2@@Z",
+"size": "548",
+"fuzzyMatchPercent": 100.0,
+"address": "4412880"
 }
 ]
 },
@@ -30508,13 +30544,13 @@
 "name": "Rayman3.exe/src/SND/sndclanguagemng.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "70",
-"matchedCode": "70",
+"totalCode": "73",
+"matchedCode": "73",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "70"
+"completeCode": "73"
 },
 "functions": [
 {
@@ -30540,6 +30576,12 @@
 "size": "9",
 "fuzzyMatchPercent": 100.0,
 "address": "4297472"
+},
+{
+"name": "?f_uiGetCurrentLanguage@CLanguageMng@usnd@@QAEIXZ",
+"size": "3",
+"fuzzyMatchPercent": 100.0,
+"address": "4391152"
 }
 ]
 },
@@ -32257,13 +32299,13 @@
 "name": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "4293",
-"matchedCode": "4293",
+"totalCode": "4789",
+"matchedCode": "4789",
 "matchedCodePercent": 100.0,
-"totalFunctions": 32,
-"matchedFunctions": 32,
+"totalFunctions": 33,
+"matchedFunctions": 33,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "4293"
+"completeCode": "4789"
 },
 "functions": [
 {
@@ -32397,6 +32439,12 @@
 "size": "139",
 "fuzzyMatchPercent": 100.0,
 "address": "4272928"
+},
+{
+"name": "?f_vNotifyTargets@CPCStreamWavResObj@usnd@@QAEXXZ",
+"size": "496",
+"fuzzyMatchPercent": 100.0,
+"address": "4273072"
 },
 {
 "name": "?FUN_004135a0@CPCStreamWavResObj@usnd@@QAEXI@Z",
@@ -32776,13 +32824,13 @@
 "name": "Rayman3.exe/src/SND/sndcprgdbgctrl.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "69",
-"matchedCode": "69",
+"totalCode": "66",
+"matchedCode": "66",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "69"
+"completeCode": "66"
 },
 "functions": [
 {
@@ -32802,12 +32850,6 @@
 "size": "1",
 "fuzzyMatchPercent": 100.0,
 "address": "4391136"
-},
-{
-"name": "?f_roGetInterf@CPrgDbgCtrl@usnd@@QAEAAVCPrgDbgInterf@2@XZ",
-"size": "3",
-"fuzzyMatchPercent": 100.0,
-"address": "4391152"
 }
 ]
 },
@@ -32956,13 +32998,13 @@
 "name": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2328",
-"matchedCode": "2328",
+"totalCode": "2814",
+"matchedCode": "2814",
 "matchedCodePercent": 100.0,
-"totalFunctions": 22,
-"matchedFunctions": 22,
+"totalFunctions": 25,
+"matchedFunctions": 25,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2328"
+"completeCode": "2814"
 },
 "functions": [
 {
@@ -32988,6 +33030,12 @@
 "size": "70",
 "fuzzyMatchPercent": 100.0,
 "address": "4419904"
+},
+{
+"name": "?fs_vCreateRes@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+"size": "153",
+"fuzzyMatchPercent": 100.0,
+"address": "4419984"
 },
 {
 "name": "?fs_vfAbs@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
@@ -33096,6 +33144,18 @@
 "size": "157",
 "fuzzyMatchPercent": 100.0,
 "address": "4421872"
+},
+{
+"name": "?fs_vsRight@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+"size": "160",
+"fuzzyMatchPercent": 100.0,
+"address": "4422032"
+},
+{
+"name": "?fs_vsMid@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+"size": "173",
+"fuzzyMatchPercent": 100.0,
+"address": "4422192"
 }
 ]
 },
@@ -33796,13 +33856,13 @@
 "name": "Rayman3.exe/src/SND/sndcproginstrs2.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1569",
-"matchedCode": "1569",
+"totalCode": "2073",
+"matchedCode": "2073",
 "matchedCodePercent": 100.0,
-"totalFunctions": 18,
-"matchedFunctions": 18,
+"totalFunctions": 20,
+"matchedFunctions": 20,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1569"
+"completeCode": "2073"
 },
 "functions": [
 {
@@ -33900,6 +33960,18 @@
 "size": "52",
 "fuzzyMatchPercent": 100.0,
 "address": "4408784"
+},
+{
+"name": "?fs_vPushRef@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
+"size": "428",
+"fuzzyMatchPercent": 100.0,
+"address": "4408848"
+},
+{
+"name": "?fs_vPushResId@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
+"size": "76",
+"fuzzyMatchPercent": 100.0,
+"address": "4409280"
 },
 {
 "name": "?fs_vPushResIdImm@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
@@ -36877,13 +36949,13 @@
 "name": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1286",
-"matchedCode": "1286",
+"totalCode": "3284",
+"matchedCode": "3284",
 "matchedCodePercent": 100.0,
-"totalFunctions": 15,
-"matchedFunctions": 15,
+"totalFunctions": 21,
+"matchedFunctions": 21,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1286"
+"completeCode": "3284"
 },
 "functions": [
 {
@@ -36953,6 +37025,12 @@
 "address": "4356432"
 },
 {
+"name": "?fv_vReadFromFlow@CWavResData@usnd@@UAEXAAVCSrcFlow@2@@Z",
+"size": "1192",
+"fuzzyMatchPercent": 100.0,
+"address": "4356448"
+},
+{
 "name": "?FUN_00427e10@CWavResData@usnd@@QAEXI_N@Z",
 "size": "31",
 "fuzzyMatchPercent": 100.0,
@@ -36971,10 +37049,40 @@
 "address": "4358208"
 },
 {
+"name": "?insert@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBIUCUUID@usnd@@@2@@Z",
+"size": "419",
+"fuzzyMatchPercent": 100.0,
+"address": "4358352"
+},
+{
+"name": "?clear@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAEXXZ",
+"size": "170",
+"fuzzyMatchPercent": 100.0,
+"address": "4358784"
+},
+{
 "name": "?_Erase@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAEXPAUsTreeNode@12@@Z",
 "size": "57",
 "fuzzyMatchPercent": 100.0,
 "address": "4359024"
+},
+{
+"name": "?_Insert@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIUCUUID@usnd@@@2@@Z",
+"size": "159",
+"fuzzyMatchPercent": 100.0,
+"address": "4359088"
+},
+{
+"name": "?_Construct@usnd@@YAXPAU?$spair@$$CBIUCUUID@usnd@@@1@ABU21@@Z",
+"size": "29",
+"fuzzyMatchPercent": 100.0,
+"address": "4359280"
+},
+{
+"name": "??0?$spair@$$CBIUCUUID@usnd@@@usnd@@QAE@ABU01@@Z",
+"size": "29",
+"fuzzyMatchPercent": 100.0,
+"address": "4359312"
 }
 ]
 },
@@ -39634,10 +39742,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "84298",
+"totalCode": "72981",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 242,
+"totalFunctions": 224,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -39690,12 +39798,6 @@
 "size": "469",
 "fuzzyMatchPercent": 0.0,
 "address": "4255280"
-},
-{
-"name": "FUN_004133b0",
-"size": "496",
-"fuzzyMatchPercent": 0.0,
-"address": "4273072"
 },
 {
 "name": "FUN_0041b230",
@@ -39764,42 +39866,6 @@
 "address": "4355168"
 },
 {
-"name": "FUN_00427960",
-"size": "1192",
-"fuzzyMatchPercent": 0.0,
-"address": "4356448"
-},
-{
-"name": "FUN_004280d0",
-"size": "419",
-"fuzzyMatchPercent": 0.0,
-"address": "4358352"
-},
-{
-"name": "FUN_00428280",
-"size": "170",
-"fuzzyMatchPercent": 0.0,
-"address": "4358784"
-},
-{
-"name": "FUN_004283b0",
-"size": "159",
-"fuzzyMatchPercent": 0.0,
-"address": "4359088"
-},
-{
-"name": "FUN_00428470",
-"size": "29",
-"fuzzyMatchPercent": 0.0,
-"address": "4359280"
-},
-{
-"name": "FUN_00428490",
-"size": "29",
-"fuzzyMatchPercent": 0.0,
-"address": "4359312"
-},
-{
 "name": "FUN_0042889b",
 "size": "609",
 "fuzzyMatchPercent": 0.0,
@@ -39842,42 +39908,6 @@
 "address": "4375888"
 },
 {
-"name": "FUN_00434610",
-"size": "391",
-"fuzzyMatchPercent": 0.0,
-"address": "4408848"
-},
-{
-"name": "FUN_004347c0",
-"size": "76",
-"fuzzyMatchPercent": 0.0,
-"address": "4409280"
-},
-{
-"name": "FUN_004355d0",
-"size": "493",
-"fuzzyMatchPercent": 0.0,
-"address": "4412880"
-},
-{
-"name": "FUN_00437190",
-"size": "153",
-"fuzzyMatchPercent": 0.0,
-"address": "4419984"
-},
-{
-"name": "FUN_00437990",
-"size": "160",
-"fuzzyMatchPercent": 0.0,
-"address": "4422032"
-},
-{
-"name": "FUN_00437a30",
-"size": "173",
-"fuzzyMatchPercent": 0.0,
-"address": "4422192"
-},
-{
 "name": "FUN_00442330",
 "size": "1134",
 "fuzzyMatchPercent": 0.0,
@@ -39908,40 +39938,10 @@
 "address": "4617136"
 },
 {
-"name": "FUN_004689b0",
-"size": "224",
-"fuzzyMatchPercent": 0.0,
-"address": "4622768"
-},
-{
-"name": "FUN_00480c60",
-"size": "2028",
-"fuzzyMatchPercent": 0.0,
-"address": "4721760"
-},
-{
-"name": "FUN_00481450",
-"size": "2031",
-"fuzzyMatchPercent": 0.0,
-"address": "4723792"
-},
-{
-"name": "FUN_00481c40",
-"size": "2016",
-"fuzzyMatchPercent": 0.0,
-"address": "4725824"
-},
-{
 "name": "FUN_00482420",
 "size": "2368",
 "fuzzyMatchPercent": 0.0,
 "address": "4727840"
-},
-{
-"name": "FUN_00482d60",
-"size": "1078",
-"fuzzyMatchPercent": 0.0,
-"address": "4730208"
 },
 {
 "name": "FUN_004866b0",

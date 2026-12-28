@@ -415,6 +415,14 @@ void FUN_00465e50(void)
     FUN_004650b0(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
 }
 
+void FUN_00465e50_twin(void)
+{
+    char szTmp[512];
+
+    sprintf(szTmp, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
+    FUN_004650b0(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
+}
+
 void fn_vDrawClassicPage(void)
 {
     float Y;
@@ -1234,6 +1242,68 @@ void fn_vDrawGlobalInfo(void)
     FUN_004650b0(890.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
 
     FUN_00468600();
+}
+
+void DrawCurrentPage(void)
+{
+    switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
+    {
+    case eLevelTypePage:
+        FUN_00465810();
+        break;
+    case 5:
+        FUN_00467030();
+        break;
+    case eAudioOptionTypePage:
+        FUN_004671d0();
+        break;
+    case eLoadFileTypePage:
+        FUN_00467840();
+        break;
+    case eSaveFileTypePage:
+        fn_vDrawSavePage();
+        break;
+    case eArcadeTypePage:
+        fn_vDrawArcadePage();
+        break;
+    case eXTraTypePage:
+        fn_vDrawXTraPage();
+        break;
+    case eCinematicTypePage:
+        fn_vDrawCinematicPage();
+        break;
+    case eAlbumTypePage:
+        FUN_00468380();
+        break;
+    case eHallOfFameTypePage:
+        FUN_00468040();
+        break;
+    case eControlOptionTypePage:
+        FUN_004663e0();
+        break;
+    case eVideoOptionTypePage:
+        fn_vDrawVideoOptionPage();
+        break;
+    case eCenterScreenTypePage:
+        FUN_00465e50_twin();
+        break;
+    case ePal60_1_TypePage:
+    case ePal60_2_TypePage:
+    case eProgressive_1_TypePage:
+    case eProgressive_2_TypePage:
+        FUN_00465e50();
+        break;
+    case ePal60_3_TypePage:
+    case eProgressive_3_TypePage:
+        FUN_00465dd0();
+        break;
+    case eEndOfGamePage:
+        fn_vDrawRecapPage();
+        break;
+    default:
+        fn_vDrawClassicPage();
+        break;
+    }
 }
 
 void DrawTitle(void)

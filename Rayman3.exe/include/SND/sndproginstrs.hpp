@@ -53,6 +53,16 @@ struct tdstOutParam
     void         *m_pvValue;
 };
 
+template <class T> inline T fn_oUnknownInlinedRead(const unsigned char *p_ucBase, unsigned int uiOffset)
+{
+    return *(const T *)&p_ucBase[uiOffset];
+}
+
+template <class T> inline void fn_vUnknownInlinedWrite(unsigned char *p_ucBase, unsigned int uiOffset, T oValue)
+{
+    *(T *)&p_ucBase[uiOffset] = oValue;
+}
+
 class CProgExecContext
 {
 public:

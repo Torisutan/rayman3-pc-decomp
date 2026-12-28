@@ -8,16 +8,16 @@ public headers per module with an umbrella header, private headers beside the so
 
 ## Status
 
-**`Rayman3.exe`**: 5835 functions of the game in `.text` (1,185,657 bytes). **5593 are byte-exact** (92.89% of the code); 0 more compile to the right length but differ.
+**`Rayman3.exe`**: 5835 functions of the game in `.text` (1,185,745 bytes). **5611 are byte-exact** (93.85% of the code); 0 more compile to the right length but differ.
 
 Not counted: 421,134 bytes of third-party code linked into the exe (Visual C++ runtime, Direct3D 8.1 utility library, libpng 1.0.9, zlib 1.1.3, IJG jpeg 6b, the MPEG audio decoder of maplay 1.90), matched against builds of those libraries, not decompiled.
 
 | Module | Byte-exact | Exact bytes |
 |---|---:|---:|
 | AI | 1029 | 260,118 |
-| GAM | 1075 | 170,629 |
-| SND | 1551 | 165,326 |
-| GLI | 576 | 157,689 |
+| GAM | 1076 | 170,849 |
+| SND | 1564 | 169,358 |
+| GLI | 580 | 164,842 |
 | Ago | 289 | 100,847 |
 | MEC | 115 | 61,266 |
 | COL | 92 | 32,493 |
@@ -52,7 +52,7 @@ Not counted: 421,134 bytes of third-party code linked into the exe (Visual C++ r
 | PCS | 1 | 72 |
 | fmn | 2 | 47 |
 
-_Generated on 2026-12-27._
+_Generated on 2026-12-28._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

@@ -408,6 +408,76 @@ bool usnd::CPCStreamWavResObj::fv_bIsPlaying(void)
     return bPlaying;
 }
 
+void usnd::CPCStreamWavResObj::f_vNotifyTargets(void)
+{
+    int            iPos = m_uiPos;
+    sUnknownWav17 *po_First;
+    sUnknownWav17 *po_Last;
+    sUnknownWav17 *po_Wait;
+
+    if (m_poMarkerSource)
+        iPos = m_poMarkerSource->f_uiGetCurPos();
+    po_First = f_pGetNextNotif(iPos);
+    if (po_First && po_First->m_iPos > iPos)
+        po_First = NULL;
+    po_Last = po_First;
+    if (po_Last)
+    {
+        while (po_Last->m_poNext && po_Last->m_poNext->m_iPos == iPos)
+            po_Last = po_Last->m_poNext;
+        if (po_First->m_poPrev)
+            po_First->m_poPrev->m_poNext = po_Last->m_poNext;
+        else
+            m_poFirstWait = po_Last->m_poNext;
+        if (po_Last->m_poNext)
+            po_Last->m_poNext->m_poPrev = po_First->m_poPrev;
+        po_Last->m_poNext = NULL;
+        po_First->m_poPrev = NULL;
+    }
+    for (po_Wait = po_First; po_Wait; po_Wait = po_Wait->m_poNext)
+    {
+        if (!(po_Wait->m_ucFlags & 1))
+        {
+            po_Wait->m_poTarget->fv_vNotify(this, &po_Wait->m_poName);
+            if (po_Wait->m_ucFlags & 2)
+                po_Wait->m_poTarget->fv_vRelease();
+        }
+        else if (m_poMarkerSource)
+        {
+            CTimer *po_Timer = NULL;
+            tdoTimers::iterator o_It = m_oTimers.begin();
+            while (o_It != m_oTimers.end() && (*o_It)->f_bIsSet())
+                o_It++;
+            if (o_It != m_oTimers.end())
+                po_Timer = *o_It;
+            else
+            {
+                po_Timer = new CTimer;
+                m_oTimers.insert(po_Timer);
+            }
+            unsigned int uiNbSamples = m_poMarkerSource->f_uiGetPulledSamples();
+            unsigned int uiDelay = (uiNbSamples + m_poAhead->f_uiUnknownNbSamples()) * 1000;
+
+            uiDelay = uiDelay / m_poSource->f_roGetFormat().m_uiFrequency + DAT_005b9c18;
+
+            if (!(po_Wait->m_ucFlags & 2))
+                po_Wait->m_poTarget->fv_vAddRef();
+            po_Timer->f_bSet(uiDelay, 1, po_Wait->m_poTarget, &po_Wait->m_poName, false);
+        }
+    }
+    while (po_First)
+    {
+        po_Wait = po_First;
+        po_First = po_First->m_poNext;
+        if (po_Wait->m_ucFlags & 2)
+            delete po_Wait;
+        else
+            f_vInsertNotif(po_Wait);
+    }
+    if (m_poMarkerSource)
+        FUN_004135d0(m_poMarkerSource->f_uiGetCurPos() + 1);
+}
+
 void usnd::CPCStreamWavResObj::FUN_004135a0(unsigned int uiPos)
 {
     if (m_poMarkerSource)

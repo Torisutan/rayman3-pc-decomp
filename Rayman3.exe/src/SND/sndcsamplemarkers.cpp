@@ -28,6 +28,11 @@ unsigned int usnd::CSimpleTriggerBox::f_uiGetCurPos(void)
     return m_uiPos;
 }
 
+unsigned int usnd::CSimpleTriggerBox::f_uiGetPulledSamples(void)
+{
+    return m_uiNbGiven;
+}
+
 void usnd::CSimpleTriggerBox::f_vSetEndNotif(CNotifTarget *po_Target, void *pv_Param)
 {
     m_poEndTarget = po_Target;

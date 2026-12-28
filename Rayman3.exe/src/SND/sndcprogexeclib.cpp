@@ -101,6 +101,33 @@ void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, uns
         CPrgDbgCtrl::fs_roGetInst().f_roGetInterf().fv_vOutput(ro_Context, "<NULL>");
 }
 
+void usnd::CProgExecLib::fs_vCreateRes(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    if (!p_ucParams)
+        return;
+
+    unsigned int uiHighWord = fn_oUnknownInlinedRead<unsigned int>(p_ucParams, 0);
+    unsigned int uiLowWord = fn_oUnknownInlinedRead<unsigned int>(p_ucParams, 4);
+
+    CUUID     o_Id(uiHighWord, uiLowWord);
+    CResData *poResData = (CResData *)CIdObjPtrMgr::fs_roGetInst().f_poGetIdObj(o_Id);
+    CObjPtr   o_Dest(ro_Context);
+
+    if (o_Dest.f_bWriteAccess())
+    {
+        if (poResData)
+        {
+            CResObj *poObj = poResData->fv_poCreateResObj();
+
+            ro_Context.m_poContext->fv_bAddRunningObj(*poObj, *ro_Context.m_poResObj, true);
+            o_Dest.f_vWrite(poObj);
+            ro_Context.m_poContext->fv_vReleaseRunningObjRef(*poObj);
+        }
+        else
+            o_Dest.f_vWrite(0);
+    }
+}
+
 void usnd::CProgExecLib::fs_vfAbs(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
     CFloatPtr o_Dest(ro_Context);
@@ -331,13 +358,47 @@ void usnd::CProgExecLib::fs_vsLeft(CProgExecContext &ro_Context, unsigned char *
 {
     sstring     &ro_String = **(sstring **)p_ucParams;
     unsigned int uiNb = ((unsigned int *)p_ucParams)[1];
-    const char  *cz_String = ro_String.c_str();
     unsigned int uiSize = ro_String.length();
 
     if (uiNb > uiSize)
         uiNb = uiSize;
 
-    sstring    o_Result(cz_String, uiNb);
+    sstring    o_Result = ro_String.f_oUnknownSubString(0, uiNb);
+    CStringPtr o_Dest(ro_Context);
+
+    o_Dest.f_bWriteAccess();
+    o_Dest.f_vWrite(o_Result.c_str());
+}
+
+void usnd::CProgExecLib::fs_vsRight(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    sstring     &ro_String = **(sstring **)p_ucParams;
+    unsigned int uiNb = ((unsigned int *)p_ucParams)[1];
+    unsigned int uiSize = ro_String.length();
+
+    if (uiNb > uiSize)
+        uiNb = uiSize;
+
+    sstring    o_Result = ro_String.f_oUnknownSubString(uiSize - uiNb, uiNb);
+    CStringPtr o_Dest(ro_Context);
+
+    o_Dest.f_bWriteAccess();
+    o_Dest.f_vWrite(o_Result.c_str());
+}
+
+void usnd::CProgExecLib::fs_vsMid(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    sstring     &ro_String = **(sstring **)p_ucParams;
+    unsigned int uiFirst = ((unsigned int *)p_ucParams)[1];
+    unsigned int uiNb = ((unsigned int *)p_ucParams)[2];
+    unsigned int uiSize = ro_String.length();
+
+    if (uiFirst > uiSize)
+        uiFirst = uiSize;
+    if (uiNb > uiSize - uiFirst)
+        uiNb = uiSize - uiFirst;
+
+    sstring    o_Result = ro_String.f_oUnknownSubString(uiFirst, uiNb);
     CStringPtr o_Dest(ro_Context);
 
     o_Dest.f_bWriteAccess();

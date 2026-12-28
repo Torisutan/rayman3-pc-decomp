@@ -12,6 +12,8 @@
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 
+static __inline void GLI_vUnknownSetTexture(long _lStage);
+
 extern BOOL DAT_005f5e30;
 extern unsigned char DAT_005f5e3a;
 BOOL FUN_00497aa0(void);
@@ -204,12 +206,6 @@ void FUN_0047d360(void)
     DAT_005bfa11 = 0xFF;
 }
 
-long FUN_0047d390(void)
-{
-    FUN_0047d360();
-    return 1;
-}
-
 static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_ *p_stMulti)
 {
     if (p_stMulti->c_UVSource < 4)
@@ -249,8 +245,8 @@ static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMulti
     {
         DAT_005bf9d0.m[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
         DAT_005bf9d0.m[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
-        DAT_005bf9d0.m[0][1] = -(p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleV);
-        DAT_005bf9d0.m[1][1] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleV;
+        DAT_005bf9d0.m[0][1] = -(MTH_M_xMul(p_stMulti->a2_fDynamicRot[1], p_stMulti->fScaleV));
+        DAT_005bf9d0.m[1][1] = MTH_M_xMul(p_stMulti->a2_fDynamicRot[0], p_stMulti->fScaleV);
         DAT_005bf9d0.m[2][0] = p_stMulti->a2_fDynamicTrans[0];
         DAT_005bf9d0.m[2][1] = p_stMulti->a2_fDynamicTrans[1];
         if (DAT_007eb020[_lStage].xTextureTransformFlags != 2.0f)
@@ -260,6 +256,22 @@ static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMulti
         }
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &DAT_005bf9d0);
     }
+}
+
+long FUN_0047d390(void)
+{
+    FUN_0047d360();
+    return 1;
+}
+
+static __inline void GLI_vUnknownSetTexture(long _lStage)
+{
+    if (DAT_007eb020[_lStage].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, _lStage, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
+        DAT_007eb020[_lStage].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+    }
+    GLI_vSetTextureTransform(_lStage, DAT_007eafac);
 }
 
 void FUN_0047d3a0(void)
@@ -1030,6 +1042,105 @@ void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
         else
             p_stElement->ulUnknown48 = 0;
     }
+}
+
+void FUN_00480c60(void)
+{
+    if (DAT_007eaf60.ulAlphaTestEnable == TRUE)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHATESTENABLE, FALSE);
+        DAT_007eaf60.ulAlphaTestEnable = FALSE;
+    }
+    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
+    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+    GLI_vUnknownSetTexture(0);
+    DAT_007eafac++;
+    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_BLENDCURRENTALPHA);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_BLENDCURRENTALPHA);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
+    GLI_vUnknownSetTexture(1);
+}
+
+void FUN_00481450(void)
+{
+    if (DAT_007eaf60.ulAlphaTestEnable == TRUE)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHATESTENABLE, FALSE);
+        DAT_007eaf60.ulAlphaTestEnable = FALSE;
+    }
+    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
+    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+    GLI_vUnknownSetTexture(0);
+    DAT_007eafac++;
+    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_ADD);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_TEXTURE);
+    GLI_vUnknownSetTexture(1);
+}
+
+void FUN_00481c40(void)
+{
+    if (DAT_007eaf60.ulAlphaTestEnable == TRUE)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHATESTENABLE, FALSE);
+        DAT_007eaf60.ulAlphaTestEnable = FALSE;
+    }
+    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
+    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+    GLI_vUnknownSetTexture(0);
+    DAT_007eafac++;
+    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
+    GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_TEXTURE);
+    GLI_vUnknownSetTexture(1);
+}
+
+void FUN_00482d60(void)
+{
+    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
+    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE2X);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+    GLI_vUnknownSetTexture(0);
 }
 
 void FUN_004831a0(unsigned long ulFunction)

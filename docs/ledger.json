@@ -2213,6 +2213,12 @@
   "len": 139,
   "status": "EXACT"
  },
+ "004133b0": {
+  "name": "?f_vNotifyTargets@CPCStreamWavResObj@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
+  "len": 496,
+  "status": "EXACT"
+ },
  "004135a0": {
   "name": "?FUN_004135a0@CPCStreamWavResObj@usnd@@QAEXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstreamwavresobj.cpp",
@@ -6413,6 +6419,12 @@
   "len": 5,
   "status": "EXACT"
  },
+ "00427960": {
+  "name": "?fv_vReadFromFlow@CWavResData@usnd@@UAEXAAVCSrcFlow@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 1192,
+  "status": "EXACT"
+ },
  "00427e10": {
   "name": "?FUN_00427e10@CWavResData@usnd@@QAEXI_N@Z",
   "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
@@ -6431,6 +6443,18 @@
   "len": 143,
   "status": "EXACT"
  },
+ "004280d0": {
+  "name": "?insert@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBIUCUUID@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 419,
+  "status": "EXACT"
+ },
+ "00428280": {
+  "name": "?clear@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAEXXZ",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 170,
+  "status": "EXACT"
+ },
  "00428330": {
   "name": "?erase@?$stree@PAV?$TTypedVar@M@usnd@@U?$spair@QAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@@2@U_Kfn@?$smap@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@U?$sallocator@UCVarModifier@CActorModifiers@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
@@ -6443,10 +6467,28 @@
   "len": 57,
   "status": "EXACT"
  },
+ "004283b0": {
+  "name": "?_Insert@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@2@U?$less@I@2@U?$sallocator@UCUUID@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeNode@12@0ABU?$spair@$$CBIUCUUID@usnd@@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 159,
+  "status": "EXACT"
+ },
  "00428450": {
   "name": "?_Buynode@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAEPAUsTreeNode@12@PAU312@W4_Redbl@streebase@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
   "len": 27,
+  "status": "EXACT"
+ },
+ "00428470": {
+  "name": "?_Construct@usnd@@YAXPAU?$spair@$$CBIUCUUID@usnd@@@1@ABU21@@Z",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 29,
+  "status": "EXACT"
+ },
+ "00428490": {
+  "name": "??0?$spair@$$CBIUCUUID@usnd@@@usnd@@QAE@ABU01@@Z",
+  "src": "Rayman3.exe/src/SND/sndcwavresdata.cpp",
+  "len": 29,
   "status": "EXACT"
  },
  "004284b0": {
@@ -7764,8 +7806,8 @@
   "status": "EXACT"
  },
  "004300f0": {
-  "name": "?f_roGetInterf@CPrgDbgCtrl@usnd@@QAEAAVCPrgDbgInterf@2@XZ",
-  "src": "Rayman3.exe/src/SND/sndcprgdbgctrl.cpp",
+  "name": "?f_uiGetCurrentLanguage@CLanguageMng@usnd@@QAEIXZ",
+  "src": "Rayman3.exe/src/SND/sndclanguagemng.cpp",
   "len": 3,
   "status": "EXACT"
  },
@@ -8765,6 +8807,18 @@
   "len": 52,
   "status": "EXACT"
  },
+ "00434610": {
+  "name": "?fs_vPushRef@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcproginstrs2.cpp",
+  "len": 428,
+  "status": "EXACT"
+ },
+ "004347c0": {
+  "name": "?fs_vPushResId@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcproginstrs2.cpp",
+  "len": 76,
+  "status": "EXACT"
+ },
  "00434810": {
   "name": "?fs_vPushResIdImm@CProgInstrs2@usnd@@SAXAAVCProgExecContext@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcproginstrs2.cpp",
@@ -8835,6 +8889,12 @@
   "name": "?fs_vReadEnum@CBaseProgInstrs@usnd@@SAXAAVCProgExecContext@2@AAG@Z",
   "src": "Rayman3.exe/src/SND/sndcbaseproginstrs.cpp",
   "len": 278,
+  "status": "EXACT"
+ },
+ "004355d0": {
+  "name": "?fs_vReadResId@CBaseProgInstrs@usnd@@SAXAAVCProgExecContext@2@AAUCUUID@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcbaseproginstrs.cpp",
+  "len": 548,
   "status": "EXACT"
  },
  "00435800": {
@@ -8969,6 +9029,12 @@
   "len": 70,
   "status": "EXACT"
  },
+ "00437190": {
+  "name": "?fs_vCreateRes@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
+  "len": 153,
+  "status": "EXACT"
+ },
  "00437230": {
   "name": "?fs_vfAbs@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
   "src": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
@@ -9075,6 +9141,18 @@
   "name": "?fs_vsLeft@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
   "src": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
   "len": 157,
+  "status": "EXACT"
+ },
+ "00437990": {
+  "name": "?fs_vsRight@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
+  "len": 160,
+  "status": "EXACT"
+ },
+ "00437a30": {
+  "name": "?fs_vsMid@CProgExecLib@usnd@@SAXAAVCProgExecContext@2@PAE@Z",
+  "src": "Rayman3.exe/src/SND/sndcprogexeclib.cpp",
+  "len": 173,
   "status": "EXACT"
  },
  "00437ae0": {
@@ -15395,6 +15473,12 @@
   "len": 660,
   "status": "EXACT"
  },
+ "004689b0": {
+  "name": "DrawCurrentPage",
+  "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
+  "len": 220,
+  "status": "EXACT"
+ },
  "00468a90": {
   "name": "DrawTitle",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DisplayMenu2D.c",
@@ -17247,6 +17331,30 @@
   "name": "FUN_00480c20",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
   "len": 56,
+  "status": "EXACT"
+ },
+ "00480c60": {
+  "name": "FUN_00480c60",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 2028,
+  "status": "EXACT"
+ },
+ "00481450": {
+  "name": "FUN_00481450",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 2031,
+  "status": "EXACT"
+ },
+ "00481c40": {
+  "name": "FUN_00481c40",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 2016,
+  "status": "EXACT"
+ },
+ "00482d60": {
+  "name": "FUN_00482d60",
+  "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
+  "len": 1078,
   "status": "EXACT"
  },
  "004831a0": {

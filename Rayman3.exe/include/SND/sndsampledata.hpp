@@ -431,6 +431,7 @@ public:
 class CUnknownSmp11 : public CPullingBox, public CPulledBox
 {
 public:
+    unsigned int f_uiUnknownNbSamples(void) { return m_poBuffer->FUN_0041a000(); }
     SND_M_UsndNewDelete
     CUnknownSmp11(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
     ~CUnknownSmp11() { m_poBuffer->FUN_00419ee0(); }

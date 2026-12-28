@@ -286,7 +286,10 @@ typedef struct _D3DVIEWPORT8
 #define D3DTOP_SELECTARG2       3
 #define D3DTOP_MODULATE         4
 #define D3DTOP_MODULATE2X       5
+#define D3DTOP_ADD              7
+#define D3DTOP_BLENDCURRENTALPHA 16
 #define D3DTA_DIFFUSE           0
+#define D3DTA_CURRENT           1
 #define D3DTA_TEXTURE           2
 #define D3DTSS_TEXTURETRANSFORMFLAGS 24
 #define D3DTSS_MAGFILTER        16
