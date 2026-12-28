@@ -4,7 +4,7 @@
 #include "ENG.h"
 #include "HMU.h"
 #include "TEX.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GLI/Specif/PC_TextureCompression.h"
 #include "GLI/Specif/PC_TextureFormat.h"

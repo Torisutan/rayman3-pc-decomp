@@ -122,6 +122,7 @@ public:
     virtual CIdObj *f_poLoadIdObj(const CUUID &ro_Id);
     virtual bool f_bLoadBank(const char *cz_FileName);
     void f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count);
+    CIdObjInfo *f_poUnknownGetInfo(const CUUID &ro_Id);
     void f_vClearIndex(void);
     void fv_FlushCache(void);
     CIdObjIndex m_oIndex;

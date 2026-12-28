@@ -6,7 +6,7 @@
 #include "GAM.h"
 #include "ago.h"
 #include "GLI/Specif/d3d8.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include <stdlib.h>

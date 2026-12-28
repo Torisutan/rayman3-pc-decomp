@@ -19,7 +19,7 @@
 #include "PO.h"
 #include "SCT.h"
 #include "SPO.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "PLD.h"
 #include "TXT.h"
 #include "VID.h"

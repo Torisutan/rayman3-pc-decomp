@@ -115,6 +115,15 @@ void usnd::CIdObjLoader::fv_FlushCache(void)
     m_oIdObjsCache.clear();
 }
 
+CIdObjInfo *usnd::CIdObjLoader::f_poUnknownGetInfo(const CUUID &ro_Id)
+{
+    CIdObjIndex::iterator it = m_oIndex.find(ro_Id);
+
+    if (it == m_oIndex.end())
+        return NULL;
+    return &(*it).second;
+}
+
 void usnd::CIdObjLoader::f_vClearIndex(void)
 {
     m_oIndex.clear();

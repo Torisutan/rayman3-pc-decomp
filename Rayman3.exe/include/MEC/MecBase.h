@@ -2,19 +2,13 @@
 #define __MEC_MECBASE_H__
 
 #include "HDL.h"
-#include "MTH/MTH3d.h"
 
 struct DNM_stDynamics;
+struct DNM_stParsingDatas;
 struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
-
-struct DNM_stParsingDatas {
-    struct MTH3D_tdstVector_ stPosition;
-    float xOutAlpha;
-    struct MTH3D_tdstVector_ stVector;
-};
 
 extern float MEC_g_xClimbSpeedLimit;
 extern int g_iNewMecaTribe;

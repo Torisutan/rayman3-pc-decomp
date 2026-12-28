@@ -128,6 +128,7 @@ public:
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_0041e8a0(const CUUID &ro_Id);
     void FUN_0041ea10(CVarData *po_Data, const char *cz_Name);
+    CVarData *f_poUnknownGetVar(const char *cz_Name);
     void FUN_0041eb50(void);
     void FUN_0041e7f0(CVarAccess *po_VarAccess);
     bool          m_b3D;

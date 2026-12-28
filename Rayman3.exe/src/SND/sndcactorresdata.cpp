@@ -66,6 +66,15 @@ void usnd::CActorResData::FUN_0041ea10(CVarData *po_Data, const char *cz_Name)
     m_oVars.insert(CVarDataMap::V(cz_Name, po_Data));
 }
 
+CVarData *usnd::CActorResData::f_poUnknownGetVar(const char *cz_Name)
+{
+    CVarDataMap::iterator it = m_oVars.find(cz_Name);
+
+    if (it == m_oVars.end())
+        return NULL;
+    return (*it).second;
+}
+
 void usnd::CActorResData::FUN_0041eb50(void)
 {
     for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)

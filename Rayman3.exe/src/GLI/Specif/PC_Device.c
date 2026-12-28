@@ -11,7 +11,7 @@
 #include "GAM.h"
 #include "GEO.h"
 #include "TXT.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include <string.h>
 

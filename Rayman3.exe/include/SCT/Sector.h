@@ -23,7 +23,9 @@
 #include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "GAM/SOL.h"
 #include "GAM/STRUCTUR/Anim_s.h"
+#include "GAM/STRUCTUR/Objects.h"
 #include "GAM/STRUCTUR/ObjsTbls.h"
+#include "GAM/STRUCTUR/Specif/Elem_3d.h"
 #include "GAM/STRUCTUR/State.h"
 #include "GEO/Element.h"
 #include "GEO/GEO_Ed/GeoObjEd.h"
@@ -33,7 +35,7 @@
 #include "IPT/IPT_Str.h"
 #include "LST/LstDef2.h"
 #include "MEC/DNMRepor.h"
-#include "MEC/MecBase.h"
+#include "MEC/ParsData.h"
 #include "MEC/dnmdynam.h"
 #include "MOR/specif/morph.h"
 #include "PCS/PCS_Str.h"
@@ -41,9 +43,9 @@
 #include "SPO/HieDef.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/VisuS_st.h"
-#include "GLI/Specif/cache.h"
 #include "GLI/Specif/light_st.h"
 #include "GLI/Specif/mater_st.h"
+#include "GLI/Specif/textu_st.h"
 
 struct AI_tdstMind_;
 struct CINE_tdstChannelLink_;
@@ -59,18 +61,11 @@ struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 struct PO_tdstPhysicalObject_;
 struct tdstAnim3d_;
-struct tdstCineinfo_;
-struct tdstCollSet_;
 struct tdstComport_;
 struct tdstCouple_;
-struct tdstDynam_;
+struct tdstEngineObject_;
 struct tdstFamilyList_;
-struct tdstMSLight_;
-struct tdstMSSound_;
-struct tdstMSWay_;
-struct tdstMicro_;
 struct tdstObjectsTablesList_;
-struct tdstSectInfo_;
 struct tdstState_;
 
 typedef union {
@@ -452,29 +447,6 @@ struct tdstCollideZdxList_ {
 
 struct tdstCsaList_ {
     struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt hZoneSetEncapsulationList;
-};
-
-struct tdstElement3d_ {
-    unsigned short wElement : 15;
-    unsigned short bf1ActiveStatus : 1;
-    unsigned char ucChannelNumber;
-    unsigned char eTypeOfElement;
-    unsigned char ucTransparency;
-    unsigned char ucAnimLevel;
-};
-
-struct tdstEngineObject_ {
-    struct tdst3dData_* h_3dData;
-    struct tdstStandardGame_* h_StandardGame;
-    struct tdstDynam_* h_Dynam;
-    struct tdstBrain_* h_Brain;
-    struct tdstCineinfo_* h_Cineinfo;
-    struct tdstCollSet_* h_CollSet;
-    struct tdstMSWay_* h_MSWay;
-    struct tdstMSLight_* h_MSLight;
-    struct tdstSectInfo_* h_SectInfo;
-    struct tdstMicro_* h_Micro;
-    struct tdstMSSound_* h_MSSound;
 };
 
 struct tdstMorphChannelList_ {

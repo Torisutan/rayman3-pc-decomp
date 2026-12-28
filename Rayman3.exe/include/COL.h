@@ -14,18 +14,7 @@
 #include "COL/IntersGO.h"
 #include "COL/OctreeGO.h"
 
-#include "MTH/MTH3d.h"
-
 struct COL_tdstGVForCollision_;
-
-struct GLI_tdstDataOfElement_ {
-    struct MTH3D_tdstVector_ stHit;
-    float xDistance;
-    short xElements;
-    short xIndexOfFace;
-    short xIndexOfEdge;
-    short xIndexOfPoint;
-};
 
 #define R3_COL_H
 

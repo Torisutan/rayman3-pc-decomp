@@ -4,7 +4,7 @@
 #include "SPO.h"
 #include "GLD.h"
 #include <string.h>
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DeviceState.h"

@@ -1,12 +1,21 @@
 #ifndef __PIC_PICK_ST_H__
 #define __PIC_PICK_ST_H__
 
-#include "COL.h"
+#include "MTH/MTH3d.h"
 
 enum PIC_tdeModePicking_ {
     PIC_C_ModePickingFace = 0,
     PIC_C_ModePickingEdge = 1,
     PIC_C_ModePickingPoint = 2,
+};
+
+struct GLI_tdstDataOfElement_ {
+    struct MTH3D_tdstVector_ stHit;
+    float xDistance;
+    short xElements;
+    short xIndexOfFace;
+    short xIndexOfEdge;
+    short xIndexOfPoint;
 };
 
 struct PIC_tdstPickedObject_ {

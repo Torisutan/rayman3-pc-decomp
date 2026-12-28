@@ -1283,6 +1283,12 @@
   "len": 152,
   "status": "EXACT"
  },
+ "0040ee30": {
+  "name": "?insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@U_Kfn@?$smap@UCUUID@usnd@@VCIdObjInfo@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@U_Kfn@?$smap@UCUUID@usnd@@VCIdObjInfo@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@2@U?$less@UCUUID@usnd@@@2@V?$CIndexAllocator@VCIdObjInfo@usnd@@$0EE@@2@@usnd@@_N@2@ABU?$spair@$$CBUCUUID@usnd@@VCIdObjInfo@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
+  "len": 469,
+  "status": "EXACT"
+ },
  "0040f010": {
   "name": "?insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$smap@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@U?$sallocator@PAVCIdObj@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@@Z",
   "src": "Rayman3.exe/src/SND/sndcidobjloader.cpp",
@@ -4947,6 +4953,12 @@
   "name": "?erase@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$sset@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@U?$sallocator@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAE?AUiterator@12@U312@@Z",
   "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
   "len": 105,
+  "status": "EXACT"
+ },
+ "0041f230": {
+  "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$smap@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@U?$sallocator@PAVCVarData@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@@Z",
+  "src": "Rayman3.exe/src/SND/sndcactorresdata.cpp",
+  "len": 469,
   "status": "EXACT"
  },
  "0041f410": {

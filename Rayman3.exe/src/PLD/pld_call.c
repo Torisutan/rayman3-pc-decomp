@@ -23,7 +23,7 @@
 #include "AI/AIBase/ActParam.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/VisuS_st.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/light_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "SCT.h"

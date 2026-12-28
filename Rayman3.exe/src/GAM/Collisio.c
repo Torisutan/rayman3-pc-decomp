@@ -1,6 +1,7 @@
 #include "GAM.h"
 
 #include "PCS.h"
+#include "COL.h"
 #include "SPO.h"
 #include "PO.h"
 

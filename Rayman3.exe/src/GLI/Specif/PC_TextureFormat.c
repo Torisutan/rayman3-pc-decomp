@@ -2,7 +2,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include "MTH.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 
 char DAT_007e7c00[256];

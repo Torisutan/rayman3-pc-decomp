@@ -3,7 +3,7 @@
 #include "GLI.h"
 #include "TEX.H"
 #include "MTH.h"
-#include "GLI/Specif/cache.h"
+#include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/mater_st.h"
 #include "HMU.h"

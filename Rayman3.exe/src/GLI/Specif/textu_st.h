@@ -1,5 +1,5 @@
-#ifndef __GLI_SPECIF_CACHE_H__
-#define __GLI_SPECIF_CACHE_H__
+#ifndef __GLI_SPECIF_TEXTU_ST_H__
+#define __GLI_SPECIF_TEXTU_ST_H__
 
 struct GLI_tdstTexture_ {
     int bIsAvailable;
