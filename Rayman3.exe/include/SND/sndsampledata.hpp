@@ -67,6 +67,12 @@ class CUnknownSmp14 : public CPullingBox, public CPulledBox
 public:
     CUnknownSmp14(unsigned int uiNbSamples) : m_uiUnknown8(0xFFFFFFFF), m_uiNbSamples(uiNbSamples), m_bDone(false), m_poSource(NULL) {}
     ~CUnknownSmp14();
+
+    void f_vUnknownReset(unsigned int uiNbSamples)
+    {
+        m_uiNbSamples = uiNbSamples;
+        m_bDone = false;
+    }
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     unsigned int  m_uiUnknown8;
@@ -84,6 +90,14 @@ public:
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     void FUN_0042bdc0(CWaveBlock &ro_Data, unsigned int uiSize);
     bool FUN_0042be40(void);
+
+    void f_vUnknownReset(void)
+    {
+        m_p_ucRead = m_p_ucBuffer;
+        m_p_ucWrite = m_p_ucBuffer;
+        m_uiNbBytes = 0;
+        m_bEnd = false;
+    }
     unsigned int      m_uiUnknown8;
     unsigned int      m_uiNbSamples;
     unsigned int      m_uiNbBlocks;

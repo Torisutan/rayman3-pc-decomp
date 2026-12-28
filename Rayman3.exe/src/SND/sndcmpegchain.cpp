@@ -58,6 +58,16 @@ void usnd::CUnknownSmp14::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUn
     m_uiUnknown8 = uiUnknown;
 }
 
+unsigned int usnd::CUnknownMpeg4::fv_uiSetPos(unsigned int uiPos)
+{
+    unsigned int uiNewPos = m_poFlow->fv_uiSetPos(m_uiStart + uiPos, CFlow::E_Begin) - m_uiStart;
+
+    m_oBuffer.f_vUnknownReset();
+    m_oSkip.f_vUnknownReset(m_uiSkip);
+    m_oMpeg.FUN_0042bc80(m_poFlow, m_uiNbSamples + m_uiSkip);
+    return uiNewPos;
+}
+
 usnd::CUnknownMpeg4::~CUnknownMpeg4()
 {
 }

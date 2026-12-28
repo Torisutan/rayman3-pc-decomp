@@ -8,6 +8,12 @@ usnd::CUnknownWav4::CUnknownWav4(unsigned int uiNbSamples, const sUnknownWav0 &r
     m_poSamples = new CUnknownWav11(uiNbSamples, ro_Format, bLoop);
 }
 
+usnd::CUnknownWav4::~CUnknownWav4()
+{
+    f_vUnknownStopAll();
+    m_poSamples->f_vRemoveUser();
+}
+
 bool usnd::CUnknownWav4::FUN_00428afc(unsigned int uiChannel)
 {
     CUnknownWav3 *poSound = m_poSounds;

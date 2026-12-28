@@ -311,6 +311,12 @@
   "len": 346,
   "status": "EXACT"
  },
+ "0040a4f0": {
+  "name": "?mfn_s32AddActorType@CLinkTypeActorCont@@QAEHHPBU_tdstAllRetObjectSound@@@Z",
+  "src": "Rayman3.exe/src/SND/sndclinktypeactorcont.cpp",
+  "len": 547,
+  "status": "EXACT"
+ },
  "0040a720": {
   "name": "?_Dec@iterator_base@streebase@usnd@@QAEXXZ",
   "src": "Rayman3.exe/src/SND/sndcactormodifiers.cpp",
@@ -1131,6 +1137,12 @@
   "name": "??0CRolloffParam@usnd@@QAE@MMM@Z",
   "src": "Rayman3.exe/src/SND/sndcrolloffparamctor.cpp",
   "len": 25,
+  "status": "EXACT"
+ },
+ "0040dcb0": {
+  "name": "?f_fGetVolumeFromDistance@CRolloffParam@usnd@@QAEMM@Z",
+  "src": "Rayman3.exe/src/SND/sndcrolloffparamvolume.cpp",
+  "len": 106,
   "status": "EXACT"
  },
  "0040dd20": {
@@ -6071,6 +6083,12 @@
   "len": 17,
   "status": "EXACT"
  },
+ "00425f20": {
+  "name": "?fv_uiSetPos@CUnknownMpeg4@usnd@@UAEII@Z",
+  "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
+  "len": 105,
+  "status": "EXACT"
+ },
  "00425f90": {
   "name": "??_GCUnknownMpeg4@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcmpegchain.cpp",
@@ -6587,6 +6605,12 @@
   "len": 299,
   "status": "EXACT"
  },
+ "0042889b": {
+  "name": "??1CUnknownWav4@usnd@@UAE@XZ",
+  "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
+  "len": 609,
+  "status": "EXACT"
+ },
  "00428afc": {
   "name": "?FUN_00428afc@CUnknownWav4@usnd@@QAE_NI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
@@ -6699,6 +6723,12 @@
   "name": "??_GCUnknownWav4@usnd@@UAEPAXI@Z",
   "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
   "len": 46,
+  "status": "EXACT"
+ },
+ "004294b0": {
+  "name": "?f_bChangeState@CUnknownWav13@usnd@@QAE_NHH@Z",
+  "src": "Rayman3.exe/src/SND/sndcpcstaticsample.cpp",
+  "len": 40,
   "status": "EXACT"
  },
  "004294e0": {

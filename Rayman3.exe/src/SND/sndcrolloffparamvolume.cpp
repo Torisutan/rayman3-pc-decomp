@@ -41,3 +41,15 @@ int FUN_0040dc30(float f_Volume)
     }
     return i_Step;
 }
+
+float usnd::CRolloffParam::f_fGetVolumeFromDistance(float f_Distance)
+{
+    if (m_fSaturationDistance >= f_Distance)
+        return 0.0f;
+    if (m_fStabilisationDistance <= f_Distance)
+        return f_fUnknownGetStabilisationVolume();
+
+    int i_Step = FUN_0040dc30(f_fUnknownGetStabilisationVolume());
+
+    return FUN_0040dc20((int)((m_fStabilisationDistance - f_Distance) / (m_fStabilisationDistance - m_fSaturationDistance) * (127 - i_Step)) + i_Step);
+}

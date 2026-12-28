@@ -116,6 +116,42 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
     return 1;
 }
 
+static inline int fn_bUnknownInlinedIsComplete(const tdstAllRetObjectSound *pst_IActor)
+{
+    return pst_IActor
+        && pst_IActor->X && pst_IActor->Y && pst_IActor->Z
+        && pst_IActor->VX && pst_IActor->VY && pst_IActor->VZ
+        && pst_IActor->REVERB && pst_IActor->ExtraCoef && pst_IActor->Switch && pst_IActor->MicroLink
+        && pst_IActor->pfnPosition && pst_IActor->pfnVelocity && pst_IActor->pfnMicroLink
+        && pst_IActor->pfnRollOff && pst_IActor->pfnInfo;
+}
+
+int CLinkTypeActorCont::mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjectSound *pst_IActor)
+{
+    char  szVolume[256];
+    int   s32_Answer = -1;
+    CVar *po_Volume;
+    const tdstAllRetObjectSound *pst_Interface = &gst_IGhostActor;
+
+    if (fn_bUnknownInlinedIsComplete(pst_IActor))
+        pst_Interface = pst_IActor;
+
+    fn_bGetVolumeLineModifierString(s32_VolId, szVolume, sizeof(szVolume));
+    po_Volume = CGlobalVarAccess::fs_roGetInst().fv_poGetVar(szVolume);
+    if (po_Volume)
+    {
+        CLinkTypeActor *po_Type = new CLinkTypeActor(*(TTypedVar<float> *)po_Volume, DAT_005cfd04, s32_VolId, pst_Interface);
+
+        if (po_Type)
+        {
+            insert(spair<const int, CLinkTypeActor *>(DAT_005cfd04, po_Type));
+            s32_Answer = DAT_005cfd04;
+        }
+        DAT_005cfd04++;
+    }
+    return s32_Answer;
+}
+
 CLinkTypeActor *CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
 {
     CLinkTypeActor *po_Answer = NULL;

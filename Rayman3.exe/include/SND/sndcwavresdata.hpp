@@ -559,6 +559,18 @@ public:
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
     virtual float fv_fGetPan(unsigned int uiChannel);
     virtual bool fv_bUnknown48(void);
+
+    void f_vUnknownStopAll(void)
+    {
+        while (m_poSounds)
+        {
+            CUnknownWav3 *poSound = m_poSounds;
+
+            m_poSounds = m_poSounds->m_poNext;
+            poSound->f_vStop();
+            poSound->m_bUnknown10 = true;
+        }
+    }
     bool FUN_00428afc(unsigned int uiChannel);
     void FUN_00429458(bool bLoop);
     unsigned int   m_uiUnknown4;
