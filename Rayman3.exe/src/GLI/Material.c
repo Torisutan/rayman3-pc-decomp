@@ -296,7 +296,7 @@ void GLI_vRefreshAllCyclingTextures(float xValue)
     gs_fCoefOfMultiplicationForAnimatedTexture += xValue;
 }
 
-void FUN_00485e60(ACP_tdxHandleOfMaterial hMaterial)
+void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
 {
     struct GLI_tdstMultiMaterial_ *p_stStage;
     unsigned long ulSavedMaterialType;

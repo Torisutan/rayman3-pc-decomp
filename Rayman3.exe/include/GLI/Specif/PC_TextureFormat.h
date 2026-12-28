@@ -6,12 +6,12 @@ struct GLI_tdstTexture_;
 
 extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-extern struct GLI_tdstMaterial_ **DAT_005bfad4;
+extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
 
 void TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 void FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 char *FUN_00489fd0(void);
-struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex);
+struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
 void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
 void GLI_fn_vUnallocAllTextures(void);
 long GLI_lComputeTexturesSize(unsigned char ucChannel);

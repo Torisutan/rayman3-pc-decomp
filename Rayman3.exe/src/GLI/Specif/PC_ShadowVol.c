@@ -63,7 +63,7 @@ void FUN_0048c770(void);
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
 
-void FUN_0048b130(long lParam1, long lParam2)
+void GLI_vSetModifierIntensity(long lParam1, long lParam2)
 {
     if (GLI_BIG_GLOBALS->lUnknown_5A6D4 != lParam1 || GLI_BIG_GLOBALS->lUnknown_5A6D8 != lParam2)
     {

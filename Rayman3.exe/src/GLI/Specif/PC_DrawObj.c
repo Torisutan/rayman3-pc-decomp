@@ -72,7 +72,7 @@ extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
 struct GLI_tdstMaterial_ DAT_005e6c58;
-void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
+void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 typedef struct GLI_tdstSpriteToDraw_ {
     char  cType;
@@ -616,7 +616,7 @@ void GLI_vEndWorldSprites(void)
         hSavedMaterial = GLI_BIG_GLOBALS->hCurrentMaterial;
         GLI_BIG_GLOBALS->hCurrentMaterial = DAT_005f5de4;
         DAT_007e6418 = TRUE;
-        FUN_00485e60(DAT_005f5de4);
+        GLI_xRefreshAnimatedTexture(DAT_005f5de4);
         FUN_00494e50();
         FUN_0047fe10();
         GLI_BIG_GLOBALS->hCurrentMaterial = hSavedMaterial;

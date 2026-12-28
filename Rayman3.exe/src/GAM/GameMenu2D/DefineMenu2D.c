@@ -367,7 +367,7 @@ void ActivateInGameMenu2DBonus(int WithExit)
     g_ExitForbidden = WithExit ? 0 : 1;
 }
 
-void FUN_00459210(void)
+void M2D_fn_vDisplayEndOfGameRecapPage(void)
 {
     g_NotRight = 1;
     g_NotLeft = 1;

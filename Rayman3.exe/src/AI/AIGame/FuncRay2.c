@@ -40,7 +40,7 @@ __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
 
 extern long DAT_00754f2c;
-void FUN_00459210(void);
+void M2D_fn_vDisplayEndOfGameRecapPage(void);
 int FUN_004ff000(void);
 void FUN_004ff390(void);
 long FUN_004ff4b0(void);
@@ -2433,7 +2433,7 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
             break;
         case 6003:
             ulValue = 0;
-            FUN_00459210();
+            M2D_fn_vDisplayEndOfGameRecapPage();
             break;
         default:
             ulValue = 0;

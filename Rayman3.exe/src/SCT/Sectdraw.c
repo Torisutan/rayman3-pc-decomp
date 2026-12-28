@@ -295,7 +295,7 @@ void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolut
 
 	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 
-	FUN_0048b130(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
+	GLI_vSetModifierIntensity(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
 
 	a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
 

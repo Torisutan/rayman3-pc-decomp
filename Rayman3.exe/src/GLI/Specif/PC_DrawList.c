@@ -531,7 +531,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
     }
 }
 
-void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstDrawList_ *p_stList;

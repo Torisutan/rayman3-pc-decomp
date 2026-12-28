@@ -28,7 +28,7 @@ unsigned char            DAT_005bfa11;
     ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
 
 void FUN_00494fb0(void);
-void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
+void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 
 void FUN_0047d3a0(void);
 
@@ -40,7 +40,7 @@ void FUN_0047cd10(void)
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
-    FUN_00485e60(p_stGlobals->hCurrentMaterial);
+    GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
     if (p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture && p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture->ucIsLoaded)
         bAlpha = TRUE;
     else
@@ -66,7 +66,7 @@ void FUN_0047cdc0(void)
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
-    FUN_00485e60(p_stGlobals->hCurrentMaterial);
+    GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
     FUN_0047d3a0();
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
     {
@@ -258,7 +258,7 @@ static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMulti
     }
 }
 
-long FUN_0047d390(void)
+long GLI_DRV_bBeginScene(void)
 {
     FUN_0047d360();
     return 1;
@@ -1260,7 +1260,7 @@ void FUN_004834a0(unsigned long ulFunction)
     if (!(p_stGlobals->lDrawModeMask & GLI_C_lIsNotForceDefaultMaterial) || p_stGlobals->hCurrentMaterial == NULL)
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
-    FUN_00485e60(p_stGlobals->hCurrentMaterial);
+    GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
     FUN_004831a0(ulFunction);
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
     {

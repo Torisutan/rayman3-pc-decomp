@@ -11,7 +11,7 @@ extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
 void FUN_0047cd10(void);
 void FUN_0047cdc0(void);
 void FUN_0047d320(void);
-long FUN_0047d390(void);
+long GLI_DRV_bBeginScene(void);
 void FUN_0047e9b0(void);
 void FUN_0047ea10(void);
 void FUN_0047fe10(void);

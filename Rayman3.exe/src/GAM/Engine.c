@@ -99,7 +99,7 @@ void fn_vChooseTheGoodInit(void)
             g_stEngineStructure.bEngineFrozen = 1;
         }
         GLI_fn_vInitInstantFadeIn(4);
-        FUN_0044b2b0();
+        SAV2_fn_vUpdateVibrations();
         break;
 
     case 5:

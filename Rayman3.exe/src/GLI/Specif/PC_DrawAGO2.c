@@ -54,7 +54,7 @@ struct AGO2_BeeParticle_
 
 #define C_Quads 2000
 
-void FUN_00485e60(struct GLI_tdstMaterial_ *hMaterial);
+void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 
 __inline float GLI_xRandom(float xMin, float xMax)
 {
@@ -102,7 +102,7 @@ long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
         GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-        FUN_00485e60(hMaterial);
+        GLI_xRefreshAnimatedTexture(hMaterial);
     }
     return 0;
 }

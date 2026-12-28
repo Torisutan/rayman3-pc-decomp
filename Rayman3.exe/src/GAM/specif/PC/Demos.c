@@ -570,7 +570,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         memcpy(&uwShort, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
         xParameter = fn_fUncompressNumber(uwShort);
-        hVisualMaterial = FUN_00489fe0(uwMaterialIndex);
+        hVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
         if (PartType != 110)
         {
             if (PartType == 125 && !(stPosition.xY < 50.0))
@@ -789,7 +789,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         memcpy(&uwMaterialIndex, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
         LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
-        hSkinVisualMaterial = FUN_00489fe0(uwMaterialIndex);
+        hSkinVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
         fn_vUpdateCharacterSkinList(p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_3dData, hSkinVisualMaterial, 0);
         break;
     }

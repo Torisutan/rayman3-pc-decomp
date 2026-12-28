@@ -65,7 +65,7 @@ void FUN_00497580(void);
 
 long FUN_0046f870(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP);
 void FUN_0046fd70(void);
-void __cdecl FUN_00470b00(void);
+void __cdecl GLI_vEnd2DSpritesWithUVs(void);
 void FUN_00470b30(HRESULT hr);
 
 static __inline long GLI_lGetTextureEffect(char* p_szName)
@@ -247,7 +247,7 @@ long FUN_0046f870(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned l
     GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
     GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
     GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
-    FUN_00470b00();
+    GLI_vEnd2DSpritesWithUVs();
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHATESTENABLE, FALSE);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, 192);
@@ -493,7 +493,7 @@ void FUN_00470410(void)
         if (fn_bLevelHasTransitionMemory() && DAT_005f5e8c[i] && fn_bDoTransition())
             continue;
         if (*p_hObject != NULL)
-            FUN_004894b0(*p_hObject, 1);
+            GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
@@ -514,7 +514,7 @@ void FUN_004704a0(void)
     for (; p_hObject < p_hLast; p_hObject++, i++)
     {
         if (DAT_007eeee0[i] && *p_hObject != NULL)
-            FUN_004894b0(*p_hObject, 1);
+            GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
     }
 }
 
@@ -741,7 +741,7 @@ void FUN_00470ae0(void)
     GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, 0);
 }
 
-void __cdecl FUN_00470b00(void)
+void __cdecl GLI_vEnd2DSpritesWithUVs(void)
 {
     if (!GLI_g_bTrilinear)
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_POINT);

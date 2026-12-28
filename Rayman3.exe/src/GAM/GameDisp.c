@@ -132,7 +132,7 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
                 FUN_00401100(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
             else
                 fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-            FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+            GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             FUN_00494a30();
             HIE_fn_vInitMatrixStack();
             FUN_0048caa0(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
@@ -169,8 +169,8 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
 {
     char szText[100];
 
-    FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-    FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+    GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+    GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex]))
     {
         M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
@@ -181,7 +181,7 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     else
         AGO_vReDisplayAllParts(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     SCT_g_ulDisplayingAgos = 0;
-    FUN_00493250(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+    GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     FUN_00401100();
     if (g_cChooseLevel > -1)
     {

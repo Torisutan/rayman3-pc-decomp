@@ -14,7 +14,7 @@ void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 
     pGeo->d_stListOfEdgesDI = NULL;
     pGeo->xNbEdgesDI = 0;
-    FUN_004894b0(pGeo, 0);
+    GLI_DRV_vFreeVertexBuffersForElementsInObject(pGeo, 0);
 
     for (i = 0; i < pGeo->xNbElements; i++)
     {

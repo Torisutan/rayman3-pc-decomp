@@ -13127,7 +13127,7 @@
 "address": "4502080"
 },
 {
-"name": "FUN_0044b2b0",
+"name": "SAV2_fn_vUpdateVibrations",
 "size": "32",
 "fuzzyMatchPercent": 100.0,
 "address": "4502192"
@@ -13568,7 +13568,7 @@
 "address": "4559248"
 },
 {
-"name": "FUN_00459210",
+"name": "M2D_fn_vDisplayEndOfGameRecapPage",
 "size": "91",
 "fuzzyMatchPercent": 100.0,
 "address": "4559376"
@@ -18578,7 +18578,7 @@
 "address": "4742688"
 },
 {
-"name": "FUN_00485e60",
+"name": "GLI_xRefreshAnimatedTexture",
 "size": "953",
 "fuzzyMatchPercent": 100.0,
 "address": "4742752"
@@ -18971,7 +18971,7 @@
 "address": "4655840"
 },
 {
-"name": "FUN_00470b00",
+"name": "GLI_vEnd2DSpritesWithUVs",
 "size": "46",
 "fuzzyMatchPercent": 100.0,
 "address": "4655872"
@@ -19274,7 +19274,7 @@
 "address": "4756304"
 },
 {
-"name": "FUN_004894b0",
+"name": "GLI_DRV_vFreeVertexBuffersForElementsInObject",
 "size": "54",
 "fuzzyMatchPercent": 100.0,
 "address": "4756656"
@@ -19445,7 +19445,7 @@
 "address": "4796976"
 },
 {
-"name": "FUN_00493250",
+"name": "GLI_xSendListToViewport",
 "size": "4012",
 "fuzzyMatchPercent": 100.0,
 "address": "4797008"
@@ -19580,7 +19580,7 @@
 "address": "4707168"
 },
 {
-"name": "FUN_0047d390",
+"name": "GLI_DRV_bBeginScene",
 "size": "11",
 "fuzzyMatchPercent": 100.0,
 "address": "4707216"
@@ -20708,7 +20708,7 @@
 },
 "functions": [
 {
-"name": "FUN_0048b130",
+"name": "GLI_vSetModifierIntensity",
 "size": "59",
 "fuzzyMatchPercent": 100.0,
 "address": "4763952"
@@ -21134,7 +21134,7 @@
 "address": "4759504"
 },
 {
-"name": "FUN_00489fe0",
+"name": "fn_hGetVisualMaterialFromIndex",
 "size": "19",
 "fuzzyMatchPercent": 100.0,
 "address": "4759520"

@@ -394,7 +394,7 @@ BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, str
 
 BOOL GLD_bBeginWriteToDevice(void)
 {
-    return FUN_0047d390();
+    return GLI_DRV_bBeginScene();
 }
 
 BOOL GLD_bEndWriteToDevice(void)

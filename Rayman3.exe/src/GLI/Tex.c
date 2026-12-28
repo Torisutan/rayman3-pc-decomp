@@ -491,7 +491,7 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
         FUN_00401100(szMessage, "Unknown texture name");
 }
 
-extern unsigned long DAT_005f5e80;
+extern unsigned long GLI_g_ulNumberOfVisualMaterials;
 unsigned char FUN_00496b60(D3DFORMAT eFormat);
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {
@@ -588,9 +588,9 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
         }
     }
 
-    for (ulMaterial = 0; ulMaterial < DAT_005f5e80; ulMaterial++)
+    for (ulMaterial = 0; ulMaterial < GLI_g_ulNumberOfVisualMaterials; ulMaterial++)
     {
-        p_stMaterial = DAT_005bfad4[ulMaterial];
+        p_stMaterial = GLI_g_pArrayOfVisualMaterial[ulMaterial];
         if ((p_stMaterial->ulNbTextureStages == 0 || p_stMaterial->ulNbTextureStages == 1) && p_stMaterial->a_stMultiMaterial[0].pst_Texture != NULL
             && (p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == 1555 || p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == 1888)
             && p_stMaterial->a_stMultiMaterial[0].c_Operator == 3)

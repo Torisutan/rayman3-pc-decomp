@@ -40,7 +40,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
         AGO_fn_vDisplayBitmaps(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (g_InGameMenu2DActivated)
             fn_vDisplayInGameMenu2D(&g_stEngineStructure.a_stViewportAttr[_ucVPIndex]);
-        FUN_00493250(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        GLI_xSendListToViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex]))
         {
             M_GameFatalError(E_uwGameCantWriteToViewPortFinished);

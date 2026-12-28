@@ -32,7 +32,7 @@ unsigned char FUN_00470670(void);
 BOOL FUN_004709b0(char *p_szName);
 void FUN_00470ad0(void);
 void FUN_00470ae0(void);
-void FUN_00470b00(void);
+void GLI_vEnd2DSpritesWithUVs(void);
 void FUN_00470b30(HRESULT hr);
 
 #endif

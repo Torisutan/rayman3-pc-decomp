@@ -335,7 +335,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                 {
                     if (p_hHandleOfGeometricMirror[i]->xNbElements != 1)
                         GLI_vSetWaterplaneOn();
-                    FUN_00493250(_p_stVpt);
+                    GLI_xSendListToViewport(_p_stVpt);
                     FUN_00494a30();
                     FUN_0046fec0(0, 0, 0, 0);
                 }
@@ -384,13 +384,13 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     GLI_xSetMaterialTexture(hMaterial, FUN_004857f0());
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, 2);
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
-                    FUN_00493250(_p_stVpt);
+                    GLI_xSendListToViewport(_p_stVpt);
                     GLI_xSetMaterialTexture(hMaterial, p_stTexture);
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, ulTextureOp);
                 }
                 else
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
-                FUN_00493250(_p_stVpt);
+                GLI_xSendListToViewport(_p_stVpt);
                 FUN_00494a30();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
                 HIE_fn_bPopMatrix();

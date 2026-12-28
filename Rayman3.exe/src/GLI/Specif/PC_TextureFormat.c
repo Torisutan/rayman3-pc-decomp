@@ -71,9 +71,9 @@ char *FUN_00489fd0(void)
     return DAT_007e7c00;
 }
 
-struct GLI_tdstMaterial_ *FUN_00489fe0(unsigned short uwIndex)
+struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
 {
-    return DAT_005bfad4[uwIndex];
+    return GLI_g_pArrayOfVisualMaterial[uwIndex];
 }
 
 void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)

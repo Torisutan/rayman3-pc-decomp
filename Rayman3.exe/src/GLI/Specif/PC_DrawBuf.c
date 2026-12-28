@@ -900,7 +900,7 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
         FUN_0049a250();
 }
 
-void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask)
+void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask)
 {
     short xElement;
 

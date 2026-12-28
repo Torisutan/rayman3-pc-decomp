@@ -84,7 +84,7 @@ struct GLI_PC_stProgressUi
     float               a_xCornerBlend[4][4];
 };
 extern struct GLI_tdstTexture_ *DAT_007eba20;
-extern unsigned long     DAT_005f5e80;
+extern unsigned long     GLI_g_ulNumberOfVisualMaterials;
 void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
@@ -715,10 +715,10 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         PLD_M_vRead(long *, DAT_005f5e7c);
         PLD_M_vRead(unsigned char *, DAT_005f5e8c);
     }
-    PLD_M_vRead(unsigned long, DAT_005f5e80);
-    PLD_M_vRead(struct GLI_tdstMaterial_ **, DAT_005bfad4);
-    for (i = 0; i < DAT_005f5e80; i++)
-        FUN_004863e0(DAT_005bfad4[i]);
+    PLD_M_vRead(unsigned long, GLI_g_ulNumberOfVisualMaterials);
+    PLD_M_vRead(struct GLI_tdstMaterial_ **, GLI_g_pArrayOfVisualMaterial);
+    for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
+        FUN_004863e0(GLI_g_pArrayOfVisualMaterial[i]);
     PLD_M_vRead(struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt *, g_hDemoSOList);
     PLD_M_vRead(unsigned long, g_NbPersoWithSettingsInFix);
     for (i = 0; i < g_NbPersoWithSettingsInFix; i++)

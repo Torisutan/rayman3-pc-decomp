@@ -995,7 +995,7 @@ void FUN_0044b240(void)
     p->bInversionVert = MENU_g_bInversionVert;
 }
 
-void FUN_0044b2b0(void)
+void SAV2_fn_vUpdateVibrations(void)
 {
     unsigned int ulCurrentTime;
 
@@ -1046,7 +1046,7 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     g_RevisitCurrentGlobalScore = g_RevisitGlobalScoreAtBeginingOfLevel;
     g_IndCurrentEnv = g_RevisitIndCurrentEnv;
     strcpy(SAV2_g_LevelNameAfterReinitToSave, SAV2_g_stList.stListHeader.szLevelNameAfterRevisit);
-    FUN_0044b2b0();
+    SAV2_fn_vUpdateVibrations();
 }
 
 void FUN_0044b440(char *p_szName)

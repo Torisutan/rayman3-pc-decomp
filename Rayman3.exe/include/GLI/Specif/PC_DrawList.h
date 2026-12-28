@@ -158,7 +158,7 @@ long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
 void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00492940(void *p_vValue);
 void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag);
-void FUN_00493250(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00494e50(void);
 void FUN_00494f60(struct GLI_tdstLight_ *p_stLight);
 void FUN_00494f90(unsigned long ulColor);

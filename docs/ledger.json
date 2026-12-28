@@ -11256,7 +11256,7 @@
   "status": "EXACT"
  },
  "0044b2b0": {
-  "name": "FUN_0044b2b0",
+  "name": "SAV2_fn_vUpdateVibrations",
   "src": "Rayman3.exe/src/GAM/GamSave2.c",
   "len": 32,
   "status": "EXACT"
@@ -12864,7 +12864,7 @@
   "status": "EXACT"
  },
  "00459210": {
-  "name": "FUN_00459210",
+  "name": "M2D_fn_vDisplayEndOfGameRecapPage",
   "src": "Rayman3.exe/src/GAM/GameMenu2D/DefineMenu2D.c",
   "len": 91,
   "status": "EXACT"
@@ -16572,7 +16572,7 @@
   "status": "EXACT"
  },
  "00470b00": {
-  "name": "FUN_00470b00",
+  "name": "GLI_vEnd2DSpritesWithUVs",
   "src": "Rayman3.exe/src/GLI/Specif/PC_Device.c",
   "len": 46,
   "status": "EXACT"
@@ -17334,7 +17334,7 @@
   "status": "EXACT"
  },
  "0047d390": {
-  "name": "FUN_0047d390",
+  "name": "GLI_DRV_bBeginScene",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawMat.c",
   "len": 11,
   "status": "EXACT"
@@ -17748,7 +17748,7 @@
   "status": "EXACT"
  },
  "00485e60": {
-  "name": "FUN_00485e60",
+  "name": "GLI_xRefreshAnimatedTexture",
   "src": "Rayman3.exe/src/GLI/Material.c",
   "len": 953,
   "status": "EXACT"
@@ -17922,7 +17922,7 @@
   "status": "EXACT"
  },
  "004894b0": {
-  "name": "FUN_004894b0",
+  "name": "GLI_DRV_vFreeVertexBuffersForElementsInObject",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawBuf.c",
   "len": 54,
   "status": "EXACT"
@@ -18000,7 +18000,7 @@
   "status": "EXACT"
  },
  "00489fe0": {
-  "name": "FUN_00489fe0",
+  "name": "fn_hGetVisualMaterialFromIndex",
   "src": "Rayman3.exe/src/GLI/Specif/PC_TextureFormat.c",
   "len": 19,
   "status": "EXACT"
@@ -18192,7 +18192,7 @@
   "status": "EXACT"
  },
  "0048b130": {
-  "name": "FUN_0048b130",
+  "name": "GLI_vSetModifierIntensity",
   "src": "Rayman3.exe/src/GLI/Specif/PC_ShadowVol.c",
   "len": 59,
   "status": "EXACT"
@@ -18606,7 +18606,7 @@
   "status": "EXACT"
  },
  "00493250": {
-  "name": "FUN_00493250",
+  "name": "GLI_xSendListToViewport",
   "src": "Rayman3.exe/src/GLI/Specif/PC_DrawList.c",
   "len": 4012,
   "status": "EXACT"

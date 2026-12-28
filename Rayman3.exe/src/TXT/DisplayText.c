@@ -380,7 +380,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
             }
         }
     }
-    FUN_00470b00();
+    GLI_vEnd2DSpritesWithUVs();
     g_GLI_bForceAAAColor = 0;
 }
 

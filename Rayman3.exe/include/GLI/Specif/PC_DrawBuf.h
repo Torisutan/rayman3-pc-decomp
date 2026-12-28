@@ -40,7 +40,7 @@ extern unsigned char DAT_007d7c58;
 long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3);
 long FUN_004891c0(ACP_tdxHandleOfObject hObject, long lFirstPoint);
-void FUN_004894b0(ACP_tdxHandleOfObject hObject, long lDrawMask);
+void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask);
 void FUN_00489ad0(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);

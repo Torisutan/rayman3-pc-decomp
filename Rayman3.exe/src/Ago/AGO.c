@@ -722,6 +722,13 @@ void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long 
         g_stTheBitmaps[Num].ucDestinationViewport = NumeroVp - 1;
 }
 
+static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
+{
+	pfdest[0] += pfsrc[0] * mul;
+	pfdest[1] += pfsrc[1] * mul;
+	pfdest[2] += pfsrc[2] * mul;
+}
+
 void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     int i;
@@ -747,18 +754,11 @@ void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_ *p_stVpt)
         if (i == AGO_g_iIndexOfClippedSprite)
             GAM_fn_vResetClipFixObject(p_stVpt);
     }
-    FUN_00470b00();
+    GLI_vEnd2DSpritesWithUVs();
     GLI_g_AnimatedTextureToUse = 0;
     GLI_vDisplayLifeBars();
     GLI_vDisplayBigBossLifeBars();
     AGO3_DisplayDigitalScore(p_stVpt);
-}
-
-static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
-{
-	pfdest[0] += pfsrc[0] * mul;
-	pfdest[1] += pfsrc[1] * mul;
-	pfdest[2] += pfsrc[2] * mul;
 }
 
 void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
