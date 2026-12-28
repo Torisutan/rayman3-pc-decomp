@@ -14,8 +14,6 @@
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 
-unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace);
-
 __inline float MTH_xSqrtNoHazard(float _x)
 {
     return (float)sqrt((double)(_x));

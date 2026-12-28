@@ -57,7 +57,6 @@ void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
 void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stSlots);
-extern struct FON_tdstGeneral_ FON_g_stGeneral;
 extern unsigned long DAT_0078f694;
 extern unsigned long DAT_007f1be0;
 extern unsigned long *DAT_007efbc0;
@@ -86,8 +85,6 @@ struct GLI_PC_stProgressUi
 };
 extern struct GLI_tdstTexture_ *DAT_007eba20;
 extern unsigned long     DAT_005f5e80;
-extern long              DAT_005d2c8c;
-extern unsigned char     g_bFrozenWhenStart;
 void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
@@ -722,7 +719,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     PLD_M_vRead(struct GLI_tdstMaterial_ **, DAT_005bfad4);
     for (i = 0; i < DAT_005f5e80; i++)
         FUN_004863e0(DAT_005bfad4[i]);
-    PLD_M_vRead(long, DAT_005d2c8c);
+    PLD_M_vRead(struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt *, g_hDemoSOList);
     PLD_M_vRead(unsigned long, g_NbPersoWithSettingsInFix);
     for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
     {

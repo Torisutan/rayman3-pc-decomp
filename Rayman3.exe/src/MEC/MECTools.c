@@ -18,9 +18,6 @@
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
-ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
-struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj);
-
 void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj);
 __inline unsigned char MEC_fn_bHasIdentityCardOfType1(struct DNM_stDynamics* p_stDynamic)
 {

@@ -8,17 +8,13 @@
 #include "LST.h"
 #include "LDR/Specif/u_string.h"
 
-void WPG_fn_vClearAllocMode(void);
 int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability);
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
 int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
-int WPG_fn_lNumberOfWaypointOfGraph(struct WP_tdstGraph_* hGraph);
-struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph, int iIndex, int* _plTypeOfWP);
 struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP);
 void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
 int WPG_fn_lChangeArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lValue);
-struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
 
 struct WP_tdstGraph_* WPG_fn_hCreateGraph(char *_szName, char *_szOwner)
 {

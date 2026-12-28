@@ -209,16 +209,6 @@ void fn_vDynamDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
     }
 }
 
-struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam)
-{
-    return h_Dynam->p_stDynamics;
-}
-
-struct DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(struct tdstDynam_* h_Dynam)
-{
-    return h_Dynam->p_stParsingDatas;
-}
-
 void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                     struct tdstEngineObject_ *_p_stObjectSrc)
 {
@@ -297,4 +287,14 @@ struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hS
             p_stDynamics = fn_p_stDynamGetDynamics(hSupObj->hLinkedObject.p_stCharacter->h_Dynam);
     }
     return p_stDynamics;
+}
+
+struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam)
+{
+    return h_Dynam->p_stDynamics;
+}
+
+struct DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(struct tdstDynam_* h_Dynam)
+{
+    return h_Dynam->p_stParsingDatas;
 }

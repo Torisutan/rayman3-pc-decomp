@@ -17,8 +17,6 @@
 #include "LDR/Specif/u_string.h"
 #include "GLI/Specif/PC_Device.h"
 
-extern unsigned char DAT_0063be84;
-
 struct _JFFTXT_ {
     int pString;
     float a3_Pos[3];
@@ -352,7 +350,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
 
                 if (p->bOther & 8)
                 {
-                    DAT_0063be84 = 0;
+                    g_GLI_bForceAAAColor = 0;
                     if (p->bOther & 0x40)
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 0;
                     else
@@ -374,7 +372,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
                     x2.xX = MTH_M_xAdd(TXT_g_StringExtents[2] * 100.0f / (float)p_stVpt->dwWidth, 1.0f);
                     x2.xY = MTH_M_xAdd(TXT_g_StringExtents[3] * 100.0f / (float)p_stVpt->dwHeight, 1.0f);
                     GLI_vDisplayFrame(&x1, &x2, MTH_M_xMul(p->ucTransparency, 0.7f), p_stVpt);
-                    DAT_0063be84 = 1;
+                    g_GLI_bForceAAAColor = 1;
                     g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
                 }
                 GLI_vSetGlobalAlpha((float)p->ucTransparency);
@@ -383,7 +381,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
         }
     }
     FUN_00470b00();
-    DAT_0063be84 = 0;
+    g_GLI_bForceAAAColor = 0;
 }
 
 void TXT_vInit(void)

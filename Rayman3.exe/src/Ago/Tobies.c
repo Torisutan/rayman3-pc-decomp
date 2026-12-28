@@ -5,8 +5,6 @@
 #include "IPT.h"
 #include "ago.h"
 
-void Toby_Destroy(unsigned int IDNumber);
-
 void FUN_004a7fd0(void)
 {
     unsigned int i;

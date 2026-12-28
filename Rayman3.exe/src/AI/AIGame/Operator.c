@@ -54,7 +54,6 @@ void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
 void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
-void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal);
 void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct tdstGetSetParam_ *p_stParam, MTH_tdxReal xReal);
 
 __inline float MTH_xAbsInPlace(float xValue)

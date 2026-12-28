@@ -16,10 +16,7 @@
 #include "PLD.h"
 #include "TMP.h"
 
-void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HIE_tdstSuperObject_* p_stSuperObject);
-unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent);
 void *GAM_fn_p_xGetEventOfEvent(struct tdstEvent_ *_p_stEvent);
-unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent);
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);

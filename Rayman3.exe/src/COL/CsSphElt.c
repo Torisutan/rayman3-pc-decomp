@@ -15,8 +15,6 @@
 
 static float COL_g_xEdgeCoeffForNewComputations;
 
-#define COL_VU_MUL_MATRIX(_vec, _mat) PS2_ASM_UNPORTED()
-
 #define COL_M_vUseEnlargeSphere(_p_stGV)                         \
     if (!(_p_stGV)->bUseEnlargeSphere)                           \
     {                                                            \

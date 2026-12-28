@@ -22,8 +22,6 @@
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
-void HIE_fn_vInvalidateOneGlobalMatrix(struct HIE_tdstSuperObject_* _hSprObj);
-
 unsigned char HIE_fn_bIsSuperObjectValid(struct HIE_tdstSuperObject_* hSuperObject)
 {
     return hSuperObject != NULL;

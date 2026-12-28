@@ -39,7 +39,6 @@ extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
-void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
 
 struct _stMenuPause {
     int pauseEnabled;

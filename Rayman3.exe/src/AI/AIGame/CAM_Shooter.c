@@ -165,12 +165,10 @@ union CSH_tduFloatBits
     unsigned int u;
 };
 
-void fn_InitCSH_Common(void);
 void FUN_004eb4f0(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
 void FUN_004eb560(struct CAM_Shooter_* pcs);
 int FUN_004eb630(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport);
 void FUN_004eb660(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject);
-unsigned char fn_BackMode(struct CAM_Shooter_* pcs);
 void FUN_004ebd30(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs);
 void FUN_004ec0a0(struct CAM_Shooter_* pcs);
 void FUN_004ec260(struct CAM_Shooter_* pcs);
@@ -181,7 +179,6 @@ void FUN_004ecc10(struct CAM_Shooter_* pcs);
 void FUN_004ecca0(struct CAM_Shooter_* pcs);
 void FUN_004ecfb0(struct CAM_Shooter_* pcs);
 void FUN_004ed5e0(struct CAM_Shooter_* pcs);
-unsigned char fn_MarioMode(struct CAM_Shooter_* pcs);
 void FUN_004ee6e0(struct CAM_Shooter_* pcs);
 void FUN_004eea00(struct CAM_Shooter_* pcs);
 void FUN_004eeb40(struct CAM_Shooter_* pcs);
@@ -191,7 +188,6 @@ void FUN_004efb90(struct CAM_Shooter_* pcs);
 void FUN_004efd80(struct CAM_Shooter_* pcs);
 void FUN_004eff40(struct CAM_Shooter_* pcs);
 void FUN_004f0070(struct CAM_Shooter_* pcs);
-unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs);
 
 __inline float CSH_MTH_xSign(float _xValue)
 {

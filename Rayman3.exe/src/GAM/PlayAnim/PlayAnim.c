@@ -99,6 +99,13 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSp
 unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject);
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
 
+__inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, float _xA2, float _xB2)
+{
+    float _xResult;
+    _xResult = _xA0 * _xB0 + _xA1 * _xB1 + _xA2 * _xB2;
+    return _xResult;
+}
+
 static __inline
 struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData)
 {
@@ -124,13 +131,6 @@ __inline struct tdstFrame3d_* PLA_fn_p_stGetFrame3d(struct tdst3dData_* h_3dData
 __inline struct tdstAChannel_* PLA_fn_p_stGetChannel(struct tdst3dData_* h_3dData, unsigned char ucChannel)
 {
     return &h_3dData->hArrayOfChannels[ucChannel];
-}
-
-__inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, float _xA2, float _xB2)
-{
-    float _xResult;
-    _xResult = _xA0 * _xB0 + _xA1 * _xB1 + _xA2 * _xB2;
-    return _xResult;
 }
 
 void FUN_004545c0(void)

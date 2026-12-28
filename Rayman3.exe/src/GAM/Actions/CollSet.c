@@ -13,8 +13,6 @@
 
 #define CS_M_SAIInitFlags            0x13u
 
-struct tdstCollSet_* fn_h_CollSetRealAlloc(void);
-struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
 void __cdecl fn_vCollSetInitValueSAI(void *hCollSet);
 void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet);
 

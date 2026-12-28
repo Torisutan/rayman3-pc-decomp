@@ -30,7 +30,6 @@ extern unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
 extern unsigned char *gp_DEMO_AllocatedMemory;
 extern unsigned char *gp_DEMO_CurrentPosInMemory;
 extern unsigned short g_DEMO_FirstInitFlag;
-extern unsigned short g_DEMO_AutoPlay;
 extern unsigned short g_DEMO_LoadDemo;
 extern char g_szDemoToLoad[];
 extern int g_bTestInputDuringDemo;

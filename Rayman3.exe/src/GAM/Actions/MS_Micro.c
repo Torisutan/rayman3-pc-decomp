@@ -61,25 +61,7 @@ struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
 struct tdstMicro_* fn_h_MicroRealAlloc();
 unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
-void fn_vAddMicro(struct tdstEngineObject_* hEngObj);
-void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj);
 int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
-int fn_rGetMicroCoordinateX(int s32_ObjectId);
-int fn_rGetMicroCoordinateY(int s32_ObjectId);
-int fn_rGetMicroCoordinateZ(int s32_ObjectId);
-int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector);
-int fn_rGetMicroVelocityX(int s32_ObjectId);
-int fn_rGetMicroVelocityY(int s32_ObjectId);
-int fn_rGetMicroVelocityZ(int s32_ObjectId);
-int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector);
-int fn_rGetMicroNormalX(int s32_ObjectId);
-int fn_rGetMicroNormalY(int s32_ObjectId);
-int fn_rGetMicroNormalZ(int s32_ObjectId);
-int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector);
-int fn_rGetMicroTangentX(int s32_ObjectId);
-int fn_rGetMicroTangentY(int s32_ObjectId);
-int fn_rGetMicroTangentZ(int s32_ObjectId);
-int RetMicroSonoreFILTRE(void);
 
 static __inline struct MTH3D_tdstVector_ fn_stClampVector(struct MTH3D_tdstVector_* p_stVector)
 {

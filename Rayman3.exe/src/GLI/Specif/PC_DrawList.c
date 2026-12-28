@@ -64,7 +64,6 @@ extern long              DAT_007e5e60[50];
 extern long              DAT_007e5f40[50];
 extern struct GEO_tdstColor_ DAT_007e6020[50];
 extern unsigned int      SCT_g_DrawingMirrored;
-extern unsigned int      g_lNbListOfCheapCharacterList;
 extern long              DAT_005bf684;
 extern long              DAT_005e6c28;
 
@@ -74,7 +73,6 @@ IDirect3DIndexBuffer8   *DAT_0063be44;
 
 void GLI_vEndWorldSprites(void);
 int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stVpt, char bUnknown);
-void GLI_vSetGlobalAlpha(float Alpha);
 long FUN_004863a0(struct GLI_tdstMaterial_ *p_stMaterial);
 void GEO_vGetVisualMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_ **p_hMaterial);
 void FUN_0048c770(void);

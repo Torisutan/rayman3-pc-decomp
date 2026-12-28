@@ -30,7 +30,6 @@
 
 extern struct IPT_tdstEntryElement_* DAT_005e6a24;
 extern struct IPT_tdstEntryElement_* DAT_005e6a28;
-extern char DAT_005e6a34[];
 extern char DAT_007a9c20[];
 
 extern int DAT_007a7914;
@@ -48,11 +47,8 @@ unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHead
 
 long FUN_00464ce0(void);
 
-void fn_vR3StoreInitScore(void);
 void FUN_00459450(char* szLevelName);
 void FUN_004595b0(void);
-void DesinitGameMenu2D(void);
-void ReturnFromSubMenu(void);
 void FUN_0045a650(void);
 
 int __cdecl FUN_00458ab0(const void* p1, const void* p2)
@@ -1446,8 +1442,8 @@ void fn_vManageMenu2D(void)
                         {
                             if (g_2DMenuID == 0 || g_2DMenuID == 1)
                             {
-                                strcpy(DAT_005e6a34, g_CurrentNameForSavePage);
-                                if (strlen(DAT_005e6a34) != 0)
+                                strcpy(g_CurrentSaveName, g_CurrentNameForSavePage);
+                                if (strlen(g_CurrentSaveName) != 0)
                                 {
                                     fn_vPlaySoundInGameMenu2D(3);
                                     if (g_2DMenuID == 1)
@@ -1457,7 +1453,7 @@ void fn_vManageMenu2D(void)
                                         strcpy(SAV2_g_LevelNameToSave, g_aMapName[1]);
                                         g_IsSaveOK = 1;
                                     }
-                                    szText = FUN_00458d00(DAT_005e6a34);
+                                    szText = FUN_00458d00(g_CurrentSaveName);
                                     if (szText != NULL)
                                     {
                                         g_CurrentActionMenu2D = eActionAreYouSure;

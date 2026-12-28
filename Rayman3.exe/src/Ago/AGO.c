@@ -754,6 +754,13 @@ void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_ *p_stVpt)
     AGO3_DisplayDigitalScore(p_stVpt);
 }
 
+static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
+{
+	pfdest[0] += pfsrc[0] * mul;
+	pfdest[1] += pfsrc[1] * mul;
+	pfdest[2] += pfsrc[2] * mul;
+}
+
 void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
 {
     int i;
@@ -803,13 +810,6 @@ void AGO_vDisplayGAUGES(struct GLD_tdstViewportAttributes_* p_stVpt)
 
     if (g_ucCurrentViewport == 0xff)
         ProcessOldMovieEffect();
-}
-
-static __inline void AGO_vVectorMulAddInternal(MTH_tdxReal *pfdest, MTH_tdxReal *pfsrc, MTH_tdxReal mul)
-{
-	pfdest[0] += pfsrc[0] * mul;
-	pfdest[1] += pfsrc[1] * mul;
-	pfdest[2] += pfsrc[2] * mul;
 }
 
 void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)

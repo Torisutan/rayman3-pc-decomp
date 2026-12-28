@@ -20,9 +20,7 @@
 #include "PLD.h"
 #include "SPO.h"
 
-void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor);
 void FUN_0045eb40(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport);
-void CINE_SendRequestsEndSounds(struct CINE_tdstCineActor_* hElement);
 
 static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tdst3dData_* h3d, unsigned short usChannel)
 {

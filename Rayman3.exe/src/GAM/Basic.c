@@ -42,6 +42,8 @@ static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+unsigned short GAM_g_uwLoadingLevel = 0;
+
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
@@ -458,10 +460,9 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
     }
 }
 
-extern unsigned long GAM_g_ulEngineLoading;
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
 {
-    unsigned char bRet = ((unsigned short)GAM_g_ulEngineLoading & _uiLevelTag) != 0;
+    unsigned char bRet = (GAM_g_uwLoadingLevel & _uiLevelTag) != 0;
     return bRet;
 }
 

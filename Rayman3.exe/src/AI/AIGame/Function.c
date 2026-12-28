@@ -49,13 +49,10 @@ ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, s
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGB( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
-struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalGreen( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGBA( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalAlpha( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
-int fn_lAddColor(int color1, int color2);
-void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
 INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {

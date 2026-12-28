@@ -51,8 +51,6 @@ struct MOR_stMorphStruct_ {
 
 struct MOR_stMorphStruct_ g_MorphTasksList[50];
 
-void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp);
-
 struct MOR_DEntry_ {
     struct PO_tdstPhysicalObject_* hBaseObject;
     unsigned char _unknown_00[52];

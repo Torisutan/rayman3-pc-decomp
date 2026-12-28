@@ -19,12 +19,6 @@ __inline unsigned int fn_ulFrameFromFloat(float xFrame);
 __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
 
 typedef signed short	tdxSShortQuater4[4];
-extern	tdxSShortQuater4			*p_a4_xQuaternions;
-extern	struct tdstOnlyFrame_				*p_stOnlyFrames;
-
-struct MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
-void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
-void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3d_ *_p_stFrame, struct tdstAnim3d_ *_p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_ *d_stChannelArray);
 
 __inline unsigned int fn_ulFrameFromFloat(float xFrame)
 {
@@ -334,7 +328,7 @@ struct MTH3D_tdstMatrix_ *__cdecl fn_p_stGetAngularSpeedMatrix(struct tdstAnim3d
 
     _uwFrame -= p_stCurrentA3dGENERAL->uwStartFrame;
 
-    p_stCurrentOnlyFrame = &p_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame];
+    p_stCurrentOnlyFrame = &gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame];
 
     if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid)
     {
@@ -344,7 +338,7 @@ struct MTH3D_tdstMatrix_ *__cdecl fn_p_stGetAngularSpeedMatrix(struct tdstAnim3d
     {
         float a4_xQuatOri[4];
 
-        fn_v_ExpandQuat(a4_xQuatOri,p_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
+        fn_v_ExpandQuat(a4_xQuatOri,gp_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
 
         fn_v_QuatToMatrix((float (*)[3])(p_stMatrix), a4_xQuatOri);
 

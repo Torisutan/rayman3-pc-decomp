@@ -13,7 +13,6 @@
 extern float             DAT_007e3a60[4], DAT_007e3a70[4];
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
-void GLI_vEndWorldSprites(void);
 void FUN_00590b20(struct _Toby_Part_ *p_stSegment);
 
 void GLI_vPrepareDisplayingAGOs(struct GLD_tdstViewportAttributes_ *_p_stViewport)

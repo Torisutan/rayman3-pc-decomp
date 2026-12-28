@@ -27,8 +27,6 @@
     }
 
 struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void);
-void MSWay_fn_vInitPath(struct tdstMSWay_* hWay);
-void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay);
 
 unsigned int fn_ulMSSoundSizeOf(void)
 {

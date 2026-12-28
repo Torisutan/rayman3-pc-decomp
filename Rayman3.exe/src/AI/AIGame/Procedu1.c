@@ -33,7 +33,7 @@ void fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperOb
 
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucType, unsigned short uwIndex, struct HIE_tdstSuperObject_ *hPerso);
 
-struct HIE_tdstSuperObject_ *g_hSPOChangeFlag;
+int COLANTIBUG_hHandleOfCharacter;
 
 #define AI_M_SetOption(_ulFlags, _ulMask) \
     { \
@@ -48,11 +48,6 @@ unsigned short AI_gs_uwNbrBatchOrder;
 struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 union AI_tduFloatBits_ { float f; unsigned int u; };
-
-void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
-void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
-void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
-void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
 
 __inline float AI_xSquareNorm(float _xX, float _xY, float _xZ)
 {
@@ -2335,7 +2330,7 @@ struct tdstNodeInterpret_ *fn_p_stChangeActorSpoFlag(struct HIE_tdstSuperObject_
 	M_EvalNextParameter(&stValue);
 	lSet = M_GetSetParam_lValue(&stValue);
 
-	g_hSPOChangeFlag = hNewSuperObjPerso;
+	COLANTIBUG_hHandleOfCharacter = (int)hNewSuperObjPerso;
 	ulFlags = hNewSuperObjPerso->ulFlags;
 	ulMask = 1 << lFlag;
 	if (lSet)

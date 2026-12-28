@@ -19,7 +19,6 @@ long FUN_00464db0(char* p_szFileName, int bSame);
 long FUN_00464e40(char* p_szFileName, int bSame);
 BOOL FUN_004717b0(char* p_szFileName, ACP_tdxHandleOfMaterial* p_hMaterial);
 void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial);
-void fn_vManageMenu2D(void);
 
 #define M2D_C_ulTextColor     0xFFF5E9CF
 #define M2D_C_ulSelectedColor 0xFFFFDA00
@@ -60,7 +59,6 @@ extern int                      DAT_005e6a6c;
 extern int                      DAT_007a77d8;
 extern int                      DAT_005bf1d0[];
 
-void fn_vDrawCenteredYesNo(float X, float Y, int State);
 void FUN_004691a0(void);
 
 void FUN_00464ee0(char* szText, float* p_fWidth, float* p_fHeight)

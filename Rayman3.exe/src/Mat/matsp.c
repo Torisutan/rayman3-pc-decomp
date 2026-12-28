@@ -118,15 +118,12 @@ union MTH_tduVector4Words {
 
 void FUN_005886f0(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA);
 void FUN_00588d50(struct MTH4D_tdstVector_ *VectDest, float Coef, struct MTH4D_tdstVector_ *VectA);
-void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA);
 void FUN_00589020(struct MTH4D_tdstMatrix_ *Mat);
 
 #define MTH4D_M_vResetW(Mat) \
     { \
         (Mat)->stCol_0.xW = (Mat)->stCol_1.xW = (Mat)->stCol_2.xW = 0.0f; \
     }
-void MAT_fn_v_MatrixToQuat(struct MTH4D_tdstMatrix_ *_p_stMatrix, float *_xX, float *_xY, float *_xZ, float *_xW);
-void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstTransformation_ *_hSource);
 __inline void MTH4D_M_vInvertRotationMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
 {
     if (MatDest == MatA)

@@ -59,7 +59,6 @@ float                    DAT_00637d70;
 struct MTH3D_tdstVector_ DAT_00637d74;
 struct MTH3D_tdstVector_ DAT_00637d80;
 void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
-extern struct MAT_tdstTransformation_ *g_p_stCurrentMatrix;
 void FUN_0048c770(void);
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);

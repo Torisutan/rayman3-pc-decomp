@@ -23,10 +23,7 @@ void GEO_vSetGameMaterialOfIndexedCone( ACP_tdxHandleOfObject hObject, ACP_tdxHa
 struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
 void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
 void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight);
-int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
-struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
-void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_ *p_stDest, struct MTH4D_tdstVector_ *p_stSrc);
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {

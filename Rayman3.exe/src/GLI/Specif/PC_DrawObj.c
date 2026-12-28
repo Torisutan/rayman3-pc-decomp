@@ -40,7 +40,6 @@ float                    g_BaseTimeForParticleAnimation;
 unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
-extern unsigned char     DAT_0063be84;
 extern unsigned char     DAT_007e3a8c[3];
 extern float             g_ffFrameTime;
 
@@ -1478,7 +1477,7 @@ void FUN_00477190(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, f
         FUN_0047e9b0();
         FUN_0047ea10();
     }
-    if (DAT_0063be84)
+    if (g_GLI_bForceAAAColor)
     {
         unsigned long ulAlpha = GLI_BIG_GLOBALS->ulColorInitForSprite & 0xFF000000;
         unsigned long ulColor = (((DAT_007e3a8c[0] << 8) | DAT_007e3a8c[1]) << 8) | DAT_007e3a8c[2] | ulAlpha;

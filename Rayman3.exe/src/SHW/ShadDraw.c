@@ -16,10 +16,10 @@
 #include "GLI.h"
 #include "GLI/Specif/PC_Device.h"
 
+#define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
+
 void SHW_fn_vInitShadowCounter(void);
 void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
-
-#define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
 void FUN_0051a900(short hDevice)
 {

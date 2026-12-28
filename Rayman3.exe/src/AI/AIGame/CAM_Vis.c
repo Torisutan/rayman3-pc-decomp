@@ -40,10 +40,6 @@ unsigned short guw_NbVectorArrayCpt = 0;
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
-void CAM_fn_vComputeCineinfoWorkForAPosition(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stPosition);
-void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stPosition);
-char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted);
-
 __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xX, xY, xZ, xResult;

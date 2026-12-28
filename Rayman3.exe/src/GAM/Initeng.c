@@ -79,10 +79,6 @@ struct stDynSpoInitialPosition {
 
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
 
-void fn_vInitDeadLoop(void);
-void fn_vReinitTheMap(void);
-void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject);
-
 void FUN_00442e20(struct HIE_tdstSuperObject_* _hSuperObject)
 {
     struct HIE_tdstSuperObject_* hChild;

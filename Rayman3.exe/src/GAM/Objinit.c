@@ -38,11 +38,6 @@ void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTr
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
 
-static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
-{
-    return h_StdGame->eInitFlagWhenDeadOrTaken;
-}
-
 static __inline void HIE_vChangeFatherAsFirstChild(struct HIE_tdstSuperObject_* hFatherSupObj, struct HIE_tdstSuperObject_* hSupObj)
 {
     LST2_M_DynamicAddHead(hFatherSupObj, hSupObj);
@@ -96,6 +91,11 @@ static __inline void fn_vKillEngineObject(struct tdstEngineObject_* p_stObject)
             p_stObject->h_StandardGame->ucMiscFlags &= 0xFB;
     }
     SND_fn_vKillObjectSound2(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), g_lSoundObjectTypeAnim);
+}
+
+static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
+{
+    return h_StdGame->eInitFlagWhenDeadOrTaken;
 }
 
 void __cdecl fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_ *p_stSuperObject)

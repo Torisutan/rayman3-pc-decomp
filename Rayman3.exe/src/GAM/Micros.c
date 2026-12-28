@@ -40,24 +40,7 @@ struct _tdstAllRetObjectSound {
     int (*pfnInfo)(int, int, char*, int);
 };
 
-struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
-void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol);
-int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff);
-int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector);
-int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector);
-int fn_s32ObjectTypeAnimationX(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationY(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationZ(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationVX(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
-int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
-int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
-int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _RollOffParam* pst_RollOff);
 int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
-int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
-int fn_bObjectTypeMusicInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
-int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffer, int s32_Size);
-int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
 
 __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
 {

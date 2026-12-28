@@ -25,15 +25,6 @@ __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, floa
     return xRet;
 }
 
-__inline void CAM_fn_vSetTranslationInline(struct MAT_tdstTransformation_* hMatrix, float* p_stTrs)
-{
-    if (hMatrix->eType == 1) hMatrix->eType = 2;
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stTrs[0];
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stTrs[1];
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stTrs[2];
-    hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
 __inline float CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     float xResult, xSqr, xZ, xY, xX;
@@ -129,6 +120,15 @@ __inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_*
     }
 
     return 0;
+}
+
+__inline void CAM_fn_vSetTranslationInline(struct MAT_tdstTransformation_* hMatrix, float* p_stTrs)
+{
+    if (hMatrix->eType == 1) hMatrix->eType = 2;
+    *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stTrs[0];
+    *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stTrs[1];
+    *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stTrs[2];
+    hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 void CAM_memcpy(void* dest, void* src, int size)

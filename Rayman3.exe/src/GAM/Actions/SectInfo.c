@@ -25,10 +25,6 @@ struct GAM_PC_tdstMapLinkPos_
 };
 
 struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
-void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,struct MTH3D_tdstVector_ * hPosition);
-void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
-void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
-void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
 
 unsigned int fn_ulMicroSizeOf(void)
 {

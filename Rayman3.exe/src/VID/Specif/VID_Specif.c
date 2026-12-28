@@ -23,7 +23,6 @@
 struct IDirect3DTexture8;
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
-unsigned char fn_bIsEngineInPause(void);
 
 HBINK gs_hBink;
 BINKREALTIME gs_stRealtime;
@@ -64,7 +63,6 @@ HANDLE gs_hDrawSemaphore = NULL;
 FILE *DAT_005d2678 = NULL;
 unsigned long gs_ulKeySequence = 0;
 
-void VIDSPE_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality);
 void FUN_00442900(void);
 void FUN_00442b60(void);
 

@@ -5,8 +5,6 @@
 #include "MEC.h"
 #include "MatPriv.h"
 
-void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
-
 __inline void MAT_vCopyVec4(struct MTH4D_tdstVector_* _p_stDest, struct MTH4D_tdstVector_* _p_stSrc)
 {
     *(MAT_tdstVec4U_*)_p_stDest = *(MAT_tdstVec4U_*)_p_stSrc;

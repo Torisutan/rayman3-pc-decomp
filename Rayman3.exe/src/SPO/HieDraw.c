@@ -66,12 +66,6 @@ void HIE_fn_vPopMatrix (void);
 void HIE_fn_vPopOnCameraMatrixStack();
 void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
-#define HIE_VU_COPY_MATRIX(m_src, m_dst) PS2_ASM_UNPORTED()
-
-#define HIE_VU_MULTIPLY_MATRIX(m_a, m_b, m_c, m_d) PS2_ASM_UNPORTED()
-
-#define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
-
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
 __inline void HIE_fn_vFastPS2PopMatrix(void)

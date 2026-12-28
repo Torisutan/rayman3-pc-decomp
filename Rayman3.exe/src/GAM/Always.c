@@ -23,9 +23,6 @@
 
 static int g_swAlwaysNumber;
 
-struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix);
-struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_* _hAlways);
-
 static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
 {
 	_hSO->ulFlags = _ulFlags;

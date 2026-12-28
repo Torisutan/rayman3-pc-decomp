@@ -39,9 +39,7 @@ static int p_stGeoCurr4Gendoors;
 
 static int p_stGeoModel4Gendoors;
 
-char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex);
 void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
-void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex);
 
 void fn_vSetCinemascopeRatio(unsigned int ulRatio)
 {

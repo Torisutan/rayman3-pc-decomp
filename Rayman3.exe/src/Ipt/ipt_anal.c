@@ -12,9 +12,6 @@ extern int IPT_PC_g_bMouseEnabled;
 #define LONG_MAX      2147483647L
 #define LONG_MIN    (-2147483647L - 1)
 
-unsigned char IPT_fn_bIsValidated(struct IPT_tdstEntryElement_* _hEntryElement);
-unsigned char IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement);
-
 void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
     unsigned long          i;

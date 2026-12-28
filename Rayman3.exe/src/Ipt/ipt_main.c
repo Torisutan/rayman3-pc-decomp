@@ -17,8 +17,6 @@
 #include "RM3.h"
 #include "ERM.h"
 
-short INO_fn_wGetNbDevices(unsigned short uwType);
-short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 struct stDevice* __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev);
 extern int IPT_PC_g_bMouseEnabled;
@@ -28,14 +26,7 @@ struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[103];
 
 CDAPFN_DECLARE_GLOBAL(IPT_fn_vResetInputEntry);
 
-extern struct stDevice INO_g_a_stDIDevice[];
-
 void __cdecl IPT_fn_vCreateMouseDevice(long _lParam);
-void IPT_fn_vResetInputEntry(void);
-void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement);
-void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement);
-char* IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican);
-void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 
 void __cdecl IPT_fn_vFirstInitInput(void)
 {

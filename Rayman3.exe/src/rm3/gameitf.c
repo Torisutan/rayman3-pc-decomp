@@ -40,7 +40,7 @@ extern int DAT_0077d0b0;
 extern int DAT_0077d0b4;
 extern int DAT_005d2680;
 
-void FUN_00401100(void);
+void FUN_00401100(unsigned char);
 long FUN_00485bd0(void);
 void FUN_00442c20(void);
 void FUN_00442c50(void);
@@ -51,8 +51,6 @@ void FUN_00471760(void);
 void FUN_0051a900(short _hDevice);
 unsigned char fn_eGetEngineMode(void);
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
-void GLI_fn_vCloseBigFileTextures(void);
-int GLD_bCreateViewport(short _hDevice, struct GLD_tdstViewportAttributes_ *_p_stAttrib, short *_p_hViewport);
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);
 
 HWND GAM_fn_hGetWindowHandle(void);
@@ -167,8 +165,8 @@ int FUN_00401420(int _iReason)
     if (DAT_0077d0b4)
     {
         FUN_00470f20();
-        p_fn_v_EngMain_Engine = (int)FUN_00401100;
-        p_fn_v_EngMain_ReadInput = (int)fn_v_EngMain_EmptyFunction__Fv;
+        p_fn_vDisplayAll = FUN_00401100;
+        p_fn_vReadInput = fn_v_EngMain_EmptyFunction__Fv;
         IPT_fn_vResetInputEntry();
         IPT_fn_vDesactivateAllEntryElements();
         hWnd = g_hWnd;
@@ -195,11 +193,11 @@ int FUN_00401490(int _iReason)
         SetWindowText(hWnd, GAM_PC_g_szRestoreTitle);
         UpdateWindow(hWnd);
         SetForegroundWindow(hWnd);
-        if (p_fn_v_EngMain_Engine == (int)FUN_00401100)
-            p_fn_v_EngMain_Engine = (int)fn_vDisplayAll;
-        if (p_fn_v_EngMain_ReadInput == (int)fn_v_EngMain_EmptyFunction__Fv)
+        if (p_fn_vDisplayAll == FUN_00401100)
+            p_fn_vDisplayAll = fn_vDisplayAll;
+        if (p_fn_vReadInput == fn_v_EngMain_EmptyFunction__Fv)
         {
-            p_fn_v_EngMain_ReadInput = (int)fn_vEngineReadInput;
+            p_fn_vReadInput = fn_vEngineReadInput;
             IPT_fn_vActivateAllEntryElements();
         }
         if (GLI_fn_lIsFullScreenMode())

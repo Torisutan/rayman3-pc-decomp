@@ -96,16 +96,6 @@ static __inline int fn_bDynamicFlag2(struct DNM_stDynamics* p_stDyn)
     return (p_stDyn->m_tdstDynamicsBaseBlock.ulFlags & 2) ? 1 : 0;
 }
 
-static __inline int fn_hGetFixedCamera(void)
-{
-    int hCamera;
-    if (g_stEngineStructure.stCineManager == NULL)
-        hCamera = 0;
-    else
-        hCamera = (int)g_stEngineStructure.stCineManager->gp_stSPOHandleCamera;
-    return hCamera;
-}
-
 static __inline void GAM_vCopyCurrentSector(struct tdstEngineObject_* p_stDest, struct HIE_tdstSuperObject_* hSource)
 {
     fn_vSectInfoSetCurrentSector(p_stDest->h_SectInfo, fn_h_SectInfoGetCurrentSector(hSource->hLinkedObject.p_stCharacter->h_SectInfo));
@@ -121,6 +111,16 @@ __inline float GAM_xAbs(float x)
     float r;
     r = (float)fabs((double)(x));
     return r;
+}
+
+static __inline int fn_hGetFixedCamera(void)
+{
+    int hCamera;
+    if (g_stEngineStructure.stCineManager == NULL)
+        hCamera = 0;
+    else
+        hCamera = (int)g_stEngineStructure.stCineManager->gp_stSPOHandleCamera;
+    return hCamera;
 }
 
 void fn_vToggleCinemascope(int bValue)

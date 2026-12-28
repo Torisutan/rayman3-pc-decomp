@@ -29,7 +29,7 @@ public:
 
 extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff);
 extern "C" char g_szMarker[2];
-extern unsigned char g_bUseMarkersForNextRequest;
+extern "C" unsigned char g_bUseMarkersForNextRequest;
 
 int CExtraEventActor::ss32RefreshChannelCount[8];
 int CExtraEventActor::ss32CurrentRefreshChannel;
