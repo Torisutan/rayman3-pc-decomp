@@ -28477,7 +28477,7 @@
  },
  "004ffdd0": {
   "name": "SECT_fn_vGetMinPointInBorder",
-  "src": "Rayman3.exe/src/SHW/ShadDraw.c",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 26,
   "status": "EXACT"
  },
@@ -28509,6 +28509,12 @@
   "name": "SECT_fn_hResearchInWhatSectorIAm",
   "src": "Rayman3.exe/src/SCT/Sector.c",
   "len": 326,
+  "status": "EXACT"
+ },
+ "00500090": {
+  "name": "SCT_fn_vTestChangeSectorWithHistory",
+  "src": "Rayman3.exe/src/SCT/Sector.c",
+  "len": 214,
   "status": "EXACT"
  },
  "00500170": {

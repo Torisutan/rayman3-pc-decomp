@@ -55,6 +55,11 @@ void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharact
     hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
 }
 
+void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
+{
+    MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
+}
+
 void SECT_fn_vGetMaxPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint)
 {
     MTH3D_M_vCopyVector(_p_stMaxPoint, &_hSector->stMinMaxPoints[1]);
@@ -177,6 +182,47 @@ struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSup
         hSectorWhereIAm = hLastSector;
 
     return hSectorWhereIAm;
+}
+
+void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, struct HIE_tdstSuperObject_** _p_hSectorSOWhereIWas)
+{
+    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionNode;
+    struct SECT_tdstSector_* hSectorObject;
+    struct SECT_tdstSector_* hCurrentSectorObject;
+    struct HIE_tdstSuperObject_* hCurrentSector;
+    struct HIE_tdstSuperObject_* hCollideSector;
+    long iInd;
+
+    hCurrentSector = *_p_hSectorSOWhereIWas;
+    hCurrentSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hCurrentSector);
+    if (SECT_fn_bIsInBorderBox(_p_stAfterAbsolutePosition, hCurrentSectorObject) && !hCurrentSectorObject->xVirtual)
+    {
+        SECT_M_ForEachCollisionNodeInCollisionInteractionList(hCurrentSector, hCollisionNode, iInd)
+        {
+            hCollideSector = SECT_GetSectorInCollisionList(hCollisionNode);
+            hSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hCollideSector);
+            if (hSectorObject->cPriority <= hCurrentSectorObject->cPriority)
+                return;
+            else if (!hSectorObject->xVirtual && SECT_fn_bIsInBorderBox(_p_stAfterAbsolutePosition, hSectorObject))
+            {
+                *_p_hSectorSOWhereIWas = hCollideSector;
+                return;
+            }
+        }
+        return;
+    }
+
+    SECT_M_ForEachCollisionNodeInCollisionInteractionList(hCurrentSector, hCollisionNode, iInd)
+    {
+        hCollideSector = SECT_GetSectorInCollisionList(hCollisionNode);
+        hSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hCollideSector);
+        if (!hSectorObject->xVirtual && SECT_fn_bIsInBorderBox(_p_stAfterAbsolutePosition, hSectorObject))
+        {
+            *_p_hSectorSOWhereIWas = hCollideSector;
+            return;
+        }
+    }
+    *_p_hSectorSOWhereIWas = SECT_fn_hResearchInWhatSectorIAm(HIE_fn_hGetSuperObjectFather(hCurrentSector), _p_stAfterAbsolutePosition);
 }
 
 void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode)

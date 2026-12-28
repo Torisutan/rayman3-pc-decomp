@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 93.9638,
+"fuzzyMatchPercent": 93.9818,
 "totalCode": "1185745",
-"matchedCode": "1114171",
-"matchedCodePercent": 93.9638,
+"matchedCode": "1114385",
+"matchedCodePercent": 93.9818,
 "totalFunctions": 5835,
-"matchedFunctions": 5616,
-"matchedFunctionsPercent": 96.2468,
+"matchedFunctions": 5617,
+"matchedFunctionsPercent": 96.2639,
 "completeCode": "0",
 "totalUnits": 404,
 "completeUnits": 404
@@ -26473,13 +26473,13 @@
 "name": "Rayman3.exe/src/SCT/Sector.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2171",
-"matchedCode": "2171",
+"totalCode": "2411",
+"matchedCode": "2411",
 "matchedCodePercent": 100.0,
-"totalFunctions": 22,
-"matchedFunctions": 22,
+"totalFunctions": 24,
+"matchedFunctions": 24,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2171"
+"completeCode": "2411"
 },
 "functions": [
 {
@@ -26487,6 +26487,12 @@
 "size": "11",
 "fuzzyMatchPercent": 100.0,
 "address": "4741936"
+},
+{
+"name": "SECT_fn_vGetMinPointInBorder",
+"size": "26",
+"fuzzyMatchPercent": 100.0,
+"address": "5242320"
 },
 {
 "name": "SECT_fn_vGetMaxPointInBorder",
@@ -26517,6 +26523,12 @@
 "size": "326",
 "fuzzyMatchPercent": 100.0,
 "address": "5242688"
+},
+{
+"name": "SCT_fn_vTestChangeSectorWithHistory",
+"size": "214",
+"fuzzyMatchPercent": 100.0,
+"address": "5243024"
 },
 {
 "name": "SECT_fn_vIsolateDNMLightsListNode",
@@ -26620,21 +26632,15 @@
 "name": "Rayman3.exe/src/SHW/ShadDraw.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2699",
-"matchedCode": "2699",
+"totalCode": "2673",
+"matchedCode": "2673",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2699"
+"completeCode": "2673"
 },
 "functions": [
-{
-"name": "SECT_fn_vGetMinPointInBorder",
-"size": "26",
-"fuzzyMatchPercent": 100.0,
-"address": "5242320"
-},
 {
 "name": "FUN_0051a900",
 "size": "40",
@@ -39772,10 +39778,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "71574",
+"totalCode": "71360",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 219,
+"totalFunctions": 218,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -40092,12 +40098,6 @@
 "size": "2013",
 "fuzzyMatchPercent": 0.0,
 "address": "5240080"
-},
-{
-"name": "FUN_00500090",
-"size": "214",
-"fuzzyMatchPercent": 0.0,
-"address": "5243024"
 },
 {
 "name": "FUN_005027b0",
