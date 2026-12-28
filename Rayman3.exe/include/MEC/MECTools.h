@@ -197,6 +197,9 @@ void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, s
 static __inline MTH_tdxReal MEC_fn_xMaxSlope (struct DNM_stDynamics *p_stDynamic)
 { return DNM_M_xDynamicsGetSlopeLimit(p_stDynamic); }
 
+static __inline MTH_tdxReal MEC_fn_xMinSlope (struct DNM_stDynamics *p_stDynamic)
+{ return MTH_M_xNeg(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)); }
+
 __inline float MTH_xAbs(float xValue)
 {
     float xResult;

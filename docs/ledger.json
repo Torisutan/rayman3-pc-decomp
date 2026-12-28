@@ -30569,6 +30569,12 @@
   "len": 4821,
   "status": "EXACT"
  },
+ "00514d00": {
+  "name": "MEC_fn_vGroundObstacleManagement",
+  "src": "Rayman3.exe/src/MEC/MECBhv.c",
+  "len": 7444,
+  "status": "EXACT"
+ },
  "00516a20": {
   "name": "MTH4D_fn_vCopy3DTo4DVector",
   "src": "Rayman3.exe/src/MEC/MECBhv.c",

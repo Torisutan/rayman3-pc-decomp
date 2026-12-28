@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 93.9818,
+"fuzzyMatchPercent": 94.6096,
 "totalCode": "1185745",
-"matchedCode": "1114385",
-"matchedCodePercent": 93.9818,
+"matchedCode": "1121829",
+"matchedCodePercent": 94.6096,
 "totalFunctions": 5835,
-"matchedFunctions": 5617,
-"matchedFunctionsPercent": 96.2639,
+"matchedFunctions": 5618,
+"matchedFunctionsPercent": 96.2811,
 "completeCode": "0",
 "totalUnits": 404,
 "completeUnits": 404
@@ -24451,13 +24451,13 @@
 "name": "Rayman3.exe/src/MEC/MECBhv.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "19496",
-"matchedCode": "19496",
+"totalCode": "26940",
+"matchedCode": "26940",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "19496"
+"completeCode": "26940"
 },
 "functions": [
 {
@@ -24495,6 +24495,12 @@
 "size": "4821",
 "fuzzyMatchPercent": 100.0,
 "address": "5323296"
+},
+{
+"name": "MEC_fn_vGroundObstacleManagement",
+"size": "7444",
+"fuzzyMatchPercent": 100.0,
+"address": "5328128"
 },
 {
 "name": "MTH4D_fn_vCopy3DTo4DVector",
@@ -39778,10 +39784,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "71360",
+"totalCode": "63916",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 218,
+"totalFunctions": 217,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -40110,12 +40116,6 @@
 "size": "894",
 "fuzzyMatchPercent": 0.0,
 "address": "5255072"
-},
-{
-"name": "FUN_00514d00",
-"size": "7444",
-"fuzzyMatchPercent": 0.0,
-"address": "5328128"
 },
 {
 "name": "FUN_0051c370",
