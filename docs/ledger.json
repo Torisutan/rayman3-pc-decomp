@@ -21438,13 +21438,13 @@
   "status": "EXACT"
  },
  "004b28d0": {
-  "name": "?AGO3_vKill@@YAXH@Z",
+  "name": "AGO3_vKill",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 65,
   "status": "EXACT"
  },
  "004b2920": {
-  "name": "?AGO3_ReInit@@YAXIIPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+  "name": "AGO3_ReInit",
   "src": "Rayman3.exe/src/Ago/AGO3.cpp",
   "len": 108,
   "status": "EXACT"

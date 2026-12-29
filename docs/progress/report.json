@@ -8657,13 +8657,13 @@
 "address": "4925632"
 },
 {
-"name": "?AGO3_vKill@@YAXH@Z",
+"name": "AGO3_vKill",
 "size": "65",
 "fuzzyMatchPercent": 100.0,
 "address": "4925648"
 },
 {
-"name": "?AGO3_ReInit@@YAXIIPAUMTH3D_tdstVector_@@0PAUGLI_tdstMaterial_@@M@Z",
+"name": "AGO3_ReInit",
 "size": "108",
 "fuzzyMatchPercent": 100.0,
 "address": "4925728"

@@ -102,6 +102,7 @@ class CEventResObj : public CResObj
 {
 public:
     CEventResObj(CResData &ro_ResData);
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param) {}
 };
 
 class CProgramResData;

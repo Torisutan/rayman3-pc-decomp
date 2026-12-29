@@ -110,7 +110,7 @@ public:
     SND_M_UsndNewDelete
     CResObj(CResData &ro_ResData, CResType &ro_ResType);
     virtual ~CResObj();
-    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param) = 0;
     CResData &f_roGetResData(void);
     CResType &m_roResType;
     CResData &m_roResData;

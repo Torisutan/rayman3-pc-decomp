@@ -3,6 +3,8 @@
 #include "ERM.h"
 #include "FIL.h"
 #include "FMN.h"
+#include "HMU.h"
+#include "GAM/transition.h"
 #include "PLD.h"
 #include "LDR/Specif/u_string.h"
 
@@ -23,9 +25,9 @@ struct stSCEFile g_a_stSCEFile[64];
 
 char* FMN_SCE_ConvertPath2DVD(char* buffer)
 {
-    GLI_PrintDebugString();
-    sceCdDiskReady(0);
-    FMN_SCE_ConvertPathDos2Unix(buffer);
+    PLD_fn_vUnLoadTransition();
+    fn_vSetLevelHasTransitionMemory(0);
+    HMU_fn_vSetMemoriesInFixMode();
 }
 
 void FIL_fn_vFirstInit(void)

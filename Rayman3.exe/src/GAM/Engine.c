@@ -26,6 +26,7 @@
 #include "GAM/TTrouble/Specif/DspFix.h"
 
 void FUN_00401100(unsigned char);
+void __stdcall SND_fn_vPurgeDataDirectory(void);
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 

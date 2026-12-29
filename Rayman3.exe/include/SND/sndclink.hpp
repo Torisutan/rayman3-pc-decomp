@@ -316,6 +316,7 @@ public:
         static CLinkCallbackResObjCont o_LinkCallbackResObjCont;
         return o_LinkCallbackResObjCont;
     }
+    CLinkCallbackResObj *FUN_0046D910(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
     unsigned char mfn_bSynchroCallbackInstance(void);
 };
 
@@ -413,6 +414,7 @@ unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value);
 unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume);
 int fn_s32GetVolumeModifier(const char *sz_Name);
 unsigned char FUN_00411f50(const char *sz_Name);
+unsigned char FUN_0046D310(int s32_Value, usnd::sstring &ro_Name);
 float int2dB(int s32_volume);
 
 #endif

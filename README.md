@@ -52,7 +52,7 @@ Not counted: 421,214 bytes of third-party code linked into the exe (Visual C++ r
 | PCS | 1 | 72 |
 | fmn | 2 | 47 |
 
-_Generated on 2026-12-28._
+_Generated on 2026-12-30._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

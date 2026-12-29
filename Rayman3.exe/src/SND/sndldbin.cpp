@@ -9,7 +9,7 @@
 
 using namespace usnd;
 
-extern "C" void SND_fn_vClearLastTheme(void);
+extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 
 class CLesser
 {

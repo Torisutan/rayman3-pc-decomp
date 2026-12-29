@@ -43,7 +43,7 @@ extern "C" void __stdcall SND_fn_vStoreCurrentTheme(SND_tduRefEvt u_RefEvt)
     }
 }
 
-extern "C" void SND_fn_vSaveLastTheme(void)
+extern "C" void __stdcall SND_fn_vSaveLastTheme(void)
 {
     g_oLastSavedTheme.Id = 0;
     if (g_oLastTheme.pstPtr != NULL)

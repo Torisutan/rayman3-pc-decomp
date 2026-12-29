@@ -4387,7 +4387,7 @@ unsigned int AGO3_dwGetLastHandle(void)
     return g_hLastAllocatedAGO3;
 }
 
-void AGO3_vKill(int iHandle)
+extern "C" void AGO3_vKill(int iHandle)
 {
     AGO3_Part* pPart;
     int i;
@@ -4404,7 +4404,7 @@ void AGO3_vKill(int iHandle)
     }
 }
 
-void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+extern "C" void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
 {
     int i;
 
