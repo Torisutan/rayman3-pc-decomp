@@ -6,6 +6,8 @@ MD5 `319d6bb9d352fb9f1b33a4cdc8e5c03d`). The goal is C source that rebuilds a **
 `-O2 -Gy`), written the way the engine's own source was written: CPA module layout, CPA names,
 public headers per module with an umbrella header, private headers beside the sources.
 
+**SDL port:** [rayman3-pc-sdl](https://github.com/Torisutan/rayman3-pc-sdl), the platform independent port based on this decompilation.
+
 ## Status
 
 **`Rayman3.exe`**: 5836 functions of the game in `.text` (1,185,898 bytes). **5627 are byte-exact** (95.00% of the code); 0 more compile to the right length but differ.
